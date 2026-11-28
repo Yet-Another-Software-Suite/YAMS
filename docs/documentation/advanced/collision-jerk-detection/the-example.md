@@ -1,73 +1,81 @@
 ---
 description: >-
-  Walkthrough of the collision and jerk detection example robot in Commands v2,
-  Commands v3, and C++.
+  The collision_jerk_detection example robot in the YAMS repository: which file
+  does each part of the idea, how to run it, and how to tune it for your robot.
 icon: code
 ---
 
 # The collision and jerk detection example
 
-This example pairs a standard YAMS `SwerveDrive` and `Pigeon2` IMU with a standalone `CollisionJerkMonitor`. No core YAMS classes are modified.
+The [`collision_jerk_detection` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/collision_jerk_detection) in the YAMS repository is a swerve robot that notices when it is hit. Every loop, it reads the Pigeon 2 gyro's attitude and acceleration, hands them to a `CollisionJerkMonitor`, and publishes what the monitor found to NetworkTables. The left stick drives and the right stick turns. It comes in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/collision_jerk_detection).
 
-## Where the code lives
+[Collision and jerk detection](./) explains the idea and the words this page uses. This page connects it to the code: what each file does, and where each idea lives in it.
 
-* **Commands v2:** [`examples/commands2/collision_jerk_detection/`](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/collision_jerk_detection)
-* **Commands v3:** [`examples/commands3/collision_jerk_detection/`](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/collision_jerk_detection)
+**It builds on:** the [Swerve Drive](../../tutorials/swerve-drive/) tutorial, whose drive it reuses.
 
-## What each file does
+{% hint style="info" %}
+The thresholds in `Constants` are placeholders, and the robot has only run in simulation. Tune them on your robot as in [Tune it for your robot](#tune-it-for-your-robot). The example is Java only, but the monitor uses only WPILib geometry and units, so the same approach works in C++.
+{% endhint %}
 
-| Concept | Explained in | Where in the example |
+## Run it first
+
+1. In the YAMS repository, generate the project from `examples`: `make collision_jerk_detection` for Commands v2, or `make commands3-collision_jerk_detection` for Commands v3. The [examples README](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples#readme) explains what that does.
+2. Open the generated folder, `examples/generated/collision_jerk_detection` (or `commands3-collision_jerk_detection`), in VS Code, and run **WPILib: Simulate Robot Code**.
+3. Connect a controller and enable teleop (for Commands v3, pick **Collision Jerk Detection**). Drive around with the sticks.
+
+Open AdvantageScope and graph these:
+
+* `NT:/Collision/LinearAccelGs`: the length of the linear acceleration, after gravity is subtracted.
+* `NT:/Collision/JerkGsPerSecond`: the jerk the monitor compares with its threshold.
+* `NT:/Collision/BumpedRecently` and `NT:/Collision/CollisionCount`: the latch, and how many hits it has counted.
+
+The simulated Pigeon 2 does not feel the robot's acceleration, so in simulation the jerk stays near 0 and the count stays at 0 however you drive: it shows the robot runs and publishes the values, not that it catches hits. `CollisionJerkMonitorTest` checks the detecting itself: it feeds the monitor a 0.9 g side hit, smooth 1.2 g driving, a robot resting on a ramp, and readings that are not numbers. To see a real hit, run it on a robot, as in [Tune it for your robot](#tune-it-for-your-robot).
+
+## Where each idea is in the code
+
+The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `SwerveMechanism`, and the driving that `RobotContainer` sets up is in `opmodes/teleop/CollisionJerkTeleop`. `CollisionJerkMonitor` is the same file in both.
+
+| Idea | Read about it in | In the example |
 | --- | --- | --- |
-| 3D gyro-rotated gravity subtraction | [Why `| \|\|a\|\| - 1 g |` fails](./#why--a---1-g--fails) | `CollisionJerkMonitor.java` (`removeGravity(...)`) |
-| 3D linear jerk & NaN-safe bump latch | [How the monitor works](./#how-the-monitor-works) | `CollisionJerkMonitor.java` (`update(...)`) |
-| Feeding `Pigeon2` attitude & accel into the monitor | [How the monitor works](./#how-the-monitor-works) | `SwerveSubsystem.java` (v2) / `SwerveMechanism.java` (v3) |
-| Unit + seeded fuzz tests (0.9 g side hit, 1.2 g drive, NaN latch) | [Why `| \|\|a\|\| - 1 g |` fails](./#why--a---1-g--fails) | `CollisionJerkMonitorTest.java` & `CollisionJerkDetectionTest.java` |
+| Subtracting gravity as a direction | [Why checking the total acceleration fails](./#why-checking-the-total-acceleration-fails) | `CollisionJerkMonitor.removeGravity(...)` |
+| Jerk, the threshold, the cooldown and the latch | [How the monitor works](./#how-the-monitor-works) | `CollisionJerkMonitor.update(...)` |
+| The thresholds and times | [Tune it for your robot](#tune-it-for-your-robot), below | `CollisionConstants` in `Constants` |
+| Feeding the gyro into the monitor every loop | [The monitor in the drive](#the-monitor-in-the-drive), below | `periodic()` in `SwerveSubsystem` (in Commands v3, `SwerveMechanism.periodic()`, called from `Robot.robotPeriodic()`) |
+| Checking the math without a robot | [Why checking the total acceleration fails](./#why-checking-the-total-acceleration-fails) | `CollisionJerkMonitorTest` for the monitor, and `CollisionJerkDetectionTest`, which runs the whole robot in simulation and checks that driving counts no hits |
 
-## Subtracting 3D gravity and detecting jerk spikes
+## The jerk check
 
-{% tabs %}
-{% tab title="Java, Commands v2" %}
-{% code title="CollisionJerkMonitor.java (fragment)" %}
+After `removeGravity(...)` gives this loop's linear acceleration, `update(...)` compares it with last loop's:
+
+{% code title="CollisionJerkMonitor.java (from update)" %}
 ```java
-public static Translation3d removeGravity(
-    Rotation3d attitude,
-    LinearAcceleration accelX,
-    LinearAcceleration accelY,
-    LinearAcceleration accelZ) {
-  Translation3d gravityInBodyGs =
-      new Translation3d(0.0, 0.0, ONE_G).rotateBy(new Rotation3d(attitude.getQuaternion().inverse()));
-  return new Translation3d(
-      accelX.in(Gs) - gravityInBodyGs.getX(),
-      accelY.in(Gs) - gravityInBodyGs.getY(),
-      accelZ.in(Gs) - gravityInBodyGs.getZ());
-}
+double dtSeconds = nowSeconds - lastTimestampSeconds;
+if (dtSeconds >= MIN_DT_SECONDS) {
+  // How much the acceleration changed since last loop, divided by the time between them.
+  double jerkGsPerSec = linearAccelGs.minus(lastLinearAccelGs).getNorm() / dtSeconds;
+  lastJerkGsPerSecond = jerkGsPerSec;
 
-public boolean update(
-    Time timestamp,
-    Rotation3d attitude,
-    LinearAcceleration accelX,
-    LinearAcceleration accelY,
-    LinearAcceleration accelZ) {
-  double nowSeconds = timestamp.in(Seconds);
-  double ax = accelX.in(Gs);
-  double ay = accelY.in(Gs);
-  double az = accelZ.in(Gs);
-
-  // Preserve bumpedRecently latch when a non-finite IMU sample arrives.
-  if (!Double.isFinite(nowSeconds)
-      || !Double.isFinite(ax)
-      || !Double.isFinite(ay)
-      || !Double.isFinite(az)) {
-    return bumpedRecently;
+  boolean cooldownElapsed =
+      !hasLastCollision || (nowSeconds - lastCollisionTimestampSeconds) >= collisionCooldownSeconds;
+  if (cooldownElapsed
+      && jerkGsPerSec >= jerkThresholdGsPerSecond
+      && linearMagGs >= minImpactLinearAccelGs) {
+    hasLastCollision = true;
+    lastCollisionTimestampSeconds = nowSeconds;
+    collisionCount++;
   }
-
-  Translation3d linearAccelGs = removeGravity(attitude, accelX, accelY, accelZ);
-  // Compute 3D linear jerk (g/s) and update latch...
-  return bumpedRecently;
 }
 ```
 {% endcode %}
 
+A hit needs both a sharp change (the jerk) and a real push (the linear acceleration), so a small rattle with a high jerk does not count. Before this, `update(...)` returns early, keeping `bumpedRecently` as it was, if any reading is `NaN` or infinite. After it, `bumpedRecently` is set to whether the last hit was within `bumpLatchDuration`.
+
+## The monitor in the drive
+
+The drive owns the gyro, so it feeds the monitor in its `periodic()` and publishes the results:
+
+{% tabs %}
+{% tab title="Java, Commands v2" %}
 {% code title="SwerveSubsystem.java (fragment)" %}
 ```java
 @Override
@@ -80,8 +88,8 @@ public void periodic() {
       Gs.of(gyro.getAccelerationY().getValueAsDouble()),
       Gs.of(gyro.getAccelerationZ().getValueAsDouble()));
 
-  jerkPub.set(collisionMonitor.getLastJerkGsPerSecond());
   linearAccelPub.set(collisionMonitor.getLastLinearAccelGs());
+  jerkPub.set(collisionMonitor.getLastJerkGsPerSecond());
   bumpedPub.set(collisionMonitor.isBumpedRecently());
   collisionCountPub.set(collisionMonitor.getCollisionCount());
 }
@@ -90,6 +98,8 @@ public void periodic() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+A Commands v3 `Mechanism` has no periodic hook, so `Robot.robotPeriodic()` calls `drive.periodic()` before it runs the scheduler.
+
 {% code title="SwerveMechanism.java (fragment)" %}
 ```java
 public void periodic() {
@@ -101,46 +111,60 @@ public void periodic() {
       Gs.of(gyro.getAccelerationY().getValueAsDouble()),
       Gs.of(gyro.getAccelerationZ().getValueAsDouble()));
 
-  jerkPub.set(collisionMonitor.getLastJerkGsPerSecond());
   linearAccelPub.set(collisionMonitor.getLastLinearAccelGs());
+  jerkPub.set(collisionMonitor.getLastJerkGsPerSecond());
   bumpedPub.set(collisionMonitor.isBumpedRecently());
   collisionCountPub.set(collisionMonitor.getCollisionCount());
 }
 ```
 {% endcode %}
 {% endtab %}
-
-{% tab title="C++" %}
-{% code title="CollisionJerkMonitor.hpp (fragment)" %}
-```cpp
-#include <wpi/math/geometry/Rotation3d.hpp>
-#include <wpi/math/geometry/Translation3d.hpp>
-#include <wpi/units/acceleration.hpp>
-
-wpi::math::Translation3d RemoveGravityGs(
-    const wpi::math::Rotation3d& attitude,
-    wpi::units::standard_gravity_t ax,
-    wpi::units::standard_gravity_t ay,
-    wpi::units::standard_gravity_t az) {
-  wpi::math::Translation3d gBody =
-      wpi::math::Translation3d{0_m, 0_m, 1_m}.RotateBy(-attitude);
-  return wpi::math::Translation3d{
-      wpi::units::meter_t{ax.value() - gBody.X().value()},
-      wpi::units::meter_t{ay.value() - gBody.Y().value()},
-      wpi::units::meter_t{az.value() - gBody.Z().value()}};
-}
-```
-{% endcode %}
-{% endtab %}
 {% endtabs %}
 
-## Tuning for your robot
+The Pigeon 2 reports its acceleration in g, so each reading goes in as `Gs.of(...)`. To use the result elsewhere, `getCollisionMonitor()` on the drive returns the monitor, and `new Trigger(swerve.getCollisionMonitor()::isBumpedRecently)` turns the latch into a trigger, for example to rumble the driver's controller.
 
-1. **Verify IMU sign convention at rest:** with the robot sitting flat on carpet, `Collision/LinearAccelGs` should read near `0.0 g`. If it reads `~2.0 g`, your IMU reports gravity as `-1 g` along Z—negate the Z axis before passing it into `update(...)`.
-2. **Record hard driving first:** drive full-speed figure-eights and hard stops while logging `Collision/JerkGsPerSecond` in AdvantageScope. Set `JERK_THRESHOLD_GS_PER_SECOND` comfortably above your peak clean-driving jerk (typically `20–30 g/s` on a 50 Hz loop).
-3. **Set `BUMP_LATCH_DURATION`:** `0.50 s` is long enough for drivers to feel controller rumble or for a vision/scoring gate to wait for chassis bounce to settle.
+## Tune it for your robot
+
+Every number in `CollisionConstants` stands in for a measurement from your robot. Do this on the real robot, on carpet, with room to drive.
+
+{% stepper %}
+{% step %}
+### Check the reading at rest
+
+With the robot sitting still and flat, graph `Collision/LinearAccelGs`.
+
+**Check it:** it reads close to 0 g. If it reads about 2 g, your IMU reports gravity as -1 g on Z: see [If it does not work](#if-it-does-not-work).
+{% endstep %}
+
+{% step %}
+### Record hard driving
+
+Drive full speed figure eights and hard stops, without hitting anything, while you log `Collision/JerkGsPerSecond`. Set `JERK_THRESHOLD_GS_PER_SECOND` comfortably above the highest jerk you saw. The example's 20 g/s is a placeholder.
+
+**Check it:** drive the same way again, and `Collision/CollisionCount` stays where it started.
+{% endstep %}
+
+{% step %}
+### Check a real hit
+
+Drive slowly into a padded wall, then a little faster. If a hit is not counted, lower `JERK_THRESHOLD_GS_PER_SECOND` or `MIN_IMPACT_LINEAR_ACCEL_GS` (0.5 g in the example), and repeat the hard driving step to make sure driving still counts nothing.
+
+**Check it:** each hit raises `Collision/CollisionCount` by one, and `Collision/BumpedRecently` turns true.
+{% endstep %}
+
+{% step %}
+### Set the latch and the cooldown
+
+`BUMP_LATCH_DURATION` (0.6 seconds in the example) is how long `BumpedRecently` stays true after a hit: long enough for the driver to feel a rumble, or for a scoring sequence to wait for the robot to stop bouncing. `COLLISION_COOLDOWN` (0.25 seconds) keeps one hit that rattles for a few loops from counting twice.
+
+**Check it:** one hit raises the count by exactly one, and `Collision/BumpedRecently` stays true for about the latch time.
+{% endstep %}
+{% endstepper %}
 
 ## If it does not work
 
-* **Linear acceleration reads ~2 g on flat ground:** your IMU's Z-axis points downward (NED frame) instead of upward (NWU). Configure the gyro's mount pose (see [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)) or negate the raw Z reading.
-* **False triggers when crossing bumps at speed:** bump impacts create real vertical (`Z`) jerk. If you only want horizontal wall/robot hits, compute jerk from the XY components of `removeGravity(...)` instead of all three axes.
+* **`LinearAccelGs` reads about 2 g with the robot still on flat ground.** Your IMU reports gravity as -1 g on Z instead of +1 g, so subtracting +1 g doubles it. Negate the Z reading before passing it to `update(...)`.
+* **`LinearAccelGs` is not near 0 when the gyro is mounted on its side.** If the drive uses a `GyroAxis` other than `YAW` (see [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)), `drive.getGyroRotation3d()` is in the robot's axes, but the Pigeon 2's accelerations are still in the gyro's own axes. Pass `gyro.getRotation3d()` to `update(...)` instead, so both are in the gyro's axes.
+* **Driving over a bump or a field element counts as a hit.** Going over a bump is a real up and down jerk. If you only want hits from walls and robots, compute the jerk from only the X and Y parts of the linear acceleration in `update(...)`.
+* **The count never goes up in simulation.** That is expected: the simulated gyro does not feel the robot's acceleration. See [Run it first](#run-it-first).
+* **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).
