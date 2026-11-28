@@ -1,52 +1,63 @@
 ---
 description: >-
-  The tilt_scaled_odometry example robot in the YAMS repository: how
-  TiltOdometryScaler supports cos(tilt) projection, linear trust ramps, and
-  vision tilt gating in Java (Commands v2 and v3) and C++.
+  The tilt_scaled_odometry example robot in the YAMS repository: which file
+  scales the wheel distances and gates vision, how to run it, and how to make
+  it yours.
 icon: code
 ---
 
 # The tilt-scaled odometry example
 
-The [`tilt_scaled_odometry` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/tilt_scaled_odometry) in the YAMS repository layers a standalone `TiltOdometryScaler` and `SwerveDrivePoseEstimator` on top of the standard YAMS swerve drive. Every loop, it computes the robot's 3D tilt angle from `drive.getGyroRotation3d()`, scales each module's wheel-distance delta using either `COSINE_PROJECTION` or `LINEAR_TRUST_RAMP`, and gates incoming vision measurements whenever tilt exceeds `10°`. It ships in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/tilt_scaled_odometry), with the C++ equivalent below.
+The [`tilt_scaled_odometry` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/tilt_scaled_odometry) in the YAMS repository is a swerve robot that keeps a second pose estimate beside the one YAMS keeps. Every loop, it reads the robot's tilt from the gyro, shrinks how far each wheel moved by a scale from `COSINE_PROJECTION` or `LINEAR_TRUST_RAMP`, and adds that to its own `SwerveDrivePoseEstimator`. It only accepts vision measurements while the robot leans less than 10 degrees. It comes in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/tilt_scaled_odometry).
 
-[Tilt-scaled odometry](./) compares `COSINE_PROJECTION` and `LINEAR_TRUST_RAMP`. This page connects the math to each file and shows how to run and tune it.
+[Tilt-scaled odometry](./) explains the two modes and the vision check. This page connects them to the code: what each file does, and where each idea lives in it.
 
-**It builds on:** the [Swerve Drive](../../tutorials/swerve-drive/) tutorial.
+**It builds on:** the [Swerve Drive](../../tutorials/swerve-drive/) tutorial, whose drive it reuses.
 
 {% hint style="info" %}
-The example uses only YAMS's public `SwerveDrive` getters (`getGyroRotation3d()`, `getModulePositions()`, `getRotation()`), requiring zero changes to core YAMS. The C++ port of YAMS exposes the same getters (`GetGyroRotation3d()`, `GetModulePositions()`, `GetRotation()`).
+The example uses only the drive's public getters (`getGyroRotation3d()`, `getModulePositions()` and `getRotation()`), so it needs no changes to YAMS. The C++ port of YAMS has the same getters (`GetGyroRotation3d()`, `GetModulePositions()` and `GetRotation()`), so the same approach works there too.
 {% endhint %}
 
 ## Run it first
 
-1. In the YAMS repository, generate the project from `examples`: `make tilt_scaled_odometry` for Commands v2, or `make commands3-tilt_scaled_odometry` for Commands v3.
-2. Open `examples/generated/tilt_scaled_odometry` (or `commands3-tilt_scaled_odometry`) in VS Code and run **WPILib: Simulate Robot Code**.
-3. Connect a controller, enable teleop (in Commands v3, pick **Tilt Scaled Odometry Teleop**), and drive with the sticks.
-4. Open AdvantageScope and graph:
-   * `NT:/TiltOdometry/TiltDeg` — current 3D chassis tilt angle in degrees.
-   * `NT:/TiltOdometry/Scale` — active wheel-delta scale factor in `[0.0, 1.0]`.
-   * `NT:/TiltOdometry/VisionAllowed` — `false` whenever tilt exceeds `10°`.
-   * `NT:/Mechanisms/swerve/field` — compare the robot pose with `Tilt-Scaled Pose`.
+1. In the YAMS repository, generate the project from `examples`: `make tilt_scaled_odometry` for Commands v2, or `make commands3-tilt_scaled_odometry` for Commands v3. The [examples README](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples#readme) explains what that does.
+2. Open the generated folder, `examples/generated/tilt_scaled_odometry` (or `commands3-tilt_scaled_odometry`), in VS Code, and run **WPILib: Simulate Robot Code**.
+3. Connect a controller and enable teleop (for Commands v3, pick **Tilt Scaled Odometry Teleop**). Drive with the left stick and turn with the right stick.
+
+Open AdvantageScope and add `NT:/Mechanisms/swerve/field` to a 2D field. It shows the robot and the `Tilt-Scaled Pose`. Graph these too:
+
+* `NT:/TiltOdometry/TiltDeg`: the robot's tilt, in degrees.
+* `NT:/TiltOdometry/Scale`: the scale the wheel distances were multiplied by, from 0 to 1.
+* `NT:/TiltOdometry/VisionAllowed`: false while the tilt is over 10 degrees.
+
+**What you should see:** in simulation the robot is always flat, because YAMS's simulated gyro has no roll or pitch. `TiltDeg` stays at 0, `Scale` at 1, `VisionAllowed` stays true, and the `Tilt-Scaled Pose` sits on top of the robot wherever you drive. That shows the wiring works. To see the scaling itself, run the example's tests: `TiltOdometryScalerTest` feeds the scaler a tilted gyro and checks, for example, that 2 m of wheel travel at 60 degrees of tilt adds 1 m to the pose.
 
 ## Where each idea is in the code
 
+The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `SwerveMechanism`, and what `RobotContainer` does is split between `Robot` and `opmodes/teleop/TiltScaledOdometryTeleop`. `TiltOdometryScaler` is the same file in both.
+
 | Idea | Read about it in | In the example |
 | --- | --- | --- |
-| Exact 3D tilt angle from roll & pitch | [Choosing modes](./#choosing-cosine_projection-vs-linear_trust_ramp) | `TiltOdometryScaler.computeTiltAngle(Rotation3d)` |
-| `COSINE_PROJECTION` vs. `LINEAR_TRUST_RAMP` | [Choosing modes](./#choosing-cosine_projection-vs-linear_trust_ramp) | `TiltOdometryScaler.computeScale(Rotation3d)` (`switch` over `ScalingMode`) |
-| Scaling incremental wheel-distance deltas | [How the sources' ideas apply to YAMS](./#how-the-sources-ideas-apply-to-yams) | `TiltOdometryScaler.scalePositions(Rotation3d, SwerveModulePosition[])` |
-| Vision tilt gate | [Tuning the YAMS side](./#tuning-the-yams-side) | `TiltOdometryScaler.shouldAcceptVision(Rotation3d)` + `addVisionMeasurement(...)` in `SwerveSubsystem` |
+| How tilted the robot is | [How tilted is the robot?](./#how-tilted-is-the-robot) | `TiltOdometryScaler.computeTiltAngle(Rotation3d)` |
+| The scale for each mode | [Choosing `COSINE_PROJECTION` or `LINEAR_TRUST_RAMP`](./#choosing-cosine_projection-or-linear_trust_ramp) | `TiltOdometryScaler.computeScale(Rotation3d)`, and `SCALING_MODE` in `Constants.TiltConstants` |
+| Shrinking each wheel's distance since the last loop | [Choosing `COSINE_PROJECTION` or `LINEAR_TRUST_RAMP`](./#choosing-cosine_projection-or-linear_trust_ramp) | `TiltOdometryScaler.scalePositions(Rotation3d, SwerveModulePosition[])` |
+| The second pose estimate | [How the ideas apply to YAMS](./#how-the-ideas-apply-to-yams) | `updateTiltOdometry()` in `SwerveSubsystem`, called from `periodic()` |
+| Ignoring the camera while tilted | [Ignoring the camera while tilted](./#ignoring-the-camera-while-tilted) | `TiltOdometryScaler.shouldAcceptVision(Rotation3d)`, used by `addVisionMeasurement(Pose2d, double)` in `SwerveSubsystem` |
+| Starting over when the pose is reset | [Tuning the YAMS side](./#tuning-the-yams-side) | `resetOdometry(Pose2d)` in `SwerveSubsystem` |
 
-## Scaling wheel deltas and gating vision
+## Scaling the wheel distances
+
+`TiltOdometryScaler` works out the tilt, picks the scale, and checks whether a vision measurement should be used. This is the heart of it:
 
 {% tabs %}
-{% tab title="Java, Commands v2" %}
-{% code title="TiltOdometryScaler.java (core scaling & vision gate)" %}
+{% tab title="Java" %}
+{% code title="TiltOdometryScaler.java (fragment)" %}
 ```java
 public static Angle computeTiltAngle(Rotation3d attitude) {
+  Objects.requireNonNull(attitude, "attitude");
   double cosTilt = Math.cos(attitude.getX()) * Math.cos(attitude.getY());
-  return Radians.of(Math.acos(Math.max(-1.0, Math.min(1.0, cosTilt))));
+  double clamped = Math.max(-1.0, Math.min(1.0, cosTilt));
+  return Radians.of(Math.acos(clamped));
 }
 
 public double computeScale(Rotation3d attitude) {
@@ -70,53 +81,38 @@ public boolean shouldAcceptVision(Rotation3d attitude) {
 }
 ```
 {% endcode %}
-{% endtab %}
 
-{% tab title="Java, Commands v3" %}
-{% code title="SwerveMechanism.java (periodic update & vision gate)" %}
-```java
-// Inside SwerveMechanism.periodic():
-Rotation3d attitude = drive.getGyroRotation3d();
-SwerveModulePosition[] scaled = tiltScaler.scalePositions(attitude, drive.getModulePositions());
-tiltPoseEstimator.update(drive.getRotation(), scaled);
-
-// Before fusing any YALL / PhotonVision / Limelight pose:
-public void addVisionMeasurement(Pose2d visionPose, double timestampSeconds) {
-  if (tiltScaler.shouldAcceptVision(drive.getGyroRotation3d())) {
-    tiltPoseEstimator.addVisionMeasurement(visionPose, timestampSeconds);
-  }
-}
-```
-{% endcode %}
+`scalePositions` remembers each wheel's distance from the last loop. It multiplies how far the wheel moved since then by the scale, and adds that to a running total, which it hands back as the wheel's position. The pose estimator only ever sees the scaled totals.
 {% endtab %}
 
 {% tab title="C++" %}
-{% code title="TiltOdometryScaler.hpp (C++ WPILib 2027)" %}
+The example is Java only. This is the same part ported to the YAMS C++ port, as a starting point: it is not in the repository, and `ScalePositions` and `Reset` are left for you to port the same way.
+
+{% code title="TiltOdometryScaler.hpp (fragment)" %}
 ```cpp
 #pragma once
+
 #include <algorithm>
-#include <array>
 #include <cmath>
-#include <units/angle.h>
+
 #include <wpi/math/geometry/Rotation3d.hpp>
-#include <wpi/math/kinematics/SwerveModulePosition.hpp>
+#include <wpi/units/angle.hpp>
 
 enum class TiltScalingMode { CosineProjection, LinearTrustRamp };
 
 class TiltOdometryScaler {
  public:
-  TiltOdometryScaler(TiltScalingMode mode,
-                     units::radian_t fullTrustTilt,
-                     units::radian_t zeroTrustTilt,
-                     units::radian_t maxVisionTilt)
+  TiltOdometryScaler(TiltScalingMode mode, wpi::units::radian_t fullTrustTilt,
+                     wpi::units::radian_t zeroTrustTilt,
+                     wpi::units::radian_t maxVisionTilt)
       : m_mode(mode),
         m_fullTrustRad(fullTrustTilt.value()),
         m_zeroTrustRad(zeroTrustTilt.value()),
         m_maxVisionRad(maxVisionTilt.value()) {}
 
-  static units::radian_t ComputeTiltAngle(const wpi::math::Rotation3d& attitude) {
+  static wpi::units::radian_t ComputeTiltAngle(const wpi::math::Rotation3d& attitude) {
     const double cosTilt = std::cos(attitude.X().value()) * std::cos(attitude.Y().value());
-    return units::radian_t{std::acos(std::clamp(cosTilt, -1.0, 1.0))};
+    return wpi::units::radian_t{std::acos(std::clamp(cosTilt, -1.0, 1.0))};
   }
 
   double ComputeScale(const wpi::math::Rotation3d& attitude) const {
@@ -147,14 +143,65 @@ class TiltOdometryScaler {
 {% endtab %}
 {% endtabs %}
 
+## Wiring it into the drive
+
+Every loop, the drive reads the gyro, scales the wheel positions, and updates its own pose estimator. Vision measurements go through the tilt check first:
+
+{% tabs %}
+{% tab title="Java, Commands v2" %}
+{% code title="SwerveSubsystem.java (fragment)" %}
+```java
+public boolean addVisionMeasurement(Pose2d visionPose, double timestampSeconds) {
+  if (!tiltScaler.shouldAcceptVision(drive.getGyroRotation3d())) {
+    return false;
+  }
+  tiltPoseEstimator.addVisionMeasurement(visionPose, timestampSeconds);
+  return true;
+}
+
+private void updateTiltOdometry() {
+  Rotation3d attitude = drive.getGyroRotation3d();
+  SwerveModulePosition[] scaled = tiltScaler.scalePositions(attitude, drive.getModulePositions());
+  tiltPoseEstimator.update(drive.getRotation(), scaled);
+  // ... then publishes TiltDeg, Scale, VisionAllowed and the Tilt-Scaled Pose
+}
+
+@Override
+public void periodic() {
+  drive.updateTelemetry();
+  updateTiltOdometry();
+}
+```
+{% endcode %}
+{% endtab %}
+
+{% tab title="Java, Commands v3" %}
+`SwerveMechanism` has the same `addVisionMeasurement` and `updateTiltOdometry` as the Commands v2 subsystem, and its own `periodic()` that runs them. `Robot` calls it every loop:
+
+{% code title="Robot.java (fragment)" %}
+```java
+@Override
+public void robotPeriodic() {
+  drive.periodic();
+  Scheduler.getDefault().run();
+}
+```
+{% endcode %}
+{% endtab %}
+{% endtabs %}
+
+The example has no camera, so nothing calls `addVisionMeasurement` yet. It returns whether the measurement was used.
+
 ## Make it yours
 
-1. **Pick your mode:** start with `ScalingMode.COSINE_PROJECTION` in `Constants.TiltConstants` for ramps; switch to `ScalingMode.LINEAR_TRUST_RAMP` if your drivetrain frequently unweights over abrupt bumps.
-2. **Verify gyro mounting orientation:** if your Pigeon2 or navX3 is mounted sideways, configure its mount pose first (see [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)) so flat carpet reads `0°` roll and `0°` pitch.
-3. **Wire vision through `addVisionMeasurement(...)`:** route YALL / PhotonVision / Limelight estimates through `shouldAcceptVision(drive.getGyroRotation3d())` so tilted frames are dropped cleanly.
-4. **Reset the scaler on pose resets:** always call `tiltScaler.reset(drive.getModulePositions())` inside `resetOdometry(Pose2d)`.
+1. **Pick your mode:** keep `COSINE_PROJECTION` in `Constants.TiltConstants` for ramps. Switch to `LINEAR_TRUST_RAMP` if your wheels often leave the ground over sharp bumps.
+2. **Check the gyro reads flat:** on flat carpet, `TiltDeg` should read close to 0. If your gyro is mounted on its side, set that up first with [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)
+3. **Send your camera's poses through `addVisionMeasurement(...)`:** call it with the pose and timestamp from your vision library (YALL, PhotonVision or Limelight), so tilted frames are dropped.
+4. **Reset both estimates together:** when you set the robot's pose, such as at the start of autonomous, call the subsystem's `resetOdometry(Pose2d)`, which also calls `tiltScaler.reset(...)`. Resetting only the YAMS drive leaves the second estimate where it was.
 
 ## If it does not work
 
-* **`TiltDeg` is non-zero while sitting flat on carpet.** Check your IMU mount pose calibration — a `5°` static mounting offset will continuously bias `LINEAR_TRUST_RAMP`.
-* **Pose lags behind real travel on a long ramp.** You are using `LINEAR_TRUST_RAMP` (`0.43` at `15°`); switch to `COSINE_PROJECTION` (`0.966` at `15°`).
+* **`TiltDeg` is not 0 while the robot sits on flat carpet.** The gyro is mounted at an angle, or its mount is not set up. Even 5 degrees of offset shrinks every wheel distance in `LINEAR_TRUST_RAMP`. See [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)
+* **The pose falls behind the robot on a long ramp.** You are using `LINEAR_TRUST_RAMP`, which scales by 0.43 at 15 degrees. Switch to `COSINE_PROJECTION`, which scales by 0.966.
+* **`TiltDeg` stays at 0 in simulation.** That is expected: the simulated gyro has no tilt. See [Run it first](#run-it-first).
+* **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).

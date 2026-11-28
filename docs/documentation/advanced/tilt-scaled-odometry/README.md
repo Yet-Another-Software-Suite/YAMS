@@ -1,60 +1,79 @@
 ---
 description: >-
-  How 3D chassis tilt affects 2D swerve odometry and vision pose fusion, when to
-  use cos(tilt) projection vs. a linear trust ramp, and how to wire it on YAMS.
+  Why driving over a bump or up a ramp throws off a swerve robot's position,
+  how the gyro's roll and pitch can correct it, and the example robot that
+  does it.
 icon: gauge-high
 ---
 
 # Tilt-scaled odometry
 
-**The idea:** when your robot drives over a field bump, cable protector, or ramp, 2D wheel odometry over-counts horizontal travel and 2D AprilTag projections can jump. Use the gyro's 3D attitude (`Rotation3d`) to scale wheel deltas onto the flat field plane and reject vision updates while heavily tilted.
+**The idea:** when the robot drives over a field bump, a cable protector or up a ramp, its wheels count more distance than the robot really covers across the field, and a camera's position estimate can jump. The gyro knows how far the robot is tilted, so use that to shrink the wheel distances and to ignore the camera while the robot is tilted.
 
-This page is a reference: the geometry behind `cos(tilt)` vs. a linear trust heuristic, and which public YAMS `SwerveDrive` getters supply each input. The [`tilt_scaled_odometry` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/tilt_scaled_odometry) in the YAMS repository puts it all together in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/tilt_scaled_odometry), with C++ equivalents in [The tilt-scaled odometry example](the-example.md).
+Odometry is the robot working out where it is on the field by adding up how far each wheel has turned. It treats the field as flat. On a 15 degree ramp, a wheel that rolls 1 m along the ramp only moves the robot about 0.97 m across the field, so the position estimate runs ahead. A wheel that spins in the air while the robot bounces over a bump moves the robot nowhere at all.
+
+This page is a reference: the two ways the example shrinks the wheel distances, and which YAMS call gives it each input. The [`tilt_scaled_odometry` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/tilt_scaled_odometry) in the YAMS repository puts it together, in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/tilt_scaled_odometry). [The tilt-scaled odometry example](the-example.md) shows which file does what.
 
 ## Read these first
 
 | Source | Read it for |
 | --- | --- |
-| WPILib [Pose Estimators](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html) | How `SwerveDrivePoseEstimator` integrates wheel deltas and rejects or weights vision measurements. |
-| WPILib [Rotation3d & 3D Geometry](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html) | How roll and pitch compose into total 3D tilt away from vertical (`acos(cos(roll) · cos(pitch))`). |
-| [Spectrum 3847 (`2026-FM-SystemCore`)](https://github.com/Spectrum3847/2026-FM-SystemCore) | Production FRC tilt-state gating (`TiltState`) for suppressing vision and shots while crossing field bumps. |
+| WPILib [Pose Estimators](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html) | How `SwerveDrivePoseEstimator` adds up wheel distances, and how it blends in vision measurements. |
+| WPILib [Translation, Rotation, and Pose](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html) | The `Rotation3d` class the gyro's attitude comes in: roll, pitch and yaw. |
+| [Spectrum 3847's `TiltState`](https://github.com/Spectrum3847/2026-FM-SystemCore/blob/main/src/main/java/frc/robot/subsystems/swerve/TiltState.java) | A 2026 robot that tracks when it is crossing a field bump, to hold off vision and shots until it is level again. |
 
-## Choosing `COSINE_PROJECTION` vs. `LINEAR_TRUST_RAMP`
+## How tilted is the robot?
 
-Both modes compute the exact 3D tilt angle `α = acos(cos(roll) · cos(pitch))` from the gyro's `Rotation3d`, but they answer two different physical situations:
+The gyro reports roll (tipping sideways) and pitch (tipping nose up or down). The example combines them into one angle, how far the robot leans away from flat in any direction:
 
-1. **`COSINE_PROJECTION` (`scale = cos(α)`, recommended default on smooth ramps):** On a rigid slope where all four wheels stay planted, the true horizontal field distance covered is `Δs_flat = Δs_wheel × cos(α)` (`0.985` at `10°`, `0.966` at `15°`). This preserves real travel so odometry does not fall behind while climbing a ramp.
-2. **`LINEAR_TRUST_RAMP` (conservative trust heuristic for abrupt bumps):** On sharp field bumps where wheels momentarily bounce or unweight and spin in mid-air, a linear ramp from `1.0` at `fullTrustTilt` (e.g., `2°`) down to `0.0` at `zeroTrustTilt` (e.g., `25°`) aggressively damps wheel deltas (`0.65` at `10°`, `0.43` at `15°`) so airborne wheel spin does not corrupt the pose before vision recovers.
+```
+tilt = acos(cos(roll) × cos(pitch))
+```
 
-![Tilt-scaled odometry modes and vision tilt gate](../../.gitbook/assets/tilt-scaled-odometry-modes.png)
+With no roll, that is just the pitch. Both ways of shrinking the wheel distances start from this angle.
 
-*Left: `COSINE_PROJECTION` preserves true flat travel on ramps (`0.985` at `10°`), whereas `LINEAR_TRUST_RAMP` aggressively damps airborne wheel spin (`0.65` at `10°`). Right: vision measurements are gated whenever 3D tilt exceeds `10°`.*
+## Choosing `COSINE_PROJECTION` or `LINEAR_TRUST_RAMP`
+
+Each loop, the example multiplies how far each wheel moved since the last loop by a scale between 0 and 1. The two modes pick that scale differently:
+
+* **`COSINE_PROJECTION`** uses `cos(tilt)`: 0.985 at 10 degrees, 0.966 at 15 degrees. This is the geometry of a wheel rolling up a slope with all four wheels on the ground: it gives the distance the robot really covers across the field. Use it for ramps and other smooth slopes. It is the example's default.
+* **`LINEAR_TRUST_RAMP`** falls in a straight line from 1 at `FULL_TRUST_TILT` (2 degrees in the example) to 0 at `ZERO_TRUST_TILT` (25 degrees): 0.65 at 10 degrees, 0.43 at 15 degrees. It is not geometry. It assumes that a robot tilted that far over a sharp bump probably has a wheel in the air, and trusts the wheels less the more it tilts, so the pose does not drift before a camera corrects it.
+
+`cos(tilt)` is exact when the robot drives straight up or down a slope. Driving across a slope, sideways to the way it falls, the wheels lose no distance, but the robot is still tilted, so the scale still shrinks them. For short ramps and bumps the error is small.
+
+![Left graph: wheel distance scale against tilt angle from 0 to 30 degrees. The green cos(tilt) line stays above 0.86 the whole way, while the dashed blue linear trust ramp falls from 1 at 2 degrees to 0 at 25 degrees. Right graph: tilt over three seconds while crossing a bump, rising to about 16 degrees, with the time spent above the 10 degree line shaded where vision is ignored.](../../.gitbook/assets/tilt-scaled-odometry-modes.png)
+
+## Ignoring the camera while tilted
+
+A camera that finds an AprilTag works out where the robot is on a flat field. Tilted, the camera points somewhere it does not expect, and the position it reports can jump by a long way. The example checks the tilt before it passes a vision measurement on, and drops it when the robot leans more than `MAX_VISION_TILT`, 10 degrees.
 
 {% hint style="info" %}
-**Timestamp note for vision gating:** Checking `shouldAcceptVision(drive.getGyroRotation3d())` compares the robot's *current* tilt rather than historical tilt at the vision frame's capture timestamp. For most cameras (~20–40 ms latency) this is sufficient; if your vision pipeline has high latency, buffer `(timestamp, Rotation3d)` samples in a WPILib `TimeInterpolatableBuffer`.
+The check uses the robot's tilt now, not when the camera took the picture. Most cameras report 20 to 40 ms late, which is close enough. If yours is much slower, keep a short history of the gyro's `Rotation3d` in a WPILib `TimeInterpolatableBuffer`, and check the tilt at the picture's timestamp.
 {% endhint %}
 
-## How the sources' ideas apply to YAMS
+## How the ideas apply to YAMS
+
+The example adds a second pose estimate beside the one YAMS keeps, so it needs no changes to YAMS. It reads everything it needs from the drive:
 
 | Concept | Read about it in | In YAMS |
 | --- | --- | --- |
-| 3D robot roll and pitch | [Rotation3d & 3D Geometry](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html) | `drive.getGyroRotation3d()` on [Swerve Drive](../../understanding/swerve-drive/) |
-| Cumulative wheel positions for odometry | [Pose Estimators](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html) | `drive.getModulePositions()` (`SwerveModulePosition[]`) |
-| Field-relative odometry heading | [Swerve Drive](../../understanding/swerve-drive/) | `drive.getRotation()` (`Rotation2d`) |
-| Tilt-scaled pose estimation without modifying YAMS | [The tilt-scaled odometry example](the-example.md) | Standalone `TiltOdometryScaler` + `SwerveDrivePoseEstimator` |
+| The robot's roll and pitch | [Translation, Rotation, and Pose](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html) | `drive.getGyroRotation3d()` on the [Swerve Drive](../../understanding/swerve-drive/), the gyro's full attitude. In simulation it has no tilt. |
+| How far each wheel has rolled | [Pose Estimators](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html) | `drive.getModulePositions()` |
+| The robot's heading | [Swerve Drive](../../understanding/swerve-drive/) | `drive.getRotation()`, the heading of YAMS's own pose estimate |
+| A pose estimate from the scaled wheel distances | [The tilt-scaled odometry example](the-example.md) | The example's `TiltOdometryScaler` and its own `SwerveDrivePoseEstimator` |
 
 ## Tuning the YAMS side
 
-| Their advice | Setting in the example |
+| The advice | The setting in the example |
 | --- | --- |
-| Use geometric projection on steady ramps so pose does not lag | `ScalingMode.COSINE_PROJECTION` in `Constants.TiltConstants` |
-| Switch to aggressive damping if wheels frequently go airborne on bumps | `ScalingMode.LINEAR_TRUST_RAMP` with `FULL_TRUST_TILT = Degrees.of(2)` and `ZERO_TRUST_TILT = Degrees.of(25)` |
-| Reject tilted 2D vision poses before they pull your estimator off-field | `MAX_VISION_TILT = Degrees.of(10)` passed to `scaler.shouldAcceptVision(attitude)` |
-| Re-sync raw wheel baselines whenever odometry is reset | Call `scaler.reset(drive.getModulePositions())` inside your `resetOdometry(Pose2d)` helper |
+| Use the geometry on ramps, so the pose does not fall behind | `SCALING_MODE = ScalingMode.COSINE_PROJECTION` in `Constants.TiltConstants` |
+| Trust the wheels less if they often leave the ground on bumps | `SCALING_MODE = ScalingMode.LINEAR_TRUST_RAMP`, with `FULL_TRUST_TILT = Degrees.of(2.0)` and `ZERO_TRUST_TILT = Degrees.of(25.0)` |
+| Drop camera poses while tilted, before they pull the estimate off | `MAX_VISION_TILT = Degrees.of(10.0)`, which `shouldAcceptVision(attitude)` checks |
+| Start the wheel distances over whenever the pose is reset | `resetOdometry(Pose2d)` in the drive subsystem calls `tiltScaler.reset(drive.getModulePositions())` |
 
 ## WPILib building blocks
 
 | Page | Why it matters here |
 | --- | --- |
-| [Rotation3d & Pose](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html) | Extracting roll (`getX()`) and pitch (`getY()`) in radians. |
-| [Pose Estimators](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html) | Feeding scaled `SwerveModulePosition[]` and tilt-gated vision updates into `SwerveDrivePoseEstimator`. |
+| [Translation, Rotation, and Pose](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html) | `Rotation3d`'s `getX()` is the roll and `getY()` the pitch, both in radians. |
+| [Pose Estimators](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html) | Giving `SwerveDrivePoseEstimator` the scaled wheel positions, and vision measurements only while level. |
