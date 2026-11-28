@@ -181,7 +181,10 @@ public class SwerveSubsystem extends SubsystemBase {
     drive.updateTelemetry();
     collisionMonitor.update(
         Seconds.of(Timer.getTimestamp()),
-        drive.getGyroRotation3d(),
+        // The Pigeon 2's own attitude, in the same axes as its accelerations. drive.getGyroRotation3d()
+        // is turned into the robot's axes when the gyro is mounted on its side (GyroAxis ROLL or PITCH),
+        // which would subtract gravity along the wrong axes.
+        gyro.getRotation3d(),
         Gs.of(gyro.getAccelerationX().getValueAsDouble()),
         Gs.of(gyro.getAccelerationY().getValueAsDouble()),
         Gs.of(gyro.getAccelerationZ().getValueAsDouble()));

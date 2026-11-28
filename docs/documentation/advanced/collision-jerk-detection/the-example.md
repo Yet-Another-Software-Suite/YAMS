@@ -83,7 +83,8 @@ public void periodic() {
   drive.updateTelemetry();
   collisionMonitor.update(
       Seconds.of(Timer.getTimestamp()),
-      drive.getGyroRotation3d(),
+      // The Pigeon 2's own attitude, in the same axes as its accelerations.
+      gyro.getRotation3d(),
       Gs.of(gyro.getAccelerationX().getValueAsDouble()),
       Gs.of(gyro.getAccelerationY().getValueAsDouble()),
       Gs.of(gyro.getAccelerationZ().getValueAsDouble()));
@@ -106,7 +107,8 @@ public void periodic() {
   drive.updateTelemetry();
   collisionMonitor.update(
       Seconds.of(Timer.getTimestamp()),
-      drive.getGyroRotation3d(),
+      // The Pigeon 2's own attitude, in the same axes as its accelerations.
+      gyro.getRotation3d(),
       Gs.of(gyro.getAccelerationX().getValueAsDouble()),
       Gs.of(gyro.getAccelerationY().getValueAsDouble()),
       Gs.of(gyro.getAccelerationZ().getValueAsDouble()));
@@ -164,7 +166,7 @@ Drive slowly into a padded wall, then a little faster. If a hit is not counted, 
 ## If it does not work
 
 * **`LinearAccelGs` reads about 2 g with the robot still on flat ground.** Your IMU reports gravity as -1 g on Z instead of +1 g, so subtracting +1 g doubles it. Negate the Z reading before passing it to `update(...)`.
-* **`LinearAccelGs` is not near 0 when the gyro is mounted on its side.** If the drive uses a `GyroAxis` other than `YAW` (see [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)), `drive.getGyroRotation3d()` is in the robot's axes, but the Pigeon 2's accelerations are still in the gyro's own axes. Pass `gyro.getRotation3d()` to `update(...)` instead, so both are in the gyro's axes.
+* **`LinearAccelGs` is not near 0 after you swap in your own gyro.** Pass `update(...)` the attitude and the accelerations from the same IMU, in the same axes. The example passes `gyro.getRotation3d()`, not `drive.getGyroRotation3d()`: with the gyro mounted on its side (a `GyroAxis` other than `YAW`, see [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)), the drive's attitude is turned into the robot's axes while the accelerations stay in the gyro's, and gravity would be subtracted along the wrong axes.
 * **Driving over a bump or a field element counts as a hit.** Going over a bump is a real up and down jerk. If you only want hits from walls and robots, compute the jerk from only the X and Y parts of the linear acceleration in `update(...)`.
 * **The count never goes up in simulation.** That is expected: the simulated gyro does not feel the robot's acceleration. See [Run it first](#run-it-first).
 * **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).
