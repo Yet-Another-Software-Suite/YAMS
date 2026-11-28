@@ -14,7 +14,7 @@ The [`swerve_skid_detection` example](https://github.com/Yet-Another-Software-Su
 **It builds on:** the [Swerve Drive](../../tutorials/swerve-drive/) tutorial, whose `SwerveDrive` setup and `SwerveInputStream` it reuses unchanged.
 
 {% hint style="info" %}
-The example only uses public `SwerveDrive` getters (`getModuleStates()`, `getModulePositions()`, `getRotation()`), so YAMS itself does not change. The threshold and deadband are starting points, and the robot has only run in simulation. The C++ port of YAMS has the same getters (`GetModuleStates()`, `GetModulePositions()`, `GetRotation()`), so the C++ tab below shows the same detector in C++. There is no C++ example robot.
+The example only uses public `SwerveDrive` getters (`getModuleStates()`, `getModulePositions()`, `getGyroRotation3d()`), so YAMS itself does not change. The threshold and deadband are starting points, and the robot has only run in simulation. The C++ port of YAMS has the same getters (`GetModuleStates()`, `GetModulePositions()`, `GetGyroRotation3d()`), so the C++ tab below shows the same detector in C++. There is no C++ example robot.
 {% endhint %}
 
 ## Run it first
@@ -42,6 +42,7 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `m
 | The gyro's turn rate | [Why the gyro's turn rate and the slowest wheel matter](./#why-the-gyros-turn-rate-and-the-slowest-wheel-matter) | `getGyroYawRate()` in `SwerveSubsystem` |
 | The slowest-wheel deadband | [Why the gyro's turn rate and the slowest wheel matter](./#why-the-gyros-turn-rate-and-the-slowest-wheel-matter) | The `minSpeed < minTranslationalSpeedMps` check in `SkidDetector.detect(...)` |
 | Which wheels are slipping, so the gripping ones keep counting | [Tuning the YAMS side](./#tuning-the-yams-side) | The `medianSpeed` comparison in `detect(...)`, returned as `slippingModules()` in `SkidDetector.Result` |
+| Giving a slipping wheel the gripping wheels' travel | [How the sources' ideas apply to YAMS](./#how-the-sources-ideas-apply-to-yams) | `SkidDetector.correctSlippingDeltas(...)` |
 | The skid-filtered pose estimate | [How the sources' ideas apply to YAMS](./#how-the-sources-ideas-apply-to-yams) | `updateFilteredOdometry()` in `SwerveSubsystem`, read back with `getFilteredPose()` |
 | The numbers | [Tuning the YAMS side](./#tuning-the-yams-side) | `MODULE_LOCATIONS`, `SKID_RATIO_THRESHOLD` and `MIN_MODULE_TRANSLATIONAL_SPEED` in `Constants.SkidConstants` |
 
@@ -49,7 +50,7 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `m
 
 `detect(...)` works out each wheel's translational speed, skips the check while the slowest wheel is under the deadband, and then decides which wheels slip. A wheel slips when its speed is more than the threshold away from the median wheel speed. When two wheels slip together (both left wheels, say), the median lands between the two pairs and no wheel is far enough from it, so it flags the wheels that are more than the threshold faster than the slowest one instead.
 
-`updateFilteredOdometry()` runs every loop from `periodic()`. It calls `detect(...)`, then adds each wheel's new distance to the filtered estimate only if that wheel is not slipping.
+`updateFilteredOdometry()` runs every loop from `periodic()`. It calls `detect(...)`, then `correctSlippingDeltas(...)`, which replaces each slipping wheel's new distance with the distance the gripping wheels say it rolled. It averages the gripping wheels' travel, after taking out the turn the gyro measured, then works out how far the slipping wheel moved along the way it points. Just skipping a slipping wheel would not work: the pose estimator would read it as stopped, and count about a quarter less travel with four wheels. The filtered estimator gets the gyro's own angle, `drive.getGyroRotation3d().toRotation2d()`, because `drive.getRotation()` is YAMS's estimated heading, which vision and `zeroGyro()` change.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -130,21 +131,84 @@ public Result detect(SwerveModuleVelocity[] moduleStates, AngularVelocity gyroYa
 ```
 {% endcode %}
 
+{% code title="SkidDetector.java (correctSlippingDeltas method)" %}
+```java
+public double[] correctSlippingDeltas(
+    double[] deltasMeters,
+    Rotation2d[] moduleAngles,
+    double headingChangeRadians,
+    Result result) {
+  Objects.requireNonNull(deltasMeters, "deltasMeters");
+  Objects.requireNonNull(moduleAngles, "moduleAngles");
+  Objects.requireNonNull(result, "result");
+  int n = moduleLocations.length;
+  if (deltasMeters.length != n || moduleAngles.length != n) {
+    throw new IllegalArgumentException("Expected " + n + " module deltas and angles.");
+  }
+  double[] corrected = deltasMeters.clone();
+  if (result.slippingModuleCount() == 0 || !Double.isFinite(headingChangeRadians)) {
+    return corrected;
+  }
+
+  // Chassis translation from the gripping modules: each one's travel minus the turn's share.
+  double translationX = 0.0;
+  double translationY = 0.0;
+  int gripping = 0;
+  for (int i = 0; i < n; i++) {
+    if (result.isModuleSlipping(i)) {
+      continue;
+    }
+    Translation2d loc = moduleLocations[i];
+    translationX += deltasMeters[i] * moduleAngles[i].getCos() + headingChangeRadians * loc.getY();
+    translationY += deltasMeters[i] * moduleAngles[i].getSin() - headingChangeRadians * loc.getX();
+    gripping++;
+  }
+  if (gripping == 0) {
+    return corrected;
+  }
+  translationX /= gripping;
+  translationY /= gripping;
+
+  // Each slipping module moved with the chassis: the translation plus the turn at its location,
+  // measured along the way the wheel points.
+  for (int i = 0; i < n; i++) {
+    if (!result.isModuleSlipping(i)) {
+      continue;
+    }
+    Translation2d loc = moduleLocations[i];
+    double moduleX = translationX - headingChangeRadians * loc.getY();
+    double moduleY = translationY + headingChangeRadians * loc.getX();
+    corrected[i] = moduleX * moduleAngles[i].getCos() + moduleY * moduleAngles[i].getSin();
+  }
+  return corrected;
+}
+```
+{% endcode %}
+
 {% code title="SwerveSubsystem.java (updateFilteredOdometry method)" %}
 ```java
 private void updateFilteredOdometry() {
   lastSkidResult = skidDetector.detect(drive.getModuleStates(), getGyroYawRate());
   SwerveModulePosition[] rawPositions = drive.getModulePositions();
+  Rotation2d gyroAngle = drive.getGyroRotation3d().toRotation2d();
+  double[] deltasMeters = new double[rawPositions.length];
+  Rotation2d[] moduleAngles = new Rotation2d[rawPositions.length];
   for (int i = 0; i < rawPositions.length; i++) {
-    double deltaMeters = rawPositions[i].distance - lastRawPositions[i].distance;
-    double nextDistance =
-        lastSkidResult.isModuleSlipping(i)
-            ? filteredPositions[i].distance
-            : filteredPositions[i].distance + deltaMeters;
-    filteredPositions[i] = new SwerveModulePosition(nextDistance, rawPositions[i].angle);
+    deltasMeters[i] = rawPositions[i].distance - lastRawPositions[i].distance;
+    moduleAngles[i] = rawPositions[i].angle;
+  }
+  // A slipping wheel gets the travel the gripping wheels say it had, rather than its own (too far)
+  // or none (which would read as stopped and undercount the robot's travel).
+  double[] correctedDeltas =
+      skidDetector.correctSlippingDeltas(
+          deltasMeters, moduleAngles, gyroAngle.minus(lastGyroAngle).getRadians(), lastSkidResult);
+  for (int i = 0; i < rawPositions.length; i++) {
+    filteredPositions[i] =
+        new SwerveModulePosition(filteredPositions[i].distance + correctedDeltas[i], rawPositions[i].angle);
     lastRawPositions[i] = new SwerveModulePosition(rawPositions[i].distance, rawPositions[i].angle);
   }
-  filteredPoseEstimator.update(drive.getRotation(), filteredPositions);
+  lastGyroAngle = gyroAngle;
+  filteredPoseEstimator.update(gyroAngle, filteredPositions);
 
   ratioPub.set(lastSkidResult.ratio());
   isSkiddingPub.set(lastSkidResult.isSkidding());
@@ -173,7 +237,7 @@ public Command driveFieldRelative(Supplier<ChassisVelocities> speedsSupplier) {
 {% endtab %}
 
 {% tab title="C++" %}
-This header is not part of the example robot: it is the same detector as `SkidDetector.java`, for a C++ robot with four modules. Pass it `drive.GetModuleStates()` and your gyro's yaw rate.
+This header is not part of the example robot: it is the `detect(...)` half of `SkidDetector.java`, for a C++ robot with four modules. Pass it `drive.GetModuleStates()` and your gyro's yaw rate. Port `correctSlippingDeltas(...)` from the Java tab the same way.
 
 {% code title="SkidDetector.hpp" %}
 ```cpp
@@ -279,7 +343,7 @@ The threshold and deadband in the example are starting points. Change these for 
 1. **Match your module locations:** set `MODULE_LOCATIONS` in `Constants.SkidConstants` to the same `Translation2d` you give each module's `SwerveModuleConfig.withLocation(...)`, in the same order (front left, front right, back left, back right).
 2. **Use your gyro's yaw rate:** in `getGyroYawRate()`, return your gyro's yaw rate (for a Pigeon 2, `gyro.getAngularVelocityZWorld().getValue()`), counterclockwise positive. Never use `kinematics.toChassisVelocities(states).omega` on the robot.
 3. **Log before you filter:** drive hard on carpet with `NT:/SkidDetection/Ratio` graphed in AdvantageScope. Set `SKID_RATIO_THRESHOLD` just above the highest ratio you see during normal hard acceleration (usually between `1.30` and `1.45`).
-4. **Reset both estimates together:** the example never resets its position. If you add a reset (at the start of auto, for example), call `drive.resetOdometry(pose)`, then copy `drive.getModulePositions()` into both `lastRawPositions` and `filteredPositions`, and call `filteredPoseEstimator.resetPosition(drive.getRotation(), filteredPositions, pose)`.
+4. **Reset both estimates together:** the example only resets the heading (`zeroHeading()`, on the zero gyro button). If you add a full reset (at the start of auto, for example), call `drive.resetOdometry(pose)`, then `filteredPoseEstimator.resetPosition(drive.getGyroRotation3d().toRotation2d(), filteredPositions, pose)`. Always pass the gyro's own angle, as `zeroHeading()` does.
 
 ## If it does not work
 

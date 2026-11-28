@@ -100,4 +100,55 @@ class SkidDetectorTest {
       assertEquals(1.0, res.ratio(), 1e-5);
     }
   }
+
+  @Test
+  void slippingWheelGetsTheGrippingWheelsTravelInsteadOfStopping() {
+    // Driving straight at 0.02 m per loop; module 0 slips and reports 0.035 m.
+    SkidDetector detector = new SkidDetector(SQUARE_06M, 1.35, MetersPerSecond.of(0.20));
+    Rotation2d[] angles = {Rotation2d.ZERO, Rotation2d.ZERO, Rotation2d.ZERO, Rotation2d.ZERO};
+    SkidDetector.Result slipping =
+        new SkidDetector.Result(1.75, true, new boolean[] {true, false, false, false}, 1);
+
+    double[] corrected =
+        detector.correctSlippingDeltas(new double[] {0.035, 0.02, 0.02, 0.02}, angles, 0.0, slipping);
+
+    assertArrayEquals(new double[] {0.02, 0.02, 0.02, 0.02}, corrected, 1e-12);
+  }
+
+  @Test
+  void correctedDeltasGiveTheRobotsTrueTravelWhileTurning() {
+    // The chassis moves (0.03, 0.01) m and turns 0.05 rad in one loop. Module 2 slips by 50%.
+    SkidDetector detector = new SkidDetector(SQUARE_06M, 1.35, MetersPerSecond.of(0.20));
+    double dx = 0.03;
+    double dy = 0.01;
+    double dTheta = 0.05;
+    Rotation2d[] angles = new Rotation2d[4];
+    double[] truth = new double[4];
+    for (int i = 0; i < 4; i++) {
+      double mx = dx - dTheta * SQUARE_06M[i].getY();
+      double my = dy + dTheta * SQUARE_06M[i].getX();
+      angles[i] = new Rotation2d(mx, my);
+      truth[i] = Math.hypot(mx, my);
+    }
+    double[] measured = truth.clone();
+    measured[2] *= 1.5;
+    SkidDetector.Result slipping =
+        new SkidDetector.Result(1.5, true, new boolean[] {false, false, true, false}, 1);
+
+    double[] corrected = detector.correctSlippingDeltas(measured, angles, dTheta, slipping);
+
+    assertArrayEquals(truth, corrected, 1e-12);
+  }
+
+  @Test
+  void deltasAreUnchangedWithoutSlipOrWhenEveryModuleSlips() {
+    SkidDetector detector = new SkidDetector(SQUARE_06M, 1.35, MetersPerSecond.of(0.20));
+    Rotation2d[] angles = {Rotation2d.ZERO, Rotation2d.ZERO, Rotation2d.ZERO, Rotation2d.ZERO};
+    double[] deltas = {0.03, 0.02, 0.02, 0.01};
+
+    assertArrayEquals(
+        deltas, detector.correctSlippingDeltas(deltas, angles, 0.0, SkidDetector.Result.noSkid(4)));
+    SkidDetector.Result all = new SkidDetector.Result(3.0, true, new boolean[] {true, true, true, true}, 4);
+    assertArrayEquals(deltas, detector.correctSlippingDeltas(deltas, angles, 0.0, all));
+  }
 }

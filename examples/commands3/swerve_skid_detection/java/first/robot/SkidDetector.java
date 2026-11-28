@@ -8,6 +8,7 @@ import static org.wpilib.units.Units.RadiansPerSecond;
 
 import java.util.Arrays;
 import java.util.Objects;
+import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.kinematics.SwerveModuleVelocity;
 import org.wpilib.units.measure.AngularVelocity;
@@ -18,8 +19,9 @@ import org.wpilib.units.measure.LinearVelocity;
  *
  * <p>Subtracts pure rigid-body rotation ({@code omega x r_i}) from each module's measured velocity
  * vector using the gyro's true yaw rate rather than wheel-fitted kinematics, applies a
- * slowest-module deadband to reject low-speed encoder noise, and flags only the slipping module(s)
- * so gripping wheels can keep advancing odometry.
+ * slowest-module deadband to reject low-speed encoder noise, and flags only the slipping module(s).
+ * {@link #correctSlippingDeltas} then replaces each slipping module's travel with what the gripping
+ * modules say it should have been, so odometry keeps advancing at the right speed.
  */
 public final class SkidDetector {
   private static final double MIN_DIVISOR_MPS = 1e-6;
@@ -153,6 +155,74 @@ public final class SkidDetector {
     }
 
     return new Result(ratio, isSkidding, slipping, slippingCount);
+  }
+
+  /**
+   * Replaces each slipping module's distance change with the distance the gripping modules say it
+   * travelled.
+   *
+   * <p>Freezing a slipping wheel is not enough: the pose estimator would read it as stopped and
+   * undercount the robot's travel (by about a quarter with four modules). Instead, this averages the
+   * gripping modules' travel, after removing the turn the gyro measured, into one chassis
+   * translation, then works out how far each slipping module rolled along its own angle. If every
+   * module is slipping, nothing can be trusted more than anything else, so the deltas are returned
+   * unchanged.
+   *
+   * @param deltasMeters Each module's distance change since the last loop, in meters.
+   * @param moduleAngles Each module's angle.
+   * @param headingChangeRadians How far the gyro says the robot turned since the last loop (CCW
+   *     positive).
+   * @param result This loop's {@link Result} from {@link #detect}.
+   * @return The distance changes to give the pose estimator, with slipping modules replaced.
+   */
+  public double[] correctSlippingDeltas(
+      double[] deltasMeters,
+      Rotation2d[] moduleAngles,
+      double headingChangeRadians,
+      Result result) {
+    Objects.requireNonNull(deltasMeters, "deltasMeters");
+    Objects.requireNonNull(moduleAngles, "moduleAngles");
+    Objects.requireNonNull(result, "result");
+    int n = moduleLocations.length;
+    if (deltasMeters.length != n || moduleAngles.length != n) {
+      throw new IllegalArgumentException("Expected " + n + " module deltas and angles.");
+    }
+    double[] corrected = deltasMeters.clone();
+    if (result.slippingModuleCount() == 0 || !Double.isFinite(headingChangeRadians)) {
+      return corrected;
+    }
+
+    // Chassis translation from the gripping modules: each one's travel minus the turn's share.
+    double translationX = 0.0;
+    double translationY = 0.0;
+    int gripping = 0;
+    for (int i = 0; i < n; i++) {
+      if (result.isModuleSlipping(i)) {
+        continue;
+      }
+      Translation2d loc = moduleLocations[i];
+      translationX += deltasMeters[i] * moduleAngles[i].getCos() + headingChangeRadians * loc.getY();
+      translationY += deltasMeters[i] * moduleAngles[i].getSin() - headingChangeRadians * loc.getX();
+      gripping++;
+    }
+    if (gripping == 0) {
+      return corrected;
+    }
+    translationX /= gripping;
+    translationY /= gripping;
+
+    // Each slipping module moved with the chassis: the translation plus the turn at its location,
+    // measured along the way the wheel points.
+    for (int i = 0; i < n; i++) {
+      if (!result.isModuleSlipping(i)) {
+        continue;
+      }
+      Translation2d loc = moduleLocations[i];
+      double moduleX = translationX - headingChangeRadians * loc.getY();
+      double moduleY = translationY + headingChangeRadians * loc.getX();
+      corrected[i] = moduleX * moduleAngles[i].getCos() + moduleY * moduleAngles[i].getSin();
+    }
+    return corrected;
   }
 
   private static double median(double[] values) {

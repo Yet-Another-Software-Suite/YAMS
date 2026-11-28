@@ -7,7 +7,7 @@ icon: triangle-exclamation
 
 # Swerve skid detection
 
-**The idea:** notice when a swerve wheel slips on the carpet (during defense, after hitting a wall, or on a hard launch), and stop counting how far that wheel says it rolled, so the robot's idea of where it is on the field stays right.
+**The idea:** notice when a swerve wheel slips on the carpet (during defense, after hitting a wall, or on a hard launch), and count it as rolling as far as the gripping wheels say it did, so the robot's idea of where it is on the field stays right.
 
 The robot keeps track of where it is by adding up how far each wheel rolls. This is called odometry, and a pose estimator is the WPILib class that does it (and can mix in vision). A slipping wheel spins without moving the robot as far, so it pulls that estimate off until vision corrects it.
 
@@ -41,8 +41,8 @@ Two traps catch first attempts:
 | Measured speed and angle of each swerve module | [Swerve Drive Kinematics](https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/swerve-drive-kinematics.html) | `drive.getModuleStates()` (`SwerveModuleVelocity[]`) on [Swerve Drive](../../understanding/swerve-drive/) |
 | Cumulative wheel distance and angle for odometry | [Pose Estimators](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html) | `drive.getModulePositions()` (`SwerveModulePosition[]`) |
 | The robot's real turn rate `ω`, measured without the wheels | [Why the gyro's turn rate and the slowest wheel matter](#why-the-gyros-turn-rate-and-the-slowest-wheel-matter) | Your gyro's yaw rate (for example Pigeon2's `gyro.getAngularVelocityZWorld()`) |
-| Field-relative odometry heading | [Swerve Drive](../../understanding/swerve-drive/) | `drive.getRotation()` (`Rotation2d`) |
-| Leaving out only the slipping wheels, without changing YAMS | [The swerve skid detection example](the-example.md) | A separate `SkidDetector` and `SwerveDrivePoseEstimator`. The slipping wheels' distances are held still, while the gripping wheels keep adding to the estimate |
+| The gyro's own heading | [Swerve Drive](../../understanding/swerve-drive/) | `drive.getGyroRotation3d().toRotation2d()` (`Rotation2d`). Not `drive.getRotation()`: that is YAMS's estimated heading, which vision and `zeroGyro()` change |
+| Correcting only the slipping wheels, without changing YAMS | [The swerve skid detection example](the-example.md) | A separate `SkidDetector` and `SwerveDrivePoseEstimator`. Each slipping wheel is counted as rolling as far as the gripping wheels say it did. Holding its distance still would not work: the estimator would read that wheel as stopped and count about a quarter less travel with four wheels |
 
 ## Tuning the YAMS side
 
@@ -52,7 +52,7 @@ These are the settings in the example that go with each piece of advice:
 | --- | --- |
 | Start with a high threshold, so normal acceleration does not look like a skid | `SKID_RATIO_THRESHOLD = 1.35` in `Constants.SkidConstants` |
 | Do not let encoder noise at crawling speeds divide by almost zero | `MIN_MODULE_TRANSLATIONAL_SPEED = MetersPerSecond.of(0.20)` (applied to the **slowest** module) |
-| Keep odometry moving when only one wheel slips | `SkidDetector.detect(...)` returns a `Result` whose `slippingModules()` says which wheels slip, so the gripping wheels keep moving the pose estimate |
+| Keep odometry moving when only one wheel slips | `SkidDetector.detect(...)` returns a `Result` whose `slippingModules()` says which wheels slip, and `correctSlippingDeltas(...)` gives each slipping wheel the travel the gripping wheels measured |
 | Check your gyro's sign before trusting skid ratios | The yaw rate you pass to `detect(...)`: counterclockwise positive (`+Z` up), as in WPILib's [Coordinate System](https://docs.wpilib.org/en/stable/docs/software/basic-programming/coordinate-system.html) |
 
 ## WPILib building blocks

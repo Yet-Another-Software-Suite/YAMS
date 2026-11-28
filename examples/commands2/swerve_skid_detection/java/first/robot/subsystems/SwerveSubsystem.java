@@ -65,6 +65,7 @@ public class SwerveSubsystem extends SubsystemBase {
   private final SwerveDrivePoseEstimator filteredPoseEstimator;
   private SwerveModulePosition[] lastRawPositions;
   private SwerveModulePosition[] filteredPositions;
+  private Rotation2d lastGyroAngle;
   private SkidDetector.Result lastSkidResult = SkidDetector.Result.noSkid(MODULE_LOCATIONS.length);
 
   private final DoublePublisher ratioPub;
@@ -147,10 +148,13 @@ public class SwerveSubsystem extends SubsystemBase {
     SwerveModulePosition[] initialPositions = drive.getModulePositions();
     lastRawPositions = copyPositions(initialPositions);
     filteredPositions = copyPositions(initialPositions);
+    // The filtered estimator takes the gyro's own angle, not drive.getRotation(): that is YAMS's
+    // estimated heading, which vision and zeroGyro() change.
+    lastGyroAngle = drive.getGyroRotation3d().toRotation2d();
     filteredPoseEstimator =
         new SwerveDrivePoseEstimator(
             new SwerveDriveKinematics(MODULE_LOCATIONS),
-            drive.getRotation(),
+            lastGyroAngle,
             filteredPositions,
             STARTING_POSE);
 
@@ -166,7 +170,16 @@ public class SwerveSubsystem extends SubsystemBase {
   }
 
   public Command zeroGyro() {
-    return runOnce(drive::zeroGyro).withName("Zero Gyro");
+    return runOnce(this::zeroHeading).withName("Zero Gyro");
+  }
+
+  /** Points field relative forward the way the robot faces, in both YAMS's pose and the filtered one. */
+  private void zeroHeading() {
+    drive.zeroGyro();
+    filteredPoseEstimator.resetPosition(
+        drive.getGyroRotation3d().toRotation2d(),
+        filteredPositions,
+        new Pose2d(getFilteredPose().getTranslation(), Rotation2d.ZERO));
   }
 
   public SwerveInputStream getChassisSpeedsSupplier(
@@ -203,16 +216,25 @@ public class SwerveSubsystem extends SubsystemBase {
   private void updateFilteredOdometry() {
     lastSkidResult = skidDetector.detect(drive.getModuleStates(), getGyroYawRate());
     SwerveModulePosition[] rawPositions = drive.getModulePositions();
+    Rotation2d gyroAngle = drive.getGyroRotation3d().toRotation2d();
+    double[] deltasMeters = new double[rawPositions.length];
+    Rotation2d[] moduleAngles = new Rotation2d[rawPositions.length];
     for (int i = 0; i < rawPositions.length; i++) {
-      double deltaMeters = rawPositions[i].distance - lastRawPositions[i].distance;
-      double nextDistance =
-          lastSkidResult.isModuleSlipping(i)
-              ? filteredPositions[i].distance
-              : filteredPositions[i].distance + deltaMeters;
-      filteredPositions[i] = new SwerveModulePosition(nextDistance, rawPositions[i].angle);
+      deltasMeters[i] = rawPositions[i].distance - lastRawPositions[i].distance;
+      moduleAngles[i] = rawPositions[i].angle;
+    }
+    // A slipping wheel gets the travel the gripping wheels say it had, rather than its own (too far)
+    // or none (which would read as stopped and undercount the robot's travel).
+    double[] correctedDeltas =
+        skidDetector.correctSlippingDeltas(
+            deltasMeters, moduleAngles, gyroAngle.minus(lastGyroAngle).getRadians(), lastSkidResult);
+    for (int i = 0; i < rawPositions.length; i++) {
+      filteredPositions[i] =
+          new SwerveModulePosition(filteredPositions[i].distance + correctedDeltas[i], rawPositions[i].angle);
       lastRawPositions[i] = new SwerveModulePosition(rawPositions[i].distance, rawPositions[i].angle);
     }
-    filteredPoseEstimator.update(drive.getRotation(), filteredPositions);
+    lastGyroAngle = gyroAngle;
+    filteredPoseEstimator.update(gyroAngle, filteredPositions);
 
     ratioPub.set(lastSkidResult.ratio());
     isSkiddingPub.set(lastSkidResult.isSkidding());
