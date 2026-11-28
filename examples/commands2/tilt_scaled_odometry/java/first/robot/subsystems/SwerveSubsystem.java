@@ -143,7 +143,9 @@ public class SwerveSubsystem extends SubsystemBase {
     tiltPoseEstimator =
         new SwerveDrivePoseEstimator(
             new SwerveDriveKinematics(MODULE_LOCATIONS),
-            drive.getRotation(),
+            // The gyro's own angle, not drive.getRotation(): that is YAMS's estimated heading,
+            // which vision and zeroGyro() change.
+            drive.getGyroRotation3d().toRotation2d(),
             initPos,
             STARTING_POSE);
 
@@ -159,7 +161,18 @@ public class SwerveSubsystem extends SubsystemBase {
   }
 
   public Command zeroGyro() {
-    return runOnce(drive::zeroGyro).withName("Zero Gyro");
+    return runOnce(this::zeroHeading).withName("Zero Gyro");
+  }
+
+  /** Points field relative forward the way the robot faces, in both YAMS's pose and the tilt-scaled one. */
+  private void zeroHeading() {
+    drive.zeroGyro();
+    SwerveModulePosition[] positions = drive.getModulePositions();
+    tiltScaler.reset(positions);
+    tiltPoseEstimator.resetPosition(
+        drive.getGyroRotation3d().toRotation2d(),
+        positions,
+        new Pose2d(getTiltScaledPose().getTranslation(), Rotation2d.ZERO));
   }
 
   public SwerveInputStream getChassisSpeedsSupplier(
@@ -179,7 +192,7 @@ public class SwerveSubsystem extends SubsystemBase {
     drive.resetOdometry(pose);
     SwerveModulePosition[] positions = drive.getModulePositions();
     tiltScaler.reset(positions);
-    tiltPoseEstimator.resetPosition(drive.getRotation(), positions, pose);
+    tiltPoseEstimator.resetPosition(drive.getGyroRotation3d().toRotation2d(), positions, pose);
   }
 
   /** Fuses a 2D vision measurement only when current chassis 3D tilt is within {@code MAX_VISION_TILT}. */
@@ -202,7 +215,7 @@ public class SwerveSubsystem extends SubsystemBase {
   private void updateTiltOdometry() {
     Rotation3d attitude = drive.getGyroRotation3d();
     SwerveModulePosition[] scaled = tiltScaler.scalePositions(attitude, drive.getModulePositions());
-    tiltPoseEstimator.update(drive.getRotation(), scaled);
+    tiltPoseEstimator.update(attitude.toRotation2d(), scaled);
 
     tiltDegPub.set(TiltOdometryScaler.computeTiltAngle(attitude).in(Degrees));
     scalePub.set(tiltScaler.getLastScale());

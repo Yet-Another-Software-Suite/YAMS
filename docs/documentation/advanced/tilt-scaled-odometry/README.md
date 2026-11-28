@@ -59,7 +59,7 @@ The example adds a second pose estimate beside the one YAMS keeps, so it needs n
 | --- | --- | --- |
 | The robot's roll and pitch | [Translation, Rotation, and Pose](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html) | `drive.getGyroRotation3d()` on the [Swerve Drive](../../understanding/swerve-drive/), the gyro's full attitude. In simulation it has no tilt. |
 | How far each wheel has rolled | [Pose Estimators](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html) | `drive.getModulePositions()` |
-| The robot's heading | [Swerve Drive](../../understanding/swerve-drive/) | `drive.getRotation()`, the heading of YAMS's own pose estimate |
+| The robot's heading | [Swerve Drive](../../understanding/swerve-drive/) | `drive.getGyroRotation3d().toRotation2d()`, the gyro's own heading. Not `drive.getRotation()`: that is YAMS's estimated heading, which vision and `zeroGyro()` change |
 | A pose estimate from the scaled wheel distances | [The tilt-scaled odometry example](the-example.md) | The example's `TiltOdometryScaler` and its own `SwerveDrivePoseEstimator` |
 
 ## Tuning the YAMS side
