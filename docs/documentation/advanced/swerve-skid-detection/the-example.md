@@ -1,91 +1,121 @@
 ---
 description: >-
-  The swerve_skid_detection example robot in the YAMS repository: how
-  SkidDetector and a standalone SwerveDrivePoseEstimator work in Java
-  (Commands v2 and v3) and C++.
+  The swerve_skid_detection example robot in the YAMS repository: which file
+  does each part of the idea, how to run it, and how to make it yours.
 icon: code
 ---
 
 # The swerve skid detection example
 
-The [`swerve_skid_detection` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/swerve_skid_detection) in the YAMS repository wraps the standard YAMS swerve drive with a standalone `SkidDetector` and a skid-filtered `SwerveDrivePoseEstimator`. During normal driving, all four modules integrate into the pose estimate. When one or more wheels slip (ratio above `1.35`), only the slipping wheels' distance deltas are frozen while the gripping wheels keep advancing the pose. It comes in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/swerve_skid_detection), and the C++ equivalent is shown in the tabs below.
+The [`swerve_skid_detection` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/swerve_skid_detection) in the YAMS repository is a swerve robot that keeps a second, skid-filtered estimate of where it is on the field. A `SkidDetector` checks the wheels every loop, and a separate `SwerveDrivePoseEstimator` adds up how far each wheel rolled. While all four wheels grip, every wheel counts. When the skid ratio goes above `1.35`, the slipping wheels' distances are held still, and the gripping wheels keep moving the estimate. It comes in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/swerve_skid_detection).
 
-[Swerve skid detection](./) explains the math and why gyro `ω` is required. This page connects the math to each file and shows how to run and tune it.
+[Swerve skid detection](./) is the reference for the ideas, and explains why the gyro's turn rate is needed. This page connects them to the code: what each file does, and where each idea lives in it.
 
 **It builds on:** the [Swerve Drive](../../tutorials/swerve-drive/) tutorial, whose `SwerveDrive` setup and `SwerveInputStream` it reuses unchanged.
 
 {% hint style="info" %}
-The example runs purely on top of YAMS's public `SwerveDrive` getters (`getModuleStates()`, `getModulePositions()`, `getRotation()`), so no changes to core YAMS are required. The C++ port of YAMS exposes the same getters (`GetModuleStates()`, `GetModulePositions()`, `GetRotation()`), so the C++ tab below uses the exact same algorithm.
+The example only uses public `SwerveDrive` getters (`getModuleStates()`, `getModulePositions()`, `getRotation()`), so YAMS itself does not change. The threshold and deadband are starting points, and the robot has only run in simulation. The C++ port of YAMS has the same getters (`GetModuleStates()`, `GetModulePositions()`, `GetRotation()`), so the C++ tab below shows the same detector in C++. There is no C++ example robot.
 {% endhint %}
 
 ## Run it first
 
-1. In the YAMS repository, generate the project from `examples`: `make swerve_skid_detection` for Commands v2, or `make commands3-swerve_skid_detection` for Commands v3.
-2. Open `examples/generated/swerve_skid_detection` (or `commands3-swerve_skid_detection`) in VS Code and run **WPILib: Simulate Robot Code**.
-3. Connect a controller, enable teleop (in Commands v3, pick **Swerve Skid Teleop**), and drive with the left and right sticks.
+1. In the YAMS repository, generate the project from `examples`: `make swerve_skid_detection` for Commands v2, or `make commands3-swerve_skid_detection` for Commands v3. The [examples README](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples#readme) explains what that does.
+2. Open the generated folder, `examples/generated/swerve_skid_detection` (or `commands3-swerve_skid_detection`), in VS Code, and run **WPILib: Simulate Robot Code**.
+3. Connect a controller and enable teleop (for Commands v3, pick **Swerve Skid Teleop**). Drive with the left stick and turn with the right stick.
 4. Open AdvantageScope and graph:
-   * `NT:/SkidDetection/Ratio` — translational speed ratio across the four modules (`1.0` when gripping cleanly).
-   * `NT:/SkidDetection/IsSkidding` — `true` whenever `Ratio > 1.35` and the slowest module is above `0.20 m/s`.
-   * `NT:/SkidDetection/SlippingModuleCount` — how many modules are currently excluded from odometry.
-   * `NT:/Mechanisms/swerve/field` — compare the robot pose with `Filtered Pose`.
+   * `NT:/SkidDetection/Ratio`: the skid ratio, the fastest wheel's translational speed divided by the slowest's. It reads `1.0` while the wheels grip, and also whenever the slowest wheel is under `0.20 m/s`, because the check is skipped then.
+   * `NT:/SkidDetection/IsSkidding`: `true` while the ratio is above `1.35`.
+   * `NT:/SkidDetection/SlippingModuleCount`: how many wheels are being left out of the filtered estimate.
+5. Add `NT:/Mechanisms/swerve/field` to a 2D field. It shows the robot and the `Filtered Pose`.
+
+**What you should see:** simulated wheels never slip, so `Ratio` stays at about `1.0`, `IsSkidding` stays `false`, `SlippingModuleCount` stays at `0`, and `Filtered Pose` sits on top of the robot as it drives. The simulation shows the wiring works, not that a skid is caught. To see a skid, try it on the robot: drive slowly into a wall, or have someone push the robot sideways while it drives, and watch `Ratio` jump above `1.35`.
+
+In simulation, the example uses the drive's own turn rate (`drive.getFieldRelativeSpeed().omega`) in place of the gyro's, because the simulated Pigeon 2 does not report one. That is the wheel-fit turn rate the reference page warns about, and it is only safe because simulated wheels cannot slip. On the robot, `getGyroYawRate()` reads the Pigeon 2.
 
 ## Where each idea is in the code
 
-The file names below are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `mechanisms/SwerveMechanism`, and bindings live in `opmodes/teleop/SwerveSkidTeleop`.
+The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `mechanisms/SwerveMechanism`, `Robot.robotPeriodic()` calls its `periodic()`, and the bindings in `RobotContainer` are in `opmodes/teleop/SwerveSkidTeleop`. `SkidDetector` is the same file in both.
 
 | Idea | Read about it in | In the example |
 | --- | --- | --- |
-| Gyro-referenced translational velocity per module | [Why gyro ω matters](./#why-gyro-ω-and-a-slowest-module-deadband-matter) | `SkidDetector.detect(SwerveModuleVelocity[], AngularVelocity)` |
-| Slowest-module low-speed deadband | [Why gyro ω matters](./#why-gyro-ω-and-a-slowest-module-deadband-matter) | `minSpeed < minTranslationalSpeedMps` guard in `SkidDetector.detect(...)` |
-| Per-wheel slip mask (keep gripping wheels moving) | [Tuning the YAMS side](./#tuning-the-yams-side) | `medianSpeed` comparison and `slippingModules[]` in `SkidDetector.Result` |
-| Standalone skid-filtered pose estimator | [How the sources' ideas apply to YAMS](./#how-the-sources-ideas-apply-to-yams) | `updateFilteredOdometry()` in `SwerveSubsystem` / `SwerveMechanism` |
+| Translational speed of each wheel, using the gyro's turn rate | [Why the gyro's turn rate and the slowest wheel matter](./#why-the-gyros-turn-rate-and-the-slowest-wheel-matter) | `SkidDetector.detect(SwerveModuleVelocity[], AngularVelocity)` |
+| The gyro's turn rate | [Why the gyro's turn rate and the slowest wheel matter](./#why-the-gyros-turn-rate-and-the-slowest-wheel-matter) | `getGyroYawRate()` in `SwerveSubsystem` |
+| The slowest-wheel deadband | [Why the gyro's turn rate and the slowest wheel matter](./#why-the-gyros-turn-rate-and-the-slowest-wheel-matter) | The `minSpeed < minTranslationalSpeedMps` check in `SkidDetector.detect(...)` |
+| Which wheels are slipping, so the gripping ones keep counting | [Tuning the YAMS side](./#tuning-the-yams-side) | The `medianSpeed` comparison in `detect(...)`, returned as `slippingModules()` in `SkidDetector.Result` |
+| The skid-filtered pose estimate | [How the sources' ideas apply to YAMS](./#how-the-sources-ideas-apply-to-yams) | `updateFilteredOdometry()` in `SwerveSubsystem`, read back with `getFilteredPose()` |
+| The numbers | [Tuning the YAMS side](./#tuning-the-yams-side) | `MODULE_LOCATIONS`, `SKID_RATIO_THRESHOLD` and `MIN_MODULE_TRANSLATIONAL_SPEED` in `Constants.SkidConstants` |
 
-## Detecting skids with gyro ω
+## Detecting skids with the gyro's turn rate
+
+`detect(...)` works out each wheel's translational speed, skips the check while the slowest wheel is under the deadband, and then decides which wheels slip. A wheel slips when its speed is more than the threshold away from the median wheel speed. When two wheels slip together (both left wheels, say), the median lands between the two pairs and no wheel is far enough from it, so it flags the wheels that are more than the threshold faster than the slowest one instead.
+
+`updateFilteredOdometry()` runs every loop from `periodic()`. It calls `detect(...)`, then adds each wheel's new distance to the filtered estimate only if that wheel is not slipping.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
-{% code title="SkidDetector.java (core detect method)" %}
+{% code title="SkidDetector.java (detect method)" %}
 ```java
 public Result detect(SwerveModuleVelocity[] moduleStates, AngularVelocity gyroYawRate) {
+  Objects.requireNonNull(moduleStates, "moduleStates");
+  Objects.requireNonNull(gyroYawRate, "gyroYawRate");
+  if (moduleStates.length != moduleLocations.length) {
+    throw new IllegalArgumentException(
+        "Expected " + moduleLocations.length + " module states, got " + moduleStates.length);
+  }
+
   double omegaRadPerSec = gyroYawRate.in(RadiansPerSecond);
+  if (!Double.isFinite(omegaRadPerSec)) {
+    return Result.noSkid(moduleLocations.length);
+  }
+
   double[] transSpeeds = new double[moduleLocations.length];
   double minSpeed = Double.POSITIVE_INFINITY;
   double maxSpeed = 0.0;
 
   for (int i = 0; i < moduleLocations.length; i++) {
+    double speedMps = moduleStates[i].velocity;
     double angleRad = moduleStates[i].angle.getRadians();
-    double measVx = moduleStates[i].velocity * Math.cos(angleRad);
-    double measVy = moduleStates[i].velocity * Math.sin(angleRad);
+    if (!Double.isFinite(speedMps) || !Double.isFinite(angleRad)) {
+      return Result.noSkid(moduleLocations.length);
+    }
+    double measVx = speedMps * Math.cos(angleRad);
+    double measVy = speedMps * Math.sin(angleRad);
     Translation2d loc = moduleLocations[i];
-    // Subtract rigid-body rotational velocity: omega x r = (-omega * y, +omega * x).
+    // Subtract pure rigid-body rotation: omega x r = (-omega * y, +omega * x).
     double transVx = measVx - (-omegaRadPerSec * loc.getY());
     double transVy = measVy - (omegaRadPerSec * loc.getX());
-    transSpeeds[i] = Math.hypot(transVx, transVy);
-    minSpeed = Math.min(minSpeed, transSpeeds[i]);
-    maxSpeed = Math.max(maxSpeed, transSpeeds[i]);
+    double transSpeed = Math.hypot(transVx, transVy);
+    transSpeeds[i] = transSpeed;
+    if (transSpeed < minSpeed) {
+      minSpeed = transSpeed;
+    }
+    if (transSpeed > maxSpeed) {
+      maxSpeed = transSpeed;
+    }
   }
 
-  // Apply deadband to the SLOWEST module so low-speed encoder noise cannot spike max / min.
-  if (minSpeed < minTranslationalSpeedMps) {
+  // Apply deadband to the slowest module so low-speed encoder noise cannot spike max / min.
+  if (minSpeed < minTranslationalSpeedMps || minSpeed < MIN_DIVISOR_MPS) {
     return Result.noSkid(moduleLocations.length);
   }
 
   double ratio = maxSpeed / minSpeed;
-  boolean skidding = ratio > skidRatioThreshold;
+  boolean isSkidding = ratio > skidRatioThreshold;
   boolean[] slipping = new boolean[moduleLocations.length];
   int slippingCount = 0;
-  if (skidding) {
-    double referenceSpeed = median(transSpeeds);
+
+  if (isSkidding) {
+    double medianSpeed = median(transSpeeds);
     for (int i = 0; i < transSpeeds.length; i++) {
-      double devRatio =
-          Math.max(transSpeeds[i], referenceSpeed) / Math.max(1e-6, Math.min(transSpeeds[i], referenceSpeed));
-      if (devRatio > skidRatioThreshold) {
+      double hi = Math.max(transSpeeds[i], medianSpeed);
+      double lo = Math.max(MIN_DIVISOR_MPS, Math.min(transSpeeds[i], medianSpeed));
+      if ((hi / lo) > skidRatioThreshold) {
         slipping[i] = true;
         slippingCount++;
       }
     }
     if (slippingCount == 0) {
-      // Split 2-vs-2 slip (e.g., both left wheels): flag modules above the slowest wheel.
+      // Symmetric 2-vs-2 slip (e.g., both left wheels): flag the faster slipping pair.
       for (int i = 0; i < transSpeeds.length; i++) {
         if ((transSpeeds[i] / minSpeed) > skidRatioThreshold) {
           slipping[i] = true;
@@ -94,35 +124,69 @@ public Result detect(SwerveModuleVelocity[] moduleStates, AngularVelocity gyroYa
       }
     }
   }
-  return new Result(ratio, skidding, slipping, slippingCount);
+
+  return new Result(ratio, isSkidding, slipping, slippingCount);
+}
+```
+{% endcode %}
+
+{% code title="SwerveSubsystem.java (updateFilteredOdometry method)" %}
+```java
+private void updateFilteredOdometry() {
+  lastSkidResult = skidDetector.detect(drive.getModuleStates(), getGyroYawRate());
+  SwerveModulePosition[] rawPositions = drive.getModulePositions();
+  for (int i = 0; i < rawPositions.length; i++) {
+    double deltaMeters = rawPositions[i].distance - lastRawPositions[i].distance;
+    double nextDistance =
+        lastSkidResult.isModuleSlipping(i)
+            ? filteredPositions[i].distance
+            : filteredPositions[i].distance + deltaMeters;
+    filteredPositions[i] = new SwerveModulePosition(nextDistance, rawPositions[i].angle);
+    lastRawPositions[i] = new SwerveModulePosition(rawPositions[i].distance, rawPositions[i].angle);
+  }
+  filteredPoseEstimator.update(drive.getRotation(), filteredPositions);
+
+  ratioPub.set(lastSkidResult.ratio());
+  isSkiddingPub.set(lastSkidResult.isSkidding());
+  slippingCountPub.set(lastSkidResult.slippingModuleCount());
+  drive.getField2d().getObject("Filtered Pose").setPose(getFilteredPose());
 }
 ```
 {% endcode %}
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
-{% code title="SkidDetector.java (identical pure math class)" %}
+`SkidDetector.java` is the same file as in Commands v2, and `updateFilteredOdometry()` in `SwerveMechanism` is the same method as in `SwerveSubsystem`. Only the commands differ: `driveFieldRelative(...)` is a coroutine.
+
+{% code title="SwerveMechanism.java (fragment)" %}
 ```java
-// SkidDetector has zero Commands v2/v3 dependencies — Commands v3 uses the exact same class
-// inside SwerveMechanism.periodic(), updating a standalone SwerveDrivePoseEstimator:
-SkidDetector.Result skid = skidDetector.detect(drive.getModuleStates(), getGyroYawRate());
-SwerveModulePosition[] filtered = filterSlippingPositions(drive.getModulePositions(), skid);
-filteredPoseEstimator.update(drive.getRotation(), filtered);
+public Command driveFieldRelative(Supplier<ChassisVelocities> speedsSupplier) {
+  return run(coroutine -> {
+    while (true) {
+      drive.setFieldRelativeChassisSpeeds(speedsSupplier.get());
+      coroutine.yield();
+    }
+  }).named("Field Oriented Drive");
+}
 ```
 {% endcode %}
 {% endtab %}
 
 {% tab title="C++" %}
-{% code title="SkidDetector.hpp (C++ WPILib 2027)" %}
+This header is not part of the example robot: it is the same detector as `SkidDetector.java`, for a C++ robot with four modules. Pass it `drive.GetModuleStates()` and your gyro's yaw rate.
+
+{% code title="SkidDetector.hpp" %}
 ```cpp
 #pragma once
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <units/angular_velocity.h>
-#include <units/velocity.h>
+#include <cstddef>
+#include <limits>
 #include <wpi/math/geometry/Translation2d.hpp>
 #include <wpi/math/kinematics/SwerveModuleVelocity.hpp>
+#include <wpi/units/angular_velocity.hpp>
+#include <wpi/units/velocity.hpp>
 
 struct SkidResult {
   double ratio{1.0};
@@ -135,31 +199,40 @@ class SkidDetector {
  public:
   SkidDetector(std::array<wpi::math::Translation2d, 4> locations,
                double ratioThreshold = 1.35,
-               units::meters_per_second_t minTransSpeed = 0.20_mps)
+               wpi::units::meters_per_second_t minTransSpeed = 0.20_mps)
       : m_locations(locations),
         m_ratioThreshold(ratioThreshold),
         m_minTransSpeedMps(minTransSpeed.value()) {}
 
   SkidResult Detect(const std::array<wpi::math::SwerveModuleVelocity, 4>& states,
-                    units::radians_per_second_t gyroYawRate) const {
+                    wpi::units::radians_per_second_t gyroYawRate) const {
     const double omega = gyroYawRate.value();
+    if (!std::isfinite(omega)) {
+      return SkidResult{};
+    }
     std::array<double, 4> trans{};
-    double minSpeed = 1e9;
+    double minSpeed = std::numeric_limits<double>::infinity();
     double maxSpeed = 0.0;
 
-    for (size_t i = 0; i < 4; ++i) {
+    for (std::size_t i = 0; i < 4; ++i) {
+      const double speed = states[i].velocity.value();
       const double ang = states[i].angle.Radians().value();
-      const double vx = states[i].velocity.value() * std::cos(ang);
-      const double vy = states[i].velocity.value() * std::sin(ang);
-      const double tx = vx - (-omega * m_locations[i].Y().value());
-      const double ty = vy - (omega * m_locations[i].X().value());
+      if (!std::isfinite(speed) || !std::isfinite(ang)) {
+        return SkidResult{};
+      }
+      // Subtract pure rigid-body rotation: omega x r = (-omega * y, +omega * x).
+      const double tx = speed * std::cos(ang) - (-omega * m_locations[i].Y().value());
+      const double ty = speed * std::sin(ang) - (omega * m_locations[i].X().value());
       trans[i] = std::hypot(tx, ty);
       minSpeed = std::min(minSpeed, trans[i]);
       maxSpeed = std::max(maxSpeed, trans[i]);
     }
-    if (minSpeed < m_minTransSpeedMps) {
+
+    // Apply deadband to the slowest module so low-speed encoder noise cannot spike max / min.
+    if (minSpeed < m_minTransSpeedMps || minSpeed < kMinDivisorMps) {
       return SkidResult{};
     }
+
     SkidResult out;
     out.ratio = maxSpeed / minSpeed;
     out.isSkidding = out.ratio > m_ratioThreshold;
@@ -167,16 +240,18 @@ class SkidDetector {
       auto sorted = trans;
       std::sort(sorted.begin(), sorted.end());
       const double median = 0.5 * (sorted[1] + sorted[2]);
-      for (size_t i = 0; i < 4; ++i) {
-        const double dev = std::max(trans[i], median) / std::max(1e-6, std::min(trans[i], median));
-        if (dev > m_ratioThreshold) {
+      for (std::size_t i = 0; i < 4; ++i) {
+        const double hi = std::max(trans[i], median);
+        const double lo = std::max(kMinDivisorMps, std::min(trans[i], median));
+        if (hi / lo > m_ratioThreshold) {
           out.slippingModules[i] = true;
           out.slippingCount++;
         }
       }
       if (out.slippingCount == 0) {
-        for (size_t i = 0; i < 4; ++i) {
-          if ((trans[i] / minSpeed) > m_ratioThreshold) {
+        // Symmetric 2-vs-2 slip (both left wheels, say): flag the faster slipping pair.
+        for (std::size_t i = 0; i < 4; ++i) {
+          if (trans[i] / minSpeed > m_ratioThreshold) {
             out.slippingModules[i] = true;
             out.slippingCount++;
           }
@@ -187,6 +262,7 @@ class SkidDetector {
   }
 
  private:
+  static constexpr double kMinDivisorMps = 1e-6;
   std::array<wpi::math::Translation2d, 4> m_locations;
   double m_ratioThreshold;
   double m_minTransSpeedMps;
@@ -198,13 +274,17 @@ class SkidDetector {
 
 ## Make it yours
 
-1. **Match your module locations:** update `MODULE_LOCATIONS` in `Constants.SkidConstants` to match the exact `Translation2d` coordinates you pass to each `SwerveModuleConfig.withLocation(...)`.
-2. **Use your real gyro's yaw rate:** pass your Pigeon2 (`gyro.getAngularVelocityZWorld().getValue()`) or navX3 yaw rate in radians/second (CCW positive) — never `kinematics.toChassisVelocities(states).omega`.
-3. **Log before filtering:** drive hard on carpet with `NT:/SkidDetection/Ratio` graphed in AdvantageScope. Set `SKID_RATIO_THRESHOLD` just above your normal hard-acceleration peak (typically `1.30`–`1.45`).
-4. **Reset both estimators together:** whenever you reset odometry (e.g., at the start of auto), reset both YAMS's `drive.resetOdometry(pose)` and the standalone `filteredPoseEstimator.resetPosition(...)` plus `lastRawPositions`.
+The threshold and deadband in the example are starting points. Change these for your robot:
+
+1. **Match your module locations:** set `MODULE_LOCATIONS` in `Constants.SkidConstants` to the same `Translation2d` you give each module's `SwerveModuleConfig.withLocation(...)`, in the same order (front left, front right, back left, back right).
+2. **Use your gyro's yaw rate:** in `getGyroYawRate()`, return your gyro's yaw rate (for a Pigeon 2, `gyro.getAngularVelocityZWorld().getValue()`), counterclockwise positive. Never use `kinematics.toChassisVelocities(states).omega` on the robot.
+3. **Log before you filter:** drive hard on carpet with `NT:/SkidDetection/Ratio` graphed in AdvantageScope. Set `SKID_RATIO_THRESHOLD` just above the highest ratio you see during normal hard acceleration (usually between `1.30` and `1.45`).
+4. **Reset both estimates together:** the example never resets its position. If you add a reset (at the start of auto, for example), call `drive.resetOdometry(pose)`, then copy `drive.getModulePositions()` into both `lastRawPositions` and `filteredPositions`, and call `filteredPoseEstimator.resetPosition(drive.getRotation(), filteredPositions, pose)`.
 
 ## If it does not work
 
-* **`IsSkidding` turns true during pure rotation in place.** Your gyro yaw-rate sign is inverted relative to WPILib (`+Z` up, CCW positive). Negate the gyro rate passed to `SkidDetector.detect(...)`.
-* **`IsSkidding` flickers true at crawl speed.** Raise `MIN_MODULE_TRANSLATIONAL_SPEED` (e.g., from `0.20 m/s` to `0.30 m/s`).
-* **Filtered pose diverges from `drive.getPose()` during normal driving.** Verify `MODULE_LOCATIONS` order matches `drive.getModulePositions()` order (`frontLeft, frontRight, backLeft, backRight`).
+* **`IsSkidding` turns true while the robot spins in place.** Your gyro's yaw rate has the wrong sign for WPILib (`+Z` up, counterclockwise positive). Negate the rate `getGyroYawRate()` returns.
+* **`IsSkidding` flickers true at crawling speed.** Raise `MIN_MODULE_TRANSLATIONAL_SPEED`, from `0.20 m/s` to `0.30 m/s` for example.
+* **`IsSkidding` turns true on every hard acceleration.** `SKID_RATIO_THRESHOLD` is too low for your robot: raise it as in **Log before you filter**, under [Make it yours](#make-it-yours).
+* **`Filtered Pose` drifts away from the robot during normal driving.** Check that `MODULE_LOCATIONS` is in the same order as `drive.getModulePositions()`: front left, front right, back left, back right.
+* **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).
