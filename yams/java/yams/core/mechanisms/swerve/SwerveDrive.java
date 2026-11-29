@@ -678,12 +678,12 @@ public class SwerveDrive {
       m_simTimer.start();
     }
     Arrays.stream(m_modules).forEach(SwerveModule::simIterate);
-    ChassisVelocities desired = m_kinematics.toChassisVelocities(m_desiredModuleStates);
+    ChassisVelocities actual = m_kinematics.toChassisVelocities(getModuleStates());
 
-    var dt = m_simTimer.get();
-    Twist2d twist = new Twist2d(desired.vx * dt, desired.vy * dt, desired.omega * dt);
+    double dt = Math.min(0.1, Math.max(0.0, m_simTimer.get()));
+    Twist2d twist = new Twist2d(actual.vx * dt, actual.vy * dt, actual.omega * dt);
     m_simPose = m_simPose.plus(twist.exp());
-    m_simGyroAngle = m_simGyroAngle.plus(Radians.of(m_kinematics.toChassisVelocities(getModuleStates()).omega * dt));
+    m_simGyroAngle = m_simGyroAngle.plus(Radians.of(actual.omega * dt));
     m_simTimer.reset();
   }
 
