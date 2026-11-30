@@ -66,7 +66,7 @@ Call it after [`withGearing`](gearing-and-units.md#withgearing): the versions th
 
 You give it a maximum voltage and either the mechanism (its motor and its moment of inertia, or its mass and drum radius) or a maximum velocity and acceleration. YAMS works out starting values of the profile's kV and kA from those. Tune kV and kA directly from there, as CTRE's Motion Magic Expo documentation describes, and pass your tuned values with `ExponentialProfile.Constraints.fromCharacteristics(maxVoltage, kV, kA)`.
 
-[Exponential profiles](../../../understanding/exponential-profiles.md) explains when to use one and how to tune it.
+[Exponential profiles](../../../understanding/exponential-profiles/README.md) explains when to use one and how to tune it.
 
 ## Where each profile runs
 

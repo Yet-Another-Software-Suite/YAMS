@@ -81,7 +81,7 @@ The observer absorbs a `b0` that is off by up to a factor of two: whatever the m
 
 ## Following a motion profile
 
-With a [motion profile](../exponential-profiles.md) on the motor config, YAMS gives the ADRC the profile's state now and its state one loop ahead, and a second order position loop's observer models the motor's back-EMF. Together they let a mechanism follow the profile closely and stop on its goal: a 12:1 pivot stayed within 1.5° of its profile and overshot by at most 1.1°, where fed only the profile's position it trailed by up to 32°. [ADRC and motion profiles](adrc-motion-profiles.md) explains why both are needed.
+With a [motion profile](../exponential-profiles/README.md) on the motor config, YAMS gives the ADRC the profile's state now and its state one loop ahead, and a second order position loop's observer models the motor's back-EMF. Together they let a mechanism follow the profile closely and stop on its goal: a 12:1 pivot stayed within 1.5° of its profile and overshot by at most 1.1°, where fed only the profile's position it trailed by up to 32°. [ADRC and motion profiles](adrc-motion-profiles.md) explains why both are needed.
 
 ## Smoothing the setpoint without a profile
 

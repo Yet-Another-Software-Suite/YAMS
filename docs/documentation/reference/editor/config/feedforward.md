@@ -56,7 +56,7 @@ Graph velocity against the setpoint velocity during a long move. [Step 5 of the 
 
 ### These are not an exponential profile's `kV` and `kA`
 
-An [exponential profile](../../../understanding/exponential-profiles.md) also has a `kV` and a `kA`. They share the names and the units, but they are separate settings that do different jobs, and changing one pair does not change the other.
+An [exponential profile](../../../understanding/exponential-profiles/README.md) also has a `kV` and a `kA`. They share the names and the units, but they are separate settings that do different jobs, and changing one pair does not change the other.
 
 |              | Feedforward `kV` and `kA`                                                    | Exponential profile `kV` and `kA`                                                                                                |
 | ------------ | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -67,7 +67,7 @@ An [exponential profile](../../../understanding/exponential-profiles.md) also ha
 
 A mechanism with an exponential profile needs both pairs: the profile's to plan the move, and the feedforward's to follow it. Do not copy one pair into the other. The profile's values are often set higher than the feedforward's, so the plan asks for less than the motor can give and leaves voltage in reserve.
 
-[Measuring kV and kA](../../../understanding/exponential-profiles.md#measuring-kv-and-ka-optional) on the exponential profiles page measures the profile's pair, and [refining the profile live](../../../understanding/exponential-profiles.md#refining-the-profile-live) tunes them.
+[Measuring kV and kA](../../../understanding/exponential-profiles/tune.md#measure-kv-and-ka) on the exponential profiles page measures the profile's pair, and [refining the profile live](../../../understanding/exponential-profiles/tune.md#refine-the-profile-live) tunes them.
 
 ### Slots
 

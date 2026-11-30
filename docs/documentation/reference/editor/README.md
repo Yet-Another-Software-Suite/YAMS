@@ -38,7 +38,7 @@ New to YAMS? Read [How YAMS drives a motor](../../tutorials/how-yams-drives-a-mo
 | Keep settings already saved on the motor controller     | [`withResetPreviousConfig`](config/motor-basics.md#withresetpreviousconfig)                                                     |
 | Use different gains in simulation                       | [Simulation-only PID + feedforward](../../understanding/simulation-only-pid-+-feedforward.md)                                   |
 | Stop brownouts                                          | [Limiting power consumption](../../how-to-motor-controllers-and-sensors/limiting-power-consumption.md)                          |
-| Choose between a trapezoidal and an exponential profile | [Exponential profiles](../../understanding/exponential-profiles.md#when-to-use-each-profile-type)                               |
+| Choose between a trapezoidal and an exponential profile | [Exponential profiles](../../understanding/exponential-profiles/README.md#when-to-use-each-profile-type)                               |
 | Replace PID with a model based controller               | [LQR controllers](../../understanding/lqr-controllers.md)                                                                       |
 | Find your gains                                         | [Live tuning](../../how-to-tuning/live-tuning/)                                                                                 |
 
