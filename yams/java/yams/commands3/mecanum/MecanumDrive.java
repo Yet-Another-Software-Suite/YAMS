@@ -88,21 +88,6 @@ public class MecanumDrive extends yams.core.mechanisms.mecanum.MecanumDrive {
     return mechanism;
   }
 
-  /**
-   * Create a {@link Command} that runs an action every loop until canceled.
-   *
-   * @param action Action to run.
-   * @param name   Name of the command.
-   * @return {@link Command} requiring the drive's {@link Mechanism}.
-   */
-  private Command runForever(Runnable action, String name) {
-    return mechanism.run(coroutine -> {
-      while (true) {
-        action.run();
-        coroutine.yield();
-      }
-    }).named(name);
-  }
 
   /**
    * Create a {@link Command} to drive closed loop with robot relative chassis speeds.
@@ -112,7 +97,12 @@ public class MecanumDrive extends yams.core.mechanisms.mecanum.MecanumDrive {
    * @return {@link Command} to drive the mecanum drive.
    */
   public Command drive(Supplier<ChassisVelocities> robotRelativeChassisSpeeds) {
-    return runForever(() -> setRobotRelativeChassisSpeeds(robotRelativeChassisSpeeds.get()), "Drive");
+    return mechanism.run(coroutine -> {
+      while (true) {
+        setRobotRelativeChassisSpeeds(robotRelativeChassisSpeeds.get());
+        coroutine.yield();
+      }
+    }).named("Drive");
   }
 
   /**
@@ -125,7 +115,12 @@ public class MecanumDrive extends yams.core.mechanisms.mecanum.MecanumDrive {
    * @return {@link Command} to drive the mecanum drive open loop.
    */
   public Command drive(DoubleSupplier x, DoubleSupplier y, DoubleSupplier rotation) {
-    return runForever(() -> driveCartesian(x.getAsDouble(), y.getAsDouble(), rotation.getAsDouble()), "Drive");
+    return mechanism.run(coroutine -> {
+      while (true) {
+        driveCartesian(x.getAsDouble(), y.getAsDouble(), rotation.getAsDouble());
+        coroutine.yield();
+      }
+    }).named("Drive");
   }
 
   /**
@@ -135,7 +130,12 @@ public class MecanumDrive extends yams.core.mechanisms.mecanum.MecanumDrive {
    * @return {@link Command} to drive the mecanum drive.
    */
   public Command driveFieldRelative(Supplier<ChassisVelocities> fieldRelativeChassisSpeeds) {
-    return runForever(() -> setFieldRelativeChassisSpeeds(fieldRelativeChassisSpeeds.get()), "Drive Field Relative");
+    return mechanism.run(coroutine -> {
+      while (true) {
+        setFieldRelativeChassisSpeeds(fieldRelativeChassisSpeeds.get());
+        coroutine.yield();
+      }
+    }).named("Drive Field Relative");
   }
 
   /**
@@ -149,7 +149,12 @@ public class MecanumDrive extends yams.core.mechanisms.mecanum.MecanumDrive {
    * @return {@link Command} to drive the mecanum drive open loop.
    */
   public Command driveFieldRelative(DoubleSupplier x, DoubleSupplier y, DoubleSupplier rotation) {
-    return runForever(() -> driveCartesian(x.getAsDouble(), y.getAsDouble(), rotation.getAsDouble(), getRotation()), "Drive Field Relative");
+    return mechanism.run(coroutine -> {
+      while (true) {
+        driveCartesian(x.getAsDouble(), y.getAsDouble(), rotation.getAsDouble(), getRotation());
+        coroutine.yield();
+      }
+    }).named("Drive Field Relative");
   }
 
   /**
