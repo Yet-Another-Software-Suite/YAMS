@@ -76,7 +76,7 @@ SwerveDriveConfig config = new SwerveDriveConfig(this, fl, fr, bl, br)
       .withTelemetry("swerve", telemetryCfg);
 ```
 
-`SwerveDriveTelemetryConfig(TelemetryVerbosity)` is a shorthand constructor equivalent to `new SwerveDriveTelemetryConfig().withTelemetryVerbosity(verbosity)`, useful when you're about to layer more `with*()` calls on top anyway. `SwerveModuleTelemetryConfig` has the same shorthand.
+`SwerveDriveTelemetryConfig(TelemetryVerbosity)` is a shorthand constructor equivalent to `new SwerveDriveTelemetryConfig().withTelemetryVerbosity(verbosity)`, useful when you're about to layer more `with*()` calls on top anyway. `SwerveModuleTelemetryConfig` has the same shorthand. See [Telemetry](../telemetry.md) for the shared telemetry architecture these configs build on.
 
 Each field also has its own `with*()` method. The drive's and the module's telemetry configs work the same way as a motor's: every field is off until a verbosity level or a `with*()` method turns it on.
 
@@ -102,7 +102,7 @@ SwerveDriveTelemetryConfig driveTelemetryConfig = new SwerveDriveTelemetryConfig
 SwerveDriveConfig driveConfig = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight)
     .withGyro(gyro::getRotation3d)
     .withTelemetry("swerve", driveTelemetryConfig);
-``` See [Telemetry](../telemetry.md) for the shared telemetry architecture these configs build on.
+```
 
 ## Things that differ from a motor's telemetry
 
