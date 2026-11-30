@@ -3,7 +3,7 @@
 **Group:** [arm](./)\
 **Source:** `vendordep/src/test/java/yams/mechs/ArmTest.java`
 
-Checks that an `Arm` and its motor controller respond to duty cycle and position commands in simulation, on every motor controller YAMS supports. It catches a motor controller or closed loop setup that leaves an arm sitting still.
+Checks that an [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) and its motor controller respond to duty cycle and position commands in simulation, on every motor controller YAMS supports. It catches a motor controller or closed loop setup that leaves an arm sitting still.
 
 ## Setup
 

@@ -4,7 +4,7 @@
 **Source:** `vendordep/src/test/native/cpp/LQRControllerTest.cpp`\
 **Tags:** `[LQRConfig]`, `[LQRController]`
 
-Checks `LQRConfig` and `LQRController`, the linear quadratic regulator YAMS can use as a closed loop controller. The tests check the config's accessors and that the controller's output points the right way and stays within the voltage limit. No hardware or simulation is used.
+Checks [`LQRConfig`](https://javadocs.yassrobotics.com/yams/yams/core/math/LQRConfig.html) and [`LQRController`](https://javadocs.yassrobotics.com/yams/yams/core/math/LQRController.html), the linear quadratic regulator YAMS can use as a closed loop controller. The tests check the config's accessors and that the controller's output points the right way and stays within the voltage limit. No hardware or simulation is used.
 
 ## Setup
 

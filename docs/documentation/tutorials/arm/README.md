@@ -7,7 +7,7 @@ icon: hand-fist
 
 ## Intro
 
-At the end of this tutorial you will have an `Arm` that works in both real life and simulation with the same code!
+At the end of this tutorial you will have an [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) that works in both real life and simulation with the same code!
 
 {% columns %}
 {% column %}
@@ -25,15 +25,15 @@ At the end of this tutorial you will have an `Arm` that works in both real life 
 
 ## Details
 
-This `Arm` uses the following hardware and controls:
+This [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) uses the following hardware and controls:
 
-* A `SparkMax` driving one NEO controls the `Arm`
-* A `12:1` gearbox on the `Arm`
-* Holding the bottom face button (`A` on an Xbox controller) takes the `Arm` to -5 degrees
-* Holding the right face button (`B` on an Xbox controller) takes the `Arm` to 15 degrees
-* Holding the left face button (`X` on an Xbox controller) drives the `Arm` up
-* Holding the top face button (`Y` on an Xbox controller) drives the `Arm` down
-* With no button held, the `Arm` goes to 0 degrees
+* A `SparkMax` driving one NEO controls the [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm)
+* A `12:1` gearbox on the [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm)
+* Holding the bottom face button (`A` on an Xbox controller) takes the [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) to -5 degrees
+* Holding the right face button (`B` on an Xbox controller) takes the [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) to 15 degrees
+* Holding the left face button (`X` on an Xbox controller) drives the [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) up
+* Holding the top face button (`Y` on an Xbox controller) drives the [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) down
+* With no button held, the [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) goes to 0 degrees
 
 ## The steps
 
@@ -44,16 +44,16 @@ Every step has a tab for **Java with Commands v2**, **Java with Commands v3** an
 | Step                                                | What you do                                                                                   |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | [Before you start](../project-setup/)               | Create a WPILib project and install YAMS and REVLib. Skip this if you already have a project. |
-| [Step 1: The motor controller](motor-controller.md) | Configure the `SparkMax` and wrap it in a `SmartMotorController`.                             |
-| [Step 2: The arm](mechanism.md)                     | Describe the arm with an `ArmConfig` and create the `Arm`.                                    |
-| [Step 3: Commands and buttons](commands.md)         | Turn the `Arm` into commands and bind them to controller buttons.                             |
+| [Step 1: The motor controller](motor-controller.md) | Configure the `SparkMax` and wrap it in a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller).                             |
+| [Step 2: The arm](mechanism.md)                     | Describe the arm with an [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config) and create the [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm).                                    |
+| [Step 3: Commands and buttons](commands.md)         | Turn the [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) into commands and bind them to controller buttons.                             |
 | [Step 4: Simulate it](simulate.md)                  | Run the code on your computer and drive the arm with a controller.                            |
 | [Step 5: Tune it](tune.md)                          | Tune the gains while the simulation runs, and copy them into your code.                       |
 | [Step 6: Run it on the robot](robot.md)             | Check the arm safely on the robot, then tune it there.                                        |
 
 ## More than one motor
 
-Two motors on one shaft or gearbox? Add the second as a follower with `withFollowers`. Two motors that aren't on the same shaft or gearbox, such as one on each side of the mechanism? Make the second a loosely coupled follower with `withLooselyCoupledFollowers`: the mechanism still works as this tutorial shows. [Followers](../../reference/editor/config/followers.md) explains both.
+Two motors on one shaft or gearbox? Add the second as a follower with [`withFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry). Two motors that aren't on the same shaft or gearbox, such as one on each side of the mechanism? Make the second a loosely coupled follower with [`withLooselyCoupledFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): the mechanism still works as this tutorial shows. [Followers](../../reference/editor/config/followers.md) explains both.
 
 ## Complete Example
 

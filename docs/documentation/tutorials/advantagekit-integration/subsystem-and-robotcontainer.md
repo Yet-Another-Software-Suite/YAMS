@@ -8,7 +8,7 @@ icon: cubes
 
 The subsystem (a `Mechanism` in Commands v3) uses the IO interface, and doesn't know whether it is running on real hardware or in simulation. It only reads the logged inputs, so in replay it makes the same decisions it made on the robot.
 
-It builds its own IO class: the IO class needs the subsystem for its `SmartMotorControllerConfig`, and the subsystem does not exist yet while it is still being created. So the constructor takes a factory, a function that builds the IO class from the subsystem, such as `ArmIOTalonFX::new`.
+It builds its own IO class: the IO class needs the subsystem for its [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config), and the subsystem does not exist yet while it is still being created. So the constructor takes a factory, a function that builds the IO class from the subsystem, such as `ArmIOTalonFX::new`.
 
 Create it in the same `akit` folder as the IO classes.
 
@@ -183,7 +183,7 @@ public class ArmMechanism implements Mechanism {
 {% endtab %}
 {% endtabs %}
 
-`isNear()` and `getAngle()` read the logged inputs, not the motor, so anything that waits on them (such as `goToAngle`) waits the same way in replay. `isNear()` is WPILib's, and works with any unit type (`Angle`, `Distance`, `AngularVelocity`).
+[`isNear()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) and [`getAngle()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) read the logged inputs, not the motor, so anything that waits on them (such as `goToAngle`) waits the same way in replay. [`isNear()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) is WPILib's, and works with any unit type (`Angle`, `Distance`, `AngularVelocity`).
 
 {% hint style="warning" %}
 See [When mechanism commands end](../../understanding/run-vs-runto.md) for important information about when commands end and how that interacts with default commands.
@@ -350,8 +350,8 @@ public class ExampleTeleop implements OpMode {
 **If it did not work:**
 
 * **`ArmIOInputsAutoLogged` cannot be found:** the AutoLog code generator is not set up. See [Add the AutoLog code generator](setup.md#add-the-autolog-code-generator).
-* **There is no `AdvantageKit` table, or nothing under `Arm`:** `Robot` does not call `Logger.start()`, or it is not a `LoggedRobot` (`LoggedOpModeRobot` for Commands v3). See [Make Robot a logged robot](setup.md#make-robot-a-logged-robot).
-* **`Arm` has inputs, but the arm does not move:** check the controller is on the right joystick port, and the robot is enabled in **Teleoperated**. For Commands v3, check `Robot.robotPeriodic()` calls `Scheduler.getDefault().run()`.
+* **There is no `AdvantageKit` table, or nothing under [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm):** `Robot` does not call `Logger.start()`, or it is not a `LoggedRobot` (`LoggedOpModeRobot` for Commands v3). See [Make Robot a logged robot](setup.md#make-robot-a-logged-robot).
+* **[`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) has inputs, but the arm does not move:** check the controller is on the right joystick port, and the robot is enabled in **Teleoperated**. For Commands v3, check `Robot.robotPeriodic()` calls `Scheduler.getDefault().run()`.
 * **The arm moves on the controller, but the logged values stay at 0:** the subsystem's `periodic()` is not running. For Commands v3, check `Robot.robotPeriodic()` calls `arm.periodic()`.
 
 {% hint style="info" %}

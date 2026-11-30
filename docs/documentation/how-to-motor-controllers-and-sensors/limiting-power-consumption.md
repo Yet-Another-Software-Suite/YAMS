@@ -11,12 +11,12 @@ A motor controller has two currents. The **supply** current flows from the batte
 <figure><img src="../.gitbook/assets/power-supply-stator.png" alt="A battery at 12 volts feeds a motor controller running at 25 percent output, which feeds a motor with 3 volts across it. The supply current is 20 amps at 12 volts and the stator current is 80 amps at 3 volts, the same 240 watts. The supply current limit protects the battery, breaker and bus voltage. The stator current limit protects the motor and limits torque"><figcaption><p>The two currents, and what each limit protects.</p></figcaption></figure>
 
 {% hint style="danger" %}
-A SPARK MAX or SPARK Flex only has a stator current limit. `SparkWrapper` throws a `SmartMotorControllerConfigurationException` if you set a supply current limit, and it does not publish the supply current.
+A SPARK MAX or SPARK Flex only has a stator current limit. [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) throws a `SmartMotorControllerConfigurationException` if you set a supply current limit, and it does not publish the supply current.
 {% endhint %}
 
 ## Before you start
 
-* Your mechanisms run in simulation, each with `simIterate()` called every loop. YAMS adds their current draw into one simulated battery: see [Battery simulation](../understanding/battery-simulation.md).
+* Your mechanisms run in simulation, each with [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) called every loop. YAMS adds their current draw into one simulated battery: see [Battery simulation](../understanding/battery-simulation.md).
 * Each motor's telemetry is at `TelemetryVerbosity.HIGH`, so the current limits are published and tunable. The keys below are under `NT:/Mechanisms/<Mechanism>/<Motor>/`, as in [Live tuning keys and units](../reference/keys-and-units.md).
 
 {% stepper %}
@@ -76,7 +76,7 @@ In simulation, do the things that happen together in a match: accelerate the dri
 {% step %}
 ### Set a starting limit on each motor
 
-Add the limits to each `SmartMotorControllerConfig`:
+Add the limits to each [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config):
 
 {% code title="SmartMotorControllerConfig (fragment)" %}
 ```java
@@ -97,7 +97,7 @@ In C++, `WithStatorCurrentLimit(40_A)` and `WithSupplyCurrentLimit(30_A)`. These
 | NEO Vortex | SPARK Flex, TalonFXS      | 60 A                  | 40 A, where the controller has one |
 
 {% hint style="warning" %}
-The FIRST A301 has no current limits: `A301Wrapper` throws a `SmartMotorControllerConfigurationException` if either one is set, so leave them out on an A301. Its motor peaks at about 28 W, so it draws little from the battery; lower its load with gearing or a [maximum closed loop voltage](../reference/editor/config/closed-loop-control.md#withclosedloopcontrollermaximumvoltage) instead.
+The FIRST A301 has no current limits: [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) throws a `SmartMotorControllerConfigurationException` if either one is set, so leave them out on an A301. Its motor peaks at about 28 W, so it draws little from the battery; lower its load with gearing or a [maximum closed loop voltage](../reference/editor/config/closed-loop-control.md#withclosedloopcontrollermaximumvoltage) instead.
 {% endhint %}
 
 **Check it:** `current/limit/stator` (and `current/limit/supply`, where published) shows the value you set.
@@ -135,7 +135,7 @@ Run the worst moment once more with the limits in your code: the lowest battery 
 
 ## If it did not work
 
-* **`SmartMotorControllerConfigurationException` about a supply current limit:** the motor controller is a SPARK MAX or SPARK Flex. Remove `withSupplyCurrentLimit(...)` and use the stator limit.
+* **`SmartMotorControllerConfigurationException` about a supply current limit:** the motor controller is a SPARK MAX or SPARK Flex. Remove [`withSupplyCurrentLimit(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) and use the stator limit.
 * **`current/limit/...` is missing:** the motor's telemetry verbosity is below `HIGH`. On a SPARK, `current/supply` and `current/limit/supply` never appear.
 * **The voltage barely dips:** the simulated currents depend on each mechanism's moment of inertia or mass. A guessed value that is too light understates them: see [Battery simulation](../understanding/battery-simulation.md).
 * **A mechanism stutters while pushing on a game piece or stuck:** the current is being held at the limit, which is what the limit is for. Raise it a little if the mechanism is too weak.
@@ -158,9 +158,9 @@ import static org.wpilib.units.Units.Seconds;
 {% endcode %}
 
 {% hint style="warning" %}
-The Thrifty Nova has a single ramp rate for open and closed loop control. `NovaWrapper` throws a `SmartMotorControllerConfigurationException` if the two ramp rates differ, so set only one of them, or both to the same value.
+The Thrifty Nova has a single ramp rate for open and closed loop control. [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) throws a `SmartMotorControllerConfigurationException` if the two ramp rates differ, so set only one of them, or both to the same value.
 {% endhint %}
 
 {% hint style="warning" %}
-The FIRST A301 has no ramp rates. `A301Wrapper` throws a `SmartMotorControllerConfigurationException` if either one is set.
+The FIRST A301 has no ramp rates. [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) throws a `SmartMotorControllerConfigurationException` if either one is set.
 {% endhint %}

@@ -35,7 +35,7 @@ It is most useful with an absolute encoder: the real robot reads its position fr
 
 ## `withMomentOfInertia`
 
-How hard the simulated load is to spin up. An `Arm`, `Pivot` and `FlyWheel` simulate with this value, and so does a `SmartMotorController` simulated on its own. The default is 0.02 kg·m², so set it for anything heavier than a small roller. An `Elevator` uses its carriage mass instead.
+How hard the simulated load is to spin up. An [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) and [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) simulate with this value, and so does a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) simulated on its own. The default is 0.02 kg·m², so set it for anything heavier than a small roller. An [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) uses its carriage mass instead.
 
 ```java
 .withMomentOfInertia(KilogramSquareMeters.of(0.02))          // from CAD
@@ -53,13 +53,13 @@ How often the simulated physics are stepped. The default is 20 ms, and it is ind
 .withSimulationPeriod(Milliseconds.of(5))
 ```
 
-Each `simIterate()` call steps the physics by exactly this period, so it must match how often `simIterate()` is called. To step every 1 ms, as fast as a closed loop on the motor controller runs, call it from a `Notifier`: see [How do I run a high fidelity simulation?](../../../how-to-simulation-and-logging/how-do-i-run-a-high-fidelity-simulation.md)
+Each [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) call steps the physics by exactly this period, so it must match how often [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) is called. To step every 1 ms, as fast as a closed loop on the motor controller runs, call it from a `Notifier`: see [How do I run a high fidelity simulation?](../../../how-to-simulation-and-logging/how-do-i-run-a-high-fidelity-simulation.md)
 
 <figure><img src="../../../.gitbook/assets/smc-simulation.png" alt="Two graphs. Simulated speed: a small moment of inertia spins up quickly and a large one more slowly, set by withMomentOfInertia. Simulated position: 20 millisecond steps, the default, make a coarse staircase and 5 millisecond steps make a finer curve, set by withSimulationPeriod."><figcaption><p>Moment of inertia and simulation period.</p></figcaption></figure>
 
 ## Running the simulation
 
-A mechanism class steps its motor's simulation for you when you call its `simIterate()`. A `SmartMotorController` used without a mechanism class needs its own `simIterate()` called every loop in simulation, and its own `updateTelemetry()` called every loop, so it publishes values and picks up live tuning. In a Commands v2 subsystem:
+A mechanism class steps its motor's simulation for you when you call its [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation). A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) used without a mechanism class needs its own [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) called every loop in simulation, and its own [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) called every loop, so it publishes values and picks up live tuning. In a Commands v2 subsystem:
 
 ```java
 @Override
@@ -83,4 +83,4 @@ A closed loop that runs on the SystemCore sends nothing while the robot is disab
 
 ## Code reference
 
-* [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html)
+* [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)

@@ -4,7 +4,7 @@
 **Source:** `vendordep/src/test/native/cpp/A301WrapperParityTest.cpp`\
 **Tags:** `[A301Parity]`
 
-Checks that the C++ `A301Wrapper` behaves like the Java `A301Wrapper`: it rejects the same config options, runs its closed loop on the SystemCore, reads its absolute encoder in the same range, and uses the same motor model.
+Checks that the C++ [`A301Wrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/A301Wrapper.html) behaves like the Java [`A301Wrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/A301Wrapper.html): it rejects the same config options, runs its closed loop on the SystemCore, reads its absolute encoder in the same range, and uses the same motor model.
 
 ## Setup
 

@@ -1,12 +1,12 @@
 # Using YAMS sensors
 
-**Goal:** Wrap a sensor, such as a beam break or a limit switch, in a YAMS `Sensor`, so your code reads it the same way on the robot and in simulation, and so you can say what it reads in simulation.
+**Goal:** Wrap a sensor, such as a beam break or a limit switch, in a YAMS [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html), so your code reads it the same way on the robot and in simulation, and so you can say what it reads in simulation.
 
 ***
 
 ## Why wrap a sensor
 
-In simulation there is no real sensor, so code that waits for a beam break or a limit switch never sees it change. A YAMS `Sensor` fixes that. Your code reads it with the same call everywhere, and:
+In simulation there is no real sensor, so code that waits for a beam break or a limit switch never sees it change. A YAMS [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html) fixes that. Your code reads it with the same call everywhere, and:
 
 * **On the robot**, it returns the real reading, from the supplier you give it.
 * **In simulation**, it returns the value shown in the Sim GUI, which starts at the default you give it and which you can change by hand. You can also script it: make it read a value while a condition is true, such as the arm being at the angle where it breaks the beam.
@@ -40,7 +40,7 @@ Sensor intakeSensor = new SensorConfig("IntakeSensor")
     .getSensor();
 ```
 
-`getSensor()` builds the `Sensor` the first time and returns the same one after that.
+`getSensor()` builds the [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html) the first time and returns the same one after that.
 
 **Check it:** run the simulation and open **Other Devices** in the Sim GUI. The sensor shows as **Sensor\[IntakeSensor]**, with a `NotePresent` field reading `false`.
 {% endstep %}
@@ -111,7 +111,7 @@ intakeSensor
     .WithField("NotePresent", [&noteDetector] { return !noteDetector.Get(); }, false);
 ```
 
-`GetSensor()` builds the `Sensor` the first time you call it and returns the same one after that.
+`GetSensor()` builds the [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html) the first time you call it and returns the same one after that.
 
 **Check it:** run the simulation and open **Other Devices** in the Sim GUI. Once your code has called `GetSensor()`, the sensor shows as **Sensor\[IntakeSensor]**, with a `NotePresent` field reading `false`.
 {% endstep %}
@@ -194,7 +194,7 @@ intakeSensor_
 {% endtab %}
 {% endtabs %}
 
-Here `roller` is the intake's YAMS `FlyWheel`. Use whatever condition matches your robot: the [`simple_robot-2027` arm](using-yams-sensors.md#examples) uses the arm being near 40 degrees.
+Here `roller` is the intake's YAMS [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html). Use whatever condition matches your robot: the [`simple_robot-2027` arm](using-yams-sensors.md#examples) uses the arm being near 40 degrees.
 
 **Check it:** in simulation, run the intake. `NotePresent` turns `true` in the Sim GUI while the roller spins, and back to `false` when it stops.
 
@@ -228,7 +228,7 @@ import static org.wpilib.units.Units.Seconds;
 
 ### After the sensor is built
 
-To add a simulated value later, call `addSimTrigger` (Java) or `AddSimTrigger` (C++) on the `Sensor`, with the value as a `HALValue`:
+To add a simulated value later, call `addSimTrigger` (Java) or `AddSimTrigger` (C++) on the [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html), with the value as a `HALValue`:
 
 {% tabs %}
 {% tab title="Java" %}
@@ -319,5 +319,5 @@ The `simple_robot-2027` arm declares a beam break with a time window and a condi
 * [How do I home a mechanism with limit switches?](https://yams.yassrobotics.com/documentation/how-to-mechanisms/how-do-i-home-a-mechanism-with-limit-switches)
 * [SensorConfig (Java)](../java-reference/config/sensor-config.md)
 * [SimSensorConfig (C++)](../c++-reference/config/sim-sensor-config.md)
-* [SensorConfig (C++)](../c++-reference/config/sensorconfig.md): how the Java `SensorConfig` maps to C++
+* [SensorConfig (C++)](../c++-reference/config/sensorconfig.md): how the Java [`SensorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html) maps to C++
 * [Simulation](simulation.md)

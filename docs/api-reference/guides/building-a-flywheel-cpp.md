@@ -1,6 +1,6 @@
 # Building a flywheel subsystem (C++)
 
-**Goal:** Create a `FlyWheel` subsystem in C++ with velocity control and physics simulation.
+**Goal:** Create a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) subsystem in C++ with velocity control and physics simulation.
 
 The gains in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains. They match the Java [flywheel guide](building-a-flywheel.md).
 
@@ -54,7 +54,7 @@ motorConfig
     .WithTelemetry("ShooterMotor");
 ```
 
-> **Simulation note:** `WithMOI(radius, mass)` sets the moment of inertia for physics simulation. It belongs on `SmartMotorControllerConfig`, not on `FlyWheelConfig`.
+> **Simulation note:** `WithMOI(radius, mass)` sets the moment of inertia for physics simulation. It belongs on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html), not on [`FlyWheelConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/FlyWheelConfig.html).
 
 **Check it:** the project builds.
 {% endstep %}
@@ -78,7 +78,7 @@ yams::motorcontrollers::remote::TalonFXWrapper motor{
 {% endstep %}
 
 {% step %}
-#### Create a `FlyWheelConfig`
+#### Create a [`FlyWheelConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/FlyWheelConfig.html)
 
 `WithRollerDiameter` enables surface speed calculations. All fields are optional.
 
@@ -90,14 +90,14 @@ flywheelConfig
 ```
 
 {% hint style="info" %}
-Moment of inertia is set on `SmartMotorControllerConfig` via `WithMOI()`, not on `FlyWheelConfig`. `FlyWheelConfig` only holds the roller diameter, telemetry name, and sim color.
+Moment of inertia is set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) via `WithMOI()`, not on [`FlyWheelConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/FlyWheelConfig.html). [`FlyWheelConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/FlyWheelConfig.html) only holds the roller diameter, telemetry name, and sim color.
 {% endhint %}
 
 **Check it:** the project builds.
 {% endstep %}
 
 {% step %}
-#### Construct the `FlyWheel`
+#### Construct the [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html)
 
 ```cpp
 yams::mechanisms::velocity::FlyWheel flyWheel{&flywheelConfig, &motor};
@@ -190,7 +190,7 @@ private:
 {% step %}
 #### Sequencing shooter commands
 
-Use `RunTo` to block until the wheel is at speed before feeding. The indexer is its own subsystem with its own YAMS `FlyWheel` (rollers, feeders, and indexers are flywheels too, even when run open loop).
+Use `RunTo` to block until the wheel is at speed before feeding. The indexer is its own subsystem with its own YAMS [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) (rollers, feeders, and indexers are flywheels too, even when run open loop).
 
 ```cpp
 wpi::cmd::CommandPtr shoot = shooter_->SpinUpAndWait(ShooterSubsystem::kShootSpeed)

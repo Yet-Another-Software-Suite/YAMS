@@ -4,7 +4,7 @@
 **Source:** `vendordep/src/test/native/cpp/TalonWrapperApiTest.cpp`\
 **Tags:** `[TalonApi]`
 
-Checks the `TalonFXWrapper` and `TalonFXSWrapper` API ported from Java: FOC, CANdi PWM selection, status signal update frequency, forced config apply, and the TalonFXS motor arrangement chosen from the `DCMotor`. It also checks the config's linear exponential profile setter.
+Checks the [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html) and [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) API ported from Java: FOC, CANdi PWM selection, status signal update frequency, forced config apply, and the TalonFXS motor arrangement chosen from the `DCMotor`. It also checks the config's linear exponential profile setter.
 
 ## Setup
 

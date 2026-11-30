@@ -4,7 +4,7 @@
 **Source:** `vendordep/src/test/native/cpp/SparkWrapperParityTest.cpp`\
 **Tags:** `[SparkParity]`
 
-Checks that the C++ `SparkWrapper` sends the same values to a SPARK as the Java `SparkWrapper` does. A SPARK works in motor rotations, motor RPM and duty cycle, so the tests check that gains, setpoints, profile limits, soft limits, tolerances and wrapping are converted from YAMS mechanism units correctly. Each test also passes only on the fixed code, so it would catch the old bug.
+Checks that the C++ [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/SparkWrapper.html) sends the same values to a SPARK as the Java [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/SparkWrapper.html) does. A SPARK works in motor rotations, motor RPM and duty cycle, so the tests check that gains, setpoints, profile limits, soft limits, tolerances and wrapping are converted from YAMS mechanism units correctly. Each test also passes only on the fixed code, so it would catch the old bug.
 
 ## Setup
 

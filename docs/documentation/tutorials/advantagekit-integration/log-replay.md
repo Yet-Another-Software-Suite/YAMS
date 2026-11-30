@@ -137,9 +137,9 @@ Compare this to traditional AdvantageKit which requires **3 IO classes** (Real, 
 
 The steps in this tutorial follow one pattern for using YAMS with AdvantageKit:
 
-1. **The IO class builds the YAMS mechanism** (`Arm`, `Elevator`, `FlyWheel`, etc.), which simulates itself.
-2. **It reads the inputs from the mechanism's `SmartMotorController`** (`mechanism.getMotor()`).
-3. **It sends setpoints through the `SmartMotorController`**, such as `motor.setPosition(angle)` or `motor.setVelocity(velocity)`.
+1. **The IO class builds the YAMS mechanism** ([`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator), [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel), etc.), which simulates itself.
+2. **It reads the inputs from the mechanism's [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)** ([`mechanism.getMotor()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#visualization-and-simulation)).
+3. **It sends setpoints through the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)**, such as [`motor.setPosition(angle)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control) or [`motor.setVelocity(velocity)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control).
 4. **The subsystem only uses the IO interface and the logged inputs**, so replay makes the same decisions as the robot did.
 
 See the YAMS AdvantageKit examples for complete robot projects that log YAMS mechanisms with AdvantageKit: [Commands v2](../../../../examples/commands2/advantage_kit) and [Commands v3](../../../../examples/commands3/advantage_kit). They log from the subsystem without an IO layer, as in [Without an IO layer](direct-subsystem.md).

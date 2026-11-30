@@ -1,6 +1,6 @@
 # Building positional mechanisms (C++)
 
-**Goal:** Create `Arm`, `Elevator`, and `Pivot` subsystems in C++ with position control and physics simulation.
+**Goal:** Create [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html), [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html), and [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) subsystems in C++ with position control and physics simulation.
 
 The gains in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains. They match the Java guides, so you can compare the two line by line.
 
@@ -53,7 +53,7 @@ WPILib 2027 C++ types live in the `wpi::` namespaces (`wpi::units`, `wpi::math`,
 
 {% stepper %}
 {% step %}
-#### Configure the `SmartMotorControllerConfig`
+#### Configure the [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html)
 
 Use `WithFeedforward(const wpi::math::ArmFeedforward&)` and angular position limits. The motor config must know the gear ratio for accurate position tracking.
 
@@ -99,7 +99,7 @@ The wrapper applies the config when it is constructed, so finish configuring `mo
 {% endstep %}
 
 {% step %}
-#### Create an `ArmConfig`
+#### Create an [`ArmConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html)
 
 `WithArmLength`, `WithMinAngle`, and `WithMaxAngle` are required for simulation. All other fields are optional.
 
@@ -116,13 +116,13 @@ armConfig
 {% endstep %}
 
 {% step %}
-#### Construct the `Arm`
+#### Construct the [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html)
 
 ```cpp
 yams::mechanisms::positional::Arm arm{&armConfig, &motor};
 ```
 
-**Check it:** run the simulation. The code starts without an `ArmConfigurationException`. If it throws, the message names the missing setting.
+**Check it:** run the simulation. The code starts without an [`ArmConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ArmConfigurationException.html). If it throws, the message names the missing setting.
 {% endstep %}
 
 {% step %}
@@ -216,7 +216,7 @@ In C++ the `Trigger` factory is `IsNear(...)`. The Java equivalent is `near(...)
 {% step %}
 #### Configure the motor for linear travel
 
-Drum circumference converts rotations to linear distance. Set it on `SmartMotorControllerConfig`, before the linear limits and starting position that depend on it.
+Drum circumference converts rotations to linear distance. Set it on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html), before the linear limits and starting position that depend on it.
 
 ```cpp
 yams::motorcontrollers::SmartMotorControllerConfig motorConfig;
@@ -237,11 +237,11 @@ motorConfig
 
 **Check it:** the project builds.
 
-> **Note:** Drum radius does NOT go on `ElevatorConfig`; it's set on `SmartMotorControllerConfig` via `WithMechanismCircumference`, `WithMechanismDiameter`, or `WithMechanismRadius`.
+> **Note:** Drum radius does NOT go on [`ElevatorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ElevatorConfig.html); it's set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) via `WithMechanismCircumference`, `WithMechanismDiameter`, or `WithMechanismRadius`.
 {% endstep %}
 
 {% step %}
-#### Create an `ElevatorConfig`
+#### Create an [`ElevatorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ElevatorConfig.html)
 
 `WithCarriageMass`, `WithMinimumHeight`, and `WithMaximumHeight` are required for simulation.
 
@@ -258,7 +258,7 @@ elevatorConfig
 {% endstep %}
 
 {% step %}
-#### Construct the `Elevator`
+#### Construct the [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html)
 
 Build the motor controller as for the arm, in [Construct the motor controller](building-mechanisms-cpp.md#construct-the-motor-controller), then the elevator:
 
@@ -266,7 +266,7 @@ Build the motor controller as for the arm, in [Construct the motor controller](b
 yams::mechanisms::positional::Elevator elevator{&elevatorConfig, &motor};
 ```
 
-**Check it:** run the simulation. The code starts without an `ElevatorConfigurationException`.
+**Check it:** run the simulation. The code starts without an [`ElevatorConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ElevatorConfigurationException.html).
 {% endstep %}
 
 {% step %}
@@ -295,7 +295,7 @@ void SimulationPeriodic() override { elevator_->SimIterate(); }
 
 ## Building a Pivot
 
-A `Pivot` is a single-jointed rotational mechanism, like `Arm`, but without gravity acting on it. Use it for turrets, wrists, and other joints that turn in a level plane. It takes no arm length: give its moment of inertia directly with `WithMOI` on the motor config.
+A [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) is a single-jointed rotational mechanism, like [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html), but without gravity acting on it. Use it for turrets, wrists, and other joints that turn in a level plane. It takes no arm length: give its moment of inertia directly with `WithMOI` on the motor config.
 
 {% stepper %}
 {% step %}
@@ -321,7 +321,7 @@ motorConfig
 {% endstep %}
 
 {% step %}
-#### Create a `PivotConfig`
+#### Create a [`PivotConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/PivotConfig.html)
 
 `WithMinAngle` and `WithMaxAngle` are required for simulation.
 
@@ -337,19 +337,19 @@ pivotConfig
 {% endstep %}
 
 {% step %}
-#### Construct the `Pivot`
+#### Construct the [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html)
 
 ```cpp
 yams::mechanisms::positional::Pivot pivot{&pivotConfig, &motor};
 ```
 
-**Check it:** run the simulation. The code starts without a `PivotConfigurationException`.
+**Check it:** run the simulation. The code starts without a [`PivotConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/PivotConfigurationException.html).
 {% endstep %}
 
 {% step %}
 #### Command factories and triggers
 
-Same interface as `Arm`: `Run()`, `RunTo()`, `IsNear()`, `Gte()`, `Lte()`, `Between()`, `Max()`, `Min()`.
+Same interface as [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html): `Run()`, `RunTo()`, `IsNear()`, `Gte()`, `Lte()`, `Between()`, `Max()`, `Min()`.
 
 ```cpp
 void Periodic() override { pivot_->UpdateTelemetry(); }
@@ -369,11 +369,11 @@ void SimulationPeriodic() override { pivot_->SimIterate(); }
 {% endhint %}
 
 {% hint style="warning" %}
-`WithSubsystem(this)` must be set on `SmartMotorControllerConfig` before constructing the motor controller. Without it, command scheduling will not work correctly.
+`WithSubsystem(this)` must be set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) before constructing the motor controller. Without it, command scheduling will not work correctly.
 {% endhint %}
 
 {% hint style="warning" %}
-When running in simulation, the mechanism constructors throw their own configuration exception (`ArmConfigurationException`, `PivotConfigurationException` or `ElevatorConfigurationException`) if a value the physics model needs is missing: hard limits, starting position, and MOI for `Arm` and `Pivot` (plus arm length for `Arm`); carriage mass, height limits, starting position, and mechanism circumference for `Elevator`.
+When running in simulation, the mechanism constructors throw their own configuration exception ([`ArmConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ArmConfigurationException.html), [`PivotConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/PivotConfigurationException.html) or [`ElevatorConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ElevatorConfigurationException.html)) if a value the physics model needs is missing: hard limits, starting position, and MOI for [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) and [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) (plus arm length for [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html)); carriage mass, height limits, starting position, and mechanism circumference for [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html).
 {% endhint %}
 
 ## If it did not work
