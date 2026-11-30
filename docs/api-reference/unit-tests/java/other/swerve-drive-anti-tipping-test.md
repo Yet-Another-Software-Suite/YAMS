@@ -7,7 +7,7 @@ Checks `SwerveDriveConfig.withAntiTipping`. Once the robot's pitch or roll is pa
 
 ## Setup
 
-* A Commands v2 `SwerveDriveConfig` with no modules, whose gyro returns an attitude each test sets.
+* A Commands v2 [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html) with no modules, whose gyro returns an attitude each test sets.
 * Anti-tipping is set to a `kP` of 4 m/s, a 10° threshold, and a 1.5 m/s maximum correction.
 
 ## Tests

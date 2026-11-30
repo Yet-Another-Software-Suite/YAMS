@@ -21,7 +21,7 @@ The circumference belongs to the last part that turns: the drum, sprocket, pulle
 
 ## Set it in YAMS
 
-Use **exactly one** of these methods in your `SmartMotorControllerConfig`. They all set the same value, so if you call more than one, the last call wins. Pick the one that matches what you can measure. Each line below is a fragment that goes in the config chain.
+Use **exactly one** of these methods in your [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). They all set the same value, so if you call more than one, the last call wins. Pick the one that matches what you can measure. Each line below is a fragment that goes in the config chain.
 
 ```java
 // A sprocket on chain: pass the chain pitch and the tooth count.
@@ -60,7 +60,7 @@ SmartMotorControllerConfig smcConfig = new SmartMotorControllerConfig(this)
 
 ### A cascading elevator
 
-In a cascading elevator each stage pulls the next, so the carriage moves faster than the chain or cable: with two moving stages, twice as fast. Tell the motor config with `withCascadingElevatorStages(2)`, called **after** `withGearing(...)`: it divides the gearing already set by the number of stages, so a `withGearing` call after it replaces the result. See [`withCascadingElevatorStages`](../reference/editor/config/gearing-and-units.md#withcascadingelevatorstages).
+In a cascading elevator each stage pulls the next, so the carriage moves faster than the chain or cable: with two moving stages, twice as fast. Tell the motor config with [`withCascadingElevatorStages(2)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), called **after** [`withGearing(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement): it divides the gearing already set by the number of stages, so a [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) call after it replaces the result. See [`withCascadingElevatorStages`](../reference/editor/config/gearing-and-units.md#withcascadingelevatorstages).
 
 {% code title="ExampleSubsystem.java (fragment)" %}
 ```java
@@ -70,10 +70,10 @@ In a cascading elevator each stage pulls the next, so the carriage moves faster 
 ```
 {% endcode %}
 
-`ElevatorConfig.withStages(...)` is a different thing: it gives the height each stage travels, so YAMS can draw every stage on a 3D model. It does not change the gearing, so a cascading elevator needs both. See [How do I show an elevator's stages on a 3D robot model?](../how-to-simulation-and-logging/how-do-i-show-my-mechanisms-on-a-3d-robot-model/how-do-i-show-an-elevators-stages-on-a-3d-robot-model.md)
+[`ElevatorConfig.withStages(...)`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#builder-methods) is a different thing: it gives the height each stage travels, so YAMS can draw every stage on a 3D model. It does not change the gearing, so a cascading elevator needs both. See [How do I show an elevator's stages on a 3D robot model?](../how-to-simulation-and-logging/how-do-i-show-my-mechanisms-on-a-3d-robot-model/how-do-i-show-an-elevators-stages-on-a-3d-robot-model.md)
 
 {% hint style="warning" %}
-The height YAMS reports is measured from where the carriage was when the robot turned on, not from the floor. If you want heights from the floor, set `withStartingPosition` to the carriage's real starting height and set your limits to match.
+The height YAMS reports is measured from where the carriage was when the robot turned on, not from the floor. If you want heights from the floor, set [`withStartingPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) to the carriage's real starting height and set your limits to match.
 {% endhint %}
 
 ## Check it
@@ -84,7 +84,7 @@ The height YAMS reports is measured from where the carriage was when the robot t
 
 ## If it did not work
 
-* **The reading is off by a constant factor.** Check the gearing first (`withGearing`), then the circumference. A cascading elevator also needs `withCascadingElevatorStages`, after `withGearing`: see [A cascading elevator](how-to-find-your-mechanism-circumference.md#a-cascading-elevator).
+* **The reading is off by a constant factor.** Check the gearing first ([`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement)), then the circumference. A cascading elevator also needs [`withCascadingElevatorStages`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), after [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement): see [A cascading elevator](how-to-find-your-mechanism-circumference.md#a-cascading-elevator).
 * **The reading goes the wrong way.** The motor is inverted; see [Troubleshooting](../tutorials/troubleshooting.md).
 
 ## Read more

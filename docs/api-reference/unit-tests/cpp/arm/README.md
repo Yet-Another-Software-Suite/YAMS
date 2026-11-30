@@ -6,7 +6,7 @@ An arm under duty cycle and position control on every motor controller and profi
 
 | Test file              | Tests | What it checks                                                                                                                                  |
 | ---------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| [ArmTest](arm-test.md) | 4     | Checks that a single jointed arm moves under duty cycle and position control on every motor controller and profile, directly and through `Arm`. |
+| [ArmTest](arm-test.md) | 4     | Checks that a single jointed arm moves under duty cycle and position control on every motor controller and profile, directly and through [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html). |
 
 ## Run the group
 

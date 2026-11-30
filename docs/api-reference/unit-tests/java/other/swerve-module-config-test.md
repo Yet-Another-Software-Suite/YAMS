@@ -7,7 +7,7 @@ Checks swerve module optimization in `SwerveModuleConfig.getOptimizedState` and 
 
 ## Setup
 
-* A `SwerveModuleConfig` with no motor controllers, optimization on, and a 0.1 m/s velocity deadband. Each test passes in the wheel's measured angle.
+* A [`SwerveModuleConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveModuleConfig.html) with no motor controllers, optimization on, and a 0.1 m/s velocity deadband. Each test passes in the wheel's measured angle.
 
 ## Tests
 

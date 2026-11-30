@@ -6,11 +6,11 @@ This documentation tracks YAMS for WPILib 2027 (`2027_alpha7`), where robot code
 
 ## Features
 
-* **Motor controller abstraction:** a single `SmartMotorController` interface over SPARK MAX, SPARK FLEX, TalonFX, TalonFXS, Thrifty Nova, and FIRST A301
-* **Mechanism classes:** `Arm`, `Elevator`, `Pivot`, `FlyWheel`, `DoubleJointedArm`, `DifferentialMechanism`, and `SwerveDrive` (`DoubleJointedArm` and `DifferentialMechanism` are Java only)
+* **Motor controller abstraction:** a single [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) interface over SPARK MAX, SPARK FLEX, TalonFX, TalonFXS, Thrifty Nova, and FIRST A301
+* **Mechanism classes:** [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html), [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html), [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html), [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html), [`DoubleJointedArm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DoubleJointedArm.html), [`DifferentialMechanism`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html), and [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html) ([`DoubleJointedArm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DoubleJointedArm.html) and [`DifferentialMechanism`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html) are Java only)
 * **Advanced control:** LQR, exponential motion profiles, trapezoidal profiles, and a derivative-time filter
-* **Extended units:** `YUnits` constants and `EasyCRT` multi-encoder absolute position solver
-* **Simulation:** built-in sim support for all mechanism classes via WPILib's simulation framework, with one shared `BatterySim` across every motor controller
+* **Extended units:** [`YUnits`](https://javadocs.yassrobotics.com/yams/yams/core/units/YUnits.html) constants and [`EasyCRT`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html) multi-encoder absolute position solver
+* **Simulation:** built-in sim support for all mechanism classes via WPILib's simulation framework, with one shared [`BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html) across every motor controller
 * **Commands v2 and v3:** the same mechanisms with `Command` and `Trigger` factories for either WPILib command framework (Java)
 
 ## Quick navigation

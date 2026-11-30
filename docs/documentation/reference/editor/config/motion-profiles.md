@@ -32,8 +32,8 @@ Graph the mechanism's velocity against the setpoint velocity during a long move.
 
 ### Other ways to set it
 
-* `withProfile(TrapezoidProfile.Constraints)` takes WPILib's constraints directly, in rotations (or meters) per second and per second squared, and replaces any exponential profile. It prints a reminder of those units at startup. Prefer `withTrapezoidalProfile`, which takes units.
-* `withTrapezoidalProfileConstraints(TrapezoidProfile.Constraints)` replaces only the numbers of an existing trapezoidal profile, keeping whether it is a position or velocity profile and whether it is in rotations or meters. Live tuning uses it. You rarely need it in a config.
+* [`withProfile(TrapezoidProfile.Constraints)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) takes WPILib's constraints directly, in rotations (or meters) per second and per second squared, and replaces any exponential profile. It prints a reminder of those units at startup. Prefer [`withTrapezoidalProfile`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), which takes units.
+* [`withTrapezoidalProfileConstraints(TrapezoidProfile.Constraints)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) replaces only the numbers of an existing trapezoidal profile, keeping whether it is a position or velocity profile and whether it is in rotations or meters. Live tuning uses it. You rarely need it in a config.
 
 ## Velocity profiles for flywheels
 
@@ -46,7 +46,7 @@ For mechanisms that hold a speed, such as a flywheel, the same method takes a ma
                         RotationsPerSecondPerSecond.per(Second).of(2000))
 ```
 
-`withVelocityTrapezoidalProfile(true)` marks an existing trapezoidal profile as a velocity profile. The overload above does that for you.
+[`withVelocityTrapezoidalProfile(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) marks an existing trapezoidal profile as a velocity profile. The overload above does that for you.
 
 ## `withExponentialProfile`
 
@@ -62,11 +62,11 @@ An exponential profile follows what a DC motor can actually do: hard acceleratio
 
 Call it after [`withGearing`](gearing-and-units.md#withgearing): the versions that take a motor work the profile out from the gearing that is already set.
 
-`withProfile(ExponentialProfile.Constraints)` also sets an exponential profile from WPILib's constraints directly.
+[`withProfile(ExponentialProfile.Constraints)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) also sets an exponential profile from WPILib's constraints directly.
 
 You give it a maximum voltage and either the mechanism (its motor and its moment of inertia, or its mass and drum radius) or a maximum velocity and acceleration. YAMS works out starting values of the profile's kV and kA from those. Tune kV and kA directly from there, as CTRE's Motion Magic Expo documentation describes, and pass your tuned values with `ExponentialProfile.Constraints.fromCharacteristics(maxVoltage, kV, kA)`.
 
-[Exponential profiles](../../../understanding/exponential-profiles.md) explains when to use one and how to tune it.
+[Exponential profiles](../../../understanding/exponential-profiles/README.md) explains when to use one and how to tune it.
 
 ## Where each profile runs
 
@@ -80,4 +80,4 @@ Where the profile runs decides which other options are available: see [where the
 
 ## Code reference
 
-* [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html)
+* [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)

@@ -7,7 +7,7 @@ icon: sliders
 
 # How do I write my own mechanism command?
 
-The built-in commands, `run`, `runTo`, `set` and `setVoltage`, cover most needs. When they do not, for example when the target needs extra logic every loop, when an AdvantageKit IO class sets it, or when a state machine decides it, set the target yourself with the mechanism's **setpoint functions**. This page shows each case.
+The built-in commands, [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control), cover most needs. When they do not, for example when the target needs extra logic every loop, when an AdvantageKit IO class sets it, or when a state machine decides it, set the target yourself with the mechanism's **setpoint functions**. This page shows each case.
 
 [Controlling a mechanism](../reference/controlling-a-mechanism.md#setpoint-functions) lists every setpoint function for each mechanism.
 
@@ -61,11 +61,11 @@ public class OffsetArmCommand extends Command
 }
 ```
 
-`getArm()` is a getter you add to `ArmSubsystem` that returns its YAMS `Arm` field. The command never finishes, so bind it with `whileTrue`, or use it as a default command.
+`getArm()` is a getter you add to `ArmSubsystem` that returns its YAMS [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) field. The command never finishes, so bind it with `whileTrue`, or use it as a default command.
 {% endtab %}
 
 {% tab title="Commands v3" %}
-Commands v3 has no command classes with `execute()`. Write the same logic as a `while (true)` coroutine in your `ArmMechanism`, where `arm` is its YAMS `Arm` field:
+Commands v3 has no command classes with `execute()`. Write the same logic as a `while (true)` coroutine in your `ArmMechanism`, where `arm` is its YAMS [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) field:
 
 ```java
 // In ArmMechanism
@@ -86,11 +86,11 @@ public Command offsetTo(Supplier<Angle> target)
 }
 ```
 
-`run(...)` on a `Mechanism` requires that mechanism, so no other command drives the arm at the same time.
+[`run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) on a `Mechanism` requires that mechanism, so no other command drives the arm at the same time.
 {% endtab %}
 {% endtabs %}
 
-To end a command like this when the arm arrives, check `arm.isNear(goal, tolerance)`: in Commands v2 return it from `isFinished()`, and in Commands v3 make it the `while` condition.
+To end a command like this when the arm arrives, check [`arm.isNear(goal, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries): in Commands v2 return it from `isFinished()`, and in Commands v3 make it the `while` condition.
 
 ## An AdvantageKit IO class
 
@@ -186,10 +186,10 @@ How it behaves:
 
 ## Driving the motor controller yourself
 
-You can skip the mechanism and call the `SmartMotorController` from `arm.getMotorController()`, with `setPosition(...)`, `setVelocity(...)`, `setVoltage(...)` or `setDutyCycle(...)`. Unlike the setpoint functions, these calls do not start or stop the closed loop, so your command calls `startClosedLoopController()` or `stopClosedLoopController()` once when it starts. [How do I control a mechanism without a mechanism class?](how-do-i-control-a-mechanism-without-a-mechanism-class.md) shows this in full.
+You can skip the mechanism and call the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) from [`arm.getMotorController()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries), with [`setPosition(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control), [`setVelocity(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control), [`setVoltage(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control) or [`setDutyCycle(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control). Unlike the setpoint functions, these calls do not start or stop the closed loop, so your command calls [`startClosedLoopController()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) or [`stopClosedLoopController()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) once when it starts. [How do I control a mechanism without a mechanism class?](how-do-i-control-a-mechanism-without-a-mechanism-class.md) shows this in full.
 
 <figure><img src="../.gitbook/assets/setpoint-closed-loop-state.png" alt="Two panels for calls made straight to the SmartMotorController. Position or velocity requests, motor.setPosition and motor.setVelocity, need the closed loop running: call startClosedLoopController once when your command starts, or the request is ignored and the mechanism does not move. Voltage or duty cycle requests, motor.setVoltage and motor.setDutyCycle, need the closed loop stopped: call stopClosedLoopController once when your command starts, or the loop overwrites your output on its next run. This only matters when the closed loop runs on the SystemCore. The mechanism setpoint functions and command helpers do it for you."><figcaption><p>Calling the motor controller directly: start the closed loop for position and velocity, stop it for voltage and duty cycle. The setpoint functions do this for you.</p></figcaption></figure>
 
 ## Read more
 
-[When mechanism commands end](../understanding/run-vs-runto.md) explains how your command fits with `runTo` and the default command.
+[When mechanism commands end](../understanding/run-vs-runto.md) explains how your command fits with [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and the default command.

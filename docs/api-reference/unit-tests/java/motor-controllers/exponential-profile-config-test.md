@@ -7,7 +7,7 @@ Checks the exponential profile constraints that `withExponentialProfile` builds.
 
 ## Setup
 
-* Each test uses a `SmartMotorControllerConfig` with a 12:1 gearing (3:1 then 4:1). No motor controller or simulation is created.
+* Each test uses a [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) with a 12:1 gearing (3:1 then 4:1). No motor controller or simulation is created.
 
 ## Tests
 

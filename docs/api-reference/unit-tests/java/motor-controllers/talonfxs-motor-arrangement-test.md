@@ -3,7 +3,7 @@
 **Group:** [motor-controllers](./)\
 **Source:** `vendordep/src/test/java/yams/core/motorcontrollers/TalonFXSMotorArrangementTest.java`
 
-Checks that `TalonFXSWrapper` sets the right motor arrangement and advanced hall support for each motor a TalonFXS can drive. A wrong arrangement means the TalonFXS commutates the motor incorrectly.
+Checks that [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) sets the right motor arrangement and advanced hall support for each motor a TalonFXS can drive. A wrong arrangement means the TalonFXS commutates the motor incorrectly.
 
 ## Setup
 

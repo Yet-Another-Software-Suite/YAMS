@@ -163,7 +163,7 @@ public void simulationPeriodic() {
 This pattern is simpler and **does support log replay**, but with a key difference: during replay, the full YAMS simulation runs alongside the logged data. This means:
 
 * **Pro**: You get full simulation behavior during replay, which can help debug physics-related issues
-* **Con**: Replay requires more processing power since every `SmartMotorController` and Mechanism simulates its physics
+* **Con**: Replay requires more processing power since every [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) and Mechanism simulates its physics
 
 Choose the IO layer pattern if you need lightweight replay; choose this direct pattern if you prefer simplicity and don't mind the extra processing during replay.
 

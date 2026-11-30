@@ -38,7 +38,7 @@ The first C++ build compiles the whole project, so it takes a few minutes. Later
 ### Drive it
 
 1. Connect a controller to your computer, then drag it from **System Joysticks** to **Joystick\[0]**. Commands v3: drag it to **Joystick\[1]** instead, because the Command v3 template's controller is on port 1 (`DriverConstants.DRIVER_CONTROLLER_PORT`).
-2. Open the simulated mechanism with **NetworkTables -> Mechanisms -> Arm -> mechanism**. It is named after the `withTelemetry("Arm", ...)` on the `ArmConfig`.
+2. Open the simulated mechanism with **NetworkTables -> Mechanisms -> Arm -> mechanism**. It is named after the [`withTelemetry("Arm", ...)`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config#builder-methods) on the [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config).
 
 <figure><img src="../../.gitbook/assets/image (15).png" alt="The NetworkTables menu of the Sim GUI, opened to the arm&#x27;s mechanism"><figcaption></figcaption></figure>
 

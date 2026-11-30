@@ -1,6 +1,6 @@
 # Setting up swerve drive (C++)
 
-**Goal:** Create a fully functional `SwerveDrive` subsystem in C++ with field-relative driving, odometry, and simulation.
+**Goal:** Create a fully functional [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html) subsystem in C++ with field-relative driving, odometry, and simulation.
 
 The gains and encoder offsets in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains. The code blocks are pieces of one `DriveSubsystem` class: the hardware, configs, wrappers and modules are all members of it. The complete class is the `SwerveSubsystem.cpp` example at the end of the page.
 
@@ -44,7 +44,7 @@ WPILib 2027 renamed `ChassisSpeeds` to `wpi::math::ChassisVelocities` and `Swerv
 {% step %}
 #### Configure drive and azimuth motor controllers
 
-Each swerve module needs two `SmartMotorController` instances: one for the drive wheel (velocity control) and one for the azimuth (steering angle, position control).
+Each swerve module needs two [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) instances: one for the drive wheel (velocity control) and one for the azimuth (steering angle, position control).
 
 ```cpp
 // Drive motor config: velocity PID + feedforward
@@ -104,7 +104,7 @@ yams::motorcontrollers::remote::TalonFXWrapper azimuthMotorFL{
 {% endstep %}
 
 {% step %}
-#### Create a `SwerveModuleConfig` for each module
+#### Create a [`SwerveModuleConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveModuleConfig.html) for each module
 
 Pass drive and azimuth motor controllers, then set the wheel radius, the module location (relative to robot center), the absolute encoder supplier, and its offset.
 
@@ -138,7 +138,7 @@ Repeat for `FrontRight`, `BackLeft`, `BackRight` with their positions and offset
 {% endstep %}
 
 {% step %}
-#### Construct `SwerveModule` instances
+#### Construct [`SwerveModule`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html) instances
 
 ```cpp
 yams::mechanisms::swerve::SwerveModule frontLeft{&frontLeftModuleConfig};
@@ -151,7 +151,7 @@ yams::mechanisms::swerve::SwerveModule backRight{&backRightModuleConfig};
 {% endstep %}
 
 {% step %}
-#### Create a `SwerveDriveConfig`
+#### Create a [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html)
 
 Collect the four modules, set kinematic limits, and provide a gyro supplier. `WithGyro` takes either the yaw as a `wpi::units::degree_t`, as here, or the gyro's full attitude as a `wpi::math::Rotation3d`.
 
@@ -175,7 +175,7 @@ driveConfig
 {% endstep %}
 
 {% step %}
-#### Construct `SwerveDrive`
+#### Construct [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html)
 
 The template parameter must match the number of modules passed to `WithModules`:
 
@@ -189,7 +189,7 @@ yams::mechanisms::swerve::SwerveDrive<4> swerveDrive{&driveConfig};
 {% step %}
 #### Integrate into a subsystem
 
-The subsystem owns the `SwerveInputStream` so it lives as long as the drive command that reads it. The constructor and the members are left out here: they are the pieces above.
+The subsystem owns the [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html) so it lives as long as the drive command that reads it. The constructor and the members are left out here: they are the pieces above.
 
 ```cpp
 class DriveSubsystem : public wpi::cmd::SubsystemBase {
@@ -229,9 +229,9 @@ private:
 {% endstep %}
 
 {% step %}
-#### Set up driver input with `SwerveInputStream`
+#### Set up driver input with [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html)
 
-`SwerveInputStream<4>` translates raw joystick axes into field-relative `wpi::math::ChassisVelocities`. Pass the `SwerveDrive` reference as the first argument, then set a rotation axis with `WithControllerRotationAxis`.
+`SwerveInputStream<4>` translates raw joystick axes into field-relative `wpi::math::ChassisVelocities`. Pass the [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html) reference as the first argument, then set a rotation axis with `WithControllerRotationAxis`.
 
 ```cpp
 // In RobotContainer or a drive command factory:
@@ -283,7 +283,7 @@ InputStream headingInput =
 {% step %}
 #### Azimuth encoder seeding
 
-Azimuth encoders are seeded automatically during `SwerveModule` construction. If you need to re-seed after the CAN bus has fully settled, call `SeedAzimuthEncoder()` on each module:
+Azimuth encoders are seeded automatically during [`SwerveModule`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html) construction. If you need to re-seed after the CAN bus has fully settled, call `SeedAzimuthEncoder()` on each module:
 
 ```cpp
 frontLeft.SeedAzimuthEncoder();
@@ -298,7 +298,7 @@ backRight.SeedAzimuthEncoder();
 {% step %}
 #### Auto-align (`DriveToPose`) and live PID tuning
 
-`DriveToPose(wpi::math::Pose2d)` returns a `wpi::cmd::CommandPtr` that drives the robot to a field-relative pose using the `WithTranslationController`/`WithRotationController` PID gains set on `SwerveDriveConfig`:
+`DriveToPose(wpi::math::Pose2d)` returns a `wpi::cmd::CommandPtr` that drives the robot to a field-relative pose using the `WithTranslationController`/`WithRotationController` PID gains set on [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html):
 
 ```cpp
 wpi::cmd::CommandPtr DriveSubsystem::DriveToPoseCommand(wpi::math::Pose2d target) {
@@ -341,7 +341,7 @@ At `TelemetryVerbosity::HIGH`, `SwerveDrive<N>` also publishes a live tuning com
 ## Notes
 
 {% hint style="warning" %}
-`WithSubsystem(this)` must be set on every `SmartMotorControllerConfig` **and** on `SwerveDriveConfig` before construction. Without it, command scheduling will not work correctly.
+`WithSubsystem(this)` must be set on every [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) **and** on [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html) before construction. Without it, command scheduling will not work correctly.
 {% endhint %}
 
 {% hint style="info" %}
@@ -349,7 +349,7 @@ At `TelemetryVerbosity::HIGH`, `SwerveDrive<N>` also publishes a live tuning com
 {% endhint %}
 
 {% hint style="info" %}
-**Gyro mounted on its side?** Supply the full attitude with `WithGyro` (a `Rotation3d`), then call `.WithGyroHeadingAxis(yams::mechanisms::config::GyroAxis::ROLL)` or `GyroAxis::PITCH` on `SwerveDriveConfig` to say which gyro axis points up through the robot. The default is `GyroAxis::YAW`, for a gyro mounted flat.
+**Gyro mounted on its side?** Supply the full attitude with `WithGyro` (a `Rotation3d`), then call `.WithGyroHeadingAxis(yams::mechanisms::config::GyroAxis::ROLL)` or `GyroAxis::PITCH` on [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html) to say which gyro axis points up through the robot. The default is `GyroAxis::YAW`, for a gyro mounted flat.
 {% endhint %}
 
 ## If it did not work

@@ -1,6 +1,6 @@
 # Configuring a motor controller
 
-**Goal:** Build and instantiate a `SmartMotorController` ready for use in a mechanism or standalone.
+**Goal:** Build and instantiate a [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) ready for use in a mechanism or standalone.
 
 The gains in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains.
 
@@ -12,10 +12,10 @@ The gains in this guide are placeholders, as [the overview](guides.md#the-gains-
 
 Identify which motor controller you are using:
 
-* **REV SPARK MAX / SPARK FLEX**: requires the REVLib 2027 vendordep. Wrapped by `SparkWrapper`.
-* **CTRE TalonFX / TalonFXS**: requires the Phoenix 6 vendordep. Wrapped by `TalonFXWrapper` / `TalonFXSWrapper`.
-* **Thrifty Nova**: requires the ThriftyLib 2027 vendordep. Wrapped by `NovaWrapper`.
-* **FIRST A301**: requires the REVLib 2027 vendordep. Wrapped by `A301Wrapper`.
+* **REV SPARK MAX / SPARK FLEX**: requires the REVLib 2027 vendordep. Wrapped by [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/SparkWrapper.html).
+* **CTRE TalonFX / TalonFXS**: requires the Phoenix 6 vendordep. Wrapped by [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html) / [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html).
+* **Thrifty Nova**: requires the ThriftyLib 2027 vendordep. Wrapped by [`NovaWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/NovaWrapper.html).
+* **FIRST A301**: requires the REVLib 2027 vendordep. Wrapped by [`A301Wrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/A301Wrapper.html).
 
 Add the appropriate vendordep to your project before proceeding.
 
@@ -23,11 +23,11 @@ Add the appropriate vendordep to your project before proceeding.
 {% endstep %}
 
 {% step %}
-#### Create a `SmartMotorControllerConfig` and chain builder methods
+#### Create a [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) and chain builder methods
 
-`SmartMotorControllerConfig` follows the builder pattern. Call the methods you need and chain them together. At minimum, set gearing, a closed loop controller (PID), and zero power mode.
+[`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) follows the builder pattern. Call the methods you need and chain them together. At minimum, set gearing, a closed loop controller (PID), and zero power mode.
 
-In Java, import `SmartMotorControllerConfig` from the command framework package you installed and pass the owning `Subsystem` (Commands v2) or `Mechanism` (Commands v3) to the constructor. Everything else comes from `yams.core`.
+In Java, import [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) from the command framework package you installed and pass the owning `Subsystem` (Commands v2) or `Mechanism` (Commands v3) to the constructor. Everything else comes from `yams.core`.
 
 {% tabs %}
 {% tab title="Commands v2" %}
@@ -97,7 +97,7 @@ config.WithSubsystem(this)
 {% step %}
 #### Construct the concrete motor controller
 
-Pass the vendor hardware object, the WPILib `DCMotor` model, and the config to the appropriate constructor. The Java wrappers live in `yams.core.motorcontrollers.local` (`SparkWrapper`, `NovaWrapper`, `A301Wrapper`) and `yams.core.motorcontrollers.remote` (`TalonFXWrapper`, `TalonFXSWrapper`).
+Pass the vendor hardware object, the WPILib `DCMotor` model, and the config to the appropriate constructor. The Java wrappers live in `yams.core.motorcontrollers.local` ([`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/SparkWrapper.html), [`NovaWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/NovaWrapper.html), [`A301Wrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/A301Wrapper.html)) and `yams.core.motorcontrollers.remote` ([`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html), [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html)).
 
 **Java (REV SPARK):**
 
@@ -195,7 +195,7 @@ In C++ the hardware object and the config are passed by pointer and must outlive
 {% step %}
 #### Pass the result to a mechanism or use it directly
 
-The returned `SmartMotorController` is ready to hand to a mechanism. Continue with the guide for yours: [an arm](building-an-arm.md), [an elevator](building-an-elevator.md), [a flywheel](building-a-flywheel.md) or [a swerve drive](setting-up-swerve.md), or the [C++ mechanisms](building-mechanisms-cpp.md).
+The returned [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) is ready to hand to a mechanism. Continue with the guide for yours: [an arm](building-an-arm.md), [an elevator](building-an-elevator.md), [a flywheel](building-a-flywheel.md) or [a swerve drive](setting-up-swerve.md), or the [C++ mechanisms](building-mechanisms-cpp.md).
 
 ```java
 Arm arm = new Arm(armConfig, motor);

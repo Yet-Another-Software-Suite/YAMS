@@ -3,7 +3,7 @@
 **Group:** [absolute-encoders](./)\
 **Source:** `vendordep/src/test/java/yams/core/motorcontrollers/CANcoderTest.java`
 
-Checks that a `TalonFXWrapper` with a CANcoder as its external encoder configures the CANcoder from the `SmartMotorControllerConfig`: its discontinuity point from the wrapping range, and its zero offset. It also checks that a wrapping range the CANcoder cannot read is rejected.
+Checks that a [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html) with a CANcoder as its external encoder configures the CANcoder from the [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html): its discontinuity point from the wrapping range, and its zero offset. It also checks that a wrapping range the CANcoder cannot read is rejected.
 
 ## Setup
 
@@ -17,7 +17,7 @@ Checks that a `TalonFXWrapper` with a CANcoder as its external encoder configure
 | `testWrappingCenteredOnZeroApplied`        | Continuous wrapping over -0.5 to 0.5 rotations builds without throwing and sets the CANcoder's `AbsoluteSensorDiscontinuityPoint` to 0.5.                             |
 | `testWrappingAppliedWithoutContinuousWrap` | Plain wrapping (`withWrapping`) over -0.5 to 0.5 rotations sets the CANcoder's `AbsoluteSensorDiscontinuityPoint` to 0.5, and the Talon's `ContinuousWrap` stays off. |
 | `testWrappingFromZeroApplied`              | Continuous wrapping over 0 to 1 rotation builds without throwing and sets the `AbsoluteSensorDiscontinuityPoint` to 1.                                                |
-| `testWrappingTheCANcoderCannotReadThrows`  | Continuous wrapping over 0.5 to 1.5 rotations throws `SmartMotorControllerConfigurationException`, since a CANcoder reads at most 0 to 1 rotation.                    |
+| `testWrappingTheCANcoderCannotReadThrows`  | Continuous wrapping over 0.5 to 1.5 rotations throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html), since a CANcoder reads at most 0 to 1 rotation.                    |
 | `testZeroOffsetApplied`                    | A 45° external encoder zero offset builds without throwing. It does not read the offset back from the CANcoder.                                                       |
 | `testCANcoderConfiguredWithoutWrapping`    | A CANcoder with no wrapping at all builds without throwing.                                                                                                           |
 

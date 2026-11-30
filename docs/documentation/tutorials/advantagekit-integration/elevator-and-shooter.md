@@ -9,12 +9,12 @@ An elevator and a shooter follow the same steps as the arm: an IO interface, one
 The differences from the arm:
 
 * **The elevator** logs its height in meters, takes a `Distance`, and needs a drum radius and a carriage weight for its simulation.
-* **The shooter** is a `FlyWheel`: it logs a velocity, takes an `AngularVelocity`, and has no position.
+* **The shooter** is a [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel): it logs a velocity, takes an `AngularVelocity`, and has no position.
 
 The code below is for Commands v2. For Commands v3, make the same changes as in the arm's Commands v3 tabs:
 
 * The interface and IO classes go in `mechanisms/akit` with `package first.robot.mechanisms.akit;`.
-* The IO classes import `org.wpilib.command3.Mechanism`, `yams.commands3.config.SmartMotorControllerConfig` and `yams.commands3.mechanisms.Elevator` (or `FlyWheel`), and their constructor takes a `Mechanism`.
+* The IO classes import `org.wpilib.command3.Mechanism`, `yams.commands3.config.SmartMotorControllerConfig` and `yams.commands3.mechanisms.Elevator` (or [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel)), and their constructor takes a `Mechanism`.
 * The subsystem is a `Mechanism`: use the **Java, Commands v3** tab.
 
 ## Elevator
@@ -265,7 +265,7 @@ public class ElevatorMechanism implements Mechanism {
 
 Create it with `new ElevatorSubsystem(ElevatorIOTalonFX::new)` (or `new ElevatorMechanism(...)`), with the same replay check as the arm.
 
-**Check:** in simulation, run `setHeight(Meters.of(1))`. `AdvantageKit/Elevator/PositionMeters` rises from `0.5` to about `1.0` within about two seconds.
+**Check:** in simulation, run [`setHeight(Meters.of(1))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories). `AdvantageKit/Elevator/PositionMeters` rises from `0.5` to about `1.0` within about two seconds.
 
 ## Shooter
 
@@ -507,4 +507,4 @@ public class ShooterMechanism implements Mechanism {
 
 Create it with `new ShooterSubsystem(ShooterIOTalonFX::new)` (or `new ShooterMechanism(...)`), with the same replay check as the arm.
 
-**Check:** in simulation, run `setVelocity(RPM.of(3000))`. `AdvantageKit/Shooter/VelocityRotationsPerSec` rises to about `50` (3000 RPM) within about four seconds.
+**Check:** in simulation, run [`setVelocity(RPM.of(3000))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control). `AdvantageKit/Shooter/VelocityRotationsPerSec` rises to about `50` (3000 RPM) within about four seconds.
