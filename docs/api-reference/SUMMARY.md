@@ -40,6 +40,8 @@
   * [SwerveDriveConfig](java-reference/swerve/swerve-drive-config.md)
   * [SwerveModuleConfig](java-reference/swerve/swerve-module-config.md)
   * [SwerveInputStream](java-reference/swerve/swerve-input-stream.md)
+  * [SwerveDriveTelemetryConfig](java-reference/swerve/swerve-drive-telemetry-config.md)
+  * [SwerveModuleTelemetryConfig](java-reference/swerve/swerve-module-telemetry-config.md)
 * [Gearing](java-reference/gearing/README.md)
   * [GearBox](java-reference/gearing/gearbox.md)
   * [Sprocket](java-reference/gearing/sprocket.md)

@@ -59,7 +59,7 @@ The `modules/drive/*` and `modules/azimuth/*` fields are **shared across every m
 
 ### Using `SwerveDriveTelemetryConfig` directly
 
-Pass a `SwerveDriveTelemetryConfig` instead of a verbosity level when you need finer control than a preset gives you, such as disabling the auto-align tuning fields, or routing telemetry to a DataLog instead of NetworkTables during competition:
+Pass a [`SwerveDriveTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config) instead of a verbosity level when you need finer control than a preset gives you, such as disabling the auto-align tuning fields, or routing telemetry to a DataLog instead of NetworkTables during competition:
 
 ```java
 SwerveDriveTelemetryConfig telemetryCfg =
@@ -76,14 +76,14 @@ SwerveDriveConfig config = new SwerveDriveConfig(this, fl, fr, bl, br)
       .withTelemetry("swerve", telemetryCfg);
 ```
 
-`SwerveDriveTelemetryConfig(TelemetryVerbosity)` is a shorthand constructor equivalent to `new SwerveDriveTelemetryConfig().withTelemetryVerbosity(verbosity)`, useful when you're about to layer more `with*()` calls on top anyway. `SwerveModuleTelemetryConfig` has the same shorthand. See [Telemetry](../telemetry.md) for the shared telemetry architecture these configs build on.
+`SwerveDriveTelemetryConfig(TelemetryVerbosity)` is a shorthand constructor equivalent to `new SwerveDriveTelemetryConfig().withTelemetryVerbosity(verbosity)`, useful when you're about to layer more `with*()` calls on top anyway. [`SwerveModuleTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config) has the same shorthand. See [Telemetry](../telemetry.md) for the shared telemetry architecture these configs build on.
 
 Each field also has its own `with*()` method. The drive's and the module's telemetry configs work the same way as a motor's: every field is off until a verbosity level or a `with*()` method turns it on.
 
 | Config                        | Passed to                                        | Notable fields                                                                                                                        |
 | ----------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `SwerveDriveTelemetryConfig`  | [`SwerveDriveConfig.withTelemetry(name, config)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)  | `withPose()`, [`withRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), [`withGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), `withCurrentModuleStates()`, `withDesiredModuleStates()`, `withMaximumModuleVelocity()` |
-| `SwerveModuleTelemetryConfig` | [`SwerveModuleConfig.withTelemetry(name, config)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) | [`withAbsoluteEncoder()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods), `withState()`                                                                                                |
+| [`SwerveDriveTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config)  | [`SwerveDriveConfig.withTelemetry(name, config)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)  | [`withPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`withRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`withGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`withCurrentModuleStates()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`withDesiredModuleStates()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`withMaximumModuleVelocity()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields) |
+| [`SwerveModuleTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config) | [`SwerveModuleConfig.withTelemetry(name, config)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) | [`withAbsoluteEncoder()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config#builder-methods), [`withState()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config#builder-methods)                                                                                                |
 
 ```java
 SwerveDriveTelemetryConfig driveTelemetryConfig = new SwerveDriveTelemetryConfig()
@@ -107,13 +107,13 @@ SwerveDriveConfig driveConfig = new SwerveDriveConfig(this, frontLeft, frontRigh
 ## Things that differ from a motor's telemetry
 
 * **The name is required.** [`SwerveDriveConfig.withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) always takes the name first: [`withTelemetry(name, TelemetryVerbosity)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) or [`withTelemetry(name, SwerveDriveTelemetryConfig)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods). There is no `withTelemetryName(...)`.
-* **DataLog is set on the telemetry config.** [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) and [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config) have no [`withDataLogName(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config#builder-methods-output-channels). Use `SwerveDriveTelemetryConfig.withDataLogName(...)` and `SwerveModuleTelemetryConfig.withDataLogName(...)`.
+* **DataLog is set on the telemetry config.** [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) and [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config) have no [`withDataLogName(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-output-channels). Use [`SwerveDriveTelemetryConfig.withDataLogName(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-output-channels) and [`SwerveModuleTelemetryConfig.withDataLogName(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config#builder-methods).
 * **A module's state is `HIGH` only.** At `LOW` and `MID` a module publishes only its absolute encoder angle.
 * **The motors are configured separately.** Neither swerve config reaches the drive and azimuth motors inside a module. Give each motor's [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) its own `.withTelemetry(name, SmartMotorControllerTelemetryConfig)`, as for any other motor. See [DataLog Best Practices](../datalog-best-practices.md).
-* **[`withCustom(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config#builder-methods-custom-escape-hatch) works here too.** It takes a `DoubleTelemetryField`, `StructTelemetryField`, `StructArrayTelemetryField` or `BooleanTelemetryField`, or an array of one, and a boolean.
+* **[`withCustom(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-custom-fields) works here too.** It takes a `DoubleTelemetryField`, `StructTelemetryField`, `StructArrayTelemetryField` or `BooleanTelemetryField`, or an array of one, and a boolean.
 
 {% hint style="info" %}
-WPILib 2027 renamed `ChassisSpeeds` to `ChassisVelocities` and `SwerveModuleState` to `SwerveModuleVelocity`. The YAMS method and telemetry field names (`withDesiredModuleStates()`, [`setSwerveModuleStates(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving), `withFieldRelativeChassisSpeeds()`) kept their old spelling.
+WPILib 2027 renamed `ChassisSpeeds` to `ChassisVelocities` and `SwerveModuleState` to `SwerveModuleVelocity`. The YAMS method and telemetry field names ([`withDesiredModuleStates()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`setSwerveModuleStates(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving), [`withFieldRelativeChassisSpeeds()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields)) kept their old spelling.
 {% endhint %}
 
 <details>
@@ -139,9 +139,9 @@ At `HIGH` verbosity the drive publishes a tuning command, `NT:/Tuning/<name>/Liv
 
 ## Module telemetry
 
-[`SwerveModuleConfig.withTelemetry(name, TelemetryVerbosity)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) (or the `SwerveModuleTelemetryConfig` overload for finer control) is separate from the parent drive's telemetry, but [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) wires it up for you: `SwerveDriveTelemetry.setupTelemetry(...)` calls [`SwerveModule.setupTelemetry(driveName)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) for every module, which nests each module's NetworkTables entries under `Mechanisms/<driveName>/modules/<moduleName>`.
+[`SwerveModuleConfig.withTelemetry(name, TelemetryVerbosity)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) (or the [`SwerveModuleTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config) overload for finer control) is separate from the parent drive's telemetry, but [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) wires it up for you: `SwerveDriveTelemetry.setupTelemetry(...)` calls [`SwerveModule.setupTelemetry(driveName)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) for every module, which nests each module's NetworkTables entries under `Mechanisms/<driveName>/modules/<moduleName>`.
 
-`SwerveModuleTelemetryConfig` publishes two fields:
+[`SwerveModuleTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config) publishes two fields:
 
 | Field                                               | NetworkTables key | `LOW` | `MID` | `HIGH` |
 | --------------------------------------------------- | ----------------- | :---: | :---: | :----: |
@@ -152,7 +152,7 @@ See [Telemetry](../telemetry.md) for how struct-encoded fields and verbosity pre
 
 ### Using `SwerveModuleTelemetryConfig` directly
 
-Pass a `SwerveModuleTelemetryConfig` instead of a verbosity level when you need to route a single module's telemetry somewhere specific, such as nesting its DataLog entries under the same prefix as the parent drive:
+Pass a [`SwerveModuleTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config) instead of a verbosity level when you need to route a single module's telemetry somewhere specific, such as nesting its DataLog entries under the same prefix as the parent drive:
 
 ```java
 SwerveModuleTelemetryConfig telemetryCfg =
