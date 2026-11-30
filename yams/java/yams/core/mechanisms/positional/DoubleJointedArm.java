@@ -229,7 +229,12 @@ public class DoubleJointedArm extends SmartPositionalMechanism {
    * @return {@link Translation2d} of the double jointed arm.
    */
   public Translation2d getPosition() {
-    return getJoint(m_upperArmLength, m_upperSMC.getMechanismPosition(), getJoint(m_lowerArmLength, m_lowerSMC.getMechanismPosition(), Translation2d.ZERO));
+    var lowerAngle = m_lowerSMC.getMechanismPosition();
+    var upperWorldAngle = lowerAngle.plus(m_upperSMC.getMechanismPosition());
+    return getJoint(
+        m_upperArmLength,
+        upperWorldAngle,
+        getJoint(m_lowerArmLength, lowerAngle, Translation2d.ZERO));
   }
 
   /**
@@ -244,13 +249,15 @@ public class DoubleJointedArm extends SmartPositionalMechanism {
     var y = Meters.of(translation.getY()).in(Meters);
     var l1 = m_lowerArmLength.in(Meters);
     var l2 = m_upperArmLength.in(Meters);
-    var theta2 = Math.acos(((x * x) + (y * y) - ((l1 * l1) + (l2 * l2))) / (2 * l1 * l2));
+    if (l1 <= 0.0 || l2 <= 0.0) {
+      throw new IllegalStateException("Arm link lengths must be positive.");
+    }
+    double cosTheta2 =
+        Math.clamp(((x * x) + (y * y) - ((l1 * l1) + (l2 * l2))) / (2.0 * l1 * l2), -1.0, 1.0);
+    var theta2 = Math.acos(cosTheta2);
     theta2 = invert ? -theta2 : theta2;
 
     var theta1 = Math.atan2(y, x) - Math.atan2(l2 * Math.sin(theta2), l1 + (l2 * Math.cos(theta2)));
-    if (invert) {
-      theta2 += Math.PI / 2;
-    }
     return Pair.of(Radians.of(theta1), Radians.of(theta2));
   }
 

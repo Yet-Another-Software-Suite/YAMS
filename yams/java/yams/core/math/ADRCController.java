@@ -457,15 +457,25 @@ public class ADRCController {
    */
   private static SimpleMatrix computeExpm(SimpleMatrix a, double dt) {
     int m = a.getNumRows();
+    // Scaling-and-squaring keeps ||A * scaledDt|| <= 0.5 to prevent Taylor cancellation on stiff plants.
+    double maxNorm = a.elementMaxAbs() * Math.abs(dt) * m;
+    int squarings = 0;
+    if (maxNorm > 0.5) {
+      squarings = Math.min(30, (int) Math.ceil(Math.log(maxNorm / 0.5) / Math.log(2.0)));
+    }
+    double scaledDt = dt / (1L << squarings);
+
     SimpleMatrix sum = SimpleMatrix.identity(m);
     SimpleMatrix term = SimpleMatrix.identity(m);
-
     for (int i = 1; i < 50; i++) {
-      term = term.mult(a).scale(dt / i);
+      term = term.mult(a).scale(scaledDt / i);
       sum = sum.plus(term);
       if (term.elementMaxAbs() < 1e-15) {
         break;
       }
+    }
+    for (int k = 0; k < squarings; k++) {
+      sum = sum.mult(sum);
     }
     return sum;
   }
