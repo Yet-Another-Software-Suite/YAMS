@@ -15,7 +15,7 @@ A stream is always in exactly one of four internal modes: `ANGULAR_VELOCITY` (th
 `HEADING`, `AIM` and `TRANSLATION_ONLY` turn the robot with the rotation controller from `SwerveDriveConfig.withRotationController(...)`, so configure one before using them.
 
 {% hint style="info" %}
-`SwerveInputStream` used to have a `DRIVE_TO_POSE` mode and a matching `atTargetPose(...)` method; both have been removed. Use [`SwerveDrive.driveToPose(...)`](../../understanding/swerve-drive/#auto-align) for auto-align instead.
+`SwerveInputStream` used to have a `DRIVE_TO_POSE` mode and a matching `atTargetPose(...)` method; both have been removed. Use [`SwerveDrive.driveToPose(...)`](../../understanding/swerve-drive/auto-align-and-paths.md#auto-align) for auto-align instead.
 {% endhint %}
 
 ## Heading-snap control

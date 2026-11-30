@@ -76,7 +76,7 @@ config.withTranslationController(new PIDController(4, 0, 0))
       .withRotationController(new PIDController(5, 0, 0));
 ```
 
-They are used by [auto-align](../../understanding/swerve-drive/#auto-align) and by the heading, aim and translation-only modes of a [`SwerveInputStream`](../swerve-input-stream/swerve-input-stream-aim.md#modes-are-chosen-automatically), which throw a `SwerveDriveConfigurationException` if no rotation controller is set. Normal stick driving does not use them.
+They are used by [auto-align](../../understanding/swerve-drive/auto-align-and-paths.md#auto-align) and by the heading, aim and translation-only modes of a [`SwerveInputStream`](../swerve-input-stream/swerve-input-stream-aim.md#modes-are-chosen-automatically), which throw a `SwerveDriveConfigurationException` if no rotation controller is set. Normal stick driving does not use them.
 
 `withSimTranslationController` and `withSimRotationController` give different gains for simulation only. [Tune a swerve drive](../../how-to-tuning/live-tuning/swerve-drive.md#tune-auto-align) shows how to find the values.
 

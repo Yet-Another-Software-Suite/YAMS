@@ -236,7 +236,7 @@ wpi::cmd::CommandPtr SwerveSubsystem::ZeroGyro() {
 {% endtab %}
 {% endtabs %}
 
-Want the details? [Auto-align](../../understanding/swerve-drive/#auto-align)
+Want the details? [Auto-align](../../understanding/swerve-drive/auto-align-and-paths.md#auto-align)
 {% endstep %}
 
 {% step %}
@@ -1194,7 +1194,7 @@ In simulation, `drive.getSimPose()` returns a ground truth `Pose2d`, separate fr
 {% endhint %}
 
 {% hint style="success" %}
-**Tuning the `driveToPose()` gains live**: when both the translation and the rotation controller are configured, YAMS publishes a tuning command and a tunable target pose. See [auto-align](../../understanding/swerve-drive/#auto-align) for how to use it.
+**Tuning the `driveToPose()` gains live**: when both the translation and the rotation controller are configured, YAMS publishes a tuning command and a tunable target pose. See [auto-align](../../understanding/swerve-drive/auto-align-and-paths.md#auto-align) for how to use it.
 {% endhint %}
 
 ## Simulate it

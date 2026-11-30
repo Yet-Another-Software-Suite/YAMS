@@ -16,7 +16,7 @@ Both motors are ordinary [`SmartMotorController`s](../../reference/editor/), eac
 
 ## Commands v2, Commands v3 and functions
 
-A `SwerveModule` has no commands of its own, and is the same class in Commands v2 and Commands v3: `yams.core.mechanisms.swerve.SwerveModule`. The only difference is the package its two motor configs come from, `yams.commands2.config` or `yams.commands3.config`. The [`SwerveDrive`](./#commands) is what you command, and it sets each module for you.
+A `SwerveModule` has no commands of its own, and is the same class in Commands v2 and Commands v3: `yams.core.mechanisms.swerve.SwerveModule`. The only difference is the package its two motor configs come from, `yams.commands2.config` or `yams.commands3.config`. The [`SwerveDrive`](driving.md#commands) is what you command, and it sets each module for you.
 
 You rarely call a module directly, but these are the functions it has:
 
@@ -199,7 +199,7 @@ If the robot stops short or will not creep, lower the deadband. If the wheels tw
 moduleConfig.withVelocityDeadband(MetersPerSecond.of(0.05));
 ```
 
-The deadband does not apply when the drive locks its wheels with [`lockPose()`](./#locking-the-wheels-x-pattern): `SwerveModule.setAzimuthAngle(Rotation2d)` uses `SwerveModuleConfig.getLockedState(...)`, which turns the wheel to the lock angle at zero speed instead of holding it where it is. Azimuth [live tuning](../../how-to-tuning/live-tuning/swerve-drive.md) turns the wheels the same way, through `SwerveDrive.setAzimuthAngles(Rotation2d)`.
+The deadband does not apply when the drive locks its wheels with [`lockPose()`](driving.md#locking-the-wheels-x-pattern): `SwerveModule.setAzimuthAngle(Rotation2d)` uses `SwerveModuleConfig.getLockedState(...)`, which turns the wheel to the lock angle at zero speed instead of holding it where it is. Azimuth [live tuning](../../how-to-tuning/live-tuning/swerve-drive.md) turns the wheels the same way, through `SwerveDrive.setAzimuthAngles(Rotation2d)`.
 
 ## Steer to drive coupling
 
@@ -213,34 +213,7 @@ moduleConfig.withCouplingRatio(3.5); // drive motor rotations per azimuth rotati
 
 ## Module telemetry
 
-`SwerveModuleConfig.withTelemetry(name, TelemetryVerbosity)` (or the `SwerveModuleTelemetryConfig` overload for finer control) is separate from the parent drive's telemetry, but `SwerveDrive` wires it up for you: `SwerveDriveTelemetry.setupTelemetry(...)` calls `SwerveModule.setupTelemetry(driveName)` for every module, which nests each module's NetworkTables entries under `Mechanisms/<driveName>/modules/<moduleName>`.
-
-`SwerveModuleTelemetryConfig` publishes two fields:
-
-| Field                                               | NetworkTables key | `LOW` | `MID` | `HIGH` |
-| --------------------------------------------------- | ----------------- | :---: | :---: | :----: |
-| Absolute encoder angle, raw (no offset), in degrees | `encoder`         |   ✓   |   ✓   |    ✓   |
-| SwerveModuleVelocity                                | `state`           |       |       |    ✓   |
-
-See [Telemetry](../telemetry.md) for how struct-encoded fields and verbosity presets work across YAMS generally.
-
-### Using `SwerveModuleTelemetryConfig` directly
-
-Pass a `SwerveModuleTelemetryConfig` instead of a verbosity level when you need to route a single module's telemetry somewhere specific, such as nesting its DataLog entries under the same prefix as the parent drive:
-
-```java
-SwerveModuleTelemetryConfig telemetryCfg =
-    new SwerveModuleTelemetryConfig(TelemetryVerbosity.HIGH)
-        .withDataLogName("swerve/modules/frontleft");
-
-SwerveModuleConfig moduleConfig = new SwerveModuleConfig(driveSMC, azimuthSMC)
-      .withAbsoluteEncoder(encoder.getAbsolutePosition().asSupplier())
-      .withLocation(Meters.of(0.3), Meters.of(0.3))
-      .withOptimization(true)
-      .withTelemetry("frontleft", telemetryCfg);
-```
-
-`SwerveModuleTelemetryConfig(TelemetryVerbosity)` is a shorthand constructor equivalent to `new SwerveModuleTelemetryConfig().withTelemetryVerbosity(verbosity)`.
+Each module publishes its raw absolute encoder angle and its state under the drive's table: see [Module telemetry](telemetry-and-tuning.md#module-telemetry).
 
 ## How SwerveDrive uses each module
 
