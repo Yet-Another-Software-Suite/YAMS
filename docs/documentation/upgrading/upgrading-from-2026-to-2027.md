@@ -295,7 +295,7 @@ Optional<Angle> angle = new EasyCRT(100, 19, 21).solve(encoderA.get(), encoderB.
 * [`lockPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) now turns every module toward the robot center (the X pattern) and holds it there.
 * [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) can publish telemetry and live tuning values with `.withTelemetry(name, verbosity)`. See [Swerve Input Stream](../reference/swerve-input-stream/).
 
-The C++ swerve API still uses `GetGyroAngle()` and has no `GyroAxis` yet.
+The C++ swerve API still uses `GetGyroAngle()` and has no [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis) yet.
 
 ## Quick checklist
 

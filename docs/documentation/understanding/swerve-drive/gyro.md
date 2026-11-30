@@ -14,9 +14,9 @@ The gyro tells a [`SwerveDrive`](./) which way the robot faces, so it can drive 
 
 ## Gyros mounted on their side
 
-If the gyro is not mounted flat, the robot turning shows up as the gyro's roll or pitch instead of its yaw. [`withGyroHeadingAxis(GyroAxis)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) tells [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) which gyro axis points up through the robot. `GyroAxis` lives in `yams.core.mechanisms.config.enums` and has three values:
+If the gyro is not mounted flat, the robot turning shows up as the gyro's roll or pitch instead of its yaw. [`withGyroHeadingAxis(GyroAxis)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) tells [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) which gyro axis points up through the robot. [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis) lives in `yams.core.mechanisms.config.enums` and has three values:
 
-| `GyroAxis` | Gyro axis pointing up | Use when                                                 |
+| [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis) | Gyro axis pointing up | Use when                                                 |
 | ---------- | --------------------- | -------------------------------------------------------- |
 | `YAW`      | Z                     | The gyro is mounted flat. This is the default.           |
 | `ROLL`     | X                     | The gyro is on its side, with its Y axis to robot left.  |
@@ -40,7 +40,7 @@ Rotation2d heading = drive.getGyroRotation3d().toRotation2d();
 ```
 
 {% hint style="info" %}
-`GyroAxis`, [`withGyroHeadingAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and [`getGyroRotation3d`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) are Java only. C++ takes a heading with `WithGyro(std::function<wpi::units::degree_t()>)` and reads it back with `GetGyroAngle()`.
+[`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis), [`withGyroHeadingAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and [`getGyroRotation3d`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) are Java only. C++ takes a heading with `WithGyro(std::function<wpi::units::degree_t()>)` and reads it back with `GetGyroAngle()`.
 {% endhint %}
 
 ## Correcting drift while turning

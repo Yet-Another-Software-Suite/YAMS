@@ -12,11 +12,11 @@ A swerve drive needs the robot's heading, which is rotation about the axis point
 
 ## Pick the heading axis
 
-`GyroAxis` lives in `yams.core.mechanisms.config.enums` (`yams::mechanisms::config::GyroAxis` in C++) and names the gyro axis that points up through the robot:
+[`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis) lives in `yams.core.mechanisms.config.enums` (`yams::mechanisms::config::GyroAxis` in C++) and names the gyro axis that points up through the robot:
 
 <figure><img src="../.gitbook/assets/gyro-axes.png" alt="Three drawings of a gyro on a robot chassis with its X, Y and Z axes. Mounted flat, Z points up, X to the front and Y to the left: GyroAxis.YAW. Standing on its side with X pointing up, Y to the robot&#x27;s left and Z to the back: GyroAxis.ROLL. Standing on its side with Y pointing up, X to the robot&#x27;s front and Z to the right: GyroAxis.PITCH"><figcaption><p>Find the gyro axis that points up, and pick the matching <code>GyroAxis</code>.</p></figcaption></figure>
 
-| `GyroAxis`      | Gyro mounting                                                                                      | Robot turning shows up as |
+| [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis)      | Gyro mounting                                                                                      | Robot turning shows up as |
 | --------------- | -------------------------------------------------------------------------------------------------- | ------------------------- |
 | `YAW` (default) | Flat, the gyro's Z axis points up                                                                  | The gyro's yaw            |
 | `ROLL`          | On its side, the gyro's X axis points up. The gyro's Y axis is taken to point to the robot's left  | The gyro's roll           |
@@ -50,7 +50,7 @@ drive = new SwerveDrive(config);
 ```
 {% endcode %}
 
-For Commands v3, import [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) and [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) from `yams.commands3` instead. `GyroAxis` is the same class for both.
+For Commands v3, import [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) and [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) from `yams.commands3` instead. [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis) is the same class for both.
 {% endtab %}
 
 {% tab title="C++" %}
