@@ -783,7 +783,6 @@ public class MecanumDrive {
   /** Update the telemetry and {@link MecanumDrivePoseEstimator} of the drive. */
   public void updateTelemetry() {
     updatePoseEstimator();
-    Pose2d robotPose = getPose();
 
     m_mecanumTelemetry.publish(this);
 
@@ -792,14 +791,7 @@ public class MecanumDrive {
     }
     m_telemetry.updateLoopTime();
 
-    m_field2d.setRobotPose(robotPose);
-    Pose2d[] wheelPoses = new Pose2d[m_wheelLocations.length];
-    for (int i = 0; i < m_wheelLocations.length; i++) {
-      Translation2d location = m_wheelLocations[i];
-      Translation2d wheelTranslation = robotPose.getTranslation().plus(location.rotateBy(robotPose.getRotation()));
-      wheelPoses[i] = new Pose2d(wheelTranslation, robotPose.getRotation());
-    }
-    m_field2d.getObject("wheels").setPoses(wheelPoses);
+    m_field2d.setRobotPose(getPose());
   }
 
   /** Simulate the drive, updating the gyroscope based off of the wheel velocities. */

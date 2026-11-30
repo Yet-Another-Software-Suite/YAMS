@@ -112,6 +112,10 @@ private SmartMotorControllerConfig wheelConfig(String name) {
 
 An A301 has no current limits. On its 27:1 gearbox, a 104 mm wheel tops out at about 2.7 m/s, so `withMaximumWheelSpeed` is set a little under that.
 
+{% hint style="info" %}
+The `ftc_robot` example ([Commands v2](../../../examples/commands2/ftc_robot), [Commands v3](../../../examples/commands3/ftc_robot)) is this drive in a complete FTC robot, with an intake and a flywheel, every motor an A301. It runs in simulation.
+{% endhint %}
+
 Invert a motor in its own config if it spins backward when driven forward. On most mecanum drives the right side motors are inverted.
 
 ## Closed loop and open loop
@@ -272,7 +276,7 @@ The drive publishes under `NT:/Mechanisms/<name>`:
 | `wheels/desired`, `wheels/current`                    | `LOW`     | Every wheel's velocity asked for and measured, as a `MecanumDriveWheelVelocities`. |
 | `maxWheelVelocity`                                    | `LOW`     | The maximum wheel speed, if set.                                      |
 | `chassis/field`, `wheels/positions`                   | `MID`     | The field relative speed and the distance each wheel has driven.      |
-| `field`                                               | any       | A `Field2d` with the robot and its wheels.                            |
+| `field`                                               | any       | A `Field2d` with the robot.                            |
 | `motors/<motor>/...`                                  | the motor's own | Each wheel motor's telemetry, by the name given to its `withTelemetry(...)`. |
 
 At `HIGH` verbosity the drive also publishes the live tuning keys: see [Tune a mecanum drive](../how-to-tuning/live-tuning/mecanum-drive.md). For a robot driven open loop, `wheels/desired` is the duty cycles times the maximum wheel speed, or 0 without one.
