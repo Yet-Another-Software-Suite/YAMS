@@ -20,17 +20,13 @@ Every wheel needs its own motor. To strafe left, the front left and back left wh
 
 Mecanum drives are most common on FTC robots, which weigh 30 lb or less. The examples on this page are for one: four FIRST A301s on their 27:1 gearbox, 104 mm wheels, and the wheels 14 inches apart each way.
 
-## Why `MecanumDrive` is simpler than `SwerveDrive`
+## The wheels
 
-A swerve module steers and drives, so `SwerveDrive` is built from `SwerveModule`s, each with two motors and its own config. A mecanum wheel only drives, so `MecanumDrive` takes the four wheel motors straight away: one `SmartMotorController` per wheel. If a wheel's gearbox has two motors, add the second as a [follower](../reference/editor/config/followers.md) of the first, in that motor's `SmartMotorControllerConfig`.
+`MecanumDrive` takes one `SmartMotorController` per wheel. If a wheel's gearbox has two motors, add the second as a [follower](../reference/editor/config/followers.md) of the first, in that motor's `SmartMotorControllerConfig`.
 
 The wheels are always in front left, front right, back left, back right order (FL, FR, BL, BR), the order WPILib's `MecanumDriveKinematics` takes them in. X is forward, Y is left and counterclockwise rotation is positive. Each wheel is given as its motor and its location from the robot's center:
 
 <figure><img src="../.gitbook/assets/mech-mecanum-locations.png" alt="A robot seen from above with X forward and Y left from its center. The front left wheel is at 7, 7 inches, the front right at 7, minus 7, the back left at minus 7, 7 and the back right at minus 7, minus 7. Beside it, MecanumDriveConfig.create takes each wheel&#x27;s motor followed by a Translation2d of its location."><figcaption><p>Each wheel's motor and location.</p></figcaption></figure>
-
-### No X-lock
-
-A swerve drive can turn its wheels into an X so the robot resists being pushed (`SwerveDrive.lockPose()`). A mecanum wheel can't steer, so `MecanumDrive` has no X-lock. To hold the robot still, `stop()` holds every wheel at 0 m/s with its closed loop, and `driveToPose(drive.getPose())` drives the robot back to where it was if it is pushed.
 
 ## Basic mecanum config
 
