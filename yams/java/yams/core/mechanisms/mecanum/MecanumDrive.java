@@ -113,9 +113,6 @@ public class MecanumDrive {
   /** Each odometry pod's distance at the last odometry update, in meters. */
   private double[] m_lastPodDistances = new double[0];
 
-  /** Each odometry pod's simulated distance, in meters. Used in simulation only. */
-  private double[] m_simPodDistances = new double[0];
-
   /**
    * Wheel positions that move the robot the way the odometry pods measured it, which the pose
    * estimator is updated with when pods are configured.
@@ -161,7 +158,6 @@ public class MecanumDrive {
     m_kinematics = getKinematics();
     m_pods = config.getOdometryPods();
     m_pods.ifPresent(pods -> {
-      m_simPodDistances = new double[pods.getPods().size()];
       m_lastPodDistances = readPodDistances(pods);
       if (!pods.measuresHeading()) {
         m_lastGyroHeading = getGyroRotation3d().toRotation2d();
@@ -840,19 +836,16 @@ public class MecanumDrive {
   }
 
   /**
-   * Read each odometry pod's distance: its supplier on a real robot, or its simulated distance in
-   * simulation.
+   * Read each odometry pod's distance from its encoder.
    *
    * @param pods The odometry pods.
    * @return Each pod's distance in meters.
    */
-  private double[] readPodDistances(OdometryPods pods) {
-    if (RobotBase.isSimulation()) {
-      return m_simPodDistances.clone();
-    }
-    double[] distances = new double[pods.getPods().size()];
+  private static double[] readPodDistances(OdometryPods pods) {
+    Distance[] podDistances = pods.getDistances();
+    double[] distances = new double[podDistances.length];
     for (int i = 0; i < distances.length; i++) {
-      distances[i] = pods.getPods().get(i).getDistance().in(Meters);
+      distances[i] = podDistances[i].in(Meters);
     }
     return distances;
   }
@@ -919,13 +912,8 @@ public class MecanumDrive {
     var dt = m_simTimer.get();
     Twist2d twist = new Twist2d(desired.vx * dt, desired.vy * dt, desired.omega * dt);
     m_simPose = m_simPose.plus(twist.exp());
-    // Roll each simulated odometry pod by how far its spot on the robot moved.
-    m_pods.ifPresent(pods -> {
-      Distance[] podDeltas = pods.toPodDeltas(twist);
-      for (int i = 0; i < podDeltas.length; i++) {
-        m_simPodDistances[i] += podDeltas[i].in(Meters);
-      }
-    });
+    // Move each odometry pod's simulated encoder by how far its spot on the robot moved.
+    m_pods.ifPresent(pods -> pods.simulate(twist, dt));
     m_simGyroAngle = m_simGyroAngle.plus(Radians.of(getRobotRelativeSpeed().omega * dt));
     m_simTimer.reset();
   }

@@ -18,7 +18,6 @@ import static org.wpilib.units.Units.Meters;
 import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.Millimeters;
 import static org.wpilib.units.Units.Newtons;
-import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
@@ -41,6 +40,7 @@ import org.wpilib.command2.Command;
 import org.wpilib.command2.CommandScheduler;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.drive.MecanumDrive.WheelVelocities;
+import org.wpilib.hardware.rotation.Encoder;
 import org.wpilib.math.controller.PIDController;
 import org.wpilib.math.controller.SimpleMotorFeedforward;
 import org.wpilib.math.geometry.Pose2d;
@@ -55,8 +55,8 @@ import org.wpilib.math.system.DCMotor;
 import org.wpilib.networktables.NetworkTable;
 import org.wpilib.networktables.NetworkTableInstance;
 import org.wpilib.preferences.Preferences;
+import org.wpilib.simulation.EncoderSim;
 import org.wpilib.system.Timer;
-import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.Distance;
 import org.wpilib.units.measure.Force;
 import org.wpilib.util.Pair;
@@ -67,7 +67,6 @@ import yams.commands2.swerve.SwerveInputStream;
 import yams.core.exceptions.MecanumDriveConfigurationException;
 import yams.core.gearing.GearBox;
 import yams.core.gearing.MechanismGearing;
-import yams.core.mechanisms.mecanum.OdometryPod;
 import yams.core.mechanisms.mecanum.OdometryPods;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.local.NovaWrapper;
@@ -298,6 +297,8 @@ public class MecanumDriveTest {
       runFor(0.3);
       subsystem.drive = null;
     }
+    podEncoders.forEach(Encoder::close);
+    podEncoders.clear();
     MockHardwareExtension.afterAll();
     Preferences.removeAll();
   }
@@ -623,27 +624,32 @@ public class MecanumDriveTest {
 
   // ---- Odometry pods ---------------------------------------------------------------------------
 
-  /** A pod encoder reading for simulation, where the drive simulates the pods instead. */
-  private static Angle noPodReading() {
-    return Rotations.of(0);
-  }
-
   /** The pods' wheel diameter. */
   private static final Distance kPodWheel = Millimeters.of(32);
 
+  /** The pods' encoders' pulses per revolution. */
+  private static final double kPodPulsesPerRevolution = 500;
+
+  /** Odometry pod encoders made by the test, closed after it. */
+  private final List<Encoder> podEncoders = new ArrayList<>();
+
+  /** A pod encoder on the next two DIO ports, reading meters of pod wheel travel. */
+  private Encoder podEncoder() {
+    final int channel = podEncoders.size() * 2;
+    final Encoder encoder = new Encoder(channel, channel + 1);
+    encoder.setDistancePerPulse(Math.PI * kPodWheel.in(Meters) / kPodPulsesPerRevolution);
+    podEncoders.add(encoder);
+    return encoder;
+  }
+
   /** Two pods: one reading forward 3 in left of center, one reading left 4 in behind it. */
-  private static OdometryPods twoPods() {
-    return OdometryPods.twoPods(
-        OdometryPod.parallel(MecanumDriveTest::noPodReading, kPodWheel, location(0, 3)),
-        OdometryPod.perpendicular(MecanumDriveTest::noPodReading, kPodWheel, location(-4, 0)));
+  private OdometryPods twoPods() {
+    return OdometryPods.twoPods(podEncoder(), location(0, 3), podEncoder(), location(-4, 0));
   }
 
   /** Three pods: two reading forward 6 in either side of center, one reading left 4 in behind it. */
-  private static OdometryPods threePods() {
-    return OdometryPods.threePods(
-        OdometryPod.parallel(MecanumDriveTest::noPodReading, kPodWheel, location(0, 6)),
-        OdometryPod.parallel(MecanumDriveTest::noPodReading, kPodWheel, location(0, -6)),
-        OdometryPod.perpendicular(MecanumDriveTest::noPodReading, kPodWheel, location(-4, 0)));
+  private OdometryPods threePods() {
+    return OdometryPods.threePods(podEncoder(), location(0, 6), podEncoder(), location(0, -6), podEncoder(), location(-4, 0));
   }
 
   private static void assertTwist(Twist2d expected, Twist2d actual) {
@@ -672,23 +678,23 @@ public class MecanumDriveTest {
   }
 
   @Test
-  void odometryPodsReadTheirEncoderTimesTheWheelCircumference() {
-    final OdometryPod pod = OdometryPod.parallel(() -> Rotations.of(2.5), kPodWheel, location(0, 0));
-    assertEquals(2.5 * Math.PI * kPodWheel.in(Meters), pod.getDistance().in(Meters), kTolerance);
-    assertThrows(IllegalArgumentException.class, () -> OdometryPod.parallel(() -> Rotations.of(0), Millimeters.of(0), location(0, 0)));
+  void odometryPodsReadTheirEncoders() {
+    final OdometryPods pods = twoPods();
+    final EncoderSim xSim = new EncoderSim(podEncoders.get(0));
+    final EncoderSim ySim = new EncoderSim(podEncoders.get(1));
+    xSim.setCount(1250); // 2.5 turns of the pod wheel
+    ySim.setCount(-500); // 1 turn back
+    final Distance[] distances = pods.getDistances();
+    assertEquals(2.5 * Math.PI * kPodWheel.in(Meters), distances[0].in(Meters), 1e-9);
+    assertEquals(-Math.PI * kPodWheel.in(Meters), distances[1].in(Meters), 1e-9);
+    assertSame(podEncoders.get(0), pods.getEncoders().get(0));
   }
 
   @Test
-  void odometryPodsNeedALayoutThatCanTellTheMotionApart() {
-    // Two pods both reading forward cannot see sideways travel.
-    assertThrows(IllegalArgumentException.class, () -> OdometryPods.twoPods(
-        OdometryPod.parallel(MecanumDriveTest::noPodReading, kPodWheel, location(0, 3)),
-        OdometryPod.parallel(MecanumDriveTest::noPodReading, kPodWheel, location(0, -3))));
-    // Forward pods on the same line cannot see the robot turn.
+  void threeOdometryPodsNeedTheForwardPodsApart() {
+    // Forward pods the same distance from the center sideways cannot see the robot turn.
     assertThrows(IllegalArgumentException.class, () -> OdometryPods.threePods(
-        OdometryPod.parallel(MecanumDriveTest::noPodReading, kPodWheel, location(0, 0)),
-        OdometryPod.parallel(MecanumDriveTest::noPodReading, kPodWheel, location(5, 0)),
-        OdometryPod.perpendicular(MecanumDriveTest::noPodReading, kPodWheel, location(-4, 0))));
+        podEncoder(), location(0, 0), podEncoder(), location(5, 0), podEncoder(), location(-4, 0)));
   }
 
   static Stream<String> podLayouts() {
@@ -717,6 +723,9 @@ public class MecanumDriveTest {
     final boolean measured = pods.measuresHeading();
     assertEquals(0, pose.getTranslation().getDistance(truth.getTranslation()), measured ? 0.01 : 0.1, "the pods should follow the robot to " + truth + ", but read " + pose);
     assertEquals(0, pose.getRotation().minus(truth.getRotation()).getDegrees(), measured ? 0.5 : 5, "the heading should follow the robot");
+    // The simulated encoders moved, and report a rate.
+    assertTrue(Math.abs(podEncoders.get(0).getDistance()) > 0.1, "the forward pod's encoder should have counted");
+    assertTrue(podEncoders.get(0).getRate() > 0.2, "the forward pod's encoder should report its rate, but read " + podEncoders.get(0).getRate());
   }
 
   @Test

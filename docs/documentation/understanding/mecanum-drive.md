@@ -273,75 +273,77 @@ Mecanum wheels slip, most of all when strafing, so a pose worked out from them d
 
 Most robots have two pods. One reads forward (X) travel and the other reads left (Y) travel, and the heading comes from the gyro.
 
-<figure><img src="../.gitbook/assets/mech-mecanum-odometry-pods.png" alt="A robot seen from above with an X pod 3 inches left of the center, reading forward, and a Y pod 4 inches behind the center, reading left. Beside it, the OdometryPods.twoPods call that describes them: each pod's encoder rotation, 32 millimeter wheel diameter and location."><figcaption><p>Each pod is its encoder, its wheel diameter and where it touches the floor.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/mech-mecanum-odometry-pods.png" alt="A robot seen from above with an X pod 3 inches left of the center, reading forward, and a Y pod 4 inches behind the center, reading left. Beside it, the OdometryPods.twoPods call that describes them: each pod's Encoder and location."><figcaption><p>Each pod is its encoder and where it touches the floor.</p></figcaption></figure>
 
-### Wiring and reading the encoders
+### Setting up each pod's encoder
 
-A pod's encoder is a relative quadrature encoder. Its A and B signal wires go to two DIO ports on the SystemCore, and WPILib's `Encoder` reads them:
-
-```java
-Encoder xEncoder = new Encoder(0, 1); // A on DIO 0, B on DIO 1
-Encoder yEncoder = new Encoder(2, 3); // A on DIO 2, B on DIO 3
-```
-
-By default `Encoder` counts every rising and falling edge of both signals (4X decoding), so `getRaw()` goes up by the encoder's counts per revolution each time the pod's wheel turns once. Dividing by that gives the wheel's rotations:
+A pod's encoder is a relative quadrature encoder. Its A and B signal wires go to two DIO ports on the SystemCore, and WPILib's `Encoder` reads them. YAMS reads each pod's `getDistance()` in meters, so set up each `Encoder` first:
 
 ```java
-() -> Rotations.of(xEncoder.getRaw() / COUNTS_PER_REVOLUTION)
+import org.wpilib.hardware.discrete.CounterBase.EncodingType;
+import org.wpilib.hardware.rotation.Encoder;
+
+// The pods' wheel diameter, and the encoder's rated pulses per revolution.
+private static final Distance POD_WHEEL_DIAMETER = Millimeters.of(32);
+private static final double POD_PULSES_PER_REVOLUTION = 500;
+
+// A on DIO 0, B on DIO 1. false: not reversed. X4: count every edge.
+private final Encoder xEncoder = new Encoder(0, 1, false, EncodingType.X4);
+// A on DIO 2, B on DIO 3, reversed because this pod counts down when the robot moves left.
+private final Encoder yEncoder = new Encoder(2, 3, true, EncodingType.X4);
+
+// In the constructor:
+for (Encoder encoder : new Encoder[] {xEncoder, yEncoder}) {
+  // Meters the pod's wheel rolls per pulse.
+  encoder.setDistancePerPulse(Math.PI * POD_WHEEL_DIAMETER.in(Meters) / POD_PULSES_PER_REVOLUTION);
+  encoder.setRateWindow(20); // milliseconds
+}
 ```
 
-Look up the counts per revolution on the encoder's datasheet. A datasheet that gives cycles or pulses per revolution instead means a quarter as many: multiply by 4. If pushing the robot forward makes the X pod count down, give the `Encoder` `true` as its third argument, `new Encoder(0, 1, true)`, to reverse it. The same goes for the Y pod when pushing the robot left.
+Each setting:
+
+| Setting                        | What to set                                                                                                                                                                                                                                                           |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The DIO ports                  | The `Encoder`'s first two arguments: the ports its A and B wires are plugged into.                                                                                                                                                                                   |
+| Reverse direction              | The X pod must count up when the robot moves forward, and the Y pod when it moves left. Push the robot by hand and watch `getDistance()`. If a pod counts the wrong way, pass `true` as the third argument, or call `setReverseDirection(true)`.                       |
+| Encoding type                  | `EncodingType.X4`, the default, counts the rising and falling edges of both signals, for four times the resolution of `X1`. Use it unless the encoder's signals are too noisy for it. Distance per pulse stays the same for any encoding type: WPILib accounts for it. |
+| Distance per pulse             | The pod wheel's circumference in meters over the encoder's rated pulses per revolution, also called cycles per revolution. Measure the pod wheel's diameter, since pod wheels come in different sizes. A datasheet that gives counts per revolution with every edge counted, as FTC's "ticks per revolution" do, means four times the pulses: divide it by 4. |
+| Rate window                    | How many milliseconds `getRate()` averages over, from 5 to 255. The default is 50. A shorter window follows speed changes sooner but is noisier. YAMS reads only the distance, so this matters for your own use of `getRate()`, such as logging.                    |
+
+To check the distance per pulse, push the robot forward 1 meter along a tape measure: the X pod's `getDistance()` should read close to 1.
 
 ### Setting up the pods
 
-Each pod needs four things:
-
-| What                | Why                                                                                                                      |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| The encoder's rotation | A `Supplier<Angle>` of how far the pod's wheel has turned, as above.                                                  |
-| The wheel diameter  | Pod wheels come in different sizes. The drive multiplies the rotations by the wheel's circumference to get the distance. |
-| Where it is         | Where the pod's wheel touches the floor, from the robot's center (X forward, Y left), as a `Translation2d`.             |
-| Which way it reads  | `OdometryPod.parallel(...)` reads forward travel and `OdometryPod.perpendicular(...)` reads left travel.                |
+Give the drive each pod's `Encoder` and where the pod's wheel touches the floor, from the robot's center (X forward, Y left), as a `Translation2d`:
 
 ```java
-import yams.core.mechanisms.mecanum.OdometryPod;
 import yams.core.mechanisms.mecanum.OdometryPods;
 
-private static final double POD_COUNTS_PER_REVOLUTION = 2000;
-private static final Distance POD_WHEEL_DIAMETER = Millimeters.of(32);
-
-private final Encoder xEncoder = new Encoder(0, 1);
-private final Encoder yEncoder = new Encoder(2, 3);
-
 config.withOdometryPods(OdometryPods.twoPods(
-    OdometryPod.parallel(
-        () -> Rotations.of(xEncoder.getRaw() / POD_COUNTS_PER_REVOLUTION),
-        POD_WHEEL_DIAMETER,
-        new Translation2d(Inches.of(0), Inches.of(3))),
-    OdometryPod.perpendicular(
-        () -> Rotations.of(yEncoder.getRaw() / POD_COUNTS_PER_REVOLUTION),
-        POD_WHEEL_DIAMETER,
-        new Translation2d(Inches.of(-4), Inches.of(0)))));
+    xEncoder, new Translation2d(Inches.of(0), Inches.of(3)),
+    yEncoder, new Translation2d(Inches.of(-4), Inches.of(0))));
 ```
 
 The location matters because a pod that is off the robot's center rolls when the robot turns in place. The drive takes that roll out using the pod's location and how far the gyro turned, so only real travel moves the pose. To check the locations, spin the robot in place a few times: the pose should stay where it started. If it drifts in a circle, measure the pods again.
 
-`twoPods` throws an `IllegalArgumentException` if both pods read the same direction, since they can't tell forward travel from left travel.
-
 ### Three pods
 
-Some robots have three pods: two reading forward on either side of the center, and one reading left. They measure the heading themselves, from how differently the two forward pods roll, so odometry doesn't use the gyro. The further apart the forward pods are, the more precise the heading.
+Some robots have three pods: two reading forward on either side of the center, and one reading left. They measure the heading themselves, from how differently the two forward pods roll, so odometry doesn't use the gyro. The further apart the forward pods are, the more precise the heading. Set up each encoder the same way.
 
 ```java
 config.withOdometryPods(OdometryPods.threePods(
-    OdometryPod.parallel(leftRotations, POD_WHEEL_DIAMETER, new Translation2d(Inches.of(0), Inches.of(6))),
-    OdometryPod.parallel(rightRotations, POD_WHEEL_DIAMETER, new Translation2d(Inches.of(0), Inches.of(-6))),
-    OdometryPod.perpendicular(yRotations, POD_WHEEL_DIAMETER, new Translation2d(Inches.of(-4), Inches.of(0)))));
+    leftEncoder, new Translation2d(Inches.of(0), Inches.of(6)),
+    rightEncoder, new Translation2d(Inches.of(0), Inches.of(-6)),
+    yEncoder, new Translation2d(Inches.of(-4), Inches.of(0))));
 ```
+
+`threePods` throws an `IllegalArgumentException` if the two forward pods are the same distance from the center sideways, since then they can't see the robot turn.
 
 ### What changes with pods
 
-`getPose()`, `resetOdometry(pose)`, `zeroGyro()`, vision measurements and drive to pose all work the same, on the pose from the pods. `getRobotRelativeSpeed()` still comes from the wheels. In simulation, the drive rolls each pod by how far its spot on the simulated robot moved, and doesn't read the pods' encoders.
+`getPose()`, `resetOdometry(pose)`, `zeroGyro()`, vision measurements and drive to pose all work the same, on the pose from the pods. `getRobotRelativeSpeed()` still comes from the wheels.
+
+In simulation, YAMS moves each pod's encoder with WPILib's `EncoderSim`, by how far its spot on the simulated robot moved, and sets its rate. The encoders count as they would on the robot, so `getDistance()` and `getRate()` work in simulation too.
 
 ## Telemetry
 
@@ -365,6 +367,5 @@ To choose each field yourself, pass a `MecanumDriveTelemetryConfig` to `withTele
 
 * [`MecanumDrive`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/mecanum/MecanumDrive.java)
 * [`MecanumDriveConfig`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/config/MecanumDriveConfig.java)
-* [`OdometryPod`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/mecanum/OdometryPod.java)
 * [`OdometryPods`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/mecanum/OdometryPods.java)
 * [`MecanumDriveTelemetryConfig`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/telemetry/MecanumDriveTelemetryConfig.java)

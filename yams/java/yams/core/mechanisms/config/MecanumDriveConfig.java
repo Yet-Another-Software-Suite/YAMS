@@ -678,12 +678,10 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
    * odometry from them drifts; unpowered odometry pods read where the robot really went. The wheels
    * still drive the robot and give {@link MecanumDrive#getRobotRelativeSpeed()}.
    *
-   * <p>With {@link OdometryPods#twoPods(yams.core.mechanisms.mecanum.OdometryPod,
-   * yams.core.mechanisms.mecanum.OdometryPod) two pods} the heading comes from the gyro set with
-   * {@link #withGyro(Supplier)}; with {@link OdometryPods#threePods(yams.core.mechanisms.mecanum.OdometryPod,
-   * yams.core.mechanisms.mecanum.OdometryPod, yams.core.mechanisms.mecanum.OdometryPod) three pods}
-   * the pods measure it, and odometry does not use the gyro. In simulation the drive simulates the
-   * pods from its simulated pose, and their distance suppliers are not read.
+   * <p>With {@link OdometryPods#twoPods two pods} the heading comes from the gyro set with
+   * {@link #withGyro(Supplier)}; with {@link OdometryPods#threePods three pods} the pods measure it,
+   * and odometry does not use the gyro. In simulation the drive moves each pod's encoder with an
+   * {@link org.wpilib.simulation.EncoderSim}, by how far its spot on the simulated robot moved.
    *
    * @param pods {@link OdometryPods} on the robot.
    * @return {@link MecanumDriveConfig} for chaining.

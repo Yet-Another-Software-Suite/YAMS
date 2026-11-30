@@ -43,7 +43,6 @@
 * [Mecanum drive](java-reference/mecanum/README.md)
   * [MecanumDrive](java-reference/mecanum/mecanum-drive.md)
   * [MecanumDriveConfig](java-reference/mecanum/mecanum-drive-config.md)
-  * [OdometryPod](java-reference/mecanum/odometry-pod.md)
   * [OdometryPods](java-reference/mecanum/odometry-pods.md)
 * [Gearing](java-reference/gearing/README.md)
   * [GearBox](java-reference/gearing/gearbox.md)
