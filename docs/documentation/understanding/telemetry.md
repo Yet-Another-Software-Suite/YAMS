@@ -156,70 +156,7 @@ A DataLog uses storage on the SystemCore, and logging everything fills it quickl
 
 ## Swerve drive telemetry
 
-A swerve drive publishes poses, chassis velocities and module states. Those are not single numbers, so they are published as NT4 structs that AdvantageScope understands directly.
-
-<figure><img src="../.gitbook/assets/telemetry-swerve-tree.png" alt="The NetworkTables tree for a swerve drive named swerve: its .type, then pose, rotation (the robot&#x27;s rotation from odometry, used for the module states, as a Rotation2d), gyro (the gyro&#x27;s Rotation2d), maxModuleVelocity, chassis/current, chassis/desired, states/current and states/desired at LOW verbosity, chassis/field at MID, and a modules table with one entry per module holding its absolute encoder, its state and its drive and azimuth motors"><figcaption><p>What a swerve drive publishes, and at which verbosity.</p></figcaption></figure>
-
-### Setting it up
-
-[`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) and [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) have their own telemetry configs. They work the same way as a motor's: every field is off until a verbosity level or a `with*()` method turns it on.
-
-| Config                        | Passed to                                        | Notable fields                                                                                                                        |
-| ----------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `SwerveDriveTelemetryConfig`  | [`SwerveDriveConfig.withTelemetry(name, config)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)  | `withPose()`, [`withRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), [`withGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), `withCurrentModuleStates()`, `withDesiredModuleStates()`, `withMaximumModuleVelocity()` |
-| `SwerveModuleTelemetryConfig` | [`SwerveModuleConfig.withTelemetry(name, config)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) | [`withAbsoluteEncoder()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods), `withState()`                                                                                                |
-
-```java
-SwerveDriveTelemetryConfig driveTelemetryConfig = new SwerveDriveTelemetryConfig()
-    .withTelemetryVerbosity(TelemetryVerbosity.HIGH)
-    .withPose()
-    .withRotation() // the odometry rotation used for the module states, as a Rotation2d
-    .withGyro()     // the gyro's Rotation2d
-    .withMaximumModuleVelocity()
-    .withCurrentRobotRelativeChassisSpeeds()
-    .withFieldRelativeChassisSpeeds()
-    .withDesiredRobotRelativeChassisSpeeds()
-    .withDesiredModuleStates()
-    .withCurrentModuleStates()
-    .withDataLogName("swerve");
-
-SwerveDriveConfig driveConfig = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight)
-    .withGyro(gyro::getRotation3d)
-    .withTelemetry("swerve", driveTelemetryConfig);
-```
-
-`new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH)` is shorthand for `new SwerveDriveTelemetryConfig().withTelemetryVerbosity(TelemetryVerbosity.HIGH)`. `SwerveModuleTelemetryConfig` has the same shorthand.
-
-### Things that differ from a motor
-
-* **The name is required.** [`SwerveDriveConfig.withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) always takes the name first: [`withTelemetry(name, TelemetryVerbosity)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) or [`withTelemetry(name, SwerveDriveTelemetryConfig)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry). There is no `withTelemetryName(...)`.
-* **DataLog is set on the telemetry config.** [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) and [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config) have no [`withDataLogName(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config#builder-methods-output-channels). Use `SwerveDriveTelemetryConfig.withDataLogName(...)` and `SwerveModuleTelemetryConfig.withDataLogName(...)`.
-* **A module's state is `HIGH` only.** At `LOW` and `MID` a module publishes only its absolute encoder angle.
-* **The motors are configured separately.** Neither swerve config reaches the drive and azimuth motors inside a module. Give each motor's [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) its own `.withTelemetry(name, SmartMotorControllerTelemetryConfig)`, as for any other motor. See [DataLog Best Practices](datalog-best-practices.md).
-* **[`withCustom(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config#builder-methods-custom-escape-hatch) works here too.** It takes a `DoubleTelemetryField`, `StructTelemetryField`, `StructArrayTelemetryField` or `BooleanTelemetryField`, or an array of one, and a boolean.
-
-{% hint style="info" %}
-WPILib 2027 renamed `ChassisSpeeds` to `ChassisVelocities` and `SwerveModuleState` to `SwerveModuleVelocity`. The YAMS method and telemetry field names (`withDesiredModuleStates()`, [`setSwerveModuleStates(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving), `withFieldRelativeChassisSpeeds()`) kept their old spelling.
-{% endhint %}
-
-<details>
-
-<summary>How struct telemetry works: StructTelemetry and StructArrayTelemetry</summary>
-
-`SmartMotorControllerTelemetry` publishes plain numbers and booleans with `DoubleTelemetry` and `BooleanTelemetry`. Swerve telemetry is built on two generic counterparts:
-
-| Class                     | Publishes                 | Used for                                                  |
-| ------------------------- | ------------------------- | --------------------------------------------------------- |
-| `StructTelemetry<T>`      | One struct value          | `Pose2d`, `ChassisVelocities`, one `SwerveModuleVelocity` |
-| `StructArrayTelemetry<T>` | An array of struct values | The four module `SwerveModuleVelocity[]` fields           |
-
-Both behave like `DoubleTelemetry`: they can be enabled per field, sent to NetworkTables and to a DataLog, and, for fields marked tunable, read back a value edited on the dashboard. You do not normally construct them yourself. The swerve telemetry configs create and manage them.
-
-</details>
-
-### Live tuning
-
-At `HIGH` verbosity `SwerveDriveTelemetryConfig` also publishes tunable keys for auto-align and for the drive and azimuth motors under `NT:/Tuning/<name>/`. See [Tune a swerve drive](../how-to-tuning/live-tuning/swerve-drive.md) for the keys and how to use them.
+A swerve drive publishes its pose, chassis velocities and module states as NT4 structs, and has its own telemetry configs for the drive and its modules. [Telemetry and tuning](swerve-drive/telemetry-and-tuning.md), under Swerve Drive, covers what it publishes at each verbosity, how to set it up, and how it differs from a motor's telemetry.
 
 ## Units
 

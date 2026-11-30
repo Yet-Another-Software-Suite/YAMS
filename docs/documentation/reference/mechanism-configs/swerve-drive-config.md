@@ -154,7 +154,7 @@ Names the drive and chooses what it publishes. The default name is `swerve`.
 config.withTelemetry("swerve", TelemetryVerbosity.HIGH);
 ```
 
-[Telemetry](../../understanding/telemetry.md#swerve-drive-telemetry) lists what each level publishes, and [Tune a swerve drive](../../how-to-tuning/live-tuning/swerve-drive.md) needs `HIGH`.
+[Telemetry](../../understanding/swerve-drive/telemetry-and-tuning.md) lists what each level publishes, and [Tune a swerve drive](../../how-to-tuning/live-tuning/swerve-drive.md) needs `HIGH`.
 
 ## Code reference
 
