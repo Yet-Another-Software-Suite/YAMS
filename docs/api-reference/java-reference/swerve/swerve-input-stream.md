@@ -24,6 +24,8 @@ new SwerveInputStream(SwerveDrive drive, DoubleSupplier x, DoubleSupplier y,
                       DoubleSupplier headingX, DoubleSupplier headingY)
 ```
 
+Every constructor and `of(...)` also takes a [`MecanumDrive`](../mecanum/mecanum-drive.md) in place of the `SwerveDrive`. The stream then reads the mecanum drive's pose, rotation, speeds, rotation controller and maximum chassis speeds, and its output goes to the mecanum drive's `drive(...)` or `driveFieldRelative(...)`.
+
 | Parameter  | Type             | Description                                                                                                                                                   |
 | ---------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `drive`    | `SwerveDrive`    | The drivetrain instance (`yams.core.mechanisms.swerve.SwerveDrive`, so a v2 or v3 `SwerveDrive` works). Used for heading reference, rotation PID, and config. |

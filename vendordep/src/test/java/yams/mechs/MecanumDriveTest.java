@@ -1,0 +1,796 @@
+// Copyright (c) 2026 Yet Another Software Suite
+// SPDX-License-Identifier: LGPL-3.0-or-later
+
+package yams.mechs;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.wpilib.units.Units.Amps;
+import static org.wpilib.units.Units.Centimeters;
+import static org.wpilib.units.Units.Degrees;
+import static org.wpilib.units.Units.DegreesPerSecond;
+import static org.wpilib.units.Units.Inches;
+import static org.wpilib.units.Units.Meters;
+import static org.wpilib.units.Units.MetersPerSecond;
+import static org.wpilib.units.Units.Newtons;
+import static org.wpilib.units.Units.Seconds;
+import static org.wpilib.units.Units.Volts;
+
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.revrobotics.spark.SparkMax;
+import com.thrifty.nova.Nova;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Stream;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.CommandScheduler;
+import org.wpilib.command2.SubsystemBase;
+import org.wpilib.drive.MecanumDrive.WheelVelocities;
+import org.wpilib.math.controller.PIDController;
+import org.wpilib.math.controller.SimpleMotorFeedforward;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.math.kinematics.ChassisVelocities;
+import org.wpilib.math.kinematics.MecanumDriveKinematics;
+import org.wpilib.math.kinematics.MecanumDriveWheelVelocities;
+import org.wpilib.math.linalg.VecBuilder;
+import org.wpilib.math.system.DCMotor;
+import org.wpilib.networktables.NetworkTable;
+import org.wpilib.networktables.NetworkTableInstance;
+import org.wpilib.preferences.Preferences;
+import org.wpilib.system.Timer;
+import org.wpilib.units.measure.Force;
+import yams.commands2.config.MecanumDriveConfig;
+import yams.commands2.config.SmartMotorControllerConfig;
+import yams.commands2.mecanum.MecanumDrive;
+import yams.commands2.swerve.SwerveInputStream;
+import yams.core.exceptions.MecanumDriveConfigurationException;
+import yams.core.gearing.GearBox;
+import yams.core.gearing.MechanismGearing;
+import yams.core.mechanisms.config.MecanumWheelConfig;
+import yams.core.mechanisms.mecanum.MecanumWheel;
+import yams.core.motorcontrollers.SmartMotorController;
+import yams.core.motorcontrollers.local.NovaWrapper;
+import yams.core.motorcontrollers.local.SparkWrapper;
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
+import yams.core.telemetry.enums.TelemetryVerbosity;
+import yams.helpers.DeviceCreator;
+import yams.helpers.MockHardwareExtension;
+import yams.helpers.TestWithScheduler;
+
+/**
+ * Four wheel mecanum drive integration test: closed loop and open loop driving, odometry, drive to
+ * pose, telemetry and live tuning, on SPARK MAX, TalonFX and Thrifty Nova drive motors. A Nova runs
+ * its closed loop on the SystemCore, so it checks that open loop driving stops it and closed loop
+ * driving starts it again.
+ */
+public class MecanumDriveTest {
+  /** Wheel offset from the robot centre, for a 24 in by 22 in chassis. */
+  private static final double kFrontInches = 12;
+
+  private static final double kLeftInches = 11;
+
+  private static final double kTolerance = 1e-6;
+
+  /** How far a simulated motor controller's applied duty cycle may read from the one sent. */
+  private static final double kDutyCycleTolerance = 0.02;
+
+  /** Drive gear reduction: a 10.71:1 Toughbox Mini. */
+  private static final double kDriveReduction = 10.71;
+
+  /** Motor controllers a wheel can use. */
+  enum Motor {
+    SPARK_MAX,
+    TALON_FX,
+    NOVA
+  }
+
+  static Stream<Motor> layouts() {
+    return Stream.of(Motor.SPARK_MAX, Motor.TALON_FX, Motor.NOVA);
+  }
+
+  /** Subsystem that runs the drive's telemetry and simulation, like a robot's drive subsystem. */
+  private static class MecanumTestSubsystem extends SubsystemBase {
+    MecanumDrive drive;
+
+    @Override
+    public void periodic() {
+      if (drive != null) {
+        drive.updateTelemetry();
+      }
+    }
+
+    @Override
+    public void simulationPeriodic() {
+      if (drive != null) {
+        drive.simIterate();
+      }
+    }
+  }
+
+  /** A layout's devices and wheels, created once for the whole class, as in SwerveDriveTest. */
+  private static final class Hardware {
+    final MecanumTestSubsystem subsystem = new MecanumTestSubsystem();
+    final List<SmartMotorController> motorControllers = new ArrayList<>();
+    final MecanumWheel[] wheels;
+
+    Hardware(Motor motor) {
+      final String prefix = "M" + HARDWARE.size();
+      wheels =
+          new MecanumWheel[] {
+            createWheel(this, prefix + "FL", motor, kFrontInches, kLeftInches),
+            createWheel(this, prefix + "FR", motor, kFrontInches, -kLeftInches),
+            createWheel(this, prefix + "RL", motor, -kFrontInches, kLeftInches),
+            createWheel(this, prefix + "RR", motor, -kFrontInches, -kLeftInches)
+          };
+    }
+
+    void close() {
+      CommandScheduler.getInstance().unregisterSubsystem(subsystem);
+      for (SmartMotorController smc : motorControllers) {
+        smc.close();
+        DeviceCreator.silence(smc);
+        switch (smc.getMotorController()) {
+          case SparkMax spark -> spark.close();
+          case TalonFX talon -> talon.close();
+          case Nova nova -> nova.close();
+          default -> {}
+        }
+      }
+    }
+  }
+
+  /** Each layout's hardware, created the first time a test uses the layout. */
+  private static final Map<Motor, Hardware> HARDWARE = new LinkedHashMap<>();
+
+  private MecanumTestSubsystem subsystem;
+  private MecanumWheel[] wheels;
+  private MecanumDrive drive;
+
+  private static DCMotor dcMotor(Motor motor) {
+    return switch (motor) {
+      case SPARK_MAX, NOVA -> DCMotor.getNEO(1);
+      case TALON_FX -> DCMotor.getKrakenX60(1);
+    };
+  }
+
+  /** Drive velocity feedforward, volts per wheel rotation per second. */
+  private static double driveKV(Motor motor) {
+    return 12.0 / (dcMotor(motor).freeSpeed / (2 * Math.PI) / kDriveReduction);
+  }
+
+  private static MecanumWheel createWheel(
+      Hardware hardware, String name, Motor motor, double frontInches, double leftInches) {
+    SmartMotorControllerConfig cfg =
+        new SmartMotorControllerConfig(hardware.subsystem)
+            .withClosedLoopController(0.4, 0, 0)
+            .withFeedforward(new SimpleMotorFeedforward(0, driveKV(motor)))
+            .withGearing(new MechanismGearing(GearBox.fromReductionStages(kDriveReduction)))
+            .withStatorCurrentLimit(Amps.of(40))
+            .withTelemetry(name + "Drive", TelemetryVerbosity.LOW);
+    final SmartMotorController smc =
+        switch (motor) {
+          case SPARK_MAX -> new SparkWrapper(DeviceCreator.createSparkMax(), dcMotor(motor), cfg);
+          case TALON_FX -> new TalonFXWrapper(DeviceCreator.createTalonFX(), dcMotor(motor), cfg);
+          case NOVA ->
+              new NovaWrapper(
+                  DeviceCreator.createNova(),
+                  dcMotor(motor),
+                  DeviceCreator.withNovaProfile(cfg, true));
+        };
+    hardware.motorControllers.add(smc);
+    return new MecanumWheel(
+        new MecanumWheelConfig(smc)
+            .withWheelDiameter(Inches.of(6))
+            .withLocation(Inches.of(frontInches), Inches.of(leftInches))
+            .withTelemetry(name, TelemetryVerbosity.LOW));
+  }
+
+  /** Counter giving each drive its own telemetry names, so its tunables are not published twice. */
+  private static int driveCount = 0;
+
+  /** A drive config for the layout's wheels, with no translation or rotation controller. */
+  private MecanumDriveConfig baseConfig(TelemetryVerbosity verbosity) {
+    driveCount++;
+    return new MecanumDriveConfig(subsystem, wheels)
+        .withStartingPose(new Pose2d())
+        .withMaximumChassisSpeed(MetersPerSecond.of(3.5), DegreesPerSecond.of(360))
+        .withTelemetry("MecanumDriveTest" + driveCount, verbosity);
+  }
+
+  private void build(Motor motor) {
+    build(motor, TelemetryVerbosity.LOW);
+  }
+
+  /** Build a drive, with translation and rotation controllers, on the layout's hardware. */
+  private void build(Motor motor, TelemetryVerbosity verbosity) {
+    final Hardware hardware = HARDWARE.computeIfAbsent(motor, Hardware::new);
+    subsystem = hardware.subsystem;
+    wheels = hardware.wheels;
+    drive =
+        new MecanumDrive(
+            baseConfig(verbosity)
+                .withTranslationController(new PIDController(2, 0, 0))
+                .withRotationController(new PIDController(4, 0, 0)));
+    subsystem.drive = drive;
+  }
+
+  /** Run the scheduler, giving Phoenix, which simulates Talons in real time, each loop to catch up. */
+  private static void runFor(double seconds) {
+    TestWithScheduler.cycle(
+        Seconds.of(seconds),
+        () -> {
+          try {
+            Thread.sleep(20);
+          } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+          }
+        });
+  }
+
+  /** Apply the drive's tuning values every loop, as the tuning command does. */
+  private void tuneFor(double seconds) {
+    for (int i = 0; i < Math.round(seconds / 0.02); i++) {
+      drive.applyTuningValues();
+      runFor(0.02);
+    }
+  }
+
+  /** Bring the drive to rest with its closed loops, and put it back at the origin. */
+  private void settle() {
+    CommandScheduler.getInstance().cancelAll();
+    drive.stop();
+    runFor(1);
+    drive.resetOdometry(new Pose2d());
+  }
+
+  /** Schedule a command and run it for {@code seconds}, returning the pose it reached. */
+  private Pose2d run(Command command, double seconds) {
+    TestWithScheduler.schedule(command);
+    runFor(seconds);
+    return drive.getPose();
+  }
+
+  @BeforeEach
+  void setUp() {
+    MockHardwareExtension.beforeAll();
+    TestWithScheduler.schedulerStart();
+    TestWithScheduler.schedulerClear();
+  }
+
+  @AfterEach
+  void tearDown() {
+    TestWithScheduler.schedulerClear();
+    if (drive != null) {
+      // The hardware is shared with the next test: bring the wheels to a stop with their closed
+      // loops.
+      drive.setRobotRelativeChassisSpeeds(new ChassisVelocities());
+      runFor(0.3);
+      subsystem.drive = null;
+    }
+    MockHardwareExtension.afterAll();
+    Preferences.removeAll();
+  }
+
+  @AfterAll
+  static void closeHardware() {
+    HARDWARE.values().forEach(Hardware::close);
+    HARDWARE.clear();
+  }
+
+  // ---- Driving, on every layout ---------------------------------------------------------------
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("layouts")
+  void telemetryAndSimRunWithoutCrash(Motor motor) {
+    build(motor);
+    assertDoesNotThrow(() -> runFor(0.5));
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("layouts")
+  void drivesForwardClosedLoop(Motor motor) {
+    build(motor);
+    Pose2d pose = run(drive.drive(() -> new ChassisVelocities(1, 0, 0)), 2);
+    assertTrue(pose.getX() > 1, "should drive forward, but is at " + pose);
+    assertEquals(0, pose.getY(), 0.1, "should not drive sideways");
+    assertEquals(0, pose.getRotation().getDegrees(), 5, "should not turn");
+    assertEquals(1, drive.getRobotRelativeSpeed().vx, 0.15, "should drive at the commanded speed");
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("layouts")
+  void strafesLeftClosedLoop(Motor motor) {
+    build(motor);
+    Pose2d pose = run(drive.drive(() -> new ChassisVelocities(0, 1, 0)), 2);
+    assertTrue(pose.getY() > 1, "should strafe left, but is at " + pose);
+    assertEquals(0, pose.getX(), 0.1, "should not drive forward");
+    assertEquals(0, pose.getRotation().getDegrees(), 5, "should not turn");
+    assertEquals(1, drive.getRobotRelativeSpeed().vy, 0.15, "should strafe at the commanded speed");
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("layouts")
+  void spinsCounterclockwiseClosedLoop(Motor motor) {
+    build(motor);
+    Pose2d pose = run(drive.drive(() -> new ChassisVelocities(0, 0, 2)), 1.5);
+    assertEquals(2, drive.getRobotRelativeSpeed().omega, 0.3, "should spin at the commanded speed");
+    assertTrue(pose.getTranslation().getNorm() < 0.1, "should spin in place, but moved to " + pose);
+    assertTrue(
+        drive.getGyroRotation3d().getZ() > Math.toRadians(45),
+        "the gyro should have turned counterclockwise");
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("layouts")
+  void drivesOpenLoopAndBackToClosedLoop(Motor motor) {
+    build(motor);
+    // Forward, open loop.
+    Pose2d pose = run(drive.drive(() -> 0.5, () -> 0, () -> 0), 1.5);
+    assertTrue(pose.getX() > 0.5, "should drive forward open loop, but is at " + pose);
+    assertEquals(0, pose.getY(), 0.1, "should not drive sideways");
+    for (MecanumWheel wheel : wheels) {
+      assertTrue(wheel.isOpenLoop(), wheel.getName() + " should be open loop");
+      assertEquals(
+          0.5,
+          wheel.getDriveMotorController().getDutyCycle(),
+          0.05,
+          wheel.getName() + " duty cycle");
+    }
+    // Left, open loop: y is left positive. Come to rest first, so the robot does not coast forward.
+    settle();
+    pose = run(drive.drive(() -> 0, () -> 0.5, () -> 0), 1.5);
+    assertTrue(pose.getY() > 0.3, "should strafe left open loop, but is at " + pose);
+    assertEquals(0, pose.getX(), 0.15, "should not drive forward");
+    // Counterclockwise, open loop.
+    settle();
+    pose = run(drive.drive(() -> 0, () -> 0, () -> 0.5), 1);
+    assertTrue(drive.getRobotRelativeSpeed().omega > 0.5, "should spin counterclockwise open loop");
+    // A closed loop command starts every wheel's closed loop again.
+    settle();
+    run(drive.drive(() -> new ChassisVelocities(1, 0, 0)), 1.5);
+    for (MecanumWheel wheel : wheels) {
+      assertFalse(wheel.isOpenLoop(), wheel.getName() + " should be closed loop");
+    }
+    assertEquals(
+        1, drive.getRobotRelativeSpeed().vx, 0.15, "should follow the closed loop speed again");
+    assertEquals(0, drive.getRobotRelativeSpeed().omega, 0.2, "should not keep spinning");
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("layouts")
+  void wheelVoltagesDriveWithoutTheClosedLoop(Motor motor) {
+    build(motor);
+    drive.setWheelVoltages(Volts.of(4), Volts.of(4), Volts.of(4), Volts.of(4));
+    runFor(0.8);
+    for (MecanumWheel wheel : wheels) {
+      assertEquals(
+          4,
+          wheel.getDriveMotorController().getVoltage().in(Volts),
+          0.25,
+          wheel.getName() + " voltage");
+      assertTrue(
+          wheel.getVelocity().in(MetersPerSecond) > 0.5,
+          wheel.getName() + " drives forward at 4 V");
+    }
+    drive.stop();
+    runFor(1);
+    for (MecanumWheel wheel : wheels) {
+      assertEquals(
+          0,
+          wheel.getVelocity().in(MetersPerSecond),
+          0.1,
+          wheel.getName() + " stops with its closed loop");
+    }
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("layouts")
+  void fieldRelativeOpenLoopUsesTheOdometryRotation(Motor motor) {
+    build(motor);
+    // Facing left, driving toward the field's +X open loop is strafing to the robot's right.
+    drive.resetOdometry(new Pose2d(0, 0, Rotation2d.fromDegrees(90)));
+    Pose2d pose = run(drive.driveFieldRelative(() -> 0.5, () -> 0, () -> 0), 1.5);
+    assertTrue(pose.getX() > 0.3, "should drive toward the field's +X, but is at " + pose);
+    assertEquals(0, pose.getY(), 0.15, "should not drive along the field's Y");
+  }
+
+  // ---- Open loop kinematics ------------------------------------------------------------------
+
+  @Test
+  void driveCartesianIKMatchesTheKinematicsDirections() {
+    // Every wheel's lever arm the same, so the kinematics' rotation matches the IK's.
+    final MecanumDriveKinematics kinematics =
+        new MecanumDriveKinematics(
+            new Translation2d(0.5, 0.5),
+            new Translation2d(0.5, -0.5),
+            new Translation2d(-0.5, 0.5),
+            new Translation2d(-0.5, -0.5));
+    // Inputs whose wheel duty cycles stay within 1, so they are not scaled down.
+    double[][] inputs = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0.3, -0.4, 0.2}, {-0.4, 0.2, -0.3}};
+    for (double[] input : inputs) {
+      WheelVelocities ik =
+          yams.core.mechanisms.mecanum.MecanumDrive.driveCartesianIK(input[0], input[1], input[2]);
+      ChassisVelocities speeds =
+          kinematics.toChassisVelocities(
+              new MecanumDriveWheelVelocities(
+                  ik.frontLeft, ik.frontRight, ik.rearLeft, ik.rearRight));
+      assertEquals(input[0], speeds.vx, 1e-9, "x for " + java.util.Arrays.toString(input));
+      assertEquals(
+          input[1], speeds.vy, 1e-9, "y (left positive) for " + java.util.Arrays.toString(input));
+      // The kinematics' rotation is the IK's over the lever arm, 1 m here.
+      assertEquals(
+          input[2],
+          speeds.omega,
+          1e-9,
+          "rotation (counterclockwise positive) for " + java.util.Arrays.toString(input));
+    }
+  }
+
+  @Test
+  void driveCartesianIKNormalizesLikeWPILib() {
+    // Only scaled down when a wheel exceeds 1, keeping the ratios.
+    WheelVelocities half =
+        yams.core.mechanisms.mecanum.MecanumDrive.driveCartesianIK(0.25, 0.25, 0);
+    assertEquals(0, half.frontLeft, kTolerance);
+    assertEquals(0.5, half.frontRight, kTolerance);
+    WheelVelocities full = yams.core.mechanisms.mecanum.MecanumDrive.driveCartesianIK(1, 1, 1);
+    double max =
+        Math.max(
+            Math.max(Math.abs(full.frontLeft), Math.abs(full.frontRight)),
+            Math.max(Math.abs(full.rearLeft), Math.abs(full.rearRight)));
+    assertEquals(1, max, kTolerance);
+    assertEquals(-1.0 / 3, full.frontLeft, kTolerance);
+    assertEquals(1, full.frontRight, kTolerance);
+    // Inputs are clamped to [-1, 1].
+    WheelVelocities clamped = yams.core.mechanisms.mecanum.MecanumDrive.driveCartesianIK(5, 0, 0);
+    assertEquals(1, clamped.frontLeft, kTolerance);
+    // The gyro angle turns field relative inputs into the robot's frame.
+    WheelVelocities fieldRelative =
+        yams.core.mechanisms.mecanum.MecanumDrive.driveCartesianIK(
+            1, 0, 0, Rotation2d.fromDegrees(90));
+    WheelVelocities right = yams.core.mechanisms.mecanum.MecanumDrive.driveCartesianIK(0, -1, 0);
+    assertEquals(right.frontLeft, fieldRelative.frontLeft, kTolerance);
+    assertEquals(right.frontRight, fieldRelative.frontRight, kTolerance);
+  }
+
+  @Test
+  void driveCartesianAppliesTheDeadbandAndMaxOutput() {
+    build(Motor.SPARK_MAX);
+    drive.driveCartesian(0.01, 0.01, 0);
+    runFor(0.04);
+    for (MecanumWheel wheel : wheels) {
+      assertEquals(
+          0,
+          wheel.getDriveMotorController().getDutyCycle(),
+          kTolerance,
+          wheel.getName() + " in the deadband");
+    }
+    drive.setMaxOutput(0.5);
+    drive.driveCartesian(1, 0, 0);
+    runFor(0.04);
+    for (MecanumWheel wheel : wheels) {
+      assertEquals(
+          0.5,
+          wheel.getDriveMotorController().getDutyCycle(),
+          kDutyCycleTolerance,
+          wheel.getName() + " at half output");
+    }
+    drive.setDeadband(0);
+    drive.setMaxOutput(1);
+    drive.driveCartesian(0.1, 0, 0);
+    runFor(0.04);
+    assertEquals(0.1, wheels[0].getDriveMotorController().getDutyCycle(), kDutyCycleTolerance);
+    drive.stopMotor();
+    runFor(0.04);
+    for (MecanumWheel wheel : wheels) {
+      assertEquals(
+          0,
+          wheel.getDriveMotorController().getDutyCycle(),
+          kTolerance,
+          wheel.getName() + " stopped");
+    }
+  }
+
+  @Test
+  void drivePolarDrivesAtTheAngle() {
+    build(Motor.SPARK_MAX);
+    // Half output, so the 40 A current limit does not cut the duty cycle of a stalled wheel.
+    drive.drivePolar(0.5, Rotation2d.fromDegrees(90), 0);
+    runFor(0.04);
+    WheelVelocities left = yams.core.mechanisms.mecanum.MecanumDrive.driveCartesianIK(0, 0.5, 0);
+    assertEquals(-0.5, left.frontLeft, 1e-6);
+    assertEquals(
+        left.frontLeft, wheels[0].getDriveMotorController().getDutyCycle(), kDutyCycleTolerance);
+    assertEquals(
+        left.frontRight, wheels[1].getDriveMotorController().getDutyCycle(), kDutyCycleTolerance);
+  }
+
+  // ---- Closed loop kinematics ----------------------------------------------------------------
+
+  @Test
+  void wheelVelocitiesAreDesaturatedKeepingTheDirection() {
+    build(Motor.SPARK_MAX);
+    MecanumDrive limited =
+        new MecanumDrive(
+            baseConfig(TelemetryVerbosity.LOW).withMaximumWheelSpeed(MetersPerSecond.of(2)));
+    MecanumDriveWheelVelocities velocities =
+        // 2.8 m/s diagonally, under the 3.5 m/s chassis maximum, asks 4 m/s of two wheels.
+        limited.getWheelVelocitiesFromRobotRelativeChassisSpeeds(new ChassisVelocities(2, 2, 0));
+    double[] speeds = {
+      velocities.frontLeft, velocities.frontRight, velocities.rearLeft, velocities.rearRight
+    };
+    for (double speed : speeds) {
+      assertTrue(Math.abs(speed) <= 2 + 1e-9, "no wheel should exceed 2 m/s, but one is " + speed);
+    }
+    ChassisVelocities result = limited.getRobotRelativeChassisSpeedsFromWheelVelocities(velocities);
+    assertEquals(result.vx, result.vy, 1e-9, "should keep driving diagonally");
+  }
+
+  @Test
+  void needsFourWheels() {
+    build(Motor.SPARK_MAX);
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> new MecanumDrive(new MecanumDriveConfig(subsystem, wheels[0], wheels[1], wheels[2])));
+  }
+
+  @Test
+  void feedforwardForcesNeedOnePerWheel() {
+    build(Motor.SPARK_MAX);
+    assertThrows(
+        IllegalArgumentException.class,
+        () ->
+            drive.setRobotRelativeChassisSpeeds(
+                new ChassisVelocities(1, 0, 0), new Force[] {Newtons.of(1)}));
+    Force[] forces = {Newtons.of(1), Newtons.of(1), Newtons.of(1), Newtons.of(1)};
+    assertDoesNotThrow(
+        () -> drive.setRobotRelativeChassisSpeeds(new ChassisVelocities(1, 0, 0), forces));
+  }
+
+  // ---- Odometry and poses --------------------------------------------------------------------
+
+  @Test
+  void resetOdometryLeavesTheGyro() {
+    build(Motor.SPARK_MAX);
+    double gyroBefore = drive.getGyroRotation3d().getZ();
+    drive.resetOdometry(new Pose2d(1, 2, Rotation2d.fromDegrees(90)));
+    assertEquals(gyroBefore, drive.getGyroRotation3d().getZ(), 1e-6);
+    assertEquals(90, drive.getRotation().getDegrees(), 0.1);
+    drive.zeroGyro();
+    assertEquals(0, drive.getRotation().getDegrees(), 0.1);
+    assertEquals(1, drive.getPose().getX(), 0.01);
+    assertEquals(gyroBefore, drive.getGyroRotation3d().getZ(), 1e-6);
+  }
+
+  @Test
+  void fieldRelativeSpeedsUseTheOdometryRotation() {
+    build(Motor.SPARK_MAX);
+    drive.resetOdometry(new Pose2d(0, 0, Rotation2d.fromDegrees(90)));
+    drive.setFieldRelativeChassisSpeeds(new ChassisVelocities(1, 0, 0));
+    ChassisVelocities robotRelative = drive.getDesiredChassisSpeeds();
+    assertEquals(0, robotRelative.vx, 1e-3);
+    assertEquals(-1, robotRelative.vy, 1e-3);
+  }
+
+  @Test
+  void visionMeasurementsCorrectThePose() {
+    build(Motor.SPARK_MAX);
+    // The pose estimator needs an odometry sample to put a measurement against.
+    drive.updateTelemetry();
+    drive.addVisionMeasurement(
+        new Pose2d(1, 1, Rotation2d.fromDegrees(30)),
+        Timer.getTimestamp(),
+        VecBuilder.fill(0.01, 0.01, 0.01));
+    assertTrue(drive.getPose().getX() > 0.5, "the vision measurement should move the pose");
+    assertDoesNotThrow(() -> drive.setVisionMeasurementStdDevs(VecBuilder.fill(1, 1, 1)));
+    assertDoesNotThrow(() -> drive.addVisionMeasurement(new Pose2d(), Timer.getTimestamp()));
+  }
+
+  @Test
+  void isNearChecksDistanceAndHeading() {
+    build(Motor.SPARK_MAX);
+    drive.resetOdometry(new Pose2d(1, 2, Rotation2d.fromDegrees(90)));
+    assertTrue(
+        drive.isNear(
+            new Pose2d(1.03, 2, Rotation2d.fromDegrees(92)), Centimeters.of(5), Degrees.of(3)));
+    assertFalse(
+        drive.isNear(
+            new Pose2d(1.2, 2, Rotation2d.fromDegrees(90)), Centimeters.of(5), Degrees.of(3)));
+    assertFalse(
+        drive.isNear(
+            new Pose2d(1, 2, Rotation2d.fromDegrees(100)), Centimeters.of(5), Degrees.of(3)));
+    assertEquals(5, drive.getDistanceFromPose(new Pose2d(4, 6, new Rotation2d())).in(Meters), 0.01);
+  }
+
+  // ---- Commands ------------------------------------------------------------------------------
+
+  @Test
+  void commandsRequireTheSubsystem() {
+    build(Motor.SPARK_MAX);
+    assertSame(subsystem, drive.getSubsystem());
+    assertTrue(drive.drive(ChassisVelocities::new).getRequirements().contains(subsystem));
+    assertTrue(drive.drive(() -> 0, () -> 0, () -> 0).getRequirements().contains(subsystem));
+    assertTrue(
+        drive.driveFieldRelative(ChassisVelocities::new).getRequirements().contains(subsystem));
+    assertTrue(
+        drive.driveFieldRelative(() -> 0, () -> 0, () -> 0).getRequirements().contains(subsystem));
+    assertTrue(drive.driveToPose(new Pose2d()).getRequirements().contains(subsystem));
+    assertTrue(
+        drive
+            .driveToPose(new Pose2d(), Centimeters.of(5), Degrees.of(3))
+            .getRequirements()
+            .contains(subsystem));
+  }
+
+  @Test
+  void driveCommandCallsSpeedSupplier() {
+    build(Motor.SPARK_MAX);
+    AtomicInteger calls = new AtomicInteger();
+    TestWithScheduler.schedule(
+        drive.drive(
+            () -> {
+              calls.incrementAndGet();
+              return new ChassisVelocities();
+            }));
+    runFor(0.1);
+    assertTrue(calls.get() >= 1);
+  }
+
+  @Test
+  void driveToPoseWithTolerancesEndsAtThePoseAndStops() {
+    build(Motor.SPARK_MAX);
+    final Pose2d pose = new Pose2d(0.75, 0.5, new Rotation2d());
+    final Command command = drive.driveToPose(pose, Centimeters.of(10), Degrees.of(5));
+    TestWithScheduler.schedule(command);
+    runFor(0.1);
+    assertTrue(command.isScheduled(), "should still be driving to the pose");
+    runFor(5);
+    assertFalse(command.isScheduled(), "should end once within the tolerances");
+    assertTrue(
+        drive.isNear(pose, Centimeters.of(15), Degrees.of(5)),
+        "should have ended near the pose, but is at " + drive.getPose());
+    runFor(1);
+    assertEquals(0, drive.getRobotRelativeSpeed().vx, 0.1, "should have stopped at the pose");
+  }
+
+  @Test
+  void pidControllersAreOptional() {
+    build(Motor.SPARK_MAX);
+    MecanumDrive plain = new MecanumDrive(baseConfig(TelemetryVerbosity.LOW));
+    assertDoesNotThrow(plain::updateTelemetry);
+    assertDoesNotThrow(plain::simIterate);
+    assertThrows(
+        MecanumDriveConfigurationException.class, () -> plain.driveToPoseSetpoint(new Pose2d()));
+  }
+
+  @Test
+  void swerveInputStreamDrivesAMecanumDrive() {
+    build(Motor.SPARK_MAX);
+    // Full stick forward is the drive's maximum chassis speed, 3.5 m/s.
+    SwerveInputStream stream = SwerveInputStream.of(drive, () -> 1, () -> 0, () -> 0);
+    ChassisVelocities speeds = stream.get();
+    assertEquals(3.5, speeds.vx, 1e-6);
+    // Heading control uses the drive's rotation controller and odometry rotation.
+    drive.resetOdometry(new Pose2d(0, 0, Rotation2d.fromDegrees(-90)));
+    SwerveInputStream heading =
+        SwerveInputStream.of(drive, () -> 0, () -> 0)
+            .withHeading(() -> Degrees.of(0))
+            .withHeadingControl(() -> true);
+    assertTrue(heading.get().omega > 0, "should turn counterclockwise toward 0 degrees");
+  }
+
+  // ---- Telemetry and live tuning -------------------------------------------------------------
+
+  @Test
+  void telemetryTableHasTheDrive() {
+    build(Motor.SPARK_MAX);
+    drive.updateTelemetry();
+    NetworkTable table =
+        NetworkTableInstance.getDefault().getTable("Mechanisms").getSubTable(drive.getName());
+    assertEquals("MecanumDrive", table.getEntry(".type").getString(""));
+    assertTrue(table.containsKey("pose"));
+    assertTrue(table.containsKey("rotation"));
+    assertTrue(table.containsKey("gyro"));
+    assertTrue(table.getSubTable("wheels").containsKey("current"));
+    assertTrue(table.getSubTable("wheels").containsKey("desired"));
+    assertTrue(table.getSubTable("chassis").containsKey("current"));
+    assertTrue(
+        table.getSubTable("wheels").getSubTable(wheels[0].getName()).containsKey("velocity"));
+  }
+
+  @Test
+  void maximumWheelVelocityIsPublished() {
+    build(Motor.SPARK_MAX);
+    MecanumDrive limited =
+        new MecanumDrive(
+            baseConfig(TelemetryVerbosity.LOW).withMaximumWheelSpeed(MetersPerSecond.of(4.2)));
+    limited.updateTelemetry();
+    NetworkTable table =
+        NetworkTableInstance.getDefault().getTable("Mechanisms").getSubTable(limited.getName());
+    assertEquals(4.2, table.getEntry("maxWheelVelocity").getDouble(-1), kTolerance);
+    MecanumDrive unlimited = new MecanumDrive(baseConfig(TelemetryVerbosity.LOW));
+    unlimited.updateTelemetry();
+    NetworkTable unlimitedTable =
+        NetworkTableInstance.getDefault().getTable("Mechanisms").getSubTable(unlimited.getName());
+    assertFalse(unlimitedTable.containsKey("maxWheelVelocity"));
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("layouts")
+  void wheelTuningDrivesAtTheVelocityThenTheVoltage(Motor motor) {
+    build(motor, TelemetryVerbosity.HIGH);
+    NetworkTable tuning =
+        NetworkTableInstance.getDefault().getTable("Tuning").getSubTable(drive.getName());
+    tuning.getEntry("wheels/drive/enabled").setBoolean(true);
+    tuning.getEntry("wheels/drive/velocity").setDouble(1);
+    tuneFor(1.0);
+    for (MecanumWheel wheel : wheels) {
+      assertEquals(
+          1,
+          wheel.getVelocity().in(MetersPerSecond),
+          0.15,
+          wheel.getName() + " follows the velocity setpoint");
+    }
+    // Spinning in place turns each wheel the way it does for a counterclockwise spin.
+    tuning.getEntry("wheels/drive/inplace").setBoolean(true);
+    tuneFor(1.0);
+    assertTrue(drive.getRobotRelativeSpeed().omega > 0.5, "should spin counterclockwise in place");
+    assertEquals(
+        0, drive.getRobotRelativeSpeed().vx, 0.15, "should not drive forward while spinning");
+    tuning.getEntry("wheels/drive/inplace").setBoolean(false);
+    // A voltage, without the closed loop.
+    tuning.getEntry("wheels/drive/voltage/setpoint").setDouble(4);
+    tuning.getEntry("wheels/drive/voltage/enabled").setBoolean(true);
+    tuneFor(0.6);
+    for (MecanumWheel wheel : wheels) {
+      assertEquals(
+          4,
+          wheel.getDriveMotorController().getVoltage().in(Volts),
+          0.25,
+          wheel.getName() + " drive voltage");
+    }
+    // Back to the velocity setpoint with the closed loop.
+    tuning.getEntry("wheels/drive/voltage/enabled").setBoolean(false);
+    tuning.getEntry("wheels/drive/velocity").setDouble(0);
+    tuneFor(1.0);
+    for (MecanumWheel wheel : wheels) {
+      assertEquals(
+          0,
+          wheel.getVelocity().in(MetersPerSecond),
+          0.1,
+          wheel.getName() + " stops with its closed loop");
+    }
+    tuning.getEntry("wheels/drive/enabled").setBoolean(false);
+    tuneFor(0.04);
+  }
+
+  @Test
+  void autoAlignTurnsDriveTuningOff() {
+    build(Motor.SPARK_MAX, TelemetryVerbosity.HIGH);
+    NetworkTable tuning =
+        NetworkTableInstance.getDefault().getTable("Tuning").getSubTable(drive.getName());
+    tuning.getEntry("wheels/drive/enabled").setBoolean(true);
+    tuning.getEntry("autoalign/enabled").setBoolean(true);
+    tuneFor(0.04);
+    assertTrue(tuning.getEntry("autoalign/enabled").getBoolean(false), "auto-align stays on");
+    assertFalse(
+        tuning.getEntry("wheels/drive/enabled").getBoolean(true), "drive tuning is turned off");
+    tuning.getEntry("autoalign/enabled").setBoolean(false);
+    tuneFor(0.04);
+  }
+}

@@ -14,6 +14,7 @@ The Java unit tests use JUnit 5. CI runs each group in its own JVM, with Gradle'
 | [vendor-simulation](vendor-simulation/)             | 1            | 4     |
 | [hard-stops](hard-stops/)                           | 1            | 4     |
 | [swerve-drive](swerve-drive/)                       | 5            | 89    |
+| [mecanum-drive](mecanum-drive/)                     | 1            | 27    |
 | [continuous-wrapping](continuous-wrapping/)         | 1            | 9     |
 | [absolute-encoders](absolute-encoders/)             | 5            | 17    |
 | [absolute-encoder-ranges](absolute-encoder-ranges/) | 1            | 1     |
