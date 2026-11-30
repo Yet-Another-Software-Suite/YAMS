@@ -259,11 +259,89 @@ These are a starting point. Friction, a heavier robot and worn rollers change th
 
 ## Odometry, vision and simulation
 
-Call `updateTelemetry()` every loop: it updates the pose estimate from the wheels and the gyro, as well as the telemetry. `getPose()` returns the estimate, `resetOdometry(pose)` moves it, and `zeroGyro()` makes the robot's current heading the field's forward.
+Call `updateTelemetry()` every loop: it updates the pose estimate from the wheels and the gyro, or from [odometry pods](#odometry-pods) if the robot has them, as well as the telemetry. `getPose()` returns the estimate, `resetOdometry(pose)` moves it, and `zeroGyro()` makes the robot's current heading the field's forward.
 
 Vision measurements are added with `addVisionMeasurement(pose, timestamp)`, or with standard deviations, as for WPILib's `MecanumDrivePoseEstimator`.
 
 In simulation, call `simIterate()` every loop. Each wheel motor is simulated from its `DCMotor` and gearing, and the robot's heading comes from the simulated wheels instead of the gyro, so the drive works without a gyro in simulation.
+
+## Odometry pods
+
+Mecanum wheels slip, most of all when strafing, so a pose worked out from them drifts. FTC robots usually add odometry pods, also called dead wheels: small unpowered omni wheels sprung against the floor, each with an encoder. Nothing drives them, so they don't slip, and they read where the robot really went. With pods set, the drive works out its pose from them instead of from its wheels. The wheels still drive the robot.
+
+### Two pods
+
+Most robots have two pods. One reads forward (X) travel and the other reads left (Y) travel, and the heading comes from the gyro.
+
+<figure><img src="../.gitbook/assets/mech-mecanum-odometry-pods.png" alt="A robot seen from above with an X pod 3 inches left of the center, reading forward, and a Y pod 4 inches behind the center, reading left. Beside it, the OdometryPods.twoPods call that describes them: each pod's encoder rotation, 32 millimeter wheel diameter and location."><figcaption><p>Each pod is its encoder, its wheel diameter and where it touches the floor.</p></figcaption></figure>
+
+### Wiring and reading the encoders
+
+A pod's encoder is a relative quadrature encoder. Its A and B signal wires go to two DIO ports on the SystemCore, and WPILib's `Encoder` reads them:
+
+```java
+Encoder xEncoder = new Encoder(0, 1); // A on DIO 0, B on DIO 1
+Encoder yEncoder = new Encoder(2, 3); // A on DIO 2, B on DIO 3
+```
+
+By default `Encoder` counts every rising and falling edge of both signals (4X decoding), so `getRaw()` goes up by the encoder's counts per revolution each time the pod's wheel turns once. Dividing by that gives the wheel's rotations:
+
+```java
+() -> Rotations.of(xEncoder.getRaw() / COUNTS_PER_REVOLUTION)
+```
+
+Look up the counts per revolution on the encoder's datasheet. A datasheet that gives cycles or pulses per revolution instead means a quarter as many: multiply by 4. If pushing the robot forward makes the X pod count down, give the `Encoder` `true` as its third argument, `new Encoder(0, 1, true)`, to reverse it. The same goes for the Y pod when pushing the robot left.
+
+### Setting up the pods
+
+Each pod needs four things:
+
+| What                | Why                                                                                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| The encoder's rotation | A `Supplier<Angle>` of how far the pod's wheel has turned, as above.                                                  |
+| The wheel diameter  | Pod wheels come in different sizes. The drive multiplies the rotations by the wheel's circumference to get the distance. |
+| Where it is         | Where the pod's wheel touches the floor, from the robot's center (X forward, Y left), as a `Translation2d`.             |
+| Which way it reads  | `OdometryPod.parallel(...)` reads forward travel and `OdometryPod.perpendicular(...)` reads left travel.                |
+
+```java
+import yams.core.mechanisms.mecanum.OdometryPod;
+import yams.core.mechanisms.mecanum.OdometryPods;
+
+private static final double POD_COUNTS_PER_REVOLUTION = 2000;
+private static final Distance POD_WHEEL_DIAMETER = Millimeters.of(32);
+
+private final Encoder xEncoder = new Encoder(0, 1);
+private final Encoder yEncoder = new Encoder(2, 3);
+
+config.withOdometryPods(OdometryPods.twoPods(
+    OdometryPod.parallel(
+        () -> Rotations.of(xEncoder.getRaw() / POD_COUNTS_PER_REVOLUTION),
+        POD_WHEEL_DIAMETER,
+        new Translation2d(Inches.of(0), Inches.of(3))),
+    OdometryPod.perpendicular(
+        () -> Rotations.of(yEncoder.getRaw() / POD_COUNTS_PER_REVOLUTION),
+        POD_WHEEL_DIAMETER,
+        new Translation2d(Inches.of(-4), Inches.of(0)))));
+```
+
+The location matters because a pod that is off the robot's center rolls when the robot turns in place. The drive takes that roll out using the pod's location and how far the gyro turned, so only real travel moves the pose. To check the locations, spin the robot in place a few times: the pose should stay where it started. If it drifts in a circle, measure the pods again.
+
+`twoPods` throws an `IllegalArgumentException` if both pods read the same direction, since they can't tell forward travel from left travel.
+
+### Three pods
+
+Some robots have three pods: two reading forward on either side of the center, and one reading left. They measure the heading themselves, from how differently the two forward pods roll, so odometry doesn't use the gyro. The further apart the forward pods are, the more precise the heading.
+
+```java
+config.withOdometryPods(OdometryPods.threePods(
+    OdometryPod.parallel(leftRotations, POD_WHEEL_DIAMETER, new Translation2d(Inches.of(0), Inches.of(6))),
+    OdometryPod.parallel(rightRotations, POD_WHEEL_DIAMETER, new Translation2d(Inches.of(0), Inches.of(-6))),
+    OdometryPod.perpendicular(yRotations, POD_WHEEL_DIAMETER, new Translation2d(Inches.of(-4), Inches.of(0)))));
+```
+
+### What changes with pods
+
+`getPose()`, `resetOdometry(pose)`, `zeroGyro()`, vision measurements and drive to pose all work the same, on the pose from the pods. `getRobotRelativeSpeed()` still comes from the wheels. In simulation, the drive rolls each pod by how far its spot on the simulated robot moved, and doesn't read the pods' encoders.
 
 ## Telemetry
 
@@ -287,4 +365,6 @@ To choose each field yourself, pass a `MecanumDriveTelemetryConfig` to `withTele
 
 * [`MecanumDrive`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/mecanum/MecanumDrive.java)
 * [`MecanumDriveConfig`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/config/MecanumDriveConfig.java)
+* [`OdometryPod`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/mecanum/OdometryPod.java)
+* [`OdometryPods`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/mecanum/OdometryPods.java)
 * [`MecanumDriveTelemetryConfig`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/telemetry/MecanumDriveTelemetryConfig.java)

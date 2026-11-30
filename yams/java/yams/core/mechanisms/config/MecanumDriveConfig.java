@@ -36,6 +36,7 @@ import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.math.DerivativeTimeFilter;
 import yams.core.mechanisms.config.enums.GyroAxis;
 import yams.core.mechanisms.mecanum.MecanumDrive;
+import yams.core.mechanisms.mecanum.OdometryPods;
 import yams.core.telemetry.MecanumDriveTelemetryConfig;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 
@@ -168,6 +169,11 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
    * Anti-tipping correction, see {@link #withAntiTipping(AntiTipping)}.
    */
   private Optional<AntiTipping> antiTipping = Optional.empty();
+  /**
+   * Odometry pods to track the pose with in place of the wheels, see
+   * {@link #withOdometryPods(OdometryPods)}.
+   */
+  private Optional<OdometryPods> odometryPods = Optional.empty();
 
   /**
    * Create the {@link MecanumDriveConfig} for the {@link MecanumDrive}, from each wheel's motor and
@@ -209,6 +215,7 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
     this.antiTipping = cfg.antiTipping;
     this.wheels = cfg.wheels;
     this.wheelCircumference = cfg.wheelCircumference;
+    this.odometryPods = cfg.odometryPods;
     // Intentionally not copying these, as they are not user-configurable.
     //    this.gyroSupplier = cfg.gyroSupplier;
     //    this.gyroAngularVelocitySupplier = cfg.gyroAngularVelocitySupplier;
@@ -664,6 +671,35 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
       attitude = new Rotation3d(attitude.getX(), attitude.getY(), -attitude.getZ());
     }
     return attitude;
+  }
+
+  /**
+   * Track the pose with odometry pods instead of the mecanum wheels. Mecanum wheels slip, so
+   * odometry from them drifts; unpowered odometry pods read where the robot really went. The wheels
+   * still drive the robot and give {@link MecanumDrive#getRobotRelativeSpeed()}.
+   *
+   * <p>With {@link OdometryPods#twoPods(yams.core.mechanisms.mecanum.OdometryPod,
+   * yams.core.mechanisms.mecanum.OdometryPod) two pods} the heading comes from the gyro set with
+   * {@link #withGyro(Supplier)}; with {@link OdometryPods#threePods(yams.core.mechanisms.mecanum.OdometryPod,
+   * yams.core.mechanisms.mecanum.OdometryPod, yams.core.mechanisms.mecanum.OdometryPod) three pods}
+   * the pods measure it, and odometry does not use the gyro. In simulation the drive simulates the
+   * pods from its simulated pose, and their distance suppliers are not read.
+   *
+   * @param pods {@link OdometryPods} on the robot.
+   * @return {@link MecanumDriveConfig} for chaining.
+   */
+  public T withOdometryPods(OdometryPods pods) {
+    this.odometryPods = Optional.of(pods);
+    return self();
+  }
+
+  /**
+   * Get the odometry pods set with {@link #withOdometryPods(OdometryPods)}.
+   *
+   * @return {@link OdometryPods}, if set.
+   */
+  public Optional<OdometryPods> getOdometryPods() {
+    return odometryPods;
   }
 
   /**

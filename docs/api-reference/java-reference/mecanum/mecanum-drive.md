@@ -123,7 +123,7 @@ A closed loop controller run on the SystemCore, such as a Nova's or an A301's, w
 
 | Method                                                                                        | Returns                       | Description                                                                                    |
 | --------------------------------------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------- |
-| `getPose()`                                                                                   | `Pose2d`                      | The estimated pose.                                                                            |
+| `getPose()`                                                                                   | `Pose2d`                      | The estimated pose, from the wheels and gyro, or from the [odometry pods](odometry-pods.md) if set. |
 | `resetOdometry(Pose2d pose)`                                                                  | `void`                        | Resets the pose. The gyro is not changed.                                                      |
 | `addVisionMeasurement(Pose2d robotPose, double timestamp)`                                    | `void`                        | Fuses a vision pose into the estimate.                                                         |
 | `addVisionMeasurement(Pose2d robotPose, double timestamp, Matrix<N3, N1> stdDevs)`            | `void`                        | Same, with standard deviations for this measurement.                                           |

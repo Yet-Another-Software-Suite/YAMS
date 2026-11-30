@@ -6,7 +6,7 @@ Four wheel mecanum drives on SPARK MAX, TalonFX and Nova drive motors, driven cl
 
 | Test class                                | Tests | What it checks                                                                                                                                         |
 | ----------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [MecanumDriveTest](mecanum-drive-test.md) | 27    | Drives a simulated mecanum drive on 3 motor controllers and checks driving closed and open loop, odometry, vision, drive to pose, telemetry, live tuning and its commands. |
+| [MecanumDriveTest](mecanum-drive-test.md) | 32    | Drives a simulated mecanum drive on 3 motor controllers and checks driving closed and open loop, odometry, odometry pods, vision, drive to pose, telemetry, live tuning and its commands. |
 
 ## Run the group
 

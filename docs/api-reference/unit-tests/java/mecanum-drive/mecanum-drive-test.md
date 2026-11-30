@@ -3,7 +3,7 @@
 **Group:** [mecanum-drive](./)\
 **Source:** `vendordep/src/test/java/yams/mechs/MecanumDriveTest.java`
 
-Drives a simulated four wheel mecanum drive (`yams.commands2.mecanum.MecanumDrive`) closed loop and open loop, and checks that it moves the way it is told, keeps its odometry, drives to a pose, publishes its telemetry, live tunes, and runs its commands.
+Drives a simulated four wheel mecanum drive (`yams.commands2.mecanum.MecanumDrive`) closed loop and open loop, and checks that it moves the way it is told, keeps its odometry, with its wheels or odometry pods, drives to a pose, publishes its telemetry, live tunes, and runs its commands.
 
 ## Setup
 
@@ -33,6 +33,10 @@ Tests that are not parameterized use the SPARK MAX layout.
 | `configWheelsAreFixed`                               | The config holds the four wheels as an unmodifiable list, and a clone keeps them.                                                                                                                                                        |
 | `feedforwardForcesNeedOnePerWheel`                   | One feedforward force throws `IllegalArgumentException`; four are applied.                                                                                                                                           |
 | `resetOdometryLeavesTheGyro`                         | `resetOdometry` and `zeroGyro` set the pose heading and leave the gyro.                                                                                                                                              |
+| `odometryPodsTurnPodTravelIntoRobotMotion`           | Two pods with the gyro's turn, and three pods on their own, turn their readings back into the robot's motion. A pod 3 in off center rolls back 1.5 in times the turn as the robot turns in place, and that turn moves the robot nowhere. |
+| `odometryPodsReadTheirEncoderTimesTheWheelCircumference` | A pod with a 32 mm wheel turned 2.5 times has rolled 2.5 circumferences, and a wheel diameter of 0 throws.                                                                                                     |
+| `odometryPodsNeedALayoutThatCanTellTheMotionApart`   | Two pods both reading forward, or three pods whose forward pods are on the same line, throw `IllegalArgumentException`.                                                                                              |
+| `odometryPodsTrackTheSimulatedPose`                  | A drive with two pods, then three, strafes and turns from (1, 1, 30°) for 2 s, and its pose stays with the simulated robot: within 1 cm and 0.5° with three pods, and within 10 cm and 5° with two, whose heading comes from the simulated gyro. |
 | `fieldRelativeSpeedsUseTheOdometryRotation`          | Facing left, field relative +X is robot relative right.                                                                                                                                                              |
 | `visionMeasurementsCorrectThePose`                   | A trusted vision measurement moves the pose.                                                                                                                                                                         |
 | `isNearChecksDistanceAndHeading`                     | `isNear` checks both tolerances, and `getDistanceFromPose` measures the distance.                                                                                                                                    |

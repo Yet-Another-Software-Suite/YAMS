@@ -71,6 +71,27 @@ config.withGyro(pigeon::getRotation3d)
 
 In simulation the heading comes from the simulated wheels, not from the gyro supplier.
 
+## Odometry pods
+
+### `withOdometryPods`
+
+Tracks the pose with odometry pods instead of the mecanum wheels. Odometry pods are unpowered wheels with encoders, so they don't slip the way mecanum wheels do. Each `OdometryPod` is its encoder's rotation, its wheel diameter and its location, and reads either forward (`OdometryPod.parallel`) or left (`OdometryPod.perpendicular`) travel.
+
+| Pods                                                | Heading from                    |
+| --------------------------------------------------- | ------------------------------- |
+| `OdometryPods.twoPods(parallel, perpendicular)`     | The gyro set with `withGyro`.   |
+| `OdometryPods.threePods(leftParallel, rightParallel, perpendicular)` | The pods.        |
+
+```java
+config.withOdometryPods(OdometryPods.twoPods(
+    OdometryPod.parallel(() -> Rotations.of(xEncoder.getRaw() / 2000.0), Millimeters.of(32),
+        new Translation2d(Inches.of(0), Inches.of(3))),
+    OdometryPod.perpendicular(() -> Rotations.of(yEncoder.getRaw() / 2000.0), Millimeters.of(32),
+        new Translation2d(Inches.of(-4), Inches.of(0)))));
+```
+
+[Odometry pods](../../understanding/mecanum-drive.md#odometry-pods) covers wiring the encoders to the SystemCore's DIO ports and checking the pods.
+
 ## Speed limits
 
 <figure><img src="../../.gitbook/assets/mech-mecanum-desaturation.png" alt="Two bar charts of the four wheel speeds for driving forward at 2 meters per second, left at 0.5 and turning at 1.5 radians per second. As asked for, the front right wheel needs 3.03 meters per second, above the 2.5 maximum. With withMaximumWheelSpeed of 2.5 all four are slowed by the same factor, so the front right is at 2.5."><figcaption><p>Wheel speeds before and after they are limited.</p></figcaption></figure>

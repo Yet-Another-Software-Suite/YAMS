@@ -107,6 +107,27 @@ public class MecanumDrive {
   /** The simulated pose of the robot if the commanded wheel velocities were met perfectly. */
   private Pose2d m_simPose = new Pose2d();
 
+  /** Odometry pods the pose is tracked with instead of the wheels, if configured. */
+  private final Optional<OdometryPods> m_pods;
+
+  /** Each odometry pod's distance at the last odometry update, in meters. */
+  private double[] m_lastPodDistances = new double[0];
+
+  /** Each odometry pod's simulated distance, in meters. Used in simulation only. */
+  private double[] m_simPodDistances = new double[0];
+
+  /**
+   * Wheel positions that move the robot the way the odometry pods measured it, which the pose
+   * estimator is updated with when pods are configured.
+   */
+  private MecanumDriveWheelPositions m_podWheelPositions = new MecanumDriveWheelPositions();
+
+  /** Heading measured by odometry pods that {@link OdometryPods#measuresHeading() measure it}. */
+  private Rotation2d m_podHeading = Rotation2d.ZERO;
+
+  /** Gyro heading at the last odometry update, for odometry pods that take the heading from it. */
+  private Rotation2d m_lastGyroHeading = Rotation2d.ZERO;
+
   /**
    * Create a MecanumDrive.
    *
@@ -117,7 +138,9 @@ public class MecanumDrive {
    *                                                    motors and four wheel locations.
    * @throws IllegalStateException                      on a real robot (not in simulation), if no
    *                                                    gyro supplier was set with
-   *                                                    {@link MecanumDriveConfig#withGyro(java.util.function.Supplier)}.
+   *                                                    {@link MecanumDriveConfig#withGyro(java.util.function.Supplier)},
+   *                                                    unless {@link OdometryPods#threePods three
+   *                                                    odometry pods} measure the heading.
    * @throws SmartMotorControllerConfigurationException if a wheel motor has no mechanism
    *                                                    circumference configured (e.g. via
    *                                                    {@link MecanumDriveConfig#withWheelDiameter(Distance)}),
@@ -136,7 +159,15 @@ public class MecanumDrive {
     }
     m_simPose = config.getInitialPose();
     m_kinematics = getKinematics();
-    m_poseEstimator = new MecanumDrivePoseEstimator(m_kinematics, getGyroRotation3d().toRotation2d(), getWheelPositions(), m_config.getInitialPose());
+    m_pods = config.getOdometryPods();
+    m_pods.ifPresent(pods -> {
+      m_simPodDistances = new double[pods.getPods().size()];
+      m_lastPodDistances = readPodDistances(pods);
+      if (!pods.measuresHeading()) {
+        m_lastGyroHeading = getGyroRotation3d().toRotation2d();
+      }
+    });
+    m_poseEstimator = new MecanumDrivePoseEstimator(m_kinematics, odometryHeading(), odometryWheelPositions(), m_config.getInitialPose());
     // Start with the gyro reading the starting pose's heading so field relative driving matches it.
     resetOdometry(m_config.getInitialPose());
     setupTelemetry();
@@ -615,7 +646,7 @@ public class MecanumDrive {
    *             towards RED alliance.
    */
   public void resetOdometry(Pose2d pose) {
-    m_poseEstimator.resetPosition(getGyroRotation3d().toRotation2d(), getWheelPositions(), pose);
+    m_poseEstimator.resetPosition(odometryHeading(), odometryWheelPositions(), pose);
     m_desiredChassisSpeeds = new ChassisVelocities();
     m_desiredWheelVelocities = new MecanumDriveWheelVelocities();
     m_simPose = pose;
@@ -777,9 +808,88 @@ public class MecanumDrive {
     m_poseEstimator.addVisionMeasurement(robotPose, timestamp);
   }
 
-  /** Update the {@link MecanumDrivePoseEstimator} with the current gyro angle and wheel positions. */
+  /**
+   * Update the {@link MecanumDrivePoseEstimator} with the current heading and wheel positions, or
+   * with what the odometry pods measured when they are configured.
+   */
   private void updatePoseEstimator() {
-    m_poseEstimator.update(getGyroRotation3d().toRotation2d(), getWheelPositions());
+    updateOdometryPods();
+    m_poseEstimator.update(odometryHeading(), odometryWheelPositions());
+  }
+
+  /**
+   * The heading odometry uses: the odometry pods' when they measure it, otherwise the gyro's.
+   *
+   * @return Heading for the pose estimator.
+   */
+  private Rotation2d odometryHeading() {
+    if (m_pods.isPresent() && m_pods.get().measuresHeading()) {
+      return m_podHeading;
+    }
+    return getGyroRotation3d().toRotation2d();
+  }
+
+  /**
+   * The wheel positions odometry uses: ones that follow the odometry pods when they are configured,
+   * otherwise the mecanum wheels' own.
+   *
+   * @return Wheel positions for the pose estimator.
+   */
+  private MecanumDriveWheelPositions odometryWheelPositions() {
+    return m_pods.isPresent() ? m_podWheelPositions : getWheelPositions();
+  }
+
+  /**
+   * Read each odometry pod's distance: its supplier on a real robot, or its simulated distance in
+   * simulation.
+   *
+   * @param pods The odometry pods.
+   * @return Each pod's distance in meters.
+   */
+  private double[] readPodDistances(OdometryPods pods) {
+    if (RobotBase.isSimulation()) {
+      return m_simPodDistances.clone();
+    }
+    double[] distances = new double[pods.getPods().size()];
+    for (int i = 0; i < distances.length; i++) {
+      distances[i] = pods.getPods().get(i).getDistance().in(Meters);
+    }
+    return distances;
+  }
+
+  /**
+   * Work out how the odometry pods say the robot moved since the last update, and advance the wheel
+   * positions the pose estimator uses by the wheel travel that moves the robot the same way.
+   */
+  private void updateOdometryPods() {
+    if (m_pods.isEmpty()) {
+      return;
+    }
+    OdometryPods pods = m_pods.get();
+    double[] distances = readPodDistances(pods);
+    Distance[] deltas = new Distance[distances.length];
+    for (int i = 0; i < distances.length; i++) {
+      deltas[i] = Meters.of(distances[i] - m_lastPodDistances[i]);
+    }
+    m_lastPodDistances = distances;
+    Rotation2d headingDelta = Rotation2d.ZERO;
+    if (!pods.measuresHeading()) {
+      Rotation2d gyroHeading = getGyroRotation3d().toRotation2d();
+      headingDelta = gyroHeading.minus(m_lastGyroHeading);
+      m_lastGyroHeading = gyroHeading;
+    }
+    Twist2d twist = pods.toTwist(deltas, headingDelta);
+    if (pods.measuresHeading()) {
+      m_podHeading = m_podHeading.plus(new Rotation2d(twist.dtheta));
+    }
+    // The pose estimator takes wheel positions. Mecanum kinematics map a motion to wheel travel and
+    // back exactly, so wheel travel worked out from the pods' motion moves the estimate the same way.
+    MecanumDriveWheelVelocities travel = m_kinematics.toWheelVelocities(new ChassisVelocities(twist.dx, twist.dy, twist.dtheta));
+    m_podWheelPositions = new MecanumDriveWheelPositions(
+        m_podWheelPositions.frontLeft + travel.frontLeft,
+        m_podWheelPositions.frontRight + travel.frontRight,
+        m_podWheelPositions.rearLeft + travel.rearLeft,
+        m_podWheelPositions.rearRight + travel.rearRight);
   }
 
   /** Update the telemetry and {@link MecanumDrivePoseEstimator} of the drive. */
@@ -809,6 +919,13 @@ public class MecanumDrive {
     var dt = m_simTimer.get();
     Twist2d twist = new Twist2d(desired.vx * dt, desired.vy * dt, desired.omega * dt);
     m_simPose = m_simPose.plus(twist.exp());
+    // Roll each simulated odometry pod by how far its spot on the robot moved.
+    m_pods.ifPresent(pods -> {
+      Distance[] podDeltas = pods.toPodDeltas(twist);
+      for (int i = 0; i < podDeltas.length; i++) {
+        m_simPodDistances[i] += podDeltas[i].in(Meters);
+      }
+    });
     m_simGyroAngle = m_simGyroAngle.plus(Radians.of(getRobotRelativeSpeed().omega * dt));
     m_simTimer.reset();
   }

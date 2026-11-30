@@ -52,6 +52,13 @@ Each wheel is one `SmartMotorController`. A gearbox with two motors adds the sec
 | `withGyroHeadingAxis(GyroAxis axis)`                      | Which gyro axis points up through the robot, for a gyro mounted on its side.                                         |
 | `withGyroInverted(boolean inverted)`                      | Invert the heading.                                                                                                 |
 
+## Odometry pods
+
+| Method                                    | Description                                                                                                                                                       |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `withOdometryPods(OdometryPods pods)`     | Track the pose with [odometry pods](odometry-pods.md) instead of the wheels. With `twoPods` the heading comes from the gyro; with `threePods` the pods measure it. In simulation the drive simulates the pods. |
+| `getOdometryPods()`                       | The pods, as an `Optional<OdometryPods>`.                                                                                                                          |
+
 ## Chassis speed corrections
 
 Applied, in this order, to every robot relative chassis speed.
