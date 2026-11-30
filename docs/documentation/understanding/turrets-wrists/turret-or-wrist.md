@@ -46,7 +46,7 @@ public Command aimAt(Supplier<Angle> fieldAngleToTarget, Supplier<Angle> robotHe
 }
 ```
 
-A turret geared so its encoders turn more than once over its travel cannot tell where it is from one encoder. [EasyCRT](../easycrt.md) works out its true angle from two.
+A turret geared so its encoders turn more than once over its travel cannot tell where it is from one encoder. [EasyCRT](../easycrt/README.md) works out its true angle from two.
 {% endtab %}
 
 {% tab title="Wrist" %}

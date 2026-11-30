@@ -283,7 +283,7 @@ Optional<Angle> angle = new EasyCRT(100, 19, 21).solve(encoderA.get(), encoderB.
 * Offsets and inversion are no longer EasyCRT settings. Set them on the encoders, or adjust the readings before passing them in. The old offsets were added to the raw reading.
 * [`solve(a, b)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) assumes travel centered on zero. Use [`solve(a, b, min, max)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) otherwise.
 * The solved angle is the angle of the gear both pinions mesh with. If the mechanism is geared to that gear (the old `commonRatio`), divide the result by the ratio.
-* The status, error and iteration getters and the gear recommender are removed. The [EasyCRT](../understanding/easycrt.md) page shows how to choose gears and check your margin yourself.
+* The status, error and iteration getters and the gear recommender are removed. The [EasyCRT](../understanding/easycrt/README.md) page shows how to choose gears and check your margin yourself.
 * C++ changed the same way: `EasyCRT{100, 19, 21}.Solve(a, b)`.
 
 ### Swerve drive (Java)

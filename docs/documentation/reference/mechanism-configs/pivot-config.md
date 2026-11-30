@@ -25,7 +25,7 @@ new PivotConfig()
 | A turret limited by its wiring           | [`withSoftLimits`](../editor/config/limits-and-protection.md#withsoftlimits) on the motor config                                   |
 | The pivot's weight in simulation         | [`withMomentOfInertia`](../editor/config/simulation.md#withmomentofinertia) on the motor config                                    |
 | Feedforward                              | [`SimpleMotorFeedforward`](../editor/config/feedforward.md#withfeedforward): a pivot has no `kG`                                   |
-| A turret geared to turn more than once   | [EasyCRT](../../understanding/easycrt.md)                                                                                          |
+| A turret geared to turn more than once   | [EasyCRT](../../understanding/easycrt/README.md)                                                                                          |
 
 ## Code reference
 
