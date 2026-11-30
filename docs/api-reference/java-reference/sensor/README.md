@@ -99,14 +99,14 @@ Registers a conditional override on this field directly. Triggers are evaluated 
 
 | Method                                         | Description                                 |
 | ---------------------------------------------- | ------------------------------------------- |
-| [`SensorData.convert(double value)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29)             | Wraps a primitive in a `HALValue`.          |
-| [`SensorData.convert(int value)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29)                |                                             |
+| [`SensorData.convert(double value)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28double%29)             | Wraps a primitive in a `HALValue`.          |
+| [`SensorData.convert(int value)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28int%29)                |                                             |
 | [`SensorData.convert(boolean value)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29)            |                                             |
-| [`SensorData.convert(long value)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29)               |                                             |
-| [`SensorData.convert(DoubleSupplier supplier)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29)  | Wraps a supplier in a `Supplier<HALValue>`. |
-| [`SensorData.convert(IntSupplier supplier)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29)     |                                             |
-| [`SensorData.convert(BooleanSupplier supplier)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29) |                                             |
-| [`SensorData.convert(LongSupplier supplier)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29)    |                                             |
+| [`SensorData.convert(long value)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28long%29)               |                                             |
+| [`SensorData.convert(DoubleSupplier supplier)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28java.util.function.DoubleSupplier%29)  | Wraps a supplier in a `Supplier<HALValue>`. |
+| [`SensorData.convert(IntSupplier supplier)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28java.util.function.IntSupplier%29)     |                                             |
+| [`SensorData.convert(BooleanSupplier supplier)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28java.util.function.BooleanSupplier%29) |                                             |
+| [`SensorData.convert(LongSupplier supplier)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28java.util.function.LongSupplier%29)    |                                             |
 
 ## Example
 

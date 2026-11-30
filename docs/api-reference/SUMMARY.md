@@ -49,6 +49,7 @@
   * [ExponentialProfilePIDController](java-reference/math/exponential-profile-pid-controller.md)
   * [LQRConfig](java-reference/math/lqr-config.md)
   * [LQRController](java-reference/math/lqr-controller.md)
+  * [ADRCController](java-reference/math/adrc-controller.md)
   * [DerivativeTimeFilter](java-reference/math/derivative-time-filter.md)
 * [Units & utilities](java-reference/units/README.md)
   * [YUnits](java-reference/units/yunits.md)

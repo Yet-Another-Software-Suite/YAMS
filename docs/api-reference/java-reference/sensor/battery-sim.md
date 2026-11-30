@@ -19,7 +19,7 @@ By default, before [`enableDischarge(...)`](https://javadocs.yassrobotics.com/ya
 
 | Method                                       | Returns  | Description                                                                                                        |
 | -------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
-| [`calculateVoltage(UUID id, double current)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#calculateVoltage%28java.util.UUID,org.wpilib.units.measure.Current%29)  | `double` | Registers `current` (amps) under `id` and returns the resulting loaded battery voltage across every registered id. |
+| [`calculateVoltage(UUID id, double current)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#calculateVoltage%28java.util.UUID,double%29)  | `double` | Registers `current` (amps) under `id` and returns the resulting loaded battery voltage across every registered id. |
 | [`calculateVoltage(UUID id, Current current)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#calculateVoltage%28java.util.UUID,org.wpilib.units.measure.Current%29) | `double` | `Current`-typed overload of the above.                                                                             |
 
 `id` should be a stable identity for the calling mechanism; YAMS uses each [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)'s `m_batterySimUUID` field internally, generated once per controller instance.

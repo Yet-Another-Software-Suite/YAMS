@@ -281,7 +281,7 @@ Each motor's simulation runs on its own, from the moment of inertia in its confi
 ## If it did not work
 
 * **Only one wheel spins.** Two commands that require this subsystem are fighting, so the second cancels the first. Set both motors from one command, as `spin` does.
-* **The wheels do not start again after [`stop`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands).** [`stop`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands) turned the closed loop off. Call [`startClosedLoopController()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) when a velocity command starts, as `spin` does.
+* **The wheels do not start again after `stop`.** `stop` turned the closed loop off. Call [`startClosedLoopController()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) when a velocity command starts, as `spin` does.
 * **The wheels settle well below their speeds.** `kV` is too low; see [How do I shoot with a shooter?](how-to-shoot-with-a-shooter.md)
 
 ## Next

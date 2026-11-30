@@ -70,7 +70,7 @@ Spins the wheel at `velocity` indefinitely using closed loop velocity control.
 
 ***
 
-### [`run(LinearVelocity speed)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/FlyWheel.html#run%28org.wpilib.units.measure.AngularVelocity%29)
+### [`run(LinearVelocity speed)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/FlyWheel.html#run%28org.wpilib.units.measure.LinearVelocity%29)
 
 ```java
 public Command run(LinearVelocity speed)
@@ -86,7 +86,7 @@ Spins the wheel at a surface speed indefinitely. The speed is converted with the
 
 ***
 
-### [`run(Supplier<T> velocity)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/FlyWheel.html#run%28org.wpilib.units.measure.AngularVelocity%29)
+### [`run(Supplier<T> velocity)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/FlyWheel.html#run%28java.util.function.Supplier%29)
 
 ```java
 public <T> Command run(Supplier<T> velocity)
@@ -139,7 +139,7 @@ Open loop duty cycle, runs until interrupted. The closed loop controller is stop
 
 ***
 
-### [`setVoltage(Voltage volts)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/CommandMechanism.html#setVoltage%28java.util.function.Supplier%29)
+### [`setVoltage(Voltage volts)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/CommandMechanism.html#setVoltage%28org.wpilib.units.measure.Voltage%29)
 
 ```java
 public Command setVoltage(Voltage volts)

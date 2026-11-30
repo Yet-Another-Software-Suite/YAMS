@@ -1,3 +1,3 @@
 # Math & control
 
-Control-theory utilities: LQR, exponential profiles, and signal filters.
+Control-theory utilities: LQR, ADRC, exponential profiles, and signal filters.
