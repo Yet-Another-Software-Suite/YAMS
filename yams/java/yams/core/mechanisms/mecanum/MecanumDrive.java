@@ -459,7 +459,7 @@ public class MecanumDrive {
       var maxLinear = m_config.getMaximumChassisLinearVelocity();
       var maxAngular = m_config.getMaximumChassisAngularVelocity();
       if (maxLinear.isPresent() && maxAngular.isPresent()) {
-        velocities = desaturate(velocities, robotRelativeChassisSpeeds, maxWheelSpeed.get().in(MetersPerSecond), maxLinear.get().in(MetersPerSecond), maxAngular.get().in(RadiansPerSecond));
+        velocities = desaturate(velocities, robotRelativeChassisSpeeds, maxWheelSpeed.get(), maxLinear.get(), maxAngular.get());
       } else {
         velocities = velocities.desaturate(maxWheelSpeed.get());
       }
@@ -474,23 +474,25 @@ public class MecanumDrive {
    *
    * @param velocities           Wheel velocities to scale.
    * @param desired              Chassis speed the wheel velocities are for.
-   * @param maxWheel             Maximum wheel speed in meters per second.
-   * @param maxTranslation       Maximum chassis translation speed in meters per second.
-   * @param maxRotation          Maximum chassis rotation speed in radians per second.
+   * @param maxWheel             Maximum wheel speed.
+   * @param maxTranslation       Maximum chassis translation speed.
+   * @param maxRotation          Maximum chassis rotation speed.
    * @return Desaturated wheel velocities.
    */
-  private static MecanumDriveWheelVelocities desaturate(MecanumDriveWheelVelocities velocities, ChassisVelocities desired, double maxWheel, double maxTranslation, double maxRotation) {
+  private static MecanumDriveWheelVelocities desaturate(MecanumDriveWheelVelocities velocities, ChassisVelocities desired, LinearVelocity maxWheel, LinearVelocity maxTranslation, AngularVelocity maxRotation) {
     double realMax = 0;
     for (double speed : toArray(velocities)) {
       realMax = Math.max(realMax, Math.abs(speed));
     }
-    if (maxTranslation == 0 || maxRotation == 0 || realMax == 0) {
+    double maxTranslationMps = maxTranslation.in(MetersPerSecond);
+    double maxRotationRadPerSec = maxRotation.in(RadiansPerSecond);
+    if (maxTranslationMps == 0 || maxRotationRadPerSec == 0 || realMax == 0) {
       return velocities.times(1);
     }
-    double translationalK = Math.hypot(desired.vx, desired.vy) / maxTranslation;
-    double rotationalK = Math.abs(desired.omega) / maxRotation;
+    double translationalK = Math.hypot(desired.vx, desired.vy) / maxTranslationMps;
+    double rotationalK = Math.abs(desired.omega) / maxRotationRadPerSec;
     double k = Math.max(translationalK, rotationalK);
-    double scale = Math.min(k * maxWheel / realMax, 1);
+    double scale = Math.min(k * maxWheel.in(MetersPerSecond) / realMax, 1);
     return velocities.times(scale);
   }
 
