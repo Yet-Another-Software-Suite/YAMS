@@ -224,7 +224,7 @@ A double flywheel is two YAMS flywheels in one subsystem, sharing its `Live Tuni
 
 <figure><img src="../../.gitbook/assets/live-tuner-double-flywheel-settings.png" alt="The Settings card with the Wheel picker on UpperFlyWheel: kP 0.002, kV 0.1, and a Copy these gains to LowerFlyWheel button"><figcaption><p>The upper wheel's gains, ready to copy to the lower wheel.</p></figcaption></figure>
 
-\## The Settings card
+## The Settings card
 
 The **Settings** card sits under the Live tune card. A line under its tabs says whether that tab's values live on the robot or only in this tuner.
 
