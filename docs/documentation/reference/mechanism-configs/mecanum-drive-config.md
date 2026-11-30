@@ -4,7 +4,7 @@ icon: arrows-up-down-left-right
 
 # MecanumDriveConfig
 
-`MecanumDriveConfig` describes the whole mecanum drive: its four wheel motors and where each wheel is, the gyro, speed limits and the drive to pose controllers. How each motor behaves, its gearing, gains and current limit, is on its own [`SmartMotorControllerConfig`](../editor/config/). The [Mecanum Drive](../../understanding/mecanum-drive.md) page shows a complete drive.
+[`MecanumDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config) describes the whole mecanum drive: its four wheel motors and where each wheel is, the gyro, speed limits and the drive to pose controllers. How each motor behaves, its gearing, gains and current limit, is on its own [`SmartMotorControllerConfig`](../editor/config/). The [Mecanum Drive](../../understanding/mecanum-drive.md) page shows a complete drive.
 
 Every option on this page is used on the real robot and in simulation unless it says otherwise. Options with a `withSim...` twin use that value in simulation instead, when it is set.
 
@@ -16,7 +16,7 @@ Every option on this page is used on the real robot and in simulation unless it 
 
 Each wheel is given to the config as its motor and where it is from the center of the robot, X forward and Y left, in front left, front right, back left, back right order. The drive's kinematics are built from the locations.
 
-`MecanumDriveConfig.create` takes each motor followed by its location:
+[`MecanumDriveConfig.create`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#constructors) takes each motor followed by its location:
 
 ```java
 MecanumDriveConfig config = MecanumDriveConfig.create(this,
@@ -38,13 +38,13 @@ MecanumDriveConfig config = new MecanumDriveConfig(this,
 
 `this` is your `Subsystem` in Commands v2, or your `Mechanism` in Commands v3. On a rectangular drive the locations are half the wheelbase forward or back, and half the track width left or right.
 
-Each wheel is one `SmartMotorController`. If a wheel's gearbox has two motors, add the second as a [follower](../editor/config/followers.md) of the first. Configure each motor for closed loop velocity control, with a PID and a feedforward, if you will drive closed loop. Open loop driving needs neither.
+Each wheel is one [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller). If a wheel's gearbox has two motors, add the second as a [follower](../editor/config/followers.md) of the first. Configure each motor for closed loop velocity control, with a PID and a feedforward, if you will drive closed loop. Open loop driving needs neither.
 
-The constructor of `MecanumDrive` throws an `IllegalArgumentException` if a wheel has no motor or no location. The wheels can't be changed once the config is made, and `clone()` keeps them.
+The constructor of [`MecanumDrive`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive) throws an `IllegalArgumentException` if a wheel has no motor or no location. The wheels can't be changed once the config is made, and `clone()` keeps them.
 
 ### `withWheelDiameter`
 
-The wheel size, set as the mechanism circumference of all four motors, so their positions and velocities are the distance and speed of the wheel's rim. `withWheelRadius` takes the radius instead.
+The wheel size, set as the mechanism circumference of all four motors, so their positions and velocities are the distance and speed of the wheel's rim. [`withWheelRadius`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#wheels-and-speeds) takes the radius instead.
 
 ```java
 config.withWheelDiameter(Millimeters.of(104));
@@ -56,11 +56,11 @@ Without it, or a [circumference](../editor/config/gearing-and-units.md#withmecha
 
 | Option                                        | What it does                                                                                                                                                                                 |
 | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `withGyro(Supplier<Rotation3d>)`              | Supplies the robot's rotation from the gyro, as its attitude. Its yaw is the heading. Required on the real robot, unless three [odometry pods](#odometry-pods) measure the heading: the drive throws an `IllegalStateException` without it. |
-| `withRotation(Supplier<Rotation3d>)`          | Same as `withGyro`.                                                                                                                                                                          |
-| `withGyroInverted(boolean)`                   | Flips the heading, for a gyro that reads clockwise as positive.                                                                                                                              |
-| `withGyroHeadingAxis(GyroAxis)`               | Chooses which axis is the heading, for a gyro mounted on its side.                                                                                                                           |
-| `withGyroVelocity(Supplier<AngularVelocity>)` | Supplies the turn rate, used by [`withGyroAngularVelocityScaleFactor`](mecanum-drive-config.md#withgyroangularvelocityscalefactor). Without it the turn rate is estimated from the heading. |
+| [`withGyro(Supplier<Rotation3d>)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#gyro)              | Supplies the robot's rotation from the gyro, as its attitude. Its yaw is the heading. Required on the real robot, unless three [odometry pods](#odometry-pods) measure the heading: the drive throws an `IllegalStateException` without it. |
+| [`withRotation(Supplier<Rotation3d>)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#gyro)          | Same as [`withGyro`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#gyro).                                                                                                                                                                          |
+| [`withGyroInverted(boolean)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#gyro)                   | Flips the heading, for a gyro that reads clockwise as positive.                                                                                                                              |
+| [`withGyroHeadingAxis(GyroAxis)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#gyro)               | Chooses which axis is the heading, for a gyro mounted on its side.                                                                                                                           |
+| [`withGyroVelocity(Supplier<AngularVelocity>)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#gyro) | Supplies the turn rate, used by [`withGyroAngularVelocityScaleFactor`](mecanum-drive-config.md#withgyroangularvelocityscalefactor). Without it the turn rate is estimated from the heading. |
 
 ```java
 // The SystemCore's built in IMU, mounted flat.
@@ -70,7 +70,7 @@ config.withGyro(gyro::getRotation3d)
       .withGyroVelocity(() -> RadiansPerSecond.of(gyro.getGyroRateZ()));
 ```
 
-[How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md) covers `withGyroHeadingAxis`.
+[How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md) covers [`withGyroHeadingAxis`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#gyro).
 
 In simulation the heading comes from the simulated wheels, not from the gyro supplier.
 
@@ -82,8 +82,8 @@ Tracks the pose with odometry pods instead of the mecanum wheels. Odometry pods 
 
 | Pods                                                                       | Heading from                  |
 | -------------------------------------------------------------------------- | ----------------------------- |
-| `OdometryPods.twoPods(xEncoder, xLocation, yEncoder, yLocation)`           | The gyro set with `withGyro`. |
-| `OdometryPods.threePods(leftEncoder, leftLocation, rightEncoder, rightLocation, yEncoder, yLocation)` | The pods. |
+| [`OdometryPods.twoPods(xEncoder, xLocation, yEncoder, yLocation)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/odometry-pods#factories)           | The gyro set with [`withGyro`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#gyro). |
+| [`OdometryPods.threePods(leftEncoder, leftLocation, rightEncoder, rightLocation, yEncoder, yLocation)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/odometry-pods#factories) | The pods. |
 
 ```java
 config.withOdometryPods(OdometryPods.twoPods(
@@ -104,14 +104,14 @@ config.withMaximumWheelSpeed(MetersPerSecond.of(2.5))
 
 | Option                    | What it does                                                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `withMaximumWheelSpeed`   | The fastest a wheel can go. When a move needs more, every wheel is slowed by the same factor.                       |
-| `withMaximumChassisSpeed` | The fastest the robot should drive and turn. With both set, the slowdown also keeps the mix of driving and turning. |
+| [`withMaximumWheelSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#wheels-and-speeds)   | The fastest a wheel can go. When a move needs more, every wheel is slowed by the same factor.                       |
+| [`withMaximumChassisSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#wheels-and-speeds) | The fastest the robot should drive and turn. With both set, the slowdown also keeps the mix of driving and turning. |
 
-Without `withMaximumWheelSpeed` nothing is limited, and wheels asked to go too fast each fall short by a different amount, which bends the robot's path. A wheel's top speed is its motor's free speed divided by the gear ratio, times the wheel's circumference: an A301 through its 27:1 gearbox on a 104 mm wheel tops out at about 2.7 m/s.
+Without [`withMaximumWheelSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#wheels-and-speeds) nothing is limited, and wheels asked to go too fast each fall short by a different amount, which bends the robot's path. A wheel's top speed is its motor's free speed divided by the gear ratio, times the wheel's circumference: an A301 through its 27:1 gearbox on a 104 mm wheel tops out at about 2.7 m/s.
 
-These limit closed loop driving. Open loop driving is limited by the duty cycle instead, with `setMaxOutput`. The maximum wheel speed is also what turns open loop duty cycles into the `wheels/desired` telemetry.
+These limit closed loop driving. Open loop driving is limited by the duty cycle instead, with [`setMaxOutput`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#driving-open-loop). The maximum wheel speed is also what turns open loop duty cycles into the `wheels/desired` telemetry.
 
-`withMaximumChassisSpeed` is also the starting value for a [`SwerveInputStream`](../swerve-input-stream/#velocity-limits)'s maximum velocities.
+[`withMaximumChassisSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#wheels-and-speeds) is also the starting value for a [`SwerveInputStream`](../swerve-input-stream/#velocity-limits)'s maximum velocities.
 
 ## Drive to pose controllers
 
@@ -122,9 +122,9 @@ config.withTranslationController(new PIDController(4, 0, 0))
 
 The translation controller takes meters from the target and outputs how fast to drive there. The rotation controller takes radians from the target heading and outputs how fast to turn, and wraps at 180 degrees for you.
 
-They are used by `driveToPose` and by the heading, aim and translation-only modes of a [`SwerveInputStream`](../swerve-input-stream/swerve-input-stream-aim.md#modes-are-chosen-automatically), which throw a `MecanumDriveConfigurationException` if no rotation controller is set. Normal driving does not use them. With both set, the drive publishes its [live tuning command](../../how-to-tuning/live-tuning/mecanum-drive.md).
+They are used by [`driveToPose`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#commands) and by the heading, aim and translation-only modes of a [`SwerveInputStream`](../swerve-input-stream/swerve-input-stream-aim.md#modes-are-chosen-automatically), which throw a `MecanumDriveConfigurationException` if no rotation controller is set. Normal driving does not use them. With both set, the drive publishes its [live tuning command](../../how-to-tuning/live-tuning/mecanum-drive.md).
 
-`withSimTranslationController` and `withSimRotationController` give different gains for simulation only. The gains above were found in simulation for a 30 lb FTC robot with A301 wheel motors: [Gains from simulation](../../understanding/mecanum-drive.md#gains-from-simulation) has them for an A301 and a NEO 550 drive.
+[`withSimTranslationController`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#drive-to-pose) and [`withSimRotationController`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#drive-to-pose) give different gains for simulation only. The gains above were found in simulation for a 30 lb FTC robot with A301 wheel motors: [Gains from simulation](../../understanding/mecanum-drive.md#gains-from-simulation) has them for an A301 and a NEO 550 drive.
 
 ## Driving corrections
 
@@ -138,7 +138,7 @@ Corrects the path of a robot that is driving and turning at the same time, which
 config.withDiscretizationTime(Milliseconds.of(20)); // the robot's loop time
 ```
 
-`withSimDiscretizationTime` sets a different value for simulation.
+[`withSimDiscretizationTime`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#chassis-speed-corrections) sets a different value for simulation.
 
 ### `withGyroAngularVelocityScaleFactor`
 
@@ -149,7 +149,7 @@ config.withGyroVelocity(() -> RadiansPerSecond.of(gyro.getGyroRateZ()))
       .withGyroAngularVelocityScaleFactor(0.1);
 ```
 
-It needs a gyro: without `withGyroVelocity(...)` it reads the gyro set with `withGyro(...)`, and throws an `IllegalStateException` if that is not set either. `withSimGyroAngularVelocityScaleFactor` sets a different value for simulation.
+It needs a gyro: without [`withGyroVelocity(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#gyro) it reads the gyro set with [`withGyro(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#gyro), and throws an `IllegalStateException` if that is not set either. [`withSimGyroAngularVelocityScaleFactor`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#chassis-speed-corrections) sets a different value for simulation.
 
 ### `withAntiTipping`
 
@@ -188,7 +188,7 @@ Names the drive and chooses what it publishes. The default name is `mecanum`.
 config.withTelemetry("mecanum", TelemetryVerbosity.HIGH);
 ```
 
-`withTelemetry(name, MecanumDriveTelemetryConfig)` chooses each field yourself. [Mecanum drive telemetry](../../understanding/telemetry.md#mecanum-drive-telemetry) lists what each level publishes, and [Tune a mecanum drive](../../how-to-tuning/live-tuning/mecanum-drive.md) needs `HIGH`.
+[`withTelemetry(name, MecanumDriveTelemetryConfig)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#telemetry) chooses each field yourself. [Mecanum drive telemetry](../../understanding/telemetry.md#mecanum-drive-telemetry) lists what each level publishes, and [Tune a mecanum drive](../../how-to-tuning/live-tuning/mecanum-drive.md) needs `HIGH`.
 
 ## Code reference
 

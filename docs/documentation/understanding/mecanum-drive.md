@@ -4,7 +4,7 @@ icon: car-side
 
 # Mecanum Drive
 
-This page explains how `MecanumDrive` works and what it can do. Every `MecanumDriveConfig` option is on the [MecanumDriveConfig](../reference/mechanism-configs/mecanum-drive-config.md) page.
+This page explains how [`MecanumDrive`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive) works and what it can do. Every [`MecanumDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config) option is on the [MecanumDriveConfig](../reference/mechanism-configs/mecanum-drive-config.md) page.
 
 ## How a mecanum drive works
 
@@ -22,7 +22,7 @@ Mecanum drives are most common on FTC robots, which weigh 30 lb or less. The exa
 
 ## The wheels
 
-`MecanumDrive` takes one `SmartMotorController` per wheel. If a wheel's gearbox has two motors, add the second as a [follower](../reference/editor/config/followers.md) of the first, in that motor's `SmartMotorControllerConfig`.
+[`MecanumDrive`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive) takes one [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) per wheel. If a wheel's gearbox has two motors, add the second as a [follower](../reference/editor/config/followers.md) of the first, in that motor's [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config).
 
 The wheels are always in front left, front right, back left, back right order (FL, FR, BL, BR), the order WPILib's `MecanumDriveKinematics` takes them in. X is forward, Y is left and counterclockwise rotation is positive. Each wheel is given as its motor and its location from the robot's center:
 
@@ -30,7 +30,7 @@ The wheels are always in front left, front right, back left, back right order (F
 
 ## Basic mecanum config
 
-Robot code imports `SmartMotorControllerConfig`, `MecanumDriveConfig` and `MecanumDrive` from the command framework package that matches your vendordep, the rest of YAMS from `yams.core`, and the units, controllers and geometry from WPILib:
+Robot code imports [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config), [`MecanumDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config) and [`MecanumDrive`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive) from the command framework package that matches your vendordep, the rest of YAMS from `yams.core`, and the units, controllers and geometry from WPILib:
 
 {% tabs %}
 {% tab title="Commands v2" %}
@@ -124,13 +124,13 @@ private SmartMotorControllerConfig wheelConfig(String name) {
 }
 ```
 
-An A301 has no current limits. On its 27:1 gearbox, a 104 mm wheel tops out at about 2.7 m/s, so `withMaximumWheelSpeed` is set a little under that.
+An A301 has no current limits. On its 27:1 gearbox, a 104 mm wheel tops out at about 2.7 m/s, so [`withMaximumWheelSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#wheels-and-speeds) is set a little under that.
 
 {% hint style="info" %}
 The `ftc_robot` example ([Commands v2](../../../examples/commands2/ftc_robot), [Commands v3](../../../examples/commands3/ftc_robot)) is this drive in a complete FTC robot, with an intake and a flywheel, every motor an A301. It runs in simulation.
 {% endhint %}
 
-If a motor spins backward when driven forward, invert it in its own config with `withMotorInverted(true)`. On most mecanum drives the right side motors are inverted.
+If a motor spins backward when driven forward, invert it in its own config with [`withMotorInverted(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings). On most mecanum drives the right side motors are inverted.
 
 ## Closed loop and open loop
 
@@ -139,11 +139,11 @@ The drive can run its wheels two ways, and switches between them on its own:
 | Way         | You give it                                | The wheels                                                                                                   |
 | ----------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
 | Closed loop | A `ChassisVelocities`, in meters per second and radians per second | Run at a velocity with each motor's PID and feedforward, so the robot drives at the speed asked for, whatever the battery voltage. |
-| Open loop   | Three numbers from -1 to 1, as from a joystick | Run at a duty cycle, a fraction of full power from -1 to 1, like WPILib's `MecanumDrive`. No gains needed, but the speed changes with the battery and the load.   |
+| Open loop   | Three numbers from -1 to 1, as from a joystick | Run at a duty cycle, a fraction of full power from -1 to 1, like WPILib's [`MecanumDrive`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive). No gains needed, but the speed changes with the battery and the load.   |
 
 Closed loop is what you want for autonomous, paths, drive to pose and anything that needs a known speed. Open loop is a good way to drive a new robot before its motors are tuned.
 
-Open loop works the same way as WPILib's `MecanumDrive.driveCartesian`: x and y are clamped to [-1, 1] and given a 0.02 deadband, the duty cycles are scaled down together if any is above 1, then multiplied by the maximum output. `setDeadband` and `setMaxOutput` change those. Y is left positive and counterclockwise rotation is positive, the same as closed loop driving.
+Open loop works the same way as WPILib's [`MecanumDrive.driveCartesian`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#driving-open-loop): x and y are clamped to [-1, 1] and given a 0.02 deadband, the duty cycles are scaled down together if any is above 1, then multiplied by the maximum output. [`setDeadband`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#driving-open-loop) and [`setMaxOutput`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#driving-open-loop) change those. Y is left positive and counterclockwise rotation is positive, the same as closed loop driving.
 
 {% hint style="info" %}
 An A301 always runs its closed loop on the SystemCore, and a Thrifty Nova can too, instead of on the motor controller. Before driving open loop, the drive stops those closed loops, so they can't overwrite the duty cycle on their next loop. The next closed loop command starts them again. You don't need to do anything for this.
@@ -151,22 +151,22 @@ An A301 always runs its closed loop on the SystemCore, and a Thrifty Nova can to
 
 ## Commands
 
-`MecanumDrive` has the same commands in Commands v2 and Commands v3. `drive` and `driveFieldRelative` are closed loop when given `ChassisVelocities`, and open loop when given three axes.
+[`MecanumDrive`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive) has the same commands in Commands v2 and Commands v3. [`drive`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#commands) and [`driveFieldRelative`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#commands) are closed loop when given `ChassisVelocities`, and open loop when given three axes.
 
 | Command or function                                    | What it does                                                                                                                                                  |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `drive(Supplier<ChassisVelocities>)`                   | Closed loop, **robot relative**, until interrupted.                                                                                                           |
-| `driveFieldRelative(Supplier<ChassisVelocities>)`      | Closed loop, **field relative**, until interrupted.                                                                                                           |
-| `drive(DoubleSupplier x, y, rotation)`                 | Open loop, robot relative: `driveCartesian(x, y, rotation)` every loop. Each axis is from -1 to 1.                                                            |
-| `driveFieldRelative(DoubleSupplier x, y, rotation)`    | Open loop, field relative: `driveCartesian(x, y, rotation, heading)` every loop.                                                                              |
-| `driveToPose(Pose2d)`                                  | Drives to a pose with the [drive to pose controllers](../reference/mechanism-configs/mecanum-drive-config.md#drive-to-pose-controllers) until interrupted, then stops. |
-| `driveToPose(Pose2d, Distance, Angle)`                 | The same, ending once the robot is within the tolerances.                                                                                                     |
-| `isNear(Pose2d, Distance, Angle)`                      | Whether the robot is within the tolerances of a pose.                                                                                                         |
-| `stop()`                                               | Commands zero speed, closed loop.                                                                                                                             |
+| [`drive(Supplier<ChassisVelocities>)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#commands)                   | Closed loop, **robot relative**, until interrupted.                                                                                                           |
+| [`driveFieldRelative(Supplier<ChassisVelocities>)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#commands)      | Closed loop, **field relative**, until interrupted.                                                                                                           |
+| [`drive(DoubleSupplier x, y, rotation)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#commands)                 | Open loop, robot relative: [`driveCartesian(x, y, rotation)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#driving-open-loop) every loop. Each axis is from -1 to 1.                                                            |
+| [`driveFieldRelative(DoubleSupplier x, y, rotation)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#commands)    | Open loop, field relative: [`driveCartesian(x, y, rotation, heading)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#driving-open-loop) every loop.                                                                              |
+| [`driveToPose(Pose2d)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#commands)                                  | Drives to a pose with the [drive to pose controllers](../reference/mechanism-configs/mecanum-drive-config.md#drive-to-pose-controllers) until interrupted, then stops. |
+| [`driveToPose(Pose2d, Distance, Angle)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#commands)                 | The same, ending once the robot is within the tolerances.                                                                                                     |
+| [`isNear(Pose2d, Distance, Angle)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#auto-align-drive-to-pose)                      | Whether the robot is within the tolerances of a pose.                                                                                                         |
+| [`stop()`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#driving-closed-loop)                                               | Commands zero speed, closed loop.                                                                                                                             |
 
-A [`SwerveInputStream`](../reference/swerve-input-stream/) drives a `MecanumDrive` too, with the same deadbands, scaling and heading modes as on a swerve drive: `SwerveInputStream.of(drive, x, y, rotation)`.
+A [`SwerveInputStream`](../reference/swerve-input-stream/) drives a [`MecanumDrive`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive) too, with the same deadbands, scaling and heading modes as on a swerve drive: [`SwerveInputStream.of(drive, x, y, rotation)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream).
 
-These are outlines of the class: `config` is the `MecanumDriveConfig` from above.
+These are outlines of the class: `config` is the [`MecanumDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config) from above.
 
 {% tabs %}
 {% tab title="Commands v2" %}
@@ -226,14 +226,14 @@ public class MecanumMechanism implements Mechanism {
 {% endtabs %}
 
 {% hint style="warning" %}
-`updateTelemetry()` is what updates the pose estimate, so it must be called every loop even if you do not look at the telemetry.
+[`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#telemetry-and-simulation) is what updates the pose estimate, so it must be called every loop even if you do not look at the telemetry.
 {% endhint %}
 
 A joystick's forward is negative Y and its right is positive X, so the sticks are negated: pushing forward drives forward, pushing left strafes left, and pushing the right stick left turns counterclockwise.
 
 ## Driving the wheels yourself
 
-For anything the commands don't cover, call the drive's functions from your own command: closed loop `setRobotRelativeChassisSpeeds`, `setFieldRelativeChassisSpeeds` and `setWheelVelocities`, or open loop `driveCartesian`, `drivePolar`, `setWheelDutyCycles` and `setWheelVoltages`, as WPILib's `MecanumDrive` does. [MecanumDrive](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive) in the API reference lists them all.
+For anything the commands don't cover, call the drive's functions from your own command: closed loop [`setRobotRelativeChassisSpeeds`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#driving-closed-loop), [`setFieldRelativeChassisSpeeds`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#driving-closed-loop) and [`setWheelVelocities`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#driving-closed-loop), or open loop [`driveCartesian`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#driving-open-loop), [`drivePolar`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#driving-open-loop), [`setWheelDutyCycles`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#driving-open-loop) and [`setWheelVoltages`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#driving-open-loop), as WPILib's [`MecanumDrive`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive) does. [MecanumDrive](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive) in the API reference lists them all.
 
 ## Speed limits
 
@@ -260,19 +260,19 @@ These are a starting point. Friction, a heavier robot and worn rollers change th
 
 ## Odometry, vision and simulation
 
-Call `updateTelemetry()` every loop: it updates the pose estimate from the wheels and the gyro, or from [odometry pods](#odometry-pods) if the robot has them, as well as the telemetry. `getPose()` returns the estimate, `resetOdometry(pose)` moves it, and `zeroGyro()` makes the robot's current heading the field's forward.
+Call [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#telemetry-and-simulation) every loop: it updates the pose estimate from the wheels and the gyro, or from [odometry pods](#odometry-pods) if the robot has them, as well as the telemetry. [`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#odometry-and-vision) returns the estimate, [`resetOdometry(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#odometry-and-vision) moves it, and [`zeroGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#gyro) makes the robot's current heading the field's forward.
 
-Vision measurements are added with `addVisionMeasurement(pose, timestamp)`, or with standard deviations, as for WPILib's `MecanumDrivePoseEstimator`.
+Vision measurements are added with [`addVisionMeasurement(pose, timestamp)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#odometry-and-vision), or with standard deviations, as for WPILib's `MecanumDrivePoseEstimator`.
 
-In simulation, call `simIterate()` every loop. Each wheel motor is simulated from its `DCMotor` and gearing, and the robot's heading comes from the simulated wheels instead of the gyro, so the drive works without a gyro in simulation.
+In simulation, call [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#telemetry-and-simulation) every loop. Each wheel motor is simulated from its `DCMotor` and gearing, and the robot's heading comes from the simulated wheels instead of the gyro, so the drive works without a gyro in simulation.
 
 ## Odometry pods
 
-Mecanum wheels slip, most of all when strafing, so a pose worked out from them drifts. FTC robots usually add odometry pods, also called dead wheels: small unpowered omni wheels sprung against the floor, each with an encoder. Nothing drives them, so they don't slip, and they read where the robot really went. With pods set with `withOdometryPods(...)`, the drive works out its pose from them instead of from its wheels. The wheels still drive the robot, and `getRobotRelativeSpeed()` still comes from them.
+Mecanum wheels slip, most of all when strafing, so a pose worked out from them drifts. FTC robots usually add odometry pods, also called dead wheels: small unpowered omni wheels sprung against the floor, each with an encoder. Nothing drives them, so they don't slip, and they read where the robot really went. With pods set with [`withOdometryPods(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#odometry-pods), the drive works out its pose from them instead of from its wheels. The wheels still drive the robot, and [`getRobotRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#odometry-and-vision) still comes from them.
 
 Each pod is a WPILib `Encoder` reading meters, and where the pod touches the floor. Most robots have two: one reading forward (X), one reading left (Y), with the heading from the gyro. Three pods, two reading forward on either side of the center, measure the heading themselves. A pod that is off center rolls when the robot turns in place, and the drive takes that out using the pod's location.
 
-`getPose()`, `resetOdometry(pose)`, `zeroGyro()`, vision measurements and drive to pose all work the same on the pose from the pods. In simulation, YAMS moves each pod's encoder with WPILib's `EncoderSim`.
+[`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#odometry-and-vision), [`resetOdometry(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#odometry-and-vision), [`zeroGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#gyro), vision measurements and drive to pose all work the same on the pose from the pods. In simulation, YAMS moves each pod's encoder with WPILib's `EncoderSim`.
 
 [How do I set up odometry pods?](../how-to-motor-controllers-and-sensors/how-do-i-set-up-odometry-pods.md) walks through wiring the encoders, setting them up and checking the pose on the robot.
 

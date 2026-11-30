@@ -10,8 +10,8 @@ Odometry pods, also called dead wheels, are small unpowered omni wheels sprung a
 
 ## Before you start
 
-* A working `MecanumDrive`, as on the [Mecanum Drive](../understanding/mecanum-drive.md#basic-mecanum-config) page.
-* A gyro set with `withGyro(...)`, for two pods. Three pods measure the heading themselves: see [Three pods](#three-pods).
+* A working [`MecanumDrive`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive), as on the [Mecanum Drive](../understanding/mecanum-drive.md#basic-mecanum-config) page.
+* A gyro set with [`withGyro(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#gyro), for two pods. Three pods measure the heading themselves: see [Three pods](#three-pods).
 * Each pod's encoder is a relative quadrature encoder, with an A and a B signal wire.
 * The pod wheel's diameter, and the encoder's pulses per revolution from its datasheet.
 
@@ -127,7 +127,7 @@ config.withOdometryPods(OdometryPods.threePods(
     yEncoder, new Translation2d(Inches.of(-4), Inches.of(0))));
 ```
 
-Without a gyro the drive leaves out its `gyro` telemetry. Anti-tipping and `withGyroAngularVelocityScaleFactor` still need a gyro.
+Without a gyro the drive leaves out its `gyro` telemetry. Anti-tipping and [`withGyroAngularVelocityScaleFactor`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#chassis-speed-corrections) still need a gyro.
 
 ## In simulation
 

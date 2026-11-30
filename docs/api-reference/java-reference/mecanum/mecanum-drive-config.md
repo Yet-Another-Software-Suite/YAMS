@@ -31,7 +31,7 @@ Each wheel is its motor and its location from the robot's center (X forward, Y l
 | `MecanumDriveConfig(Mechanism mechanism, Pair<SmartMotorController, Translation2d> frontLeft, frontRight, backLeft, backRight)` | Commands v3.                                               |
 | `static create(Subsystem or Mechanism, SmartMotorController frontLeft, Translation2d frontLeftLocation, ... backRight, backRightLocation)` | The same, with each motor followed by its location.  |
 
-Each wheel is one `SmartMotorController`. A gearbox with two motors adds the second as a follower in the first motor's `SmartMotorControllerConfig`.
+Each wheel is one [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html). A gearbox with two motors adds the second as a follower in the first motor's [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html).
 
 ## Wheels and speeds
 
@@ -39,7 +39,7 @@ Each wheel is one `SmartMotorController`. A gearbox with two motors adds the sec
 | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `withWheelDiameter(Distance diameter)` / `withWheelRadius(Distance radius)`     | Sets every wheel motor's mechanism circumference, so its position and velocity are wheel distance and speed.                       |
 | `withMaximumWheelSpeed(LinearVelocity speed)`                                   | The fastest a wheel may be asked to go. Wheel velocities are scaled down together to stay under it, keeping the direction of travel. |
-| `withMaximumChassisSpeed(LinearVelocity speed, AngularVelocity angularVelocity)` | The chassis' maximum speeds, used with the maximum wheel speed to desaturate, and by `SwerveInputStream` for full stick.            |
+| `withMaximumChassisSpeed(LinearVelocity speed, AngularVelocity angularVelocity)` | The chassis' maximum speeds, used with the maximum wheel speed to desaturate, and by [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html) for full stick.            |
 | `withCenterOfRotation(Translation2d center)` / `withCenterOfRotation(Distance forward, Distance left)` | Rotate about a point other than the robot's center.                                         |
 | `withStartingPose(Pose2d pose)`                                                 | The pose odometry starts at.                                                                                                        |
 
@@ -74,7 +74,7 @@ Applied, in this order, to every robot relative chassis speed.
 | Method                                                                                 | Description                                                                                         |
 | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | `withTranslationController(PIDController)` / `withSimTranslationController(PIDController)` | Translation controller, in meters. The simulation one is used in simulation when set.           |
-| `withRotationController(PIDController)` / `withSimRotationController(PIDController)`   | Rotation controller, in radians, made continuous. Also used by `SwerveInputStream`'s heading control. |
+| `withRotationController(PIDController)` / `withSimRotationController(PIDController)`   | Rotation controller, in radians, made continuous. Also used by [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html)'s heading control. |
 
 ## Telemetry
 

@@ -235,11 +235,11 @@ The drive publishes under `NT:/Mechanisms/<name>`:
 | `maxWheelVelocity`                                    | `LOW`     | The maximum wheel speed, if set.                                      |
 | `chassis/field`, `wheels/positions`                   | `MID`     | The field relative speed and the distance each wheel has driven.      |
 | `field`                                               | any       | A `Field2d` with the robot.                            |
-| `motors/<motor>/...`                                  | the motor's own | Each wheel motor's telemetry, by the name given to its `withTelemetry(...)`. |
+| `motors/<motor>/...`                                  | the motor's own | Each wheel motor's telemetry, by the name given to its [`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry). |
 
 At `HIGH` verbosity the drive also publishes the live tuning keys: see [Tune a mecanum drive](../how-to-tuning/live-tuning/mecanum-drive.md). For a robot driven open loop, `wheels/desired` is the duty cycles times the maximum wheel speed, or 0 without one.
 
-To choose each field yourself, pass a `MecanumDriveTelemetryConfig` to `withTelemetry(name, config)`. It has `withPose()`, `withRotation()`, `withGyro()`, `withCurrentWheelVelocities()`, `withDesiredWheelVelocities()`, `withWheelPositions()`, the chassis speed fields and `withDataLogName(...)`, and works the same way as the [swerve drive telemetry config](#swerve-drive-telemetry).
+To choose each field yourself, pass a `MecanumDriveTelemetryConfig` to [`withTelemetry(name, config)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#telemetry). It has `withPose()`, `withRotation()`, `withGyro()`, `withCurrentWheelVelocities()`, `withDesiredWheelVelocities()`, `withWheelPositions()`, the chassis speed fields and `withDataLogName(...)`, and works the same way as the [swerve drive telemetry config](#swerve-drive-telemetry).
 
 ## Units
 
