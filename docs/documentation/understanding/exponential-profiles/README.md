@@ -126,8 +126,8 @@ From there you adjust kV and kA directly, either [live](tune.md#refine-the-profi
 
 YAMS provides factory methods to create exponential profile constraints for common mechanism types. These are fragments: `gearing` is your [`MechanismGearing`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/mechanism-gearing), the same one you give [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).
 
-#### For elevators
-
+{% tabs %}
+{% tab title="Elevator" %}
 ```java
 ExponentialProfile.Constraints constraints = ExponentialProfilePIDController.createElevatorConstraints(
     Volts.of(12),        // Maximum voltage during profile
@@ -137,9 +137,9 @@ ExponentialProfile.Constraints constraints = ExponentialProfilePIDController.cre
     gearing              // MechanismGearing object
 );
 ```
+{% endtab %}
 
-#### For arms
-
+{% tab title="Arm" %}
 ```java
 ExponentialProfile.Constraints constraints = ExponentialProfilePIDController.createArmConstraints(
     Volts.of(12),        // Maximum voltage during profile
@@ -149,9 +149,9 @@ ExponentialProfile.Constraints constraints = ExponentialProfilePIDController.cre
     gearing              // MechanismGearing object
 );
 ```
+{% endtab %}
 
-#### For flywheels
-
+{% tab title="Flywheel" %}
 ```java
 ExponentialProfile.Constraints constraints = ExponentialProfilePIDController.createFlywheelConstraints(
     Volts.of(12),        // Maximum voltage during profile
@@ -161,9 +161,9 @@ ExponentialProfile.Constraints constraints = ExponentialProfilePIDController.cre
     gearing              // MechanismGearing object
 );
 ```
+{% endtab %}
 
-#### Custom constraints
-
+{% tab title="Custom" %}
 If the factory methods don't fit your use case, you can create constraints directly:
 
 ```java
@@ -173,6 +173,9 @@ ExponentialProfile.Constraints constraints = ExponentialProfilePIDController.cre
     RotationsPerSecondPerSecond.of(200) // Maximum acceleration (kA derived)
 );
 ```
+{% endtab %}
+
+{% endtabs %}
 
 ### Using with SmartMotorControllerConfig
 
