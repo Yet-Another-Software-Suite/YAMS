@@ -76,7 +76,7 @@ m_elevatorConfig
 
 **For your robot:** Set where your carriage's hard stops are, and what the carriage weighs with everything that rides on it.
 
-Want the details? [Elevators](../../understanding/elevators.md) and [ElevatorConfig](../../reference/mechanism-configs/elevator-config.md)
+Want the details? [Elevators](../../understanding/elevators/README.md) and [ElevatorConfig](../../reference/mechanism-configs/elevator-config.md)
 {% endstep %}
 
 {% step %}

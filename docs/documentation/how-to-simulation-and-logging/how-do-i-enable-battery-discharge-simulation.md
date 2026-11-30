@@ -54,7 +54,7 @@ Discharge modeling only affects simulation. On a real robot `BatterySim` is neve
 
 ## Make sure your mechanisms report accurate current draw
 
-The simulated battery only runs down as fast as the current your mechanisms draw, and that comes from each mechanism's physics simulation. If a mechanism's moment of inertia is guessed rather than measured, its simulated current draw, and so how fast it drains the battery, will be off. Set a real one on each `SmartMotorControllerConfig` with `withMomentOfInertia(...)` before relying on discharge numbers: see [MOI](../understanding/turrets-wrists.md#moment-of-inertia) for how.
+The simulated battery only runs down as fast as the current your mechanisms draw, and that comes from each mechanism's physics simulation. If a mechanism's moment of inertia is guessed rather than measured, its simulated current draw, and so how fast it drains the battery, will be off. Set a real one on each `SmartMotorControllerConfig` with `withMomentOfInertia(...)` before relying on discharge numbers: see [MOI](../understanding/turrets-wrists/README.md#moment-of-inertia) for how.
 
 <figure><img src="../.gitbook/assets/battery-sim-mechanisms.png" alt="Six sketches of current over time. Arm: spikes when it starts and stops, then a steady draw to hold against gravity. Elevator: largest going up, steady to hold a height. Flywheel, shooter, rollers: very large while spinning up, small at speed, a bump on every shot. Pivot, turret, wrist: short bursts when starting and stopping. Swerve drive: eight motors, usually the largest draw. All together: the draws add up and overlapping peaks cause the deepest sag"><figcaption><p>When each kind of mechanism draws current.</p></figcaption></figure>
 
@@ -252,5 +252,5 @@ If the state of charge never moves, `enableDischarge(...)` was not called. If it
 ## Related pages
 
 * [Battery Simulation](../understanding/battery-simulation.md), the full explanation of the shared battery model and why it matters
-* [MOI](../understanding/turrets-wrists.md#moment-of-inertia), accurate current draw starts with an accurate moment of inertia
+* [MOI](../understanding/turrets-wrists/README.md#moment-of-inertia), accurate current draw starts with an accurate moment of inertia
 * [Limiting Power Consumption](../how-to-motor-controllers-and-sensors/limiting-power-consumption.md)

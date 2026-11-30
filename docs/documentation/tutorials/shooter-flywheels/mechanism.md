@@ -69,7 +69,7 @@ m_shooterConfig
 
 **For your robot:** Set the diameter of your wheel.
 
-Want the details? [Shooters](../../understanding/shooters.md) and [FlyWheelConfig](../../reference/mechanism-configs/flywheel-config.md)
+Want the details? [Shooters](../../understanding/shooters/README.md) and [FlyWheelConfig](../../reference/mechanism-configs/flywheel-config.md)
 {% endstep %}
 
 {% step %}

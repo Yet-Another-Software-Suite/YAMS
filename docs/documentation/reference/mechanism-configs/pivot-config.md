@@ -4,7 +4,7 @@ icon: rotate
 
 # PivotConfig
 
-A pivot is a rotating mechanism such as a turret or a wrist. It is different from an arm because it does not account for gravity. The [Turrets/Wrists](../../understanding/turrets-wrists.md) page shows a complete pivot.
+A pivot is a rotating mechanism such as a turret or a wrist. It is different from an arm because it does not account for gravity. The [Turrets/Wrists](../../understanding/turrets-wrists/README.md) page shows a complete pivot.
 
 <figure><img src="../../.gitbook/assets/mech-pivot-vs-arm.png" alt="Two panels. An Arm accounts for gravity: it swings up and down, needs kG to hold and uses ArmFeedforward. A Pivot does not account for gravity: it is for a vertical axis or a balanced wrist, has no kG and uses SimpleMotorFeedforward."><figcaption><p>An Arm accounts for gravity. A Pivot does not.</p></figcaption></figure>
 

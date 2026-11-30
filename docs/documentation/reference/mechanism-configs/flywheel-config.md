@@ -4,7 +4,7 @@ icon: fan
 
 # FlyWheelConfig
 
-A flywheel is anything that spins to a speed: shooters, rollers, intakes, feeders and indexers. The [Shooters](../../understanding/shooters.md) page shows a complete flywheel.
+A flywheel is anything that spins to a speed: shooters, rollers, intakes, feeders and indexers. The [Shooters](../../understanding/shooters/README.md) page shows a complete flywheel.
 
 `FlyWheelConfig` has the [shared options](shared-options.md) except hard limits, and two of its own.
 

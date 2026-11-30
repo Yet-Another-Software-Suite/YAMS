@@ -136,4 +136,4 @@ More problems and fixes: [Troubleshooting](../troubleshooting.md).
 Your arm works on the robot. From here:
 
 * Keep your constants tidy as the robot grows: [Organizing configs in constants](../../understanding/config-organization.md)
-* Everything an arm can do: [Arms](../../understanding/arms.md)
+* Everything an arm can do: [Arms](../../understanding/arms/README.md)

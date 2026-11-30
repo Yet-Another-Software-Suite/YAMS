@@ -4,7 +4,7 @@ icon: hand-fist
 
 # ArmConfig
 
-An arm is a mechanism that swings about a pivot and has to hold itself up against gravity. The [Arms](../../understanding/arms.md) page shows a complete arm.
+An arm is a mechanism that swings about a pivot and has to hold itself up against gravity. The [Arms](../../understanding/arms/README.md) page shows a complete arm.
 
 `ArmConfig` has the [shared options](shared-options.md) and one of its own.
 

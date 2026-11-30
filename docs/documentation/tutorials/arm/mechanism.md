@@ -76,7 +76,7 @@ m_armConfig
 
 **For your robot:** Set the length of your arm, and where its hard stops are.
 
-Want the details? [Arms](../../understanding/arms.md) and [ArmConfig](../../reference/mechanism-configs/arm-config.md)
+Want the details? [Arms](../../understanding/arms/README.md) and [ArmConfig](../../reference/mechanism-configs/arm-config.md)
 {% endstep %}
 
 {% step %}
