@@ -12,7 +12,7 @@ A shooter is a `FlyWheel` in YAMS, and so is anything else that spins: rollers, 
 
 Where an arm or an elevator goes to a position, a flywheel goes to a speed. Most of the voltage comes from the `kV` term of [`SimpleMotorFeedforward`](../../reference/editor/config/feedforward.md#withfeedforward), which is the voltage that speed needs, and a small `kP` corrects what is left and brings the wheel back after a game piece slows it.
 
-A roller that only ever needs a voltage is still a `FlyWheel`: put its motor in [`ControlMode.OPEN_LOOP`](../../reference/editor/config/motor-basics.md#withcontrolmode) and drive it with `set` or `setVoltage`, as in [Intakes, rollers and feeders](intakes-rollers-feeders.md).
+A roller that only ever needs a voltage is still a `FlyWheel`: put its motor in [`ControlMode.OPEN_LOOP`](../../reference/editor/config/motor-basics.md#withcontrolmode) and drive it with [`set`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/CommandMechanism.html#set%28double%29) or [`setVoltage`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/CommandMechanism.html#setVoltage%28java.util.function.Supplier%29), as in [Intakes, rollers and feeders](intakes-rollers-feeders.md).
 
 ## Creating a flywheel
 
@@ -106,7 +106,7 @@ The gains (`kP` of 0.1, `kS` of 0.1, `kV` of 0.12) are placeholders. In simulati
 
 ## Controlling a flywheel
 
-A flywheel takes speed targets: `flywheel.run(RPM.of(3000))` spins at 3000 RPM until interrupted, `flywheel.runTo(RPM.of(3000), RPM.of(100))` ends once it is at speed, and `flywheel.getSpeed()` reads how fast it is going. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
+A flywheel takes speed targets: [`flywheel.run(RPM.of(3000))`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/FlyWheel.html#run%28org.wpilib.units.measure.AngularVelocity%29) spins at 3000 RPM until interrupted, [`flywheel.runTo(RPM.of(3000), RPM.of(100))`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/FlyWheel.html#runTo%28org.wpilib.units.measure.AngularVelocity,org.wpilib.units.measure.AngularVelocity%29) ends once it is at speed, and [`flywheel.getSpeed()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html#getSpeed%28%29) reads how fast it is going. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
 
 A shooter subsystem usually wraps them in a few command factories:
 
@@ -170,7 +170,7 @@ shooter.setDefaultCommand(shooter.stop());
 {% endtab %}
 {% endtabs %}
 
-Make `set(0)` the default command, not `run(RPM.of(0))`. A speed of zero is a closed loop target, so the motor would brake the wheel to a stop against its momentum, drawing current to do it. `set(0)` turns the closed loop off and lets the wheel coast down, with `MotorMode.COAST`.
+Make [`set(0)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/CommandMechanism.html#set%28double%29) the default command, not [`run(RPM.of(0))`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/FlyWheel.html#run%28org.wpilib.units.measure.AngularVelocity%29). A speed of zero is a closed loop target, so the motor would brake the wheel to a stop against its momentum, drawing current to do it. [`set(0)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/CommandMechanism.html#set%28double%29) turns the closed loop off and lets the wheel coast down, with [`MotorMode.COAST`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/enums/MotorMode.html#COAST).
 
 ## Shooting
 

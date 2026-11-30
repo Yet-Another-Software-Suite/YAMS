@@ -112,7 +112,7 @@ The gains (`kP` of 4, `kG` of 0.4, `kV` of 3.5) and the profile are placeholders
 
 ## Controlling an elevator
 
-An elevator takes `Distance` targets: `elevator.setHeight(Meters.of(1.2))` goes to 1.2 m and holds it, `elevator.runTo(Meters.of(1.2), Centimeters.of(2))` ends when it gets there, and `elevator.getHeight()` reads where it is. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
+An elevator takes `Distance` targets: [`elevator.setHeight(Meters.of(1.2))`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Elevator.html#setHeight%28org.wpilib.units.measure.Distance%29) goes to 1.2 m and holds it, [`elevator.runTo(Meters.of(1.2), Centimeters.of(2))`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Elevator.html#runTo%28org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance%29) ends when it gets there, and [`elevator.getHeight()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html#getHeight%28%29) reads where it is. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
 
 ## Hard limits and soft limits
 

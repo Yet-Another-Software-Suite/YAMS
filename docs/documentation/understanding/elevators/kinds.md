@@ -73,9 +73,9 @@ Each stage lifts the next one, so the carriage moves further than the part the m
 .withCascadingElevatorStages(2)
 ```
 
-Call it after `withGearing`. See [`withCascadingElevatorStages`](../../reference/editor/config/gearing-and-units.md#withcascadingelevatorstages). Every height you give and read is then the carriage's height.
+Call it after [`withGearing`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withGearing%28double%29). See [`withCascadingElevatorStages`](../../reference/editor/config/gearing-and-units.md#withcascadingelevatorstages). Every height you give and read is then the carriage's height.
 
-To show each stage on an AdvantageScope robot model, also give the `ElevatorConfig` the stages with [`withStages`](../../reference/mechanism-configs/elevator-config.md#withstages), and publish `elevator.getCascadePose3d()`: every stage moves at once, each by its share of the carriage's height.
+To show each stage on an AdvantageScope robot model, also give the `ElevatorConfig` the stages with [`withStages`](../../reference/mechanism-configs/elevator-config.md#withstages), and publish [`elevator.getCascadePose3d()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html#getCascadePose3d%28%29): every stage moves at once, each by its share of the carriage's height.
 {% endtab %}
 
 {% tab title="Continuous" %}
@@ -86,7 +86,7 @@ One rope or belt runs through every stage. The stages may rise in any order, but
 .withDrumRadius(Inches.of(0.75))
 ```
 
-To show each stage on an AdvantageScope robot model, give the `ElevatorConfig` the stages with [`withStages`](../../reference/mechanism-configs/elevator-config.md#withstages), and publish `elevator.getContinuousPose3d(carriageFirst)`. Pass `true` if the carriage rises the whole of its travel first, then the stage below it, and so on, or `false` if the stage nearest the fixed stage rises first and the carriage last. Watch your elevator move to see which it is.
+To show each stage on an AdvantageScope robot model, give the `ElevatorConfig` the stages with [`withStages`](../../reference/mechanism-configs/elevator-config.md#withstages), and publish [`elevator.getContinuousPose3d(carriageFirst)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html#getContinuousPose3d%28boolean%29). Pass `true` if the carriage rises the whole of its travel first, then the stage below it, and so on, or `false` if the stage nearest the fixed stage rises first and the carriage last. Watch your elevator move to see which it is.
 {% endtab %}
 {% endtabs %}
 

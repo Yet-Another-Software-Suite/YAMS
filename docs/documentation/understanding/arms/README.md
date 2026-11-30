@@ -112,14 +112,14 @@ The gains (`kP` of 4, `kG` of 0.3, `kV` of 1.2) and the profile are placeholders
 
 ## Controlling an arm
 
-An arm takes `Angle` targets: `arm.setAngle(Degrees.of(45))` goes to 45° and holds it, `arm.runTo(Degrees.of(45), Degrees.of(2))` ends when it gets there, and `arm.getAngle()` reads where it is. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
+An arm takes `Angle` targets: [`arm.setAngle(Degrees.of(45))`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Arm.html#setAngle%28org.wpilib.units.measure.Angle%29) goes to 45° and holds it, [`arm.runTo(Degrees.of(45), Degrees.of(2))`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Arm.html#runTo%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) ends when it gets there, and [`arm.getAngle()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#getAngle%28%29) reads where it is. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
 
 ## Absolute encoders
 
 An arm that does not know where it is when the robot turns on has to be started in the same place every time. An absolute encoder removes that.
 
 {% hint style="warning" %}
-YAMS reads an absolute encoder through the motor controller, so it must be one that motor controller supports: see [Encoders](../../reference/editor/config/encoders.md#withexternalencoder). For any other encoder, read it yourself and call `SmartMotorController.setEncoderPosition` once at startup.
+YAMS reads an absolute encoder through the motor controller, so it must be one that motor controller supports: see [Encoders](../../reference/editor/config/encoders.md#withexternalencoder). For any other encoder, read it yourself and call [`SmartMotorController.setEncoderPosition`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html#setEncoderPosition%28org.wpilib.units.measure.Angle%29) once at startup.
 {% endhint %}
 
 [How do I use absolute encoders on my arm?](../../how-to-mechanisms/how-do-i-use-absolute-encoders-on-my-arm.md) has a complete example for each vendor, including the [zero offset](../../reference/editor/config/encoders.md#withexternalencoderzerooffset) that makes the encoder read 0 when the arm is level.

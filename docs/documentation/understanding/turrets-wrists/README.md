@@ -114,9 +114,9 @@ The gains (`kP` of 4, `kS` of 0.1, `kV` of 0.5) and the profile are placeholders
 
 ## Controlling a pivot
 
-A pivot takes `Angle` targets: `pivot.setAngle(Degrees.of(90))` goes to 90° and holds it, `pivot.runTo(Degrees.of(90), Degrees.of(1))` ends when it gets there, and `pivot.getAngle()` reads where it is. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
+A pivot takes `Angle` targets: [`pivot.setAngle(Degrees.of(90))`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Pivot.html#setAngle%28org.wpilib.units.measure.Angle%29) goes to 90° and holds it, [`pivot.runTo(Degrees.of(90), Degrees.of(1))`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Pivot.html#runTo%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) ends when it gets there, and [`pivot.getAngle()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#getAngle%28%29) reads where it is. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
 
-To track a moving target, give `setAngle` (or `run`) a `Supplier<Angle>`: it follows the supplier every loop and never ends. `runTo` with a supplier also follows it, but ends as soon as the turret catches up, so it is not for tracking.
+To track a moving target, give [`setAngle`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Pivot.html#setAngle%28org.wpilib.units.measure.Angle%29) (or [`run`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Pivot.html#run%28org.wpilib.units.measure.Angle%29)) a `Supplier<Angle>`: it follows the supplier every loop and never ends. [`runTo`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Pivot.html#runTo%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) with a supplier also follows it, but ends as soon as the turret catches up, so it is not for tracking.
 
 ## Moment of inertia
 
