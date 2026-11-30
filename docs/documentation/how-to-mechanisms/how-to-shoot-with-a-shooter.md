@@ -8,11 +8,11 @@ icon: fan
 
 A shot has three parts:
 
-1. **Spin up:** the shooter `FlyWheel` goes to a speed and holds it.
+1. **Spin up:** the shooter [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) goes to a speed and holds it.
 2. **Wait for speed:** a `Trigger` turns true once the wheel has been near that speed for 0.1 seconds.
-3. **Feed:** the feeder `FlyWheel` pushes the game piece into the wheel while the trigger is true.
+3. **Feed:** the feeder [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) pushes the game piece into the wheel while the trigger is true.
 
-**Before you start:** build the shooter as in the [Shooter/FlyWheels tutorial](../tutorials/shooter-flywheels/), and a feeder the same way as the intake in [How do I set up an intake roller?](how-do-i-set-up-an-intake-roller.md), with its `intake()` command renamed `feed()`. The feeder keeps the intake's default command that stops it: `stop()` in Commands v2, `idle()` in Commands v3. The shooter and the feeder are separate subsystems, one YAMS mechanism each, so each can run its own command at the same time.
+**Before you start:** build the shooter as in the [Shooter/FlyWheels tutorial](../tutorials/shooter-flywheels/), and a feeder the same way as the intake in [How do I set up an intake roller?](how-do-i-set-up-an-intake-roller.md), with its `intake()` command renamed `feed()`. The feeder keeps the intake's default command that stops it: [`stop()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands) in Commands v2, `idle()` in Commands v3. The shooter and the feeder are separate subsystems, one YAMS mechanism each, so each can run its own command at the same time.
 
 <figure><img src="../.gitbook/assets/howto-shooter-at-speed.gif" alt="Animation of a flywheel spinning up to 3000 RPM and shooting two balls, with a band of 100 RPM around the setpoint. Each shot drops the speed by several hundred RPM, and it overshoots and rings as it recovers. A lane for the at speed trigger is true inside the band, including for an instant each time the speed passes through it. A lane for the feeder, which uses the trigger with a 0.1 second debounce, is only true once the speed has stayed in the band, so the second ball is not fed until the wheel has settled."><figcaption><p>Each shot slows the wheel and it rings as it recovers. The tolerance band and a debounce keep the feeder off until it has settled.</p></figcaption></figure>
 
@@ -99,7 +99,7 @@ The tutorial's `atSpeed` uses a 50 RPM tolerance and no debounce, which is fine 
 
 Every shot takes speed out of the wheel, and the speed overshoots and rings as the closed loop brings it back. The 100 RPM tolerance keeps `ready` false while the wheel is too slow or too fast. The speed still passes through the tolerance for an instant on each swing, and the 0.1 second debounce ignores that: `ready` only turns true once the speed has stayed inside the tolerance. Without the debounce, the feeder pulses while the wheel is still ringing.
 
-For a plain boolean outside of a `Trigger`, `FlyWheel` also has `isNear(speed, tolerance)`.
+For a plain boolean outside of a `Trigger`, [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) also has [`isNear(speed, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#state-queries).
 
 **Check it:** you know the shot speed you will use, and it is well below the wheel's top speed of about 3800 RPM.
 {% endstep %}
@@ -172,6 +172,6 @@ driverController.RightTrigger().WhileTrue(shooter.SpinUp(3000_rpm));
 ## If it did not work
 
 * **The wheel settles below 3000 RPM and the feeder never runs.** `kV` is too low (or 0). Raise it until the wheel gets close on its own, then tune `kP`.
-* **The wheel never gets near 3000 RPM, even at full voltage.** The gearing is too slow. Check `withGearing`: the motor's free speed divided by the reduction must be well above the shot speed.
+* **The wheel never gets near 3000 RPM, even at full voltage.** The gearing is too slow. Check [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement): the motor's free speed divided by the reduction must be well above the shot speed.
 * **The feeder pulses on and off.** The tolerance is too tight, or the debounce is missing. Try 100 to 150 RPM and 0.1 seconds.
 * **Something else.** See [Troubleshooting](../tutorials/troubleshooting.md).

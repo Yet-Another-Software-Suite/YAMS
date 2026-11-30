@@ -24,7 +24,7 @@ Give the reduction from the motor to the arm's pivot with [`withGearing`](../../
 {% step %}
 ### Make up positive
 
-Apply a small positive voltage with [`setVoltage`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/CommandMechanism.html#setVoltage%28java.util.function.Supplier%29). If the arm goes down, flip [`withMotorInverted`](../../reference/editor/config/motor-basics.md#withmotorinverted). If the angle counts down while it goes up, an [encoder is backwards](../../reference/editor/config/encoders.md#withencoderinverted).
+Apply a small positive voltage with [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories). If the arm goes down, flip [`withMotorInverted`](../../reference/editor/config/motor-basics.md#withmotorinverted). If the angle counts down while it goes up, an [encoder is backwards](../../reference/editor/config/encoders.md#withencoderinverted).
 {% endstep %}
 
 {% step %}
@@ -42,7 +42,7 @@ Put [`withHardLimits`](../../reference/mechanism-configs/shared-options.md#withh
 {% step %}
 ### Protect the motor
 
-Set a low [stator current limit](../../reference/editor/config/limits-and-protection.md#withstatorcurrentlimit-and-withsupplycurrentlimit) to start with, and [`MotorMode.BRAKE`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/enums/MotorMode.html#BRAKE).
+Set a low [stator current limit](../../reference/editor/config/limits-and-protection.md#withstatorcurrentlimit-and-withsupplycurrentlimit) to start with, and `MotorMode.BRAKE`.
 {% endstep %}
 
 {% step %}

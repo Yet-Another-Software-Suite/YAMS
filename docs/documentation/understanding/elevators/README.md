@@ -4,7 +4,7 @@ icon: elevator
 
 # Elevators
 
-An `Elevator` moves a carriage along a line: a lift, a telescoping climber, or a linear slide.
+An [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) moves a carriage along a line: a lift, a telescoping climber, or a linear slide.
 
 ## How an elevator works
 
@@ -112,7 +112,7 @@ The gains (`kP` of 4, `kG` of 0.4, `kV` of 3.5) and the profile are placeholders
 
 ## Controlling an elevator
 
-An elevator takes `Distance` targets: [`elevator.setHeight(Meters.of(1.2))`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Elevator.html#setHeight%28org.wpilib.units.measure.Distance%29) goes to 1.2 m and holds it, [`elevator.runTo(Meters.of(1.2), Centimeters.of(2))`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Elevator.html#runTo%28org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance%29) ends when it gets there, and [`elevator.getHeight()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html#getHeight%28%29) reads where it is. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
+An elevator takes `Distance` targets: [`elevator.setHeight(Meters.of(1.2))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) goes to 1.2 m and holds it, [`elevator.runTo(Meters.of(1.2), Centimeters.of(2))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) ends when it gets there, and [`elevator.getHeight()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries) reads where it is. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
 
 ## Hard limits and soft limits
 
@@ -120,9 +120,9 @@ Hard limits are where the physical stops are, and the simulated elevator cannot 
 
 ## ElevatorConfig options
 
-Every `ElevatorConfig` option is on the [ElevatorConfig](../../reference/mechanism-configs/elevator-config.md) page under this one, with a graphic and an example for each. Options shared by every mechanism are in [Shared options](../../reference/mechanism-configs/shared-options.md).
+Every [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config) option is on the [ElevatorConfig](../../reference/mechanism-configs/elevator-config.md) page under this one, with a graphic and an example for each. Options shared by every mechanism are in [Shared options](../../reference/mechanism-configs/shared-options.md).
 
-An `Elevator` needs its carriage weight, hard limits, a drum size and a starting position before it can be created in simulation: see [what simulation needs](../../reference/mechanism-configs/#what-simulation-needs).
+An [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) needs its carriage weight, hard limits, a drum size and a starting position before it can be created in simulation: see [what simulation needs](../../reference/mechanism-configs/#what-simulation-needs).
 
 ## More on the elevator
 

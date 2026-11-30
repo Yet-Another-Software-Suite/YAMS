@@ -4,7 +4,7 @@ icon: sliders
 
 # SmartMotorControllerConfig
 
-A `SmartMotorControllerConfig` describes one motor: how it is geared, how it is controlled, what it must not do and what it reports. You write it once, in the same way for every vendor, and hand it to a wrapper such as `TalonFXWrapper`, `SparkWrapper`, `NovaWrapper` or `A301Wrapper`.
+A [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) describes one motor: how it is geared, how it is controlled, what it must not do and what it reports. You write it once, in the same way for every vendor, and hand it to a wrapper such as `TalonFXWrapper`, [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper), [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) or [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper).
 
 <figure><img src="../../../.gitbook/assets/smc-config-map.png" alt="A grid of nine groups of SmartMotorControllerConfig options: motor basics, gearing and units, closed loop control, feedforward, motion profiles, limits and protection, encoders, followers and simulation, each listing its main methods."><figcaption><p>The option groups. Each has its own page.</p></figcaption></figure>
 
@@ -46,9 +46,9 @@ This is a fragment: it goes inside a subsystem, which is the `this` passed to th
 
 Three things are worth knowing before reading the option pages:
 
-* **Every `with...()` method returns the config**, so options chain. A few options depend on an earlier one and say so on their page, for example `withClosedLoopTolerance` needs a PID controller first.
+* **Every `with...()` method returns the config**, so options chain. A few options depend on an earlier one and say so on their page, for example [`withClosedLoopTolerance`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) needs a PID controller first.
 * **Options are checked when the wrapper is created.** An option that motor controller cannot do throws an exception, so problems show up at startup and not mid-match. It is usually a `SmartMotorControllerConfigurationException` that names the method to change, and for a few options an `IllegalArgumentException`. Each option says which.
-* **The motor's config holds the motor's limits.** Soft limits, starting position and gearing go on the `SmartMotorControllerConfig`, even when a mechanism uses the motor. The mechanism's own config (`ArmConfig`, `ElevatorConfig` and so on) describes the mechanism: its length, mass and hard stops.
+* **The motor's config holds the motor's limits.** Soft limits, starting position and gearing go on the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config), even when a mechanism uses the motor. The mechanism's own config ([`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config), [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config) and so on) describes the mechanism: its length, mass and hard stops.
 
 ## Not every option works on every motor controller
 
@@ -72,4 +72,4 @@ Most options can be changed while the robot runs through [live tuning](../../../
 
 ## Code reference
 
-* [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html)
+* [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)

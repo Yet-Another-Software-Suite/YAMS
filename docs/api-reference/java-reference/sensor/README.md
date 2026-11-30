@@ -3,9 +3,9 @@
 **Package:** `yams.core.motorcontrollers.simulation`\
 **Javadoc:** [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html)
 
-A `Sensor` models a named hardware sensor whose fields are readable from robot code and, in simulation, visible in the WPILib **Glass** GUI. Every field delegates to a real hardware supplier on a physical robot. In simulation, Glass can override any field's value, and trigger-based overrides can inject specific readings at scripted moments during automated testing.
+A [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html) models a named hardware sensor whose fields are readable from robot code and, in simulation, visible in the WPILib **Glass** GUI. Every field delegates to a real hardware supplier on a physical robot. In simulation, Glass can override any field's value, and trigger-based overrides can inject specific readings at scripted moments during automated testing.
 
-Use [SensorConfig](../config/sensor-config.md) to build a `Sensor` declaratively. Direct construction is available when you need finer control over the underlying `SensorData` objects.
+Use [SensorConfig](../config/sensor-config.md) to build a [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html) declaratively. Direct construction is available when you need finer control over the underlying [`SensorData`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html) objects.
 
 ## Value resolution priority
 
@@ -25,34 +25,34 @@ Sensor(SensorConfig cfg)
 
 Both constructors throw `IllegalStateException` if two fields share the same name.
 
-The `SensorConfig` overload is the preferred way to create sensors; see [SensorConfig](../config/sensor-config.md).
+The [`SensorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html) overload is the preferred way to create sensors; see [SensorConfig](../config/sensor-config.md).
 
 | Parameter      | Description                                                                |
 | -------------- | -------------------------------------------------------------------------- |
 | `sensorName`   | Display name shown in the Glass simulation window under `Sensor[name]`.    |
 | `sensorFields` | Fields to register. Each field must have a unique name within this sensor. |
-| `cfg`          | A completed `SensorConfig` builder.                                        |
+| `cfg`          | A completed [`SensorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html) builder.                                        |
 
 ## Field access methods
 
 | Method                      | Returns               | Description                                                                              |
 | --------------------------- | --------------------- | ---------------------------------------------------------------------------------------- |
-| `getField(String name)`     | `SensorData`          | Returns the named field. Throws `IllegalArgumentException` if the name does not exist.   |
+| `getField(String name)`     | [`SensorData`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html)          | Returns the named field. Throws `IllegalArgumentException` if the name does not exist.   |
 | `getAsDouble(String name)`  | `double`              | Typed convenience accessor. Throws `IllegalStateException` if the field is not a double. |
 | `getAsInt(String name)`     | `int`                 | Typed convenience accessor. Throws an `IllegalStateException` if not an int field.       |
 | `getAsBoolean(String name)` | `boolean`             | Typed convenience accessor. Throws an `IllegalStateException` if not a boolean field.    |
 | `getAsLong(String name)`    | `long`                | Typed convenience accessor. Throws an `IllegalStateException` if not a long field.       |
-| `getDevice()`               | `Optional<SimDevice>` | The underlying WPILib `SimDevice`. Empty on a real robot.                                |
+| [`getDevice()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html#getDevice%28%29)               | `Optional<SimDevice>` | The underlying WPILib `SimDevice`. Empty on a real robot.                                |
 
 ## Simulation methods
 
 | Method                                                                 | Description                                                                                                                                                                                       |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `addSimTrigger(String field, HALValue value, BooleanSupplier trigger)` | Registers a conditional override: whenever `trigger` returns `true`, the named field is set to `value` and Glass is updated. Use `SensorData.convert()` to produce a `HALValue` from a primitive. |
+| `addSimTrigger(String field, HALValue value, BooleanSupplier trigger)` | Registers a conditional override: whenever `trigger` returns `true`, the named field is set to `value` and Glass is updated. Use [`SensorData.convert()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29) to produce a `HALValue` from a primitive. |
 
 ## SensorData
 
-`SensorData` (`yams.core.motorcontrollers.simulation.SensorData`) represents a single typed field inside a `Sensor`. You interact with `SensorData` directly when constructing sensors without `SensorConfig`, or when calling `addSimTrigger` on an individual field.
+[`SensorData`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html) ([`yams.core.motorcontrollers.simulation.SensorData`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html)) represents a single typed field inside a [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html). You interact with [`SensorData`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html) directly when constructing sensors without [`SensorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html), or when calling `addSimTrigger` on an individual field.
 
 ### Constructors
 
@@ -72,20 +72,20 @@ SensorData(String name, Supplier<HALValue> supplier, HALValue defaultValue, HALV
 | `getAsInt()`     | `int`          |                                                                             |
 | `getAsBoolean()` | `boolean`      |                                                                             |
 | `getAsLong()`    | `long`         |                                                                             |
-| `getValue()`     | `HALValue`     | Raw value applying full priority logic.                                     |
-| `getDefault()`   | `HALValue`     | The default value set at construction.                                      |
-| `getName()`      | `String`       | Field name.                                                                 |
-| `getType()`      | `HALValueType` | `SensorData.HALValueType`: `kBoolean`, `kDouble`, `kEnum`, `kInt`, `kLong`. |
+| [`getValue()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#getValue%28%29)     | `HALValue`     | Raw value applying full priority logic.                                     |
+| [`getDefault()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#getDefault%28%29)   | `HALValue`     | The default value set at construction.                                      |
+| [`getName()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/SmartMechanism.html#getName%28%29)      | `String`       | Field name.                                                                 |
+| `getType()`      | [`HALValueType`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.HALValueType.html) | `SensorData.HALValueType`: `kBoolean`, `kDouble`, `kEnum`, `kInt`, `kLong`. |
 
 ### Setters (simulation only)
 
 | Method              | Description                            |
 | ------------------- | -------------------------------------- |
-| `set(double val)`   | Directly writes to the Glass SimValue. |
-| `set(int val)`      |                                        |
-| `set(boolean val)`  |                                        |
-| `set(long val)`     |                                        |
-| `set(HALValue val)` | Raw HAL write.                         |
+| [`set(double val)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/CommandMechanism.html#set%28double%29)   | Directly writes to the Glass SimValue. |
+| [`set(int val)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/CommandMechanism.html#set%28double%29)      |                                        |
+| [`set(boolean val)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/CommandMechanism.html#set%28double%29)  |                                        |
+| [`set(long val)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/CommandMechanism.html#set%28double%29)     |                                        |
+| [`set(HALValue val)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/CommandMechanism.html#set%28double%29) | Raw HAL write.                         |
 
 ### Trigger injection
 
@@ -99,14 +99,14 @@ Registers a conditional override on this field directly. Triggers are evaluated 
 
 | Method                                         | Description                                 |
 | ---------------------------------------------- | ------------------------------------------- |
-| `SensorData.convert(double value)`             | Wraps a primitive in a `HALValue`.          |
-| `SensorData.convert(int value)`                |                                             |
-| `SensorData.convert(boolean value)`            |                                             |
-| `SensorData.convert(long value)`               |                                             |
-| `SensorData.convert(DoubleSupplier supplier)`  | Wraps a supplier in a `Supplier<HALValue>`. |
-| `SensorData.convert(IntSupplier supplier)`     |                                             |
-| `SensorData.convert(BooleanSupplier supplier)` |                                             |
-| `SensorData.convert(LongSupplier supplier)`    |                                             |
+| [`SensorData.convert(double value)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29)             | Wraps a primitive in a `HALValue`.          |
+| [`SensorData.convert(int value)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29)                |                                             |
+| [`SensorData.convert(boolean value)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29)            |                                             |
+| [`SensorData.convert(long value)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29)               |                                             |
+| [`SensorData.convert(DoubleSupplier supplier)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29)  | Wraps a supplier in a `Supplier<HALValue>`. |
+| [`SensorData.convert(IntSupplier supplier)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29)     |                                             |
+| [`SensorData.convert(BooleanSupplier supplier)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29) |                                             |
+| [`SensorData.convert(LongSupplier supplier)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29)    |                                             |
 
 ## Example
 

@@ -7,14 +7,14 @@ icon: cube
 
 # How do I show my mechanisms on a 3D robot model?
 
-AdvantageScope can show your robot's CAD model on the 3D field, with each mechanism moving as the real one does: the arm swinging, the elevator rising and the turret turning. Each moving part is a separate model, called a component, and your robot code publishes a `Pose3d` for each one. Every YAMS mechanism gives you that pose with `getPose3d()`.
+AdvantageScope can show your robot's CAD model on the 3D field, with each mechanism moving as the real one does: the arm swinging, the elevator rising and the turret turning. Each moving part is a separate model, called a component, and your robot code publishes a `Pose3d` for each one. Every YAMS mechanism gives you that pose with [`getPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#visualization-and-simulation).
 
 {% hint style="info" %}
-`getPose3d()` is in YAMS releases after v2026.10.15. It replaces `getRelativeMechanismPosition()`.
+[`getPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#visualization-and-simulation) is in YAMS releases after v2026.10.15. It replaces `getRelativeMechanismPosition()`.
 {% endhint %}
 
 {% hint style="success" %}
-Only want to see your mechanisms in 3D in simulation, without a CAD model? In simulation, every YAMS mechanism publishes a `Mechanism2d` under `Mechanisms/<name>/mechanism`, and AdvantageScope can [show a `Mechanism2d` on the 3D field](https://docs.advantagescope.org/tab-reference/3d-field#2d-mechanisms) with no setup. `getPose3d()` also works on the real robot.
+Only want to see your mechanisms in 3D in simulation, without a CAD model? In simulation, every YAMS mechanism publishes a `Mechanism2d` under `Mechanisms/<name>/mechanism`, and AdvantageScope can [show a `Mechanism2d` on the 3D field](https://docs.advantagescope.org/tab-reference/3d-field#2d-mechanisms) with no setup. [`getPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#visualization-and-simulation) also works on the real robot.
 {% endhint %}
 
 AdvantageScope's video walks through setting up a custom robot model and its components:
@@ -29,20 +29,20 @@ Configuring Custom Robot Models for AdvantageScope
 {% step %}
 ### Tell YAMS where each mechanism is
 
-Give each mechanism a `MechanismPositionConfig`: where it is mounted on the robot, and the plane it moves in. Positions are in meters from the robot's origin, which AdvantageScope puts at the center of the robot, **on the floor**: +X forward, +Y left and +Z up.
+Give each mechanism a [`MechanismPositionConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config): where it is mounted on the robot, and the plane it moves in. Positions are in meters from the robot's origin, which AdvantageScope puts at the center of the robot, **on the floor**: +X forward, +Y left and +Z up.
 
 | Mechanism          | Where it is mounted         | Its pose                                                                                                                                                                                                                        |
 | ------------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Arm`, `Pivot`     | The axis it turns about     | The axis, turned to its angle                                                                                                                                                                                                   |
-| `Elevator`         | The carriage at zero height | The carriage, moved by its height along the elevator's angle. For each stage of a multi-stage elevator, see [How do I show an elevator's stages on a 3D robot model?](how-do-i-show-an-elevators-stages-on-a-3d-robot-model.md) |
-| `FlyWheel`         | Its axle                    | The axle, turned by the wheel's position                                                                                                                                                                                        |
-| `DoubleJointedArm` | The lower arm's axis        | `getPose3d()` for the lower arm, `getUpperPose3d()` for the upper arm at the elbow                                                                                                                                              |
+| [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot)     | The axis it turns about     | The axis, turned to its angle                                                                                                                                                                                                   |
+| [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator)         | The carriage at zero height | The carriage, moved by its height along the elevator's angle. For each stage of a multi-stage elevator, see [How do I show an elevator's stages on a 3D robot model?](how-do-i-show-an-elevators-stages-on-a-3d-robot-model.md) |
+| [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel)         | Its axle                    | The axle, turned by the wheel's position                                                                                                                                                                                        |
+| [`DoubleJointedArm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/double-jointed-arm) | The lower arm's axis        | [`getPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#visualization-and-simulation) for the lower arm, [`getUpperPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/double-jointed-arm#visualization-and-simulation) for the upper arm at the elbow                                                                                                                                              |
 
-A part turns in its movement plane: **XZ** by default (it points forward at 0° and a positive angle turns it up, like an arm over the front), **YZ** for an arm over the side (it points left at 0°), or **XY** for a turret (it points forward at 0° and a positive angle turns it left). A `Pivot` is in the XY plane unless you give it a `MechanismPositionConfig`.
+A part turns in its movement plane: **XZ** by default (it points forward at 0° and a positive angle turns it up, like an arm over the front), **YZ** for an arm over the side (it points left at 0°), or **XY** for a turret (it points forward at 0° and a positive angle turns it left). A [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) is in the XY plane unless you give it a [`MechanismPositionConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config).
 
 {% tabs %}
 {% tab title="Java" %}
-One YAMS mechanism per subsystem, so these are fragments of three subsystems. Each one exposes its mechanism's pose with a `getPose3d()` method.
+One YAMS mechanism per subsystem, so these are fragments of three subsystems. Each one exposes its mechanism's pose with a [`getPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#visualization-and-simulation) method.
 
 {% code title="ElevatorSubsystem.java (fragment)" %}
 ```java
@@ -133,7 +133,7 @@ m_turretConfig.WithMechanismPositionConfig(
 {% endtab %}
 {% endtabs %}
 
-`withRelativePosition(Transform3d)` turns the mechanism where it is mounted, such as an arm on the side of the robot facing left. With `withParent(...)`, the relative position is from the parent's pose, such as the elevator's carriage, rather than from the robot.
+[`withRelativePosition(Transform3d)`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods) turns the mechanism where it is mounted, such as an arm on the side of the robot facing left. With [`withParent(...)`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods), the relative position is from the parent's pose, such as the elevator's carriage, rather than from the robot.
 
 **Check it:** the code builds.
 {% endstep %}
@@ -240,8 +240,8 @@ Start the simulation, open AdvantageScope's 3D Field tab with your robot model, 
 * **A part is drawn 90° off.** An arm's pose is turned by its angle from 0° pointing forward, so an arm that reads 0° straight down is drawn 90° off. Set the arm's angle so 0° is level, as YAMS's [arm feedforward expects](../../understanding/arms/README.md), rather than turning the model to make up for it.
 * **The robot or the parts float or sink.** AdvantageScope's robot origin is on the floor. Measure each mechanism's relative position from the floor, not the bellypan, and line the robot model up with the floor as in [Line each part up with its pose](./#line-each-part-up-with-its-pose).
 * **A part moves with another mechanism's pose.** The poses are in a different order from the components: AdvantageScope gives the first pose to `model_0.glb`, the second to `model_1.glb`, and so on.
-* **A turret swings up instead of turning.** A new `MechanismPositionConfig` is in the XZ plane, so set `withMovementPlane(Plane.XY)` on the one you give a turret.
-* **A part on another mechanism does not move with it.** It needs `withParent(...)`, such as an arm on an elevator's carriage. Without it, its relative position is from the robot, and it stays put as the carriage rises.
+* **A turret swings up instead of turning.** A new [`MechanismPositionConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config) is in the XZ plane, so set [`withMovementPlane(Plane.XY)`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods) on the one you give a turret.
+* **A part on another mechanism does not move with it.** It needs [`withParent(...)`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods), such as an arm on an elevator's carriage. Without it, its relative position is from the robot, and it stays put as the carriage rises.
 * **Every part is off by the same amount all the time.** It was exported away from its starting position. Export every part where it is at the robot's starting position.
 
 ## Read more

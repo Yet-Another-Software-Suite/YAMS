@@ -4,13 +4,13 @@ icon: rotate
 
 # Turrets/Wrists
 
-Turrets and wrists are both a `Pivot` in YAMS: a mechanism that turns to an angle. A `Pivot` is different from an `Arm` because it does not account for gravity.
+Turrets and wrists are both a [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) in YAMS: a mechanism that turns to an angle. A [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) is different from an [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) because it does not account for gravity.
 
 ## How a pivot works
 
 <figure><img src="../../.gitbook/assets/mech-pivot-vs-arm.png" alt="Two panels. An Arm accounts for gravity: it swings up and down, needs kG to hold and uses ArmFeedforward. A Pivot does not account for gravity: it is for a vertical axis or a balanced wrist, has no kG and uses SimpleMotorFeedforward."><figcaption><p>An Arm accounts for gravity. A Pivot does not.</p></figcaption></figure>
 
-A pivot is controlled exactly like an arm, with one difference: a `Pivot` does not account for gravity. It has no `kG`, its simulation applies no gravity, and it uses [`SimpleMotorFeedforward`](../../reference/editor/config/feedforward.md#withfeedforward) where an arm uses `ArmFeedforward`.
+A pivot is controlled exactly like an arm, with one difference: a [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) does not account for gravity. It has no `kG`, its simulation applies no gravity, and it uses [`SimpleMotorFeedforward`](../../reference/editor/config/feedforward.md#withfeedforward) where an arm uses `ArmFeedforward`.
 
 That is the right model for a turret, which turns about a vertical axis, and for a wrist that is balanced about its shaft: neither needs voltage just to stay where it is. It also makes a pivot simpler to tune.
 
@@ -106,7 +106,7 @@ public class TurretMechanism implements Mechanism
 
 The options in `motorConfig` are explained in [SmartMotorControllerConfig](../../reference/editor/config/), and the options in `config` in [PivotConfig](../../reference/mechanism-configs/pivot-config.md).
 
-In the rest of your code, `turret` is the `TurretSubsystem` (or `TurretMechanism`), and `pivot` is the YAMS `Pivot` inside it.
+In the rest of your code, `turret` is the `TurretSubsystem` (or `TurretMechanism`), and `pivot` is the YAMS [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) inside it.
 
 {% hint style="info" %}
 The gains (`kP` of 4, `kS` of 0.1, `kV` of 0.5) and the profile are placeholders. In simulation the turret should turn to its target and stop there, perhaps with some overshoot. On your robot they will be wrong: tune them with [Configure and tune a pivot](configure-and-tune.md).
@@ -114,9 +114,9 @@ The gains (`kP` of 4, `kS` of 0.1, `kV` of 0.5) and the profile are placeholders
 
 ## Controlling a pivot
 
-A pivot takes `Angle` targets: [`pivot.setAngle(Degrees.of(90))`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Pivot.html#setAngle%28org.wpilib.units.measure.Angle%29) goes to 90° and holds it, [`pivot.runTo(Degrees.of(90), Degrees.of(1))`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Pivot.html#runTo%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) ends when it gets there, and [`pivot.getAngle()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#getAngle%28%29) reads where it is. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
+A pivot takes `Angle` targets: [`pivot.setAngle(Degrees.of(90))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#command-factories) goes to 90° and holds it, [`pivot.runTo(Degrees.of(90), Degrees.of(1))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#command-factories) ends when it gets there, and [`pivot.getAngle()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#state-queries) reads where it is. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
 
-To track a moving target, give [`setAngle`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Pivot.html#setAngle%28org.wpilib.units.measure.Angle%29) (or [`run`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Pivot.html#run%28org.wpilib.units.measure.Angle%29)) a `Supplier<Angle>`: it follows the supplier every loop and never ends. [`runTo`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Pivot.html#runTo%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) with a supplier also follows it, but ends as soon as the turret catches up, so it is not for tracking.
+To track a moving target, give [`setAngle`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#command-factories) (or [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#command-factories) a `Supplier<Angle>`: it follows the supplier every loop and never ends. [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#command-factories) with a supplier also follows it, but ends as soon as the turret catches up, so it is not for tracking.
 
 ## Moment of inertia
 
@@ -124,9 +124,9 @@ How heavy the pivot is to turn is set on the motor config with [`withMomentOfIne
 
 ## PivotConfig options
 
-Every `PivotConfig` option is on the [PivotConfig](../../reference/mechanism-configs/pivot-config.md) page under this one, with a graphic and an example for each. Options shared by every mechanism are in [Shared options](../../reference/mechanism-configs/shared-options.md).
+Every [`PivotConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/pivot-config) option is on the [PivotConfig](../../reference/mechanism-configs/pivot-config.md) page under this one, with a graphic and an example for each. Options shared by every mechanism are in [Shared options](../../reference/mechanism-configs/shared-options.md).
 
-A `Pivot` needs its hard limits and a starting position before it can be created in simulation: see [what simulation needs](../../reference/mechanism-configs/#what-simulation-needs).
+A [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) needs its hard limits and a starting position before it can be created in simulation: see [what simulation needs](../../reference/mechanism-configs/#what-simulation-needs).
 
 ## More on the pivot
 

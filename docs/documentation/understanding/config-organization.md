@@ -107,7 +107,7 @@ public final class Constants {
 ```
 
 {% hint style="warning" %}
-**Give arms and elevators a starting position.** The starting position lives on the `SmartMotorControllerConfig`, so it belongs in the constant too. Without `withStartingPosition(...)`, creating an `Arm` in simulation throws `Arm starting angle is empty`, and an `Elevator` throws `Starting height is not configured!`. It must also sit inside the mechanism's hard limits.
+**Give arms and elevators a starting position.** The starting position lives on the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config), so it belongs in the constant too. Without [`withStartingPosition(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model), creating an [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) in simulation throws `Arm starting angle is empty`, and an [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) throws `Starting height is not configured!`. It must also sit inside the mechanism's hard limits.
 {% endhint %}
 
 Then in your subsystems, use `.withSubsystem()` to bind the config:
@@ -316,7 +316,7 @@ public class ArmSubsystem extends SubsystemBase {
 .withFeedforward(new ArmFeedforward(0.12, 0.45, 0.5, 0.01))
 ```
 
-If the config also has `withSimClosedLoopController(...)` or `withSimFeedforward(...)`, values found in simulation belong in those lines, because the simulation uses them.
+If the config also has [`withSimClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) or [`withSimFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides), values found in simulation belong in those lines, because the simulation uses them.
 
 ## Organizing multiple config files
 
@@ -337,7 +337,7 @@ first/robot/
 ```
 
 {% hint style="info" %}
-**Important**: When using this pattern, you **must** call `.withSubsystem()` (`.withMechanism()` in Commands v3) before passing the `SmartMotorControllerConfig` to a `SmartMotorController`. It can only be called once per config and throws a `SmartMotorControllerConfigurationException` if a subsystem is already set, so call `.clone()` on the shared constant first and bind the copy. Never pass the same config instance to more than one `SmartMotorController`. `clone()` copies the settings but shares the gain objects (the PID controllers and feedforwards) with the original, so do not clone one constant for two motors that run their own closed loop. Give each mechanism its own constant. Pass the `SmartMotorController` directly as the second argument to the mechanism constructor (e.g., `new Arm(armConfig, smc)`).
+**Important**: When using this pattern, you **must** call `.withSubsystem()` (`.withMechanism()` in Commands v3) before passing the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) to a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller). It can only be called once per config and throws a `SmartMotorControllerConfigurationException` if a subsystem is already set, so call `.clone()` on the shared constant first and bind the copy. Never pass the same config instance to more than one [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller). [`clone()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#utility) copies the settings but shares the gain objects (the PID controllers and feedforwards) with the original, so do not clone one constant for two motors that run their own closed loop. Give each mechanism its own constant. Pass the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) directly as the second argument to the mechanism constructor (e.g., `new Arm(armConfig, smc)`).
 {% endhint %}
 
 ## When not to use this pattern

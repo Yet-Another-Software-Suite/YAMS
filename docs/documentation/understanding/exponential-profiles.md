@@ -95,7 +95,7 @@ This shows that as velocity (ω) increases, the available acceleration (α) decr
 
 ## Exponential profiles in YAMS
 
-YAMS provides `ExponentialProfilePIDController` (`yams.core.math.ExponentialProfilePIDController`), which combines an exponential motion profile with a PID controller and has factory methods for the profile's constraints. In a `SmartMotorControllerConfig` you set the PID gains with `withClosedLoopController(kP, kI, kD)` and the profile with `withExponentialProfile(constraints)`, instead of a trapezoidal profile (`withTrapezoidalProfile`) or no profile at all.
+YAMS provides [`ExponentialProfilePIDController`](https://yams.yassrobotics.com/api-reference/java-reference/math/exponential-profile-pid-controller) (`yams.core.math.ExponentialProfilePIDController`), which combines an exponential motion profile with a PID controller and has factory methods for the profile's constraints. In a [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) you set the PID gains with [`withClosedLoopController(kP, kI, kD)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and the profile with [`withExponentialProfile(constraints)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), instead of a trapezoidal profile ([`withTrapezoidalProfile`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)) or no profile at all.
 
 Exponential profiles in YAMS follow the same idea as CTRE's Motion Magic Expo, on every supported motor controller. CTRE's documentation is a good companion to this page:
 
@@ -114,7 +114,7 @@ The second row is the same relationship [CTRE's Motion Magic Expo documentation]
 
 From there you adjust kV and kA directly, either [live](exponential-profiles.md#refining-the-profile-live) or by passing your own with `ExponentialProfile.Constraints.fromCharacteristics(maxVoltage, kV, kA)`.
 
-`SmartMotorControllerConfig` takes all of these directly:
+[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) takes all of these directly:
 
 ```java
 .withExponentialProfile(Volts.of(10), DCMotor.getKrakenX60(1), KilogramSquareMeters.of(0.5))  // arm or flywheel; also sets the moment of inertia
@@ -124,7 +124,7 @@ From there you adjust kV and kA directly, either [live](exponential-profiles.md#
 
 ### Creating constraints
 
-YAMS provides factory methods to create exponential profile constraints for common mechanism types. These are fragments: `gearing` is your `MechanismGearing`, the same one you give `withGearing`.
+YAMS provides factory methods to create exponential profile constraints for common mechanism types. These are fragments: `gearing` is your [`MechanismGearing`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/mechanism-gearing), the same one you give [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).
 
 #### For elevators
 
@@ -309,7 +309,7 @@ Find the moment the velocity reached 63% of the steady speed, and how long after
 {% endstepper %}
 
 {% hint style="info" %}
-**Gravity gets in the way of this test.** On an elevator, subtract kG as well: `kV = (voltage - kS - kG) / steady speed`. On an arm the pull of gravity changes with the angle, so the speed never settles: start from `createArmConstraints(...)` and refine it live instead.
+**Gravity gets in the way of this test.** On an elevator, subtract kG as well: `kV = (voltage - kS - kG) / steady speed`. On an arm the pull of gravity changes with the angle, so the speed never settles: start from [`createArmConstraints(...)`](https://yams.yassrobotics.com/api-reference/java-reference/math/exponential-profile-pid-controller#constraints-factory-methods) and refine it live instead.
 {% endhint %}
 
 ### Refining the profile live

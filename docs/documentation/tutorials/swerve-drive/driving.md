@@ -5,14 +5,14 @@ icon: gamepad
 
 # Step 3: Driving
 
-`SwerveDrive` takes a chassis speed (forward, sideways and rotation) and sets all four modules for you.
+[`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) takes a chassis speed (forward, sideways and rotation) and sets all four modules for you.
 
 Four things are added in this step:
 
 * **A drive command**, `driveFieldRelative`, that gives the drive field relative chassis speeds every loop.
-* **A `SwerveInputStream`**, which turns the raw stick values into field relative chassis speeds, with the deadband and the cubing already applied.
-* **`driveToPose(pose)`**, which uses the two PID controllers from step 2 to drive to a pose on the field.
-* **`zeroGyro()`**, a button that makes the way the robot faces now its "forward".
+* **A [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream)**, which turns the raw stick values into field relative chassis speeds, with the deadband and the cubing already applied.
+* **[`driveToPose(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands)**, which uses the two PID controllers from step 2 to drive to a pose on the field.
+* **[`zeroGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro)**, a button that makes the way the robot faces now its "forward".
 
 {% hint style="success" %}
 **In a hurry?** Jump to [the complete file](driving.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
@@ -22,9 +22,9 @@ Four things are added in this step:
 {% step %}
 ### Read the sticks, and drive with them
 
-A `SwerveInputStream` turns the raw stick values into field relative chassis speeds, with the deadband and the cubing already applied. A drive command gives those speeds to the drive every loop.
+A [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) turns the raw stick values into field relative chassis speeds, with the deadband and the cubing already applied. A drive command gives those speeds to the drive every loop.
 
-The command is called `driveFieldRelative`, not `drive`, on purpose: `SwerveDrive` has its own `drive(...)` command, and that one takes **robot** relative speeds.
+The command is called `driveFieldRelative`, not [`drive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands), on purpose: [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) has its own [`drive(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands) command, and that one takes **robot** relative speeds.
 
 <figure><img src="../../.gitbook/assets/swerve-input-stream-sticks.gif" alt="Animation of two controller sticks, the ChassisVelocities they produce, and a robot on a field. Left stick forward gives positive vx and the robot moves away from the driver station. Left stick left gives positive vy and the robot moves left. A diagonal push gives both. Right stick left gives a positive omega and the robot turns counter-clockwise"><figcaption><p>How each stick movement becomes a field relative velocity.</p></figcaption></figure>
 
@@ -145,14 +145,14 @@ The gyro starts at 0 when the code starts, and step 2 set the starting pose to 0
 * **Press the zero gyro button** (bound in part 3) with the robot facing away from you, whenever forward on the stick stops matching forward on the field. That happens after the robot is turned on facing another way, or after the gyro drifts.
 
 {% hint style="info" %}
-This tutorial leaves out `withAllianceRelativeControl()`. It flips the sticks 180 degrees on the red alliance, which is only right when the robot's pose is a real field pose: on red, a robot facing away from its driver station has a heading of 180 degrees, not 0. Add it once your autonomous routine or vision sets the real pose. See [Alliance-relative control](../../reference/swerve-input-stream/#alliance-relative-control).
+This tutorial leaves out [`withAllianceRelativeControl()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#field-orientation). It flips the sticks 180 degrees on the red alliance, which is only right when the robot's pose is a real field pose: on red, a robot facing away from its driver station has a heading of 180 degrees, not 0. Add it once your autonomous routine or vision sets the real pose. See [Alliance-relative control](../../reference/swerve-input-stream/#alliance-relative-control).
 {% endhint %}
 {% endstep %}
 
 {% step %}
 ### Drive to a pose, lock the wheels and zero the gyro
 
-`driveToPose(pose)` uses the two PID controllers from step 2 to drive to a pose on the field. `lock()` turns every module toward the robot center, the X pattern, and holds it there. `zeroGyro()` makes the way the robot faces now the new 0 degrees, so forward on the stick drives the way the robot faced when you pressed it.
+[`driveToPose(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands) uses the two PID controllers from step 2 to drive to a pose on the field. `lock()` turns every module toward the robot center, the X pattern, and holds it there. [`zeroGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) makes the way the robot faces now the new 0 degrees, so forward on the stick drives the way the robot faced when you pressed it.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -618,7 +618,7 @@ The highlighted lines are new in this step.
 
 Add the commands and the input stream to `SwerveMechanism.java`, then set the default command and bind the left bumper and the zero gyro button in `ExampleTeleop.java`. Setting the drive's default command in the teleop op mode means an autonomous op mode never reads the sticks.
 
-`SwerveInputStream` comes from `yams.commands3.swerve`.
+[`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) comes from `yams.commands3.swerve`.
 
 <pre class="language-java" data-title="mechanisms/SwerveMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
@@ -856,7 +856,7 @@ public class ExampleTeleop implements OpMode {
 {% tab title="C++" %}
 The highlighted lines are new in this step.
 
-In C++ the subsystem owns the `SwerveInputStream`, because the drive command reads it every loop. `DriveWithSticks` builds the stream from three functions that read the controller and returns the command that drives with it.
+In C++ the subsystem owns the [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream), because the drive command reads it every loop. `DriveWithSticks` builds the stream from three functions that read the controller and returns the command that drives with it.
 
 <pre class="language-cpp" data-title="include/subsystems/SwerveSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
@@ -1190,18 +1190,18 @@ wpi::cmd::CommandPtr RobotContainer::GetAutonomousCommand() {
 These methods use `ChassisVelocities`, which is WPILib 2027's name for `ChassisSpeeds`.
 
 {% hint style="info" %}
-In simulation, `drive.getSimPose()` returns a ground truth `Pose2d`, separate from `getPose()`'s fused odometry estimate. It is a convenient "known truth" for a simulated vision subsystem to generate target detections from. It only advances during `simIterate()` and stays at the starting pose on a real robot.
+In simulation, [`drive.getSimPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose) returns a ground truth `Pose2d`, separate from [`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)'s fused odometry estimate. It is a convenient "known truth" for a simulated vision subsystem to generate target detections from. It only advances during [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#lifecycle) and stays at the starting pose on a real robot.
 {% endhint %}
 
 {% hint style="success" %}
-**Tuning the `driveToPose()` gains live**: when both the translation and the rotation controller are configured, YAMS publishes a tuning command and a tunable target pose. See [auto-align](../../understanding/swerve-drive/auto-align-and-paths.md#auto-align) for how to use it.
+**Tuning the [`driveToPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands) gains live**: when both the translation and the rotation controller are configured, YAMS publishes a tuning command and a tunable target pose. See [auto-align](../../understanding/swerve-drive/auto-align-and-paths.md#auto-align) for how to use it.
 {% endhint %}
 
 ## Simulate it
 
 1. Run **WPILib: Simulate Robot Code** from the command palette (<kbd>Ctrl+Shift+P</kbd>). If you are asked which extensions to run, tick **Sim GUI**.
 2. Connect a controller, then in the Sim GUI drag it from **System Joysticks** to **Joystick\[0]**. The code reads port 0. Commands v3: drag it to **Joystick\[1]**, because the Command v3 template's controller is on port 1 (`DriverConstants.DRIVER_CONTROLLER_PORT`).
-3. Show the field. In AdvantageScope (**File > Connect to Simulator**), drag `NT:/Mechanisms/swerve/pose` onto a **2D Field** tab. On an Elastic dashboard, add `NT:/Mechanisms/swerve/field` instead: it is the `Field2d` from `drive.getField2d()`.
+3. Show the field. In AdvantageScope (**File > Connect to Simulator**), drag `NT:/Mechanisms/swerve/pose` onto a **2D Field** tab. On an Elastic dashboard, add `NT:/Mechanisms/swerve/field` instead: it is the `Field2d` from [`drive.getField2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose).
 4. Press **Teleoperated** in the Sim GUI's **Robot State**. In Commands v3, pick the `ExampleTeleop` op mode first.
 
 **What you should see:** left stick forward drives the robot away from the blue alliance wall at up to 1 m/s. Left stick left drives it toward the left of the field as seen from the blue driver station, and right stick left turns it counter-clockwise. Hold the left bumper and it drives to (3, 3), facing 30 degrees.

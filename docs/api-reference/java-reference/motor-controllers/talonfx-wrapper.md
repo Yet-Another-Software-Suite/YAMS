@@ -1,10 +1,10 @@
 # TalonFXWrapper / TalonFXSWrapper
 
 **Package:** `yams.core.motorcontrollers.remote`\
-**Extends:** `SmartMotorController`\
+**Extends:** [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)\
 **Javadoc:** [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html), [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html)
 
-`SmartMotorController` implementations for CTRE TalonFX and TalonFXS controllers. `TalonFXWrapper` targets the TalonFX (Falcon 500, Kraken X60). `TalonFXSWrapper` targets the TalonFXS.
+[`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) implementations for CTRE TalonFX and TalonFXS controllers. [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html) targets the TalonFX (Falcon 500, Kraken X60). [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) targets the TalonFXS.
 
 ## Constructors
 
@@ -17,15 +17,15 @@ TalonFXSWrapper(TalonFXS talonFXS, DCMotor motor, SmartMotorControllerConfig<?> 
 
 | Hardware                      | Class             | `DCMotor` Model                                    |
 | ----------------------------- | ----------------- | -------------------------------------------------- |
-| TalonFX (Kraken X60)          | `TalonFXWrapper`  | `DCMotor.getKrakenX60(1)`                          |
-| TalonFX (Falcon 500)          | `TalonFXWrapper`  | `DCMotor.getFalcon500(1)`                          |
-| TalonFXS (Minion)             | `TalonFXSWrapper` | `DCMotor.getMinion(1)`, driven as `Minion_JST`     |
-| TalonFXS (NEO)                | `TalonFXSWrapper` | `DCMotor.getNEO(1)`, driven as `NEO_JST`           |
-| TalonFXS (NEO 550)            | `TalonFXSWrapper` | `DCMotor.getNeo550(1)`, driven as `NEO550_JST`     |
-| TalonFXS (NEO Vortex)         | `TalonFXSWrapper` | `DCMotor.getNeoVortex(1)`, driven as `VORTEX_JST`  |
-| TalonFXS (Thrifty Pulsar 775) | `TalonFXSWrapper` | `YMotors.getThriftyPulsar(1)`, driven as `NEO_JST` |
+| TalonFX (Kraken X60)          | [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html)  | `DCMotor.getKrakenX60(1)`                          |
+| TalonFX (Falcon 500)          | [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html)  | `DCMotor.getFalcon500(1)`                          |
+| TalonFXS (Minion)             | [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) | `DCMotor.getMinion(1)`, driven as `Minion_JST`     |
+| TalonFXS (NEO)                | [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) | `DCMotor.getNEO(1)`, driven as `NEO_JST`           |
+| TalonFXS (NEO 550)            | [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) | `DCMotor.getNeo550(1)`, driven as `NEO550_JST`     |
+| TalonFXS (NEO Vortex)         | [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) | `DCMotor.getNeoVortex(1)`, driven as `VORTEX_JST`  |
+| TalonFXS (Thrifty Pulsar 775) | [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) | [`YMotors.getThriftyPulsar(1)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/YMotors.html#getThriftyPulsar%28int%29), driven as `NEO_JST` |
 
-`TalonFXSWrapper` picks the TalonFXS's motor arrangement from the `DCMotor`, and throws `IllegalArgumentException` for one it does not know. WPILib has no `DCMotor` of the Thrifty Pulsar, so YAMS has one in `yams.core.motorcontrollers.YMotors`, from Thrifty's specs. It will be removed once WPILib has one. `YMotors` also has the FIRST A301's motor (see [A301Wrapper](a301-wrapper.md)).
+[`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) picks the TalonFXS's motor arrangement from the `DCMotor`, and throws `IllegalArgumentException` for one it does not know. WPILib has no `DCMotor` of the Thrifty Pulsar, so YAMS has one in [`yams.core.motorcontrollers.YMotors`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/YMotors.html), from Thrifty's specs. It will be removed once WPILib has one. [`YMotors`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/YMotors.html) also has the FIRST A301's motor (see [A301Wrapper](a301-wrapper.md)).
 
 ## Example
 
@@ -47,9 +47,9 @@ SmartMotorController motor = new TalonFXWrapper(
 
 **Phoenix 6 required.** YAMS only supports Phoenix 6 (26.70 alpha for WPILib 2027) for TalonFX and TalonFXS. Phoenix 5 is not supported. Phoenix 6 devices take a `CANBus`, e.g. `new CANBus(CANPort.CAN_S0)` for a SystemCore CAN port.
 
-**CANcoder support.** Pass a `CANcoder` via `withExternalEncoder(CANcoder)`. YAMS configures the TalonFX to fuse the CANcoder as the remote feedback source. A wrapping range is optional for `CANcoder` and `CANdi`; when set with `withWrapping` or `withContinuousWrapping`, its maximum, from 0 to 1 rotation, becomes the encoder's `AbsoluteSensorDiscontinuityPoint`, and any other maximum throws `SmartMotorControllerConfigurationException`. Without one, the encoder keeps its own range. Only `withContinuousWrapping` turns on `ClosedLoopGeneral.ContinuousWrap`.
+**CANcoder support.** Pass a `CANcoder` via [`withExternalEncoder(CANcoder)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withExternalEncoder%28java.lang.Object%29). YAMS configures the TalonFX to fuse the CANcoder as the remote feedback source. A wrapping range is optional for `CANcoder` and `CANdi`; when set with `withWrapping` or `withContinuousWrapping`, its maximum, from 0 to 1 rotation, becomes the encoder's `AbsoluteSensorDiscontinuityPoint`, and any other maximum throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html). Without one, the encoder keeps its own range. Only `withContinuousWrapping` turns on `ClosedLoopGeneral.ContinuousWrap`.
 
-**CANdi support.** A `CANdi` can be passed via `withExternalEncoder(CANdi)` for both `TalonFXWrapper` and `TalonFXSWrapper`. Because a CANdi has two PWM inputs (PWM1 and PWM2), YAMS cannot determine which one your encoder is wired to automatically. You must pass a vendor config that sets the correct `FeedbackSensorSource` (TalonFX) or `ExternalFeedbackSensorSource` (TalonFXS), otherwise the CANdi will not function as an external encoder.
+**CANdi support.** A `CANdi` can be passed via [`withExternalEncoder(CANdi)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withExternalEncoder%28java.lang.Object%29) for both [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html) and [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html). Because a CANdi has two PWM inputs (PWM1 and PWM2), YAMS cannot determine which one your encoder is wired to automatically. You must pass a vendor config that sets the correct `FeedbackSensorSource` (TalonFX) or `ExternalFeedbackSensorSource` (TalonFXS), otherwise the CANdi will not function as an external encoder.
 
 **TalonFX + CANdi:**
 
@@ -100,9 +100,9 @@ Without a vendor config that explicitly sets the sensor source, YAMS has no way 
 
 **Motion Magic.** When a trapezoidal or exponential profile is configured, YAMS uses CTRE Motion Magic control requests internally (`MotionMagicVoltage`, `MotionMagicExpoVoltage`, or the appropriate current-mode variant). When an [LQR controller](../math/lqr-controller.md) is configured, the closed loop runs on the SystemCore instead and YAMS raises a `closed loop controller is running on the SystemCore` alert.
 
-**Control requests.** TalonFX uses Phoenix 6 control request objects. YAMS selects the appropriate request type (duty cycle, voltage, position, velocity, torque-current FOC) based on the configuration. Advanced users can inject a custom control request via `withVendorControlRequest(ControlRequest)` in the config.
+**Control requests.** TalonFX uses Phoenix 6 control request objects. YAMS selects the appropriate request type (duty cycle, voltage, position, velocity, torque-current FOC) based on the configuration. Advanced users can inject a custom control request via [`withVendorControlRequest(ControlRequest)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withVendorControlRequest%28java.lang.Object%29) in the config.
 
-**Configuration.** `TalonFXConfiguration` is built from `SmartMotorControllerConfig` and applied via `TalonFXConfigurator`. YAMS retries configuration on failure.
+**Configuration.** `TalonFXConfiguration` is built from [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) and applied via `TalonFXConfigurator`. YAMS retries configuration on failure.
 
 **Starting position and zero offset.** `withStartingPosition` is not applied when an external encoder is used for feedback; YAMS raises an alert and the external encoder position is used instead. `withExternalEncoderZeroOffset` is applied to the CANcoder/CANdi, not as a rotor offset; without an external encoder YAMS raises an alert.
 

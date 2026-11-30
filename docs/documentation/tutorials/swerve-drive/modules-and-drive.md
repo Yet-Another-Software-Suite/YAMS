@@ -5,7 +5,7 @@ icon: gear
 
 # Step 2: The modules and the drive
 
-Four `SwerveModule`s, a gyro and a `SwerveDriveConfig` make a `SwerveDrive`.
+Four [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module)s, a gyro and a [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) make a [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive).
 
 {% hint style="success" %}
 **In a hurry?** Jump to [the complete file](modules-and-drive.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
@@ -15,12 +15,12 @@ Four `SwerveModule`s, a gyro and a `SwerveDriveConfig` make a `SwerveDrive`.
 {% step %}
 ### Build one module
 
-One helper builds a module from its two `SparkMax`, its `CANcoder`, a name and a location. It wraps each `SparkMax` in a `SmartMotorController` using the configs from step 1, and describes the module with a `SwerveModuleConfig`:
+One helper builds a module from its two `SparkMax`, its `CANcoder`, a name and a location. It wraps each `SparkMax` in a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) using the configs from step 1, and describes the module with a [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config):
 
-* **`withAbsoluteEncoder`** gives the module the `CANcoder`'s angle, so that it knows which way it points as soon as the robot turns on.
-* **`withAbsoluteEncoderOffset`** is the `CANcoder`'s reading when the wheel points straight forward with its bevel gear to the left. Every `CANcoder` is mounted at a different angle, so every module has its own offset. It is a parameter of the helper, and it is 0 until you measure it on the real robot in [Step 5](real-robot.md#set-the-absolute-encoder-offsets). Simulation does not need it.
-* **`withLocation`** says where the module is on the robot.
-* **`withOptimization(true)`** lets the module reverse its wheel instead of turning more than 90 degrees.
+* **[`withAbsoluteEncoder`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods)** gives the module the `CANcoder`'s angle, so that it knows which way it points as soon as the robot turns on.
+* **[`withAbsoluteEncoderOffset`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods)** is the `CANcoder`'s reading when the wheel points straight forward with its bevel gear to the left. Every `CANcoder` is mounted at a different angle, so every module has its own offset. It is a parameter of the helper, and it is 0 until you measure it on the real robot in [Step 5](real-robot.md#set-the-absolute-encoder-offsets). Simulation does not need it.
+* **[`withLocation`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods)** says where the module is on the robot.
+* **[`withOptimization(true)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods)** lets the module reverse its wheel instead of turning more than 90 degrees.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -270,7 +270,7 @@ SetupModule(m_backRight, "backright", wpi::math::Translation2d{-24_in, -24_in}, 
 {% step %}
 ### Configure and create the drive
 
-`SwerveDriveConfig` takes the four modules, the gyro's attitude, where on the field the robot starts, and the two PID controllers that `driveToPose()` uses in step 3. `withTelemetry("swerve", TelemetryVerbosity.HIGH)` names the drive: everything it publishes is under `NT:/Mechanisms/swerve`, and `HIGH` also publishes the keys that [live tuning](../../how-to-tuning/live-tuning/swerve-drive.md) uses in Step 4. `swerve` is also the default name, but setting it here makes it easy to find.
+[`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) takes the four modules, the gyro's attitude, where on the field the robot starts, and the two PID controllers that [`driveToPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands) uses in step 3. [`withTelemetry("swerve", TelemetryVerbosity.HIGH)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) names the drive: everything it publishes is under `NT:/Mechanisms/swerve`, and `HIGH` also publishes the keys that [live tuning](../../how-to-tuning/live-tuning/swerve-drive.md) uses in Step 4. `swerve` is also the default name, but setting it here makes it easy to find.
 
 The starting pose of `0` degrees means the robot thinks it faces away from the blue driver station when the code starts. For now, always turn the robot on facing away from you: [Step 3](driving.md#what-forward-means) explains why.
 
@@ -345,13 +345,13 @@ Want the details? [SwerveDriveConfig](../../reference/mechanism-configs/swerve-d
 {% step %}
 ### Update it every loop
 
-`updateTelemetry()` must run every loop: it updates the pose estimate as well as the telemetry. `simIterate()` runs the physics simulation. In simulation the drive takes its heading from the simulated robot, not from the `Pigeon2`, so the line after it is optional: it copies the simulated heading into the `Pigeon2`, for any other code that reads the `Pigeon2` directly.
+[`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#lifecycle) must run every loop: it updates the pose estimate as well as the telemetry. [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#lifecycle) runs the physics simulation. In simulation the drive takes its heading from the simulated robot, not from the `Pigeon2`, so the line after it is optional: it copies the simulated heading into the `Pigeon2`, for any other code that reads the `Pigeon2` directly.
 
 In Commands v2 and C++ the scheduler calls a subsystem's periodic methods for you, so there is nothing more to do.
 
 In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it. `Robot.java` has the two functions you need:
 
-* **`robotPeriodic()`** runs every loop, on the robot and in simulation. Call the mechanism's `periodic()` here, before `scheduler.run()`, so that the commands see fresh values.
+* **`robotPeriodic()`** runs every loop, on the robot and in simulation. Call the mechanism's `periodic()` here, before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), so that the commands see fresh values.
 * **`simulationInit()`** runs once, when the simulation starts. The template does not have it yet, so add it, and start the mechanism's `simulationPeriodic()` here with `startSimulation(...)`, which runs it in its own `Notifier` every loop, in simulation only. That keeps the simulation from adding to the robot loop's time, as [Where the tutorials put things](../project-setup/#where-the-tutorials-put-things) explains.
 
 Every mechanism you add to the robot gets one line in each of the two.
@@ -835,7 +835,7 @@ public class Robot extends OpModeRobot {
 {% tab title="C++" %}
 The highlighted lines are new in this step.
 
-In C++ everything a module is made of has to outlive the module, so a small `Module` struct holds the two `SparkMax`, the `CANcoder`, the two configs, the two `SmartMotorController`s and the `SwerveModule` itself. `SetupModule` fills one in. The `SwerveDrive` is a template on the number of modules: `SwerveDrive<4>`.
+In C++ everything a module is made of has to outlive the module, so a small `Module` struct holds the two `SparkMax`, the `CANcoder`, the two configs, the two [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s and the [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) itself. `SetupModule` fills one in. The [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) is a template on the number of modules: `SwerveDrive<4>`.
 
 <pre class="language-cpp" data-title="include/subsystems/SwerveSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
@@ -1026,11 +1026,11 @@ SwerveSubsystem::SwerveSubsystem() {
 {% endtabs %}
 
 {% hint style="info" %}
-If your gyro is mounted so that the robot turning shows up as its roll or pitch instead of its yaw, add `.withGyroHeadingAxis(GyroAxis.ROLL)` or `.withGyroHeadingAxis(GyroAxis.PITCH)` to the `SwerveDriveConfig`. The default is `GyroAxis.YAW`. See [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md).
+If your gyro is mounted so that the robot turning shows up as its roll or pitch instead of its yaw, add `.withGyroHeadingAxis(GyroAxis.ROLL)` or `.withGyroHeadingAxis(GyroAxis.PITCH)` to the [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config). The default is `GyroAxis.YAW`. See [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md).
 {% endhint %}
 
 {% hint style="info" %}
-`SwerveDrive` builds and publishes its own `Field2d` and updates it in `updateTelemetry()`, so do not create another one. Call `drive.getField2d()` when vision or autonomous code needs to plot extra objects onto the same widget.
+[`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) builds and publishes its own `Field2d` and updates it in [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#lifecycle), so do not create another one. Call [`drive.getField2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose) when vision or autonomous code needs to plot extra objects onto the same widget.
 {% endhint %}
 
 ## Check it
@@ -1039,15 +1039,15 @@ Nothing drives yet, but the drive already runs in simulation.
 
 1. Run **WPILib: Simulate Robot Code** from the command palette (<kbd>Ctrl+Shift+P</kbd>). If you are asked which extensions to run, tick **Sim GUI**.
 2. Open AdvantageScope and choose **File > Connect to Simulator**.
-3. Open a **2D Field** tab and drag `NT:/Mechanisms/swerve/pose` onto it. That is the same pose `drive.getField2d()` shows, which is published at `NT:/Mechanisms/swerve/field` for a dashboard such as Elastic.
+3. Open a **2D Field** tab and drag `NT:/Mechanisms/swerve/pose` onto it. That is the same pose [`drive.getField2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose) shows, which is published at `NT:/Mechanisms/swerve/field` for a dashboard such as Elastic.
 4. Open a **Swerve** tab and drag `NT:/Mechanisms/swerve/states/current` onto it.
 
 **What you should see:** the robot sits at (0, 0) in the corner of the field, facing away from the blue alliance wall, and the Swerve tab shows four modules with no speed.
 
 **If not:**
 
-* **Nothing is under `NT:/Mechanisms/swerve`.** `updateTelemetry()` is not running. Commands v2 and C++: check `periodic()`. Commands v3: check that `Robot.robotPeriodic()` calls `drive.periodic()`.
-* **The code stops at startup with `SwerveModuleConfig must have a telemetry name!` or `must have a position!`.** A module is missing `withTelemetry(...)` or `withLocation(...)`. Copy the helper from the complete file.
+* **Nothing is under `NT:/Mechanisms/swerve`.** [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#lifecycle) is not running. Commands v2 and C++: check `periodic()`. Commands v3: check that `Robot.robotPeriodic()` calls `drive.periodic()`.
+* **The code stops at startup with `SwerveModuleConfig must have a telemetry name!` or `must have a position!`.** A module is missing [`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) or [`withLocation(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods). Copy the helper from the complete file.
 
 More fixes are on [Troubleshooting](../troubleshooting.md).
 

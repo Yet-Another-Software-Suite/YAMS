@@ -4,7 +4,7 @@ icon: arrows-up-down-left-right
 
 # SwerveDriveConfig
 
-`SwerveDriveConfig` describes the whole drive base. Anything about a single wheel is on that module's [`SwerveModuleConfig`](swerve-module-config.md). The [Swerve Drive](../../understanding/swerve-drive/) page shows a complete drive.
+[`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) describes the whole drive base. Anything about a single wheel is on that module's [`SwerveModuleConfig`](swerve-module-config.md). The [Swerve Drive](../../understanding/swerve-drive/) page shows a complete drive.
 
 <figure><img src="../../.gitbook/assets/mech-swerve-map.png" alt="A grid of six groups of SwerveDriveConfig options: the modules, the gyro, speed limits, auto-align controllers, driving corrections, and start and telemetry, each listing its methods."><figcaption><p>The option groups on a SwerveDriveConfig.</p></figcaption></figure>
 
@@ -12,7 +12,7 @@ Every option on this page is used on the real robot and in simulation unless it 
 
 ## The modules
 
-The modules are given to the constructor, or with `withModules`. The drive's kinematics are built from [each module's location](swerve-module-config.md#withlocation).
+The modules are given to the constructor, or with [`withModules`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods). The drive's kinematics are built from [each module's location](swerve-module-config.md#withlocation).
 
 ```java
 SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight);
@@ -32,11 +32,11 @@ drive.getConfig().withModuleStateOptimization(false);
 
 | Option                                        | What it does                                                                                                                                                                               |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `withRotation(Supplier<Rotation3d>)`          | Supplies the robot's rotation from the gyro, as its attitude. Its yaw is the heading.                                                                                                      |
-| `withGyro(Supplier<Rotation3d>)`              | Same as `withRotation`.                                                                                                                                                                    |
-| `withGyroInverted(boolean)`                   | Flips the heading, for a gyro that reads clockwise as positive.                                                                                                                            |
-| `withGyroHeadingAxis(GyroAxis)`               | Chooses which axis is the heading, for a gyro mounted on its side.                                                                                                                         |
-| `withGyroVelocity(Supplier<AngularVelocity>)` | Supplies the turn rate, used by [`withGyroAngularVelocityScaleFactor`](swerve-drive-config.md#withgyroangularvelocityscalefactor). Without it the turn rate is estimated from the heading. |
+| [`withRotation(Supplier<Rotation3d>)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)          | Supplies the robot's rotation from the gyro, as its attitude. Its yaw is the heading.                                                                                                      |
+| [`withGyro(Supplier<Rotation3d>)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)              | Same as [`withRotation`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods).                                                                                                                                                                    |
+| [`withGyroInverted(boolean)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)                   | Flips the heading, for a gyro that reads clockwise as positive.                                                                                                                            |
+| [`withGyroHeadingAxis(GyroAxis)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)               | Chooses which axis is the heading, for a gyro mounted on its side.                                                                                                                         |
+| [`withGyroVelocity(Supplier<AngularVelocity>)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) | Supplies the turn rate, used by [`withGyroAngularVelocityScaleFactor`](swerve-drive-config.md#withgyroangularvelocityscalefactor). Without it the turn rate is estimated from the heading. |
 
 ```java
 config.withGyro(pigeon::getRotation3d)
@@ -45,7 +45,7 @@ config.withGyro(pigeon::getRotation3d)
 
 <figure><img src="../../.gitbook/assets/gyro-axes.png" alt="A gyro drawn as a box lying flat and standing on each side, with its X, Y and Z axes"><figcaption><p>A gyro lying flat and standing on each side.</p></figcaption></figure>
 
-[How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md) covers `withGyroHeadingAxis`.
+[How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md) covers [`withGyroHeadingAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods).
 
 In simulation the heading comes from the simulated drive, not from the gyro supplier.
 
@@ -60,12 +60,12 @@ config.withMaximumModuleSpeed(MetersPerSecond.of(4.5))
 
 | Option                    | What it does                                                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `withMaximumModuleSpeed`  | The fastest a wheel can go. When a move needs more, every wheel is slowed by the same factor.                       |
-| `withMaximumChassisSpeed` | The fastest the robot should drive and turn. With both set, the slowdown also keeps the mix of driving and turning. |
+| [`withMaximumModuleSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)  | The fastest a wheel can go. When a move needs more, every wheel is slowed by the same factor.                       |
+| [`withMaximumChassisSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) | The fastest the robot should drive and turn. With both set, the slowdown also keeps the mix of driving and turning. |
 
-Without `withMaximumModuleSpeed` nothing is limited, and wheels asked to go too fast each fall short by a different amount, which bends the robot's path.
+Without [`withMaximumModuleSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) nothing is limited, and wheels asked to go too fast each fall short by a different amount, which bends the robot's path.
 
-`withMaximumChassisSpeed` is also the starting value for a [`SwerveInputStream`](../swerve-input-stream/#velocity-limits)'s maximum velocities.
+[`withMaximumChassisSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) is also the starting value for a [`SwerveInputStream`](../swerve-input-stream/#velocity-limits)'s maximum velocities.
 
 ## Auto-align controllers
 
@@ -78,7 +78,7 @@ config.withTranslationController(new PIDController(4, 0, 0))
 
 They are used by [auto-align](../../understanding/swerve-drive/auto-align-and-paths.md#auto-align) and by the heading, aim and translation-only modes of a [`SwerveInputStream`](../swerve-input-stream/swerve-input-stream-aim.md#modes-are-chosen-automatically), which throw a `SwerveDriveConfigurationException` if no rotation controller is set. Normal stick driving does not use them.
 
-`withSimTranslationController` and `withSimRotationController` give different gains for simulation only. [Tune a swerve drive](../../how-to-tuning/live-tuning/swerve-drive.md#tune-auto-align) shows how to find the values.
+[`withSimTranslationController`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and [`withSimRotationController`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) give different gains for simulation only. [Tune a swerve drive](../../how-to-tuning/live-tuning/swerve-drive.md#tune-auto-align) shows how to find the values.
 
 ## Driving corrections
 
@@ -92,7 +92,7 @@ Corrects the path of a robot that is driving and turning at the same time.
 config.withDiscretizationTime(Milliseconds.of(20)); // the robot's loop time
 ```
 
-`withSimDiscretizationTime` sets a different value for simulation.
+[`withSimDiscretizationTime`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) sets a different value for simulation.
 
 ### `withGyroAngularVelocityScaleFactor`
 
@@ -103,10 +103,10 @@ config.withGyroVelocity(() -> pigeon.getAngularVelocityZWorld().getValue())
       .withGyroAngularVelocityScaleFactor(0.1);
 ```
 
-It needs a gyro: without `withGyroVelocity(...)` it reads the gyro set with `withGyro(...)`, and throws an `IllegalStateException` if that is not set either. `withSimGyroAngularVelocityScaleFactor` sets a different value for simulation.
+It needs a gyro: without [`withGyroVelocity(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) it reads the gyro set with [`withGyro(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), and throws an `IllegalStateException` if that is not set either. [`withSimGyroAngularVelocityScaleFactor`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) sets a different value for simulation.
 
 {% hint style="info" %}
-This option has no graphic of its own: it corrects the same drift shown above for `withDiscretizationTime`.
+This option has no graphic of its own: it corrects the same drift shown above for [`withDiscretizationTime`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods).
 {% endhint %}
 
 ### `withAntiTipping`
@@ -158,5 +158,5 @@ config.withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
 ## Code reference
 
-* `SwerveDriveConfig`
-* `SwerveDrive`
+* [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config)
+* [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive)

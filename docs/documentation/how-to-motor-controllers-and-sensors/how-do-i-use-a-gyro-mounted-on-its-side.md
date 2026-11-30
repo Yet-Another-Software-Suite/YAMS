@@ -4,11 +4,11 @@ icon: compass
 
 # How do I use a gyro mounted on its side?
 
-A swerve drive needs the robot's heading, which is rotation about the axis pointing up through the robot. A gyro mounted flat reports that as its yaw. If packaging forces you to mount the gyro on its side (for example vertically on a superstructure plate), the robot turning shows up as the gyro's roll or pitch instead, and a `SwerveDrive` reading yaw will see almost no heading change. `SwerveDriveConfig.withGyroHeadingAxis(GyroAxis)` tells YAMS which gyro axis points up, so the heading and tilt are read correctly without any math in your robot code.
+A swerve drive needs the robot's heading, which is rotation about the axis pointing up through the robot. A gyro mounted flat reports that as its yaw. If packaging forces you to mount the gyro on its side (for example vertically on a superstructure plate), the robot turning shows up as the gyro's roll or pitch instead, and a [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) reading yaw will see almost no heading change. [`SwerveDriveConfig.withGyroHeadingAxis(GyroAxis)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) tells YAMS which gyro axis points up, so the heading and tilt are read correctly without any math in your robot code.
 
 ## Give the drive the gyro's full attitude
 
-`withGyro(...)` takes a `Supplier<Rotation3d>` (`WithGyro(std::function<Rotation3d()>)` in C++): the gyro's full 3D attitude, not just a yaw angle. `withRotation(...)` (C++ `WithRotation`) is the same method under another name. Most gyros expose this directly, such as `pigeon::getRotation3d`.
+[`withGyro(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) takes a `Supplier<Rotation3d>` (`WithGyro(std::function<Rotation3d()>)` in C++): the gyro's full 3D attitude, not just a yaw angle. [`withRotation(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) (C++ `WithRotation`) is the same method under another name. Most gyros expose this directly, such as `pigeon::getRotation3d`.
 
 ## Pick the heading axis
 
@@ -50,7 +50,7 @@ drive = new SwerveDrive(config);
 ```
 {% endcode %}
 
-For Commands v3, import `SwerveDriveConfig` and `SwerveDrive` from `yams.commands3` instead. `GyroAxis` is the same class for both.
+For Commands v3, import [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) and [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) from `yams.commands3` instead. `GyroAxis` is the same class for both.
 {% endtab %}
 
 {% tab title="C++" %}
@@ -83,17 +83,17 @@ This is the drive config from the [Swerve Drive tutorial](../tutorials/swerve-dr
 {% endtab %}
 {% endtabs %}
 
-YAMS rotates the gyro's attitude into the robot's frame before anything reads it. After that, the yaw of the result is the robot's heading, and its roll and pitch are the robot's tilt (which anti-tipping uses), whichever way the gyro is mounted. `withGyroInverted(...)` applies to the resulting heading.
+YAMS rotates the gyro's attitude into the robot's frame before anything reads it. After that, the yaw of the result is the robot's heading, and its roll and pitch are the robot's tilt (which anti-tipping uses), whichever way the gyro is mounted. [`withGyroInverted(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) applies to the resulting heading.
 
 ## Read the heading
 
-Use `getGyroRotation3d()` (`GetGyroRotation3d()` in C++), which returns the robot's attitude with the heading axis already applied:
+Use [`getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) (`GetGyroRotation3d()` in C++), which returns the robot's attitude with the heading axis already applied:
 
 ```java
 Rotation2d heading = drive.getGyroRotation3d().toRotation2d();
 ```
 
-The heading wraps at ±180 degrees. Use `drive.getPose().getRotation()` if you want the odometry heading instead of the raw gyro heading.
+The heading wraps at ±180 degrees. Use [`drive.getPose().getRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose) if you want the odometry heading instead of the raw gyro heading.
 
 ## Check it
 

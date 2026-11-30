@@ -8,7 +8,7 @@ A [`SwerveDrive`](./) publishes its pose, speeds and module states for dashboard
 
 ## Drive telemetry
 
-Like every other mechanism, [`SwerveDriveConfig.withTelemetry(name, TelemetryVerbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html#withTelemetry%28java.lang.String,yams.core.telemetry.SwerveDriveTelemetryConfig%29) picks a preset bundle of fields to publish. `LOW` publishes everything a dashboard's swerve drive widget needs: the pose, the robot's rotation from odometry, the gyro's rotation, the current and desired chassis speeds and module states, and the modules' maximum speed. `MID` adds the field-relative chassis speeds, and `HIGH` the tuning keys. Each level includes everything the level below it publishes. Whenever NetworkTables output is on, `.type` reads `SwerveDrive`, so a dashboard can recognize the drive's table.
+Like every other mechanism, [`SwerveDriveConfig.withTelemetry(name, TelemetryVerbosity)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) picks a preset bundle of fields to publish. `LOW` publishes everything a dashboard's swerve drive widget needs: the pose, the robot's rotation from odometry, the gyro's rotation, the current and desired chassis speeds and module states, and the modules' maximum speed. `MID` adds the field-relative chassis speeds, and `HIGH` the tuning keys. Each level includes everything the level below it publishes. Whenever NetworkTables output is on, `.type` reads [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive), so a dashboard can recognize the drive's table.
 
 ```java
 config.withTelemetry("swerve", TelemetryVerbosity.HIGH);
@@ -72,7 +72,7 @@ SwerveDriveConfig config = new SwerveDriveConfig(this, fl, fr, bl, br)
       .withTelemetry("swerve", telemetryCfg);
 ```
 
-[`SwerveDriveTelemetryConfig(TelemetryVerbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#%3Cinit%3E%28yams.core.telemetry.enums.TelemetryVerbosity%29) is a shorthand constructor equivalent to `new SwerveDriveTelemetryConfig().withTelemetryVerbosity(verbosity)`, useful when you're about to layer more `with*()` calls on top anyway. See [Telemetry](../telemetry.md) for the shared telemetry architecture these configs build on.
+`SwerveDriveTelemetryConfig(TelemetryVerbosity)` is a shorthand constructor equivalent to `new SwerveDriveTelemetryConfig().withTelemetryVerbosity(verbosity)`, useful when you're about to layer more `with*()` calls on top anyway. See [Telemetry](../telemetry.md) for the shared telemetry architecture these configs build on.
 
 ## Live tuning
 
@@ -82,7 +82,7 @@ At `HIGH` verbosity the drive publishes a tuning command, `NT:/Tuning/<name>/Liv
 
 ## Module telemetry
 
-[`SwerveModuleConfig.withTelemetry(name, TelemetryVerbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveModuleConfig.html#withTelemetry%28java.lang.String,yams.core.telemetry.SwerveModuleTelemetryConfig%29) (or the `SwerveModuleTelemetryConfig` overload for finer control) is separate from the parent drive's telemetry, but `SwerveDrive` wires it up for you: [`SwerveDriveTelemetry.setupTelemetry(...)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetry.html#setupTelemetry%28yams.core.mechanisms.swerve.SwerveDrive%29) calls [`SwerveModule.setupTelemetry(driveName)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html#setupTelemetry%28java.lang.String%29) for every module, which nests each module's NetworkTables entries under `Mechanisms/<driveName>/modules/<moduleName>`.
+[`SwerveModuleConfig.withTelemetry(name, TelemetryVerbosity)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) (or the `SwerveModuleTelemetryConfig` overload for finer control) is separate from the parent drive's telemetry, but [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) wires it up for you: `SwerveDriveTelemetry.setupTelemetry(...)` calls [`SwerveModule.setupTelemetry(driveName)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) for every module, which nests each module's NetworkTables entries under `Mechanisms/<driveName>/modules/<moduleName>`.
 
 `SwerveModuleTelemetryConfig` publishes two fields:
 
@@ -109,4 +109,4 @@ SwerveModuleConfig moduleConfig = new SwerveModuleConfig(driveSMC, azimuthSMC)
       .withTelemetry("frontleft", telemetryCfg);
 ```
 
-[`SwerveModuleTelemetryConfig(TelemetryVerbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#%3Cinit%3E%28yams.core.telemetry.enums.TelemetryVerbosity%29) is a shorthand constructor equivalent to `new SwerveModuleTelemetryConfig().withTelemetryVerbosity(verbosity)`.
+`SwerveModuleTelemetryConfig(TelemetryVerbosity)` is a shorthand constructor equivalent to `new SwerveModuleTelemetryConfig().withTelemetryVerbosity(verbosity)`.

@@ -10,7 +10,7 @@ The gains from step 1 are placeholders: `kP` is 50 and every feedforward gain is
 You change one number at a time on a dashboard and watch a graph. Nothing is saved until you copy the numbers into your code at the end.
 
 {% hint style="info" %}
-**In simulation you are tuning the simulation's gains.** While the code runs in simulation, live tuning changes the `withSimClosedLoopController` and `withSimFeedforward` values. On the real robot it changes `withClosedLoopController` and `withFeedforward`. The two sets are kept apart because a simulated arm is never exactly like the real one.
+**In simulation you are tuning the simulation's gains.** While the code runs in simulation, live tuning changes the [`withSimClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) and [`withSimFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) values. On the real robot it changes [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control). The two sets are kept apart because a simulated arm is never exactly like the real one.
 {% endhint %}
 
 ## Before you start
@@ -38,7 +38,7 @@ Open [tuning.yassrobotics.com](https://tuning.yassrobotics.com/), pick **Simulat
 {% step %}
 ### Pick the arm
 
-1. Under **Telemetry name**, choose `Arm/ArmMotor`: the names from the arm's and the motor's `withTelemetry`.
+1. Under **Telemetry name**, choose `Arm/ArmMotor`: the names from the arm's and the motor's [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config#builder-methods).
 2. Under **Live Tuning command**, choose `ArmSubsystem` (Commands v2 and C++) or `ArmMechanism` (Commands v3).
 3. Set **Type** to **Arm**. Setpoints are in degrees.
 4. Press **Continue**.
@@ -142,7 +142,7 @@ YAMS gives the arm a `Live Tuning` command. While it runs, numbers you type on t
 {% step %}
 ### Find the numbers and graph the arm
 
-The arm's values are under two tables. Both use the names from `withTelemetry`: `Arm` for the arm and `ArmMotor` for its motor.
+The arm's values are under two tables. Both use the names from [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config#builder-methods): [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) for the arm and `ArmMotor` for its motor.
 
 |                  | Where                          | Used for                                     |
 | ---------------- | ------------------------------ | -------------------------------------------- |
@@ -231,7 +231,7 @@ Dashboard changes are lost when the code restarts. Write the numbers you ended u
 ```
 {% endcode %}
 
-Copy the motion profile limits into `withTrapezoidalProfile` too, converted back to degrees per second.
+Copy the motion profile limits into [`withTrapezoidalProfile`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) too, converted back to degrees per second.
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
@@ -247,7 +247,7 @@ Copy the motion profile limits into `withTrapezoidalProfile` too, converted back
 ```
 {% endcode %}
 
-Copy the motion profile limits into `withTrapezoidalProfile` too, converted back to degrees per second.
+Copy the motion profile limits into [`withTrapezoidalProfile`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) too, converted back to degrees per second.
 {% endtab %}
 
 {% tab title="C++" %}

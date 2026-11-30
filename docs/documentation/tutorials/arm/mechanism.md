@@ -5,7 +5,7 @@ icon: hand-fist
 
 # Step 2: The arm
 
-The `SmartMotorController` from step 1 is configured, but nothing tells it to move yet. An `Arm` adds what makes it an arm: a physics simulation, a drawing of the mechanism for your dashboard, and the commands and triggers you will use in step 3.
+The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) from step 1 is configured, but nothing tells it to move yet. An [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) adds what makes it an arm: a physics simulation, a drawing of the mechanism for your dashboard, and the commands and triggers you will use in step 3.
 
 <figure><img src="../../.gitbook/assets/mech-two-configs.png" alt="A diagram. A mechanism config, which says what the mechanism is, such as its length, mass, hard stops and how it is drawn, and a SmartMotorControllerConfig, which says how its motor behaves, such as gearing, PID, feedforward, soft limits and current, both go into the mechanism class. The mechanism then drives the simulation&#x27;s physics and Mechanism2d, and the real robot&#x27;s commands and telemetry."><figcaption><p>Two configs go into one mechanism.</p></figcaption></figure>
 
@@ -17,7 +17,7 @@ The `SmartMotorController` from step 1 is configured, but nothing tells it to mo
 {% step %}
 ### Describe the arm
 
-`ArmConfig` describes the arm itself: its length and its hard limits. The simulation uses both. The hard limits are where the arm physically stops, which is different from the soft limits you set in step 1.
+[`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config) describes the arm itself: its length and its hard limits. The simulation uses both. The hard limits are where the arm physically stops, which is different from the soft limits you set in step 1.
 
 <figure><img src="../../.gitbook/assets/tutorial-arm-angles.png" alt="A side view of the arm and the angles used in this tutorial. The hard limits are minus 30 and 40 degrees: where the arm physically stops, set on ArmConfig and used by the simulation. The soft limits are minus 20 and 30 degrees: as far as the closed loop will go, set on SmartMotorControllerConfig. Inside them are the setpoints: minus 5 degrees for the A button, which is also where the arm starts, 15 degrees for the B button, and 0 degrees for the default command."><figcaption><p>The soft limits from step 1 sit inside the hard limits from this step.</p></figcaption></figure>
 
@@ -82,7 +82,7 @@ Want the details? [Arms](../../understanding/arms/README.md) and [ArmConfig](../
 {% step %}
 ### Create the Arm
 
-Hand the config, and the `SmartMotorController` from step 1, to the `Arm`.
+Hand the config, and the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) from step 1, to the [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm).
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -117,13 +117,13 @@ m_arm.emplace(&m_armConfig, &m_motor.value());
 {% step %}
 ### Update it every loop
 
-Two calls keep the mechanism alive. `updateTelemetry()` publishes its telemetry and applies anything you change through live tuning. `simIterate()` runs the physics simulation, and only needs to run in simulation.
+Two calls keep the mechanism alive. [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#visualization-and-simulation) publishes its telemetry and applies anything you change through live tuning. [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#visualization-and-simulation) runs the physics simulation, and only needs to run in simulation.
 
 In Commands v2 and C++ the scheduler calls a subsystem's periodic methods for you, so there is nothing more to do.
 
 In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it. `Robot.java` has the two functions you need:
 
-* **`robotPeriodic()`** runs every loop, on the robot and in simulation. Call the mechanism's `periodic()` here, before `scheduler.run()`, so that the commands see fresh values.
+* **`robotPeriodic()`** runs every loop, on the robot and in simulation. Call the mechanism's `periodic()` here, before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), so that the commands see fresh values.
 * **`simulationInit()`** runs once, when the simulation starts. The template does not have it yet, so add it, and start the mechanism's `simulationPeriodic()` here with `startSimulation(...)`, which runs it in its own `Notifier` every loop, in simulation only. That keeps the simulation from adding to the robot loop's time, as [Where the tutorials put things](../project-setup/#where-the-tutorials-put-things) explains.
 
 Every mechanism you add to the robot gets one line in each of the two.
@@ -474,7 +474,7 @@ public class Robot extends OpModeRobot {
 {% tab title="C++" %}
 The highlighted lines are new in this step.
 
-`ArmConfig` in C++ takes the two hard limits separately, with `WithMinAngle` and `WithMaxAngle`, and `WithArmLength` is the C++ name of `withLength`. The C++ mechanism configs take a telemetry name only.
+[`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config) in C++ takes the two hard limits separately, with `WithMinAngle` and `WithMaxAngle`, and `WithArmLength` is the C++ name of [`withLength`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config#builder-methods). The C++ mechanism configs take a telemetry name only.
 
 <pre class="language-cpp" data-title="include/subsystems/ArmSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 

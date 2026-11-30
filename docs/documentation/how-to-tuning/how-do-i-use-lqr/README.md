@@ -18,7 +18,7 @@ An LQR replaces the PID gains in a motor config: you describe the mechanism and 
 {% step %}
 ### Describe the mechanism and your tolerances
 
-Make an `LQRConfig` with the mechanism's model, then its type and tolerances. These are the [starting values](../../reference/editor/lqr-config.md#starting-values); the example robot's values are looser so there is something to tune.
+Make an [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config) with the mechanism's model, then its type and tolerances. These are the [starting values](../../reference/editor/lqr-config.md#starting-values); the example robot's values are looser so there is something to tune.
 
 {% tabs %}
 {% tab title="Arm" %}
@@ -130,7 +130,7 @@ lqrConfig.WithFlywheelSystem(wpi::math::DCMotor::NEO(1), 0.000585, 1.0)  // moto
 {% step %}
 ### Give it to the motor config, with a feedforward
 
-Replace the PID gains with the `LQRController`. Keep a feedforward: the LQR's model has no gravity, friction or battery sag, so an arm or elevator needs its kG, and a flywheel its kS, as with a PID. [What the model leaves out](../../understanding/lqr-controllers.md#what-the-model-leaves-out-gravity) shows why.
+Replace the PID gains with the [`LQRController`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller). Keep a feedforward: the LQR's model has no gravity, friction or battery sag, so an arm or elevator needs its kG, and a flywheel its kS, as with a PID. [What the model leaves out](../../understanding/lqr-controllers.md#what-the-model-leaves-out-gravity) shows why.
 
 {% code title="LQRArmSubsystem.java (fragment)" %}
 ```java
@@ -148,9 +148,9 @@ new SmartMotorControllerConfig(this)
 ```
 {% endcode %}
 
-The config is the same in a Commands v3 `Mechanism`. In C++, pass the `LQRConfig` itself: `config.WithLQR(lqrConfig)`, with `WithFeedforward(...)` for the kG.
+The config is the same in a Commands v3 `Mechanism`. In C++, pass the [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config) itself: `config.WithLQR(lqrConfig)`, with `WithFeedforward(...)` for the kG.
 
-An LQR does not support a closed loop tolerance: `withClosedLoopTolerance` with an `LQRController` throws.
+An LQR does not support a closed loop tolerance: [`withClosedLoopTolerance`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) with an [`LQRController`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller) throws.
 
 **Check it:** the robot starts in simulation, and the mechanism moves to a setpoint you command.
 {% endstep %}
@@ -158,7 +158,7 @@ An LQR does not support a closed loop tolerance: `withClosedLoopTolerance` with 
 {% step %}
 ### Add a motion profile, if you want one
 
-An LQR can follow a [trapezoidal or exponential profile](../../reference/editor/config/motion-profiles.md), set the usual way. It then tracks the profile's position and velocity instead of jumping straight to the goal. The example arm uses `withTrapezoidalProfile(DegreesPerSecond.of(90), DegreesPerSecondPerSecond.of(180))`.
+An LQR can follow a [trapezoidal or exponential profile](../../reference/editor/config/motion-profiles.md), set the usual way. It then tracks the profile's position and velocity instead of jumping straight to the goal. The example arm uses [`withTrapezoidalProfile(DegreesPerSecond.of(90), DegreesPerSecondPerSecond.of(180))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control).
 
 **Check it:** a big move now starts and stops smoothly.
 {% endstep %}
@@ -233,7 +233,7 @@ Every value must be above 0; one the LQR cannot use leaves it as it was, with a 
 {% step %}
 ### Copy the values into your config
 
-Live tuning changes nothing in your code. Write the values down and put them in your `LQRConfig`. In Java the units carry over: `Degrees.of(...)`, `RPM.of(...)`, `Meters.of(...)`, `MetersPerSecond.of(...)` and `Volts.of(...)`. In C++, `WithQElems`, `WithStateStdDevs` and `WithMeasurementStdDevs` take radians, radians per second, meters and meters per second, so convert the degrees and RPM first.
+Live tuning changes nothing in your code. Write the values down and put them in your [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config). In Java the units carry over: `Degrees.of(...)`, `RPM.of(...)`, `Meters.of(...)`, `MetersPerSecond.of(...)` and `Volts.of(...)`. In C++, `WithQElems`, `WithStateStdDevs` and `WithMeasurementStdDevs` take radians, radians per second, meters and meters per second, so convert the degrees and RPM first.
 
 **Check it:** after a restart, the mechanism moves as it did with the tuned values.
 {% endstep %}
@@ -255,4 +255,4 @@ The example arm, for Commands v2. The [`lqr_mechanisms` example](../../../../exa
 * **It oscillates around the setpoint.** Lower the control effort (`relms`), or lower `qelms/velocity`. Check the mechanism for backlash.
 * **It is slow.** Raise the control effort up to 12 V, or lower `qelms/position`. With a motion profile, raise the profile's limits: the LQR follows the profile, so a slow profile gives a slow move.
 * **It works in simulation but not on the robot.** The model is wrong: re-measure the mass and moment of inertia, check the gear ratio, and compare the model with the real mechanism's kV and kA, as in [Measuring kV and kA](../../understanding/exponential-profiles.md#measuring-kv-and-ka-optional).
-* **"IllegalArgumentException" at startup with `withClosedLoopTolerance`.** An LQR does not support a closed loop tolerance; remove it.
+* **"IllegalArgumentException" at startup with [`withClosedLoopTolerance`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).** An LQR does not support a closed loop tolerance; remove it.

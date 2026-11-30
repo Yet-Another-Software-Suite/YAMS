@@ -1,6 +1,6 @@
 # Setting up swerve drive
 
-**Goal:** Create a fully functional `SwerveDrive` subsystem with field-relative driving, odometry, and simulation.
+**Goal:** Create a fully functional [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html) subsystem with field-relative driving, odometry, and simulation.
 
 The gains and encoder offsets in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains. The [Swerve Drive tutorial](https://yams.yassrobotics.com/documentation/tutorials/swerve-drive) explains each setting, how to tune it, and how to measure the offsets on the robot.
 
@@ -10,7 +10,7 @@ The gains and encoder offsets in this guide are placeholders, as [the overview](
 {% step %}
 #### Configure drive and azimuth motor controllers for each module
 
-Each swerve module needs two `SmartMotorController` instances: one for drive (velocity) and one for azimuth (position). Follow [Configuring a Motor Controller](configuring-a-motor.md) for each.
+Each swerve module needs two [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) instances: one for drive (velocity) and one for azimuth (position). Follow [Configuring a Motor Controller](configuring-a-motor.md) for each.
 
 Drive controllers use velocity PID and a `SimpleMotorFeedforward`. Azimuth controllers use position PID with continuous wrapping, and optionally a `SimpleMotorFeedforward` for friction compensation. The complete class in [Construct `SwerveDrive` and wire command factories](setting-up-swerve.md#construct-swervedrive-and-wire-command-factories) builds both in a `createModule(...)` helper.
 
@@ -18,9 +18,9 @@ Drive controllers use velocity PID and a `SimpleMotorFeedforward`. Azimuth contr
 {% endstep %}
 
 {% step %}
-#### Create a `SwerveModuleConfig` for each module
+#### Create a [`SwerveModuleConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveModuleConfig.html) for each module
 
-Pass the drive and azimuth motor controllers into the `SwerveModuleConfig` constructor. Then set the wheel radius, the module's location relative to the robot center, and the absolute encoder.
+Pass the drive and azimuth motor controllers into the [`SwerveModuleConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveModuleConfig.html) constructor. Then set the wheel radius, the module's location relative to the robot center, and the absolute encoder.
 
 ```java
 SwerveModuleConfig frontLeftConfig = new SwerveModuleConfig(driveMotorFL, azimuthMotorFL)
@@ -37,11 +37,11 @@ Repeat for `FrontRight`, `BackLeft`, and `BackRight`, adjusting the `Translation
 {% endstep %}
 
 {% step %}
-#### Build `SwerveModule` instances and create a `SwerveDriveConfig`
+#### Build [`SwerveModule`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html) instances and create a [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html)
 
-Wrap each `SwerveModuleConfig` in a `SwerveModule`, then collect the four modules into a `SwerveDriveConfig`. Pass the subsystem (Commands v2) or mechanism (Commands v3) and all four modules in the constructor, then set kinematic limits and the gyro supplier.
+Wrap each [`SwerveModuleConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveModuleConfig.html) in a [`SwerveModule`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html), then collect the four modules into a [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html). Pass the subsystem (Commands v2) or mechanism (Commands v3) and all four modules in the constructor, then set kinematic limits and the gyro supplier.
 
-`SwerveModuleConfig` and `SwerveModule` come from `yams.core`. `SwerveDriveConfig`, `SwerveDrive`, and `SwerveInputStream` come from `yams.commands2` or `yams.commands3`.
+[`SwerveModuleConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveModuleConfig.html) and [`SwerveModule`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html) come from `yams.core`. [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html), [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html), and [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html) come from `yams.commands2` or `yams.commands3`.
 
 ```java
 SwerveModule frontLeft  = new SwerveModule(frontLeftConfig);
@@ -60,14 +60,14 @@ SwerveDriveConfig driveConfig = new SwerveDriveConfig(this, frontLeft, frontRigh
 `withGyro` takes a `Supplier<Rotation3d>` for the robot's attitude, such as `pigeon::getRotation3d`. Its yaw is the robot's heading, and its roll and pitch are what anti-tipping (`withAntiTipping`) corrects with.
 
 {% hint style="info" %}
-**Gyro mounted on its side?** Call `.withGyroHeadingAxis(GyroAxis.ROLL)` or `.withGyroHeadingAxis(GyroAxis.PITCH)` (`yams.core.mechanisms.config.enums.GyroAxis`) to tell YAMS which gyro axis points up through the robot. The default is `GyroAxis.YAW`, for a gyro mounted flat.
+**Gyro mounted on its side?** Call `.withGyroHeadingAxis(GyroAxis.ROLL)` or `.withGyroHeadingAxis(GyroAxis.PITCH)` ([`yams.core.mechanisms.config.enums.GyroAxis`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/enums/GyroAxis.html)) to tell YAMS which gyro axis points up through the robot. The default is `GyroAxis.YAW`, for a gyro mounted flat.
 {% endhint %}
 
 **Check it:** the project builds.
 {% endstep %}
 
 {% step %}
-#### Construct `SwerveDrive` and wire command factories
+#### Construct [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html) and wire command factories
 
 {% tabs %}
 {% tab title="Commands v2" %}
@@ -270,16 +270,16 @@ In `Robot`, call `drive.periodic()` from `robotPeriodic()` before `scheduler.run
 {% endtabs %}
 
 {% hint style="info" %}
-`SwerveDrive` already publishes a `Field2d` with the robot pose. Use `swerveDrive.getField2d()` if you want to draw on it instead of creating your own.
+[`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html) already publishes a `Field2d` with the robot pose. Use `swerveDrive.getField2d()` if you want to draw on it instead of creating your own.
 {% endhint %}
 
 **Check it:** run the simulation. The code starts without an exception, and the drive shows in NetworkTables under **Mechanisms -> swerve**, with a field showing the robot at the origin.
 {% endstep %}
 
 {% step %}
-#### Set up driver input with `SwerveInputStream`
+#### Set up driver input with [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html)
 
-`SwerveInputStream` translates raw joystick axes into field-relative `ChassisVelocities` (WPILib 2027's name for `ChassisSpeeds`), applying deadbands and scaling. Pass the `SwerveDrive` instance as the first argument to `SwerveInputStream.of()`. Rotation is set with `.withControllerRotationAxis()`, or as a fourth argument to `of()`.
+[`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html) translates raw joystick axes into field-relative `ChassisVelocities` (WPILib 2027's name for `ChassisSpeeds`), applying deadbands and scaling. Pass the [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html) instance as the first argument to `SwerveInputStream.of()`. Rotation is set with `.withControllerRotationAxis()`, or as a fourth argument to `of()`.
 
 ```java
 SwerveInputStream driverInput = SwerveInputStream.of(
@@ -306,7 +306,7 @@ driveSubsystem.setDefaultCommand(
 {% step %}
 #### Azimuth encoder seeding
 
-`seedAzimuthEncoder()` is called automatically on each `SwerveModule` during construction. No additional call is required at startup. If you need to re-seed after the CAN bus has fully settled, you can call `seedAzimuthEncoder()` on each `SwerveModule` instance individually.
+`seedAzimuthEncoder()` is called automatically on each [`SwerveModule`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html) during construction. No additional call is required at startup. If you need to re-seed after the CAN bus has fully settled, you can call `seedAzimuthEncoder()` on each [`SwerveModule`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html) instance individually.
 
 **Check it:** on the robot, with the robot disabled, turn each wheel by hand. Its azimuth angle in telemetry follows the wheel. If a wheel points the wrong way when enabled, its encoder offset is wrong.
 {% endstep %}
@@ -314,7 +314,7 @@ driveSubsystem.setDefaultCommand(
 {% step %}
 #### Auto-align (`driveToPose`) and live PID tuning
 
-`driveToPose(Pose2d)` returns a `Command` that drives the robot to a field-relative pose using the `withTranslationController`/`withRotationController` PID gains set on `SwerveDriveConfig`:
+`driveToPose(Pose2d)` returns a `Command` that drives the robot to a field-relative pose using the `withTranslationController`/`withRotationController` PID gains set on [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html):
 
 ```java
 public Command driveToPose(Pose2d target) {
@@ -322,7 +322,7 @@ public Command driveToPose(Pose2d target) {
 }
 ```
 
-At `TelemetryVerbosity.HIGH`, `SwerveDrive` also publishes a live tuning command for these gains and for the module gains, so you can tune them without redeploying. [SwerveDrive: Auto-Align](../java-reference/swerve/swerve-drive.md#auto-align-drive-to-pose) lists its fields.
+At `TelemetryVerbosity.HIGH`, [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html) also publishes a live tuning command for these gains and for the module gains, so you can tune them without redeploying. [SwerveDrive: Auto-Align](../java-reference/swerve/swerve-drive.md#auto-align-drive-to-pose) lists its fields.
 
 **Check it:** in simulation, schedule `driveToPose(new Pose2d(2, 1, Rotation2d.kZero))` from a button. The robot drives to that point on the field and stops.
 {% endstep %}

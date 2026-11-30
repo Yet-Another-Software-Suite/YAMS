@@ -64,6 +64,6 @@ For most arms, elevators and flywheels, 50 Hz is enough.
 | Model needed     | No                                     | Yes: motor, gearing, inertia or mass                |
 | What it controls | One state                              | Position and velocity together                      |
 | Where it runs    | On the motor controller                | On the SystemCore                                   |
-| YAMS method      | `withClosedLoopController(kP, kI, kD)` | `withClosedLoopController(LQRController)`           |
+| YAMS method      | [`withClosedLoopController(kP, kI, kD)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) | [`withClosedLoopController(LQRController)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)           |
 
 **Reach for LQR** when you know the mechanism's model well (mass, inertia, gearing), when PID tuning is hard, or to learn how model-based control works. **Keep a PID** for a mechanism that tunes easily, when you do not know its inertia or mass, or when you need the motor controller's 1 kHz loop. For an observer that estimates the load instead of needing a model of it, see [ADRC controllers](https://github.com/Yet-Another-Software-Suite/YAMS-Gitbook/tree/main/details/editor/adrc-controllers.md).

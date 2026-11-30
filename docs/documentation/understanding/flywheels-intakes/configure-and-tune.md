@@ -30,7 +30,7 @@ Positive should be the direction that shoots or intakes. Flip [`withMotorInverte
 {% step %}
 ### Let it coast
 
-Use [`MotorMode.COAST`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/enums/MotorMode.html#COAST) so the wheel is not braked to a stop every time the command ends, and set a [stator current limit](../../reference/editor/config/limits-and-protection.md#withstatorcurrentlimit-and-withsupplycurrentlimit).
+Use `MotorMode.COAST` so the wheel is not braked to a stop every time the command ends, and set a [stator current limit](../../reference/editor/config/limits-and-protection.md#withstatorcurrentlimit-and-withsupplycurrentlimit).
 {% endstep %}
 
 {% step %}

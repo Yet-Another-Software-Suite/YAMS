@@ -29,7 +29,7 @@ It has three parts:
 The ADRC always runs on the SystemCore, on every motor controller, every closed loop control period (20 ms by default). The motor controller only receives the voltage it asks for. So:
 
 * **The same settings behave the same on every vendor.** A TalonFX, a SPARK, a Thrifty Nova and an A301 all run the same ADRC.
-* **The motor config's output limits apply to it.** `withClosedLoopControllerMaximumVoltage(...)` caps its voltage, and `withClosedLoopRampRate(...)` ramps it, on every controller. The ADRC itself has no limits, so always set the maximum voltage: 12 V for normal use, and about 6 V the first time on the robot. [How do I use ADRC instead of PID?](../../how-to-tuning/how-do-i-use-adrc.md#limit-the-output) explains why.
+* **The motor config's output limits apply to it.** [`withClosedLoopControllerMaximumVoltage(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) caps its voltage, and [`withClosedLoopRampRate(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) ramps it, on every controller. The ADRC itself has no limits, so always set the maximum voltage: 12 V for normal use, and about 6 V the first time on the robot. [How do I use ADRC instead of PID?](../../how-to-tuning/how-do-i-use-adrc.md#limit-the-output) explains why.
 * **A motion profile on the motor config shapes its setpoint**, as it does for a PID.
 
 ## The settings
@@ -66,7 +66,7 @@ The wrong form works badly, so choosing it needs the moment of inertia. An `ELEV
 
 ### Units
 
-An elevator's ADRC works in meters, so `ELEVATOR` requires `withLinearClosedLoopController(true)`. Its `b0` is in meters per second per volt. Every other position loop works in rotations of the mechanism, and a flywheel's in rotations per second.
+An elevator's ADRC works in meters, so `ELEVATOR` requires [`withLinearClosedLoopController(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control). Its `b0` is in meters per second per volt. Every other position loop works in rotations of the mechanism, and a flywheel's in rotations per second.
 
 ## `b0` and the disturbance
 

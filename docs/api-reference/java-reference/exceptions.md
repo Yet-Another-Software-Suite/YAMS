@@ -13,17 +13,17 @@ Most exceptions are thrown during motor controller or mechanism construction if 
 
 | Class                                         | Thrown When                                                                            |
 | --------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `ArmConfigurationException`                   | Required `ArmConfig` fields are missing or invalid                                     |
-| `DifferentialMechanismConfigurationException` | Required `DifferentialMechanismConfig` fields are missing                              |
-| `DoubleJointedArmConfigurationException`      | A joint `ArmConfig` is missing required fields                                         |
-| `ElevatorConfigurationException`              | Required `ElevatorConfig` fields are missing                                           |
-| `FlyWheelConfigurationException`              | Required `FlyWheelConfig` fields are missing                                           |
-| `PivotConfigurationException`                 | Required `PivotConfig` fields are missing                                              |
-| `SmartMotorControllerConfigurationException`  | The `SmartMotorControllerConfig` is invalid or missing required options                |
-| `SwerveDriveConfigurationException`           | Required `SwerveDriveConfig` fields are missing                                        |
-| `MotorNotPresentException`                    | A mechanism has no motor controller (defined, but not currently thrown by YAMS itself) |
-| `InvalidStageGivenException`                  | A gear stage string is not in `"IN:OUT"` format                                        |
-| `NoStagesGivenException`                      | A `GearBox` or `Sprocket` was constructed with an empty stage list                     |
+| [`ArmConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ArmConfigurationException.html)                   | Required [`ArmConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html) fields are missing or invalid                                     |
+| [`DifferentialMechanismConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/DifferentialMechanismConfigurationException.html) | Required [`DifferentialMechanismConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/DifferentialMechanismConfig.html) fields are missing                              |
+| [`DoubleJointedArmConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/DoubleJointedArmConfigurationException.html)      | A joint [`ArmConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html) is missing required fields                                         |
+| [`ElevatorConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ElevatorConfigurationException.html)              | Required [`ElevatorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ElevatorConfig.html) fields are missing                                           |
+| [`FlyWheelConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/FlyWheelConfigurationException.html)              | Required [`FlyWheelConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/FlyWheelConfig.html) fields are missing                                           |
+| [`PivotConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/PivotConfigurationException.html)                 | Required [`PivotConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/PivotConfig.html) fields are missing                                              |
+| [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html)  | The [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) is invalid or missing required options                |
+| [`SwerveDriveConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SwerveDriveConfigurationException.html)           | Required [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html) fields are missing                                        |
+| [`MotorNotPresentException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/MotorNotPresentException.html)                    | A mechanism has no motor controller (defined, but not currently thrown by YAMS itself) |
+| [`InvalidStageGivenException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/InvalidStageGivenException.html)                  | A gear stage string is not in `"IN:OUT"` format                                        |
+| [`NoStagesGivenException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/NoStagesGivenException.html)                      | A [`GearBox`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html) or [`Sprocket`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/Sprocket.html) was constructed with an empty stage list                     |
 
 ***
 

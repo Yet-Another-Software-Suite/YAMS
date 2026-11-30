@@ -6,10 +6,10 @@ icon: simplybuilt
 # EasyCRT
 
 {% hint style="info" %}
-`EasyCRT` was made entirely by Team 6911!
+[`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) was made entirely by Team 6911!
 {% endhint %}
 
-`EasyCRT` finds the absolute angle of a mechanism that turns more than once, usually a turret, from two absolute encoders. Each encoder sits on a pinion with a different tooth count, and both pinions mesh with the same gear. Neither encoder knows the angle on its own, but the pair of readings is unique over a much longer travel than either one.
+[`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) finds the absolute angle of a mechanism that turns more than once, usually a turret, from two absolute encoders. Each encoder sits on a pinion with a different tooth count, and both pinions mesh with the same gear. Neither encoder knows the angle on its own, but the pair of readings is unique over a much longer travel than either one.
 
 This page explains how it works, then how to set it up step by step, then how to fix it when it misbehaves.
 
@@ -17,7 +17,7 @@ This page explains how it works, then how to set it up step by step, then how to
 
 <figure><img src="../.gitbook/assets/easycrt-how-it-works.gif" alt="Animation: as the turret turns, encoder A and encoder B readings wrap at different rates, and EasyCRT reports the one turret angle that fits both"><figcaption><p>Each encoder wraps many times, at different rates. Only one turret angle fits both readings.</p></figcaption></figure>
 
-1. Encoder A's reading fits several angles of the gear both pinions mesh with (the **shared gear**), one for each number of whole turns the pinion could have made. `EasyCRT` lists every one inside the travel.
+1. Encoder A's reading fits several angles of the gear both pinions mesh with (the **shared gear**), one for each number of whole turns the pinion could have made. [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) lists every one inside the travel.
 2. For each candidate it predicts what encoder B should read.
 3. The candidate whose prediction is closest to encoder B's real reading wins.
 
@@ -31,10 +31,10 @@ Team 4967 wrote a white paper describing how the Chinese Remainder Theorem works
 
 ### What to know before you choose it
 
-* Solve for the absolute angle **once** at startup, then seed the motor controller with the result. Do not use `EasyCRT` as closed loop feedback.
+* Solve for the absolute angle **once** at startup, then seed the motor controller with the result. Do not use [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) as closed loop feedback.
 * CRT is sensitive to any delay between the two encoder reads, so it is unreliable while the mechanism moves. Read both encoders while the mechanism is still.
 * Backlash between the two encoders, and loose pinions or magnets, cause failures. `solve` returns an empty result instead of a guess when the two readings do not agree, so your code has to handle an empty result.
-* `EasyCRT` has no offset or inversion settings. Both encoders must read zero with the mechanism at zero, and both must count up when the mechanism moves in its positive direction.
+* [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) has no offset or inversion settings. Both encoders must read zero with the mechanism at zero, and both must count up when the mechanism moves in its positive direction.
 
 ### Alternatives
 
@@ -56,9 +56,9 @@ The whole API:
 | Java                        | C++                     | What it does                                                 |
 | --------------------------- | ----------------------- | ------------------------------------------------------------ |
 | `new EasyCRT(shared, a, b)` | `EasyCRT{shared, a, b}` | Tooth counts of the shared gear and the two encoder pinions. |
-| `solve(a, b)`               | `Solve(a, b)`           | Angle of the shared gear, for travel centered on zero.       |
-| `solve(a, b, min, max)`     | `Solve(a, b, min, max)` | The same, for travel that is not centered on zero.           |
-| `getUniqueRange()`          | `GetUniqueRange()`      | How far the shared gear can turn before the readings repeat. |
+| [`solve(a, b)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods)               | `Solve(a, b)`           | Angle of the shared gear, for travel centered on zero.       |
+| [`solve(a, b, min, max)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods)     | `Solve(a, b, min, max)` | The same, for travel that is not centered on zero.           |
+| [`getUniqueRange()`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods)          | `GetUniqueRange()`      | How far the shared gear can turn before the readings repeat. |
 
 `solve` returns an empty `Optional` (`std::nullopt` in C++) when the two readings do not agree on one angle. Everything else (choosing gears, zeroing, inversion, gear trains, checking your margin) is something you do yourself, with the steps below.
 
@@ -81,7 +81,7 @@ Pick pinions with no common factor (coprime), so the lcm is their product. Shari
 | 25       | 27       | 675           | 6.75 turns                | 3.375 turns               |
 | 30       | 31       | 930           | 9.30 turns                | 4.65 turns                |
 
-The range has to be at least your full travel, including how far the mechanism can coast past its soft limits. `getUniqueRange()` returns it, and `solve(a, b, min, max)` throws an `IllegalArgumentException` if the travel you pass is longer.
+The range has to be at least your full travel, including how far the mechanism can coast past its soft limits. [`getUniqueRange()`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) returns it, and [`solve(a, b, min, max)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) throws an `IllegalArgumentException` if the travel you pass is longer.
 
 To check a pair before you build it:
 
@@ -107,9 +107,9 @@ wpi::units::turn_t range = yams::units::EasyCRT{200, 19, 21}.GetUniqueRange(); /
 
 <figure><img src="../.gitbook/assets/easycrt-encoder-direction.gif" alt="Animation: with encoder B counting down, solve returns empty; after inverting encoder B so both count up, solve returns the turret angle"><figcaption><p>Both encoders have to count up when the turret turns in its positive direction.</p></figcaption></figure>
 
-`EasyCRT` takes the two readings as they are, so the encoders have to be set up first:
+[`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) takes the two readings as they are, so the encoders have to be set up first:
 
-* **Zero both encoders with the mechanism at zero.** Use the vendor tool to set each encoder's offset. If an encoder cannot store an offset, subtract it yourself: `crt.solve(encoderA.get().minus(offsetA), encoderB.get().minus(offsetB))`.
+* **Zero both encoders with the mechanism at zero.** Use the vendor tool to set each encoder's offset. If an encoder cannot store an offset, subtract it yourself: [`crt.solve(encoderA.get().minus(offsetA), encoderB.get().minus(offsetB))`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods).
 * **Both encoders must count up when the mechanism moves in its positive direction.** A pinion turns the opposite way to the gear it meshes with, so the direction depends on the layout (see Step 3). Set the direction on the encoder, or negate the reading before passing it in.
 * **Read while the mechanism is still.** The two readings are taken one after the other, so any motion between them looks like disagreement.
 
@@ -127,16 +127,16 @@ There are four common places to put the two encoder pinions on a turret. In ever
 
 Two gearings are involved, and they are not the same thing:
 
-* **The motor's gearing** (`motorToTurret`) goes in the `SmartMotorControllerConfig` with `withGearing(...)`. It is the whole reduction from the motor to the turret.
+* **The motor's gearing** (`motorToTurret`) goes in the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) with [`withGearing(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement). It is the whole reduction from the motor to the turret.
 * **The shared gear's gearing** is only needed in layout 4, to turn the solved angle into the turret angle.
 
-`setEncoderPosition(...)` always takes the turret angle, and applies the motor's gearing itself. The tooth counts below are examples.
+[`setEncoderPosition(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder) always takes the turret angle, and applies the motor's gearing itself. The tooth counts below are examples.
 
 #### Layouts 1, 2 and 3: use the turret's tooth count
 
 <figure><img src="../.gitbook/assets/easycrt-shortcut.png" alt="Turret gear, drive gear and encoder pinion in a row: 200 over 40 times 40 over 19 is 200 over 19, so the drive gear cancels"><figcaption><p>A gear that only meshes passes teeth through one for one.</p></figcaption></figure>
 
-When every gear between the pinions and the turret simply meshes with the next one, the gears in between cancel out: each pinion turns `200 / 19` or `200 / 21` times per turret turn, whichever gear it touches. So in these three layouts you give `EasyCRT` the **turret** gear's tooth count, and `solve` returns the turret angle with no conversion:
+When every gear between the pinions and the turret simply meshes with the next one, the gears in between cancel out: each pinion turns `200 / 19` or `200 / 21` times per turret turn, whichever gear it touches. So in these three layouts you give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) the **turret** gear's tooth count, and `solve` returns the turret angle with no conversion:
 
 | Layout | Where the pinions mesh                                  | Encoder direction                                                            |
 | ------ | ------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -195,7 +195,7 @@ if (auto turretAngle = crt.Solve(encoderA, encoderB)) {
 
 <figure><img src="../.gitbook/assets/easycrt-layout-3-motion.gif" alt="Animation of layout 3: the turret gear turns the common gear, which turns both encoder pinions"><figcaption><p>Layout 3: the pinions mesh with a common gear.</p></figcaption></figure>
 
-You can also give `EasyCRT` the drive gear's or common gear's own tooth count and scale the result by that stage's `MechanismGearing`, as in layout 4. The answer and the unique range in turret turns are the same.
+You can also give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) the drive gear's or common gear's own tooth count and scale the result by that stage's [`MechanismGearing`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/mechanism-gearing), as in layout 4. The answer and the unique range in turret turns are the same.
 
 </details>
 
@@ -205,7 +205,7 @@ You can also give `EasyCRT` the drive gear's or common gear's own tooth count an
 
 <figure><img src="../.gitbook/assets/easycrt-compound.png" alt="A 60 tooth shared gear and a 40 tooth drive gear on the same shaft, with the drive gear meshing with the turret gear, so the tooth counts do not cancel"><figcaption><p>Two different gears on one shaft change the ratio.</p></figcaption></figure>
 
-Both pinions mesh with a second gear fixed to the same shaft as the motor's drive gear. Two different gears on one shaft do not cancel, so the shortcut does not work. Give `EasyCRT` the 60 tooth gear, which makes `solve` return the shaft angle, and multiply by the shaft to turret `MechanismGearing`. The same applies whenever the shared gear sits behind a gearbox stage. The pinions turn the same way as the turret.
+Both pinions mesh with a second gear fixed to the same shaft as the motor's drive gear. Two different gears on one shaft do not cancel, so the shortcut does not work. Give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) the 60 tooth gear, which makes `solve` return the shaft angle, and multiply by the shaft to turret [`MechanismGearing`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/mechanism-gearing). The same applies whenever the shared gear sits behind a gearbox stage. The pinions turn the same way as the turret.
 
 {% tabs %}
 {% tab title="Java" %}
@@ -254,11 +254,11 @@ if (auto shaftAngle = crt.Solve(encoderA, encoderB)) {
 {% endtab %}
 {% endtabs %}
 
-Layout 4 also has a shorter unique range. 399 teeth of the 60 tooth gear is `399 / 60 = 6.65` turns of the shaft, which is `6.65 / 5 = 1.33` turns of the turret, against 1.995 in layouts 1 to 3. A bigger gear on the shaft uses the range up faster. The unique range in turret turns is `getUniqueRange()` multiplied by `shaftToTurret.getRotorToMechanismRatio()`.
+Layout 4 also has a shorter unique range. 399 teeth of the 60 tooth gear is `399 / 60 = 6.65` turns of the shaft, which is `6.65 / 5 = 1.33` turns of the turret, against 1.995 in layouts 1 to 3. A bigger gear on the shaft uses the range up faster. The unique range in turret turns is [`getUniqueRange()`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) multiplied by [`shaftToTurret.getRotorToMechanismRatio()`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/mechanism-gearing#methods).
 
 #### Travel that is not centered on zero
 
-`solve(a, b)` assumes the mechanism's zero is in the middle of its travel, and returns an angle within half the unique range either side of zero. For a turret that goes from 0 to 540 degrees, give the travel:
+[`solve(a, b)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) assumes the mechanism's zero is in the middle of its travel, and returns an angle within half the unique range either side of zero. For a turret that goes from 0 to 540 degrees, give the travel:
 
 {% tabs %}
 {% tab title="Java" %}
@@ -291,7 +291,7 @@ crt.solve(encoderA.get(), encoderB.get(),
 <figure><img src="../.gitbook/assets/easycrt-range.png" alt="Number line of the turret angle showing the 1.995 turn unique range with the turret travel and hard stops inside it"><figcaption><p>The travel has to fit inside the unique range.</p></figcaption></figure>
 
 {% hint style="info" %}
-Pass `setEncoderPosition(...)` the mechanism angle, not the rotor angle: it applies the `MechanismGearing` from the config, so multiplying first would apply the gearing twice. The rotor angle it ends up setting is `turretAngle.times(motorToTurret.getMechanismToRotorRatio())`.
+Pass [`setEncoderPosition(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder) the mechanism angle, not the rotor angle: it applies the [`MechanismGearing`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/mechanism-gearing) from the config, so multiplying first would apply the gearing twice. The rotor angle it ends up setting is `turretAngle.times(motorToTurret.getMechanismToRotorRatio())`.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -304,7 +304,7 @@ The `BroncBotz_2026` examples have a complete `Turret` class: [Commands v2](http
 
 ### Step 4: Check your margin
 
-`EasyCRT` has no tolerance setting. It works the tolerance out from the gears:
+[`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) has no tolerance setting. It works the tolerance out from the gears:
 
 * Neighboring candidates predict encoder B readings `gcd(a, b) / b` of a rotation apart. For 19 and 21 teeth that is 1/21 of a rotation, about 17 degrees of encoder B.
 * A match is accepted when encoder B is within a quarter of that gap of its prediction, about 4.3 degrees here. Anything further off returns empty instead of a guess.
@@ -339,7 +339,7 @@ The accuracy of the result comes from encoder A alone: an error on encoder A sho
 
 If `solve` comes back empty near the ends of travel, your turret is probably sitting just outside the range you gave. Use a range with room on both sides.
 
-For example, instead of `solve(a, b, Rotations.of(0), Rotations.of(2))` use `solve(a, b, Rotations.of(-0.1), Rotations.of(2.1))`, as long as the range is still shorter than `getUniqueRange()`. `solve(a, b)` already does this for travel centered on zero: it allows half of the unique range either side of zero.
+For example, instead of [`solve(a, b, Rotations.of(0), Rotations.of(2))`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) use [`solve(a, b, Rotations.of(-0.1), Rotations.of(2.1))`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods), as long as the range is still shorter than [`getUniqueRange()`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods). [`solve(a, b)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) already does this for travel centered on zero: it allows half of the unique range either side of zero.
 
 If your turret is outside the unique range, your CRT reading will be very **VERY** off.
 {% endhint %}
@@ -358,7 +358,7 @@ Two failures are worth seeing in motion.
 | Angle is off by a fixed amount                               | Encoder A's zero is off. The result follows encoder A.                                                                   |
 | Angle is off by a whole number of pinion turns               | The readings were taken while moving, or encoder B's zero is off.                                                        |
 | Angle is mirrored                                            | Both encoders count the wrong way.                                                                                       |
-| `solve(a, b, min, max)` throws an `IllegalArgumentException` | The travel is longer than the unique range. Choose different pinions.                                                    |
+| [`solve(a, b, min, max)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) throws an `IllegalArgumentException` | The travel is longer than the unique range. Choose different pinions.                                                    |
 
 ### Checklist
 

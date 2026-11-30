@@ -4,13 +4,13 @@
 **Source:** `vendordep/src/test/native/cpp/NovaWrapperParityTest.cpp`\
 **Tags:** `[NovaParity]`
 
-Checks that the C++ `NovaWrapper` behaves like the Java `NovaWrapper`: the same config options are accepted or rejected, encoders read the same values, and the closed loop, gains, soft limits and wrapping go to the Thrifty Nova in the same cases.
+Checks that the C++ [`NovaWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/NovaWrapper.html) behaves like the Java [`NovaWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/NovaWrapper.html): the same config options are accepted or rejected, encoders read the same values, and the closed loop, gains, soft limits and wrapping go to the Thrifty Nova in the same cases.
 
 ## Setup
 
 * Each test builds a new Thrifty Nova (and a Thrifty CAN encoder where needed) driving a NEO, on a CAN bus no other test uses.
 * The base config has a 12:1 gearing, a 40 A stator current limit, brake mode and closed loop mode.
-* In simulation the Nova runs the closed loop in its `NovaSimSupplier`, so tests step it with `SimIterate()`. Tests that read back a value sent to the Nova retry for up to 0.5 s.
+* In simulation the Nova runs the closed loop in its [`NovaSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/NovaSimSupplier.html), so tests step it with `SimIterate()`. Tests that read back a value sent to the Nova retry for up to 0.5 s.
 * A closed loop period of 1 ms means the Nova runs the loop; 20 ms means the SystemCore runs it.
 
 ## Tests

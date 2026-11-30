@@ -30,7 +30,7 @@ Give the drum radius, the chain pitch and teeth, or the pinion's pitch circumfer
 {% step %}
 ### Set how the stages are rigged
 
-Add [`withCascadingElevatorStages`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withCascadingElevatorStages%28int%29) for a cascading elevator and nothing for a single stage or continuous one: see [how the stages are rigged](kinds.md#how-the-stages-are-rigged).
+Add [`withCascadingElevatorStages`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) for a cascading elevator and nothing for a single stage or continuous one: see [how the stages are rigged](kinds.md#how-the-stages-are-rigged).
 {% endstep %}
 
 {% step %}
@@ -60,7 +60,7 @@ Put [`withHardLimits`](../../reference/mechanism-configs/shared-options.md#withh
 {% step %}
 ### Describe it to the simulator
 
-Set [`withCarriageWeight`](../../reference/mechanism-configs/elevator-config.md#withcarriageweight), and [`withHorizontalElevator()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ElevatorConfig.html#withHorizontalElevator%28%29) for a level slide.
+Set [`withCarriageWeight`](../../reference/mechanism-configs/elevator-config.md#withcarriageweight), and [`withHorizontalElevator()`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#builder-methods) for a level slide.
 {% endstep %}
 {% endstepper %}
 
@@ -81,8 +81,8 @@ A level rack and pinion slide has no weight to hold, so it tunes differently:
 
 * **kG is 0.** Skip the two voltage test for kG. Find kS on its own: the voltage at which the slide just starts to move, in either direction.
 * **kS matters more.** A slide's resistance is nearly all friction, so a good kS does most of the work at low speed.
-* **Expect backlash.** The gap between the pinion and the rack means the carriage can move a little with the motor still. Do not raise kP to chase it, or the slide will buzz back and forth across the gap. Use a [`runTo`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Elevator.html#runTo%28org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance%29) tolerance wider than the backlash.
-* **Simulate it level.** Use [`withHorizontalElevator()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ElevatorConfig.html#withHorizontalElevator%28%29), and give it [its own simulation gains](../simulation-only-pid-+-feedforward.md), because the simulation has no friction or backlash.
+* **Expect backlash.** The gap between the pinion and the rack means the carriage can move a little with the motor still. Do not raise kP to chase it, or the slide will buzz back and forth across the gap. Use a [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) tolerance wider than the backlash.
+* **Simulate it level.** Use [`withHorizontalElevator()`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#builder-methods), and give it [its own simulation gains](../simulation-only-pid-+-feedforward.md), because the simulation has no friction or backlash.
 
 A rack and pinion that lifts vertically is tuned like any other elevator, with kG.
 {% endtab %}
@@ -90,7 +90,7 @@ A rack and pinion that lifts vertically is tuned like any other elevator, with k
 {% tab title="Cascading" %}
 Everything is measured at the carriage, which moves several times further than the stage the motor pulls:
 
-* **Check the stage count first.** The distance check in the configuration steps is what catches a wrong [`withCascadingElevatorStages`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withCascadingElevatorStages%28int%29).
+* **Check the stage count first.** The distance check in the configuration steps is what catches a wrong [`withCascadingElevatorStages`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).
 * **Expect a larger kG.** The motor lifts the carriage through a mechanical disadvantage, and lifts the moving stages as well, so it needs more voltage to hold than a single stage with the same carriage.
 * **Profile limits are the carriage's.** A maximum velocity of 1.5 m/s is the carriage moving at 1.5 m/s. The first stage moves at a fraction of that.
 * **Watch the current.** Because of the disadvantage, a cascading elevator draws more current for the same load. If it cannot reach the top, see [when tuning does not help](../../tutorials/troubleshooting.md#when-tuning-does-not-help).

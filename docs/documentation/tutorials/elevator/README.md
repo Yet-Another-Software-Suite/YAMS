@@ -6,12 +6,12 @@ icon: elevator
 # Elevator
 
 {% hint style="info" %}
-Two motors on one shaft or gearbox? Add the second as a follower with `withFollowers`. Two motors that aren't on the same shaft or gearbox, such as one on each side of the mechanism? Make the second a loosely coupled follower with `withLooselyCoupledFollowers`: the mechanism still works as this tutorial shows. [Followers](../../reference/editor/config/followers.md) explains both.
+Two motors on one shaft or gearbox? Add the second as a follower with [`withFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry). Two motors that aren't on the same shaft or gearbox, such as one on each side of the mechanism? Make the second a loosely coupled follower with [`withLooselyCoupledFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): the mechanism still works as this tutorial shows. [Followers](../../reference/editor/config/followers.md) explains both.
 {% endhint %}
 
 ## Intro
 
-At the end of this tutorial you will have an `Elevator` that works in both real life and simulation with the same code!
+At the end of this tutorial you will have an [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) that works in both real life and simulation with the same code!
 
 {% columns %}
 {% column %}
@@ -31,16 +31,16 @@ At the end of this tutorial you will have an `Elevator` that works in both real 
 
 ## Details
 
-This `Elevator` uses the following hardware and controls:
+This [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) uses the following hardware and controls:
 
-* A `SparkMax` driving one NEO controls the `Elevator`
-* A `12:1` gearbox on the `Elevator`
+* A `SparkMax` driving one NEO controls the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator)
+* A `12:1` gearbox on the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator)
 * \#25 chain on a 22 tooth sprocket lifts the carriage
-* Holding the bottom face button (`A` on an Xbox controller) takes the `Elevator` to 0.5 m
-* Holding the right face button (`B` on an Xbox controller) takes the `Elevator` to 1 m
-* Holding the left face button (`X` on an Xbox controller) drives the `Elevator` up
-* Holding the top face button (`Y` on an Xbox controller) drives the `Elevator` down
-* With no button held, the `Elevator` goes to 0 m
+* Holding the bottom face button (`A` on an Xbox controller) takes the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) to 0.5 m
+* Holding the right face button (`B` on an Xbox controller) takes the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) to 1 m
+* Holding the left face button (`X` on an Xbox controller) drives the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) up
+* Holding the top face button (`Y` on an Xbox controller) drives the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) down
+* With no button held, the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) goes to 0 m
 
 ## The steps
 
@@ -51,9 +51,9 @@ Every step has a tab for **Java with Commands v2**, **Java with Commands v3** an
 | Step                                                | What you do                                                                                   |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | [Before you start](../project-setup/)               | Create a WPILib project and install YAMS and REVLib. Skip this if you already have a project. |
-| [Step 1: The motor controller](motor-controller.md) | Configure the `SparkMax` and wrap it in a `SmartMotorController`.                             |
-| [Step 2: The elevator](mechanism.md)                | Describe the elevator with an `ElevatorConfig` and create the `Elevator`.                     |
-| [Step 3: Commands and buttons](commands.md)         | Turn the `Elevator` into commands and bind them to controller buttons.                        |
+| [Step 1: The motor controller](motor-controller.md) | Configure the `SparkMax` and wrap it in a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller).                             |
+| [Step 2: The elevator](mechanism.md)                | Describe the elevator with an [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config) and create the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator).                     |
+| [Step 3: Commands and buttons](commands.md)         | Turn the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) into commands and bind them to controller buttons.                        |
 | [Step 4: Simulate it](simulate.md)                  | Run the code on your computer and drive the elevator with a controller.                       |
 | [Step 5: Tune it](tune.md)                          | Find `kG`, `kP` and the profile while the simulation runs, and copy them into your code.      |
 | [Step 6: Run it on the robot](../arm/robot.md)      | The arm's robot step, with the elevator differences listed at the end of step 5.              |

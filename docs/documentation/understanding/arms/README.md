@@ -4,7 +4,7 @@ icon: hand-fist
 
 # Arms
 
-An `Arm` is a mechanism that swings about a pivot and has to hold itself up against gravity: an intake arm, a shooter hood that tilts, a climber hook.
+An [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) is a mechanism that swings about a pivot and has to hold itself up against gravity: an intake arm, a shooter hood that tilts, a climber hook.
 
 ## How an arm works
 
@@ -112,23 +112,23 @@ The gains (`kP` of 4, `kG` of 0.3, `kV` of 1.2) and the profile are placeholders
 
 ## Controlling an arm
 
-An arm takes `Angle` targets: [`arm.setAngle(Degrees.of(45))`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Arm.html#setAngle%28org.wpilib.units.measure.Angle%29) goes to 45° and holds it, [`arm.runTo(Degrees.of(45), Degrees.of(2))`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Arm.html#runTo%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) ends when it gets there, and [`arm.getAngle()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#getAngle%28%29) reads where it is. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
+An arm takes `Angle` targets: [`arm.setAngle(Degrees.of(45))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) goes to 45° and holds it, [`arm.runTo(Degrees.of(45), Degrees.of(2))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) ends when it gets there, and [`arm.getAngle()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) reads where it is. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
 
 ## Absolute encoders
 
 An arm that does not know where it is when the robot turns on has to be started in the same place every time. An absolute encoder removes that.
 
 {% hint style="warning" %}
-YAMS reads an absolute encoder through the motor controller, so it must be one that motor controller supports: see [Encoders](../../reference/editor/config/encoders.md#withexternalencoder). For any other encoder, read it yourself and call [`SmartMotorController.setEncoderPosition`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html#setEncoderPosition%28org.wpilib.units.measure.Angle%29) once at startup.
+YAMS reads an absolute encoder through the motor controller, so it must be one that motor controller supports: see [Encoders](../../reference/editor/config/encoders.md#withexternalencoder). For any other encoder, read it yourself and call [`SmartMotorController.setEncoderPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder) once at startup.
 {% endhint %}
 
 [How do I use absolute encoders on my arm?](../../how-to-mechanisms/how-do-i-use-absolute-encoders-on-my-arm.md) has a complete example for each vendor, including the [zero offset](../../reference/editor/config/encoders.md#withexternalencoderzerooffset) that makes the encoder read 0 when the arm is level.
 
 ## ArmConfig options
 
-Every `ArmConfig` option is on the [ArmConfig](../../reference/mechanism-configs/arm-config.md) page under this one, with a graphic and an example for each. Options shared by every mechanism are in [Shared options](../../reference/mechanism-configs/shared-options.md).
+Every [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config) option is on the [ArmConfig](../../reference/mechanism-configs/arm-config.md) page under this one, with a graphic and an example for each. Options shared by every mechanism are in [Shared options](../../reference/mechanism-configs/shared-options.md).
 
-An `Arm` needs its length, hard limits and a starting position before it can be created in simulation: see [what simulation needs](../../reference/mechanism-configs/#what-simulation-needs).
+An [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) needs its length, hard limits and a starting position before it can be created in simulation: see [what simulation needs](../../reference/mechanism-configs/#what-simulation-needs).
 
 ## More on the arm
 

@@ -6,7 +6,7 @@ icon: fan
 
 A flywheel is anything that spins to a speed: shooters, rollers, intakes, feeders and indexers. The [Flywheels/Intakes](../../understanding/flywheels-intakes/README.md) page shows a complete flywheel.
 
-`FlyWheelConfig` has the [shared options](shared-options.md) except hard limits, and two of its own.
+[`FlyWheelConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config) has the [shared options](shared-options.md) except hard limits, and two of its own.
 
 ## `withDiameter`
 
@@ -35,9 +35,9 @@ Draws the flywheel's speed as a needle instead of a line that spins with the whe
 new FlyWheelConfig().withSpeedometerSimulation(RPM.of(6000)); // the speed at the top of the dial
 ```
 
-Give it the fastest speed you expect. `disableSpeedometerSimulation()` turns it back off.
+Give it the fastest speed you expect. [`disableSpeedometerSimulation()`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config#builder-methods) turns it back off.
 
-`withSpeedometerSimulation()`, with no speed, turns it back on with the speed you gave before, for example on a copy of a config that had it turned off. It throws a `FlyWheelConfigurationException` if no speed was ever given.
+[`withSpeedometerSimulation()`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config#builder-methods), with no speed, turns it back on with the speed you gave before, for example on a copy of a config that had it turned off. It throws a `FlyWheelConfigurationException` if no speed was ever given.
 
 **Used in:** simulation only.
 

@@ -65,7 +65,7 @@ A pivot is tuned like an arm without the kG step: follow [Step 5 of the Arm tuto
 {% endtab %}
 
 {% tab title="Wrist" %}
-* **Tune it at several arm angles.** Because a `Pivot` does not account for gravity, an unbalanced wrist is pushed around by it as the arm moves. Tune with the arm level, where that is worst, then check with the arm up and down.
+* **Tune it at several arm angles.** Because a [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) does not account for gravity, an unbalanced wrist is pushed around by it as the arm moves. Tune with the arm level, where that is worst, then check with the arm up and down.
 * **Raise kP to hold against gravity** if you cannot balance the wrist. Expect a small steady error that changes with the arm's angle.
 * **Tune it holding a game piece**, which changes both its weight and its balance.
 * **Check the limits with the arm in every position.** A wrist that clears the robot with the arm up may hit it with the arm down.

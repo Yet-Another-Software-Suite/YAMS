@@ -9,10 +9,10 @@ The [YAMS Live Tuner](https://tuning.yassrobotics.com/) is a web page that tunes
 It writes the same `NT:/Tuning` keys you would edit in AdvantageScope or Elastic, so everything on the [Live tuning](./) page still applies.
 
 {% hint style="warning" %}
-The Live Tuner drives the motor at a voltage while it checks the inversion and the range of motion. That needs YAMS v2026.10.22 or newer, which adds `voltage/enabled` and `voltage/setpoint` to live tuning, and registers the `Live Tuning` command for mechanisms such as `Elevator` and `Arm`.
+The Live Tuner drives the motor at a voltage while it checks the inversion and the range of motion. That needs YAMS v2026.10.22 or newer, which adds `voltage/enabled` and `voltage/setpoint` to live tuning, and registers the `Live Tuning` command for mechanisms such as [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) and [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm).
 {% endhint %}
 
-The screenshots below come from the YAMS Commands v3 examples running in simulation: the BroncBotz 2025 elevator and coral arm, the BroncBotz 2026 turret and kicker, and the `double_flywheel` example. Each motor is set up with `withTelemetry(name, TelemetryVerbosity.HIGH)` and its mechanism with `withTelemetry(...)` too, which is all live tuning needs.
+The screenshots below come from the YAMS Commands v3 examples running in simulation: the BroncBotz 2025 elevator and coral arm, the BroncBotz 2026 turret and kicker, and the `double_flywheel` example. Each motor is set up with [`withTelemetry(name, TelemetryVerbosity.HIGH)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) and its mechanism with [`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) too, which is all live tuning needs.
 
 {% hint style="danger" %}
 Like all tuning, this can be **dangerous** on a real robot. Practice in simulation first. Press **Space** anywhere on the page, or the red **STOP** button at the top, to stop straight away, and keep a hand on the Driver Station's disable.
@@ -118,7 +118,7 @@ Start with a fraction of a volt, at least 0.25 V, and raise it until the mechani
 {% endtab %}
 {% endtabs %}
 
-One direction is enough. Once it is ticked, set the voltage back to 0 and press **Finish check**. If the reading goes the wrong way, the Live Tuner warns you. Stop and fix `withMotorInverted(...)`, or the encoder inversion, in the robot code before going on.
+One direction is enough. Once it is ticked, set the voltage back to 0 and press **Finish check**. If the reading goes the wrong way, the Live Tuner warns you. Stop and fix [`withMotorInverted(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings), or the encoder inversion, in the robot code before going on.
 
 **Check it:** the direction is ticked, and the Range step opens.
 {% endstep %}
@@ -198,15 +198,15 @@ Turn on **Alternate setpoints** to switch between **Setpoint A** and **Setpoint 
 
 ## Copy the gains into your code
 
-Values sent from the Live Tuner are lost when the robot code restarts, so copy them from the **Gains** tab into the motor's `SmartMotorControllerConfig`:
+Values sent from the Live Tuner are lost when the robot code restarts, so copy them from the **Gains** tab into the motor's [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config):
 
 | On the Gains tab                         | Goes in                                                                                                                                                                                       |
 | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| kP, kI, kD                               | `withClosedLoopController(kP, kI, kD)`                                                                                                                                                        |
-| kS, kV, kA, and kG on an arm or elevator | `withFeedforward(new SimpleMotorFeedforward(kS, kV, kA))` for a flywheel or pivot, `new ArmFeedforward(kS, kG, kV, kA)` for an arm, `new ElevatorFeedforward(kS, kG, kV, kA)` for an elevator |
-| Max velocity, max acceleration           | `withTrapezoidalProfile(maxVelocity, maxAcceleration)`                                                                                                                                        |
+| kP, kI, kD                               | [`withClosedLoopController(kP, kI, kD)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)                                                                                                                                                        |
+| kS, kV, kA, and kG on an arm or elevator | [`withFeedforward(new SimpleMotorFeedforward(kS, kV, kA))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) for a flywheel or pivot, `new ArmFeedforward(kS, kG, kV, kA)` for an arm, `new ElevatorFeedforward(kS, kG, kV, kA)` for an elevator |
+| Max velocity, max acceleration           | [`withTrapezoidalProfile(maxVelocity, maxAcceleration)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)                                                                                                                                        |
 
-In simulation you tuned the simulation's gains: when the config has `withSimClosedLoopController(...)` and `withSimFeedforward(...)`, the simulation uses those, so copy the values into those lines instead, and tune again on the real robot for the others. Each tutorial shows the lines before and after: Copy the numbers into your code for the [Arm](../../tutorials/arm/tune.md#copy-the-numbers-into-your-code), the [Elevator](../../tutorials/elevator/tune.md#copy-the-numbers-into-your-code), the [Shooter](../../tutorials/shooter-flywheels/tune.md#copy-the-numbers-into-your-code) and the [Double FlyWheel](../../tutorials/double-flywheel/tune.md#copy-the-numbers-into-your-code).
+In simulation you tuned the simulation's gains: when the config has [`withSimClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) and [`withSimFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides), the simulation uses those, so copy the values into those lines instead, and tune again on the real robot for the others. Each tutorial shows the lines before and after: Copy the numbers into your code for the [Arm](../../tutorials/arm/tune.md#copy-the-numbers-into-your-code), the [Elevator](../../tutorials/elevator/tune.md#copy-the-numbers-into-your-code), the [Shooter](../../tutorials/shooter-flywheels/tune.md#copy-the-numbers-into-your-code) and the [Double FlyWheel](../../tutorials/double-flywheel/tune.md#copy-the-numbers-into-your-code).
 
 ## Double flywheels
 

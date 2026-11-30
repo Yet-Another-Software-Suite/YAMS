@@ -42,7 +42,7 @@ What kind of mechanism the ADRC drives. Required: there is no default, and build
 | ------------------------------------ | ------------------------------------ | ------------------------------------------------------------------------ |
 | `FLYWHEEL`                           | Shooters, flywheels, rollers         | First order, on speed                                                    |
 | `ARM`, `PIVOT`, `POSITION`           | Arms, pivots, turrets, wrists, hoods | First or second order, chosen when the robot starts                      |
-| `ELEVATOR`                           | Elevators                            | Like `POSITION`, in meters. Needs `withLinearClosedLoopController(true)` |
+| `ELEVATOR`                           | Elevators                            | Like `POSITION`, in meters. Needs [`withLinearClosedLoopController(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) |
 | `FIRST`, `SECOND`, `THIRD`, `FOURTH` | Anything else                        | That order, with your own `withB0(...)`                                  |
 
 `ARM`, `PIVOT`, `POSITION` and `ELEVATOR` choose first or second order from the motor's back-EMF time constant, which needs the motor config's [moment of inertia](config/simulation.md); [ADRC controllers](../../understanding/adrc-controllers/#two-kinds-of-position-loop) explains why. Without one, `ARM`, `PIVOT` and `POSITION` throw, and `ELEVATOR` stays first order. Once a controller is built, a config refuses an order that would build a different controller: use a new `ADRCConfig`.
@@ -99,7 +99,7 @@ Leave out the parameters for the method's defaults. They are checked when the co
 | `getModeledBackEmfTimeConstant()`      | The back-EMF time constant the built controller models, or empty when it is lumped.                      |
 | `getTdMethod()`, `getTdParams()`       | The tracking differentiator method and parameters, if set.                                               |
 | `resolveB0(motor, motorConfig)`        | The `b0` the controller will use: the one set, or the worked out one. Throws if it cannot be worked out. |
-| `clone()`                              | A deep copy, settings and gains included. Give each motor controller its own config.                     |
+| [`clone()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#utility)                              | A deep copy, settings and gains included. Give each motor controller its own config.                     |
 
 ## `ADRCController` on its own
 

@@ -36,7 +36,7 @@ PivotConfig config = new PivotConfig()
     .withTelemetry("Turret", TelemetryVerbosity.HIGH);
 ```
 
-**Use it** to track something by giving [`setAngle`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Pivot.html#setAngle%28org.wpilib.units.measure.Angle%29) a supplier, which it reads every loop. To aim at a point on the field, the turret's angle is the direction to the target minus the robot's heading:
+**Use it** to track something by giving [`setAngle`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#command-factories) a supplier, which it reads every loop. To aim at a point on the field, the turret's angle is the direction to the target minus the robot's heading:
 
 ```java
 // In TurretSubsystem. Never ends: bind it with whileTrue, or make it the default command.
@@ -73,6 +73,6 @@ PivotConfig config = new PivotConfig()
 
 **Use it** together with the arm it rides on. Keep the wrist in its own subsystem, and move the two from a command that owns neither, so each keeps its own default command.
 
-A `Pivot` does not account for gravity, so it suits a wrist that is balanced about its shaft. A heavy, unbalanced wrist is pulled on by gravity by an amount that depends on the arm's angle as well as its own, which neither `Pivot` nor `Arm` models. Balance the wrist if you can. If you cannot, expect to need more `kP`, and check it holds at every arm angle.
+A [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) does not account for gravity, so it suits a wrist that is balanced about its shaft. A heavy, unbalanced wrist is pulled on by gravity by an amount that depends on the arm's angle as well as its own, which neither [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) nor [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) models. Balance the wrist if you can. If you cannot, expect to need more `kP`, and check it holds at every arm angle.
 {% endtab %}
 {% endtabs %}
