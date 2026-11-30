@@ -59,7 +59,7 @@ A port of the FIRST 2026 KitBot code to WPILib 2027, Commands v3 and YAMS.
 
 ### Behavior differences
 
-- `setCANTimeout(250)` and the explicit REV `ResetMode`/`PersistMode` flags are no longer called. The controllers are built with the 2027 `CANPorts.fromBusId(1)` API.
+- `setCANTimeout(250)` and the explicit REV `ResetMode`/`PersistMode` flags are no longer called. The controllers are built with `CANPort.CAN_S0`, the SystemCore's first CAN port.
 - Every fuel command runs a command on both rollers, so starting one fuel command still interrupts another, as it did with the single original subsystem.
 - The auto now reaches the launch step. In the original, the "stop driving" step used the same never-ending `driveArcade` command, so the sequence never got past it; here the auto drives for 0.25 s, then commands the motors to zero once and moves on.
 - Outside teleop the drive's default command holds the motors at zero (feeding motor safety) instead of reading the driver's joysticks.

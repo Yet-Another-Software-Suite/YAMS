@@ -8,9 +8,9 @@ import static first.robot.Constants.ClimberConstants.*;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.util.CANPorts;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.SubsystemBase;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.system.DCMotor;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.core.gearing.MechanismGearing;
@@ -22,7 +22,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 
 /** Climber hooks driven by one brushed motor, open loop. */
 public class Climber extends SubsystemBase {
-  private final SparkMax climberMotor = new SparkMax(CANPorts.fromBusId(1), kMotorId, MotorType.kBrushed);
+  private final SparkMax climberMotor = new SparkMax(CANPort.CAN_S0, kMotorId, MotorType.kBrushed);
 
   private final SmartMotorControllerConfig climberConfig = new SmartMotorControllerConfig(this)
       .withControlMode(ControlMode.OPEN_LOOP)

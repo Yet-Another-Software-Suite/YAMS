@@ -9,6 +9,7 @@ import static org.wpilib.units.Units.DegreesPerSecondPerSecond;
 import static org.wpilib.units.Units.Inches;
 import static org.wpilib.units.Units.Pounds;
 
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.AngularAcceleration;
 import org.wpilib.units.measure.AngularVelocity;
@@ -30,8 +31,8 @@ public final class Constants {
   public static final class ArmConstants {
     private ArmConstants() {}
 
-    /** CAN bus and ID of the A301. */
-    public static final int CAN_BUS = 1;
+    /** The A301's CAN port, the MotionCore's first, and its CAN ID. */
+    public static final CANPort CAN_PORT = CANPort.CAN_D0;
     public static final int MOTOR_ID = 20;
 
     /** The A301's 64:1 gearbox, then a 3:1 chain from its output shaft to the arm. */

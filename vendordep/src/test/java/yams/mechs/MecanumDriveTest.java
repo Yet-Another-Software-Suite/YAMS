@@ -710,6 +710,8 @@ public class MecanumDriveTest {
     final OdometryPods pods = layout.equals("two pods") ? twoPods() : threePods();
     drive = new MecanumDrive(baseConfig(TelemetryVerbosity.LOW).withOdometryPods(pods));
     assertSame(pods, drive.getConfig().getOdometryPods().orElseThrow());
+    // The tests' drives have no gyro supplier: the simulation stands in for it.
+    assertFalse(drive.getConfig().hasGyro());
     subsystem.drive = drive;
     drive.resetOdometry(new Pose2d(1, 1, Rotation2d.fromDegrees(30)));
     run(drive.drive(() -> new ChassisVelocities(0.6, 0.4, 1)), 2);

@@ -10,11 +10,11 @@ import static org.wpilib.units.Units.Seconds;
 
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.util.CANPorts;
 import first.robot.Constants.IntakeSubsystemConstants;
 import first.robot.Constants.IntakeSubsystemConstants.ConveyorSetpoints;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.system.DCMotor;
 import yams.commands3.config.SmartMotorControllerConfig;
 import yams.commands3.mechanisms.FlyWheel;
@@ -33,7 +33,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 public class ConveyorMechanism implements Mechanism
 {
   // Initialize conveyor SPARK. We will use open loop control for this.
-  private final SparkFlex conveyorMotor = new SparkFlex(CANPorts.fromBusId(1),
+  private final SparkFlex conveyorMotor = new SparkFlex(CANPort.CAN_S0,
                                                         IntakeSubsystemConstants.kConveyorMotorCanId,
                                                         MotorType.kBrushless);
 

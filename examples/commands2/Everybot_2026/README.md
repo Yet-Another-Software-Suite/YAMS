@@ -64,4 +64,4 @@ Every motor is a SPARK MAX wrapped in a YAMS `SparkWrapper` and driven open loop
 ### Behavior differences
 
 - **Eject speed.** The original Eject read the `"Intaking intake roller value"` dashboard key, so by default it ran the rollers at -0.6. The port uses `INTAKE_EJECT_PERCENT` (-0.8), which the original only used as the fallback when that key was missing. The feeder still runs at 0.6 (`INDEXER_LAUNCHING_PERCENT`).
-- `setCANTimeout(250)` and the explicit REV `ResetMode`/`PersistMode` flags are no longer called. The controllers are built with the 2027 `CANPorts.fromBusId(1)` API.
+- `setCANTimeout(250)` and the explicit REV `ResetMode`/`PersistMode` flags are no longer called. The controllers are built with `CANPort.CAN_S0`, the SystemCore's first CAN port.

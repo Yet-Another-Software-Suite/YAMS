@@ -3,14 +3,13 @@
 
 package first.robot.subsystems;
 
-import static first.robot.Constants.CAN_BUS;
+import static first.robot.Constants.CAN_PORT;
 import static first.robot.Constants.DriveConstants.*;
 import static org.wpilib.units.Units.KilogramSquareMeters;
 import static org.wpilib.units.Units.Kilograms;
 import static org.wpilib.units.Units.Meters;
 
 import com.revrobotics.spark.A301;
-import com.revrobotics.util.CANPorts;
 import java.util.function.DoubleSupplier;
 import java.util.function.Supplier;
 import org.wpilib.command2.Command;
@@ -61,7 +60,7 @@ public class DriveSubsystem extends SubsystemBase {
    */
   private SmartMotorController wheelMotor(String name, int canId) {
     double wheelRadius = WHEEL_DIAMETER.in(Meters) / 2;
-    return new A301Wrapper(new A301(CANPorts.fromBusId(CAN_BUS), canId), new SmartMotorControllerConfig(this)
+    return new A301Wrapper(new A301(CAN_PORT, canId), new SmartMotorControllerConfig(this)
         .withGearing(new MechanismGearing(GEARBOX_REDUCTION))
         .withClosedLoopController(WHEEL_KP, 0, 0)
         .withFeedforward(new SimpleMotorFeedforward(0, WHEEL_KV))

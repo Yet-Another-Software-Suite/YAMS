@@ -223,7 +223,23 @@ At `HIGH` verbosity `SwerveDriveTelemetryConfig` also publishes tunable keys for
 
 ## Mecanum drive telemetry
 
-A mecanum drive publishes the same kind of structs as a swerve drive: its pose, chassis velocities and wheel velocities, with `MecanumDriveTelemetryConfig` in place of `SwerveDriveTelemetryConfig`. Each wheel motor publishes its own telemetry under the drive's `motors` table. [Mecanum Drive](mecanum-drive.md#telemetry) lists every key and its verbosity.
+A mecanum drive publishes the same kind of structs as a swerve drive: its pose, chassis velocities and wheel velocities, with `MecanumDriveTelemetryConfig` in place of `SwerveDriveTelemetryConfig`. Each wheel motor publishes its own telemetry under the drive's `motors` table.
+
+The drive publishes under `NT:/Mechanisms/<name>`:
+
+| Key                                                   | Verbosity | What it is                                                            |
+| ----------------------------------------------------- | --------- | --------------------------------------------------------------------- |
+| `pose`, `rotation`, `gyro`                            | `LOW`     | The pose estimate, its rotation and the gyro's heading. `gyro` is left out on a robot with no gyro, whose three odometry pods measure the heading. |
+| `chassis/desired`, `chassis/current`                  | `LOW`     | The robot relative speed asked for and the measured one.              |
+| `wheels/desired`, `wheels/current`                    | `LOW`     | Every wheel's velocity asked for and measured, as a `MecanumDriveWheelVelocities`. |
+| `maxWheelVelocity`                                    | `LOW`     | The maximum wheel speed, if set.                                      |
+| `chassis/field`, `wheels/positions`                   | `MID`     | The field relative speed and the distance each wheel has driven.      |
+| `field`                                               | any       | A `Field2d` with the robot.                            |
+| `motors/<motor>/...`                                  | the motor's own | Each wheel motor's telemetry, by the name given to its `withTelemetry(...)`. |
+
+At `HIGH` verbosity the drive also publishes the live tuning keys: see [Tune a mecanum drive](../how-to-tuning/live-tuning/mecanum-drive.md). For a robot driven open loop, `wheels/desired` is the duty cycles times the maximum wheel speed, or 0 without one.
+
+To choose each field yourself, pass a `MecanumDriveTelemetryConfig` to `withTelemetry(name, config)`. It has `withPose()`, `withRotation()`, `withGyro()`, `withCurrentWheelVelocities()`, `withDesiredWheelVelocities()`, `withWheelPositions()`, the chassis speed fields and `withDataLogName(...)`, and works the same way as the [swerve drive telemetry config](#swerve-drive-telemetry).
 
 ## Units
 

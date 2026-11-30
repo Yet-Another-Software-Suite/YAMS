@@ -11,11 +11,11 @@ import static org.wpilib.units.Units.Volts;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.util.CANPorts;
 import first.robot.Constants;
 import java.util.Optional;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.units.measure.AngularVelocity;
 import yams.commands3.config.SmartMotorControllerConfig;
@@ -47,7 +47,7 @@ public class ADRCShooterMechanism implements Mechanism {
   private static final DCMotor MOTOR = DCMotor.getNEO(1);
 
   private final SmartMotorController motor = new SparkWrapper(
-      new SparkMax(CANPorts.fromBusId(1), Constants.SHOOTER_MOTOR_ID, MotorType.kBrushless),
+      new SparkMax(CANPort.CAN_S0, Constants.SHOOTER_MOTOR_ID, MotorType.kBrushless),
       MOTOR,
       new SmartMotorControllerConfig(this)
           .withControlMode(ControlMode.CLOSED_LOOP)

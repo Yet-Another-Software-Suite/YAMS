@@ -701,6 +701,16 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
   }
 
   /**
+   * Whether a gyro supplier was set with {@link #withGyro(Supplier)}. A drive whose
+   * {@link OdometryPods#threePods three odometry pods} measure the heading can run without one.
+   *
+   * @return True if a gyro supplier is set.
+   */
+  public boolean hasGyro() {
+    return gyroSupplier.isPresent();
+  }
+
+  /**
    * Get the starting pose of the robot.
    *
    * @return {@link Pose2d} of the robot.

@@ -11,6 +11,9 @@ SystemCore and sends the A301s voltages.
 * **Intake**: an A301 on its 3:1 gearbox driving a 2 inch roller, open loop at a voltage.
 * **Flywheel**: an A301 on its 3:1 gearbox driving a 3 inch wheel, closed loop at 3,000 RPM.
 
+Every A301 is on the MotionCore's first CAN port, `CANPort.CAN_D0`, set as `CAN_PORT` in
+`Constants.java`.
+
 The gains in `Constants.java` were found in simulation for a 30 lb robot. Tune them again on the
 real robot: the drive's live tuning is under `/Tuning/Drive`.
 

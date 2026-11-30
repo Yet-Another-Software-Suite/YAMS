@@ -8,6 +8,7 @@ import static org.wpilib.units.Units.Volts;
 
 import java.util.EnumSet;
 import java.util.Map;
+import org.wpilib.framework.RobotBase;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
@@ -109,7 +110,13 @@ public class MecanumDriveTelemetry {
       switch (stt.getField()) {
         case Pose -> ((StructTelemetry<Pose2d, StructTelemetryField>) stt).set(drive.getPose());
         case Rotation -> ((StructTelemetry<Rotation2d, StructTelemetryField>) stt).set(drive.getRotation());
-        case Gyro -> ((StructTelemetry<Rotation2d, StructTelemetryField>) stt).set(drive.getGyroRotation3d().toRotation2d());
+        case Gyro -> {
+          // A robot whose three odometry pods measure the heading may have no gyro: publish it only
+          // when there is one (or in simulation, where the drive simulates it).
+          if (RobotBase.isSimulation() || cfg.hasGyro()) {
+            ((StructTelemetry<Rotation2d, StructTelemetryField>) stt).set(drive.getGyroRotation3d().toRotation2d());
+          }
+        }
         case DesiredRobotRelativeChassisSpeeds -> ((StructTelemetry<ChassisVelocities, StructTelemetryField>) stt).set(drive.getDesiredChassisSpeeds());
         case CurrentRobotRelativeChassisSpeeds -> ((StructTelemetry<ChassisVelocities, StructTelemetryField>) stt).set(drive.getRobotRelativeSpeed());
         case FieldRelativeChassisSpeeds -> ((StructTelemetry<ChassisVelocities, StructTelemetryField>) stt).set(drive.getFieldRelativeSpeed());

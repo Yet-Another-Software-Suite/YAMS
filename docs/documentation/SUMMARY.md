@@ -71,6 +71,7 @@
 * [How do I tune my elevator in rotations instead of meters?](how-to-motor-controllers-and-sensors/how-to-disable-linear-closed-loop-control.md)
 * [How do I detect a game piece from motor current?](how-to-motor-controllers-and-sensors/how-do-i-sense-activity-based-off-of-the-current.md)
 * [How do I use a gyro mounted on its side?](how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)
+* [How do I set up odometry pods?](how-to-motor-controllers-and-sensors/how-do-i-set-up-odometry-pods.md)
 * [How do I limit power consumption?](how-to-motor-controllers-and-sensors/limiting-power-consumption.md)
 
 ## How-to: Simulation and logging

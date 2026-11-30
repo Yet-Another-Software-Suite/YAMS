@@ -9,9 +9,9 @@ import static org.wpilib.units.Units.Inches;
 import static org.wpilib.units.Units.Pounds;
 import static org.wpilib.units.Units.Volts;
 
-import com.revrobotics.util.CANPorts;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.units.measure.AngularVelocity;
 import org.wpilib.units.measure.Current;
@@ -67,7 +67,7 @@ public class IndexerMechanism implements Mechanism
 
   // CAN ID 21 -- check against the robot wiring diagram if swapping hardware.
   // (ID 20 is the shooter's SparkMax.)
-  private final SparkMax someMotor = new SparkMax(CANPorts.fromBusId(1), 21, MotorType.kBrushless);
+  private final SparkMax someMotor = new SparkMax(CANPort.CAN_S0, 21, MotorType.kBrushless);
 
   private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
       // 3:4 box = 12:1 total reduction. Fast enough for reliable feeding without

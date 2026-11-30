@@ -5,8 +5,8 @@ package first.robot.subsystems;
 
 import static org.wpilib.units.Units.Inches;
 
-import com.revrobotics.util.CANPorts;
 import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.util.Pair;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.units.measure.Distance;
@@ -26,11 +26,11 @@ public class DiffDriveSubsystem extends SubsystemBase {
   private MechanismGearing gearing = new MechanismGearing(3, 4);
   private Distance wheelDiameter = Inches.of(4);
 
-  private SparkMax leftMotor  = new SparkMax(CANPorts.fromBusId(1), 21, SparkMax.MotorType.kBrushless);
-  private SparkMax rightMotor = new SparkMax(CANPorts.fromBusId(1), 24, SparkMax.MotorType.kBrushless);
+  private SparkMax leftMotor  = new SparkMax(CANPort.CAN_S0, 21, SparkMax.MotorType.kBrushless);
+  private SparkMax rightMotor = new SparkMax(CANPort.CAN_S0, 24, SparkMax.MotorType.kBrushless);
 
-  private SparkMax leftFollowerMotor  = new SparkMax(CANPorts.fromBusId(1), 22, SparkMax.MotorType.kBrushless);
-  private SparkMax rightFollowerMotor = new SparkMax(CANPorts.fromBusId(1), 23, SparkMax.MotorType.kBrushless);
+  private SparkMax leftFollowerMotor  = new SparkMax(CANPort.CAN_S0, 22, SparkMax.MotorType.kBrushless);
+  private SparkMax rightFollowerMotor = new SparkMax(CANPort.CAN_S0, 23, SparkMax.MotorType.kBrushless);
 
   private SmartMotorControllerConfig leftMotorConfig =
       new SmartMotorControllerConfig(this)

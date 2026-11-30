@@ -88,4 +88,4 @@ Every motor is a SPARK MAX wrapped in a YAMS `SparkWrapper` and driven open loop
 - **Drive outside teleop.** The original's joystick drive was the global default command. The port only runs it in the teleop opmode; in other modes the drive default holds the drive stopped.
 - **Roller commands.** Like the original, the fuel commands set the roller powers and stop the rollers when they end. The stop default commands then take over and resend 0 every loop.
 - **Ownership.** The original commands and auto required every mechanism for their whole run. The port's fuel commands and auto only own each mechanism while that mechanism's own command runs, so a stop default command drives any mechanism the routine is not using. The robot does the same thing either way.
-- `setCANTimeout(250)` and the explicit REV `ResetMode`/`PersistMode` flags are no longer called. The controllers are built with the 2027 `CANPorts.fromBusId(1)` API.
+- `setCANTimeout(250)` and the explicit REV `ResetMode`/`PersistMode` flags are no longer called. The controllers are built with `CANPort.CAN_S0`, the SystemCore's first CAN port.

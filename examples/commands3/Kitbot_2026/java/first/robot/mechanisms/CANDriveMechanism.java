@@ -8,11 +8,11 @@ import static first.robot.Constants.OperatorConstants.*;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.util.CANPorts;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.command3.button.CommandNiDsXboxController;
 import org.wpilib.drive.DifferentialDrive;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.util.Pair;
 import yams.commands3.config.SmartMotorControllerConfig;
@@ -32,10 +32,10 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  */
 public class CANDriveMechanism implements Mechanism {
   // create brushed motors for drive
-  private final SparkMax leftLeader = new SparkMax(CANPorts.fromBusId(1), LEFT_LEADER_ID, MotorType.kBrushed);
-  private final SparkMax leftFollower = new SparkMax(CANPorts.fromBusId(1), LEFT_FOLLOWER_ID, MotorType.kBrushed);
-  private final SparkMax rightLeader = new SparkMax(CANPorts.fromBusId(1), RIGHT_LEADER_ID, MotorType.kBrushed);
-  private final SparkMax rightFollower = new SparkMax(CANPorts.fromBusId(1), RIGHT_FOLLOWER_ID, MotorType.kBrushed);
+  private final SparkMax leftLeader = new SparkMax(CANPort.CAN_S0, LEFT_LEADER_ID, MotorType.kBrushed);
+  private final SparkMax leftFollower = new SparkMax(CANPort.CAN_S0, LEFT_FOLLOWER_ID, MotorType.kBrushed);
+  private final SparkMax rightLeader = new SparkMax(CANPort.CAN_S0, RIGHT_LEADER_ID, MotorType.kBrushed);
+  private final SparkMax rightFollower = new SparkMax(CANPort.CAN_S0, RIGHT_FOLLOWER_ID, MotorType.kBrushed);
 
   // Voltage compensation helps the robot perform more similarly on different battery voltages (at
   // the cost of a little bit of top speed on a fully charged battery). The current limit helps

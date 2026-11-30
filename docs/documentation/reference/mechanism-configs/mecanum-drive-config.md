@@ -56,15 +56,18 @@ Without it, or a [circumference](../editor/config/gearing-and-units.md#withmecha
 
 | Option                                        | What it does                                                                                                                                                                                 |
 | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `withGyro(Supplier<Rotation3d>)`              | Supplies the robot's rotation from the gyro, as its attitude. Its yaw is the heading. Required on the real robot: the drive throws an `IllegalStateException` without it.                   |
+| `withGyro(Supplier<Rotation3d>)`              | Supplies the robot's rotation from the gyro, as its attitude. Its yaw is the heading. Required on the real robot, unless three [odometry pods](#odometry-pods) measure the heading: the drive throws an `IllegalStateException` without it. |
 | `withRotation(Supplier<Rotation3d>)`          | Same as `withGyro`.                                                                                                                                                                          |
 | `withGyroInverted(boolean)`                   | Flips the heading, for a gyro that reads clockwise as positive.                                                                                                                              |
 | `withGyroHeadingAxis(GyroAxis)`               | Chooses which axis is the heading, for a gyro mounted on its side.                                                                                                                           |
 | `withGyroVelocity(Supplier<AngularVelocity>)` | Supplies the turn rate, used by [`withGyroAngularVelocityScaleFactor`](mecanum-drive-config.md#withgyroangularvelocityscalefactor). Without it the turn rate is estimated from the heading. |
 
 ```java
-config.withGyro(pigeon::getRotation3d)
-      .withGyroVelocity(() -> pigeon.getAngularVelocityZWorld().getValue());
+// The SystemCore's built in IMU, mounted flat.
+OnboardIMU gyro = new OnboardIMU(MountOrientation.FLAT);
+
+config.withGyro(gyro::getRotation3d)
+      .withGyroVelocity(() -> RadiansPerSecond.of(gyro.getGyroRateZ()));
 ```
 
 [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md) covers `withGyroHeadingAxis`.
@@ -88,7 +91,7 @@ config.withOdometryPods(OdometryPods.twoPods(
     yEncoder, new Translation2d(Inches.of(-4), Inches.of(0))));
 ```
 
-[Odometry pods](../../understanding/mecanum-drive.md#odometry-pods) covers wiring the encoders to the SystemCore's DIO ports, and setting their distance per pulse, rate window, direction and encoding type. In simulation, YAMS moves the encoders with `EncoderSim`.
+[How do I set up odometry pods?](../../how-to-motor-controllers-and-sensors/how-do-i-set-up-odometry-pods.md) covers wiring the encoders to the SystemCore's DIO ports, and setting their distance per pulse, rate window, direction and encoding type. In simulation, YAMS moves the encoders with `EncoderSim`.
 
 ## Speed limits
 
@@ -142,7 +145,7 @@ config.withDiscretizationTime(Milliseconds.of(20)); // the robot's loop time
 A second correction for the same drift, using how fast the gyro says the robot is turning. It is a number from 0 to 1, found by experiment: drive in a straight line while spinning and adjust it until the drift is smallest.
 
 ```java
-config.withGyroVelocity(() -> pigeon.getAngularVelocityZWorld().getValue())
+config.withGyroVelocity(() -> RadiansPerSecond.of(gyro.getGyroRateZ()))
       .withGyroAngularVelocityScaleFactor(0.1);
 ```
 
@@ -185,7 +188,7 @@ Names the drive and chooses what it publishes. The default name is `mecanum`.
 config.withTelemetry("mecanum", TelemetryVerbosity.HIGH);
 ```
 
-`withTelemetry(name, MecanumDriveTelemetryConfig)` chooses each field yourself. [Mecanum Drive](../../understanding/mecanum-drive.md#telemetry) lists what each level publishes, and [Tune a mecanum drive](../../how-to-tuning/live-tuning/mecanum-drive.md) needs `HIGH`.
+`withTelemetry(name, MecanumDriveTelemetryConfig)` chooses each field yourself. [Mecanum drive telemetry](../../understanding/telemetry.md#mecanum-drive-telemetry) lists what each level publishes, and [Tune a mecanum drive](../../how-to-tuning/live-tuning/mecanum-drive.md) needs `HIGH`.
 
 ## Code reference
 

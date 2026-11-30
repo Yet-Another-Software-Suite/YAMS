@@ -11,10 +11,10 @@ import static org.wpilib.units.Units.Rotations;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.util.CANPorts;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.framework.RobotBase;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.hardware.rotation.DutyCycleEncoder;
 import org.wpilib.math.controller.ArmFeedforward;
 import org.wpilib.math.system.DCMotor;
@@ -36,8 +36,8 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  * from the through bore encoder on startup.
  */
 public class ArmSubsystem extends SubsystemBase {
-  private final SparkMax armLeader = new SparkMax(CANPorts.fromBusId(1), kLeaderId, MotorType.kBrushed);
-  private final SparkMax armFollower = new SparkMax(CANPorts.fromBusId(1), kFollowerId, MotorType.kBrushed);
+  private final SparkMax armLeader = new SparkMax(CANPort.CAN_S0, kLeaderId, MotorType.kBrushed);
+  private final SparkMax armFollower = new SparkMax(CANPort.CAN_S0, kFollowerId, MotorType.kBrushed);
 
   private final SmartMotorControllerConfig armConfig = new SmartMotorControllerConfig(this)
       .withControlMode(ControlMode.CLOSED_LOOP)

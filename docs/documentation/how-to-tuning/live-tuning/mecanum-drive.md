@@ -100,7 +100,7 @@ Set `wheels/drive/feedback/p`, `i` and `d` to 0 so you can see what the feedforw
 {% step %}
 ### Find `feedforward/s`
 
-Type a very small velocity, such as `0.1`, into `wheels/drive/velocity`. Raise `wheels/drive/feedforward/s` until the wheels just start to turn, then back it off slightly.
+Type a very small velocity, such as `0.1`, into `wheels/drive/velocity`. Raise `wheels/drive/feedforward/s` until the wheels just start to turn, then back it off slightly. On blocks this is only the gearboxes' friction: on the ground the rollers add more, and `feedback/p` makes up the difference.
 
 **Check it:** at 0.1 m/s the wheels barely turn, or just stop.
 {% endstep %}
@@ -142,9 +142,40 @@ Copy the gains into each wheel motor's `withClosedLoopController(...)` and `with
 
 ## Characterize the wheels
 
-Instead of tuning by hand, the wheels can be driven at a voltage and the gains worked out from how they move, the way WPILib's SysId does. While wheel tuning is on, set `wheels/drive/voltage/enabled` to `true` and type a voltage into `wheels/drive/voltage/setpoint`. Every wheel motor runs at the voltage, without its closed loop, forward or, with `wheels/drive/inplace`, the way that spins the robot.
+Instead of finding `feedforward/s` and `feedforward/v` by hand, drive the wheels at two voltages and work them out from the speeds, the way WPILib's SysId does. Every wheel motor runs at the voltage without its closed loop: forward or, with `wheels/drive/inplace`, the way that spins the robot.
 
-A closed loop that runs on the SystemCore, as a Thrifty Nova's can, would replace the voltage on its next loop, so YAMS stops it while the voltage is on and starts it again when the voltage turns off. The velocity you typed is sent again then.
+An A301 always runs its closed loop on the SystemCore, and a Thrifty Nova can. That closed loop would replace the voltage on its next loop, so YAMS stops it while the voltage is on and starts it again when the voltage turns off. The velocity you typed is sent again then.
+
+{% stepper %}
+{% step %}
+### Run the wheels at a low voltage
+
+With wheel tuning on and the robot on blocks, set `wheels/drive/voltage/enabled` to `true` and type a low voltage, such as `3`, into `wheels/drive/voltage/setpoint`. Write down the voltage and the wheel speed in meters per second from `NT:/Mechanisms/<name>/wheels/current` once it settles.
+
+**Check it:** all four wheels spin forward at about the same speed.
+{% endstep %}
+
+{% step %}
+### Run them at a higher voltage
+
+Type a second voltage, such as `6`, and write down the new steady speed.
+
+**Check it:** the speed is a little more than twice the first, because friction takes the same voltage off both.
+{% endstep %}
+
+{% step %}
+### Work out the gains
+
+With voltages V1 and V2, speeds v1 and v2 in meters per second, and the wheel's circumference C in meters (π times the diameter):
+
+* `feedforward/v` = (V2 - V1) × C / (v2 - v1), in volts per wheel rotation per second.
+* `feedforward/s` = V1 - `feedforward/v` × v1 / C.
+
+For example, an A301 drive with 104 mm wheels (C = 0.327 m) that reads 0.62 m/s at 3 V and 1.30 m/s at 6 V gives `feedforward/v` = 3 × 0.327 / 0.68 = 1.44 and `feedforward/s` = 3 - 1.44 × 1.90 = 0.26.
+
+**Check it:** set `wheels/drive/voltage/enabled` back to `false`, type the gains into `wheels/drive/feedforward/s` and `v`, and type `1.5` into `wheels/drive/velocity`. With `feedback/p` at 0, `measurement/velocity` settles close to 1.5.
+{% endstep %}
+{% endstepper %}
 
 {% hint style="warning" %}
 A voltage has no speed limit. On a real robot, do this on blocks with every wheel clear, and keep the voltage low.
@@ -174,7 +205,7 @@ Start `NT:/Tuning/<name>/Live Tuning`, as in [Start the tuning command](mecanum-
 {% step %}
 ### Type the target pose
 
-Type the target into `autoalign/setpoint/x`, `autoalign/setpoint/y` and `autoalign/setpoint/rot`, a short way from where the robot is.
+Read where the robot is from `NT:/Mechanisms/<name>/pose`, then type a target a short way from it, such as half a meter ahead, into `autoalign/setpoint/x`, `autoalign/setpoint/y` and `autoalign/setpoint/rot`.
 
 **Check it:** the three values read back what you typed.
 {% endstep %}
@@ -210,4 +241,4 @@ Copy the gains you like into `withTranslationController(...)` and `withRotationC
 
 * **One mode at a time.** If both `enabled` keys are `true`, drive to pose wins and `wheels/drive/enabled` is set back to `false`.
 * **Every wheel shares the values.** The `wheels/drive/*` keys apply to all four motors at once. There are no per-wheel keys.
-* **Practice in simulation.** The simulated drive tracks its own heading, so you can go through these steps before writing any gyro code. Gains found in simulation can't be relied on for the real wheels: tune again on the lifted robot. On a real robot, `MecanumDrive` throws an `IllegalStateException` if `withGyro(...)` was never called.
+* **Practice in simulation.** The simulated drive tracks its own heading, so you can go through these steps before writing any gyro code. Gains found in simulation can't be relied on for the real wheels: tune again on the lifted robot. On a real robot, `MecanumDrive` throws an `IllegalStateException` if `withGyro(...)` was never called, unless three odometry pods measure the heading.

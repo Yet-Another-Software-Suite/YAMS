@@ -3,11 +3,10 @@
 
 package first.robot.mechanisms;
 
-import static first.robot.Constants.CAN_BUS;
+import static first.robot.Constants.CAN_PORT;
 import static first.robot.Constants.ShooterConstants.*;
 
 import com.revrobotics.spark.A301;
-import com.revrobotics.util.CANPorts;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.command3.Trigger;
@@ -28,7 +27,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  */
 public class ShooterMechanism implements Mechanism {
   private final SmartMotorController motor = new A301Wrapper(
-      new A301(CANPorts.fromBusId(CAN_BUS), MOTOR_ID),
+      new A301(CAN_PORT, MOTOR_ID),
       new SmartMotorControllerConfig(this)
           .withControlMode(ControlMode.CLOSED_LOOP)
           // A flywheel's velocity loop runs without a motion profile.

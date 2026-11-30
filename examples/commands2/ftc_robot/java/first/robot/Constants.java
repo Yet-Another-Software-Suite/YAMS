@@ -12,6 +12,7 @@ import static org.wpilib.units.Units.Pounds;
 import static org.wpilib.units.Units.RPM;
 import static org.wpilib.units.Units.Volts;
 
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Translation2d;
@@ -40,8 +41,8 @@ public final class Constants {
     public static final double DEADBAND = 0.05;
   }
 
-  /** The A301s' CAN bus. */
-  public static final int CAN_BUS = 1;
+  /** The CAN port the A301s are on: the MotionCore's first. */
+  public static final CANPort CAN_PORT = CANPort.CAN_D0;
 
   /** The mecanum drive: four A301s on their 27:1 gearboxes, 104 mm wheels. */
   public static final class DriveConstants {

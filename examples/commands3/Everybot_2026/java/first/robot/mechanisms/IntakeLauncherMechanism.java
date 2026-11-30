@@ -9,9 +9,9 @@ import static org.wpilib.units.Units.Pounds;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.util.CANPorts;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.util.Pair;
 import yams.commands3.config.SmartMotorControllerConfig;
@@ -34,8 +34,8 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 public class IntakeLauncherMechanism implements Mechanism {
   // The right launcher motor is wrapped by YAMS; the left one faces the opposite way, so it is
   // configured as an inverted follower instead of being commanded separately.
-  private final SparkMax rightIntakeLauncherMotor = new SparkMax(CANPorts.fromBusId(1), RIGHT_INTAKE_LAUNCHER_MOTOR_ID, MotorType.kBrushless);
-  private final SparkMax leftIntakeLauncherMotor = new SparkMax(CANPorts.fromBusId(1), LEFT_INTAKE_LAUNCHER_MOTOR_ID, MotorType.kBrushless);
+  private final SparkMax rightIntakeLauncherMotor = new SparkMax(CANPort.CAN_S0, RIGHT_INTAKE_LAUNCHER_MOTOR_ID, MotorType.kBrushless);
+  private final SparkMax leftIntakeLauncherMotor = new SparkMax(CANPort.CAN_S0, LEFT_INTAKE_LAUNCHER_MOTOR_ID, MotorType.kBrushless);
 
   // create the configuration for the launcher rollers, set a current limit, and coast so the
   // rollers spin down freely

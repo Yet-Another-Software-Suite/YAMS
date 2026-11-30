@@ -30,13 +30,22 @@ The wheels are always in front left, front right, back left, back right order (F
 
 ## Basic mecanum config
 
-Robot code imports `SmartMotorControllerConfig`, `MecanumDriveConfig` and `MecanumDrive` from the command framework package that matches your vendordep, and everything else from `yams.core`:
+Robot code imports `SmartMotorControllerConfig`, `MecanumDriveConfig` and `MecanumDrive` from the command framework package that matches your vendordep, the rest of YAMS from `yams.core`, and the units, controllers and geometry from WPILib:
 
 {% tabs %}
 {% tab title="Commands v2" %}
 ```java
+import static org.wpilib.units.Units.DegreesPerSecond;
+import static org.wpilib.units.Units.Inches;
+import static org.wpilib.units.Units.KilogramSquareMeters;
+import static org.wpilib.units.Units.MetersPerSecond;
+import static org.wpilib.units.Units.Millimeters;
+
 import com.revrobotics.spark.A301;
-import com.revrobotics.util.CANPorts;
+import org.wpilib.hardware.bus.CANPort;
+import org.wpilib.math.controller.PIDController;
+import org.wpilib.math.controller.SimpleMotorFeedforward;
+import org.wpilib.math.geometry.Translation2d;
 import yams.commands2.config.MecanumDriveConfig;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mecanum.MecanumDrive;
@@ -50,8 +59,17 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 
 {% tab title="Commands v3" %}
 ```java
+import static org.wpilib.units.Units.DegreesPerSecond;
+import static org.wpilib.units.Units.Inches;
+import static org.wpilib.units.Units.KilogramSquareMeters;
+import static org.wpilib.units.Units.MetersPerSecond;
+import static org.wpilib.units.Units.Millimeters;
+
 import com.revrobotics.spark.A301;
-import com.revrobotics.util.CANPorts;
+import org.wpilib.hardware.bus.CANPort;
+import org.wpilib.math.controller.PIDController;
+import org.wpilib.math.controller.SimpleMotorFeedforward;
+import org.wpilib.math.geometry.Translation2d;
 import yams.commands3.config.MecanumDriveConfig;
 import yams.commands3.config.SmartMotorControllerConfig;
 import yams.commands3.mecanum.MecanumDrive;
@@ -66,13 +84,13 @@ In Commands v3, `this` is your `Mechanism` instead of a `Subsystem`.
 {% endtab %}
 {% endtabs %}
 
-A fragment for your subsystem's or mechanism's constructor, for the FTC robot above. `gyro` is your gyro. The gains were found in simulation: see [Gains from simulation](#gains-from-simulation).
+A fragment for your subsystem's or mechanism's constructor, for the FTC robot above. `gyro` is your gyro, and the A301s are on the MotionCore's first CAN port, `CANPort.CAN_D0`. The gains were found in simulation: see [Gains from simulation](#gains-from-simulation).
 
 ```java
-SmartMotorController frontLeft = new A301Wrapper(new A301(CANPorts.fromBusId(1), 1), wheelConfig("frontLeft"));
-SmartMotorController frontRight = new A301Wrapper(new A301(CANPorts.fromBusId(1), 2), wheelConfig("frontRight"));
-SmartMotorController backLeft = new A301Wrapper(new A301(CANPorts.fromBusId(1), 3), wheelConfig("backLeft"));
-SmartMotorController backRight = new A301Wrapper(new A301(CANPorts.fromBusId(1), 4), wheelConfig("backRight"));
+SmartMotorController frontLeft = new A301Wrapper(new A301(CANPort.CAN_D0, 1), wheelConfig("frontLeft"));
+SmartMotorController frontRight = new A301Wrapper(new A301(CANPort.CAN_D0, 2), wheelConfig("frontRight"));
+SmartMotorController backLeft = new A301Wrapper(new A301(CANPort.CAN_D0, 3), wheelConfig("backLeft"));
+SmartMotorController backRight = new A301Wrapper(new A301(CANPort.CAN_D0, 4), wheelConfig("backRight"));
 
 // Each wheel's motor, then its location from the robot's center: X forward, Y left.
 MecanumDriveConfig config = MecanumDriveConfig.create(this,
@@ -112,7 +130,7 @@ An A301 has no current limits. On its 27:1 gearbox, a 104 mm wheel tops out at a
 The `ftc_robot` example ([Commands v2](../../../examples/commands2/ftc_robot), [Commands v3](../../../examples/commands3/ftc_robot)) is this drive in a complete FTC robot, with an intake and a flywheel, every motor an A301. It runs in simulation.
 {% endhint %}
 
-Invert a motor in its own config if it spins backward when driven forward. On most mecanum drives the right side motors are inverted.
+If a motor spins backward when driven forward, invert it in its own config with `withMotorInverted(true)`. On most mecanum drives the right side motors are inverted.
 
 ## Closed loop and open loop
 
@@ -121,7 +139,7 @@ The drive can run its wheels two ways, and switches between them on its own:
 | Way         | You give it                                | The wheels                                                                                                   |
 | ----------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
 | Closed loop | A `ChassisVelocities`, in meters per second and radians per second | Run at a velocity with each motor's PID and feedforward, so the robot drives at the speed asked for, whatever the battery voltage. |
-| Open loop   | Three numbers from -1 to 1, as from a joystick | Run at a duty cycle, like WPILib's `MecanumDrive`. No gains needed, but the speed changes with the battery and the load.   |
+| Open loop   | Three numbers from -1 to 1, as from a joystick | Run at a duty cycle, a fraction of full power from -1 to 1, like WPILib's `MecanumDrive`. No gains needed, but the speed changes with the battery and the load.   |
 
 Closed loop is what you want for autonomous, paths, drive to pose and anything that needs a known speed. Open loop is a good way to drive a new robot before its motors are tuned.
 
@@ -215,20 +233,7 @@ A joystick's forward is negative Y and its right is positive X, so the sticks ar
 
 ## Driving the wheels yourself
 
-For anything the commands don't cover, the drive has these functions. Call them from your own command.
-
-| Function                                                     | Loop   | What it does                                                                                                |
-| ------------------------------------------------------------ | ------ | ----------------------------------------------------------------------------------------------------------- |
-| `setRobotRelativeChassisSpeeds(ChassisVelocities)`           | Closed | Drives at a robot relative speed. An overload takes a feedforward `Force[]`, one per wheel, from a path planner. |
-| `setFieldRelativeChassisSpeeds(ChassisVelocities)`           | Closed | Drives at a field relative speed.                                                                           |
-| `setWheelVelocities(MecanumDriveWheelVelocities)`            | Closed | Drives each wheel at its own velocity.                                                                      |
-| `driveCartesian(x, y, rotation)` and `driveCartesian(x, y, rotation, gyroAngle)` | Open | As WPILib's `MecanumDrive.driveCartesian`.                                                     |
-| `drivePolar(magnitude, angle, rotation)`                     | Open   | As WPILib's `MecanumDrive.drivePolar`.                                                                      |
-| `setWheelDutyCycles(fl, fr, rl, rr)`                         | Open   | Drives each wheel at its own duty cycle.                                                                    |
-| `setWheelVoltages(fl, fr, rl, rr)`                           | Open   | Drives each wheel at its own voltage, as for characterizing the drive.                                     |
-| `stopMotor()`                                                | Open   | Sets every duty cycle to 0.                                                                                 |
-
-`MecanumDrive.driveCartesianIK(x, y, rotation)` returns the four duty cycles `driveCartesian` would use, without driving anything.
+For anything the commands don't cover, call the drive's functions from your own command: closed loop `setRobotRelativeChassisSpeeds`, `setFieldRelativeChassisSpeeds` and `setWheelVelocities`, or open loop `driveCartesian`, `drivePolar`, `setWheelDutyCycles` and `setWheelVoltages`, as WPILib's `MecanumDrive` does. [MecanumDrive](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive) in the API reference lists them all.
 
 ## Speed limits
 
@@ -263,101 +268,17 @@ In simulation, call `simIterate()` every loop. Each wheel motor is simulated fro
 
 ## Odometry pods
 
-Mecanum wheels slip, most of all when strafing, so a pose worked out from them drifts. FTC robots usually add odometry pods, also called dead wheels: small unpowered omni wheels sprung against the floor, each with an encoder. Nothing drives them, so they don't slip, and they read where the robot really went. With pods set, the drive works out its pose from them instead of from its wheels. The wheels still drive the robot.
+Mecanum wheels slip, most of all when strafing, so a pose worked out from them drifts. FTC robots usually add odometry pods, also called dead wheels: small unpowered omni wheels sprung against the floor, each with an encoder. Nothing drives them, so they don't slip, and they read where the robot really went. With pods set with `withOdometryPods(...)`, the drive works out its pose from them instead of from its wheels. The wheels still drive the robot, and `getRobotRelativeSpeed()` still comes from them.
 
-### Two pods
+Each pod is a WPILib `Encoder` reading meters, and where the pod touches the floor. Most robots have two: one reading forward (X), one reading left (Y), with the heading from the gyro. Three pods, two reading forward on either side of the center, measure the heading themselves. A pod that is off center rolls when the robot turns in place, and the drive takes that out using the pod's location.
 
-Most robots have two pods. One reads forward (X) travel and the other reads left (Y) travel, and the heading comes from the gyro.
+`getPose()`, `resetOdometry(pose)`, `zeroGyro()`, vision measurements and drive to pose all work the same on the pose from the pods. In simulation, YAMS moves each pod's encoder with WPILib's `EncoderSim`.
 
-<figure><img src="../.gitbook/assets/mech-mecanum-odometry-pods.png" alt="A robot seen from above with an X pod 3 inches left of the center, reading forward, and a Y pod 4 inches behind the center, reading left. Beside it, the OdometryPods.twoPods call that describes them: each pod's Encoder and location."><figcaption><p>Each pod is its encoder and where it touches the floor.</p></figcaption></figure>
-
-### Setting up each pod's encoder
-
-A pod's encoder is a relative quadrature encoder. Its A and B signal wires go to two DIO ports on the SystemCore, and WPILib's `Encoder` reads them. YAMS reads each pod's `getDistance()` in meters, so set up each `Encoder` first:
-
-```java
-import org.wpilib.hardware.discrete.CounterBase.EncodingType;
-import org.wpilib.hardware.rotation.Encoder;
-
-// The pods' wheel diameter, and the encoder's rated pulses per revolution.
-private static final Distance POD_WHEEL_DIAMETER = Millimeters.of(32);
-private static final double POD_PULSES_PER_REVOLUTION = 500;
-
-// A on DIO 0, B on DIO 1. false: not reversed. X4: count every edge.
-private final Encoder xEncoder = new Encoder(0, 1, false, EncodingType.X4);
-// A on DIO 2, B on DIO 3, reversed because this pod counts down when the robot moves left.
-private final Encoder yEncoder = new Encoder(2, 3, true, EncodingType.X4);
-
-// In the constructor:
-for (Encoder encoder : new Encoder[] {xEncoder, yEncoder}) {
-  // Meters the pod's wheel rolls per pulse.
-  encoder.setDistancePerPulse(Math.PI * POD_WHEEL_DIAMETER.in(Meters) / POD_PULSES_PER_REVOLUTION);
-  encoder.setRateWindow(20); // milliseconds
-}
-```
-
-Each setting:
-
-| Setting                        | What to set                                                                                                                                                                                                                                                           |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The DIO ports                  | The `Encoder`'s first two arguments: the ports its A and B wires are plugged into.                                                                                                                                                                                   |
-| Reverse direction              | The X pod must count up when the robot moves forward, and the Y pod when it moves left. Push the robot by hand and watch `getDistance()`. If a pod counts the wrong way, pass `true` as the third argument, or call `setReverseDirection(true)`.                       |
-| Encoding type                  | `EncodingType.X4`, the default, counts the rising and falling edges of both signals, for four times the resolution of `X1`. Use it unless the encoder's signals are too noisy for it. Distance per pulse stays the same for any encoding type: WPILib accounts for it. |
-| Distance per pulse             | The pod wheel's circumference in meters over the encoder's rated pulses per revolution, also called cycles per revolution. Measure the pod wheel's diameter, since pod wheels come in different sizes. A datasheet that gives counts per revolution with every edge counted, as FTC's "ticks per revolution" do, means four times the pulses: divide it by 4. |
-| Rate window                    | How many milliseconds `getRate()` averages over, from 5 to 255. The default is 50. A shorter window follows speed changes sooner but is noisier. YAMS reads only the distance, so this matters for your own use of `getRate()`, such as logging.                    |
-
-To check the distance per pulse, push the robot forward 1 meter along a tape measure: the X pod's `getDistance()` should read close to 1.
-
-### Setting up the pods
-
-Give the drive each pod's `Encoder` and where the pod's wheel touches the floor, from the robot's center (X forward, Y left), as a `Translation2d`:
-
-```java
-import yams.core.mechanisms.mecanum.OdometryPods;
-
-config.withOdometryPods(OdometryPods.twoPods(
-    xEncoder, new Translation2d(Inches.of(0), Inches.of(3)),
-    yEncoder, new Translation2d(Inches.of(-4), Inches.of(0))));
-```
-
-The location matters because a pod that is off the robot's center rolls when the robot turns in place. The drive takes that roll out using the pod's location and how far the gyro turned, so only real travel moves the pose. To check the locations, spin the robot in place a few times: the pose should stay where it started. If it drifts in a circle, measure the pods again.
-
-### Three pods
-
-Some robots have three pods: two reading forward on either side of the center, and one reading left. They measure the heading themselves, from how differently the two forward pods roll, so odometry doesn't use the gyro. The further apart the forward pods are, the more precise the heading. Set up each encoder the same way.
-
-```java
-config.withOdometryPods(OdometryPods.threePods(
-    leftEncoder, new Translation2d(Inches.of(0), Inches.of(6)),
-    rightEncoder, new Translation2d(Inches.of(0), Inches.of(-6)),
-    yEncoder, new Translation2d(Inches.of(-4), Inches.of(0))));
-```
-
-`threePods` throws an `IllegalArgumentException` if the two forward pods are the same distance from the center sideways, since then they can't see the robot turn.
-
-### What changes with pods
-
-`getPose()`, `resetOdometry(pose)`, `zeroGyro()`, vision measurements and drive to pose all work the same, on the pose from the pods. `getRobotRelativeSpeed()` still comes from the wheels.
-
-In simulation, YAMS moves each pod's encoder with WPILib's `EncoderSim`, by how far its spot on the simulated robot moved, and sets its rate. The encoders count as they would on the robot, so `getDistance()` and `getRate()` work in simulation too.
+[How do I set up odometry pods?](../how-to-motor-controllers-and-sensors/how-do-i-set-up-odometry-pods.md) walks through wiring the encoders, setting them up and checking the pose on the robot.
 
 ## Telemetry
 
-The drive publishes under `NT:/Mechanisms/<name>`:
-
-| Key                                                   | Verbosity | What it is                                                            |
-| ----------------------------------------------------- | --------- | --------------------------------------------------------------------- |
-| `pose`, `rotation`, `gyro`                            | `LOW`     | The pose estimate, its rotation and the gyro's heading.               |
-| `chassis/desired`, `chassis/current`                  | `LOW`     | The robot relative speed asked for and the measured one.              |
-| `wheels/desired`, `wheels/current`                    | `LOW`     | Every wheel's velocity asked for and measured, as a `MecanumDriveWheelVelocities`. |
-| `maxWheelVelocity`                                    | `LOW`     | The maximum wheel speed, if set.                                      |
-| `chassis/field`, `wheels/positions`                   | `MID`     | The field relative speed and the distance each wheel has driven.      |
-| `field`                                               | any       | A `Field2d` with the robot.                            |
-| `motors/<motor>/...`                                  | the motor's own | Each wheel motor's telemetry, by the name given to its `withTelemetry(...)`. |
-
-At `HIGH` verbosity the drive also publishes the live tuning keys: see [Tune a mecanum drive](../how-to-tuning/live-tuning/mecanum-drive.md). For a robot driven open loop, `wheels/desired` is the duty cycles times the maximum wheel speed, or 0 without one.
-
-To choose each field yourself, pass a `MecanumDriveTelemetryConfig` to `withTelemetry(name, config)`. It has `withPose()`, `withRotation()`, `withGyro()`, `withCurrentWheelVelocities()`, `withDesiredWheelVelocities()`, `withWheelPositions()`, the chassis speed fields and `withDataLogName(...)`, and works the same way as the [swerve drive telemetry config](telemetry.md#swerve-drive-telemetry).
+The drive publishes its pose, the gyro's heading, its chassis and wheel speeds and a `Field2d` under `NT:/Mechanisms/<name>`, and each wheel motor's own telemetry under `motors/<motor>`. [Mecanum drive telemetry](telemetry.md#mecanum-drive-telemetry) lists every key and its verbosity. At `HIGH` verbosity the drive also publishes the live tuning keys: see [Tune a mecanum drive](../how-to-tuning/live-tuning/mecanum-drive.md).
 
 ## Code reference
 

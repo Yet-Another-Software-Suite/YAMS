@@ -9,8 +9,8 @@ import static org.wpilib.units.Units.Pounds;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.util.CANPorts;
 import org.wpilib.command2.SubsystemBase;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.units.measure.Voltage;
 import yams.commands2.config.SmartMotorControllerConfig;
@@ -28,7 +28,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  * tuned live on its own; {@link first.robot.commands.FuelCommands} runs them together.
  */
 public class IntakeLauncherSubsystem extends SubsystemBase {
-  private final SparkMax intakeLauncherMotor = new SparkMax(CANPorts.fromBusId(1), INTAKE_LAUNCHER_MOTOR_ID, MotorType.kBrushed);
+  private final SparkMax intakeLauncherMotor = new SparkMax(CANPort.CAN_S0, INTAKE_LAUNCHER_MOTOR_ID, MotorType.kBrushed);
 
   // create the configuration for the launcher roller, set a current limit, and set the motor to
   // inverted so that positive values are used for both intaking and launching

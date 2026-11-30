@@ -7,9 +7,9 @@ import static first.robot.Constants.ClimbConstants.*;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.util.CANPorts;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.system.DCMotor;
 import yams.commands3.config.SmartMotorControllerConfig;
 import yams.core.gearing.MechanismGearing;
@@ -25,7 +25,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  */
 public class ClimberMechanism implements Mechanism {
   // create a brushed motor for the climber
-  private final SparkMax climberMotor = new SparkMax(CANPorts.fromBusId(1), CLIMBER_MOTOR_ID, MotorType.kBrushed);
+  private final SparkMax climberMotor = new SparkMax(CANPort.CAN_S0, CLIMBER_MOTOR_ID, MotorType.kBrushed);
 
   // create the configuration for the climb motor and set a current limit. BRAKE holds the robot
   // on the tower when the button is released.

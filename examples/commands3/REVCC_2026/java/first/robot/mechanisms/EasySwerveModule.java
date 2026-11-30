@@ -11,10 +11,10 @@ import static org.wpilib.units.Units.Rotations;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkMaxConfig;
-import com.revrobotics.util.CANPorts;
 import first.robot.Constants.ModuleConstants;
 import first.robot.Constants.NeoMotorConstants;
 import org.wpilib.command3.Mechanism;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.controller.SimpleMotorFeedforward;
 import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.system.DCMotor;
@@ -66,8 +66,8 @@ public final class EasySwerveModule
                                     int drivingCANId, int turningCANId, Angle chassisAngularOffset,
                                     boolean drivingMotorOnBottom, boolean turningMotorOnBottom)
   {
-    SparkMax drivingSpark = new SparkMax(CANPorts.fromBusId(1), drivingCANId, MotorType.kBrushless);
-    SparkMax turningSpark = new SparkMax(CANPorts.fromBusId(1), turningCANId, MotorType.kBrushless);
+    SparkMax drivingSpark = new SparkMax(CANPort.CAN_S0, drivingCANId, MotorType.kBrushless);
+    SparkMax turningSpark = new SparkMax(CANPort.CAN_S0, turningCANId, MotorType.kBrushless);
 
     SmartMotorControllerConfig drivingConfig = new SmartMotorControllerConfig(mechanism)
         .withControlMode(ControlMode.CLOSED_LOOP)

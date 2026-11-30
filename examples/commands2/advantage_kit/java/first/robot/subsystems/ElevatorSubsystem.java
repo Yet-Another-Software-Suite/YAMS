@@ -12,9 +12,9 @@ import static org.wpilib.units.Units.Pounds;
 import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.Volts;
 
-import com.revrobotics.util.CANPorts;
 import com.revrobotics.spark.SparkLowLevel;
 import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.util.Pair;
 import org.wpilib.math.controller.ElevatorFeedforward;
 import org.wpilib.math.system.DCMotor;
@@ -85,8 +85,8 @@ public class ElevatorSubsystem extends SubsystemBase
   // while giving enough torque to lift 16 lb against gravity.
   private final MechanismGearing gearing        = new MechanismGearing(GearBox.fromReductionStages(3, 4));
   // CAN IDs 30/31 are the leader and follower NEOs.
-  private final SparkMax         elevatorMotor  = new SparkMax(CANPorts.fromBusId(1), 30, SparkLowLevel.MotorType.kBrushless);
-  private final SparkMax         elevatorMotor2 = new SparkMax(CANPorts.fromBusId(1), 31, SparkLowLevel.MotorType.kBrushless);
+  private final SparkMax         elevatorMotor  = new SparkMax(CANPort.CAN_S0, 30, SparkLowLevel.MotorType.kBrushless);
+  private final SparkMax         elevatorMotor2 = new SparkMax(CANPort.CAN_S0, 31, SparkLowLevel.MotorType.kBrushless);
 
   private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
       .withControlMode(ControlMode.CLOSED_LOOP)

@@ -4,7 +4,7 @@
 
 The odometry pods a [`MecanumDrive`](mecanum-drive.md) tracks its pose with, in place of its mecanum wheels, set with [`MecanumDriveConfig.withOdometryPods`](mecanum-drive-config.md#odometry-pods). An odometry pod, also called a dead wheel, is an unpowered omni wheel with a relative quadrature encoder, on two of the SystemCore's DIO ports. Mecanum wheels slip, so odometry from them drifts. Odometry pods are unpowered and don't slip.
 
-Each pod is its WPILib `Encoder` and where it touches the floor, from the robot's center (X forward, Y left). Set up each `Encoder` before giving it to the pods: its distance per pulse in meters, and its rate window, direction and encoding type as needed. [Odometry pods](https://yams.yassrobotics.com/documentation/understanding/mecanum-drive#odometry-pods) walks through each.
+Each pod is its WPILib `Encoder` and where it touches the floor, from the robot's center (X forward, Y left). Set up each `Encoder` before giving it to the pods: its distance per pulse in meters, and its rate window, direction and encoding type as needed. [How do I set up odometry pods?](https://yams.yassrobotics.com/documentation/how-to-motor-controllers-and-sensors/how-do-i-set-up-odometry-pods) walks through each.
 
 ```java
 Encoder xEncoder = new Encoder(0, 1); // A on DIO 0, B on DIO 1

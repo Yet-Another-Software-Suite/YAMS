@@ -13,7 +13,6 @@ import com.ctre.phoenix6.CANBus;
 import org.wpilib.hardware.bus.CANPort;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.Pigeon2;
-import com.revrobotics.util.CANPorts;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import org.wpilib.math.controller.PIDController;
@@ -82,23 +81,23 @@ public class SwerveMechanism implements Mechanism {
 
   public SwerveMechanism()
   {
-    var fl = createModule(new SparkMax(CANPorts.fromBusId(1), 1, MotorType.kBrushless),
-                          new SparkMax(CANPorts.fromBusId(1), 2, MotorType.kBrushless),
+    var fl = createModule(new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless),
+                          new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless),
                           new CANcoder(3, new CANBus(CANPort.CAN_S0)),
                           "frontleft",
                           new Translation2d(Inches.of(24), Inches.of(24)));
-    var fr = createModule(new SparkMax(CANPorts.fromBusId(1), 4, MotorType.kBrushless),
-                          new SparkMax(CANPorts.fromBusId(1), 5, MotorType.kBrushless),
+    var fr = createModule(new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless),
+                          new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless),
                           new CANcoder(6, new CANBus(CANPort.CAN_S0)),
                           "frontright",
                           new Translation2d(Inches.of(24), Inches.of(-24)));
-    var bl = createModule(new SparkMax(CANPorts.fromBusId(1), 7, MotorType.kBrushless),
-                          new SparkMax(CANPorts.fromBusId(1), 8, MotorType.kBrushless),
+    var bl = createModule(new SparkMax(CANPort.CAN_S0, 7, MotorType.kBrushless),
+                          new SparkMax(CANPort.CAN_S0, 8, MotorType.kBrushless),
                           new CANcoder(9, new CANBus(CANPort.CAN_S0)),
                           "backleft",
                           new Translation2d(Inches.of(-24), Inches.of(24)));
-    var br = createModule(new SparkMax(CANPorts.fromBusId(1), 10, MotorType.kBrushless),
-                          new SparkMax(CANPorts.fromBusId(1), 11, MotorType.kBrushless),
+    var br = createModule(new SparkMax(CANPort.CAN_S0, 10, MotorType.kBrushless),
+                          new SparkMax(CANPort.CAN_S0, 11, MotorType.kBrushless),
                           new CANcoder(12, new CANBus(CANPort.CAN_S0)),
                           "backright",
                           new Translation2d(Inches.of(-24), Inches.of(-24)));

@@ -6,7 +6,6 @@ package first.robot.subsystems;
 import static first.robot.Constants.ArmConstants.*;
 
 import com.revrobotics.spark.A301;
-import com.revrobotics.util.CANPorts;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.command2.button.Trigger;
@@ -29,7 +28,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  */
 public class ArmSubsystem extends SubsystemBase {
   private final SmartMotorController motor = new A301Wrapper(
-      new A301(CANPorts.fromBusId(CAN_BUS), MOTOR_ID),
+      new A301(CAN_PORT, MOTOR_ID),
       new SmartMotorControllerConfig(this)
           .withControlMode(ControlMode.CLOSED_LOOP)
           // Gains are per arm rotation: 30 V per rotation of error.

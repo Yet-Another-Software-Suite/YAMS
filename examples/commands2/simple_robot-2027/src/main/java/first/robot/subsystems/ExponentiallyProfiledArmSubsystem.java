@@ -12,9 +12,9 @@ import static org.wpilib.units.Units.Pounds;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-import com.revrobotics.util.CANPorts;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.controller.ArmFeedforward;
 import org.wpilib.math.filter.Debouncer;
 import org.wpilib.math.system.DCMotor;
@@ -47,7 +47,7 @@ public class ExponentiallyProfiledArmSubsystem extends SubsystemBase
 {
   private final String           motorTelemetryName = "ExponentiallyProfiledArmMotor";
   private final String           mechTelemetryName  = "ExponentiallyProfiledArm";
-  private final SparkMax         armMotor           = new SparkMax(CANPorts.fromBusId(1), 1, MotorType.kBrushless);
+  private final SparkMax         armMotor           = new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless);
   ///  Configuration Options
   private final DCMotor          dcMotor            = DCMotor.getNEO(1);
   private final MechanismGearing gearing            = new MechanismGearing(7);
