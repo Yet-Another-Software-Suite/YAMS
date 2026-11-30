@@ -2,7 +2,7 @@
 icon: fan
 ---
 
-# Shooters
+# Flywheels/Intakes
 
 A shooter is a `FlyWheel` in YAMS, and so is anything else that spins: rollers, intakes, feeders and indexers.
 

@@ -9,7 +9,7 @@ icon: code
 
 The [`shoot_on_the_move` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/shoot_on_the_move) in the YAMS repository is a swerve robot that shoots while it drives. Hold the right bumper, and it turns to face the shot's aim point, keeps its flywheel at the speed the shot needs, and runs its feeder only once the shot is ready. The left stick keeps driving the whole time. It comes in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/shoot_on_the_move).
 
-[Shoot on the move](./) is the reference for the ideas, and [Shooting on the move](../../understanding/shooters/shooting-on-the-move.md) explains the lead with pictures. This page connects them to the code: what each file does, and where each idea lives in it.
+[Shoot on the move](./) is the reference for the ideas, and [Shooting on the move](../../understanding/flywheels-intakes/shooting-on-the-move.md) explains the lead with pictures. This page connects them to the code: what each file does, and where each idea lives in it.
 
 **It builds on:** the [Swerve Drive](../../tutorials/swerve-drive/) and [Shooter](../../tutorials/shooter-flywheels/) tutorials, whose drive and flywheel it reuses, and a feeder built as in [How do I set up an intake roller?](../../how-to-mechanisms/how-do-i-set-up-an-intake-roller.md)
 
@@ -40,11 +40,11 @@ The file names are the Commands v2 ones. In Commands v3, the subsystems are mech
 | --- | --- | --- |
 | Where the robot is, and how fast it moves on the field | [Shoot on the move](./#how-the-sources-ideas-apply-to-yams) | `getPose()` and `getFieldRelativeSpeed()` in `SwerveSubsystem` |
 | A lookup table of shots that score, measured standing still | [Static Shooting via Look-Up Table](https://frc-docs--3242.org.readthedocs.build/en/3242/docs/software/advanced-controls/fire-control/static-shooting.html) | `FLYWHEEL_RPM` and `TIME_OF_FLIGHT` in `ShotCalculator`, with `timeOfFlight(Distance)` to read the second |
-| The lead, as a virtual target | [A primer: vector subtraction](../../understanding/shooters/shooting-on-the-move.md#a-primer-vector-subtraction) | `ShotCalculator.recursive(...)` and `ShotCalculator.newton(...)` |
+| The lead, as a virtual target | [A primer: vector subtraction](../../understanding/flywheels-intakes/shooting-on-the-move.md#a-primer-vector-subtraction) | `ShotCalculator.recursive(...)` and `ShotCalculator.newton(...)` |
 | Picking a firing strategy | [The firing strategies](#the-firing-strategies), below | `shot()` in `RobotContainer`, one line |
 | Turning to face the aim point while the driver keeps driving | [Aim at a target](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target) | `withAim(() -> shot().target(), ...)` on the drive's `SwerveInputStream` |
 | Aiming from where the robot will be when the game piece leaves | [Aim lookahead](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-lookahead) | `withAimLookahead(AIM_LOOKAHEAD)`, set in `Constants` |
-| A flywheel speed that changes every loop | [Shooting on the move](../../understanding/shooters/shooting-on-the-move.md) | `track(Supplier)` in `ShooterSubsystem`, which uses `FlyWheel.run(Supplier)` |
+| A flywheel speed that changes every loop | [Shooting on the move](../../understanding/flywheels-intakes/shooting-on-the-move.md) | `track(Supplier)` in `ShooterSubsystem`, which uses `FlyWheel.run(Supplier)` |
 | Only shooting when the shot is trustworthy | [When it shoots](#when-it-shoots-the-ready-trigger), below | The `ready` trigger in `RobotContainer` |
 | A roller that pushes the game piece in | [How do I set up an intake roller?](../../how-to-mechanisms/how-do-i-set-up-an-intake-roller.md) | `FeederSubsystem`, a `FlyWheel` run by voltage |
 | Seeing the lead | This page, [Run it first](#run-it-first) | `showShotOnField()` in `RobotContainer` (`Robot.robotPeriodic()` in Commands v3), on the drive's `getField2d()` |

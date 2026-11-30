@@ -4,7 +4,7 @@ icon: sliders
 
 # Configure and tune a flywheel
 
-The steps to set up a [flywheel](./), in the order to do them, and what is different about tuning one.
+The steps to set up a [flywheel](.), in the order to do them, and what is different about tuning one.
 
 Do the configuration steps first, in simulation, then tune the real flywheel with [live tuning](../../how-to-tuning/live-tuning/). Tuning something that is configured wrong wastes the time.
 
