@@ -4,7 +4,7 @@
 package yams.commands3.config;
 
 import org.wpilib.command3.Mechanism;
-import yams.core.mechanisms.mecanum.MecanumWheel;
+import yams.core.motorcontrollers.SmartMotorController;
 
 /**
  * Command-based extension of {@link yams.core.mechanisms.config.MecanumDriveConfig} that adds the
@@ -12,8 +12,10 @@ import yams.core.mechanisms.mecanum.MecanumWheel;
  *
  * <h2>Usage Example</h2>
  * <pre>{@code
- * // Build each MecanumWheel (see MecanumWheelConfig), then, in FL, FR, RL, RR order:
- * MecanumDriveConfig config = new MecanumDriveConfig(this, frontLeft, frontRight, rearLeft, rearRight)
+ * // One SmartMotorController per wheel, with any other gearbox motors as its followers:
+ * MecanumDriveConfig config = new MecanumDriveConfig(this, frontLeftMotor, frontRightMotor, rearLeftMotor, rearRightMotor)
+ *     .withWheelLocations(Inches.of(10), Inches.of(11))
+ *     .withWheelDiameter(Inches.of(6))
  *     .withGyro(gyro::getRotation3d)
  *     .withMaximumChassisSpeed(MetersPerSecond.of(3.5), DegreesPerSecond.of(360))
  *     .withMaximumWheelSpeed(MetersPerSecond.of(4))
@@ -31,18 +33,22 @@ public class MecanumDriveConfig extends yams.core.mechanisms.config.MecanumDrive
    * Create the {@link MecanumDriveConfig} for the {@link yams.commands3.mecanum.MecanumDrive}
    *
    * @param mecanumMechanism MecanumDrive mechanism.
-   * @param wheels           {@link MecanumWheel}s for the mecanum drive, FL, FR, RL, RR.
+   * @param frontLeft        Front left wheel motor.
+   * @param frontRight       Front right wheel motor.
+   * @param rearLeft         Rear left wheel motor.
+   * @param rearRight        Rear right wheel motor.
    */
-  public MecanumDriveConfig(Mechanism mecanumMechanism, MecanumWheel... wheels) {
-    super(wheels);
+  public MecanumDriveConfig(Mechanism mecanumMechanism, SmartMotorController frontLeft, SmartMotorController frontRight, SmartMotorController rearLeft,
+      SmartMotorController rearRight) {
+    super(frontLeft, frontRight, rearLeft, rearRight);
     this.mechanism = mecanumMechanism;
   }
 
   /**
    * Create the {@link MecanumDriveConfig} for the {@link yams.commands3.mecanum.MecanumDrive}
    *
-   * @implNote Must define a Mechanism with {@link #withMechanism(Mechanism)} and wheels with
-   *           {@link #withWheels(MecanumWheel...)}
+   * @implNote Must define a Mechanism with {@link #withMechanism(Mechanism)} and wheel motors with
+   *           {@link #withMotors}
    */
   public MecanumDriveConfig() {
     super();
@@ -58,7 +64,7 @@ public class MecanumDriveConfig extends yams.core.mechanisms.config.MecanumDrive
   }
 
   /**
-   * Clone the {@link MecanumDriveConfig} without wheels, mechanism, telemetry name, gyro supplier,
+   * Clone the {@link MecanumDriveConfig} without wheel motors, mechanism, telemetry name, gyro supplier,
    * gyro angular velocity supplier, and gyro inversion.
    *
    * @return New {@link MecanumDriveConfig}

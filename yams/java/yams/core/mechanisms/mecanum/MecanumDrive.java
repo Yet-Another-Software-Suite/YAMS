@@ -41,6 +41,7 @@ import yams.core.Rivet;
 import yams.core.exceptions.MecanumDriveConfigurationException;
 import yams.core.exceptions.SmartMotorControllerConfigurationException;
 import yams.core.mechanisms.config.MecanumDriveConfig;
+import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.telemetry.MechanismTelemetry;
 import yams.core.telemetry.MecanumDriveTelemetry;
 import yams.core.telemetry.MecanumDriveTelemetryConfig;
@@ -62,7 +63,8 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  * {@link #setMaxOutput(double)} and {@link #stopMotor()}, and {@link #setWheelDutyCycles} and
  * {@link #setWheelVoltages}. The next closed loop command starts the controllers again.
  *
- * <p>Wheels are always in FL, FR, RL, RR order.
+ * <p>Each wheel is one {@link SmartMotorController}, with any other motors in its gearbox as
+ * followers. Wheels are always in FL, FR, RL, RR order.
  */
 public class MecanumDrive {
   /** Default deadband of {@link #driveCartesian}, as WPILib's {@code RobotDriveBase}. */
@@ -73,8 +75,12 @@ public class MecanumDrive {
   private double m_deadband = DEFAULT_DEADBAND;
   /** Scale applied to every duty cycle {@link #driveCartesian} sends. */
   private double m_maxOutput = DEFAULT_MAX_OUTPUT;
-  /** The wheels of the drive, FL, FR, RL, RR. */
-  private final MecanumWheel[] m_wheels;
+  /** The wheel motors of the drive, FL, FR, RL, RR. */
+  private final SmartMotorController[] m_motors;
+  /** The wheel locations relative to the robot's center, FL, FR, RL, RR. */
+  private final Translation2d[] m_wheelLocations;
+  /** Whether the wheels were last driven open loop, with their closed loop controllers stopped. */
+  private boolean m_openLoop = false;
   /** The pose estimator for the drive. */
   private final MecanumDrivePoseEstimator m_poseEstimator;
   /** The kinematics for the drive. */
@@ -107,22 +113,26 @@ public class MecanumDrive {
    * @param config {@link MecanumDriveConfig} for the drive.
    * @implNote Protected so only {@link yams.commands2.mecanum.MecanumDrive} and
    *           {@link yams.commands3.mecanum.MecanumDrive} can construct this.
-   * @throws IllegalArgumentException                   if the config does not have exactly four
-   *                                                    wheels.
+   * @throws IllegalArgumentException                   if the config does not have four wheel
+   *                                                    motors and four wheel locations.
    * @throws IllegalStateException                      on a real robot (not in simulation), if no
    *                                                    gyro supplier was set with
    *                                                    {@link MecanumDriveConfig#withGyro(java.util.function.Supplier)}.
-   * @throws SmartMotorControllerConfigurationException if a wheel's drive motor has no mechanism
+   * @throws SmartMotorControllerConfigurationException if a wheel motor has no mechanism
    *                                                    circumference configured (e.g. via
-   *                                                    {@link yams.core.mechanisms.config.MecanumWheelConfig#withWheelRadius(Distance)}),
+   *                                                    {@link MecanumDriveConfig#withWheelDiameter(Distance)}),
    *                                                    so its position cannot be converted to a
    *                                                    distance.
    */
   protected MecanumDrive(MecanumDriveConfig<?> config) {
     m_config = config;
-    m_wheels = config.getWheels();
-    if (m_wheels == null || m_wheels.length != 4) {
-      throw new IllegalArgumentException("A MecanumDrive needs exactly four wheels, in FL, FR, RL, RR order, but was given " + (m_wheels == null ? 0 : m_wheels.length) + ".");
+    m_motors = config.getMotors();
+    m_wheelLocations = config.getWheelLocations();
+    if (m_motors == null || java.util.Arrays.asList(m_motors).contains(null)) {
+      throw new IllegalArgumentException("A MecanumDrive needs four wheel motors, in FL, FR, RL, RR order. Set them with MecanumDriveConfig.withMotors.");
+    }
+    if (m_wheelLocations == null || java.util.Arrays.asList(m_wheelLocations).contains(null)) {
+      throw new IllegalArgumentException("A MecanumDrive needs four wheel locations, in FL, FR, RL, RR order. Set them with MecanumDriveConfig.withWheelLocations.");
     }
     m_simPose = config.getInitialPose();
     m_kinematics = getKinematics();
@@ -209,8 +219,9 @@ public class MecanumDrive {
   public void setWheelVelocities(MecanumDriveWheelVelocities velocities) {
     m_desiredWheelVelocities = velocities;
     double[] speeds = toArray(velocities);
-    for (int i = 0; i < m_wheels.length; i++) {
-      m_wheels[i].setVelocity(MetersPerSecond.of(speeds[i]));
+    useClosedLoop();
+    for (int i = 0; i < m_motors.length; i++) {
+      m_motors[i].setVelocity(MetersPerSecond.of(speeds[i]));
     }
   }
 
@@ -223,13 +234,14 @@ public class MecanumDrive {
    * @throws IllegalArgumentException if {@code feedforwardForces} does not have four entries.
    */
   public void setWheelVelocities(MecanumDriveWheelVelocities velocities, Force[] feedforwardForces) {
-    if (feedforwardForces.length != m_wheels.length) {
-      throw new IllegalArgumentException("feedforwardForces must have one entry per wheel (" + m_wheels.length + "), in FL, FR, RL, RR order.");
+    if (feedforwardForces.length != m_motors.length) {
+      throw new IllegalArgumentException("feedforwardForces must have one entry per wheel (" + m_motors.length + "), in FL, FR, RL, RR order.");
     }
     m_desiredWheelVelocities = velocities;
     double[] speeds = toArray(velocities);
-    for (int i = 0; i < m_wheels.length; i++) {
-      m_wheels[i].setVelocity(MetersPerSecond.of(speeds[i]), feedforwardForces[i]);
+    useClosedLoop();
+    for (int i = 0; i < m_motors.length; i++) {
+      m_motors[i].setVelocity(MetersPerSecond.of(speeds[i]), feedforwardForces[i]);
     }
   }
 
@@ -243,8 +255,9 @@ public class MecanumDrive {
    */
   public void setWheelDutyCycles(double frontLeft, double frontRight, double rearLeft, double rearRight) {
     double[] dutyCycles = {frontLeft, frontRight, rearLeft, rearRight};
-    for (int i = 0; i < m_wheels.length; i++) {
-      m_wheels[i].setDutyCycle(dutyCycles[i]);
+    useOpenLoop();
+    for (int i = 0; i < m_motors.length; i++) {
+      m_motors[i].setDutyCycle(Math.clamp(dutyCycles[i], -1.0, 1.0));
     }
     // The wheel speeds the duty cycles would reach, when the maximum wheel speed is known.
     final double max = m_config.getMaximumWheelLinearVelocity().map(v -> v.in(MetersPerSecond)).orElse(0.0);
@@ -263,8 +276,9 @@ public class MecanumDrive {
    */
   public void setWheelVoltages(Voltage frontLeft, Voltage frontRight, Voltage rearLeft, Voltage rearRight) {
     Voltage[] voltages = {frontLeft, frontRight, rearLeft, rearRight};
-    for (int i = 0; i < m_wheels.length; i++) {
-      m_wheels[i].setVoltage(voltages[i]);
+    useOpenLoop();
+    for (int i = 0; i < m_motors.length; i++) {
+      m_motors[i].setVoltage(voltages[i]);
     }
     m_desiredWheelVelocities = new MecanumDriveWheelVelocities();
     m_desiredChassisSpeeds = new ChassisVelocities();
@@ -386,6 +400,38 @@ public class MecanumDrive {
     return new WheelVelocities(dutyCycles[0], dutyCycles[1], dutyCycles[2], dutyCycles[3]);
   }
 
+  /**
+   * Stop the closed loop controllers before driving open loop: one run on the SystemCore would
+   * replace the duty cycle or voltage on its next loop.
+   */
+  private void useOpenLoop() {
+    if (!m_openLoop) {
+      for (SmartMotorController motor : m_motors) {
+        motor.stopClosedLoopController();
+      }
+      m_openLoop = true;
+    }
+  }
+
+  /** Start the closed loop controllers again if driving open loop stopped them. */
+  private void useClosedLoop() {
+    if (m_openLoop) {
+      for (SmartMotorController motor : m_motors) {
+        motor.startClosedLoopController();
+      }
+      m_openLoop = false;
+    }
+  }
+
+  /**
+   * Whether the wheels were last driven open loop, at duty cycles or voltages.
+   *
+   * @return True if the wheels are driven open loop.
+   */
+  public boolean isOpenLoop() {
+    return m_openLoop;
+  }
+
   /** Stop every wheel's motor, open loop, as WPILib's {@code MecanumDrive.stopMotor}. */
   public void stopMotor() {
     setWheelDutyCycles(0, 0, 0, 0);
@@ -482,8 +528,8 @@ public class MecanumDrive {
    *                                  gyro supplier was set.
    */
   public void setRobotRelativeChassisSpeeds(ChassisVelocities robotRelativeChassisSpeeds, Force[] feedforwardForces) {
-    if (feedforwardForces.length != 0 && feedforwardForces.length != m_wheels.length) {
-      throw new IllegalArgumentException("feedforwardForces must be empty or have one entry per wheel (" + m_wheels.length + "), in FL, FR, RL, RR order.");
+    if (feedforwardForces.length != 0 && feedforwardForces.length != m_motors.length) {
+      throw new IllegalArgumentException("feedforwardForces must be empty or have one entry per wheel (" + m_motors.length + "), in FL, FR, RL, RR order.");
     }
     m_desiredChassisSpeeds = robotRelativeChassisSpeeds;
     MecanumDriveWheelVelocities velocities = getWheelVelocitiesFromRobotRelativeChassisSpeeds(robotRelativeChassisSpeeds);
@@ -532,8 +578,7 @@ public class MecanumDrive {
    * @return {@link MecanumDriveKinematics}
    */
   public MecanumDriveKinematics getKinematics() {
-    return new MecanumDriveKinematics(m_wheels[0].getConfig().getLocation().orElseThrow(), m_wheels[1].getConfig().getLocation().orElseThrow(), m_wheels[2].getConfig().getLocation().orElseThrow(),
-        m_wheels[3].getConfig().getLocation().orElseThrow());
+    return new MecanumDriveKinematics(m_wheelLocations[0], m_wheelLocations[1], m_wheelLocations[2], m_wheelLocations[3]);
   }
 
   /**
@@ -742,15 +787,15 @@ public class MecanumDrive {
 
     m_mecanumTelemetry.publish(this);
 
-    for (MecanumWheel wheel : m_wheels) {
-      wheel.updateTelemetry();
+    for (SmartMotorController motor : m_motors) {
+      motor.updateTelemetry();
     }
     m_telemetry.updateLoopTime();
 
     m_field2d.setRobotPose(robotPose);
-    Pose2d[] wheelPoses = new Pose2d[m_wheels.length];
-    for (int i = 0; i < m_wheels.length; i++) {
-      Translation2d location = m_wheels[i].getConfig().getLocation().orElseThrow();
+    Pose2d[] wheelPoses = new Pose2d[m_wheelLocations.length];
+    for (int i = 0; i < m_wheelLocations.length; i++) {
+      Translation2d location = m_wheelLocations[i];
       Translation2d wheelTranslation = robotPose.getTranslation().plus(location.rotateBy(robotPose.getRotation()));
       wheelPoses[i] = new Pose2d(wheelTranslation, robotPose.getRotation());
     }
@@ -762,8 +807,8 @@ public class MecanumDrive {
     if (!m_simTimer.isRunning()) {
       m_simTimer.start();
     }
-    for (MecanumWheel wheel : m_wheels) {
-      wheel.simIterate();
+    for (SmartMotorController motor : m_motors) {
+      motor.simIterate();
     }
     ChassisVelocities desired = m_kinematics.toChassisVelocities(m_desiredWheelVelocities);
 
@@ -798,7 +843,7 @@ public class MecanumDrive {
    * @return {@link MecanumDriveWheelPositions} of the wheels.
    */
   public MecanumDriveWheelPositions getWheelPositions() {
-    return new MecanumDriveWheelPositions(m_wheels[0].getDistanceMeters(), m_wheels[1].getDistanceMeters(), m_wheels[2].getDistanceMeters(), m_wheels[3].getDistanceMeters());
+    return new MecanumDriveWheelPositions(distanceMeters(0), distanceMeters(1), distanceMeters(2), distanceMeters(3));
   }
 
   /**
@@ -807,8 +852,7 @@ public class MecanumDrive {
    * @return {@link MecanumDriveWheelVelocities} of the wheels.
    */
   public MecanumDriveWheelVelocities getWheelVelocities() {
-    return new MecanumDriveWheelVelocities(m_wheels[0].getVelocityMetersPerSecond(), m_wheels[1].getVelocityMetersPerSecond(), m_wheels[2].getVelocityMetersPerSecond(),
-        m_wheels[3].getVelocityMetersPerSecond());
+    return new MecanumDriveWheelVelocities(velocityMetersPerSecond(0), velocityMetersPerSecond(1), velocityMetersPerSecond(2), velocityMetersPerSecond(3));
   }
 
   /**
@@ -856,27 +900,41 @@ public class MecanumDrive {
   }
 
   /**
-   * Get a wheel by its name.
+   * Get the wheel motors of this {@link MecanumDrive}, FL, FR, RL, RR.
    *
-   * @param wheelName Name of the wheel.
-   * @return {@link MecanumWheel} with the given name if it exists.
+   * @return Array of wheel {@link SmartMotorController}s.
    */
-  public Optional<MecanumWheel> getWheel(String wheelName) {
-    for (var wheel : m_wheels) {
-      if (wheel.getName().equals(wheelName)) {
-        return Optional.of(wheel);
-      }
-    }
-    return Optional.empty();
+  public SmartMotorController[] getMotors() {
+    return m_motors;
   }
 
   /**
-   * Get all {@link MecanumWheel}s for this {@link MecanumDrive}, FL, FR, RL, RR.
+   * Get the wheel locations relative to the robot's center, FL, FR, RL, RR.
    *
-   * @return Array of {@link MecanumWheel}s.
+   * @return Array of wheel locations.
    */
-  public MecanumWheel[] getWheels() {
-    return m_wheels;
+  public Translation2d[] getWheelLocations() {
+    return m_wheelLocations;
+  }
+
+  /**
+   * Distance driven by a wheel.
+   *
+   * @param wheel Wheel index, FL, FR, RL, RR.
+   * @return Distance in meters.
+   */
+  private double distanceMeters(int wheel) {
+    return m_motors[wheel].getMeasurementPosition().in(Meters);
+  }
+
+  /**
+   * Measured velocity of a wheel.
+   *
+   * @param wheel Wheel index, FL, FR, RL, RR.
+   * @return Velocity in meters per second.
+   */
+  private double velocityMetersPerSecond(int wheel) {
+    return m_motors[wheel].getMeasurementVelocity().in(MetersPerSecond);
   }
 
   /**

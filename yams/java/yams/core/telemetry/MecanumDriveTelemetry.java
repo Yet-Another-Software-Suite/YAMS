@@ -18,7 +18,7 @@ import org.wpilib.networktables.NetworkTableInstance;
 import org.wpilib.networktables.StringPublisher;
 import org.wpilib.util.struct.Struct;
 import yams.core.mechanisms.mecanum.MecanumDrive;
-import yams.core.mechanisms.mecanum.MecanumWheel;
+import yams.core.motorcontrollers.SmartMotorController;
 
 /** Publishes {@link MecanumDrive} telemetry to NetworkTables and DataLog, and applies live tuning values. */
 public class MecanumDriveTelemetry {
@@ -52,11 +52,12 @@ public class MecanumDriveTelemetry {
    */
   public void setupTelemetry(MecanumDrive drive) {
     var driveName = drive.getName();
-    for (MecanumWheel wheel : drive.getWheels()) {
-      wheel.setupTelemetry(driveName);
-    }
     m_dataNt = NetworkTableInstance.getDefault().getTable("Mechanisms").getSubTable(driveName);
     m_tuningNt = NetworkTableInstance.getDefault().getTable("Tuning").getSubTable(driveName);
+    // Each wheel motor publishes under its own telemetry name, in the drive's motors table.
+    for (SmartMotorController motor : drive.getMotors()) {
+      motor.setupTelemetry(m_dataNt.getSubTable("motors"), m_tuningNt.getSubTable("motors"));
+    }
     if (m_config.getNT4Enabled()) {
       m_typePublisher = m_dataNt.getStringTopic(".type").publish();
       m_typePublisher.set(TYPE);
@@ -151,7 +152,6 @@ public class MecanumDriveTelemetry {
    * @param modes Tuning modes on.
    */
   private void driveWheels(MecanumDrive drive, EnumSet<TuningMode> modes) {
-    var wheels = drive.getWheels();
     var directions = wheelDirections(drive, modes.contains(TuningMode.DRIVE_IN_PLACE));
     if (modes.contains(TuningMode.DRIVE_VOLTAGE)) {
       double volts = m_doubleTelemetry.get(DoubleTelemetryField.WheelsDriveVoltage).get();
@@ -173,7 +173,7 @@ public class MecanumDriveTelemetry {
     if (!m_config.getNT4Enabled()) {
       return;
     }
-    var wheels = drive.getWheels();
+    var motors = drive.getMotors();
     var translationPID = drive.getConfig().getTranslationPID();
     var rotationPID = drive.getConfig().getRotationPID();
 
@@ -255,22 +255,22 @@ public class MecanumDriveTelemetry {
           drive.setRotationPID(pid);
         });
         case WheelsDriveP -> {
-          for (MecanumWheel wheel : wheels) wheel.getDriveMotorController().setKp(dt.get());
+          for (SmartMotorController motor : motors) motor.setKp(dt.get());
         }
         case WheelsDriveI -> {
-          for (MecanumWheel wheel : wheels) wheel.getDriveMotorController().setKi(dt.get());
+          for (SmartMotorController motor : motors) motor.setKi(dt.get());
         }
         case WheelsDriveD -> {
-          for (MecanumWheel wheel : wheels) wheel.getDriveMotorController().setKd(dt.get());
+          for (SmartMotorController motor : motors) motor.setKd(dt.get());
         }
         case WheelsDriveKs -> {
-          for (MecanumWheel wheel : wheels) wheel.getDriveMotorController().setKs(dt.get());
+          for (SmartMotorController motor : motors) motor.setKs(dt.get());
         }
         case WheelsDriveKv -> {
-          for (MecanumWheel wheel : wheels) wheel.getDriveMotorController().setKv(dt.get());
+          for (SmartMotorController motor : motors) motor.setKv(dt.get());
         }
         case WheelsDriveKa -> {
-          for (MecanumWheel wheel : wheels) wheel.getDriveMotorController().setKa(dt.get());
+          for (SmartMotorController motor : motors) motor.setKa(dt.get());
         }
         case WheelsDriveVelocity, WheelsDriveVoltage -> {
           if (!modesChanged && modes.contains(TuningMode.DRIVE)) {

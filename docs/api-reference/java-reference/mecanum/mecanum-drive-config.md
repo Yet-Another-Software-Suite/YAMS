@@ -3,10 +3,12 @@
 **Package (robot code):** `yams.commands2.config` (Commands v2) or `yams.commands3.config` (Commands v3)\
 **Extends:** `yams.core.mechanisms.config.MecanumDriveConfig`
 
-Configures a [`MecanumDrive`](mecanum-drive.md): its four wheels, gyro, speed limits, drive to pose controllers and telemetry. Every `with...` method returns the config, for chaining.
+Configures a [`MecanumDrive`](mecanum-drive.md): its four wheel motors and their locations, gyro, speed limits, drive to pose controllers and telemetry. Every `with...` method returns the config, for chaining.
 
 ```java
-MecanumDriveConfig config = new MecanumDriveConfig(this, frontLeft, frontRight, rearLeft, rearRight)
+MecanumDriveConfig config = new MecanumDriveConfig(this, frontLeftMotor, frontRightMotor, rearLeftMotor, rearRightMotor)
+    .withWheelLocations(Inches.of(12), Inches.of(11))
+    .withWheelDiameter(Inches.of(6))
     .withGyro(gyro::getRotation3d)
     .withMaximumChassisSpeed(MetersPerSecond.of(3.5), DegreesPerSecond.of(360))
     .withMaximumWheelSpeed(MetersPerSecond.of(4))
@@ -20,15 +22,20 @@ MecanumDrive drive = new MecanumDrive(config);
 
 | Constructor                                                         | Description                                                                                         |
 | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `MecanumDriveConfig(Subsystem subsystem, MecanumWheel... wheels)`   | Commands v2. The four wheels in FL, FR, RL, RR order.                                               |
-| `MecanumDriveConfig(Mechanism mechanism, MecanumWheel... wheels)`   | Commands v3.                                                                                        |
-| `MecanumDriveConfig()`                                              | Set the wheels with `withWheels(...)` and the `Subsystem` or `Mechanism` with `withSubsystem(...)` or `withMechanism(...)`. |
+| `MecanumDriveConfig(Subsystem subsystem, SmartMotorController frontLeft, frontRight, rearLeft, rearRight)` | Commands v2. The four wheel motors. Configure each for closed loop velocity control, with a PID and a feedforward. |
+| `MecanumDriveConfig(Mechanism mechanism, SmartMotorController frontLeft, frontRight, rearLeft, rearRight)` | Commands v3.                                                                       |
+| `MecanumDriveConfig()`                                              | Set the motors with `withMotors(...)` and the `Subsystem` or `Mechanism` with `withSubsystem(...)` or `withMechanism(...)`. |
+
+Each wheel is one `SmartMotorController`. A gearbox with two motors adds the second as a follower in the first motor's `SmartMotorControllerConfig`.
 
 ## Wheels and speeds
 
 | Method                                                                          | Description                                                                                                                         |
 | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `withWheels(MecanumWheel... wheels)`                                            | The four wheels, FL, FR, RL, RR.                                                                                                    |
+| `withMotors(SmartMotorController frontLeft, frontRight, rearLeft, rearRight)`   | The four wheel motors.                                                                                                              |
+| `withWheelLocations(Distance front, Distance left)`                             | A rectangular drive: each wheel `front` forward or back of the robot's center and `left` left or right of it (half the wheelbase and half the track width). Required, or the `Translation2d` form. |
+| `withWheelLocations(Translation2d frontLeft, frontRight, rearLeft, rearRight)`  | Each wheel's location from the robot's center, X forward and Y left.                                                                |
+| `withWheelDiameter(Distance diameter)` / `withWheelRadius(Distance radius)`     | Sets every wheel motor's mechanism circumference, so its position and velocity are wheel distance and speed.                       |
 | `withMaximumWheelSpeed(LinearVelocity speed)`                                   | The fastest a wheel may be asked to go. Wheel velocities are scaled down together to stay under it, keeping the direction of travel. |
 | `withMaximumChassisSpeed(LinearVelocity speed, AngularVelocity angularVelocity)` | The chassis' maximum speeds, used with the maximum wheel speed to desaturate, and by `SwerveInputStream` for full stick.            |
 | `withCenterOfRotation(Translation2d center)` / `withCenterOfRotation(Distance forward, Distance left)` | Rotate about a point other than the robot's center.                                         |

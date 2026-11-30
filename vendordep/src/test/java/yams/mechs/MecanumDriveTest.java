@@ -61,8 +61,6 @@ import yams.commands2.swerve.SwerveInputStream;
 import yams.core.exceptions.MecanumDriveConfigurationException;
 import yams.core.gearing.GearBox;
 import yams.core.gearing.MechanismGearing;
-import yams.core.mechanisms.config.MecanumWheelConfig;
-import yams.core.mechanisms.mecanum.MecanumWheel;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.local.NovaWrapper;
 import yams.core.motorcontrollers.local.SparkWrapper;
@@ -122,20 +120,20 @@ public class MecanumDriveTest {
     }
   }
 
-  /** A layout's devices and wheels, created once for the whole class, as in SwerveDriveTest. */
+  /** A layout's wheel motors, created once for the whole class, as in SwerveDriveTest. */
   private static final class Hardware {
     final MecanumTestSubsystem subsystem = new MecanumTestSubsystem();
     final List<SmartMotorController> motorControllers = new ArrayList<>();
-    final MecanumWheel[] wheels;
+    final SmartMotorController[] motors;
 
     Hardware(Motor motor) {
       final String prefix = "M" + HARDWARE.size();
-      wheels =
-          new MecanumWheel[] {
-            createWheel(this, prefix + "FL", motor, kFrontInches, kLeftInches),
-            createWheel(this, prefix + "FR", motor, kFrontInches, -kLeftInches),
-            createWheel(this, prefix + "RL", motor, -kFrontInches, kLeftInches),
-            createWheel(this, prefix + "RR", motor, -kFrontInches, -kLeftInches)
+      motors =
+          new SmartMotorController[] {
+            createMotor(this, prefix + "FL", motor),
+            createMotor(this, prefix + "FR", motor),
+            createMotor(this, prefix + "RL", motor),
+            createMotor(this, prefix + "RR", motor)
           };
     }
 
@@ -158,7 +156,7 @@ public class MecanumDriveTest {
   private static final Map<Motor, Hardware> HARDWARE = new LinkedHashMap<>();
 
   private MecanumTestSubsystem subsystem;
-  private MecanumWheel[] wheels;
+  private SmartMotorController[] motors;
   private MecanumDrive drive;
 
   private static DCMotor dcMotor(Motor motor) {
@@ -173,15 +171,14 @@ public class MecanumDriveTest {
     return 12.0 / (dcMotor(motor).freeSpeed / (2 * Math.PI) / kDriveReduction);
   }
 
-  private static MecanumWheel createWheel(
-      Hardware hardware, String name, Motor motor, double frontInches, double leftInches) {
+  private static SmartMotorController createMotor(Hardware hardware, String name, Motor motor) {
     SmartMotorControllerConfig cfg =
         new SmartMotorControllerConfig(hardware.subsystem)
             .withClosedLoopController(0.4, 0, 0)
             .withFeedforward(new SimpleMotorFeedforward(0, driveKV(motor)))
             .withGearing(new MechanismGearing(GearBox.fromReductionStages(kDriveReduction)))
             .withStatorCurrentLimit(Amps.of(40))
-            .withTelemetry(name + "Drive", TelemetryVerbosity.LOW);
+            .withTelemetry(name, TelemetryVerbosity.LOW);
     final SmartMotorController smc =
         switch (motor) {
           case SPARK_MAX -> new SparkWrapper(DeviceCreator.createSparkMax(), dcMotor(motor), cfg);
@@ -193,20 +190,18 @@ public class MecanumDriveTest {
                   DeviceCreator.withNovaProfile(cfg, true));
         };
     hardware.motorControllers.add(smc);
-    return new MecanumWheel(
-        new MecanumWheelConfig(smc)
-            .withWheelDiameter(Inches.of(6))
-            .withLocation(Inches.of(frontInches), Inches.of(leftInches))
-            .withTelemetry(name, TelemetryVerbosity.LOW));
+    return smc;
   }
 
   /** Counter giving each drive its own telemetry names, so its tunables are not published twice. */
   private static int driveCount = 0;
 
-  /** A drive config for the layout's wheels, with no translation or rotation controller. */
+  /** A drive config for the layout's motors, with no translation or rotation controller. */
   private MecanumDriveConfig baseConfig(TelemetryVerbosity verbosity) {
     driveCount++;
-    return new MecanumDriveConfig(subsystem, wheels)
+    return new MecanumDriveConfig(subsystem, motors[0], motors[1], motors[2], motors[3])
+        .withWheelLocations(Inches.of(kFrontInches), Inches.of(kLeftInches))
+        .withWheelDiameter(Inches.of(6))
         .withStartingPose(new Pose2d())
         .withMaximumChassisSpeed(MetersPerSecond.of(3.5), DegreesPerSecond.of(360))
         .withTelemetry("MecanumDriveTest" + driveCount, verbosity);
@@ -220,7 +215,7 @@ public class MecanumDriveTest {
   private void build(Motor motor, TelemetryVerbosity verbosity) {
     final Hardware hardware = HARDWARE.computeIfAbsent(motor, Hardware::new);
     subsystem = hardware.subsystem;
-    wheels = hardware.wheels;
+    motors = hardware.motors;
     drive =
         new MecanumDrive(
             baseConfig(verbosity)
@@ -343,13 +338,13 @@ public class MecanumDriveTest {
     Pose2d pose = run(drive.drive(() -> 0.5, () -> 0, () -> 0), 1.5);
     assertTrue(pose.getX() > 0.5, "should drive forward open loop, but is at " + pose);
     assertEquals(0, pose.getY(), 0.1, "should not drive sideways");
-    for (MecanumWheel wheel : wheels) {
-      assertTrue(wheel.isOpenLoop(), wheel.getName() + " should be open loop");
+    assertTrue(drive.isOpenLoop(), "should be open loop");
+    for (SmartMotorController smc : motors) {
       assertEquals(
           0.5,
-          wheel.getDriveMotorController().getDutyCycle(),
+          smc.getDutyCycle(),
           0.05,
-          wheel.getName() + " duty cycle");
+          smc.getName() + " duty cycle");
     }
     // Left, open loop: y is left positive. Come to rest first, so the robot does not coast forward.
     settle();
@@ -363,9 +358,7 @@ public class MecanumDriveTest {
     // A closed loop command starts every wheel's closed loop again.
     settle();
     run(drive.drive(() -> new ChassisVelocities(1, 0, 0)), 1.5);
-    for (MecanumWheel wheel : wheels) {
-      assertFalse(wheel.isOpenLoop(), wheel.getName() + " should be closed loop");
-    }
+    assertFalse(drive.isOpenLoop(), "should be closed loop");
     assertEquals(
         1, drive.getRobotRelativeSpeed().vx, 0.15, "should follow the closed loop speed again");
     assertEquals(0, drive.getRobotRelativeSpeed().omega, 0.2, "should not keep spinning");
@@ -377,24 +370,24 @@ public class MecanumDriveTest {
     build(motor);
     drive.setWheelVoltages(Volts.of(4), Volts.of(4), Volts.of(4), Volts.of(4));
     runFor(0.8);
-    for (MecanumWheel wheel : wheels) {
+    for (SmartMotorController smc : motors) {
       assertEquals(
           4,
-          wheel.getDriveMotorController().getVoltage().in(Volts),
+          smc.getVoltage().in(Volts),
           0.25,
-          wheel.getName() + " voltage");
+          smc.getName() + " voltage");
       assertTrue(
-          wheel.getVelocity().in(MetersPerSecond) > 0.5,
-          wheel.getName() + " drives forward at 4 V");
+          smc.getMeasurementVelocity().in(MetersPerSecond) > 0.5,
+          smc.getName() + " drives forward at 4 V");
     }
     drive.stop();
     runFor(1);
-    for (MecanumWheel wheel : wheels) {
+    for (SmartMotorController smc : motors) {
       assertEquals(
           0,
-          wheel.getVelocity().in(MetersPerSecond),
+          smc.getMeasurementVelocity().in(MetersPerSecond),
           0.1,
-          wheel.getName() + " stops with its closed loop");
+          smc.getName() + " stops with its closed loop");
     }
   }
 
@@ -473,36 +466,36 @@ public class MecanumDriveTest {
     build(Motor.SPARK_MAX);
     drive.driveCartesian(0.01, 0.01, 0);
     runFor(0.04);
-    for (MecanumWheel wheel : wheels) {
+    for (SmartMotorController smc : motors) {
       assertEquals(
           0,
-          wheel.getDriveMotorController().getDutyCycle(),
+          smc.getDutyCycle(),
           kTolerance,
-          wheel.getName() + " in the deadband");
+          smc.getName() + " in the deadband");
     }
     drive.setMaxOutput(0.5);
     drive.driveCartesian(1, 0, 0);
     runFor(0.04);
-    for (MecanumWheel wheel : wheels) {
+    for (SmartMotorController smc : motors) {
       assertEquals(
           0.5,
-          wheel.getDriveMotorController().getDutyCycle(),
+          smc.getDutyCycle(),
           kDutyCycleTolerance,
-          wheel.getName() + " at half output");
+          smc.getName() + " at half output");
     }
     drive.setDeadband(0);
     drive.setMaxOutput(1);
     drive.driveCartesian(0.1, 0, 0);
     runFor(0.04);
-    assertEquals(0.1, wheels[0].getDriveMotorController().getDutyCycle(), kDutyCycleTolerance);
+    assertEquals(0.1, motors[0].getDutyCycle(), kDutyCycleTolerance);
     drive.stopMotor();
     runFor(0.04);
-    for (MecanumWheel wheel : wheels) {
+    for (SmartMotorController smc : motors) {
       assertEquals(
           0,
-          wheel.getDriveMotorController().getDutyCycle(),
+          smc.getDutyCycle(),
           kTolerance,
-          wheel.getName() + " stopped");
+          smc.getName() + " stopped");
     }
   }
 
@@ -515,9 +508,9 @@ public class MecanumDriveTest {
     WheelVelocities left = yams.core.mechanisms.mecanum.MecanumDrive.driveCartesianIK(0, 0.5, 0);
     assertEquals(-0.5, left.frontLeft, 1e-6);
     assertEquals(
-        left.frontLeft, wheels[0].getDriveMotorController().getDutyCycle(), kDutyCycleTolerance);
+        left.frontLeft, motors[0].getDutyCycle(), kDutyCycleTolerance);
     assertEquals(
-        left.frontRight, wheels[1].getDriveMotorController().getDutyCycle(), kDutyCycleTolerance);
+        left.frontRight, motors[1].getDutyCycle(), kDutyCycleTolerance);
   }
 
   // ---- Closed loop kinematics ----------------------------------------------------------------
@@ -542,11 +535,19 @@ public class MecanumDriveTest {
   }
 
   @Test
-  void needsFourWheels() {
+  void needsFourMotorsAndWheelLocations() {
     build(Motor.SPARK_MAX);
     assertThrows(
         IllegalArgumentException.class,
-        () -> new MecanumDrive(new MecanumDriveConfig(subsystem, wheels[0], wheels[1], wheels[2])));
+        () ->
+            new MecanumDrive(
+                new MecanumDriveConfig(subsystem, motors[0], motors[1], motors[2], null)
+                    .withWheelLocations(Inches.of(kFrontInches), Inches.of(kLeftInches))));
+    assertThrows(
+        IllegalArgumentException.class,
+        () ->
+            new MecanumDrive(
+                new MecanumDriveConfig(subsystem, motors[0], motors[1], motors[2], motors[3])));
   }
 
   @Test
@@ -709,8 +710,18 @@ public class MecanumDriveTest {
     assertTrue(table.getSubTable("wheels").containsKey("current"));
     assertTrue(table.getSubTable("wheels").containsKey("desired"));
     assertTrue(table.getSubTable("chassis").containsKey("current"));
+    // A motor's telemetry sits in the motors table of the first drive built with it; the tests
+    // share each layout's motors between drives.
+    NetworkTable mechanisms = NetworkTableInstance.getDefault().getTable("Mechanisms");
     assertTrue(
-        table.getSubTable("wheels").getSubTable(wheels[0].getName()).containsKey("velocity"));
+        mechanisms.getSubTables().stream()
+            .anyMatch(
+                name ->
+                    mechanisms
+                        .getSubTable(name)
+                        .getSubTable("motors")
+                        .containsSubTable(motors[0].getName())),
+        "the front left motor should publish in a drive's motors table");
   }
 
   @Test
@@ -739,12 +750,12 @@ public class MecanumDriveTest {
     tuning.getEntry("wheels/drive/enabled").setBoolean(true);
     tuning.getEntry("wheels/drive/velocity").setDouble(1);
     tuneFor(1.0);
-    for (MecanumWheel wheel : wheels) {
+    for (SmartMotorController smc : motors) {
       assertEquals(
           1,
-          wheel.getVelocity().in(MetersPerSecond),
+          smc.getMeasurementVelocity().in(MetersPerSecond),
           0.15,
-          wheel.getName() + " follows the velocity setpoint");
+          smc.getName() + " follows the velocity setpoint");
     }
     // Spinning in place turns each wheel the way it does for a counterclockwise spin.
     tuning.getEntry("wheels/drive/inplace").setBoolean(true);
@@ -757,23 +768,23 @@ public class MecanumDriveTest {
     tuning.getEntry("wheels/drive/voltage/setpoint").setDouble(4);
     tuning.getEntry("wheels/drive/voltage/enabled").setBoolean(true);
     tuneFor(0.6);
-    for (MecanumWheel wheel : wheels) {
+    for (SmartMotorController smc : motors) {
       assertEquals(
           4,
-          wheel.getDriveMotorController().getVoltage().in(Volts),
+          smc.getVoltage().in(Volts),
           0.25,
-          wheel.getName() + " drive voltage");
+          smc.getName() + " drive voltage");
     }
     // Back to the velocity setpoint with the closed loop.
     tuning.getEntry("wheels/drive/voltage/enabled").setBoolean(false);
     tuning.getEntry("wheels/drive/velocity").setDouble(0);
     tuneFor(1.0);
-    for (MecanumWheel wheel : wheels) {
+    for (SmartMotorController smc : motors) {
       assertEquals(
           0,
-          wheel.getVelocity().in(MetersPerSecond),
+          smc.getMeasurementVelocity().in(MetersPerSecond),
           0.1,
-          wheel.getName() + " stops with its closed loop");
+          smc.getName() + " stops with its closed loop");
     }
     tuning.getEntry("wheels/drive/enabled").setBoolean(false);
     tuneFor(0.04);

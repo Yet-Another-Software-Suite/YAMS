@@ -204,7 +204,7 @@ public class MecanumDriveTelemetryConfig {
         v -> doubleFields.get(DoubleTelemetryField.MaximumWheelVelocity).setDefaultValue(v.in(MetersPerSecond)),
         () -> doubleFields.get(DoubleTelemetryField.MaximumWheelVelocity).disable());
 
-    var driveMotor = drive.getWheels()[0].getDriveMotorController();
+    var driveMotor = drive.getMotors()[0];
     driveMotor.getConfig().getPID(driveMotor.getClosedLoopControllerSlot()).ifPresent(pid -> {
       doubleFields.get(DoubleTelemetryField.WheelsDriveP).setDefaultValue(pid.getP());
       doubleFields.get(DoubleTelemetryField.WheelsDriveI).setDefaultValue(pid.getI());

@@ -18,9 +18,9 @@ MecanumDrive(MecanumDriveConfig config)
 
 | Parameter | Type                 | Description                                                                                                                                                    |
 | --------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `config`  | `MecanumDriveConfig` | The four wheels, gyro and drive settings. Use `yams.commands2.config.MecanumDriveConfig` with the v2 drive and `yams.commands3.config.MecanumDriveConfig` with the v3 drive. |
+| `config`  | `MecanumDriveConfig` | The four wheel motors and locations, gyro and drive settings. Use `yams.commands2.config.MecanumDriveConfig` with the v2 drive and `yams.commands3.config.MecanumDriveConfig` with the v3 drive. |
 
-The constructor throws `IllegalArgumentException` unless the config has exactly four wheels. On a real robot (not in simulation) it throws `IllegalStateException` if no gyro was set with `MecanumDriveConfig.withGyro(...)`.
+The constructor throws `IllegalArgumentException` unless the config has four wheel motors and four wheel locations. On a real robot (not in simulation) it throws `IllegalStateException` if no gyro was set with `MecanumDriveConfig.withGyro(...)`.
 
 ***
 
@@ -141,7 +141,7 @@ A closed loop controller run on the SystemCore, such as a Nova's or an A301's, w
 
 Call `updateTelemetry()` every loop, from `periodic()`, and `simIterate()` from `simulationPeriodic()`. `updateTelemetry()` also updates the pose estimator.
 
-The drive publishes under `Mechanisms/<name>` with `.type` `MecanumDrive`: `pose`, `rotation`, `gyro`, `chassis/desired`, `chassis/current`, `chassis/field`, `wheels/desired`, `wheels/current`, `wheels/positions` and `maxWheelVelocity`, chosen by `MecanumDriveTelemetryConfig` or the telemetry verbosity. Each wheel publishes its `velocity` and `distance` under `Mechanisms/<name>/wheels/<wheel>`, with its motor controller's telemetry. The `Field2d` at `Mechanisms/<name>/field` shows the robot and its wheels; `getField2d()` returns it.
+The drive publishes under `Mechanisms/<name>` with `.type` `MecanumDrive`: `pose`, `rotation`, `gyro`, `chassis/desired`, `chassis/current`, `chassis/field`, `wheels/desired`, `wheels/current`, `wheels/positions` and `maxWheelVelocity`, chosen by `MecanumDriveTelemetryConfig` or the telemetry verbosity. Each wheel motor publishes its own telemetry under `Mechanisms/<name>/motors/<motor>`, by the motor's telemetry name. The `Field2d` at `Mechanisms/<name>/field` shows the robot and its wheels; `getField2d()` returns it.
 
 With both drive to pose controllers configured, a `Live Tuning` command is published under `Tuning/<name>`. It tunes the drive to pose gains and drives to a target pose (`autoalign/...`), and tunes every wheel's drive gains, drives every wheel at a velocity (`wheels/drive/velocity`) or voltage (`wheels/drive/voltage/...`), and can spin the robot in place (`wheels/drive/inplace`). Auto-align turns wheel drive tuning off.
 
@@ -149,6 +149,7 @@ With both drive to pose controllers configured, a `Live Tuning` command is publi
 | -------------------------------------- | ----------------------- | ----------------------------------------------------------- |
 | `getName()`                            | `String`                | Telemetry name.                                             |
 | `getConfig()`                          | `MecanumDriveConfig<?>` | The drive's config.                                         |
-| `getWheels()`                          | `MecanumWheel[]`        | The wheels, FL, FR, RL, RR.                                 |
-| `getWheel(String name)`                | `Optional<MecanumWheel>` | A wheel by its telemetry name.                             |
+| `getMotors()`                          | `SmartMotorController[]` | The wheel motors, FL, FR, RL, RR.                          |
+| `getWheelLocations()`                  | `Translation2d[]`       | The wheel locations, FL, FR, RL, RR.                        |
+| `isOpenLoop()`                         | `boolean`               | Whether the wheels were last driven open loop.              |
 | `getField2d()`                         | `Field2d`               | The field widget, to add your own objects to.               |

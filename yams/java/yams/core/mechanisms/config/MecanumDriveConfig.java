@@ -28,17 +28,19 @@ import org.wpilib.units.measure.Distance;
 import org.wpilib.units.measure.LinearVelocity;
 import org.wpilib.units.measure.Time;
 import org.wpilib.util.Alert;
+import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.math.DerivativeTimeFilter;
 import yams.core.mechanisms.config.enums.GyroAxis;
 import yams.core.mechanisms.mecanum.MecanumDrive;
-import yams.core.mechanisms.mecanum.MecanumWheel;
 import yams.core.telemetry.MecanumDriveTelemetryConfig;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 
 /**
  * Mecanum Drive Configuration.
  *
- * <p>Holds the four wheels, gyro supplier, and drive controllers. Wheels are ordered front-left,
+ * <p>Holds the four wheel motors and their locations, gyro supplier, and drive controllers. Each wheel
+ * is one {@link SmartMotorController}; a gearbox with more motors adds them as followers in that
+ * motor's {@link yams.core.motorcontrollers.SmartMotorControllerConfig}. Wheels are ordered front-left,
  * front-right, rear-left, rear-right (FL, FR, RL, RR), the order WPILib's
  * {@link org.wpilib.math.kinematics.MecanumDriveKinematics} takes them in. See {@link yams.commands2.config.MecanumDriveConfig} for the
  * Subsystem-bound subclass and a full construction example.
@@ -47,9 +49,17 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  */
 public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
   /**
-   * {@link MecanumWheel}s for the {@link MecanumDrive}.
+   * Wheel motors for the {@link MecanumDrive}, FL, FR, RL, RR.
    */
-  private MecanumWheel[] wheels;
+  private SmartMotorController[] motors;
+  /**
+   * Wheel locations relative to the robot's center, FL, FR, RL, RR.
+   */
+  private Translation2d[] wheelLocations;
+  /**
+   * Wheel circumference, applied to every wheel motor as its mechanism circumference.
+   */
+  private Optional<Distance> wheelCircumference = Optional.empty();
   /**
    * Telemetry name for the {@link MecanumDrive}.
    */
@@ -161,18 +171,21 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
   /**
    * Create the {@link MecanumDriveConfig} for the {@link MecanumDrive}
    *
-   * @param wheels {@link MecanumWheel}s for the {@link MecanumDrive}
+   * @param frontLeft  Front left wheel motor.
+   * @param frontRight Front right wheel motor.
+   * @param rearLeft   Rear left wheel motor.
+   * @param rearRight  Rear right wheel motor.
    * @implNote Protected so only {@link yams.commands2.config.MecanumDriveConfig} can construct
    *           this.
    */
-  protected MecanumDriveConfig(MecanumWheel... wheels) {
-    this.wheels = wheels;
+  protected MecanumDriveConfig(SmartMotorController frontLeft, SmartMotorController frontRight, SmartMotorController rearLeft, SmartMotorController rearRight) {
+    withMotors(frontLeft, frontRight, rearLeft, rearRight);
   }
 
   /**
    * Create the {@link MecanumDriveConfig} for the {@link MecanumDrive}
    *
-   * @implNote Must define the wheels with {@link #withWheels(MecanumWheel...)}. Protected so only
+   * @implNote Must define the wheel motors with {@link #withMotors}. Protected so only
    *           {@link yams.commands2.config.MecanumDriveConfig} can construct this.
    */
   protected MecanumDriveConfig() {
@@ -200,12 +213,14 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
     this.simDiscretizationSeconds = cfg.simDiscretizationSeconds;
     this.simAngularVelocityScaleFactor = cfg.simAngularVelocityScaleFactor;
     this.antiTipping = cfg.antiTipping;
+    this.wheelLocations = cfg.wheelLocations;
+    this.wheelCircumference = cfg.wheelCircumference;
     // Intentionally not copying these, as they are not user-configurable.
     //    this.gyroSupplier = cfg.gyroSupplier;
     //    this.gyroAngularVelocitySupplier = cfg.gyroAngularVelocitySupplier;
     //    this.gyroInverted = cfg.gyroInverted;
     //    this.telemetryName = cfg.telemetryName;
-    //    this.wheels = cfg.wheels;
+    //    this.motors = cfg.motors;
     //    this.subsystem = cfg.subsystem;
     //    this.noGyroAngularVelocitySupplierAlert = cfg.noGyroAngularVelocitySupplierAlert;
   }
@@ -218,7 +233,7 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
   protected abstract T self();
 
   /**
-   * Clone the {@link MecanumDriveConfig} without wheels, subsystem, telemetry name, gyro supplier,
+   * Clone the {@link MecanumDriveConfig} without wheel motors, subsystem, telemetry name, gyro supplier,
    * gyro angular velocity supplier, and gyro inversion.
    *
    * @return New {@link MecanumDriveConfig}
@@ -227,14 +242,87 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
   public abstract T clone();
 
   /**
-   * Set the {@link MecanumWheel}s for the {@link MecanumDrive}.
+   * Set the wheel motors for the {@link MecanumDrive}. Each wheel is one
+   * {@link SmartMotorController}; add any other motors in its gearbox as followers in its
+   * {@link yams.core.motorcontrollers.SmartMotorControllerConfig}.
    *
-   * @param wheels {@link MecanumWheel}s for the {@link MecanumDrive}.
+   * @param frontLeft  Front left wheel motor.
+   * @param frontRight Front right wheel motor.
+   * @param rearLeft   Rear left wheel motor.
+   * @param rearRight  Rear right wheel motor.
    * @return {@link MecanumDriveConfig} for chaining.
    */
-  public T withWheels(MecanumWheel... wheels) {
-    this.wheels = wheels;
+  public T withMotors(SmartMotorController frontLeft, SmartMotorController frontRight, SmartMotorController rearLeft, SmartMotorController rearRight) {
+    this.motors = new SmartMotorController[] {frontLeft, frontRight, rearLeft, rearRight};
+    wheelCircumference.ifPresent(this::applyWheelCircumference);
     return self();
+  }
+
+  /**
+   * Set the location of each wheel relative to the robot's center, x forward and y left.
+   *
+   * @param frontLeft  Front left wheel location.
+   * @param frontRight Front right wheel location.
+   * @param rearLeft   Rear left wheel location.
+   * @param rearRight  Rear right wheel location.
+   * @return {@link MecanumDriveConfig} for chaining.
+   */
+  public T withWheelLocations(Translation2d frontLeft, Translation2d frontRight, Translation2d rearLeft, Translation2d rearRight) {
+    this.wheelLocations = new Translation2d[] {frontLeft, frontRight, rearLeft, rearRight};
+    return self();
+  }
+
+  /**
+   * Set the wheel locations of a rectangular drive, with every wheel the same distance from the
+   * robot's center: front left at (front, left), front right at (front, -left), rear left at
+   * (-front, left) and rear right at (-front, -left).
+   *
+   * @param front Distance from the robot's center forward to the front wheels, half the wheelbase.
+   * @param left  Distance from the robot's center left to the left wheels, half the track width.
+   * @return {@link MecanumDriveConfig} for chaining.
+   */
+  public T withWheelLocations(Distance front, Distance left) {
+    return withWheelLocations(new Translation2d(front, left), new Translation2d(front, left.unaryMinus()), new Translation2d(front.unaryMinus(), left),
+        new Translation2d(front.unaryMinus(), left.unaryMinus()));
+  }
+
+  /**
+   * Set the wheel radius, applied to every wheel motor as its mechanism circumference.
+   *
+   * @param radius Wheel radius.
+   * @return {@link MecanumDriveConfig} for chaining.
+   */
+  public T withWheelRadius(Distance radius) {
+    return withWheelDiameter(radius.times(2.0));
+  }
+
+  /**
+   * Set the wheel diameter, applied to every wheel motor as its mechanism circumference.
+   *
+   * @param diameter Wheel diameter.
+   * @return {@link MecanumDriveConfig} for chaining.
+   */
+  public T withWheelDiameter(Distance diameter) {
+    final Distance circumference = diameter.times(Math.PI);
+    wheelCircumference = Optional.of(circumference);
+    applyWheelCircumference(circumference);
+    return self();
+  }
+
+  /**
+   * Apply the wheel circumference to every wheel motor set so far.
+   *
+   * @param circumference Wheel circumference.
+   */
+  private void applyWheelCircumference(Distance circumference) {
+    if (motors == null) {
+      return;
+    }
+    for (SmartMotorController motor : motors) {
+      if (motor != null) {
+        motor.getConfig().withMechanismCircumference(circumference);
+      }
+    }
   }
 
   /**
@@ -576,12 +664,31 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
   }
 
   /**
-   * Get the {@link MecanumWheel}s for the {@link MecanumDrive}.
+   * Get the wheel motors for the {@link MecanumDrive}, FL, FR, RL, RR.
    *
-   * @return {@link MecanumWheel}s for the {@link MecanumDrive}.
+   * @return Wheel motors, or null if not set.
    */
-  public MecanumWheel[] getWheels() {
-    return wheels;
+  public SmartMotorController[] getMotors() {
+    return motors;
+  }
+
+  /**
+   * Get the wheel locations relative to the robot's center, FL, FR, RL, RR.
+   *
+   * @return Wheel locations, or null if not set.
+   */
+  public Translation2d[] getWheelLocations() {
+    return wheelLocations;
+  }
+
+  /**
+   * Get the wheel circumference set with {@link #withWheelDiameter(Distance)} or
+   * {@link #withWheelRadius(Distance)}.
+   *
+   * @return Wheel circumference, if set.
+   */
+  public Optional<Distance> getWheelCircumference() {
+    return wheelCircumference;
   }
 
   /**

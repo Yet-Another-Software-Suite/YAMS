@@ -51,12 +51,12 @@ public class MecanumDrive extends yams.core.mechanisms.mecanum.MecanumDrive {
    *
    * @param config {@link MecanumDriveConfig} to use, with a {@link Mechanism} set via
    *               {@code withMechanism(Mechanism)}.
-   * @throws IllegalArgumentException                   if the config does not have exactly four
-   *                                                    wheels.
+   * @throws IllegalArgumentException                   if the config does not have four wheel
+   *                                                    motors and four wheel locations.
    * @throws IllegalStateException                      on a real robot (not in simulation), if no
    *                                                    gyro supplier was set with
    *                                                    {@code withGyro(Supplier)}.
-   * @throws SmartMotorControllerConfigurationException if a wheel's drive motor has no mechanism
+   * @throws SmartMotorControllerConfigurationException if a wheel motor has no mechanism
    *                                                    circumference configured.
    */
   public MecanumDrive(MecanumDriveConfig config) {
