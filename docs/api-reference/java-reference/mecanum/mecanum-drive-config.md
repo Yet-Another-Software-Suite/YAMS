@@ -23,7 +23,7 @@ MecanumDrive drive = new MecanumDrive(config);
 
 ## Constructors
 
-Each wheel is its motor and its location from the robot's center (X forward, Y left), in FL, FR, BL, BR order. `this` is the `Subsystem` (Commands v2) or `Mechanism` (Commands v3).
+Each wheel is its motor and its location from the robot's center (X forward, Y left), in FL, FR, BL, BR order. The wheels are fixed once the config is made: `getWheels()` returns them as an unmodifiable `List<Pair<SmartMotorController, Translation2d>>`. `this` is the `Subsystem` (Commands v2) or `Mechanism` (Commands v3).
 
 | Constructor or factory                                                                                                    | Description                                                         |
 | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
@@ -37,7 +37,6 @@ Each wheel is one `SmartMotorController`. A gearbox with two motors adds the sec
 
 | Method                                                                          | Description                                                                                                                         |
 | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `withWheels(Pair<SmartMotorController, Translation2d> frontLeft, frontRight, backLeft, backRight)` | Sets the wheels again, as on a config made with `clone()`, which has none.                                 |
 | `withWheelDiameter(Distance diameter)` / `withWheelRadius(Distance radius)`     | Sets every wheel motor's mechanism circumference, so its position and velocity are wheel distance and speed.                       |
 | `withMaximumWheelSpeed(LinearVelocity speed)`                                   | The fastest a wheel may be asked to go. Wheel velocities are scaled down together to stay under it, keeping the direction of travel. |
 | `withMaximumChassisSpeed(LinearVelocity speed, AngularVelocity angularVelocity)` | The chassis' maximum speeds, used with the maximum wheel speed to desaturate, and by `SwerveInputStream` for full stick.            |

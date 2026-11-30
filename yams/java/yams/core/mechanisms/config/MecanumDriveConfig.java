@@ -10,6 +10,9 @@ import static org.wpilib.units.Units.Radians;
 import static org.wpilib.units.Units.RadiansPerSecond;
 import static org.wpilib.units.Units.Seconds;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.function.Supplier;
@@ -50,13 +53,10 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  */
 public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
   /**
-   * Wheel motors for the {@link MecanumDrive}, FL, FR, BL, BR.
+   * The wheels of the {@link MecanumDrive}, FL, FR, BL, BR: each its motor and its location from the
+   * robot's center.
    */
-  private SmartMotorController[] motors;
-  /**
-   * Wheel locations relative to the robot's center, FL, FR, BL, BR.
-   */
-  private Translation2d[] wheelLocations;
+  private final List<Pair<SmartMotorController, Translation2d>> wheels;
   /**
    * Wheel circumference, applied to every wheel motor as its mechanism circumference.
    */
@@ -182,7 +182,7 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
    */
   protected MecanumDriveConfig(Pair<SmartMotorController, Translation2d> frontLeft, Pair<SmartMotorController, Translation2d> frontRight,
       Pair<SmartMotorController, Translation2d> backLeft, Pair<SmartMotorController, Translation2d> backRight) {
-    withWheels(frontLeft, frontRight, backLeft, backRight);
+    this.wheels = Collections.unmodifiableList(Arrays.asList(frontLeft, frontRight, backLeft, backRight));
   }
 
   /**
@@ -207,14 +207,13 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
     this.simDiscretizationSeconds = cfg.simDiscretizationSeconds;
     this.simAngularVelocityScaleFactor = cfg.simAngularVelocityScaleFactor;
     this.antiTipping = cfg.antiTipping;
+    this.wheels = cfg.wheels;
     this.wheelCircumference = cfg.wheelCircumference;
     // Intentionally not copying these, as they are not user-configurable.
     //    this.gyroSupplier = cfg.gyroSupplier;
     //    this.gyroAngularVelocitySupplier = cfg.gyroAngularVelocitySupplier;
     //    this.gyroInverted = cfg.gyroInverted;
     //    this.telemetryName = cfg.telemetryName;
-    //    this.motors = cfg.motors;
-    //    this.wheelLocations = cfg.wheelLocations;
     //    this.subsystem = cfg.subsystem;
     //    this.noGyroAngularVelocitySupplierAlert = cfg.noGyroAngularVelocitySupplierAlert;
   }
@@ -227,41 +226,13 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
   protected abstract T self();
 
   /**
-   * Clone the {@link MecanumDriveConfig} without wheels, subsystem, telemetry name, gyro supplier,
-   * gyro angular velocity supplier, and gyro inversion.
+   * Clone the {@link MecanumDriveConfig}, with the same wheels, but without the subsystem, telemetry
+   * name, gyro supplier, gyro angular velocity supplier, and gyro inversion.
    *
    * @return New {@link MecanumDriveConfig}
    */
   @Override
   public abstract T clone();
-
-  /**
-   * Set the wheels of the {@link MecanumDrive}, each as its motor and its location from the robot's
-   * center (x forward, y left), as after {@link #clone()}. Each wheel is one
-   * {@link SmartMotorController}; add any other motors in its gearbox as followers in its
-   * {@link yams.core.motorcontrollers.SmartMotorControllerConfig}.
-   *
-   * @param frontLeft  Front left wheel motor and location.
-   * @param frontRight Front right wheel motor and location.
-   * @param backLeft   Back left wheel motor and location.
-   * @param backRight  Back right wheel motor and location.
-   * @return {@link MecanumDriveConfig} for chaining.
-   */
-  public T withWheels(Pair<SmartMotorController, Translation2d> frontLeft, Pair<SmartMotorController, Translation2d> frontRight,
-      Pair<SmartMotorController, Translation2d> backLeft, Pair<SmartMotorController, Translation2d> backRight) {
-    @SuppressWarnings("unchecked")
-    Pair<SmartMotorController, Translation2d>[] wheels = new Pair[] {frontLeft, frontRight, backLeft, backRight};
-    this.motors = new SmartMotorController[4];
-    this.wheelLocations = new Translation2d[4];
-    for (int i = 0; i < 4; i++) {
-      if (wheels[i] != null) {
-        this.motors[i] = wheels[i].getFirst();
-        this.wheelLocations[i] = wheels[i].getSecond();
-      }
-    }
-    wheelCircumference.ifPresent(this::applyWheelCircumference);
-    return self();
-  }
 
   /**
    * Set the wheel radius, applied to every wheel motor as its mechanism circumference.
@@ -287,15 +258,12 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
   }
 
   /**
-   * Apply the wheel circumference to every wheel motor set so far.
+   * Apply the wheel circumference to every wheel motor.
    *
    * @param circumference Wheel circumference.
    */
   private void applyWheelCircumference(Distance circumference) {
-    if (motors == null) {
-      return;
-    }
-    for (SmartMotorController motor : motors) {
+    for (SmartMotorController motor : getMotors()) {
       if (motor != null) {
         motor.getConfig().withMechanismCircumference(circumference);
       }
@@ -641,21 +609,31 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
   }
 
   /**
+   * Get the wheels of the {@link MecanumDrive}, FL, FR, BL, BR: each its motor and its location from
+   * the robot's center.
+   *
+   * @return Unmodifiable list of the four wheels; a wheel given as null is null.
+   */
+  public List<Pair<SmartMotorController, Translation2d>> getWheels() {
+    return wheels;
+  }
+
+  /**
    * Get the wheel motors for the {@link MecanumDrive}, FL, FR, BL, BR.
    *
-   * @return Wheel motors, or null if not set.
+   * @return Wheel motors; a motor not given is null.
    */
   public SmartMotorController[] getMotors() {
-    return motors;
+    return wheels.stream().map(wheel -> wheel == null ? null : wheel.getFirst()).toArray(SmartMotorController[]::new);
   }
 
   /**
    * Get the wheel locations relative to the robot's center, FL, FR, BL, BR.
    *
-   * @return Wheel locations, or null if not set.
+   * @return Wheel locations; a location not given is null.
    */
   public Translation2d[] getWheelLocations() {
-    return wheelLocations;
+    return wheels.stream().map(wheel -> wheel == null ? null : wheel.getSecond()).toArray(Translation2d[]::new);
   }
 
   /**

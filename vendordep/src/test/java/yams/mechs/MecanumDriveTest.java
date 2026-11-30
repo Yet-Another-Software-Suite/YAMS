@@ -574,6 +574,19 @@ public class MecanumDriveTest {
   }
 
   @Test
+  void configWheelsAreFixed() {
+    build(Motor.SPARK_MAX);
+    MecanumDriveConfig config = baseConfig(TelemetryVerbosity.LOW);
+    assertEquals(4, config.getWheels().size());
+    assertSame(motors[3], config.getWheels().get(3).getFirst());
+    assertEquals(location(-kFrontInches, -kLeftInches), config.getWheels().get(3).getSecond());
+    assertThrows(
+        UnsupportedOperationException.class,
+        () -> config.getWheels().set(0, Pair.of(motors[1], location(0, 0))));
+    assertEquals(config.getWheels(), config.clone().getWheels(), "a clone keeps the wheels");
+  }
+
+  @Test
   void feedforwardForcesNeedOnePerWheel() {
     build(Motor.SPARK_MAX);
     assertThrows(

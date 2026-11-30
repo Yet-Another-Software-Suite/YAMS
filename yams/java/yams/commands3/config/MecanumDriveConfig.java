@@ -86,8 +86,8 @@ public class MecanumDriveConfig extends yams.core.mechanisms.config.MecanumDrive
   }
 
   /**
-   * Clone the {@link MecanumDriveConfig} without wheels (set them again with {@link #withWheels}), mechanism, telemetry name, gyro supplier,
-   * gyro angular velocity supplier, and gyro inversion.
+   * Clone the {@link MecanumDriveConfig}, with the same wheels, but without the mechanism, telemetry
+   * name, gyro supplier, gyro angular velocity supplier, and gyro inversion.
    *
    * @return New {@link MecanumDriveConfig}
    */

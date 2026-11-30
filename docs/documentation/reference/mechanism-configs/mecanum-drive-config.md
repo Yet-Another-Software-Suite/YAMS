@@ -40,7 +40,7 @@ MecanumDriveConfig config = new MecanumDriveConfig(this,
 
 Each wheel is one `SmartMotorController`. If a wheel's gearbox has two motors, add the second as a [follower](../editor/config/followers.md) of the first. Configure each motor for closed loop velocity control, with a PID and a feedforward, if you will drive closed loop. Open loop driving needs neither.
 
-The constructor of `MecanumDrive` throws an `IllegalArgumentException` if a wheel has no motor or no location. A config made with `clone()` has no wheels: give them with `withWheels(...)`, which takes the same four pairs.
+The constructor of `MecanumDrive` throws an `IllegalArgumentException` if a wheel has no motor or no location. The wheels can't be changed once the config is made, and `clone()` keeps them.
 
 ### `withWheelDiameter`
 
