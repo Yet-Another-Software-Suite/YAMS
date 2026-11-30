@@ -31,7 +31,8 @@ import yams.core.telemetry.NetworkTablesBackends;
  *     private final MecanumDrive drive;
  *
  *     public MecanumSubsystem() {
- *         drive = new MecanumDrive(new MecanumDriveConfig(this, frontLeft, frontRight, rearLeft, rearRight)
+ *         drive = new MecanumDrive(MecanumDriveConfig.create(this, frontLeft, frontLeftLocation, frontRight,
+ *                 frontRightLocation, rearLeft, rearLeftLocation, rearRight, rearRightLocation)
  *             .withGyro(gyro::getRotation3d));
  *     }
  *

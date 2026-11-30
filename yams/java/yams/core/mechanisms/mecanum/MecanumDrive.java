@@ -129,10 +129,10 @@ public class MecanumDrive {
     m_motors = config.getMotors();
     m_wheelLocations = config.getWheelLocations();
     if (m_motors == null || java.util.Arrays.asList(m_motors).contains(null)) {
-      throw new IllegalArgumentException("A MecanumDrive needs four wheel motors, in FL, FR, RL, RR order. Set them with MecanumDriveConfig.withMotors.");
+      throw new IllegalArgumentException("A MecanumDrive needs four wheel motors, in FL, FR, RL, RR order. Give each wheel a motor in the MecanumDriveConfig.");
     }
     if (m_wheelLocations == null || java.util.Arrays.asList(m_wheelLocations).contains(null)) {
-      throw new IllegalArgumentException("A MecanumDrive needs four wheel locations, in FL, FR, RL, RR order. Set them with MecanumDriveConfig.withWheelLocations.");
+      throw new IllegalArgumentException("A MecanumDrive needs four wheel locations, in FL, FR, RL, RR order. Give each wheel a location in the MecanumDriveConfig.");
     }
     m_simPose = config.getInitialPose();
     m_kinematics = getKinematics();

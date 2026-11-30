@@ -54,6 +54,7 @@ import org.wpilib.networktables.NetworkTableInstance;
 import org.wpilib.preferences.Preferences;
 import org.wpilib.system.Timer;
 import org.wpilib.units.measure.Force;
+import org.wpilib.util.Pair;
 import yams.commands2.config.MecanumDriveConfig;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mecanum.MecanumDrive;
@@ -196,11 +197,24 @@ public class MecanumDriveTest {
   /** Counter giving each drive its own telemetry names, so its tunables are not published twice. */
   private static int driveCount = 0;
 
+  /** A wheel's location from the robot's center. */
+  private static Translation2d location(double frontInches, double leftInches) {
+    return new Translation2d(Inches.of(frontInches), Inches.of(leftInches));
+  }
+
   /** A drive config for the layout's motors, with no translation or rotation controller. */
   private MecanumDriveConfig baseConfig(TelemetryVerbosity verbosity) {
     driveCount++;
-    return new MecanumDriveConfig(subsystem, motors[0], motors[1], motors[2], motors[3])
-        .withWheelLocations(Inches.of(kFrontInches), Inches.of(kLeftInches))
+    return MecanumDriveConfig.create(
+            subsystem,
+            motors[0],
+            location(kFrontInches, kLeftInches),
+            motors[1],
+            location(kFrontInches, -kLeftInches),
+            motors[2],
+            location(-kFrontInches, kLeftInches),
+            motors[3],
+            location(-kFrontInches, -kLeftInches))
         .withWheelDiameter(Inches.of(6))
         .withStartingPose(new Pose2d())
         .withMaximumChassisSpeed(MetersPerSecond.of(3.5), DegreesPerSecond.of(360))
@@ -541,13 +555,22 @@ public class MecanumDriveTest {
         IllegalArgumentException.class,
         () ->
             new MecanumDrive(
-                new MecanumDriveConfig(subsystem, motors[0], motors[1], motors[2], null)
-                    .withWheelLocations(Inches.of(kFrontInches), Inches.of(kLeftInches))));
+                new MecanumDriveConfig(
+                    subsystem,
+                    Pair.of(motors[0], location(kFrontInches, kLeftInches)),
+                    Pair.of(motors[1], location(kFrontInches, -kLeftInches)),
+                    Pair.of(motors[2], location(-kFrontInches, kLeftInches)),
+                    Pair.of(null, location(-kFrontInches, -kLeftInches)))));
     assertThrows(
         IllegalArgumentException.class,
         () ->
             new MecanumDrive(
-                new MecanumDriveConfig(subsystem, motors[0], motors[1], motors[2], motors[3])));
+                new MecanumDriveConfig(
+                    subsystem,
+                    Pair.of(motors[0], location(kFrontInches, kLeftInches)),
+                    Pair.of(motors[1], location(kFrontInches, -kLeftInches)),
+                    Pair.of(motors[2], location(-kFrontInches, kLeftInches)),
+                    Pair.of(motors[3], null))));
   }
 
   @Test

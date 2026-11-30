@@ -60,8 +60,12 @@ SmartMotorController frontRight = new SparkWrapper(frontRightSpark, DCMotor.getN
 SmartMotorController rearLeft = new SparkWrapper(rearLeftSpark, DCMotor.getNEO(1), wheelConfig("rearLeft"));
 SmartMotorController rearRight = new SparkWrapper(rearRightSpark, DCMotor.getNEO(1), wheelConfig("rearRight"));
 
-MecanumDriveConfig config = new MecanumDriveConfig(this, frontLeft, frontRight, rearLeft, rearRight)
-    .withWheelLocations(Inches.of(12), Inches.of(11)) // half the wheelbase, half the track width
+// Each wheel's motor, then its location from the robot's center: X forward, Y left.
+MecanumDriveConfig config = MecanumDriveConfig.create(this,
+        frontLeft, new Translation2d(Inches.of(12), Inches.of(11)),
+        frontRight, new Translation2d(Inches.of(12), Inches.of(-11)),
+        rearLeft, new Translation2d(Inches.of(-12), Inches.of(11)),
+        rearRight, new Translation2d(Inches.of(-12), Inches.of(-11)))
     .withWheelDiameter(Inches.of(6))
     .withGyro(gyro::getRotation3d) // e.g. a Pigeon2 or the SystemCore's OnboardIMU
     .withMaximumChassisSpeed(MetersPerSecond.of(3.5), DegreesPerSecond.of(360))

@@ -4,43 +4,41 @@ icon: arrows-up-down-left-right
 
 # MecanumDriveConfig
 
-`MecanumDriveConfig` describes the whole mecanum drive: its four wheel motors, where the wheels are, the gyro, speed limits and the drive to pose controllers. How each motor behaves, its gearing, gains and current limit, is on its own [`SmartMotorControllerConfig`](../editor/config/). The [Mecanum Drive](../../understanding/mecanum-drive.md) page shows a complete drive.
+`MecanumDriveConfig` describes the whole mecanum drive: its four wheel motors and where each wheel is, the gyro, speed limits and the drive to pose controllers. How each motor behaves, its gearing, gains and current limit, is on its own [`SmartMotorControllerConfig`](../editor/config/). The [Mecanum Drive](../../understanding/mecanum-drive.md) page shows a complete drive.
 
 Every option on this page is used on the real robot and in simulation unless it says otherwise. Options with a `withSim...` twin use that value in simulation instead, when it is set.
 
 ## The wheels
 
-### The motors
+### The motors and their locations
 
-The four wheel motors are given to the constructor, or with `withMotors`, in front left, front right, rear left, rear right order. Each is one `SmartMotorController`. If a wheel's gearbox has two motors, add the second as a [follower](../editor/config/followers.md) of the first.
+Each wheel is given to the config as its motor and where it is from the center of the robot, X forward and Y left, in front left, front right, rear left, rear right order. The drive's kinematics are built from the locations.
 
-```java
-MecanumDriveConfig config = new MecanumDriveConfig(this, frontLeft, frontRight, rearLeft, rearRight);
-```
-
-Configure each motor for closed loop velocity control, with a PID and a feedforward, if you will drive closed loop. Open loop driving needs neither.
-
-The constructor of `MecanumDrive` throws an `IllegalArgumentException` if a motor is missing.
-
-### `withWheelLocations`
-
-Where each wheel is from the center of the robot, X forward and Y left. The drive's kinematics are built from these, so they are required: the constructor of `MecanumDrive` throws an `IllegalArgumentException` without them.
-
-For a rectangular drive, give the distance from the center to the front wheels and to the left wheels, half the wheelbase and half the track width:
+`MecanumDriveConfig.create` takes each motor followed by its location:
 
 ```java
-config.withWheelLocations(Inches.of(12), Inches.of(11)); // front, left
+MecanumDriveConfig config = MecanumDriveConfig.create(this,
+    frontLeft, new Translation2d(Inches.of(12), Inches.of(11)),
+    frontRight, new Translation2d(Inches.of(12), Inches.of(-11)),
+    rearLeft, new Translation2d(Inches.of(-12), Inches.of(11)),
+    rearRight, new Translation2d(Inches.of(-12), Inches.of(-11)));
 ```
 
-That puts the front left wheel at (12, 11), the front right at (12, -11), the rear left at (-12, 11) and the rear right at (-12, -11). For any other shape, give each wheel's location:
+The constructor takes the same thing as a `Pair` per wheel:
 
 ```java
-config.withWheelLocations(
-    new Translation2d(Inches.of(12), Inches.of(11)),   // front left
-    new Translation2d(Inches.of(12), Inches.of(-11)),  // front right
-    new Translation2d(Inches.of(-10), Inches.of(11)),  // rear left
-    new Translation2d(Inches.of(-10), Inches.of(-11))); // rear right
+MecanumDriveConfig config = new MecanumDriveConfig(this,
+    Pair.of(frontLeft, new Translation2d(Inches.of(12), Inches.of(11))),
+    Pair.of(frontRight, new Translation2d(Inches.of(12), Inches.of(-11))),
+    Pair.of(rearLeft, new Translation2d(Inches.of(-12), Inches.of(11))),
+    Pair.of(rearRight, new Translation2d(Inches.of(-12), Inches.of(-11))));
 ```
+
+`this` is your `Subsystem` in Commands v2, or your `Mechanism` in Commands v3. On a rectangular drive the locations are half the wheelbase forward or back, and half the track width left or right.
+
+Each wheel is one `SmartMotorController`. If a wheel's gearbox has two motors, add the second as a [follower](../editor/config/followers.md) of the first. Configure each motor for closed loop velocity control, with a PID and a feedforward, if you will drive closed loop. Open loop driving needs neither.
+
+The constructor of `MecanumDrive` throws an `IllegalArgumentException` if a wheel has no motor or no location. A config made with `clone()` has no wheels: give them with `withWheels(...)`, which takes the same four pairs.
 
 ### `withWheelDiameter`
 

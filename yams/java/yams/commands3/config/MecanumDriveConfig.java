@@ -4,6 +4,8 @@
 package yams.commands3.config;
 
 import org.wpilib.command3.Mechanism;
+import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.util.Pair;
 import yams.core.motorcontrollers.SmartMotorController;
 
 /**
@@ -12,9 +14,13 @@ import yams.core.motorcontrollers.SmartMotorController;
  *
  * <h2>Usage Example</h2>
  * <pre>{@code
- * // One SmartMotorController per wheel, with any other gearbox motors as its followers:
- * MecanumDriveConfig config = new MecanumDriveConfig(this, frontLeftMotor, frontRightMotor, rearLeftMotor, rearRightMotor)
- *     .withWheelLocations(Inches.of(10), Inches.of(11))
+ * // One SmartMotorController per wheel, with any other gearbox motors as its followers, and its
+ * // location from the robot's center (x forward, y left):
+ * MecanumDriveConfig config = MecanumDriveConfig.create(this,
+ *         frontLeftMotor, new Translation2d(Inches.of(12), Inches.of(11)),
+ *         frontRightMotor, new Translation2d(Inches.of(12), Inches.of(-11)),
+ *         rearLeftMotor, new Translation2d(Inches.of(-12), Inches.of(11)),
+ *         rearRightMotor, new Translation2d(Inches.of(-12), Inches.of(-11)))
  *     .withWheelDiameter(Inches.of(6))
  *     .withGyro(gyro::getRotation3d)
  *     .withMaximumChassisSpeed(MetersPerSecond.of(3.5), DegreesPerSecond.of(360))
@@ -30,28 +36,44 @@ public class MecanumDriveConfig extends yams.core.mechanisms.config.MecanumDrive
   private Mechanism mechanism;
 
   /**
-   * Create the {@link MecanumDriveConfig} for the {@link yams.commands3.mecanum.MecanumDrive}
+   * Create the {@link MecanumDriveConfig} for the {@link yams.commands3.mecanum.MecanumDrive}, from each
+   * wheel's motor and its location from the robot's center (x forward, y left).
+   *
+   * <pre>{@code
+   * new MecanumDriveConfig(this, Pair.of(frontLeftMotor, new Translation2d(0.3, 0.28)), ...)
+   * }</pre>
    *
    * @param mecanumMechanism MecanumDrive mechanism.
-   * @param frontLeft        Front left wheel motor.
-   * @param frontRight       Front right wheel motor.
-   * @param rearLeft         Rear left wheel motor.
-   * @param rearRight        Rear right wheel motor.
+   * @param frontLeft        Front left wheel motor and location.
+   * @param frontRight       Front right wheel motor and location.
+   * @param rearLeft         Rear left wheel motor and location.
+   * @param rearRight        Rear right wheel motor and location.
    */
-  public MecanumDriveConfig(Mechanism mecanumMechanism, SmartMotorController frontLeft, SmartMotorController frontRight, SmartMotorController rearLeft,
-      SmartMotorController rearRight) {
+  public MecanumDriveConfig(Mechanism mecanumMechanism, Pair<SmartMotorController, Translation2d> frontLeft, Pair<SmartMotorController, Translation2d> frontRight,
+      Pair<SmartMotorController, Translation2d> rearLeft, Pair<SmartMotorController, Translation2d> rearRight) {
     super(frontLeft, frontRight, rearLeft, rearRight);
     this.mechanism = mecanumMechanism;
   }
 
   /**
-   * Create the {@link MecanumDriveConfig} for the {@link yams.commands3.mecanum.MecanumDrive}
+   * Create the {@link MecanumDriveConfig} for the {@link yams.commands3.mecanum.MecanumDrive}, from each
+   * wheel's motor followed by its location from the robot's center (x forward, y left).
    *
-   * @implNote Must define a Mechanism with {@link #withMechanism(Mechanism)} and wheel motors with
-   *           {@link #withMotors}
+   * @param mecanumMechanism  MecanumDrive mechanism.
+   * @param frontLeft          Front left wheel motor.
+   * @param frontLeftLocation  Front left wheel location.
+   * @param frontRight         Front right wheel motor.
+   * @param frontRightLocation Front right wheel location.
+   * @param rearLeft           Rear left wheel motor.
+   * @param rearLeftLocation   Rear left wheel location.
+   * @param rearRight          Rear right wheel motor.
+   * @param rearRightLocation  Rear right wheel location.
+   * @return New {@link MecanumDriveConfig}.
    */
-  public MecanumDriveConfig() {
-    super();
+  public static MecanumDriveConfig create(Mechanism mecanumMechanism, SmartMotorController frontLeft, Translation2d frontLeftLocation, SmartMotorController frontRight,
+      Translation2d frontRightLocation, SmartMotorController rearLeft, Translation2d rearLeftLocation, SmartMotorController rearRight, Translation2d rearRightLocation) {
+    return new MecanumDriveConfig(mecanumMechanism, Pair.of(frontLeft, frontLeftLocation), Pair.of(frontRight, frontRightLocation), Pair.of(rearLeft, rearLeftLocation),
+        Pair.of(rearRight, rearRightLocation));
   }
 
   private MecanumDriveConfig(MecanumDriveConfig cfg) {
@@ -64,7 +86,7 @@ public class MecanumDriveConfig extends yams.core.mechanisms.config.MecanumDrive
   }
 
   /**
-   * Clone the {@link MecanumDriveConfig} without wheel motors, mechanism, telemetry name, gyro supplier,
+   * Clone the {@link MecanumDriveConfig} without wheels (set them again with {@link #withWheels}), mechanism, telemetry name, gyro supplier,
    * gyro angular velocity supplier, and gyro inversion.
    *
    * @return New {@link MecanumDriveConfig}
