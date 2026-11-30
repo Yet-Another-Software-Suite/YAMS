@@ -133,8 +133,8 @@ public class MecanumDriveTest {
           new SmartMotorController[] {
             createMotor(this, prefix + "FL", motor),
             createMotor(this, prefix + "FR", motor),
-            createMotor(this, prefix + "RL", motor),
-            createMotor(this, prefix + "RR", motor)
+            createMotor(this, prefix + "BL", motor),
+            createMotor(this, prefix + "BR", motor)
           };
     }
 

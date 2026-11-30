@@ -59,7 +59,7 @@ The wheel keys are shared. One value is applied to all four motors, which is wha
 | `wheels/drive/voltage/enabled`         | Boolean           | Drive the wheel motors at `voltage/setpoint` instead of the velocity. See [Characterize the wheels](mecanum-drive.md#characterize-the-wheels). |
 | `wheels/drive/voltage/setpoint`        | Volts             | Voltage for every wheel motor.                                                                                                     |
 
-The gains start at the front left motor's configured values.
+The gains start at the front left motor's configured values. [Gains from simulation](../../understanding/mecanum-drive.md#gains-from-simulation) has starting values for an FTC robot with A301 or NEO 550 wheel motors.
 
 | What to watch            | Where it is published                                                                         |
 | ------------------------ | --------------------------------------------------------------------------------------------- |
@@ -108,7 +108,7 @@ Type a very small velocity, such as `0.1`, into `wheels/drive/velocity`. Raise `
 {% step %}
 ### Find `feedforward/v`
 
-Type a normal driving speed, such as `2`, into `wheels/drive/velocity`. Raise `wheels/drive/feedforward/v` until a motor's `measurement/velocity` settles on its `closedloop/setpoint/velocity`. Check a second speed, such as `1` or `3`: it should match there too.
+Type a normal driving speed, such as `1.5`, into `wheels/drive/velocity`. Raise `wheels/drive/feedforward/v` until a motor's `measurement/velocity` settles on its `closedloop/setpoint/velocity`. Check a second speed, such as `1` or `2`: it should match there too.
 
 **Check it:** at two speeds, `measurement/velocity` settles within a few percent of the setpoint.
 {% endstep %}
@@ -119,6 +119,8 @@ Type a normal driving speed, such as `2`, into `wheels/drive/velocity`. Raise `w
 Raise `wheels/drive/feedback/p` until the speed reaches the setpoint quickly and holds when the wheels are loaded. If the speed starts to buzz or oscillate, it is too high. `feedback/d` is rarely needed on a wheel motor.
 
 **Check it:** the speed reaches the setpoint quickly and does not buzz.
+
+<figure><img src="../../.gitbook/assets/live-tuning-mecanum-drive.png" alt="A graph of wheel speed against time for an A301 drive asked for 1.5 meters per second. With kP 0 the wheels reach the setpoint in about 0.8 seconds, with kP 1 in about 0.5 seconds, and with kP 4 in under 0.3 seconds without overshooting."><figcaption><p>What raising kP looks like, on an A301 drive in simulation.</p></figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -191,6 +193,8 @@ Set `autoalign/enabled` to `true`. The robot drives to the pose with the current
 Change a gain and watch `NT:/Mechanisms/<name>/pose` on a 2D field. Raise `p` until the robot arrives quickly; if it overshoots or wobbles at the end, lower it or add a little `d`.
 
 **Check it:** the robot settles on the target.
+
+<figure><img src="../../.gitbook/assets/mecanum-drive-to-pose-tuning.png" alt="A graph of distance driven against time for drive to pose 1 meter ahead. With translation P 1.5 the robot takes over 2 seconds; with 4 it settles in 0.8 seconds; with 8 it overshoots to 1.08 meters and comes back."><figcaption><p>Too little, about right and too much translation P, on an A301 drive in simulation.</p></figcaption></figure>
 {% endstep %}
 
 {% step %}

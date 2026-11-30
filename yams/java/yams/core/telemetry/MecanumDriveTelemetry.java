@@ -134,7 +134,7 @@ public class MecanumDriveTelemetry {
    *
    * @param drive       Drive being tuned.
    * @param spinInPlace Whether to spin in place.
-   * @return Sign of each wheel's setpoint, FL, FR, RL, RR.
+   * @return Sign of each wheel's setpoint, FL, FR, BL, BR.
    */
   private static double[] wheelDirections(MecanumDrive drive, boolean spinInPlace) {
     if (!spinInPlace) {

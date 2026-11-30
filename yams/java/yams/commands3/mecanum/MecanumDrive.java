@@ -32,7 +32,7 @@ import yams.core.telemetry.NetworkTablesBackends;
  * public class DriveMechanism implements Mechanism {
  *   private final MecanumDrive drive = new MecanumDrive(
  *       MecanumDriveConfig.create(this, frontLeft, frontLeftLocation, frontRight, frontRightLocation,
- *               rearLeft, rearLeftLocation, rearRight, rearRightLocation)
+ *               backLeft, backLeftLocation, backRight, backRightLocation)
  *           .withGyro(gyro::getRotation3d)
  *           .withTranslationController(new PIDController(1, 0, 0))
  *           .withRotationController(new PIDController(1, 0, 0)));

@@ -42,7 +42,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  * <p>Holds the four wheel motors and their locations, gyro supplier, and drive controllers. Each wheel
  * is one {@link SmartMotorController}; a gearbox with more motors adds them as followers in that
  * motor's {@link yams.core.motorcontrollers.SmartMotorControllerConfig}. Wheels are ordered front-left,
- * front-right, rear-left, rear-right (FL, FR, RL, RR), the order WPILib's
+ * front-right, back-left, back-right (FL, FR, BL, BR), the order WPILib's
  * {@link org.wpilib.math.kinematics.MecanumDriveKinematics} takes them in. See {@link yams.commands2.config.MecanumDriveConfig} for the
  * Subsystem-bound subclass and a full construction example.
  *
@@ -50,11 +50,11 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  */
 public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
   /**
-   * Wheel motors for the {@link MecanumDrive}, FL, FR, RL, RR.
+   * Wheel motors for the {@link MecanumDrive}, FL, FR, BL, BR.
    */
   private SmartMotorController[] motors;
   /**
-   * Wheel locations relative to the robot's center, FL, FR, RL, RR.
+   * Wheel locations relative to the robot's center, FL, FR, BL, BR.
    */
   private Translation2d[] wheelLocations;
   /**
@@ -175,14 +175,14 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
    *
    * @param frontLeft  Front left wheel motor and location.
    * @param frontRight Front right wheel motor and location.
-   * @param rearLeft   Rear left wheel motor and location.
-   * @param rearRight  Rear right wheel motor and location.
+   * @param backLeft   Back left wheel motor and location.
+   * @param backRight  Back right wheel motor and location.
    * @implNote Protected so only {@link yams.commands2.config.MecanumDriveConfig} and
    *           {@link yams.commands3.config.MecanumDriveConfig} can construct this.
    */
   protected MecanumDriveConfig(Pair<SmartMotorController, Translation2d> frontLeft, Pair<SmartMotorController, Translation2d> frontRight,
-      Pair<SmartMotorController, Translation2d> rearLeft, Pair<SmartMotorController, Translation2d> rearRight) {
-    withWheels(frontLeft, frontRight, rearLeft, rearRight);
+      Pair<SmartMotorController, Translation2d> backLeft, Pair<SmartMotorController, Translation2d> backRight) {
+    withWheels(frontLeft, frontRight, backLeft, backRight);
   }
 
   /**
@@ -243,14 +243,14 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
    *
    * @param frontLeft  Front left wheel motor and location.
    * @param frontRight Front right wheel motor and location.
-   * @param rearLeft   Rear left wheel motor and location.
-   * @param rearRight  Rear right wheel motor and location.
+   * @param backLeft   Back left wheel motor and location.
+   * @param backRight  Back right wheel motor and location.
    * @return {@link MecanumDriveConfig} for chaining.
    */
   public T withWheels(Pair<SmartMotorController, Translation2d> frontLeft, Pair<SmartMotorController, Translation2d> frontRight,
-      Pair<SmartMotorController, Translation2d> rearLeft, Pair<SmartMotorController, Translation2d> rearRight) {
+      Pair<SmartMotorController, Translation2d> backLeft, Pair<SmartMotorController, Translation2d> backRight) {
     @SuppressWarnings("unchecked")
-    Pair<SmartMotorController, Translation2d>[] wheels = new Pair[] {frontLeft, frontRight, rearLeft, rearRight};
+    Pair<SmartMotorController, Translation2d>[] wheels = new Pair[] {frontLeft, frontRight, backLeft, backRight};
     this.motors = new SmartMotorController[4];
     this.wheelLocations = new Translation2d[4];
     for (int i = 0; i < 4; i++) {
@@ -641,7 +641,7 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
   }
 
   /**
-   * Get the wheel motors for the {@link MecanumDrive}, FL, FR, RL, RR.
+   * Get the wheel motors for the {@link MecanumDrive}, FL, FR, BL, BR.
    *
    * @return Wheel motors, or null if not set.
    */
@@ -650,7 +650,7 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
   }
 
   /**
-   * Get the wheel locations relative to the robot's center, FL, FR, RL, RR.
+   * Get the wheel locations relative to the robot's center, FL, FR, BL, BR.
    *
    * @return Wheel locations, or null if not set.
    */

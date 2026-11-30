@@ -17,16 +17,16 @@ import yams.core.motorcontrollers.SmartMotorController;
  * // One SmartMotorController per wheel, with any other gearbox motors as its followers, and its
  * // location from the robot's center (x forward, y left):
  * MecanumDriveConfig config = MecanumDriveConfig.create(this,
- *         frontLeftMotor, new Translation2d(Inches.of(12), Inches.of(11)),
- *         frontRightMotor, new Translation2d(Inches.of(12), Inches.of(-11)),
- *         rearLeftMotor, new Translation2d(Inches.of(-12), Inches.of(11)),
- *         rearRightMotor, new Translation2d(Inches.of(-12), Inches.of(-11)))
- *     .withWheelDiameter(Inches.of(6))
+ *         frontLeftMotor, new Translation2d(Inches.of(7), Inches.of(7)),
+ *         frontRightMotor, new Translation2d(Inches.of(7), Inches.of(-7)),
+ *         backLeftMotor, new Translation2d(Inches.of(-7), Inches.of(7)),
+ *         backRightMotor, new Translation2d(Inches.of(-7), Inches.of(-7)))
+ *     .withWheelDiameter(Millimeters.of(104))
  *     .withGyro(gyro::getRotation3d)
- *     .withMaximumChassisSpeed(MetersPerSecond.of(3.5), DegreesPerSecond.of(360))
- *     .withMaximumWheelSpeed(MetersPerSecond.of(4))
- *     .withTranslationController(new PIDController(1.0, 0, 0))
- *     .withRotationController(new PIDController(1.0, 0, 0))
+ *     .withMaximumChassisSpeed(MetersPerSecond.of(2.5), DegreesPerSecond.of(360))
+ *     .withMaximumWheelSpeed(MetersPerSecond.of(2.5))
+ *     .withTranslationController(new PIDController(4, 0, 0))
+ *     .withRotationController(new PIDController(4, 0, 0))
  *     .withStartingPose(new Pose2d());
  * MecanumDrive drive = new MecanumDrive(config);
  * }</pre>
@@ -40,18 +40,18 @@ public class MecanumDriveConfig extends yams.core.mechanisms.config.MecanumDrive
    * wheel's motor and its location from the robot's center (x forward, y left).
    *
    * <pre>{@code
-   * new MecanumDriveConfig(this, Pair.of(frontLeftMotor, new Translation2d(0.3, 0.28)), ...)
+   * new MecanumDriveConfig(this, Pair.of(frontLeftMotor, new Translation2d(Inches.of(7), Inches.of(7))), ...)
    * }</pre>
    *
    * @param mecanumSubsystem MecanumDrive subsystem.
    * @param frontLeft        Front left wheel motor and location.
    * @param frontRight       Front right wheel motor and location.
-   * @param rearLeft         Rear left wheel motor and location.
-   * @param rearRight        Rear right wheel motor and location.
+   * @param backLeft         Back left wheel motor and location.
+   * @param backRight        Back right wheel motor and location.
    */
   public MecanumDriveConfig(Subsystem mecanumSubsystem, Pair<SmartMotorController, Translation2d> frontLeft, Pair<SmartMotorController, Translation2d> frontRight,
-      Pair<SmartMotorController, Translation2d> rearLeft, Pair<SmartMotorController, Translation2d> rearRight) {
-    super(frontLeft, frontRight, rearLeft, rearRight);
+      Pair<SmartMotorController, Translation2d> backLeft, Pair<SmartMotorController, Translation2d> backRight) {
+    super(frontLeft, frontRight, backLeft, backRight);
     this.subsystem = mecanumSubsystem;
   }
 
@@ -64,16 +64,16 @@ public class MecanumDriveConfig extends yams.core.mechanisms.config.MecanumDrive
    * @param frontLeftLocation  Front left wheel location.
    * @param frontRight         Front right wheel motor.
    * @param frontRightLocation Front right wheel location.
-   * @param rearLeft           Rear left wheel motor.
-   * @param rearLeftLocation   Rear left wheel location.
-   * @param rearRight          Rear right wheel motor.
-   * @param rearRightLocation  Rear right wheel location.
+   * @param backLeft           Back left wheel motor.
+   * @param backLeftLocation   Back left wheel location.
+   * @param backRight          Back right wheel motor.
+   * @param backRightLocation  Back right wheel location.
    * @return New {@link MecanumDriveConfig}.
    */
   public static MecanumDriveConfig create(Subsystem mecanumSubsystem, SmartMotorController frontLeft, Translation2d frontLeftLocation, SmartMotorController frontRight,
-      Translation2d frontRightLocation, SmartMotorController rearLeft, Translation2d rearLeftLocation, SmartMotorController rearRight, Translation2d rearRightLocation) {
-    return new MecanumDriveConfig(mecanumSubsystem, Pair.of(frontLeft, frontLeftLocation), Pair.of(frontRight, frontRightLocation), Pair.of(rearLeft, rearLeftLocation),
-        Pair.of(rearRight, rearRightLocation));
+      Translation2d frontRightLocation, SmartMotorController backLeft, Translation2d backLeftLocation, SmartMotorController backRight, Translation2d backRightLocation) {
+    return new MecanumDriveConfig(mecanumSubsystem, Pair.of(frontLeft, frontLeftLocation), Pair.of(frontRight, frontRightLocation), Pair.of(backLeft, backLeftLocation),
+        Pair.of(backRight, backRightLocation));
   }
 
   private MecanumDriveConfig(MecanumDriveConfig cfg) {

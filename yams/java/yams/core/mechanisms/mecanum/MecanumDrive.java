@@ -64,7 +64,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  * {@link #setWheelVoltages}. The next closed loop command starts the controllers again.
  *
  * <p>Each wheel is one {@link SmartMotorController}, with any other motors in its gearbox as
- * followers. Wheels are always in FL, FR, RL, RR order.
+ * followers. Wheels are always in FL, FR, BL, BR order.
  */
 public class MecanumDrive {
   /** Default deadband of {@link #driveCartesian}, as WPILib's {@code RobotDriveBase}. */
@@ -75,9 +75,9 @@ public class MecanumDrive {
   private double m_deadband = DEFAULT_DEADBAND;
   /** Scale applied to every duty cycle {@link #driveCartesian} sends. */
   private double m_maxOutput = DEFAULT_MAX_OUTPUT;
-  /** The wheel motors of the drive, FL, FR, RL, RR. */
+  /** The wheel motors of the drive, FL, FR, BL, BR. */
   private final SmartMotorController[] m_motors;
-  /** The wheel locations relative to the robot's center, FL, FR, RL, RR. */
+  /** The wheel locations relative to the robot's center, FL, FR, BL, BR. */
   private final Translation2d[] m_wheelLocations;
   /** Whether the wheels were last driven open loop, with their closed loop controllers stopped. */
   private boolean m_openLoop = false;
@@ -129,10 +129,10 @@ public class MecanumDrive {
     m_motors = config.getMotors();
     m_wheelLocations = config.getWheelLocations();
     if (m_motors == null || java.util.Arrays.asList(m_motors).contains(null)) {
-      throw new IllegalArgumentException("A MecanumDrive needs four wheel motors, in FL, FR, RL, RR order. Give each wheel a motor in the MecanumDriveConfig.");
+      throw new IllegalArgumentException("A MecanumDrive needs four wheel motors, in FL, FR, BL, BR order. Give each wheel a motor in the MecanumDriveConfig.");
     }
     if (m_wheelLocations == null || java.util.Arrays.asList(m_wheelLocations).contains(null)) {
-      throw new IllegalArgumentException("A MecanumDrive needs four wheel locations, in FL, FR, RL, RR order. Give each wheel a location in the MecanumDriveConfig.");
+      throw new IllegalArgumentException("A MecanumDrive needs four wheel locations, in FL, FR, BL, BR order. Give each wheel a location in the MecanumDriveConfig.");
     }
     m_simPose = config.getInitialPose();
     m_kinematics = getKinematics();
@@ -230,12 +230,12 @@ public class MecanumDrive {
    * feedforward {@link Force} applied per wheel, e.g. from a PathPlanner set-point generator.
    *
    * @param velocities        Wheel velocities to drive at.
-   * @param feedforwardForces Feedforward {@link Force}s, one per wheel in FL, FR, RL, RR order.
+   * @param feedforwardForces Feedforward {@link Force}s, one per wheel in FL, FR, BL, BR order.
    * @throws IllegalArgumentException if {@code feedforwardForces} does not have four entries.
    */
   public void setWheelVelocities(MecanumDriveWheelVelocities velocities, Force[] feedforwardForces) {
     if (feedforwardForces.length != m_motors.length) {
-      throw new IllegalArgumentException("feedforwardForces must have one entry per wheel (" + m_motors.length + "), in FL, FR, RL, RR order.");
+      throw new IllegalArgumentException("feedforwardForces must have one entry per wheel (" + m_motors.length + "), in FL, FR, BL, BR order.");
     }
     m_desiredWheelVelocities = velocities;
     double[] speeds = toArray(velocities);
@@ -250,18 +250,18 @@ public class MecanumDrive {
    *
    * @param frontLeft  Front left duty cycle, [-1, 1].
    * @param frontRight Front right duty cycle, [-1, 1].
-   * @param rearLeft   Rear left duty cycle, [-1, 1].
-   * @param rearRight  Rear right duty cycle, [-1, 1].
+   * @param backLeft   Back left duty cycle, [-1, 1].
+   * @param backRight  Back right duty cycle, [-1, 1].
    */
-  public void setWheelDutyCycles(double frontLeft, double frontRight, double rearLeft, double rearRight) {
-    double[] dutyCycles = {frontLeft, frontRight, rearLeft, rearRight};
+  public void setWheelDutyCycles(double frontLeft, double frontRight, double backLeft, double backRight) {
+    double[] dutyCycles = {frontLeft, frontRight, backLeft, backRight};
     useOpenLoop();
     for (int i = 0; i < m_motors.length; i++) {
       m_motors[i].setDutyCycle(Math.clamp(dutyCycles[i], -1.0, 1.0));
     }
     // The wheel speeds the duty cycles would reach, when the maximum wheel speed is known.
     final double max = m_config.getMaximumWheelLinearVelocity().map(v -> v.in(MetersPerSecond)).orElse(0.0);
-    m_desiredWheelVelocities = new MecanumDriveWheelVelocities(frontLeft * max, frontRight * max, rearLeft * max, rearRight * max);
+    m_desiredWheelVelocities = new MecanumDriveWheelVelocities(frontLeft * max, frontRight * max, backLeft * max, backRight * max);
     m_desiredChassisSpeeds = m_kinematics.toChassisVelocities(m_desiredWheelVelocities);
   }
 
@@ -271,11 +271,11 @@ public class MecanumDrive {
    *
    * @param frontLeft  Front left voltage.
    * @param frontRight Front right voltage.
-   * @param rearLeft   Rear left voltage.
-   * @param rearRight  Rear right voltage.
+   * @param backLeft   Back left voltage.
+   * @param backRight  Back right voltage.
    */
-  public void setWheelVoltages(Voltage frontLeft, Voltage frontRight, Voltage rearLeft, Voltage rearRight) {
-    Voltage[] voltages = {frontLeft, frontRight, rearLeft, rearRight};
+  public void setWheelVoltages(Voltage frontLeft, Voltage frontRight, Voltage backLeft, Voltage backRight) {
+    Voltage[] voltages = {frontLeft, frontRight, backLeft, backRight};
     useOpenLoop();
     for (int i = 0; i < m_motors.length; i++) {
       m_motors[i].setVoltage(voltages[i]);
@@ -520,7 +520,7 @@ public class MecanumDrive {
    * applied per wheel, e.g. from a PathPlanner set-point generator.
    *
    * @param robotRelativeChassisSpeeds Robot relative chassis speeds.
-   * @param feedforwardForces          Feedforward {@link Force}s, one per wheel in FL, FR, RL, RR
+   * @param feedforwardForces          Feedforward {@link Force}s, one per wheel in FL, FR, BL, BR
    *                                   order. Pass an empty array to apply no feedforward.
    * @throws IllegalArgumentException if {@code feedforwardForces} is not empty and does not have
    *                                  four entries.
@@ -529,7 +529,7 @@ public class MecanumDrive {
    */
   public void setRobotRelativeChassisSpeeds(ChassisVelocities robotRelativeChassisSpeeds, Force[] feedforwardForces) {
     if (feedforwardForces.length != 0 && feedforwardForces.length != m_motors.length) {
-      throw new IllegalArgumentException("feedforwardForces must be empty or have one entry per wheel (" + m_motors.length + "), in FL, FR, RL, RR order.");
+      throw new IllegalArgumentException("feedforwardForces must be empty or have one entry per wheel (" + m_motors.length + "), in FL, FR, BL, BR order.");
     }
     m_desiredChassisSpeeds = robotRelativeChassisSpeeds;
     MecanumDriveWheelVelocities velocities = getWheelVelocitiesFromRobotRelativeChassisSpeeds(robotRelativeChassisSpeeds);
@@ -900,7 +900,7 @@ public class MecanumDrive {
   }
 
   /**
-   * Get the wheel motors of this {@link MecanumDrive}, FL, FR, RL, RR.
+   * Get the wheel motors of this {@link MecanumDrive}, FL, FR, BL, BR.
    *
    * @return Array of wheel {@link SmartMotorController}s.
    */
@@ -909,7 +909,7 @@ public class MecanumDrive {
   }
 
   /**
-   * Get the wheel locations relative to the robot's center, FL, FR, RL, RR.
+   * Get the wheel locations relative to the robot's center, FL, FR, BL, BR.
    *
    * @return Array of wheel locations.
    */
@@ -920,7 +920,7 @@ public class MecanumDrive {
   /**
    * Distance driven by a wheel.
    *
-   * @param wheel Wheel index, FL, FR, RL, RR.
+   * @param wheel Wheel index, FL, FR, BL, BR.
    * @return Distance in meters.
    */
   private double distanceMeters(int wheel) {
@@ -930,7 +930,7 @@ public class MecanumDrive {
   /**
    * Measured velocity of a wheel.
    *
-   * @param wheel Wheel index, FL, FR, RL, RR.
+   * @param wheel Wheel index, FL, FR, BL, BR.
    * @return Velocity in meters per second.
    */
   private double velocityMetersPerSecond(int wheel) {
@@ -938,7 +938,7 @@ public class MecanumDrive {
   }
 
   /**
-   * The wheel velocities as an array, FL, FR, RL, RR.
+   * The wheel velocities as an array, FL, FR, BL, BR.
    *
    * @param velocities Wheel velocities.
    * @return Wheel velocities in meters per second.

@@ -7,15 +7,15 @@ Configures a [`MecanumDrive`](mecanum-drive.md): its four wheel motors and their
 
 ```java
 MecanumDriveConfig config = MecanumDriveConfig.create(this,
-        frontLeftMotor, new Translation2d(Inches.of(12), Inches.of(11)),
-        frontRightMotor, new Translation2d(Inches.of(12), Inches.of(-11)),
-        rearLeftMotor, new Translation2d(Inches.of(-12), Inches.of(11)),
-        rearRightMotor, new Translation2d(Inches.of(-12), Inches.of(-11)))
-    .withWheelDiameter(Inches.of(6))
+        frontLeftMotor, new Translation2d(Inches.of(7), Inches.of(7)),
+        frontRightMotor, new Translation2d(Inches.of(7), Inches.of(-7)),
+        backLeftMotor, new Translation2d(Inches.of(-7), Inches.of(7)),
+        backRightMotor, new Translation2d(Inches.of(-7), Inches.of(-7)))
+    .withWheelDiameter(Millimeters.of(104))
     .withGyro(gyro::getRotation3d)
-    .withMaximumChassisSpeed(MetersPerSecond.of(3.5), DegreesPerSecond.of(360))
-    .withMaximumWheelSpeed(MetersPerSecond.of(4))
-    .withTranslationController(new PIDController(2, 0, 0))
+    .withMaximumChassisSpeed(MetersPerSecond.of(2.5), DegreesPerSecond.of(360))
+    .withMaximumWheelSpeed(MetersPerSecond.of(2.5))
+    .withTranslationController(new PIDController(4, 0, 0))
     .withRotationController(new PIDController(4, 0, 0))
     .withTelemetry("Drive", TelemetryVerbosity.HIGH);
 MecanumDrive drive = new MecanumDrive(config);
@@ -23,13 +23,13 @@ MecanumDrive drive = new MecanumDrive(config);
 
 ## Constructors
 
-Each wheel is its motor and its location from the robot's center (X forward, Y left), in FL, FR, RL, RR order. `this` is the `Subsystem` (Commands v2) or `Mechanism` (Commands v3).
+Each wheel is its motor and its location from the robot's center (X forward, Y left), in FL, FR, BL, BR order. `this` is the `Subsystem` (Commands v2) or `Mechanism` (Commands v3).
 
 | Constructor or factory                                                                                                    | Description                                                         |
 | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `MecanumDriveConfig(Subsystem subsystem, Pair<SmartMotorController, Translation2d> frontLeft, frontRight, rearLeft, rearRight)` | Commands v2. Each wheel as `Pair.of(motor, location)`.     |
-| `MecanumDriveConfig(Mechanism mechanism, Pair<SmartMotorController, Translation2d> frontLeft, frontRight, rearLeft, rearRight)` | Commands v3.                                               |
-| `static create(Subsystem or Mechanism, SmartMotorController frontLeft, Translation2d frontLeftLocation, ... rearRight, rearRightLocation)` | The same, with each motor followed by its location.  |
+| `MecanumDriveConfig(Subsystem subsystem, Pair<SmartMotorController, Translation2d> frontLeft, frontRight, backLeft, backRight)` | Commands v2. Each wheel as `Pair.of(motor, location)`.     |
+| `MecanumDriveConfig(Mechanism mechanism, Pair<SmartMotorController, Translation2d> frontLeft, frontRight, backLeft, backRight)` | Commands v3.                                               |
+| `static create(Subsystem or Mechanism, SmartMotorController frontLeft, Translation2d frontLeftLocation, ... backRight, backRightLocation)` | The same, with each motor followed by its location.  |
 
 Each wheel is one `SmartMotorController`. A gearbox with two motors adds the second as a follower in the first motor's `SmartMotorControllerConfig`.
 
@@ -37,7 +37,7 @@ Each wheel is one `SmartMotorController`. A gearbox with two motors adds the sec
 
 | Method                                                                          | Description                                                                                                                         |
 | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `withWheels(Pair<SmartMotorController, Translation2d> frontLeft, frontRight, rearLeft, rearRight)` | Sets the wheels again, as on a config made with `clone()`, which has none.                                 |
+| `withWheels(Pair<SmartMotorController, Translation2d> frontLeft, frontRight, backLeft, backRight)` | Sets the wheels again, as on a config made with `clone()`, which has none.                                 |
 | `withWheelDiameter(Distance diameter)` / `withWheelRadius(Distance radius)`     | Sets every wheel motor's mechanism circumference, so its position and velocity are wheel distance and speed.                       |
 | `withMaximumWheelSpeed(LinearVelocity speed)`                                   | The fastest a wheel may be asked to go. Wheel velocities are scaled down together to stay under it, keeping the direction of travel. |
 | `withMaximumChassisSpeed(LinearVelocity speed, AngularVelocity angularVelocity)` | The chassis' maximum speeds, used with the maximum wheel speed to desaturate, and by `SwerveInputStream` for full stick.            |

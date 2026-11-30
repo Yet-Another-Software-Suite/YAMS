@@ -8,7 +8,7 @@ Manages a four wheel mecanum drivetrain: kinematics, wheel velocities, odometry 
 
 The state, odometry and simulation logic lives in `yams.core.mechanisms.mecanum.MecanumDrive`, which robot code does not construct directly. Import the `MecanumDrive` from the package matching your command framework; it adds the `Subsystem` (v2) or `Mechanism` (v3) binding and the `Command` factories.
 
-Wheels are always in front left, front right, rear left, rear right (FL, FR, RL, RR) order, the order WPILib's `MecanumDriveKinematics` takes them in. X is forward and Y is left; counterclockwise rotation is positive.
+Wheels are always in front left, front right, back left, back right (FL, FR, BL, BR) order, the order WPILib's `MecanumDriveKinematics` takes them in. X is forward and Y is left; counterclockwise rotation is positive.
 
 ## Constructor
 
@@ -61,7 +61,7 @@ The constructor throws `IllegalArgumentException` unless the config has four whe
 | Method                                                                                        | Returns                       | Description                                                                                                                                                                                                                      |
 | --------------------------------------------------------------------------------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `setRobotRelativeChassisSpeeds(ChassisVelocities speeds)`                                     | `void`                        | Sets robot relative velocities. Call from `periodic()` or a command.                                                                                                                                                             |
-| `setRobotRelativeChassisSpeeds(ChassisVelocities speeds, Force[] feedforwardForces)`          | `void`                        | Same, plus a drive wheel feedforward `Force` per wheel, FL/FR/RL/RR order. Pass an empty array for no feedforward; any other length but four throws `IllegalArgumentException`.                                                 |
+| `setRobotRelativeChassisSpeeds(ChassisVelocities speeds, Force[] feedforwardForces)`          | `void`                        | Same, plus a drive wheel feedforward `Force` per wheel, FL/FR/BL/BR order. Pass an empty array for no feedforward; any other length but four throws `IllegalArgumentException`.                                                 |
 | `setFieldRelativeChassisSpeeds(ChassisVelocities speeds)`                                     | `void`                        | Sets field relative velocities, rotating them by `getRotation()`, the robot's rotation from odometry.                                                                                                                            |
 | `setWheelVelocities(MecanumDriveWheelVelocities velocities)`                                  | `void`                        | Drives each wheel at a velocity with its closed loop controller, bypassing the kinematics.                                                                                                                                       |
 | `setWheelVelocities(MecanumDriveWheelVelocities velocities, Force[] feedforwardForces)`       | `void`                        | Same, plus a feedforward `Force` per wheel.                                                                                                                                                                                      |
@@ -89,8 +89,8 @@ A closed loop controller run on the SystemCore, such as a Nova's or an A301's, w
 | `setDeadband(double deadband)`                                                               | `void`            | Deadband applied to `xSpeed` and `ySpeed`.                                                                                             |
 | `setMaxOutput(double maxOutput)`                                                             | `void`            | Multiplies every duty cycle `driveCartesian` sends.                                                                                    |
 | `stopMotor()`                                                                                | `void`            | Sets every wheel's duty cycle to 0.                                                                                                    |
-| `setWheelDutyCycles(double frontLeft, double frontRight, double rearLeft, double rearRight)` | `void`            | Drives each wheel at a duty cycle.                                                                                                     |
-| `setWheelVoltages(Voltage frontLeft, Voltage frontRight, Voltage rearLeft, Voltage rearRight)` | `void`          | Drives each wheel at a voltage, as for characterizing the drive.                                                                       |
+| `setWheelDutyCycles(double frontLeft, double frontRight, double backLeft, double backRight)` | `void`            | Drives each wheel at a duty cycle.                                                                                                     |
+| `setWheelVoltages(Voltage frontLeft, Voltage frontRight, Voltage backLeft, Voltage backRight)` | `void`          | Drives each wheel at a voltage, as for characterizing the drive.                                                                       |
 
 ***
 
@@ -149,7 +149,7 @@ With both drive to pose controllers configured, a `Live Tuning` command is publi
 | -------------------------------------- | ----------------------- | ----------------------------------------------------------- |
 | `getName()`                            | `String`                | Telemetry name.                                             |
 | `getConfig()`                          | `MecanumDriveConfig<?>` | The drive's config.                                         |
-| `getMotors()`                          | `SmartMotorController[]` | The wheel motors, FL, FR, RL, RR.                          |
-| `getWheelLocations()`                  | `Translation2d[]`       | The wheel locations, FL, FR, RL, RR.                        |
+| `getMotors()`                          | `SmartMotorController[]` | The wheel motors, FL, FR, BL, BR.                          |
+| `getWheelLocations()`                  | `Translation2d[]`       | The wheel locations, FL, FR, BL, BR.                        |
 | `isOpenLoop()`                         | `boolean`               | Whether the wheels were last driven open loop.              |
 | `getField2d()`                         | `Field2d`               | The field widget, to add your own objects to.               |
