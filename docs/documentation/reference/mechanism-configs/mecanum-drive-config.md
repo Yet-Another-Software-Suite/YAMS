@@ -1,0 +1,172 @@
+---
+icon: arrows-up-down-left-right
+---
+
+# MecanumDriveConfig
+
+`MecanumDriveConfig` describes the whole mecanum drive: its four wheel motors, where the wheels are, the gyro, speed limits and the drive to pose controllers. How each motor behaves, its gearing, gains and current limit, is on its own [`SmartMotorControllerConfig`](../editor/config/). The [Mecanum Drive](../../understanding/mecanum-drive.md) page shows a complete drive.
+
+Every option on this page is used on the real robot and in simulation unless it says otherwise. Options with a `withSim...` twin use that value in simulation instead, when it is set.
+
+## The wheels
+
+### The motors
+
+The four wheel motors are given to the constructor, or with `withMotors`, in front left, front right, rear left, rear right order. Each is one `SmartMotorController`. If a wheel's gearbox has two motors, add the second as a [follower](../editor/config/followers.md) of the first.
+
+```java
+MecanumDriveConfig config = new MecanumDriveConfig(this, frontLeft, frontRight, rearLeft, rearRight);
+```
+
+Configure each motor for closed loop velocity control, with a PID and a feedforward, if you will drive closed loop. Open loop driving needs neither.
+
+The constructor of `MecanumDrive` throws an `IllegalArgumentException` if a motor is missing.
+
+### `withWheelLocations`
+
+Where each wheel is from the center of the robot, X forward and Y left. The drive's kinematics are built from these, so they are required: the constructor of `MecanumDrive` throws an `IllegalArgumentException` without them.
+
+For a rectangular drive, give the distance from the center to the front wheels and to the left wheels, half the wheelbase and half the track width:
+
+```java
+config.withWheelLocations(Inches.of(12), Inches.of(11)); // front, left
+```
+
+That puts the front left wheel at (12, 11), the front right at (12, -11), the rear left at (-12, 11) and the rear right at (-12, -11). For any other shape, give each wheel's location:
+
+```java
+config.withWheelLocations(
+    new Translation2d(Inches.of(12), Inches.of(11)),   // front left
+    new Translation2d(Inches.of(12), Inches.of(-11)),  // front right
+    new Translation2d(Inches.of(-10), Inches.of(11)),  // rear left
+    new Translation2d(Inches.of(-10), Inches.of(-11))); // rear right
+```
+
+### `withWheelDiameter`
+
+The wheel size, set as the mechanism circumference of all four motors, so their positions and velocities are the distance and speed of the wheel's rim. `withWheelRadius` takes the radius instead.
+
+```java
+config.withWheelDiameter(Inches.of(6));
+```
+
+Without it, or a [circumference](../editor/config/gearing-and-units.md#withmechanismcircumference) on each motor's own config, the drive throws a `SmartMotorControllerConfigurationException` when it is created, because it can't turn wheel rotations into meters.
+
+## The gyro
+
+| Option                                        | What it does                                                                                                                                                                                 |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `withGyro(Supplier<Rotation3d>)`              | Supplies the robot's rotation from the gyro, as its attitude. Its yaw is the heading. Required on the real robot: the drive throws an `IllegalStateException` without it.                   |
+| `withRotation(Supplier<Rotation3d>)`          | Same as `withGyro`.                                                                                                                                                                          |
+| `withGyroInverted(boolean)`                   | Flips the heading, for a gyro that reads clockwise as positive.                                                                                                                              |
+| `withGyroHeadingAxis(GyroAxis)`               | Chooses which axis is the heading, for a gyro mounted on its side.                                                                                                                           |
+| `withGyroVelocity(Supplier<AngularVelocity>)` | Supplies the turn rate, used by [`withGyroAngularVelocityScaleFactor`](mecanum-drive-config.md#withgyroangularvelocityscalefactor). Without it the turn rate is estimated from the heading. |
+
+```java
+config.withGyro(pigeon::getRotation3d)
+      .withGyroVelocity(() -> pigeon.getAngularVelocityZWorld().getValue());
+```
+
+[How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md) covers `withGyroHeadingAxis`.
+
+In simulation the heading comes from the simulated wheels, not from the gyro supplier.
+
+## Speed limits
+
+```java
+config.withMaximumWheelSpeed(MetersPerSecond.of(4))
+      .withMaximumChassisSpeed(MetersPerSecond.of(3.5), DegreesPerSecond.of(360));
+```
+
+| Option                    | What it does                                                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `withMaximumWheelSpeed`   | The fastest a wheel can go. When a move needs more, every wheel is slowed by the same factor.                       |
+| `withMaximumChassisSpeed` | The fastest the robot should drive and turn. With both set, the slowdown also keeps the mix of driving and turning. |
+
+Without `withMaximumWheelSpeed` nothing is limited, and wheels asked to go too fast each fall short by a different amount, which bends the robot's path. A wheel's top speed is its motor's free speed divided by the gear ratio, times the wheel's circumference: a NEO through a 10.71:1 gearbox on a 6 inch wheel tops out at about 4.2 m/s.
+
+These limit closed loop driving. Open loop driving is limited by the duty cycle instead, with `setMaxOutput`. The maximum wheel speed is also what turns open loop duty cycles into the `wheels/desired` telemetry.
+
+`withMaximumChassisSpeed` is also the starting value for a [`SwerveInputStream`](../swerve-input-stream/#velocity-limits)'s maximum velocities.
+
+## Drive to pose controllers
+
+```java
+config.withTranslationController(new PIDController(2, 0, 0))
+      .withRotationController(new PIDController(4, 0, 0));
+```
+
+The translation controller takes meters from the target and outputs how fast to drive there. The rotation controller takes radians from the target heading and outputs how fast to turn, and wraps at 180 degrees for you.
+
+They are used by `driveToPose` and by the heading, aim and translation-only modes of a [`SwerveInputStream`](../swerve-input-stream/swerve-input-stream-aim.md#modes-are-chosen-automatically), which throw a `MecanumDriveConfigurationException` if no rotation controller is set. Normal driving does not use them. With both set, the drive publishes its [live tuning command](../../how-to-tuning/live-tuning/mecanum-drive.md).
+
+`withSimTranslationController` and `withSimRotationController` give different gains for simulation only.
+
+## Driving corrections
+
+These change the speed asked for before it goes to the wheels, for closed loop driving only.
+
+### `withDiscretizationTime`
+
+Corrects the path of a robot that is driving and turning at the same time, which otherwise drifts to one side.
+
+```java
+config.withDiscretizationTime(Milliseconds.of(20)); // the robot's loop time
+```
+
+`withSimDiscretizationTime` sets a different value for simulation.
+
+### `withGyroAngularVelocityScaleFactor`
+
+A second correction for the same drift, using how fast the gyro says the robot is turning. It is a number from 0 to 1, found by experiment: drive in a straight line while spinning and adjust it until the drift is smallest.
+
+```java
+config.withGyroVelocity(() -> pigeon.getAngularVelocityZWorld().getValue())
+      .withGyroAngularVelocityScaleFactor(0.1);
+```
+
+It needs a gyro: without `withGyroVelocity(...)` it reads the gyro set with `withGyro(...)`, and throws an `IllegalStateException` if that is not set either. `withSimGyroAngularVelocityScaleFactor` sets a different value for simulation.
+
+### `withAntiTipping`
+
+Drives the robot back under itself when it starts to tip.
+
+```java
+config.withAntiTipping(MetersPerSecond.of(2), Degrees.of(8), MetersPerSecond.of(1.5));
+//                     kP                     threshold      maximum correction
+```
+
+Set the threshold a few degrees above the most the robot tilts in normal driving. It reads pitch and roll from the gyro, so it needs [`withGyro`](mecanum-drive-config.md#the-gyro).
+
+### `withCenterOfRotation`
+
+The point the robot spins around. The default is the center of the robot.
+
+```java
+config.withCenterOfRotation(Meters.of(0.3), Meters.of(0.3)); // forward, left
+```
+
+## Start and telemetry
+
+### `withStartingPose`
+
+Where on the field the robot starts. The default is `new Pose2d()`. An autonomous routine or a vision measurement usually replaces it.
+
+```java
+config.withStartingPose(new Pose2d(2, 4, Rotation2d.fromDegrees(180)));
+```
+
+### `withTelemetry`
+
+Names the drive and chooses what it publishes. The default name is `mecanum`.
+
+```java
+config.withTelemetry("mecanum", TelemetryVerbosity.HIGH);
+```
+
+`withTelemetry(name, MecanumDriveTelemetryConfig)` chooses each field yourself. [Mecanum Drive](../../understanding/mecanum-drive.md#telemetry) lists what each level publishes, and [Tune a mecanum drive](../../how-to-tuning/live-tuning/mecanum-drive.md) needs `HIGH`.
+
+## Code reference
+
+* [`MecanumDriveConfig`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/config/MecanumDriveConfig.java)
+* [`MecanumDrive`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/mecanum/MecanumDrive.java)

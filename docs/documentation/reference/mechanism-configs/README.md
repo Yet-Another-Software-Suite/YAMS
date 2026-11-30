@@ -28,6 +28,7 @@ Arm arm = new Arm(config, motor);
 | [FlyWheelConfig](flywheel-config.md)          | `FlyWheelConfig`     | Shooters, rollers, intakes and anything else that spins.  |
 | [SwerveDriveConfig](swerve-drive-config.md)   | `SwerveDriveConfig`  | The whole swerve drive base.                              |
 | [SwerveModuleConfig](swerve-module-config.md) | `SwerveModuleConfig` | One swerve module.                                        |
+| [MecanumDriveConfig](mecanum-drive-config.md) | `MecanumDriveConfig` | The whole mecanum drive base, with its four wheel motors. |
 
 ## Which options each config has
 
@@ -43,7 +44,7 @@ Arm arm = new Arm(config, motor);
 | [`withDiameter`](flywheel-config.md#withdiameter)                                                                  | ❌        | ❌           | ❌        | ✅        |
 | [`withSpeedometerSimulation`](flywheel-config.md#withspeedometersimulation)                                        | ❌        | ❌           | ❌        | ✅        |
 
-The swerve configs are different enough to have their own pages and their own option lists.
+The swerve and mecanum configs are different enough to have their own pages and their own option lists.
 
 ## What simulation needs
 
@@ -79,3 +80,4 @@ Several things you might look for on a mechanism config are on the motor's confi
 * [`FlyWheelConfig`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/config/FlyWheelConfig.java)
 * [`SwerveDriveConfig`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/config/SwerveDriveConfig.java)
 * [`SwerveModuleConfig`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/config/SwerveModuleConfig.java)
+* [`MecanumDriveConfig`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/config/MecanumDriveConfig.java)

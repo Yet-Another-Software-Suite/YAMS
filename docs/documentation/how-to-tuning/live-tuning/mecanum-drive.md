@@ -1,0 +1,209 @@
+---
+icon: car-side
+---
+
+# Tune a mecanum drive
+
+**Goal:** tune the wheel motors on the real robot, lifted on blocks, and then its drive to pose, with the `MecanumDrive` tuning command.
+
+[Live tuning](./) explains how live tuning works for any mechanism, and [Mecanum Drive](../../understanding/mecanum-drive.md) explains the drive.
+
+`MecanumDrive` has its own tuning command and its own keys. It can tune two things, one at a time:
+
+| Mode          | Turn it on with        | What it does                                                                       |
+| ------------- | ---------------------- | ---------------------------------------------------------------------------------- |
+| Wheel motors  | `wheels/drive/enabled` | Runs every wheel motor at a velocity you type.                                     |
+| Drive to pose | `autoalign/enabled`    | Drives the robot to a pose you type, using the translation and rotation PID gains. |
+
+| What                    | Where it is published           |
+| ----------------------- | ------------------------------- |
+| Values you type         | `NT:/Tuning/<name>/<key>`       |
+| The tuning command      | `NT:/Tuning/<name>/Live Tuning` |
+| The robot pose to watch | `NT:/Mechanisms/<name>/pose`    |
+
+`<name>` is the name given to `MecanumDriveConfig.withTelemetry(name, ...)`. The keys are published at `TelemetryVerbosity.HIGH`.
+
+Only one mode drives the robot at a time. Drive to pose outranks wheel tuning: turning it on turns wheel tuning back off, in NetworkTables too, so the dashboard shows what is actually running.
+
+{% hint style="warning" %}
+The tuning command is only published when both a translation and a rotation controller are set with `withTranslationController(...)` and `withRotationController(...)`. Nothing you type is applied unless the command is running.
+{% endhint %}
+
+## Start the tuning command
+
+{% tabs %}
+{% tab title="Commands v2" %}
+In Elastic, drag `NT:/Tuning/<name>/Live Tuning` onto your dashboard and click its button. In AdvantageScope, turn on tuning mode and set `running` under `NT:/Tuning/<name>/Live Tuning` to `true`. You can also bind it to a controller button.
+{% endtab %}
+
+{% tab title="Commands v3" %}
+The command is published through `CommandTunable`. Set `NT:/Tuning/<name>/Live Tuning/running` to `true` to start it and `false` to stop it.
+{% endtab %}
+{% endtabs %}
+
+Starting the command resets the translation and rotation PID controllers. It requires the drive, so it pauses the default drive command while it runs. Stopping it turns every mode off, holds the wheels still with their closed loops, and brings the default drive command back.
+
+## Tune the wheel motors
+
+Tune the wheel motors before drive to pose: drive to pose can only be as good as the wheels under it.
+
+The wheel keys are shared. One value is applied to all four motors, which is what you want when the wheels are built the same.
+
+| You type (`NT:/Tuning/<name>/`)        | Units             | What it is                                                                                                                         |
+| -------------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `wheels/drive/enabled`                 | Boolean           | Run the wheel motors while `true`.                                                                                                 |
+| `wheels/drive/velocity`                | Meters per second | Wheel speed for every wheel.                                                                                                       |
+| `wheels/drive/inplace`                 | Boolean           | `false`: every wheel drives forward and the robot drives straight. `true`: each wheel turns the way it does to spin the robot, and the robot spins in place. |
+| `wheels/drive/feedback/p`, `i`, `d`    | PID gains         | Wheel motor feedback gains.                                                                                                        |
+| `wheels/drive/feedforward/s`, `v`, `a` | Feedforward gains | Wheel motor kS, kV, kA.                                                                                                            |
+| `wheels/drive/voltage/enabled`         | Boolean           | Drive the wheel motors at `voltage/setpoint` instead of the velocity. See [Characterize the wheels](mecanum-drive.md#characterize-the-wheels). |
+| `wheels/drive/voltage/setpoint`        | Volts             | Voltage for every wheel motor.                                                                                                     |
+
+The gains start at the front left motor's configured values.
+
+| What to watch            | Where it is published                                                                         |
+| ------------------------ | --------------------------------------------------------------------------------------------- |
+| One motor                | `measurement/velocity` and `closedloop/setpoint/velocity` under `NT:/Mechanisms/<name>/motors/<motor>/` |
+| All four wheels at once  | `NT:/Mechanisms/<name>/wheels/desired` and `wheels/current`                                   |
+
+`<motor>` is the name given to the motor's `withTelemetry(...)`.
+
+{% hint style="warning" %}
+Always start on the real robot with it lifted on blocks, and every wheel clear of the blocks and of the ground.
+{% endhint %}
+
+{% stepper %}
+{% step %}
+### Start the tuning command and turn the mode on
+
+Start `NT:/Tuning/<name>/Live Tuning`, type `0` into `wheels/drive/velocity`, then set `wheels/drive/enabled` to `true`.
+
+**Check it:** the wheels do not spin.
+{% endstep %}
+
+{% step %}
+### Check every wheel spins forward
+
+Type a slow velocity, such as `0.5`, into `wheels/drive/velocity`. Every wheel's top should roll toward the front of the robot.
+
+**Check it:** all four wheels spin forward. Invert any that spin backward in that motor's own config, and restart the code.
+{% endstep %}
+
+{% step %}
+### Zero the feedback
+
+Set `wheels/drive/feedback/p`, `i` and `d` to 0 so you can see what the feedforward does on its own.
+
+**Check it:** the three feedback keys read 0.
+{% endstep %}
+
+{% step %}
+### Find `feedforward/s`
+
+Type a very small velocity, such as `0.1`, into `wheels/drive/velocity`. Raise `wheels/drive/feedforward/s` until the wheels just start to turn, then back it off slightly.
+
+**Check it:** at 0.1 m/s the wheels barely turn, or just stop.
+{% endstep %}
+
+{% step %}
+### Find `feedforward/v`
+
+Type a normal driving speed, such as `2`, into `wheels/drive/velocity`. Raise `wheels/drive/feedforward/v` until a motor's `measurement/velocity` settles on its `closedloop/setpoint/velocity`. Check a second speed, such as `1` or `3`: it should match there too.
+
+**Check it:** at two speeds, `measurement/velocity` settles within a few percent of the setpoint.
+{% endstep %}
+
+{% step %}
+### Add `feedback/p`
+
+Raise `wheels/drive/feedback/p` until the speed reaches the setpoint quickly and holds when the wheels are loaded. If the speed starts to buzz or oscillate, it is too high. `feedback/d` is rarely needed on a wheel motor.
+
+**Check it:** the speed reaches the setpoint quickly and does not buzz.
+{% endstep %}
+
+{% step %}
+### Check it on the ground with `inplace`
+
+Take the robot off the blocks and set `wheels/drive/inplace` to `true`. Each wheel turns the way it does to spin the robot, so the robot spins in place instead of crossing the field. A positive `wheels/drive/velocity` spins it counterclockwise.
+
+**Check it:** the robot spins in place without wandering. If it drifts sideways, check each wheel is on its right corner: seen from above, the rollers on the top of the four wheels form an X.
+{% endstep %}
+
+{% step %}
+### Save the gains and turn the mode off
+
+Copy the gains into each wheel motor's `withClosedLoopController(...)` and `withFeedforward(...)`, then set `wheels/drive/enabled` to `false`. Values typed on the dashboard are lost when the robot code restarts. The wheels are commanded to 0 m/s once it is off.
+
+**Check it:** after restarting the code, the gains under `NT:/Tuning/<name>/wheels/drive/` show your values.
+{% endstep %}
+{% endstepper %}
+
+## Characterize the wheels
+
+Instead of tuning by hand, the wheels can be driven at a voltage and the gains worked out from how they move, the way WPILib's SysId does. While wheel tuning is on, set `wheels/drive/voltage/enabled` to `true` and type a voltage into `wheels/drive/voltage/setpoint`. Every wheel motor runs at the voltage, without its closed loop, forward or, with `wheels/drive/inplace`, the way that spins the robot.
+
+A closed loop that runs on the SystemCore, as a Thrifty Nova's can, would replace the voltage on its next loop, so YAMS stops it while the voltage is on and starts it again when the voltage turns off. The velocity you typed is sent again then.
+
+{% hint style="warning" %}
+A voltage has no speed limit. On a real robot, do this on blocks with every wheel clear, and keep the voltage low.
+{% endhint %}
+
+## Tune drive to pose
+
+| You type (`NT:/Tuning/<name>/`)                | Units          | What it is                      |
+| ---------------------------------------------- | -------------- | ------------------------------- |
+| `autoalign/enabled`                            | Boolean        | Drive to the pose while `true`. |
+| `autoalign/setpoint/x`, `autoalign/setpoint/y` | Meters         | Field relative target position. |
+| `autoalign/setpoint/rot`                       | Degrees        | Field relative target heading.  |
+| `autoalign/translation/p`, `i`, `d`            | PID on meters  | Translation gains.              |
+| `autoalign/rotation/p`, `i`, `d`               | PID on radians | Rotation gains.                 |
+
+The gains start at the values given to `withTranslationController(...)` and `withRotationController(...)`, not `0`.
+
+{% stepper %}
+{% step %}
+### Start the tuning command
+
+Start `NT:/Tuning/<name>/Live Tuning`, as in [Start the tuning command](mecanum-drive.md#start-the-tuning-command), with the robot on the ground and room around it.
+
+**Check it:** the command shows as running.
+{% endstep %}
+
+{% step %}
+### Type the target pose
+
+Type the target into `autoalign/setpoint/x`, `autoalign/setpoint/y` and `autoalign/setpoint/rot`, a short way from where the robot is.
+
+**Check it:** the three values read back what you typed.
+{% endstep %}
+
+{% step %}
+### Turn drive to pose on
+
+Set `autoalign/enabled` to `true`. The robot drives to the pose with the current gains.
+
+**Check it:** on a 2D field, `NT:/Mechanisms/<name>/pose` moves to the target and stops.
+{% endstep %}
+
+{% step %}
+### Change the gains
+
+Change a gain and watch `NT:/Mechanisms/<name>/pose` on a 2D field. Raise `p` until the robot arrives quickly; if it overshoots or wobbles at the end, lower it or add a little `d`.
+
+**Check it:** the robot settles on the target.
+{% endstep %}
+
+{% step %}
+### Copy the gains and turn it off
+
+Copy the gains you like into `withTranslationController(...)` and `withRotationController(...)`. Set `autoalign/enabled` back to `false` before handing control back to the driver.
+
+**Check it:** after restarting the code, the `autoalign/translation/` and `autoalign/rotation/` gains show your values.
+{% endstep %}
+{% endstepper %}
+
+## Good to know
+
+* **One mode at a time.** If both `enabled` keys are `true`, drive to pose wins and `wheels/drive/enabled` is set back to `false`.
+* **Every wheel shares the values.** The `wheels/drive/*` keys apply to all four motors at once. There are no per-wheel keys.
+* **Practice in simulation.** The simulated drive tracks its own heading, so you can go through these steps before writing any gyro code. Gains found in simulation can't be relied on for the real wheels: tune again on the lifted robot. On a real robot, `MecanumDrive` throws an `IllegalStateException` if `withGyro(...)` was never called.

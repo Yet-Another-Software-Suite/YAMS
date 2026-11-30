@@ -221,6 +221,10 @@ Both behave like `DoubleTelemetry`: they can be enabled per field, sent to Netwo
 
 At `HIGH` verbosity `SwerveDriveTelemetryConfig` also publishes tunable keys for auto-align and for the drive and azimuth motors under `NT:/Tuning/<name>/`. See [Tune a swerve drive](../how-to-tuning/live-tuning/swerve-drive.md) for the keys and how to use them.
 
+## Mecanum drive telemetry
+
+A mecanum drive publishes the same kind of structs as a swerve drive: its pose, chassis velocities and wheel velocities, with `MecanumDriveTelemetryConfig` in place of `SwerveDriveTelemetryConfig`. Each wheel motor publishes its own telemetry under the drive's `motors` table. [Mecanum Drive](mecanum-drive.md#telemetry) lists every key and its verbosity.
+
 ## Units
 
 Values you read under `NT:/Mechanisms` are in rotations and rotations per second, or meters and meters per second for a mechanism with a circumference. Values you type under `NT:/Tuning` are in degrees and RPM, or meters. AdvantageScope can show any value in other units: right-click it in a graph legend and choose **Convert Units...**.

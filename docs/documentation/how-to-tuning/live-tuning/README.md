@@ -6,7 +6,7 @@ icon: plug-circle-plus
 
 Live tuning lets you change gains, motion profiles and limits from a dashboard while the robot is enabled, and see the result straight away. It works over NetworkTables with AdvantageScope or Elastic.
 
-This page shows how to turn it on, start it, change values and drive a motor at a voltage. [Tune a swerve drive](swerve-drive.md) covers the `SwerveDrive` tuning command. For every key, its units and what to watch, see [Live tuning keys and units](../../reference/keys-and-units.md).
+This page shows how to turn it on, start it, change values and drive a motor at a voltage. [Tune a swerve drive](swerve-drive.md) covers the `SwerveDrive` tuning command, and [Tune a mecanum drive](mecanum-drive.md) the `MecanumDrive` one. For every key, its units and what to watch, see [Live tuning keys and units](../../reference/keys-and-units.md).
 
 <figure><img src="../../.gitbook/assets/live-tuning-loop.png" alt="A loop: the dashboard sends tunable values under NT:/Tuning to the Live Tuning command, which applies them to the SmartMotorController every loop, and telemetry under NT:/Mechanisms flows back to the dashboard"><figcaption><p>Change a number, watch the graph, change it again.</p></figcaption></figure>
 
@@ -223,6 +223,7 @@ Tune the feedforward first, then the feedback, then the motion profile last, one
 * [Shooter/FlyWheels: Tune it](../../tutorials/shooter-flywheels/tune.md)
 * [Double FlyWheel: Tune it](../../tutorials/double-flywheel/tune.md)
 * [Swerve Drive: Tune it](../../tutorials/swerve-drive/tune.md), then [Tune a swerve drive](swerve-drive.md) on the real robot
+* [Tune a mecanum drive](mecanum-drive.md)
 
 [What to tune and what to watch](../../reference/keys-and-units.md#what-to-tune-and-what-to-watch) lists the key to watch for each value. The WPILib docs explain what each gain does, with interactive simulations to practice on: [Introduction to PID](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html) and [introduction to feedforward](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-feedforward.html).
 
