@@ -11,6 +11,7 @@ import static org.wpilib.units.Units.Inches;
 import static org.wpilib.units.Units.Meters;
 import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.Rotations;
+import static org.wpilib.units.Units.Seconds;
 
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.hardware.CANcoder;
@@ -40,6 +41,7 @@ import org.wpilib.networktables.NetworkTable;
 import org.wpilib.networktables.NetworkTableInstance;
 import org.wpilib.smartdashboard.Field2d;
 import org.wpilib.units.measure.Angle;
+import org.wpilib.units.measure.Time;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.config.SwerveDriveConfig;
 import yams.commands2.swerve.SwerveDrive;
@@ -195,12 +197,20 @@ public class SwerveSubsystem extends SubsystemBase {
     tiltPoseEstimator.resetPosition(drive.getGyroRotation3d().toRotation2d(), positions, pose);
   }
 
-  /** Fuses a 2D vision measurement only when current chassis 3D tilt is within {@code MAX_VISION_TILT}. */
-  public boolean addVisionMeasurement(Pose2d visionPose, double timestampSeconds) {
+  /**
+   * Fuses a 2D vision measurement only when current chassis 3D tilt is within {@code
+   * MAX_VISION_TILT}.
+   *
+   * @param visionPose the robot pose the camera measured.
+   * @param timestamp when the camera took the picture, on the same clock as {@code
+   *     Timer.getTimestamp()}.
+   * @return true if the measurement was used, false if it was dropped because the robot is tilted.
+   */
+  public boolean addVisionMeasurement(Pose2d visionPose, Time timestamp) {
     if (!tiltScaler.shouldAcceptVision(drive.getGyroRotation3d())) {
       return false;
     }
-    tiltPoseEstimator.addVisionMeasurement(visionPose, timestampSeconds);
+    tiltPoseEstimator.addVisionMeasurement(visionPose, timestamp.in(Seconds));
     return true;
   }
 
