@@ -56,20 +56,28 @@ Most examples have tests that run the robot in simulation, and CI builds and tes
 
 {% tabs %}
 {% tab title="Download a release" %}
-Every [YAMS release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest) attaches each example as a ready-to-open project: `example-<name>.zip` for Commands v2 and `example-commands3-<name>.zip` for Commands v3. The Download column in the tables above links each one from the latest release. Download one, extract it, and open the folder in WPILib VS Code. It already uses the release's YAMS vendordep, and its `build.gradle` already has the `YAMS_TESTING` block removed, so it builds as it is.
+1. In the **Download** column of the tables above, click **v2** for Commands v2 or **v3** for Commands v3.
+2. Extract the zip.
+3. Open the extracted folder in WPILib VS Code.
 
-Examples added since the last release, such as `shoot_on_the_move` and `collision_jerk_detection`, are attached from the next one; until then, build them from the repository.
+It's ready to run, with the YAMS vendordep already installed.
+
+`shoot_on_the_move` and `collision_jerk_detection` aren't in a release yet. Until they are, get them from the repository.
 {% endtab %}
 
 {% tab title="From the repository" %}
-The example folders hold only each robot's own code, and `make` turns one into a complete WPILib project. It needs `make` (Git Bash, WSL, macOS or Linux). Clone [YAMS's repository](https://github.com/Yet-Another-Software-Suite/YAMS), then in its `examples` folder run:
+You need `make`, which comes with Git Bash, WSL, macOS and Linux.
 
-```bash
-make shoot_on_the_move            # Commands v2
-make commands3-shoot_on_the_move  # Commands v3
-```
+1. Clone [YAMS's repository](https://github.com/Yet-Another-Software-Suite/YAMS).
+2. In its `examples` folder, build the example's project:
 
-Open `examples/generated/shoot_on_the_move` (or `generated/commands3-shoot_on_the_move`) in WPILib VS Code. It builds YAMS from the repository's source, so it must stay in `examples/generated/`.
+   ```bash
+   make shoot_on_the_move            # Commands v2
+   make commands3-shoot_on_the_move  # Commands v3
+   ```
+3. Open `examples/generated/shoot_on_the_move` (or `examples/generated/commands3-shoot_on_the_move`) in WPILib VS Code.
+
+Leave the project in `examples/generated/`: it builds YAMS from the repository, so it only works from there.
 {% endtab %}
 {% endtabs %}
 {% endstep %}
@@ -77,13 +85,17 @@ Open `examples/generated/shoot_on_the_move` (or `generated/commands3-shoot_on_th
 {% step %}
 ### Simulate it
 
-Run **WPILib: Simulate Robot Code**, or `./gradlew simulateJava` in the project's folder.
+Run **WPILib: Simulate Robot Code**.
 {% endstep %}
 
 {% step %}
 ### Drive it
 
-Connect a gamepad on port 0 and enable teleop (on Commands v3, pick a teleop opmode first). Most examples' READMEs list their controls; otherwise, look in `RobotContainer.java` (Commands v2) or the teleop opmodes (Commands v3). Watch the mechanisms under `Mechanisms/` in AdvantageScope or Elastic.
+1. Connect a gamepad on port 0.
+2. Enable teleop. On Commands v3, pick a teleop opmode first.
+3. Watch the mechanisms under `Mechanisms/` in AdvantageScope or Elastic.
+
+The example's README lists its controls. If it has no README, look in `RobotContainer.java` (Commands v2) or the teleop opmodes (Commands v3).
 {% endstep %}
 {% endstepper %}
 
