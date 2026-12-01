@@ -79,7 +79,7 @@ There is no direct accessor for the underlying `wpi::math::SwerveDrivePoseEstima
 {% endhint %}
 
 {% hint style="info" %}
-`GetSimPose()` returns a separate, ground-truth `wpi::math::Pose2d` that assumes every module reached its last-commanded `wpi::math::SwerveModuleVelocity` perfectly; it is **not** the same as `GetPose()` (the noisy, gyro/odometry-fused estimate). It's updated in simulation by `SimIterate()`, by integrating a `wpi::math::Twist2d` built from the desired module states, and is also snapped to the given pose by `ResetOdometry(wpi::math::Pose2d)` so it stays in sync with the fused estimate. On real hardware it stays at the configured starting pose. This makes it a convenient "known truth" pose to feed into a simulated vision system (e.g. to generate synthetic AprilTag detections) so you can test vision code end-to-end without a physical camera.
+`GetSimPose()` returns a separate, ground-truth `wpi::math::Pose2d`, where the simulated robot is; it is **not** the same as `GetPose()` (the noisy, gyro/odometry-fused estimate). It's updated in simulation by `SimIterate()`, by integrating a `wpi::math::Twist2d` built from the modules' measured states (their simulated wheel speeds and angles, so a module still turning or speeding up moves the robot as it really would), and is also snapped to the given pose by `ResetOdometry(wpi::math::Pose2d)` so it stays in sync with the fused estimate. On real hardware it stays at the configured starting pose. This makes it a convenient "known truth" pose to feed into a simulated vision system (e.g. to generate synthetic AprilTag detections) so you can test vision code end-to-end without a physical camera.
 {% endhint %}
 
 ***

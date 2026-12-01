@@ -107,7 +107,7 @@ public class SwerveDrive {
    */
   private ChassisVelocities m_desiredChassisSpeeds = new ChassisVelocities();
 
-  /** The simulated pose of the robot if the {@link SwerveModuleVelocity}s were met perfectly. */
+  /** The simulated pose of the robot, moved by the modules' measured states. */
   private Pose2d m_simPose = new Pose2d();
 
   /**
@@ -208,9 +208,8 @@ public class SwerveDrive {
   }
 
   /**
-   * Get the simulated pose of the robot, assuming the {@link SwerveModuleVelocity}s commanded to
-   * the modules are met perfectly. Useful for feeding a simulated vision system with ground-truth
-   * poses under perfect-world conditions.
+   * Get the simulated pose of the robot, moved by the modules' measured states. Useful for feeding
+   * a simulated vision system with ground-truth poses.
    *
    * @return Simulated {@link Pose2d} of the robot. Only updated in simulation by
    *         {@link #simIterate()}; on a real robot this remains the configured starting pose.
@@ -680,7 +679,10 @@ public class SwerveDrive {
     m_field2d.getObject("modules").setPoses(modulePoses);
   }
 
-  /** Simulate the drive, updating the gyroscope based off of module states. */
+  /**
+   * Simulate the drive: step each module's simulation, then move the simulated pose and gyro by the
+   * modules' measured states over the time since the last call, at most 0.1 s.
+   */
   public synchronized void simIterate() {
     // If MapleSim is configured, update it.
     //    if (m_config.getMapleDriveSim().isPresent())
