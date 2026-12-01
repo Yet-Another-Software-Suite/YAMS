@@ -89,13 +89,16 @@ Connect a gamepad on port 0 and enable teleop (on Commands v3, pick a teleop opm
 
 ## Start your own robot from one
 
-**From a release zip:** the extracted folder is already a complete project, with nothing to strip. Set your team number (**WPILib: Set Team Number**), then change the CAN IDs, gearing and constants to match your robot.
+1. Download the example for your command framework from the [latest release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest): `example-<name>.zip` for Commands v2, `example-commands3-<name>.zip` for Commands v3. It is ready to use.
+2. Set your team number (**WPILib: Set Team Number**).
+3. Change the CAN IDs, gearing and constants to match your robot.
 
-**From the repository:**
+<details>
 
-1. Copy the generated project's folder out of `examples/generated/`.
-2. In its `build.gradle`, delete the block between `// YAMS_TESTING` and `// END_YAMS_TESTING`. It builds YAMS from the repository's source.
-3. Install the YAMS vendordep for its framework: **WPILib: Manage Vendor Libraries**, then **Install new libraries (online)**, with `https://cdn.yassrobotics.com/yams_commands2.json` or `https://cdn.yassrobotics.com/yams_commands3.json`. See [Create a project and install YAMS](tutorials/project-setup/README.md).
-4. Set your team number, then change the CAN IDs, gearing and constants to match your robot.
+<summary>Starting from the repository instead</summary>
+
+Copy the generated project's folder out of `examples/generated/` and open its `build.gradle`. Delete the block between `// YAMS_TESTING` and `// END_YAMS_TESTING`, which builds YAMS from the repository's source. Then install the YAMS vendordep for its framework: **WPILib: Manage Vendor Libraries**, then **Install new libraries (online)**, with `https://cdn.yassrobotics.com/yams_commands2.json` or `https://cdn.yassrobotics.com/yams_commands3.json` (see [Create a project and install YAMS](tutorials/project-setup/README.md)), and carry on from step 2.
+
+</details>
 
 The examples' READMEs cover the rest, such as their controls and what a port changed from the original.
