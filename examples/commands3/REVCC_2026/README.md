@@ -78,7 +78,7 @@ This is the Commands v3 version of [`examples/commands2/REVCC_2026`](../../comma
   - **Gyro:** changed from the ADIS16470 to the Systemcore `OnboardIMU` (the ADIS16470 does not exist on Systemcore). The turn rate now uses the Z axis.
   - **API:**
     - `drive(x, y, rot, fieldRelative)` is replaced by `driveInputStream()`, which drives from the YAMS `SwerveInputStream` a teleop opmode sets with `setInputStream(...)`.
-    - `setX()` and `zeroHeading()` are replaced by the `lockWheels()` (`lockPose`) and `zeroHeading()` (`zeroGyro`) commands.
+    - `setX()` and `zeroHeading()` are replaced by the `lockWheels()` (`lockPose`) and `zeroHeading()` (`zeroOdometryHeading`) commands.
     - New `driveFieldRelative(...)`, `getSwerveDrive()`, `driveToPoseCommand(...)` and `stop()`.
   - New: YAMS telemetry (including the `SwerveDrive` field widget) and simulation through `simIterate()`.
 - **Intake** (`IntakeMechanism`, SPARK Flex CAN 2) and **Conveyor** (`ConveyorMechanism`, SPARK Flex CAN 4)

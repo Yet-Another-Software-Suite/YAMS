@@ -192,7 +192,7 @@ public void robotPeriodic() {
 
 The example has no camera, so nothing calls `addVisionMeasurement` yet. It returns whether the measurement was used, so you can log how many frames the tilt check drops.
 
-The tilt-scaled estimator gets the gyro's own angle (`attitude.toRotation2d()`), not [`drive.getRotation()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro). That is YAMS's estimated heading, which vision and [`zeroGyro()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) change, so the second estimate's heading would jump with them. The **Y** button (`zeroGyro()` on the subsystem) runs `zeroHeading()`, which zeroes the heading of both estimates.
+The tilt-scaled estimator gets the gyro's own angle (`attitude.toRotation2d()`), not [`drive.getRotation()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro). That is YAMS's estimated heading, which vision and [`zeroOdometryHeading()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) change, so the second estimate's heading would jump with them. The **Y** button (`zeroOdometryHeading()` on the subsystem) runs `zeroHeading()`, which zeroes the heading of both estimates.
 
 ## Make it yours
 

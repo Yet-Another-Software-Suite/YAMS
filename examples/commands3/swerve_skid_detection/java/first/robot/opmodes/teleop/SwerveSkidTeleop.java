@@ -17,6 +17,6 @@ public class SwerveSkidTeleop implements OpMode {
             () -> -robot.driverController.getLeftX(),
             () -> -robot.driverController.getRightX());
     robot.drive.setDefaultCommand(robot.drive.driveFieldRelative(input));
-    robot.driverController.y().onTrue(robot.drive.zeroGyro());
+    robot.driverController.y().onTrue(robot.drive.zeroOdometryHeading());
   }
 }

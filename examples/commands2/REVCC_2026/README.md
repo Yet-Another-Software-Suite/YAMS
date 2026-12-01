@@ -47,7 +47,7 @@ A port of the REV Robotics 2026 ION FRC StarterBot to WPILib 2027 and YAMS.
   - **Gyro:** changed from the ADIS16470 to the Systemcore `OnboardIMU` (the ADIS16470 does not exist on Systemcore). The turn rate now uses the Z axis.
   - **API:**
     - `drive(x, y, rot, fieldRelative)` is replaced by `getInputStream(...)` (a YAMS `SwerveInputStream`) plus `driveCommand(...)`.
-    - `setXCommand` uses `lockPose`, and `zeroHeadingCommand` uses `zeroGyro`.
+    - `setXCommand` uses `lockPose`, and `zeroHeadingCommand` uses `zeroOdometryHeading`.
     - New `driveToPoseCommand(...)` and `stop()`.
   - New: YAMS telemetry (including the `SwerveDrive` field widget) and simulation through `simIterate()`.
 - **Intake** (`IntakeSubsystem`, SPARK Flex CAN 2) and **Conveyor** (`ConveyorSubsystem`, SPARK Flex CAN 4)

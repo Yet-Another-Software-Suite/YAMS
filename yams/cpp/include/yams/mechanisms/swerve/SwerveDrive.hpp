@@ -490,7 +490,12 @@ class SwerveDrive {
     ResetOdometry(wpi::math::Pose2d{GetPose().Translation(), wpi::math::Rotation2d{}});
   }
 
-  /** Same as ZeroOdometryHeading(): field-relative "forward" becomes the way the robot faces. */
+  /**
+   * Same as ZeroOdometryHeading(): field-relative "forward" becomes the way the robot faces.
+   *
+   * @deprecated Use ZeroOdometryHeading(), or ResetOdometry(pose) to set the whole pose.
+   */
+  [[deprecated("Use ZeroOdometryHeading(), or ResetOdometry(pose) to set the whole pose.")]]
   void ZeroGyro() { ZeroOdometryHeading(); }
 
   /**

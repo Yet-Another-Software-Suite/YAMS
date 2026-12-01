@@ -169,14 +169,14 @@ Copy the gains you find into `buildAzimuthCfg()` and `buildDriveCfg()` (C++: `Co
 
 Take the robot off the blocks and put it in an open space. Keep the maximum speed at 1 m/s from step 3: it is slow on purpose.
 
-1. Point the robot **away from the driver station**, then turn it on. If it is already on, point it away from you and press the zero gyro button (the top face button) to run [`zeroGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro).
+1. Point the robot **away from the driver station**, then turn it on. If it is already on, point it away from you and press the zero heading button (the top face button) to run [`zeroOdometryHeading()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro).
 2. Enable Teleoperated and push the left stick forward gently.
 
 **What you should see:** the robot drives straight away from you. Left stick left drives it to your left without turning. Right stick left turns it counter-clockwise in place.
 
 **If not:**
 
-* **It drives off at an angle, or the wrong way.** The robot was not facing away from you when it was turned on or zeroed. Point it away and press the zero gyro button.
+* **It drives off at an angle, or the wrong way.** The robot was not facing away from you when it was turned on or zeroed. Point it away and press the zero heading button.
 * **The direction it drives changes as it turns.** The gyro is the wrong way round: go back to [Check the gyro](real-robot.md#check-the-gyro).
 * **It curves, or a wheel fights the others.** An offset is wrong: go back to [Set the absolute encoder offsets](real-robot.md#set-the-absolute-encoder-offsets).
 

@@ -22,7 +22,7 @@ public class RobotContainer {
             () -> -driverController.getLeftX(),
             () -> -driverController.getRightX());
     drive.setDefaultCommand(drive.driveFieldRelative(input));
-    driverController.y().onTrue(drive.zeroGyro());
+    driverController.y().onTrue(drive.zeroOdometryHeading());
   }
 
   public Command getAutonomousCommand() {

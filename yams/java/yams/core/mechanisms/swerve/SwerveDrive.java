@@ -434,7 +434,12 @@ public class SwerveDrive {
     resetOdometry(new Pose2d(getPose().getTranslation(), Rotation2d.ZERO));
   }
 
-  /** Same as {@link #zeroOdometryHeading()}: field relative "forward" becomes the way the robot faces. */
+  /**
+   * Same as {@link #zeroOdometryHeading()}: field relative "forward" becomes the way the robot faces.
+   *
+   * @deprecated Use {@link #zeroOdometryHeading()}, or {@link #resetOdometry(Pose2d)} to set the whole pose.
+   */
+  @Deprecated
   public void zeroGyro() {
     zeroOdometryHeading();
   }

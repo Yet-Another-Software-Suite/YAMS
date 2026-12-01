@@ -150,7 +150,7 @@ public class SwerveMechanism implements Mechanism {
     lastRawPositions = copyPositions(initialPositions);
     filteredPositions = copyPositions(initialPositions);
     // The filtered estimator takes the gyro's own angle, not drive.getRotation(): that is YAMS's
-    // estimated heading, which vision and zeroGyro() change.
+    // estimated heading, which vision and zeroOdometryHeading() change.
     lastGyroAngle = drive.getGyroRotation3d().toRotation2d();
     filteredPoseEstimator =
         new SwerveDrivePoseEstimator(
@@ -174,13 +174,13 @@ public class SwerveMechanism implements Mechanism {
     }).named("Field Oriented Drive");
   }
 
-  public Command zeroGyro() {
-    return run(coroutine -> zeroHeading()).named("Zero Gyro");
+  public Command zeroOdometryHeading() {
+    return run(coroutine -> zeroHeading()).named("Zero Odometry Heading");
   }
 
   /** Points field relative forward the way the robot faces, in both YAMS's pose and the filtered one. */
   private void zeroHeading() {
-    drive.zeroGyro();
+    drive.zeroOdometryHeading();
     filteredPoseEstimator.resetPosition(
         drive.getGyroRotation3d().toRotation2d(),
         filteredPositions,
