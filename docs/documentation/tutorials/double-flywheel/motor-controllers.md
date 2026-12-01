@@ -9,13 +9,13 @@ icon: microchip
 This page assumes a project with YAMS and Phoenix 6 installed. If you do not have one yet, start at [Create a project and install YAMS](../project-setup/).
 {% endhint %}
 
-Each flywheel gets its own `SmartMotorControllerConfig` and its own `SmartMotorController`, so that each can be given its own speed. The two configs are the same except for the telemetry name and the direction of the motor.
+Each flywheel gets its own [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) and its own [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller), so that each can be given its own speed. The two configs are the same except for the telemetry name and the direction of the motor.
 
-There is no `FlyWheel` mechanism in this tutorial, so three jobs a mechanism class would do fall to the subsystem:
+There is no [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) mechanism in this tutorial, so three jobs a mechanism class would do fall to the subsystem:
 
-* **Describe the wheel.** `withMomentOfInertia(...)` on the config tells the simulation how hard the wheel is to spin up. Without it the simulated wheel is far too heavy.
-* **Set up the telemetry.** `setupTelemetry()` on each `SmartMotorController`, once, in the constructor. This is also what makes live tuning work.
-* **Update every loop.** `updateTelemetry()` on each, and `simIterate()` on each in simulation.
+* **Describe the wheel.** [`withMomentOfInertia(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) on the config tells the simulation how hard the wheel is to spin up. Without it the simulated wheel is far too heavy.
+* **Set up the telemetry.** [`setupTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) on each [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller), once, in the constructor. This is also what makes live tuning work.
+* **Update every loop.** [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) on each, and [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) on each in simulation.
 
 <figure><img src="../../.gitbook/assets/smc-followers.png" alt="Two panels. Tightly coupled, withFollowers: a leader and a follower are on one shaft or gearbox and the follower copies the leader&#x27;s output. The motors are mechanically locked, there is one closed loop and one config, the followers are the same vendor as the leader, and voltage and duty cycle reach every motor. Loosely coupled, withLooselyCoupledFollowers: two separate motors joined only by the mechanism get the same setpoint and each runs its own PID. They are not mechanically locked, each has its own closed loop and config, vendors can be mixed, and voltage and duty cycle are not forwarded, so the leader moves alone."><figcaption><p>Tightly coupled followers share a shaft. Loosely coupled followers are separate motors.</p></figcaption></figure>
 
@@ -31,7 +31,7 @@ Create `DoubleFlywheelSubsystem` in your `subsystems` folder, or `DoubleFlywheel
 {% step %}
 ### The upper flywheel's config
 
-One `SmartMotorControllerConfig` says what the upper flywheel's motor controller should do: closed loop control, its gains, its gearing, and the size and weight of the wheel for the simulation.
+One [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) says what the upper flywheel's motor controller should do: closed loop control, its gains, its gearing, and the size and weight of the wheel for the simulation.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -125,7 +125,7 @@ The gains are **placeholders** worked out from the motor. A Kraken X60 turns at 
 
 **What to expect with them:** in simulation each wheel reaches its preset in well under a second and holds it close to the setpoint. Tune them for your robot with [the shooter tutorial's tune step](../shooter-flywheels/tune.md).
 
-`withMomentOfInertia` takes the wheel's moment of inertia in kg m². For a solid wheel it is 0.5 x mass x radius squared: 0.5 x 0.45 kg x (0.0508 m)² for a 4 inch, 1 pound wheel. (There is also a `withMomentOfInertia(length, mass)` overload, but it treats the length as an arm swinging from one end, 1/3 x mass x length², so it does not fit a wheel.)
+[`withMomentOfInertia`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) takes the wheel's moment of inertia in kg m². For a solid wheel it is 0.5 x mass x radius squared: 0.5 x 0.45 kg x (0.0508 m)² for a 4 inch, 1 pound wheel. (There is also a [`withMomentOfInertia(length, mass)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) overload, but it treats the length as an arm swinging from one end, 1/3 x mass x length², so it does not fit a wheel.)
 
 **For your robot:** Set your own gearing (top speed = motor free speed / reduction, and keep your fastest shot below it), and your wheel's moment of inertia from its mass and radius. Work out a starting `kV` as 12 divided by the wheel's top speed in rotations per second.
 
@@ -296,7 +296,7 @@ Want the details? [Smart motor controllers](../../reference/editor/)
 {% step %}
 ### Set up the telemetry
 
-A mechanism class would do this for you. Without one, call `setupTelemetry()` on each `SmartMotorController` once. This is also what makes live tuning work.
+A mechanism class would do this for you. Without one, call [`setupTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) on each [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) once. This is also what makes live tuning work.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -343,11 +343,11 @@ Want the details? [Telemetry](../../understanding/telemetry.md)
 {% step %}
 ### Update both every loop
 
-`updateTelemetry()` on each wheel publishes its telemetry, and `simIterate()` on each runs its simulation.
+[`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) on each wheel publishes its telemetry, and [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) on each runs its simulation.
 
 In Commands v2 and C++ the scheduler calls a subsystem's periodic methods for you, so there is nothing more to do.
 
-In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it, the same way as in [the arm tutorial's step 2](../arm/mechanism.md#update-it-every-loop), which explains each part. Every mechanism gets one line in `robotPeriodic()`, before `scheduler.run()`, and one in `simulationInit()`.
+In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it, the same way as in [the arm tutorial's step 2](../arm/mechanism.md#update-it-every-loop), which explains each part. Every mechanism gets one line in `robotPeriodic()`, before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity), and one in `simulationInit()`.
 
 If your `Robot.java` already has `simulationInit()` and `startSimulation(...)` from the arm tutorial, add the lines below. If not, copy the whole `Robot.java` from the Commands v3 tab of [the complete file](motor-controllers.md#the-complete-file).
 
@@ -793,7 +793,7 @@ void DoubleFlywheelSubsystem::SimulationPeriodic() {
 
 ## Read more
 
-Every option used here has its own section in the `SmartMotorControllerConfig` pages:
+Every option used here has its own section in the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) pages:
 
 * [Motor basics](../../reference/editor/config/motor-basics.md): control mode, inversion, what the motor does at zero power
 * [Gearing and units](../../reference/editor/config/gearing-and-units.md): gearing, and how rotations become distance
@@ -808,4 +808,4 @@ The PID and feedforward numbers on this page are a place to start, not tuned val
 Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Robot Code**. It should build. Nothing moves yet, because nothing gives the wheels a speed.
 
 * **`TalonFX` or `TalonFXWrapper` cannot be found:** Phoenix 6 is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
-* **`SmartMotorControllerConfig` cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
+* **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).

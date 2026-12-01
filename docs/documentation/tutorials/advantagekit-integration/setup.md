@@ -9,7 +9,7 @@ Before the IO classes can log anything, the project needs the AdvantageKit libra
 **Before you start:** you need a Java project that already builds with YAMS, from a **Command v2 Robot** or **Command v3 Robot** template. If you do not have one yet, follow [Create a project and install YAMS](../project-setup/) first.
 
 {% hint style="info" %}
-AdvantageKit is Java only. In a C++ project, use YAMS's own telemetry (`withTelemetry(...)`) and WPILib's data logs instead.
+AdvantageKit is Java only. In a C++ project, use YAMS's own telemetry ([`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry)) and WPILib's data logs instead.
 {% endhint %}
 
 {% hint style="info" %}
@@ -224,7 +224,7 @@ public class Robot extends LoggedOpModeRobot {
 
 `first/Main.java` does not change: it still starts `first.robot.Robot`.
 
-**Check:** run the code in simulation, open AdvantageScope and connect it to the simulator (**File > Connect to Simulator**). An `AdvantageKit` table appears next to the YAMS `Mechanisms` table.
+**Check:** run the code in simulation, open AdvantageScope and connect it to the simulator (**File > Connect to Simulator**). An `AdvantageKit` table appears next to the YAMS [`Mechanisms`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms) table.
 {% endstep %}
 {% endstepper %}
 

@@ -8,7 +8,7 @@ A mechanism with a telemetry name sets up its motor's telemetry itself. This cla
 ## Setup
 
 * Each case drives a simulated SPARK MAX with a NEO, a 12:1 gearing, a 40 A stator limit and closed loop control.
-* The mechanisms are an `Arm`, an `Elevator`, a `Pivot` and a `FlyWheel`, each with `HIGH` mechanism telemetry.
+* The mechanisms are an [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html), an [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html), a [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) and a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html), each with `HIGH` mechanism telemetry.
 
 ## Tests
 

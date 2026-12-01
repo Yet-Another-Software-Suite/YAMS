@@ -12,7 +12,7 @@ icon: clone
 At the end of this tutorial you will have a **Double FlyWheel** shooter with two independently controlled flywheels that works in both real life and simulation with the same code! Double flywheels are used where the spin on the game piece matters: running one wheel faster than the other adds backspin or topspin to a shot.
 
 {% hint style="info" %}
-This tutorial does not use the `FlyWheel` class from the [Shooter/FlyWheels](../shooter-flywheels/) tutorial. A `FlyWheel` drives one wheel, or several motors that always turn together, at one speed. Here each wheel needs its own speed, so the subsystem controls the two motor controllers directly. If you have not done the Shooter/FlyWheels tutorial, it is the easier place to start.
+This tutorial does not use the [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) class from the [Shooter/FlyWheels](../shooter-flywheels/) tutorial. A [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) drives one wheel, or several motors that always turn together, at one speed. Here each wheel needs its own speed, so the subsystem controls the two motor controllers directly. If you have not done the Shooter/FlyWheels tutorial, it is the easier place to start.
 {% endhint %}
 
 ## What is a Double FlyWheel?
@@ -51,15 +51,15 @@ Every step has a tab for **Java with Commands v2**, **Java with Commands v3** an
 | Step                                                          | What you do                                                                                               |
 | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | [Before you start](../project-setup/)                         | Create a WPILib project and install YAMS and Phoenix 6. Skip this if you already have a project.          |
-| [Step 1: Two motor controllers](motor-controllers.md)         | One config and one `SmartMotorController` for each flywheel.                                              |
+| [Step 1: Two motor controllers](motor-controllers.md)         | One config and one [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) for each flywheel.                                              |
 | [Step 2: Commands and buttons](commands.md)                   | One command that sets both speeds, presets for each kind of shot, the buttons, and a check in simulation. |
 | [Step 3: Spin ratio and shared shafts](spin-and-followers.md) | A spin ratio between the wheels, and what to change when two motors drive one wheel.                      |
 | [Step 4: Tune it](tune.md)                                    | Tune one wheel with the YAMS Live Tuner, copy its gains to the other, then put it on the robot.           |
 
 {% hint style="info" %}
-A subsystem should hold at most one YAMS mechanism class, so that live tuning keeps working. Both flywheels here are driven together by one subsystem, so this tutorial controls the two `SmartMotorController`s directly instead of creating two `FlyWheel` mechanisms. This is the same approach as the `DoubleFlyWheelSubsystem` in the YAMS examples.
+A subsystem should hold at most one YAMS mechanism class, so that live tuning keeps working. Both flywheels here are driven together by one subsystem, so this tutorial controls the two [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s directly instead of creating two [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) mechanisms. This is the same approach as the `DoubleFlyWheelSubsystem` in the YAMS examples.
 
-If you would rather have a `FlyWheel` mechanism (with its `Mechanism2d` and Trigger factories) for each wheel, give each wheel its own subsystem and follow the [Shooter/FlyWheels](../shooter-flywheels/) tutorial for both.
+If you would rather have a [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) mechanism (with its `Mechanism2d` and Trigger factories) for each wheel, give each wheel its own subsystem and follow the [Shooter/FlyWheels](../shooter-flywheels/) tutorial for both.
 {% endhint %}
 
 ## Complete Example

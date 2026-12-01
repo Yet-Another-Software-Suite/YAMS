@@ -22,12 +22,12 @@ Arm arm = new Arm(config, motor);
 | Page                                          | Config               | For                                                       |
 | --------------------------------------------- | -------------------- | --------------------------------------------------------- |
 | [Shared options](shared-options.md)           | all four below       | Telemetry, hard limits, and how the mechanism is drawn.   |
-| [ArmConfig](arm-config.md)                    | `ArmConfig`          | Arms that swing against gravity.                          |
-| [ElevatorConfig](elevator-config.md)          | `ElevatorConfig`     | Elevators and linear slides.                              |
-| [PivotConfig](pivot-config.md)                | `PivotConfig`        | Turrets and wrists. A pivot does not account for gravity. |
-| [FlyWheelConfig](flywheel-config.md)          | `FlyWheelConfig`     | Shooters, rollers, intakes and anything else that spins.  |
-| [SwerveDriveConfig](swerve-drive-config.md)   | `SwerveDriveConfig`  | The whole swerve drive base.                              |
-| [SwerveModuleConfig](swerve-module-config.md) | `SwerveModuleConfig` | One swerve module.                                        |
+| [ArmConfig](arm-config.md)                    | [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config)          | Arms that swing against gravity.                          |
+| [ElevatorConfig](elevator-config.md)          | [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config)     | Elevators and linear slides.                              |
+| [PivotConfig](pivot-config.md)                | [`PivotConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/pivot-config)        | Turrets and wrists. A pivot does not account for gravity. |
+| [FlyWheelConfig](flywheel-config.md)          | [`FlyWheelConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config)     | Shooters, rollers, intakes and anything else that spins.  |
+| [SwerveDriveConfig](swerve-drive-config.md)   | [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config)  | The whole swerve drive base.                              |
+| [SwerveModuleConfig](swerve-module-config.md) | [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config) | One swerve module.                                        |
 
 ## Which options each config has
 
@@ -53,10 +53,10 @@ Most mechanism config options describe the mechanism to the simulator and do not
 
 | Mechanism  | Must be set for simulation to start                                                                                                                                                                                                                                                                                                                             |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Arm`      | [`withLength`](arm-config.md#withlength), [`withHardLimits`](shared-options.md#withhardlimits), and a [starting position](../editor/config/encoders.md#withstartingposition) inside the hard limits.                                                                                                                                                            |
-| `Elevator` | [`withCarriageWeight`](elevator-config.md#withcarriageweight), [`withHardLimits`](shared-options.md#withhardlimits) or [`withStages`](elevator-config.md#withstages), a [circumference](../editor/config/gearing-and-units.md#withmechanismcircumference), and a [starting position](../editor/config/encoders.md#withstartingposition) inside the hard limits. |
-| `Pivot`    | [`withHardLimits`](shared-options.md#withhardlimits), and a [starting position](../editor/config/encoders.md#withstartingposition) inside the hard limits.                                                                                                                                                                                                      |
-| `FlyWheel` | Nothing on the mechanism config. Its moment of inertia comes from the [motor config](../editor/config/simulation.md#withmomentofinertia).                                                                                                                                                                                                                       |
+| [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm)      | [`withLength`](arm-config.md#withlength), [`withHardLimits`](shared-options.md#withhardlimits), and a [starting position](../editor/config/encoders.md#withstartingposition) inside the hard limits.                                                                                                                                                            |
+| [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) | [`withCarriageWeight`](elevator-config.md#withcarriageweight), [`withHardLimits`](shared-options.md#withhardlimits) or [`withStages`](elevator-config.md#withstages), a [circumference](../editor/config/gearing-and-units.md#withmechanismcircumference), and a [starting position](../editor/config/encoders.md#withstartingposition) inside the hard limits. |
+| [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot)    | [`withHardLimits`](shared-options.md#withhardlimits), and a [starting position](../editor/config/encoders.md#withstartingposition) inside the hard limits.                                                                                                                                                                                                      |
+| [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) | Nothing on the mechanism config. Its moment of inertia comes from the [motor config](../editor/config/simulation.md#withmomentofinertia).                                                                                                                                                                                                                       |
 
 ## Options that live on the motor config
 

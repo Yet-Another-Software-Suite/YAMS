@@ -1,6 +1,6 @@
 # Building an arm subsystem
 
-**Goal:** Create an `Arm` subsystem with position control and physics simulation.
+**Goal:** Create an [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) subsystem with position control and physics simulation.
 
 The gains in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains. To learn what each setting does, follow the [Arm tutorial](https://yams.yassrobotics.com/documentation/tutorials/arm) instead.
 
@@ -8,17 +8,17 @@ The gains in this guide are placeholders, as [the overview](guides.md#the-gains-
 
 {% stepper %}
 {% step %}
-#### Create and configure the `SmartMotorController`
+#### Create and configure the [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)
 
-Follow [Configuring a Motor Controller](configuring-a-motor.md) to build the `SmartMotorController` for your arm joint. Use `ArmFeedforward` in the config and set soft limits that match your physical range of motion. The arm's moment of inertia (for simulation) and starting position are also set on `SmartMotorControllerConfig`, via `withMomentOfInertia(length, mass)` and `withStartingPosition(angle)`.
+Follow [Configuring a Motor Controller](configuring-a-motor.md) to build the [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) for your arm joint. Use `ArmFeedforward` in the config and set soft limits that match your physical range of motion. The arm's moment of inertia (for simulation) and starting position are also set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html), via `withMomentOfInertia(length, mass)` and `withStartingPosition(angle)`.
 
 **Check it:** the project builds.
 {% endstep %}
 
 {% step %}
-#### Create an `ArmConfig`
+#### Create an [`ArmConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html)
 
-`ArmConfig` (`yams.core.mechanisms.config.ArmConfig`) describes the physical arm and its telemetry. Arm length is required for simulation.
+[`ArmConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html) ([`yams.core.mechanisms.config.ArmConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html)) describes the physical arm and its telemetry. Arm length is required for simulation.
 
 ```java
 ArmConfig armConfig = new ArmConfig()
@@ -31,15 +31,15 @@ ArmConfig armConfig = new ArmConfig()
 {% endstep %}
 
 {% step %}
-#### Construct the `Arm`
+#### Construct the [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html)
 
-Import `Arm` from `yams.commands2.mechanisms` (Commands v2) or `yams.commands3.mechanisms` (Commands v3). The constructor takes the config and the motor controller.
+Import [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) from `yams.commands2.mechanisms` (Commands v2) or `yams.commands3.mechanisms` (Commands v3). The constructor takes the config and the motor controller.
 
 ```java
 Arm arm = new Arm(armConfig, motor);
 ```
 
-**Check it:** run the simulation. The code starts without an `ArmConfigurationException`. If it throws, the message names the missing setting: arm length, hard limits, or a starting position inside the hard limits.
+**Check it:** run the simulation. The code starts without an [`ArmConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ArmConfigurationException.html). If it throws, the message names the missing setting: arm length, hard limits, or a starting position inside the hard limits.
 {% endstep %}
 
 {% step %}
@@ -235,7 +235,7 @@ In `Robot`:
 {% step %}
 #### Wire up triggers
 
-`Arm` exposes `near(angle, tolerance)`, `gte(angle)`, `lte(angle)`, `between(start, end)`, `max()`, and `min()` as `Trigger` factories. Bind them in your `RobotContainer` or use them to gate commands.
+[`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) exposes `near(angle, tolerance)`, `gte(angle)`, `lte(angle)`, `between(start, end)`, `max()`, and `min()` as `Trigger` factories. Bind them in your `RobotContainer` or use them to gate commands.
 
 ```java
 // In RobotContainer:

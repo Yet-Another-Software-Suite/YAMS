@@ -48,9 +48,9 @@ Afterwards, run **WPILib: Manage Vendor Libraries**, then **Install new librarie
 The Java API is split into two layers:
 
 * `yams.core.*`: mechanism and motor controller state, physics simulation, telemetry, configs, wrappers, gearing, math, and units. It has no dependency on a command framework.
-* `yams.commands2.*` or `yams.commands3.*`: the classes that create `Command` and `Trigger` objects. Import the mechanisms (`Arm`, `Elevator`, `Pivot`, `FlyWheel`, ...), `SmartMotorControllerConfig`, `SwerveDriveConfig`, `SwerveDrive`, and `SwerveInputStream` from here.
+* `yams.commands2.*` or `yams.commands3.*`: the classes that create `Command` and `Trigger` objects. Import the mechanisms ([`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html), [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html), [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html), [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html), ...), [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html), [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html), [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html), and [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html) from here.
 
-Everything else (`ArmConfig`, `SparkWrapper`, `MechanismGearing`, `TelemetryVerbosity`, ...) comes from `yams.core`. WPILib itself now lives under `org.wpilib.*`.
+Everything else ([`ArmConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html), [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/SparkWrapper.html), [`MechanismGearing`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html), [`TelemetryVerbosity`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/enums/TelemetryVerbosity.html), ...) comes from `yams.core`. WPILib itself now lives under `org.wpilib.*`.
 
 ## Example code
 

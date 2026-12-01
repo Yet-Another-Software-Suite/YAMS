@@ -13,7 +13,7 @@ The guides assume you have:
 
 ## The guides
 
-* [Configuring a motor controller](configuring-a-motor.md): the `SmartMotorControllerConfig` and the wrapper for your motor controller. Every mechanism starts here.
+* [Configuring a motor controller](configuring-a-motor.md): the [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) and the wrapper for your motor controller. Every mechanism starts here.
 * [Building an arm subsystem](building-an-arm.md), [an elevator](building-an-elevator.md) and [a flywheel](building-a-flywheel.md), in Java.
 * [Building positional mechanisms (C++)](building-mechanisms-cpp.md) and [a flywheel (C++)](building-a-flywheel-cpp.md).
 * [Setting up swerve drive](setting-up-swerve.md), and [in C++](setting-up-swerve-cpp.md).

@@ -13,7 +13,7 @@ The example is a shooter with a top wheel and a bottom wheel. Spinning the botto
 
 ## Do you need this page?
 
-YAMS mechanism classes (`Arm`, `Elevator`, `FlyWheel` and so on) drive one motor and its followers with one setpoint. Use them when you can:
+YAMS mechanism classes ([`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator), [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) and so on) drive one motor and its followers with one setpoint. Use them when you can:
 
 * **Motors on one shaft or gearbox** that always do the same thing: make the others [followers](../reference/editor/config/followers.md#withfollowers).
 * **Separate motors that must move together**, such as one on each side of an intake arm: make the others [loosely coupled followers](../reference/editor/config/followers.md#withlooselycoupledfollowers).
@@ -21,11 +21,11 @@ YAMS mechanism classes (`Arm`, `Elevator`, `FlyWheel` and so on) drive one motor
 
 <figure><img src="../.gitbook/assets/smc-followers.png" alt="Two panels. Tightly coupled, withFollowers: a leader and a follower are on one shaft or gearbox and the follower copies the leader&#x27;s output. The motors are mechanically locked, there is one closed loop and one config, the followers are the same vendor as the leader, and voltage and duty cycle reach every motor. Loosely coupled, withLooselyCoupledFollowers: two separate motors joined only by the mechanism get the same setpoint and each runs its own PID. They are not mechanically locked, each has its own closed loop and config, vendors can be mixed, and voltage and duty cycle are not forwarded, so the leader moves alone."><figcaption><p>Tightly coupled followers share a shaft. Loosely coupled followers are separate motors.</p></figcaption></figure>
 
-If none of those fit, control each `SmartMotorController` yourself, as below. The [Double FlyWheel tutorial](../tutorials/double-flywheel/) builds this same shooter step by step, with C++ as well; this page is the short version. You still get YAMS's telemetry, live tuning, current limiting, closed loop control and simulation for each motor. Without a mechanism class, your subsystem does three of its jobs: call `setupTelemetry()` on each motor once, `updateTelemetry()` every loop, and `simIterate()` every loop in simulation. You do not get the mechanism's drawing in the dashboard, or its ready-made commands and triggers.
+If none of those fit, control each [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) yourself, as below. The [Double FlyWheel tutorial](../tutorials/double-flywheel/) builds this same shooter step by step, with C++ as well; this page is the short version. You still get YAMS's telemetry, live tuning, current limiting, closed loop control and simulation for each motor. Without a mechanism class, your subsystem does three of its jobs: call [`setupTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) on each motor once, [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) every loop, and [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) every loop in simulation. You do not get the mechanism's drawing in the dashboard, or its ready-made commands and triggers.
 
 ## Why not two `FlyWheel`s in one subsystem?
 
-Every YAMS-generated command (such as `FlyWheel.run` or `Arm.setVoltage`) requires the subsystem you passed to `new SmartMotorControllerConfig(this)`. A subsystem runs one command at a time. So if `topWheel.run(...)` and `bottomWheel.run(...)` both require the same subsystem, scheduling the second **cancels the first**, and only one wheel spins.
+Every YAMS-generated command (such as [`FlyWheel.run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity) or [`Arm.setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)) requires the subsystem you passed to `new SmartMotorControllerConfig(this)`. A subsystem runs one command at a time. So if [`topWheel.run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity) and [`bottomWheel.run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity) both require the same subsystem, scheduling the second **cancels the first**, and only one wheel spins.
 
 The fix is one command that sets both motors, which is what this page writes.
 
@@ -270,7 +270,7 @@ controller.rightTrigger().whileTrue(robot.shooter.spin(RPM.of(2500), RPM.of(3500
 {% endtab %}
 {% endtabs %}
 
-Each motor's simulation runs on its own, from the moment of inertia in its config, so `simIterate()` works without a mechanism class.
+Each motor's simulation runs on its own, from the moment of inertia in its config, so [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) works without a mechanism class.
 
 ## Check it
 
@@ -281,7 +281,7 @@ Each motor's simulation runs on its own, from the moment of inertia in its confi
 ## If it did not work
 
 * **Only one wheel spins.** Two commands that require this subsystem are fighting, so the second cancels the first. Set both motors from one command, as `spin` does.
-* **The wheels do not start again after `stop`.** `stop` turned the closed loop off. Call `startClosedLoopController()` when a velocity command starts, as `spin` does.
+* **The wheels do not start again after `stop`.** `stop` turned the closed loop off. Call [`startClosedLoopController()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) when a velocity command starts, as `spin` does.
 * **The wheels settle well below their speeds.** `kV` is too low; see [How do I shoot with a shooter?](how-to-shoot-with-a-shooter.md)
 
 ## Next

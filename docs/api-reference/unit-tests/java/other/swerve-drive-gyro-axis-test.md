@@ -7,7 +7,7 @@ Checks `SwerveDriveConfig.withGyroHeadingAxis(GyroAxis)`, for a gyro mounted on 
 
 ## Setup
 
-* A Commands v2 `SwerveDriveConfig` with no modules, whose gyro returns an attitude each test sets.
+* A Commands v2 [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html) with no modules, whose gyro returns an attitude each test sets.
 
 ## Tests
 

@@ -16,11 +16,11 @@ Everything on this page is named by its NetworkTables key, which is what you see
 | Values you watch          | `NT:/Mechanisms/<Mechanism>/<Motor>/<key>`                                                                    |
 | The `Live Tuning` command | `NT:/Tuning/<Subsystem>/Live Tuning` (Commands v2) or `NT:/Tuning/<Mechanism name>/Live Tuning` (Commands v3) |
 
-`<Mechanism>` and `<Motor>` are the names given to `withTelemetry(...)` on the mechanism config and on the `SmartMotorControllerConfig`. A motor controller used without a mechanism class has no `<Mechanism>` level.
+`<Mechanism>` and `<Motor>` are the names given to [`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) on the mechanism config and on the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). A motor controller used without a mechanism class has no `<Mechanism>` level.
 
-The `Live Tuning` command is named differently. In Commands v2 it uses the subsystem's `getName()`, which is the class name unless you change it. In Commands v3 it uses the Commands v3 `Mechanism`'s `getName()`.
+The `Live Tuning` command is named differently. In Commands v2 it uses the subsystem's [`getName()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry), which is the class name unless you change it. In Commands v3 it uses the Commands v3 `Mechanism`'s [`getName()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry).
 
-For example, the `ArmSubsystem` from the [Arm tutorial](../tutorials/arm/), whose mechanism is named `Arm` and whose motor is named `ArmMotor`:
+For example, the `ArmSubsystem` from the [Arm tutorial](../tutorials/arm/), whose mechanism is named [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) and whose motor is named `ArmMotor`:
 
 * You start the command at `NT:/Tuning/ArmSubsystem/Live Tuning`.
 * You type kP into `NT:/Tuning/Arm/ArmMotor/closedloop/feedback/kP`.
@@ -108,7 +108,7 @@ An [LQR](../understanding/lqr-controllers.md) (linear quadratic regulator) is a 
 | `closedloop/lqr/encoder/velocity` | RPM      |         |          | `mechanism/velocity`                                   | How noisy the encoder's velocity is.                                                                 |
 | `closedloop/lqr/maxVoltage`       | Volts    | Volts   | Volts    | `motor/outputVoltage`                                  | The most voltage the LQR outputs.                                                                    |
 
-* **Units:** the same as the tunable setpoints, so an arm's tolerance of `5` is 5 degrees. The fields start at the values in your `LQRConfig`.
+* **Units:** the same as the tunable setpoints, so an arm's tolerance of `5` is 5 degrees. The fields start at the values in your [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config).
 * **Retuning:** a change rebuilds the LQR from every field. The new LQR starts from the old one's state estimate, so the output doesn't jump, and it keeps holding the setpoint.
 * **Bad values:** every value must be above 0. One the LQR can't use leaves it as it was, with a warning on the Driver Station naming the motor.
 * **The feedforward is still tuned as usual.** The LQR only replaces kP, kI and kD. kS, kV, kG and kA are added on top of its output.
@@ -137,7 +137,7 @@ All of these keys start with `closedloop/motionprofile/`.
 | `maxVelocity`           | RPM (or m/s)                         | `mechanism/velocity` while cruising         | The plateau speed. Raise to move faster; lower if the motor stalls while cruising.                                                                                                                                              |
 | `maxAcceleration`       | RPM/s (or m/s²)                      | `current/stator`, `mechanism/velocity` ramp | How quickly speed builds. High acceleration means a current spike at the start.                                                                                                                                                 |
 | `maxJerk`               | RPM/s²                               | Shape of `mechanism/velocity`               | Smooths the ramp when sudden acceleration causes mechanical shock.                                                                                                                                                              |
-| `kV`, `kA`              | Same units as the feedforward kV, kA | `mechanism/velocity`                        | The system constants an [exponential profile](../understanding/exponential-profiles.md) plans with. An exponential profile plans each move from what the motor can actually do, instead of fixed speed and acceleration limits. |
+| `kV`, `kA`              | Same units as the feedforward kV, kA | `mechanism/velocity`                        | The system constants an [exponential profile](../understanding/exponential-profiles/README.md) plans with. An exponential profile plans each move from what the motor can actually do, instead of fixed speed and acceleration limits. |
 | `maxInput`              | Volts                                | `motor/outputVoltage`                       | The most voltage the exponential profile will ask for.                                                                                                                                                                          |
 {% endtab %}
 
@@ -166,7 +166,7 @@ See [Limits and protection](editor/config/limits-and-protection.md) for what eac
 {% tab title="Ramp rates and inversion" %}
 | You type (`NT:/Tuning`)         | Units              | Watch (`NT:/Mechanisms`)                        | Why                                                                          |
 | ------------------------------- | ------------------ | ----------------------------------------------- | ---------------------------------------------------------------------------- |
-| `ramprate/dutycycle/openloop`   | Seconds, 0 to 100% | `motor/outputVoltage` during open loop commands | Slows voltage changes in open loop. Reduces shock on `set(dutyCycle)`.       |
+| `ramprate/dutycycle/openloop`   | Seconds, 0 to 100% | `motor/outputVoltage` during open loop commands | Slows voltage changes in open loop. Reduces shock on [`set(dutyCycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories).       |
 | `ramprate/dutycycle/closedloop` | Seconds, 0 to 100% | `motor/outputVoltage` during closed loop moves  | The same for closed loop, when a setpoint step causes a big voltage jump.    |
 | `motor/inverted`                | Boolean            | `mechanism/velocity`                            | Flips the motor direction. Positive voltage should give a positive velocity. |
 | `encoder/inverted`              | Boolean            | `mechanism/position`                            | Flips the encoder direction.                                                 |
@@ -234,7 +234,7 @@ In YAMS, `ArmFeedforward` uses rotations for kV and kA, like the other feedforwa
 | `encoder/velocity`                                     | RPM      | Not used | Not used |
 | `relms`, `maxVoltage`                                  | Volts    | Volts    | Volts    |
 
-In code, `LQRConfig` keeps these in radians, rad/s, meters and m/s. YAMS converts them for the dashboard.
+In code, [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config) keeps these in radians, rad/s, meters and m/s. YAMS converts them for the dashboard.
 
 </details>
 

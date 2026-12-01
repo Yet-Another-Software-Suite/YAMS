@@ -7,7 +7,7 @@ Checks the Commands v2 `runTo(Supplier, tolerance)` command. It must follow the 
 
 ## Setup
 
-* A `Pivot` on a SPARK MAX with a NEO, 12:1 gearing, a closed loop of kP 20 and kD 0.5, starting at 0°, with soft limits of ±100°.
+* A [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) on a SPARK MAX with a NEO, 12:1 gearing, a closed loop of kP 20 and kD 0.5, starting at 0°, with soft limits of ±100°.
 * Each test uses a 3° tolerance and steps the pivot's simulation every loop.
 
 ## Tests

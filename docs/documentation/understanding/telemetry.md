@@ -19,11 +19,11 @@ While the code runs, YAMS publishes to NetworkTables, which dashboards such as A
 | `NT:/Tuning`     | Values you can edit                     | `NT:/Tuning/<Mechanism>/<Motor>/<key>`     |
 | `NT:/Tuning`     | The `Live Tuning` command               | `NT:/Tuning/<Subsystem>/Live Tuning`       |
 
-`<Mechanism>` and `<Motor>` are the telemetry names given to `withTelemetry(...)` on the mechanism config and on the `SmartMotorControllerConfig`. `<Subsystem>` is the subsystem's `getName()` in Commands v2 (its class name by default), or the Commands v3 `Mechanism`'s name. For the `ArmSubsystem` in the [Arm tutorial](../tutorials/arm/), that is `NT:/Mechanisms/Arm/ArmMotor/...`, `NT:/Tuning/Arm/ArmMotor/...` and `NT:/Tuning/ArmSubsystem/Live Tuning`. See [Live tuning](../how-to-tuning/live-tuning/) for how to use the tunable side.
+`<Mechanism>` and `<Motor>` are the telemetry names given to [`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) on the mechanism config and on the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). `<Subsystem>` is the subsystem's [`getName()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) in Commands v2 (its class name by default), or the Commands v3 `Mechanism`'s name. For the `ArmSubsystem` in the [Arm tutorial](../tutorials/arm/), that is `NT:/Mechanisms/Arm/ArmMotor/...`, `NT:/Tuning/Arm/ArmMotor/...` and `NT:/Tuning/ArmSubsystem/Live Tuning`. See [Live tuning](../how-to-tuning/live-tuning/) for how to use the tunable side.
 
 ## The Mechanism2d window
 
-Every mechanism draws itself in a `Mechanism2d`, at `NT:/Mechanisms/<Mechanism>/mechanism`. It is the window you open in the Sim GUI or AdvantageScope in the tutorials' "Simulate it" step. In simulation the mechanism publishes it again on every `simIterate()`, so the drawing moves with the mechanism. It is published on the real robot too, but everything it shows is also in the numeric values, so you don't need it there.
+Every mechanism draws itself in a `Mechanism2d`, at `NT:/Mechanisms/<Mechanism>/mechanism`. It is the window you open in the Sim GUI or AdvantageScope in the tutorials' "Simulate it" step. In simulation the mechanism publishes it again on every [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation), so the drawing moves with the mechanism. It is published on the real robot too, but everything it shows is also in the numeric values, so you don't need it there.
 
 <figure><img src="../.gitbook/assets/telemetry-mechanism2d.png" alt="The Sim GUI window /Mechanisms/Arm/mechanism for the Arm tutorial&#x27;s arm, at its starting angle of minus 5 degrees. The arm is an orange line from the center of the window to its right edge, with a thinner white setpoint line on top of it. An enlarged view of the pivot shows four short lines: green and pink above the arm for the upper hard and soft limits, and yellow and red below it for the lower soft and hard limits."><figcaption><p>The Arm tutorial's arm in the Sim GUI, with the pivot enlarged on the right.</p></figcaption></figure>
 
@@ -47,7 +47,7 @@ There are two ways to choose: pick a verbosity level, or pick the fields yoursel
 
 ### Verbosity levels
 
-`withTelemetry(name, TelemetryVerbosity)` is the quick way. Each level includes the one before it.
+[`withTelemetry(name, TelemetryVerbosity)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) is the quick way. Each level includes the one before it.
 
 <figure><img src="../.gitbook/assets/telemetry-verbosity.png" alt="Three nested boxes. The outer box is HIGH, which contains MID, which contains LOW. LOW publishes positions and velocities. MID is everything in LOW plus the output voltage and the stator and supply currents. HIGH is everything in MID plus everything tunable: gains, limits and ramp rates, the motor temperature, status booleans and the Live Tuning command"><figcaption><p>HIGH includes MID, and MID includes LOW.</p></figcaption></figure>
 
@@ -59,7 +59,7 @@ There are two ways to choose: pick a verbosity level, or pick the fields yoursel
 
 ### Choosing fields yourself
 
-Build a `SmartMotorControllerTelemetryConfig` and enable only what you want:
+Build a [`SmartMotorControllerTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config) and enable only what you want:
 
 A fragment from an arm subsystem:
 
@@ -79,7 +79,7 @@ SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
       .withTelemetry("ArmMotor", motorTelemetryConfig);
 ```
 
-`withCustom(...)` covers everything else. Use it for a field with no `with*()` method of its own, or to switch several fields in one call. It takes a `BooleanTelemetryField` or `DoubleTelemetryField`, or an array of either, and a boolean:
+[`withCustom(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config#builder-methods-custom-escape-hatch) covers everything else. Use it for a field with no `with*()` method of its own, or to switch several fields in one call. It takes a `BooleanTelemetryField` or `DoubleTelemetryField`, or an array of either, and a boolean:
 
 ```java
 SmartMotorControllerTelemetryConfig motorTelemetryConfig = new SmartMotorControllerTelemetryConfig()
@@ -93,7 +93,7 @@ SmartMotorControllerTelemetryConfig motorTelemetryConfig = new SmartMotorControl
 
 In C++ the methods are `WithCustom(field, enabled)` and `WithCustom(std::vector, enabled)`. The Java classes are in `yams.core.telemetry`, and `TelemetryVerbosity` is in `yams.core.telemetry.enums`.
 
-The [`SmartMotorControllerTelemetryConfig` javadoc](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html) lists every method.
+The [`SmartMotorControllerTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config) lists every method.
 
 ## Recording a match to a DataLog
 
@@ -103,10 +103,10 @@ NetworkTables only shows what is happening now. To look back at a match afterwar
 
 | Destination         | On by default? | Turn it on or off with                | Use it for                   |
 | ------------------- | -------------- | ------------------------------------- | ---------------------------- |
-| NetworkTables (NT4) | Yes            | `withoutNetworkTables()` turns it off | Watching and tuning live     |
-| DataLog file        | No             | `withDataLogName(name)` turns it on   | Reviewing a match afterwards |
+| NetworkTables (NT4) | Yes            | [`withoutNetworkTables()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config#builder-methods-output-channels) turns it off | Watching and tuning live     |
+| DataLog file        | No             | [`withDataLogName(name)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config#builder-methods-output-channels) turns it on   | Reviewing a match afterwards |
 
-Both are set on `SmartMotorControllerTelemetryConfig`. `MechanismTelemetry` does the work: every mechanism, and every `SwerveModule`, owns one, and it sends the same values to both destinations.
+Both are set on [`SmartMotorControllerTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config). `MechanismTelemetry` does the work: every mechanism, and every [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module), owns one, and it sends the same values to both destinations.
 
 To record the arm from the [Arm tutorial](../tutorials/arm/), give its motor a telemetry config with a DataLog name, in place of the `TelemetryVerbosity` it was given:
 
@@ -123,7 +123,7 @@ SmartMotorControllerConfig smcConfig = new SmartMotorControllerConfig(this)
     .withTelemetry("ArmMotor", armMotorTelemetry);
 ```
 
-`SmartMotorControllerTelemetryConfig` is in `yams.core.telemetry`.
+[`SmartMotorControllerTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config) is in `yams.core.telemetry`.
 {% endtab %}
 
 {% tab title="C++" %}
@@ -151,75 +151,12 @@ Set a DataLog name for competition matches. It is one line, and it means you can
 A DataLog uses storage on the SystemCore, and logging everything fills it quickly. Log only what you need. See the [WPILib DataLog docs](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html#custom-data-logging-using-datalog).
 {% endhint %}
 
-* [DataLog Best Practices](datalog-best-practices.md): choosing what to log, and how it works for `SwerveDrive`.
+* [DataLog Best Practices](datalog-best-practices.md): choosing what to log, and how it works for [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive).
 * [How do I view my DataLog in AdvantageScope?](../how-to-simulation-and-logging/how-do-i-view-my-datalog-in-advantagescope.md): a step by step walkthrough.
 
 ## Swerve drive telemetry
 
-A swerve drive publishes poses, chassis velocities and module states. Those are not single numbers, so they are published as NT4 structs that AdvantageScope understands directly.
-
-<figure><img src="../.gitbook/assets/telemetry-swerve-tree.png" alt="The NetworkTables tree for a swerve drive named swerve: its .type, then pose, rotation (the robot&#x27;s rotation from odometry, used for the module states, as a Rotation2d), gyro (the gyro&#x27;s Rotation2d), maxModuleVelocity, chassis/current, chassis/desired, states/current and states/desired at LOW verbosity, chassis/field at MID, and a modules table with one entry per module holding its absolute encoder, its state and its drive and azimuth motors"><figcaption><p>What a swerve drive publishes, and at which verbosity.</p></figcaption></figure>
-
-### Setting it up
-
-`SwerveDrive` and `SwerveModule` have their own telemetry configs. They work the same way as a motor's: every field is off until a verbosity level or a `with*()` method turns it on.
-
-| Config                        | Passed to                                        | Notable fields                                                                                                                        |
-| ----------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `SwerveDriveTelemetryConfig`  | `SwerveDriveConfig.withTelemetry(name, config)`  | `withPose()`, `withRotation()`, `withGyro()`, `withCurrentModuleStates()`, `withDesiredModuleStates()`, `withMaximumModuleVelocity()` |
-| `SwerveModuleTelemetryConfig` | `SwerveModuleConfig.withTelemetry(name, config)` | `withAbsoluteEncoder()`, `withState()`                                                                                                |
-
-```java
-SwerveDriveTelemetryConfig driveTelemetryConfig = new SwerveDriveTelemetryConfig()
-    .withTelemetryVerbosity(TelemetryVerbosity.HIGH)
-    .withPose()
-    .withRotation() // the odometry rotation used for the module states, as a Rotation2d
-    .withGyro()     // the gyro's Rotation2d
-    .withMaximumModuleVelocity()
-    .withCurrentRobotRelativeChassisSpeeds()
-    .withFieldRelativeChassisSpeeds()
-    .withDesiredRobotRelativeChassisSpeeds()
-    .withDesiredModuleStates()
-    .withCurrentModuleStates()
-    .withDataLogName("swerve");
-
-SwerveDriveConfig driveConfig = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight)
-    .withGyro(gyro::getRotation3d)
-    .withTelemetry("swerve", driveTelemetryConfig);
-```
-
-`new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH)` is shorthand for `new SwerveDriveTelemetryConfig().withTelemetryVerbosity(TelemetryVerbosity.HIGH)`. `SwerveModuleTelemetryConfig` has the same shorthand.
-
-### Things that differ from a motor
-
-* **The name is required.** `SwerveDriveConfig.withTelemetry(...)` always takes the name first: `withTelemetry(name, TelemetryVerbosity)` or `withTelemetry(name, SwerveDriveTelemetryConfig)`. There is no `withTelemetryName(...)`.
-* **DataLog is set on the telemetry config.** `SwerveDriveConfig` and `SwerveModuleConfig` have no `withDataLogName(...)`. Use `SwerveDriveTelemetryConfig.withDataLogName(...)` and `SwerveModuleTelemetryConfig.withDataLogName(...)`.
-* **A module's state is `HIGH` only.** At `LOW` and `MID` a module publishes only its absolute encoder angle.
-* **The motors are configured separately.** Neither swerve config reaches the drive and azimuth motors inside a module. Give each motor's `SmartMotorControllerConfig` its own `.withTelemetry(name, SmartMotorControllerTelemetryConfig)`, as for any other motor. See [DataLog Best Practices](datalog-best-practices.md).
-* **`withCustom(...)` works here too.** It takes a `DoubleTelemetryField`, `StructTelemetryField`, `StructArrayTelemetryField` or `BooleanTelemetryField`, or an array of one, and a boolean.
-
-{% hint style="info" %}
-WPILib 2027 renamed `ChassisSpeeds` to `ChassisVelocities` and `SwerveModuleState` to `SwerveModuleVelocity`. The YAMS method and telemetry field names (`withDesiredModuleStates()`, `setSwerveModuleStates(...)`, `withFieldRelativeChassisSpeeds()`) kept their old spelling.
-{% endhint %}
-
-<details>
-
-<summary>How struct telemetry works: StructTelemetry and StructArrayTelemetry</summary>
-
-`SmartMotorControllerTelemetry` publishes plain numbers and booleans with `DoubleTelemetry` and `BooleanTelemetry`. Swerve telemetry is built on two generic counterparts:
-
-| Class                     | Publishes                 | Used for                                                  |
-| ------------------------- | ------------------------- | --------------------------------------------------------- |
-| `StructTelemetry<T>`      | One struct value          | `Pose2d`, `ChassisVelocities`, one `SwerveModuleVelocity` |
-| `StructArrayTelemetry<T>` | An array of struct values | The four module `SwerveModuleVelocity[]` fields           |
-
-Both behave like `DoubleTelemetry`: they can be enabled per field, sent to NetworkTables and to a DataLog, and, for fields marked tunable, read back a value edited on the dashboard. You do not normally construct them yourself. The swerve telemetry configs create and manage them.
-
-</details>
-
-### Live tuning
-
-At `HIGH` verbosity `SwerveDriveTelemetryConfig` also publishes tunable keys for auto-align and for the drive and azimuth motors under `NT:/Tuning/<name>/`. See [Tune a swerve drive](../how-to-tuning/live-tuning/swerve-drive.md) for the keys and how to use them.
+A swerve drive publishes its pose, chassis velocities and module states as NT4 structs, and has its own telemetry configs for the drive and its modules. [Telemetry and tuning](swerve-drive/telemetry-and-tuning.md), under Swerve Drive, covers what it publishes at each verbosity, how to set it up, and how it differs from a motor's telemetry.
 
 ## Units
 

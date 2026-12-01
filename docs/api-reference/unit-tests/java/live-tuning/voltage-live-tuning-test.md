@@ -7,7 +7,7 @@ Checks the tuning voltage of a motor controller's "Live Tuning" command, whether
 
 ## Setup
 
-* A leader and a loosely coupled follower each drive their own simulated `Pivot` (60:1 gearing, kP = 40, `HIGH` telemetry), starting at 0 degrees.
+* A leader and a loosely coupled follower each drive their own simulated [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) (60:1 gearing, kP = 40, `HIGH` telemetry), starting at 0 degrees.
 * Runs over five pairs: SPARK Flex leading a SPARK MAX, TalonFX leading a SPARK MAX, SPARK MAX with an exponential profile leading a Nova, SPARK Flex leading an A301, and A301 leading a SPARK MAX.
 * Each test first holds both pivots at 0 degrees, then schedules the leader's "Live Tuning" command and uses its `Tuning` table entries.
 

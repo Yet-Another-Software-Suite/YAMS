@@ -1,6 +1,6 @@
 # Building an elevator subsystem
 
-**Goal:** Create an `Elevator` subsystem with height-based position control and physics simulation.
+**Goal:** Create an [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html) subsystem with height-based position control and physics simulation.
 
 The gains in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains. The setup matches [Building an arm subsystem](building-an-arm.md) apart from the linear units, the drum and the carriage, so this guide spends its words on those.
 
@@ -43,9 +43,9 @@ SmartMotorController motor = new TalonFXWrapper(
 {% endstep %}
 
 {% step %}
-#### Create an `ElevatorConfig`
+#### Create an [`ElevatorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ElevatorConfig.html)
 
-Carriage weight is required for simulation to model gravity correctly. Drum radius and cascade stage count are configured on `SmartMotorControllerConfig`, as in [Configure the motor for linear travel](building-an-elevator.md#configure-the-motor-for-linear-travel).
+Carriage weight is required for simulation to model gravity correctly. Drum radius and cascade stage count are configured on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html), as in [Configure the motor for linear travel](building-an-elevator.md#configure-the-motor-for-linear-travel).
 
 ```java
 ElevatorConfig elevatorConfig = new ElevatorConfig()
@@ -55,16 +55,16 @@ ElevatorConfig elevatorConfig = new ElevatorConfig()
 ```
 
 {% hint style="info" %}
-Carriage weight, hard limits, and a starting position (`SmartMotorControllerConfig.withStartingPosition(Distance)`) are required for simulation. Without them, the `Elevator` constructor throws when running in simulation: an `ElevatorConfigurationException` for the carriage weight or hard limits, and a `SmartMotorControllerConfigurationException` for the starting position. Drum circumference and cascade stages belong on `SmartMotorControllerConfig` via `.withMechanismCircumference()` and `.withCascadingElevatorStages()`.
+Carriage weight, hard limits, and a starting position (`SmartMotorControllerConfig.withStartingPosition(Distance)`) are required for simulation. Without them, the [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html) constructor throws when running in simulation: an [`ElevatorConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ElevatorConfigurationException.html) for the carriage weight or hard limits, and a [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html) for the starting position. Drum circumference and cascade stages belong on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) via `.withMechanismCircumference()` and `.withCascadingElevatorStages()`.
 {% endhint %}
 
 **Check it:** the project builds.
 {% endstep %}
 
 {% step %}
-#### Construct the `Elevator`
+#### Construct the [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html)
 
-Import `Elevator` from `yams.commands2.mechanisms` (Commands v2) or `yams.commands3.mechanisms` (Commands v3).
+Import [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html) from `yams.commands2.mechanisms` (Commands v2) or `yams.commands3.mechanisms` (Commands v3).
 
 ```java
 Elevator elevator = new Elevator(elevatorConfig, motor);
@@ -264,7 +264,7 @@ In `Robot`, set the default command with `elevator.setDefaultCommand(elevator.st
 {% step %}
 #### Wire up triggers
 
-`Elevator` exposes `gte(height)`, `lte(height)`, `between(start, end)`, `near(height, tolerance)`, `max()`, and `min()` triggers. Use them to gate game piece actions.
+[`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html) exposes `gte(height)`, `lte(height)`, `between(start, end)`, `near(height, tolerance)`, `max()`, and `min()` triggers. Use them to gate game piece actions.
 
 ```java
 Trigger atBottom = elevatorSubsystem.lte(Meters.of(0.05));

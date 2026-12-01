@@ -3,7 +3,7 @@
 **Group:** [shooter](./)\
 **Source:** `vendordep/src/test/java/yams/mechs/ShooterTest.java`
 
-Checks that a `FlyWheel` shooter and its motor controller respond to duty cycle and velocity commands in simulation, on every motor controller YAMS supports. It catches a motor controller or velocity loop setup that leaves a flywheel still.
+Checks that a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) shooter and its motor controller respond to duty cycle and velocity commands in simulation, on every motor controller YAMS supports. It catches a motor controller or velocity loop setup that leaves a flywheel still.
 
 ## Setup
 

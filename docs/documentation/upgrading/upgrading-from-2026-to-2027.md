@@ -59,7 +59,7 @@ YAMS's Java API is now split into three package trees:
 * **`yams.commands2`**: the classes that bind to WPILib Commands v2 (`Subsystem`, `Command`, `Trigger`). Shipped in the Commands v2 vendordep.
 * **`yams.commands3`**: the same classes bound to WPILib Commands v3 (`Mechanism`, `Command`, `Trigger` from `org.wpilib.command3`). Shipped in the Commands v3 vendordep.
 
-Robot code imports the mechanisms, `SmartMotorControllerConfig`, `SwerveDriveConfig`, `SwerveDrive` and `SwerveInputStream` from `yams.commands2` (or `yams.commands3`). Everything else comes from `yams.core`. Do not construct the `yams.core` versions of the command-bound classes directly.
+Robot code imports the mechanisms, [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config), [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config), [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) and [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) from `yams.commands2` (or `yams.commands3`). Everything else comes from `yams.core`. Do not construct the `yams.core` versions of the command-bound classes directly.
 
 | Old package (2026)                                                                                                | New package for robot code                                                                   |
 | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
@@ -73,7 +73,7 @@ Robot code imports the mechanisms, `SmartMotorControllerConfig`, `SwerveDriveCon
 | `yams.mechanisms.swerve.utility.SwerveInputStream`                                                                | `yams.commands2.swerve.SwerveInputStream`                                                    |
 | `yams.motorcontrollers.SmartMotorControllerConfig`                                                                | `yams.commands2.config.SmartMotorControllerConfig`                                           |
 | `yams.mechanisms.config.SwerveDriveConfig`                                                                        | `yams.commands2.config.SwerveDriveConfig`                                                    |
-| `yams.mechanisms.config.ArmConfig`, `ElevatorConfig`, `PivotConfig`, `FlyWheelConfig`, `SwerveModuleConfig`, etc. | unchanged, now under `yams.core.mechanisms.config`                                           |
+| `yams.mechanisms.config.ArmConfig`, [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config), [`PivotConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/pivot-config), [`FlyWheelConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config), [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config), etc. | unchanged, now under `yams.core.mechanisms.config`                                           |
 | `yams.mechanisms.swerve.SwerveModule`, `yams.mechanisms.SmartMechanism`                                           | `yams.core.mechanisms.swerve.SwerveModule`, `yams.core.mechanisms.SmartMechanism`            |
 | `yams.motorcontrollers.SmartMotorController`                                                                      | `yams.core.motorcontrollers.SmartMotorController`                                            |
 | `yams.motorcontrollers.local.SparkWrapper`, `yams.motorcontrollers.remote.TalonFX*Wrapper`                        | unchanged, now under `yams.core.motorcontrollers.*`                                          |
@@ -113,7 +113,7 @@ Method names, constructor argument order and config builder methods are the same
 
 ### Mechanism constructors now take the `SmartMotorController` directly
 
-Every positional/velocity mechanism (`Arm`, `Elevator`, `Pivot`, `FlyWheel`, ...) used to take a single-argument constructor, with the `SmartMotorController` attached to the config via `.withSmartMotorController(...)`. That setter is gone. Pass the `SmartMotorController` as a second constructor argument instead.
+Every positional/velocity mechanism ([`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot), [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel), ...) used to take a single-argument constructor, with the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) attached to the config via `.withSmartMotorController(...)`. That setter is gone. Pass the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) as a second constructor argument instead.
 
 ```java
 // Before (2026)
@@ -132,11 +132,11 @@ FlyWheelConfig config = new FlyWheelConfig()
 FlyWheel flywheel = new FlyWheel(config, smc);
 ```
 
-This applies identically to `Arm`, `Elevator`, and `Pivot`: swap `new Mechanism(config.withSmartMotorController(smc))` for `new Mechanism(config, smc)` everywhere.
+This applies identically to [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator), and [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot): swap `new Mechanism(config.withSmartMotorController(smc))` for `new Mechanism(config, smc)` everywhere.
 
 ### Moment of inertia moved to `SmartMotorControllerConfig`
 
-`withMass(Mass)` was removed from `ArmConfig`, `ElevatorConfig`, and `FlyWheelConfig`. Configure the simulated moment of inertia on the `SmartMotorControllerConfig` instead, either from a length + mass estimate (the same `SingleJointedArmSim.estimateMOI(...)` calculation used previously) or a known MOI value straight from CAD.
+`withMass(Mass)` was removed from [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config), [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config), and [`FlyWheelConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config). Configure the simulated moment of inertia on the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) instead, either from a length + mass estimate (the same `SingleJointedArmSim.estimateMOI(...)` calculation used previously) or a known MOI value straight from CAD.
 
 ```java
 // Before (2026)
@@ -155,11 +155,11 @@ FlyWheelConfig config = new FlyWheelConfig()
     .withDiameter(Inches.of(4));
 ```
 
-For an `Arm`, use the arm's length in place of diameter: `.withMomentOfInertia(Inches.of(30), Pounds.of(8))`. If you already know the MOI (e.g. from CAD), skip the estimate entirely with `.withMomentOfInertia(MomentOfInertia)`.
+For an [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), use the arm's length in place of diameter: `.withMomentOfInertia(Inches.of(30), Pounds.of(8))`. If you already know the MOI (e.g. from CAD), skip the estimate entirely with `.withMomentOfInertia(MomentOfInertia)`.
 
 ### Starting position moved to `SmartMotorControllerConfig`
 
-`withStartingPosition(Angle)` (and the `Distance` overload on `ElevatorConfig`) was removed from the mechanism configs. Set it on `SmartMotorControllerConfig` instead:
+[`withStartingPosition(Angle)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) (and the `Distance` overload on [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config)) was removed from the mechanism configs. Set it on [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) instead:
 
 ```java
 // Before (2026)
@@ -180,7 +180,7 @@ ArmConfig config = new ArmConfig()
 
 ### `isNear(...)` Trigger factory renamed to `near(...)`
 
-In Java, the Trigger factory `isNear(...)` was renamed to `near(...)`, matching the other Trigger factories (`gte()`, `lte()`, `between()`, `max()`, `min()`). The boolean check with the same arguments (for use outside a `Command`/`Trigger`, for example in a sensor supplier) is still called `isNear(...)`.
+In Java, the Trigger factory [`isNear(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) was renamed to [`near(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#triggers), matching the other Trigger factories ([`gte()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#triggers), [`lte()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#triggers), [`between()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#triggers), [`max()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#triggers), [`min()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#triggers)). The boolean check with the same arguments (for use outside a `Command`/`Trigger`, for example in a sensor supplier) is still called [`isNear(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries).
 
 ```java
 // Before (2026)
@@ -197,7 +197,7 @@ The C++ API still names the Trigger factory `IsNear(...)`.
 
 ### Live tuning registration
 
-The "Live Tuning" command is registered automatically against the config's `Subsystem` (or Commands v3 `Mechanism`) when the motor controller sets up its telemetry with `TelemetryVerbosity.HIGH`, which YAMS mechanisms do for you. If you set up telemetry yourself with `setupTelemetry(NetworkTable, NetworkTable)`, call `setupLiveTuning()` on the config afterwards. Before the telemetry is set up the call does nothing:
+The "Live Tuning" command is registered automatically against the config's `Subsystem` (or Commands v3 `Mechanism`) when the motor controller sets up its telemetry with `TelemetryVerbosity.HIGH`, which YAMS mechanisms do for you. If you set up telemetry yourself with [`setupTelemetry(NetworkTable, NetworkTable)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry), call [`setupLiveTuning()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) on the config afterwards. Before the telemetry is set up the call does nothing:
 
 ```java
 SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
@@ -214,7 +214,7 @@ See [Live tuning](../how-to-tuning/live-tuning/) for how to use it.
 
 ### `withIdleMode` renamed to `withZeroPower`
 
-`SmartMotorControllerConfig.withIdleMode(MotorMode)` is now `withZeroPower(MotorMode)` (`WithZeroPower` in C++). `MotorMode` itself moved to `yams.core.motorcontrollers.enums.MotorMode`.
+[`SmartMotorControllerConfig.withIdleMode(MotorMode)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) is now [`withZeroPower(MotorMode)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) (`WithZeroPower` in C++). `MotorMode` itself moved to `yams.core.motorcontrollers.enums.MotorMode`.
 
 ```java
 // Before (2026)
@@ -226,7 +226,7 @@ See [Live tuning](../how-to-tuning/live-tuning/) for how to use it.
 
 ### External encoder zero offset getter renamed
 
-The setter `withExternalEncoderZeroOffset(...)` is unchanged. Its getter `SmartMotorControllerConfig.getZeroOffset()` was renamed to `getExternalEncoderZeroOffset()` (`GetExternalEncoderZeroOffset()` in C++). The TalonFX wrapper no longer applies this offset to the rotor (internal) encoder; it only applies to the external encoder.
+The setter [`withExternalEncoderZeroOffset(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) is unchanged. Its getter [`SmartMotorControllerConfig.getZeroOffset()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) was renamed to `getExternalEncoderZeroOffset()` (`GetExternalEncoderZeroOffset()` in C++). The TalonFX wrapper no longer applies this offset to the rotor (internal) encoder; it only applies to the external encoder.
 
 ### Encoder getters on `SmartMotorController`
 
@@ -239,7 +239,7 @@ The external encoder getters were renamed, and new getters read only the motor's
 | (new)                          | `getRelativeMechanismPosition()`        | `GetRelativeMechanismPosition()`        |
 | (new)                          | `getRelativeMechanismVelocity()`        | `GetRelativeMechanismVelocity()`        |
 
-`getMechanismPosition()` and `getMechanismVelocity()` are unchanged: they read the external encoder when `withUseExternalFeedbackEncoder(true)` is set, otherwise the relative encoder. The external encoder getters return an empty `Optional` when no external encoder is attached.
+`getMechanismPosition()` and `getMechanismVelocity()` are unchanged: they read the external encoder when [`withUseExternalFeedbackEncoder(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-external-encoder) is set, otherwise the relative encoder. The external encoder getters return an empty `Optional` when no external encoder is attached.
 
 ### External encoder discontinuity point replaced by wrapping
 
@@ -253,7 +253,7 @@ The external encoder getters were renamed, and new getters read only the motor's
 .withWrapping(Rotations.of(-0.5), Rotations.of(0.5))
 ```
 
-`getContinuousWrapping()` and `getContinuousWrappingMin()` are now `getWrappingMax()` and `getWrappingMin()`, with `isWrappingContinuous()` (`GetWrappingMax`, `GetWrappingMin`, `IsWrappingContinuous` in C++). Continuous wrapping and soft limits cannot be used together, but `withWrapping` and soft limits can.
+`getContinuousWrapping()` and `getContinuousWrappingMin()` are now `getWrappingMax()` and `getWrappingMin()`, with `isWrappingContinuous()` (`GetWrappingMax`, `GetWrappingMin`, `IsWrappingContinuous` in C++). Continuous wrapping and soft limits cannot be used together, but [`withWrapping`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) and soft limits can.
 
 ### Thrifty Nova closed loop
 
@@ -261,11 +261,11 @@ A PID, and a trapezoidal position profile with its feedforward, now run on the N
 
 ### FIRST A301 (new)
 
-`A301Wrapper` (`yams.core.motorcontrollers.local`, C++ `yams/motorcontrollers/local/A301Wrapper.hpp`) drives the FIRST A301 smart motor through REVLib 2027's `com.revrobotics.spark.A301`. It takes no `DCMotor`: `new A301Wrapper(new A301(CANPorts.fromBusId(1), 20), config)`. Its closed loop always runs on the SystemCore, `withGearing` includes the A301's own gearbox, and it has no current limits, ramp rates, voltage compensation, vendor config or hardware followers. The [feature matrix](../reference/editor/feature-matrix.md#first-a301-a301wrapper) lists everything it supports.
+[`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) (`yams.core.motorcontrollers.local`, C++ `yams/motorcontrollers/local/A301Wrapper.hpp`) drives the FIRST A301 smart motor through REVLib 2027's `com.revrobotics.spark.A301`. It takes no `DCMotor`: `new A301Wrapper(new A301(CANPorts.fromBusId(1), 20), config)`. Its closed loop always runs on the SystemCore, [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) includes the A301's own gearbox, and it has no current limits, ramp rates, voltage compensation, vendor config or hardware followers. The [feature matrix](../reference/editor/feature-matrix.md#first-a301-a301wrapper) lists everything it supports.
 
 ### EasyCRT
 
-`EasyCRTConfig` is gone. `EasyCRT` now takes the three tooth counts and the two readings, and works out its own tolerance:
+`EasyCRTConfig` is gone. [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) now takes the three tooth counts and the two readings, and works out its own tolerance:
 
 ```java
 // Before (2026)
@@ -281,38 +281,38 @@ Optional<Angle> angle = new EasyCRT(100, 19, 21).solve(encoderA.get(), encoderB.
 ```
 
 * Offsets and inversion are no longer EasyCRT settings. Set them on the encoders, or adjust the readings before passing them in. The old offsets were added to the raw reading.
-* `solve(a, b)` assumes travel centered on zero. Use `solve(a, b, min, max)` otherwise.
+* [`solve(a, b)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) assumes travel centered on zero. Use [`solve(a, b, min, max)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) otherwise.
 * The solved angle is the angle of the gear both pinions mesh with. If the mechanism is geared to that gear (the old `commonRatio`), divide the result by the ratio.
-* The status, error and iteration getters and the gear recommender are removed. The [EasyCRT](../understanding/easycrt.md) page shows how to choose gears and check your margin yourself.
+* The status, error and iteration getters and the gear recommender are removed. The [EasyCRT](../understanding/easycrt/README.md) page shows how to choose gears and check your margin yourself.
 * C++ changed the same way: `EasyCRT{100, 19, 21}.Solve(a, b)`.
 
 ### Swerve drive (Java)
 
-* `SwerveDriveConfig.withGyro(...)` now takes a `Supplier<Rotation3d>` (the robot's attitude) instead of a `Supplier<Angle>`. Pass the gyro's full rotation, for example `.withGyro(pigeon::getRotation3d)`.
-* `getGyroAngle()` was removed from `SwerveDriveConfig` and `SwerveDrive`. Use `getGyroRotation3d()` and take the heading from it, for example `drive.getGyroRotation3d().toRotation2d()`. The heading wraps at +/-180 degrees.
+* [`SwerveDriveConfig.withGyro(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) now takes a `Supplier<Rotation3d>` (the robot's attitude) instead of a `Supplier<Angle>`. Pass the gyro's full rotation, for example `.withGyro(pigeon::getRotation3d)`.
+* `getGyroAngle()` was removed from [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) and [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive). Use [`getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) and take the heading from it, for example [`drive.getGyroRotation3d().toRotation2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro). The heading wraps at +/-180 degrees.
 * If the gyro is mounted so the robot turning shows up as its roll or pitch, set `.withGyroHeadingAxis(GyroAxis.ROLL)` or `.withGyroHeadingAxis(GyroAxis.PITCH)` (`yams.core.mechanisms.config.enums.GyroAxis`, default `YAW`).
-* Swerve APIs use WPILib 2027's `ChassisVelocities` and `SwerveModuleVelocity` instead of `ChassisSpeeds` and `SwerveModuleState`, for example `drive.setRobotRelativeChassisSpeeds(ChassisVelocities)`.
-* `lockPose()` now turns every module toward the robot center (the X pattern) and holds it there.
-* `SwerveInputStream` can publish telemetry and live tuning values with `.withTelemetry(name, verbosity)`. See [Swerve Input Stream](../reference/swerve-input-stream/).
+* Swerve APIs use WPILib 2027's `ChassisVelocities` and `SwerveModuleVelocity` instead of `ChassisSpeeds` and `SwerveModuleState`, for example [`drive.setRobotRelativeChassisSpeeds(ChassisVelocities)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving).
+* [`lockPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) now turns every module toward the robot center (the X pattern) and holds it there.
+* [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) can publish telemetry and live tuning values with `.withTelemetry(name, verbosity)`. See [Swerve Input Stream](../reference/swerve-input-stream/).
 
-The C++ swerve API still uses `GetGyroAngle()` and has no `GyroAxis` yet.
+The C++ swerve API still uses `GetGyroAngle()` and has no [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis) yet.
 
 ## Quick checklist
 
 * [ ] Install WPILib 2027 (`2027_alpha7`) and the 2027 builds of your vendor libraries (Phoenix 6, REVLib, ThriftyLib).
 * [ ] Replace every `edu.wpi.first.*` import with its `org.wpilib.*` equivalent, and `ChassisSpeeds`/`SwerveModuleState` with `ChassisVelocities`/`SwerveModuleVelocity`.
 * [ ] Remove the 2026 `yams.json` vendordep and install exactly one of `https://cdn.yassrobotics.com/yams_commands2.json` or `https://cdn.yassrobotics.com/yams_commands3.json`.
-* [ ] Update YAMS imports: mechanisms, `SmartMotorControllerConfig`, `SwerveDriveConfig`, `SwerveDrive` and `SwerveInputStream` from `yams.commands2` (or `yams.commands3`), everything else from `yams.core`.
+* [ ] Update YAMS imports: mechanisms, [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config), [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config), [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) and [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) from `yams.commands2` (or `yams.commands3`), everything else from `yams.core`.
 * [ ] Import `ControlMode`/`MotorMode` from `yams.core.motorcontrollers.enums` and `TelemetryVerbosity` from `yams.core.telemetry.enums`.
-* [ ] Replace `config.withSmartMotorController(smc)` + `new Mechanism(config)` with `new Mechanism(config, smc)`.
-* [ ] Move every `.withMass(Mass)` call from a mechanism config to `.withMomentOfInertia(Distance, Mass)` (or `.withMomentOfInertia(MomentOfInertia)`) on that mechanism's `SmartMotorControllerConfig`.
-* [ ] Move every `.withStartingPosition(...)` call from a mechanism config to the corresponding `SmartMotorControllerConfig`.
-* [ ] Rename Trigger factory calls `isNear(...)` to `near(...)` (Java). Keep `isNear(...)` where you need a `boolean`.
-* [ ] Rename `withIdleMode(...)` to `withZeroPower(...)`.
+* [ ] Replace [`config.withSmartMotorController(smc)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) + `new Mechanism(config)` with `new Mechanism(config, smc)`.
+* [ ] Move every `.withMass(Mass)` call from a mechanism config to `.withMomentOfInertia(Distance, Mass)` (or `.withMomentOfInertia(MomentOfInertia)`) on that mechanism's [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config).
+* [ ] Move every `.withStartingPosition(...)` call from a mechanism config to the corresponding [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config).
+* [ ] Rename Trigger factory calls [`isNear(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) to [`near(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#triggers) (Java). Keep [`isNear(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) where you need a `boolean`.
+* [ ] Rename `withIdleMode(...)` to [`withZeroPower(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings).
 * [ ] Rename `getZeroOffset()` to `getExternalEncoderZeroOffset()`, and `getExternalEncoderPosition()`/`getExternalEncoderVelocity()` to `getExternalEncoderMechanismPosition()`/`getExternalEncoderMechanismVelocity()`.
-* [ ] If you set up motor controller telemetry yourself, call `config.setupLiveTuning()` after `setupTelemetry(...)` to get the "Live Tuning" command.
-* [ ] Replace `withExternalEncoderDiscontinuityPoint(...)` with `withWrapping(...)`, or `withContinuousWrapping(...)` where the closed loop should take the shortest path.
+* [ ] If you set up motor controller telemetry yourself, call [`config.setupLiveTuning()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) after [`setupTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) to get the "Live Tuning" command.
+* [ ] Replace `withExternalEncoderDiscontinuityPoint(...)` with [`withWrapping(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), or [`withContinuousWrapping(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) where the closed loop should take the shortest path.
 * [ ] Thrifty Nova: use only `SLOT_0` and `SLOT_1` when the Nova runs the loop.
-* [ ] Replace `EasyCRTConfig` with `new EasyCRT(sharedGearTeeth, encoderATeeth, encoderBTeeth)` and `solve(encoderA, encoderB)`, and move offsets and inversion onto the encoders.
-* [ ] Swerve (Java): pass a `Supplier<Rotation3d>` to `withGyro(...)`, replace `getGyroAngle()` with `getGyroRotation3d()`, and add `withGyroHeadingAxis(...)` if your gyro is not mounted flat.
-* [ ] Double-check any hard-limit setter names: `withHardLimits(...)` (plural) is correct on `ArmConfig`/`ElevatorConfig`/`PivotConfig`; there has never been a singular `withHardLimit(...)`.
+* [ ] Replace `EasyCRTConfig` with `new EasyCRT(sharedGearTeeth, encoderATeeth, encoderBTeeth)` and [`solve(encoderA, encoderB)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods), and move offsets and inversion onto the encoders.
+* [ ] Swerve (Java): pass a `Supplier<Rotation3d>` to [`withGyro(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), replace `getGyroAngle()` with [`getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro), and add [`withGyroHeadingAxis(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) if your gyro is not mounted flat.
+* [ ] Double-check any hard-limit setter names: `withHardLimits(...)` (plural) is correct on [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config)/[`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config)/[`PivotConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/pivot-config); there has never been a singular `withHardLimit(...)`.
