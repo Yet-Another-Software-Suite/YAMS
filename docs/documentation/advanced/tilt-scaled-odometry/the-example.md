@@ -15,7 +15,7 @@ The [`tilt_scaled_odometry` example](https://github.com/Yet-Another-Software-Sui
 **It builds on:** the [Swerve Drive](../../tutorials/swerve-drive/) tutorial, whose drive it reuses.
 
 {% hint style="info" %}
-The example uses only the drive's public getters (`getGyroRotation3d()` and `getModulePositions()`), so it needs no changes to YAMS. The C++ port of YAMS has the same getters (`GetGyroRotation3d()` and `GetModulePositions()`), so the same approach works there too.
+The example uses only the drive's public getters ([`getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) and [`getModulePositions()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)), so it needs no changes to YAMS. The C++ port of YAMS has the same getters (`GetGyroRotation3d()` and `GetModulePositions()`), so the same approach works there too.
 {% endhint %}
 
 ## Run it first
@@ -39,10 +39,10 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `S
 | Idea | Read about it in | In the example |
 | --- | --- | --- |
 | How tilted the robot is | [How tilted is the robot?](./#how-tilted-is-the-robot) | `TiltOdometryScaler.computeTiltAngle(Rotation3d)` |
-| The scale for each mode | [Choosing `COSINE_PROJECTION` or `LINEAR_TRUST_RAMP`](./#choosing-cosine_projection-or-linear_trust_ramp) | `TiltOdometryScaler.computeScale(Rotation3d)`, and `SCALING_MODE` in `Constants.TiltConstants` |
-| Shrinking each wheel's distance since the last loop | [Choosing `COSINE_PROJECTION` or `LINEAR_TRUST_RAMP`](./#choosing-cosine_projection-or-linear_trust_ramp) | `TiltOdometryScaler.scalePositions(Rotation3d, SwerveModulePosition[])` |
+| The scale for each mode | [Choosing a scaling mode](./#choosing-a-scaling-mode) | `TiltOdometryScaler.computeScale(Rotation3d)`, and `SCALING_MODE` in `Constants.TiltConstants` |
+| Shrinking each wheel's distance since the last loop | [Choosing a scaling mode](./#choosing-a-scaling-mode) | `TiltOdometryScaler.scalePositions(Rotation3d, SwerveModulePosition[])` |
 | The second pose estimate | [How the ideas apply to YAMS](./#how-the-ideas-apply-to-yams) | `updateTiltOdometry()` in `SwerveSubsystem`, called from `periodic()` |
-| Ignoring the camera while tilted | [Ignoring the camera while tilted](./#ignoring-the-camera-while-tilted) | `TiltOdometryScaler.shouldAcceptVision(Rotation3d)`, used by `addVisionMeasurement(Pose2d, double)` in `SwerveSubsystem` |
+| Ignoring the camera while tilted | [Ignoring the camera while tilted](./#ignoring-the-camera-while-tilted) | `TiltOdometryScaler.shouldAcceptVision(Rotation3d)`, used by `addVisionMeasurement(Pose2d, Time)` in `SwerveSubsystem` |
 | Starting over when the pose is reset | [Tuning the YAMS side](./#tuning-the-yams-side) | `resetOdometry(Pose2d)` in `SwerveSubsystem` |
 
 ## Scaling the wheel distances
@@ -151,11 +151,11 @@ Every loop, the drive reads the gyro, scales the wheel positions, and updates it
 {% tab title="Java, Commands v2" %}
 {% code title="SwerveSubsystem.java (fragment)" %}
 ```java
-public boolean addVisionMeasurement(Pose2d visionPose, double timestampSeconds) {
+public boolean addVisionMeasurement(Pose2d visionPose, Time timestamp) {
   if (!tiltScaler.shouldAcceptVision(drive.getGyroRotation3d())) {
     return false;
   }
-  tiltPoseEstimator.addVisionMeasurement(visionPose, timestampSeconds);
+  tiltPoseEstimator.addVisionMeasurement(visionPose, timestamp.in(Seconds));
   return true;
 }
 
@@ -176,7 +176,7 @@ public void periodic() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
-`SwerveMechanism` has the same `addVisionMeasurement` and `updateTiltOdometry` as the Commands v2 subsystem, and its own `periodic()` that runs them. `Robot` calls it every loop:
+`SwerveMechanism` has the same `addVisionMeasurement` and `updateTiltOdometry` as the Commands v2 subsystem, and its own `periodic()` that runs them. A Commands v3 `Mechanism` has no periodic hook, so `Robot.robotPeriodic()` calls `drive.periodic()` before it runs the scheduler:
 
 {% code title="Robot.java (fragment)" %}
 ```java
@@ -190,16 +190,54 @@ public void robotPeriodic() {
 {% endtab %}
 {% endtabs %}
 
-The example has no camera, so nothing calls `addVisionMeasurement` yet. It returns whether the measurement was used.
+The example has no camera, so nothing calls `addVisionMeasurement` yet. It returns whether the measurement was used, so you can log how many frames the tilt check drops.
 
-The tilt-scaled estimator gets the gyro's own angle (`attitude.toRotation2d()`), not `drive.getRotation()`. That is YAMS's estimated heading, which vision and `zeroGyro()` change, so the second estimate's heading would jump with them. The zero gyro button runs `zeroHeading()`, which zeroes the heading of both estimates.
+The tilt-scaled estimator gets the gyro's own angle (`attitude.toRotation2d()`), not [`drive.getRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro). That is YAMS's estimated heading, which vision and [`zeroGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) change, so the second estimate's heading would jump with them. The **Y** button (`zeroGyro()` on the subsystem) runs `zeroHeading()`, which zeroes the heading of both estimates.
 
 ## Make it yours
 
-1. **Pick your mode:** keep `COSINE_PROJECTION` in `Constants.TiltConstants` for ramps. Switch to `LINEAR_TRUST_RAMP` if your wheels often leave the ground over sharp bumps.
-2. **Check the gyro reads flat:** on flat carpet, `TiltDeg` should read close to 0. If your gyro is mounted on its side, set that up first with [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)
-3. **Send your camera's poses through `addVisionMeasurement(...)`:** call it with the pose and timestamp from your vision library (YALL, PhotonVision or Limelight), so tilted frames are dropped.
-4. **Reset both estimates together:** when you set the robot's pose, such as at the start of autonomous, call the subsystem's `resetOdometry(Pose2d)`, which also calls `tiltScaler.reset(...)`. Resetting only the YAMS drive leaves the second estimate where it was. If you reset it yourself, pass the gyro's own angle (`drive.getGyroRotation3d().toRotation2d()`) to `resetPosition`, as `resetOdometry` does.
+Do these on your robot, with the example's tilt check in your own drive subsystem.
+
+{% stepper %}
+{% step %}
+### Check the gyro reads flat
+
+Graph `TiltOdometry/TiltDeg` with the robot sitting on flat carpet. If your gyro is mounted on its side, set that up first with [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)
+
+**Check it:** `TiltDeg` reads close to 0, within a degree or so, and `Scale` reads 1.
+{% endstep %}
+
+{% step %}
+### Pick your mode
+
+Keep `COSINE_PROJECTION` in `Constants.TiltConstants` for ramps. Switch to `LINEAR_TRUST_RAMP` if your wheels often leave the ground over sharp bumps.
+
+**Check it:** drive slowly up a ramp or over a bump. `TiltDeg` rises, and `Scale` drops below 1 while the robot is tilted: to about 0.97 at 15 degrees with `COSINE_PROJECTION`, or about 0.43 with `LINEAR_TRUST_RAMP`.
+{% endstep %}
+
+{% step %}
+### Send your camera's poses through the tilt check
+
+Call the subsystem's `addVisionMeasurement(Pose2d, Time)` with the pose and timestamp from your vision library (YALL, PhotonVision or Limelight), instead of adding them to a pose estimator yourself. Most libraries give the timestamp in seconds, so wrap it in `Seconds.of(...)`:
+
+{% code title="Fragment: where your vision code gets a new pose" %}
+```java
+// visionPose and timestampSeconds come from your vision library.
+boolean used = swerve.addVisionMeasurement(visionPose, Seconds.of(timestampSeconds));
+```
+{% endcode %}
+
+**Check it:** with a camera seeing an AprilTag, `used` is true while the robot sits flat, and false while `TiltOdometry/VisionAllowed` is false.
+{% endstep %}
+
+{% step %}
+### Reset both estimates together
+
+When you set the robot's pose, such as at the start of autonomous, call the subsystem's `resetOdometry(Pose2d)`, which also calls `tiltScaler.reset(...)`. Resetting only the YAMS drive leaves the second estimate where it was. If you reset it yourself, pass the gyro's own angle ([`drive.getGyroRotation3d().toRotation2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro)) to `resetPosition`, as `resetOdometry` does.
+
+**Check it:** right after a reset, the robot and the `Tilt-Scaled Pose` sit on the same spot on the 2D field.
+{% endstep %}
+{% endstepper %}
 
 ## If it does not work
 
