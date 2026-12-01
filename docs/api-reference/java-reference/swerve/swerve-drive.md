@@ -143,7 +143,15 @@ There is no direct accessor for the underlying `SwerveDrivePoseEstimator`. [`Swe
 | Method              | Returns | Description                                                                                                        |
 | ------------------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
 | [`updateTelemetry()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#updateTelemetry%28%29) | `void`  | Updates the pose estimator and publishes pose, module states, and speeds to NetworkTables. Call from `periodic()`. |
-| [`simIterate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#simIterate%28%29)      | `void`  | Advances the swerve physics simulation by one loop iteration. Call from `simulationPeriodic()`.                    |
+| [`simIterate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#simIterate%28%29)      | `void`  | Advances the swerve physics simulation by one simulation period of its motor controllers, 20 ms by default. Call from `simulationPeriodic()`, or from a `Notifier` as often as that period. |
+
+The drive is thread safe: every method that reads or changes its state holds the drive's lock. So `simIterate()` can run from its own thread, such as a `Notifier` stepping the simulation every millisecond, while the robot loop drives the robot:
+
+```java
+// Every motor's config: new SmartMotorControllerConfig(...).withSimulationPeriod(Milliseconds.of(1))
+Notifier simulation = new Notifier(drive::simIterate);
+simulation.startPeriodic(0.001);
+```
 
 ***
 

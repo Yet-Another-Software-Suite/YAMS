@@ -6,6 +6,7 @@
 #include <cassert>
 #include <cstdio>
 #include <functional>
+#include <mutex>
 #include <optional>
 #include <span>
 #include <stdexcept>
@@ -245,12 +246,16 @@ class SwerveDrive {
    */
   bool IsNear(wpi::math::Pose2d pose, wpi::units::meter_t translationTolerance,
               wpi::units::degree_t rotationTolerance) {
+    std::scoped_lock lock{m_mutex};
     return GetDistanceFromPose(pose) <= translationTolerance &&
            wpi::units::math::abs(GetAngleDifferenceFromPose(pose)) <= rotationTolerance;
   }
 
   /** Stop the drive by commanding zero chassis speeds. */
-  void Stop() { SetRobotRelativeChassisSpeeds(wpi::math::ChassisVelocities{}); }
+  void Stop() {
+    std::scoped_lock lock{m_mutex};
+    SetRobotRelativeChassisSpeeds(wpi::math::ChassisVelocities{});
+  }
 
   /**
    * Drive to the target pose, primarily for use in Live Tuning; could also be used for setpoint
@@ -264,6 +269,7 @@ class SwerveDrive {
    *     not configured.
    */
   wpi::math::ChassisVelocities DriveToPoseSetpoint(wpi::math::Pose2d targetPose) {
+    std::scoped_lock lock{m_mutex};
     return DriveToPoseSetpoint(targetPose, GetPose(), GetRotation());
   }
 
@@ -281,6 +287,7 @@ class SwerveDrive {
   wpi::math::ChassisVelocities DriveToPoseSetpoint(wpi::math::Pose2d targetPose,
                                                    wpi::math::Pose2d currentPose,
                                                    wpi::math::Rotation2d heading) {
+    std::scoped_lock lock{m_mutex};
     auto rotationPIDRef = m_config->GetRotationPID();
     if (!rotationPIDRef) {
       throw exceptions::SwerveDriveConfigurationException(
@@ -322,6 +329,7 @@ class SwerveDrive {
    * @param states Array of states (one per module, clockwise from front-left).
    */
   void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states) {
+    std::scoped_lock lock{m_mutex};
     for (size_t i = 0; i < NumModules; ++i) {
       m_desiredModuleStates[i] = m_config->GetModules()[i]->SetSwerveModuleState(states[i]);
     }
@@ -335,6 +343,7 @@ class SwerveDrive {
    */
   void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states,
                              std::span<const wpi::units::newton_t> feedforwardForces) {
+    std::scoped_lock lock{m_mutex};
     for (size_t i = 0; i < NumModules; ++i) {
       m_desiredModuleStates[i] =
           m_config->GetModules()[i]->SetSwerveModuleState(states[i], feedforwardForces[i]);
@@ -386,6 +395,7 @@ class SwerveDrive {
    * @param robotRelativeSpeeds Desired robot-relative chassis speeds.
    */
   void SetRobotRelativeChassisSpeeds(wpi::math::ChassisVelocities robotRelativeSpeeds) {
+    std::scoped_lock lock{m_mutex};
     m_desiredChassisSpeeds = robotRelativeSpeeds;
     SetSwerveModuleStates(GetStateFromRobotRelativeChassisSpeeds(robotRelativeSpeeds));
   }
@@ -400,6 +410,7 @@ class SwerveDrive {
    */
   void SetRobotRelativeChassisSpeeds(wpi::math::ChassisVelocities robotRelativeSpeeds,
                                      std::span<const wpi::units::newton_t> feedforwardForces) {
+    std::scoped_lock lock{m_mutex};
     m_desiredChassisSpeeds = robotRelativeSpeeds;
     auto states = GetStateFromRobotRelativeChassisSpeeds(robotRelativeSpeeds);
     if (feedforwardForces.empty()) {
@@ -419,6 +430,7 @@ class SwerveDrive {
    * @param fieldRelativeSpeeds Desired field-relative chassis speeds.
    */
   void SetFieldRelativeChassisSpeeds(wpi::math::ChassisVelocities fieldRelativeSpeeds) {
+    std::scoped_lock lock{m_mutex};
     SetRobotRelativeChassisSpeeds(
         (fieldRelativeSpeeds)
             .ToRobotRelative(GetRotation()));
@@ -428,6 +440,7 @@ class SwerveDrive {
    * Lock all modules to an X-pattern to resist being pushed.
    */
   void LockPose() {
+    std::scoped_lock lock{m_mutex};
     // Turn each wheel toward the robot center without driving it. SwerveModule::SetAzimuthAngle
     // skips the velocity deadband, which would otherwise hold these zero speed states where the
     // wheels are.
@@ -447,6 +460,7 @@ class SwerveDrive {
    * @param angle Angle to turn every module to.
    */
   void SetAzimuthAngles(wpi::math::Rotation2d angle) {
+    std::scoped_lock lock{m_mutex};
     for (size_t i = 0; i < NumModules; ++i) {
       m_desiredModuleStates[i] = m_config->GetModules()[i]->SetAzimuthAngle(angle);
     }
@@ -458,14 +472,20 @@ class SwerveDrive {
   /**
    * Get the current estimated field-relative pose.
    */
-  wpi::math::Pose2d GetPose() { return m_poseEstimator.GetEstimatedPosition(); }
+  wpi::math::Pose2d GetPose() {
+    std::scoped_lock lock{m_mutex};
+    return m_poseEstimator.GetEstimatedPosition();
+  }
 
   /**
    * The robot's rotation from odometry: the heading of GetPose(), which vision measurements
    * correct. Field-relative driving, driving to a pose and SwerveInputStream's heading control use
    * it to turn field-relative speeds into module states. GetGyroAngle() is the gyro's own reading.
    */
-  wpi::math::Rotation2d GetRotation() { return GetPose().Rotation(); }
+  wpi::math::Rotation2d GetRotation() {
+    std::scoped_lock lock{m_mutex};
+    return GetPose().Rotation();
+  }
 
   /**
    * Reset odometry to the given pose. Field-relative driving and heading control use the odometry
@@ -475,6 +495,7 @@ class SwerveDrive {
    * @param pose New field-relative pose (blue-origin, 0° facing red alliance wall).
    */
   void ResetOdometry(wpi::math::Pose2d pose) {
+    std::scoped_lock lock{m_mutex};
     m_poseEstimator.ResetPosition(wpi::math::Rotation2d{wpi::units::radian_t{GetGyroAngle()}},
                                   GetModulePositions(), pose);
     m_desiredChassisSpeeds = wpi::math::ChassisVelocities{};
@@ -487,6 +508,7 @@ class SwerveDrive {
    * field-relative driving uses, reads 0. The gyro is not changed.
    */
   void ZeroOdometryHeading() {
+    std::scoped_lock lock{m_mutex};
     ResetOdometry(wpi::math::Pose2d{GetPose().Translation(), wpi::math::Rotation2d{}});
   }
 
@@ -496,7 +518,10 @@ class SwerveDrive {
    * @deprecated Use ZeroOdometryHeading(), or ResetOdometry(pose) to set the whole pose.
    */
   [[deprecated("Use ZeroOdometryHeading(), or ResetOdometry(pose) to set the whole pose.")]]
-  void ZeroGyro() { ZeroOdometryHeading(); }
+  void ZeroGyro() {
+    std::scoped_lock lock{m_mutex};
+    ZeroOdometryHeading();
+  }
 
   /**
    * Add a vision measurement to the pose estimator.
@@ -505,6 +530,7 @@ class SwerveDrive {
    * @param timestamp FPGA timestamp of the measurement (seconds).
    */
   void AddVisionMeasurement(wpi::math::Pose2d robotPose, wpi::units::second_t timestamp) {
+    std::scoped_lock lock{m_mutex};
     m_poseEstimator.AddVisionMeasurement(robotPose, timestamp);
   }
 
@@ -517,6 +543,7 @@ class SwerveDrive {
    */
   void AddVisionMeasurement(wpi::math::Pose2d robotPose, wpi::units::second_t timestamp,
                             const wpi::util::array<double, 3>& stdDevs) {
+    std::scoped_lock lock{m_mutex};
     m_poseEstimator.AddVisionMeasurement(robotPose, timestamp, stdDevs);
   }
 
@@ -528,6 +555,7 @@ class SwerveDrive {
    * Call this once per robot loop.
    */
   void UpdateTelemetry() {
+    std::scoped_lock lock{m_mutex};
     UpdatePoseEstimator();
     auto pose = GetPose();
     auto currentStates = GetModuleStates();
@@ -560,6 +588,7 @@ class SwerveDrive {
    * simulated gyro angle from the measured chassis angular velocity.
    */
   void SimIterate() {
+    std::scoped_lock lock{m_mutex};
     if (!m_simTimer.IsRunning()) m_simTimer.Start();
     for (auto* mod : m_config->GetModules()) {
       mod->SimIterate();
@@ -584,6 +613,7 @@ class SwerveDrive {
    * Returns the simulated angle in simulation, or the real gyro angle on hardware.
    */
   wpi::units::degree_t GetGyroAngle() {
+    std::scoped_lock lock{m_mutex};
     if (wpi::RobotBase::IsSimulation()) return m_simGyroAngle;
     return m_config->GetGyroAngle();
   }
@@ -595,6 +625,7 @@ class SwerveDrive {
    * @return The robot's attitude.
    */
   wpi::math::Rotation3d GetGyroRotation3d() {
+    std::scoped_lock lock{m_mutex};
     if (wpi::RobotBase::IsSimulation()) {
       return wpi::math::Rotation3d{wpi::units::radian_t{0}, wpi::units::radian_t{0},
                                    wpi::units::radian_t{m_simGyroAngle}};
@@ -604,6 +635,7 @@ class SwerveDrive {
 
   /** Reset the drive to pose controllers, as at the start of a drive to pose tuning run. */
   void StartDriveToPoseTuning() {
+    std::scoped_lock lock{m_mutex};
     ResetTranslationPID();
     ResetRotationPID();
   }
@@ -612,6 +644,7 @@ class SwerveDrive {
    * Apply the live tuning values from NetworkTables, as the tuning command does each loop.
    */
   void ApplyTuningValues() {
+    std::scoped_lock lock{m_mutex};
     if (m_swerveTelemetry) m_swerveTelemetry->ApplyTuningValues(this);
   }
 
@@ -623,20 +656,26 @@ class SwerveDrive {
    * Only updated in simulation by SimIterate(); on a real robot this remains the configured
    * starting pose.
    */
-  wpi::math::Pose2d GetSimPose() { return m_simPose; }
+  wpi::math::Pose2d GetSimPose() {
+    std::scoped_lock lock{m_mutex};
+    return m_simPose;
+  }
 
   /** Get the robot-relative chassis speeds derived from the module states. */
   wpi::math::ChassisVelocities GetRobotRelativeSpeed() {
+    std::scoped_lock lock{m_mutex};
     return m_kinematics.ToChassisVelocities(GetModuleStates());
   }
 
   /** Get the field-relative chassis speeds derived from the module states and the odometry rotation. */
   wpi::math::ChassisVelocities GetFieldRelativeSpeed() {
+    std::scoped_lock lock{m_mutex};
     return GetRobotRelativeSpeed().ToFieldRelative(GetRotation());
   }
 
   /** Get the current module positions (distance + angle). */
   wpi::util::array<wpi::math::SwerveModulePosition, NumModules> GetModulePositions() {
+    std::scoped_lock lock{m_mutex};
     wpi::util::array<wpi::math::SwerveModulePosition, NumModules> positions{wpi::util::empty_array};
     for (size_t i = 0; i < NumModules; ++i) {
       positions[i] = m_config->GetModules()[i]->GetPosition();
@@ -646,6 +685,7 @@ class SwerveDrive {
 
   /** Get the current module states (speed + angle). */
   wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> GetModuleStates() {
+    std::scoped_lock lock{m_mutex};
     wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states{wpi::util::empty_array};
     for (size_t i = 0; i < NumModules; ++i) {
       states[i] = m_config->GetModules()[i]->GetState();
@@ -660,6 +700,7 @@ class SwerveDrive {
    * @return Distance in metres.
    */
   wpi::units::meter_t GetDistanceFromPose(wpi::math::Pose2d pose) {
+    std::scoped_lock lock{m_mutex};
     return wpi::units::meter_t{GetPose().Translation().Distance(pose.Translation())};
   }
 
@@ -670,6 +711,7 @@ class SwerveDrive {
    * @return Heading difference in degrees.
    */
   wpi::units::degree_t GetAngleDifferenceFromPose(wpi::math::Pose2d pose) {
+    std::scoped_lock lock{m_mutex};
     return (GetPose() - pose).Rotation().Degrees();
   }
 
@@ -688,11 +730,13 @@ class SwerveDrive {
 
   /** Reset the auto-align rotational PID controller, if one is configured. */
   void ResetRotationPID() {
+    std::scoped_lock lock{m_mutex};
     if (auto pid = m_config->GetRotationPID()) pid->get().Reset();
   }
 
   /** Reset the auto-align translation PID controller, if one is configured. */
   void ResetTranslationPID() {
+    std::scoped_lock lock{m_mutex};
     if (auto pid = m_config->GetTranslationPID()) pid->get().Reset();
   }
 
@@ -702,6 +746,7 @@ class SwerveDrive {
    * @param controller PIDController to use, input units are radians.
    */
   void SetRotationPID(wpi::math::PIDController controller) {
+    std::scoped_lock lock{m_mutex};
     auto currentRotationPID = m_config->GetRotationPID();
     if (!currentRotationPID || currentRotationPID->get().GetP() != controller.GetP() ||
         currentRotationPID->get().GetI() != controller.GetI() ||
@@ -717,6 +762,7 @@ class SwerveDrive {
    * @param controller PIDController to use, input units are metres.
    */
   void SetTranslationPID(wpi::math::PIDController controller) {
+    std::scoped_lock lock{m_mutex};
     auto currentTranslationPID = m_config->GetTranslationPID();
     if (!currentTranslationPID || currentTranslationPID->get().GetP() != controller.GetP() ||
         currentTranslationPID->get().GetI() != controller.GetI() ||
@@ -732,6 +778,7 @@ class SwerveDrive {
    * @param stdDevs Standard deviations {x_m, y_m, theta_rad}.
    */
   void SetVisionMeasurementStdDevs(const wpi::util::array<double, 3>& stdDevs) {
+    std::scoped_lock lock{m_mutex};
     m_poseEstimator.SetVisionMeasurementStdDevs(stdDevs);
   }
 
@@ -760,7 +807,10 @@ class SwerveDrive {
    * @return Robot-relative chassis speeds last commanded to the drive. Defaults to a zeroed
    *         wpi::math::ChassisVelocities if the drive has never been commanded.
    */
-  wpi::math::ChassisVelocities GetDesiredChassisSpeeds() { return m_desiredChassisSpeeds; }
+  wpi::math::ChassisVelocities GetDesiredChassisSpeeds() {
+    std::scoped_lock lock{m_mutex};
+    return m_desiredChassisSpeeds;
+  }
 
   /**
    * Get the last-commanded desired module states of the drive.
@@ -769,10 +819,16 @@ class SwerveDrive {
    *         if the drive has never been commanded.
    */
   wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> GetDesiredModuleStates() {
+    std::scoped_lock lock{m_mutex};
     return m_desiredModuleStates;
   }
 
  private:
+  /**
+   * Held by every method that reads or changes the drive's state, so SimIterate() can run from its own thread, such
+   * as a Notifier stepping the simulation every millisecond. Recursive, as those methods call each other.
+   */
+  mutable std::recursive_mutex m_mutex;
   SwerveDriveConfig* m_config{nullptr};
   wpi::math::SwerveDriveKinematics<NumModules> m_kinematics;
   wpi::math::SwerveDrivePoseEstimator<NumModules> m_poseEstimator;
@@ -823,13 +879,16 @@ class SwerveDrive {
             ResetTranslationPID();
             ResetRotationPID();
           },
-          [this] { m_swerveTelemetry->ApplyTuningValues(this); },
+          [this] { ApplyTuningValues(); },
           // Requires the drive, so the default drive command does not undo its setpoints.
           {m_config->GetSubsystem()});
       // Stop any tuning voltage when the command ends.
       m_driveToPoseTuningCommand.emplace(
           std::move(tuningCommand)
-              .FinallyDo([this] { m_swerveTelemetry->StopTuning(this); })
+              .FinallyDo([this] {
+                std::scoped_lock lock{m_mutex};
+                m_swerveTelemetry->StopTuning(this);
+              })
               .WithName("Live Tuning"));
       telemetry::EnsureTuningTunableBackend();
       wpi::tunables::Publish("Tuning/" + GetName() + "/Live Tuning",
