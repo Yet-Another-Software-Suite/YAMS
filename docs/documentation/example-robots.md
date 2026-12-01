@@ -56,7 +56,7 @@ Most examples have tests that run the robot in simulation, and CI builds and tes
 
 {% tabs %}
 {% tab title="Download a release" %}
-Every [YAMS release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest) attaches each example as a ready-to-open project: `example-<name>.zip` for Commands v2 and `example-commands3-<name>.zip` for Commands v3. Download one, extract it, and open the folder in WPILib VS Code. It already uses the release's YAMS vendordep.
+Every [YAMS release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest) attaches each example as a ready-to-open project: `example-<name>.zip` for Commands v2 and `example-commands3-<name>.zip` for Commands v3. Download one, extract it, and open the folder in WPILib VS Code. It already uses the release's YAMS vendordep, and its `build.gradle` already has the `YAMS_TESTING` block removed, so it builds as it is.
 
 Examples added since the last release, such as `shoot_on_the_move` and `collision_jerk_detection`, are attached from the next one; until then, build them from the repository.
 {% endtab %}
@@ -89,7 +89,7 @@ Connect a gamepad on port 0 and enable teleop (on Commands v3, pick a teleop opm
 
 ## Start your own robot from one
 
-**From a release zip:** the extracted folder is already a complete project. Set your team number (**WPILib: Set Team Number**), then change the CAN IDs, gearing and constants to match your robot.
+**From a release zip:** the extracted folder is already a complete project, with nothing to strip. Set your team number (**WPILib: Set Team Number**), then change the CAN IDs, gearing and constants to match your robot.
 
 **From the repository:**
 
