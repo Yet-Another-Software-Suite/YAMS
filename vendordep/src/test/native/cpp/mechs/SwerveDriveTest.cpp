@@ -60,6 +60,16 @@
 #include "yams/motorcontrollers/SmartMotorControllerConfig.hpp"
 #include "yams/motorcontrollers/remote/TalonFXWrapper.hpp"
 
+// Wrap statements that call a deprecated function, for the tests that keep testing it until it is removed.
+#if defined(_MSC_VER)
+#define YAMS_BEGIN_IGNORE_DEPRECATED __pragma(warning(push)) __pragma(warning(disable : 4996))
+#define YAMS_END_IGNORE_DEPRECATED __pragma(warning(pop))
+#else
+#define YAMS_BEGIN_IGNORE_DEPRECATED \
+  _Pragma("GCC diagnostic push") _Pragma("GCC diagnostic ignored \"-Wdeprecated-declarations\"")
+#define YAMS_END_IGNORE_DEPRECATED _Pragma("GCC diagnostic pop")
+#endif
+
 namespace yams::test {
 
 using namespace motorcontrollers;
@@ -474,9 +484,11 @@ TEST_CASE_METHOD(SwerveDriveTestFixture, "SwerveDriveTest.ResetOdometryLeavesThe
   CHECK(m_drive->GetGyroAngle().value() == Catch::Approx(gyroBefore).margin(0.1));
   CHECK(m_drive->GetRotation().Degrees().value() == Catch::Approx(0.0).margin(0.1));
 
-  // ZeroGyro is the same.
+  // ZeroGyro is the same. It is deprecated, and still tested until it is removed.
   m_drive->ResetOdometry(wpi::math::Pose2d{1.0_m, 2.0_m, wpi::math::Rotation2d{45.0_deg}});
+  YAMS_BEGIN_IGNORE_DEPRECATED
   m_drive->ZeroGyro();
+  YAMS_END_IGNORE_DEPRECATED
   CHECK(m_drive->GetGyroAngle().value() == Catch::Approx(gyroBefore).margin(0.1));
   CHECK(m_drive->GetRotation().Degrees().value() == Catch::Approx(0.0).margin(0.1));
   CHECK(m_drive->GetPose().X().value() == Catch::Approx(1.0).margin(0.01));
@@ -552,7 +564,9 @@ TEST_CASE_METHOD(SwerveDriveTestFixture, "SwerveDriveTest.ZeroGyroDoesNotCrash",
                  "[SwerveDriveTest]") {
   m_simGyro = 45.0_deg;
   m_drive->ResetOdometry(wpi::math::Pose2d{0_m, 0_m, wpi::math::Rotation2d{45.0_deg}});
+  YAMS_BEGIN_IGNORE_DEPRECATED
   CHECK_NOTHROW(m_drive->ZeroGyro());
+  YAMS_END_IGNORE_DEPRECATED
   CHECK(m_drive->GetPose().Rotation().Degrees().value() == Catch::Approx(0.0).margin(1.0));
 }
 

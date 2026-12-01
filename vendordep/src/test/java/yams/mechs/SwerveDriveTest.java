@@ -662,6 +662,7 @@ public class SwerveDriveTest {
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("layouts")
+  @SuppressWarnings("deprecation") // zeroGyro is deprecated, and still tested until it is removed.
   void resetOdometryLeavesTheGyro(Layout layout) {
     build(layout);
     // Field relative driving and heading control use the odometry rotation, so resetting odometry

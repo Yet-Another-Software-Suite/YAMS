@@ -12,7 +12,7 @@ Four things are added in this step:
 * **A drive command**, `driveFieldRelative`, that gives the drive field relative chassis speeds every loop.
 * **A [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream)**, which turns the raw stick values into field relative chassis speeds, with the deadband and the cubing already applied.
 * **[`driveToPose(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands)**, which uses the two PID controllers from step 2 to drive to a pose on the field.
-* **[`zeroGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro)**, a button that makes the way the robot faces now its "forward".
+* **[`zeroOdometryHeading()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro)**, a button that makes the way the robot faces now its "forward".
 
 {% hint style="success" %}
 **In a hurry?** Jump to [the complete file](driving.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
@@ -142,7 +142,7 @@ Field relative means pushing the stick forward drives the robot **away from the 
 The gyro starts at 0 when the code starts, and step 2 set the starting pose to 0 degrees too. So the drive assumes the robot faces away from you when it turns on. Two habits keep that true:
 
 * **Turn the robot on facing away from the driver station.**
-* **Press the zero gyro button** (bound in part 3) with the robot facing away from you, whenever forward on the stick stops matching forward on the field. That happens after the robot is turned on facing another way, or after the gyro drifts.
+* **Press the zero heading button** (bound in part 3) with the robot facing away from you, whenever forward on the stick stops matching forward on the field. That happens after the robot is turned on facing another way, or after the gyro drifts.
 
 {% hint style="info" %}
 This tutorial leaves out [`withAllianceRelativeControl()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#field-orientation). It flips the sticks 180 degrees on the red alliance, which is only right when the robot's pose is a real field pose: on red, a robot facing away from its driver station has a heading of 180 degrees, not 0. Add it once your autonomous routine or vision sets the real pose. See [Alliance-relative control](../../reference/swerve-input-stream/#alliance-relative-control).
@@ -152,7 +152,7 @@ This tutorial leaves out [`withAllianceRelativeControl()`](https://yams.yassrobo
 {% step %}
 ### Drive to a pose, lock the wheels and zero the gyro
 
-[`driveToPose(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands) uses the two PID controllers from step 2 to drive to a pose on the field. `lock()` turns every module toward the robot center, the X pattern, and holds it there. [`zeroGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) makes the way the robot faces now the new 0 degrees, so forward on the stick drives the way the robot faced when you pressed it.
+[`driveToPose(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands) uses the two PID controllers from step 2 to drive to a pose on the field. `lock()` turns every module toward the robot center, the X pattern, and holds it there. [`zeroOdometryHeading()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) makes the way the robot faces now the new 0 degrees, so forward on the stick drives the way the robot faced when you pressed it.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -169,8 +169,8 @@ public Command lock() {
 }
 
 /** Make the way the robot faces now "forward" for field relative driving. */
-public Command zeroGyro() {
-  return runOnce(drive::zeroGyro).withName("Zero Gyro");
+public Command zeroOdometryHeading() {
+  return runOnce(drive::zeroOdometryHeading).withName("Zero Odometry Heading");
 }
 ```
 {% endcode %}
@@ -195,10 +195,10 @@ public Command lock() {
 }
 
 /** Make the way the robot faces now "forward" for field relative driving. */
-public Command zeroGyro() {
+public Command zeroOdometryHeading() {
   return run(coroutine -> {
-    drive.zeroGyro();
-  }).named("Zero Gyro");
+    drive.zeroOdometryHeading();
+  }).named("Zero Odometry Heading");
 }
 ```
 {% endcode %}
@@ -214,7 +214,7 @@ wpi::cmd::CommandPtr DriveToPose(wpi::math::Pose2d pose);
 wpi::cmd::CommandPtr Lock();
 
 /** Make the way the robot faces now "forward" for field relative driving. */
-wpi::cmd::CommandPtr ZeroGyro();
+wpi::cmd::CommandPtr ZeroOdometryHeading();
 ```
 {% endcode %}
 
@@ -228,8 +228,8 @@ wpi::cmd::CommandPtr SwerveSubsystem::Lock() {
   return Run([this] { m_drive->LockPose(); });
 }
 
-wpi::cmd::CommandPtr SwerveSubsystem::ZeroGyro() {
-  return RunOnce([this] { m_drive->ZeroGyro(); });
+wpi::cmd::CommandPtr SwerveSubsystem::ZeroOdometryHeading() {
+  return RunOnce([this] { m_drive->ZeroOdometryHeading(); });
 }
 ```
 {% endcode %}
@@ -274,7 +274,7 @@ driverController.leftBumper().whileTrue(drive.driveToPose(
     new Pose2d(Meters.of(3), Meters.of(3), Rotation2d.fromDegrees(30))));
 
 // Press the top face button to make the way the robot faces now "forward".
-driverController.faceUp().onTrue(drive.zeroGyro());
+driverController.faceUp().onTrue(drive.zeroOdometryHeading());
 ```
 {% endcode %}
 {% endtab %}
@@ -296,7 +296,7 @@ robot.exampleController.leftBumper().whileTrue(robot.drive.driveToPose(
     new Pose2d(Meters.of(3), Meters.of(3), Rotation2d.fromDegrees(30))));
 
 // Press the top face button to make the way the robot faces now "forward".
-robot.exampleController.faceUp().onTrue(robot.drive.zeroGyro());
+robot.exampleController.faceUp().onTrue(robot.drive.zeroOdometryHeading());
 ```
 {% endcode %}
 {% endtab %}
@@ -327,13 +327,13 @@ driverController.LeftBumper().WhileTrue(
     drive.DriveToPose(wpi::math::Pose2d{3_m, 3_m, wpi::math::Rotation2d{30_deg}}));
 
 // Press the top face button to make the way the robot faces now "forward".
-driverController.FaceUp().OnTrue(drive.ZeroGyro());
+driverController.FaceUp().OnTrue(drive.ZeroOdometryHeading());
 ```
 {% endcode %}
 {% endtab %}
 {% endtabs %}
 
-**For your robot:** Change the pose to somewhere useful on your field, and bind `lock()` to a button if you want it. The zero gyro button can be any button the driver will not press by accident.
+**For your robot:** Change the pose to somewhere useful on your field, and bind `lock()` to a button if you want it. The zero heading button can be any button the driver will not press by accident.
 {% endstep %}
 {% endstepper %}
 
@@ -343,7 +343,7 @@ driverController.FaceUp().OnTrue(drive.ZeroGyro());
 {% tab title="Java, Commands v2" %}
 The highlighted lines are new in this step.
 
-Add the commands and the input stream to `SwerveSubsystem.java`, then create the subsystem, set its default command and bind the left bumper and the zero gyro button in `RobotContainer.java`. The default command goes in the constructor, and the two buttons go in `configureBindings()`.
+Add the commands and the input stream to `SwerveSubsystem.java`, then create the subsystem, set its default command and bind the left bumper and the zero heading button in `RobotContainer.java`. The default command goes in the constructor, and the two buttons go in `configureBindings()`.
 
 <pre class="language-java" data-title="subsystems/SwerveSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
@@ -495,8 +495,8 @@ public class SwerveSubsystem extends SubsystemBase {
 </strong><strong>  }
 </strong>
 <strong>  /** Make the way the robot faces now "forward" for field relative driving. */
-</strong><strong>  public Command zeroGyro() {
-</strong><strong>    return runOnce(drive::zeroGyro).withName("Zero Gyro");
+</strong><strong>  public Command zeroOdometryHeading() {
+</strong><strong>    return runOnce(drive::zeroOdometryHeading).withName("Zero Odometry Heading");
 </strong><strong>  }
 </strong>
 <strong>  /** Turn three controller axes into field relative chassis speeds. */
@@ -597,7 +597,7 @@ public class RobotContainer {
 </strong><strong>        new Pose2d(Meters.of(3), Meters.of(3), Rotation2d.fromDegrees(30))));
 </strong>
 <strong>    // Press the top face button to make the way the robot faces now "forward".
-</strong><strong>    driverController.faceUp().onTrue(drive.zeroGyro());
+</strong><strong>    driverController.faceUp().onTrue(drive.zeroOdometryHeading());
 </strong>  }
 
   /**
@@ -616,7 +616,7 @@ public class RobotContainer {
 {% tab title="Java, Commands v3" %}
 The highlighted lines are new in this step.
 
-Add the commands and the input stream to `SwerveMechanism.java`, then set the default command and bind the left bumper and the zero gyro button in `ExampleTeleop.java`. Setting the drive's default command in the teleop op mode means an autonomous op mode never reads the sticks.
+Add the commands and the input stream to `SwerveMechanism.java`, then set the default command and bind the left bumper and the zero heading button in `ExampleTeleop.java`. Setting the drive's default command in the teleop op mode means an autonomous op mode never reads the sticks.
 
 [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) comes from `yams.commands3.swerve`.
 
@@ -779,10 +779,10 @@ public class SwerveMechanism implements Mechanism {
 </strong><strong>  }
 </strong>
 <strong>  /** Make the way the robot faces now "forward" for field relative driving. */
-</strong><strong>  public Command zeroGyro() {
+</strong><strong>  public Command zeroOdometryHeading() {
 </strong><strong>    return run(coroutine -> {
-</strong><strong>      drive.zeroGyro();
-</strong><strong>    }).named("Zero Gyro");
+</strong><strong>      drive.zeroOdometryHeading();
+</strong><strong>    }).named("Zero Odometry Heading");
 </strong><strong>  }
 </strong>
 <strong>  /** Turn three controller axes into field relative chassis speeds. */
@@ -847,7 +847,7 @@ public class ExampleTeleop implements OpMode {
 </strong><strong>        new Pose2d(Meters.of(3), Meters.of(3), Rotation2d.fromDegrees(30))));
 </strong>
 <strong>    // Press the top face button to make the way the robot faces now "forward".
-</strong><strong>    robot.exampleController.faceUp().onTrue(robot.drive.zeroGyro());
+</strong><strong>    robot.exampleController.faceUp().onTrue(robot.drive.zeroOdometryHeading());
 </strong>  }
 }
 </code></pre>
@@ -898,7 +898,7 @@ class SwerveSubsystem : public wpi::cmd::SubsystemBase {
 </strong><strong>  wpi::cmd::CommandPtr Lock();
 </strong>
 <strong>  /** Make the way the robot faces now "forward" for field relative driving. */
-</strong><strong>  wpi::cmd::CommandPtr ZeroGyro();
+</strong><strong>  wpi::cmd::CommandPtr ZeroOdometryHeading();
 </strong>
   void Periodic() override;
   void SimulationPeriodic() override;
@@ -1082,8 +1082,8 @@ SwerveSubsystem::SwerveSubsystem() {
 </strong><strong>  return Run([this] { m_drive->LockPose(); });
 </strong><strong>}
 </strong>
-<strong>wpi::cmd::CommandPtr SwerveSubsystem::ZeroGyro() {
-</strong><strong>  return RunOnce([this] { m_drive->ZeroGyro(); });
+<strong>wpi::cmd::CommandPtr SwerveSubsystem::ZeroOdometryHeading() {
+</strong><strong>  return RunOnce([this] { m_drive->ZeroOdometryHeading(); });
 </strong><strong>}
 </strong>
 void SwerveSubsystem::Periodic() {
@@ -1176,7 +1176,7 @@ void RobotContainer::ConfigureBindings() {
 </strong><strong>      drive.DriveToPose(wpi::math::Pose2d{3_m, 3_m, wpi::math::Rotation2d{30_deg}}));
 </strong>
 <strong>  // Press the top face button to make the way the robot faces now "forward".
-</strong><strong>  driverController.FaceUp().OnTrue(drive.ZeroGyro());
+</strong><strong>  driverController.FaceUp().OnTrue(drive.ZeroOdometryHeading());
 </strong>}
 
 wpi::cmd::CommandPtr RobotContainer::GetAutonomousCommand() {

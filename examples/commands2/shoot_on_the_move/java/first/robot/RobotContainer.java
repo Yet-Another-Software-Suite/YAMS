@@ -70,7 +70,7 @@ public class RobotContainer {
     ready.whileTrue(feeder.feed());
 
     // Press Y to make the way the robot faces now "forward".
-    driverController.y().onTrue(drive.zeroGyro());
+    driverController.y().onTrue(drive.zeroOdometryHeading());
   }
 
   /** Draws the real target and the aim point on the drive's field, to watch the lead in simulation. */

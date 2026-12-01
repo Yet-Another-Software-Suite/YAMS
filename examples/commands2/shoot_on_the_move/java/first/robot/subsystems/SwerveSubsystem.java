@@ -149,8 +149,8 @@ public class SwerveSubsystem extends SubsystemBase {
   }
 
   /** Make the way the robot faces now "forward" for field relative driving. */
-  public Command zeroGyro() {
-    return runOnce(drive::zeroGyro).withName("Zero Gyro");
+  public Command zeroOdometryHeading() {
+    return runOnce(drive::zeroOdometryHeading).withName("Zero Odometry Heading");
   }
 
   /** Turn three controller axes into field relative chassis speeds. */
