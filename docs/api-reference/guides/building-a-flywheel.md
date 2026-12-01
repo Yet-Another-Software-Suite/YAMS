@@ -1,6 +1,6 @@
 # Building a flywheel subsystem
 
-**Goal:** Create a `FlyWheel` subsystem with velocity control and physics simulation.
+**Goal:** Create a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) subsystem with velocity control and physics simulation.
 
 The gains in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains. The [Shooter/FlyWheels tutorial](https://yams.yassrobotics.com/documentation/tutorials/shooter-flywheels) explains each setting.
 
@@ -35,9 +35,9 @@ SmartMotorController motor = new TalonFXWrapper(
 {% endstep %}
 
 {% step %}
-#### Create a `FlyWheelConfig`
+#### Create a [`FlyWheelConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/FlyWheelConfig.html)
 
-Wheel diameter is used for linear velocity conversion. Moment of inertia (for simulation) is set on `SmartMotorControllerConfig` via `withMomentOfInertia`.
+Wheel diameter is used for linear velocity conversion. Moment of inertia (for simulation) is set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) via `withMomentOfInertia`.
 
 ```java
 FlyWheelConfig flywheelConfig = new FlyWheelConfig()
@@ -49,9 +49,9 @@ FlyWheelConfig flywheelConfig = new FlyWheelConfig()
 {% endstep %}
 
 {% step %}
-#### Construct the `FlyWheel`
+#### Construct the [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html)
 
-Import `FlyWheel` from `yams.commands2.mechanisms` (Commands v2) or `yams.commands3.mechanisms` (Commands v3).
+Import [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) from `yams.commands2.mechanisms` (Commands v2) or `yams.commands3.mechanisms` (Commands v3).
 
 ```java
 FlyWheel flyWheel = new FlyWheel(flywheelConfig, motor);
@@ -238,7 +238,7 @@ In `Robot`, set the default command with `shooter.setDefaultCommand(shooter.stop
 {% step %}
 #### Sequence shooter commands
 
-Use `runTo` to block until the wheel is at speed before feeding a game piece. The indexer is its own subsystem with its own YAMS `FlyWheel` (rollers, feeders, and indexers are flywheels too, even when run open loop).
+Use `runTo` to block until the wheel is at speed before feeding a game piece. The indexer is its own subsystem with its own YAMS [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) (rollers, feeders, and indexers are flywheels too, even when run open loop).
 
 {% tabs %}
 {% tab title="Commands v2" %}

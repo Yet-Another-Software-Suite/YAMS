@@ -9,11 +9,11 @@ icon: microchip
 This page assumes a project with YAMS and REVLib installed. If you do not have one yet, start at [Create a project and install YAMS](../project-setup/).
 {% endhint %}
 
-A `SmartMotorController` is how YAMS talks to a motor controller. It takes three things:
+A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) is how YAMS talks to a motor controller. It takes three things:
 
 1. **The vendor's motor controller object**, here a `SparkMax`.
 2. **The motor** that is plugged into it, here one NEO.
-3. **A `SmartMotorControllerConfig`** that says what the motor controller should do: its control mode, its PID and feedforward gains, its motion profile, the gearing between the motor and the arm, where the arm starts, and how far the closed loop may take it.
+3. **A [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)** that says what the motor controller should do: its control mode, its PID and feedforward gains, its motion profile, the gearing between the motor and the arm, where the arm starts, and how far the closed loop may take it.
 
 YAMS applies the config to the `SparkMax` for you, and uses the same config to build the simulation.
 
@@ -37,9 +37,9 @@ The config comes from `yams.commands3.config`, and it takes the `Mechanism` wher
 {% tab title="C++" %}
 Create `ArmSubsystem.hpp` in `src/main/include/subsystems` and `ArmSubsystem.cpp` in `src/main/cpp/subsystems`.
 
-YAMS keeps a pointer to the config and to the `SparkMax`, so in C++ both are members of the subsystem. The constructor fills in the config and then creates the `SmartMotorController`, which is why that one is a `std::optional`.
+YAMS keeps a pointer to the config and to the `SparkMax`, so in C++ both are members of the subsystem. The constructor fills in the config and then creates the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller), which is why that one is a `std::optional`.
 
-`WithFeedback` is the C++ name of `withClosedLoopController`, `WithMotorGearing` of `withGearing`, and `WithMechanismLimits` of `withSoftLimits`.
+`WithFeedback` is the C++ name of [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), `WithMotorGearing` of [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), and `WithMechanismLimits` of [`withSoftLimits`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).
 {% endtab %}
 {% endtabs %}
 
@@ -47,7 +47,7 @@ YAMS keeps a pointer to the config and to the `SparkMax`, so in C++ both are mem
 {% step %}
 ### Start the config
 
-Everything the motor controller should do goes into one `SmartMotorControllerConfig`. Start it, and put it in closed loop mode so that it can hold a position.
+Everything the motor controller should do goes into one [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). Start it, and put it in closed loop mode so that it can hold a position.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -645,7 +645,7 @@ ArmSubsystem::ArmSubsystem() {
 
 ## Read more
 
-Every option used here has its own section in the `SmartMotorControllerConfig` pages:
+Every option used here has its own section in the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) pages:
 
 * [Motor basics](../../reference/editor/config/motor-basics.md): control mode, inversion, what the motor does at zero power
 * [Gearing and units](../../reference/editor/config/gearing-and-units.md): gearing, and how rotations become distance
@@ -660,4 +660,4 @@ The PID and feedforward numbers on this page are a place to start, not tuned val
 Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Robot Code**. It should build. Nothing moves yet, because nothing tells the motor what to do.
 
 * **`SparkMax` cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
-* **`SmartMotorControllerConfig` cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
+* **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).

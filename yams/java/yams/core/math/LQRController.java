@@ -73,7 +73,7 @@ public class LQRController {
   private LQRType                   m_type;
   /** Read by the closed loop controller's thread, so a retune swaps in a whole new loop at once. */
   private volatile LinearSystemLoop<?, ?, ?> m_loop;
-  private Time                      m_period;
+  private volatile Time             m_period;
 
   /**
    * Create a LQR Controller.

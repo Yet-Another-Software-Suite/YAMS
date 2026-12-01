@@ -3,7 +3,7 @@
 **Group:** [pivot](./)\
 **Source:** `vendordep/src/test/java/yams/mechs/PivotTest.java`
 
-Checks that a `Pivot` and its motor controller respond to duty cycle and position commands in simulation, on every motor controller YAMS supports. It catches a motor controller or closed loop setup that leaves a pivot sitting still.
+Checks that a [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) and its motor controller respond to duty cycle and position commands in simulation, on every motor controller YAMS supports. It catches a motor controller or closed loop setup that leaves a pivot sitting still.
 
 ## Setup
 

@@ -4,21 +4,21 @@ icon: hand-fist
 
 # How do I set an arm's target angle?
 
-**Goal:** send your `Arm` to an angle from a button, an autonomous routine or your own code.
+**Goal:** send your [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) to an angle from a button, an autonomous routine or your own code.
 
-This page assumes you already have an `Arm` in a subsystem. If you do not, build one with the [Arm tutorial](../tutorials/arm/) first; it ends with complete files you can copy.
+This page assumes you already have an [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) in a subsystem. If you do not, build one with the [Arm tutorial](../tutorials/arm/) first; it ends with complete files you can copy.
 
-YAMS drives the arm to a target with **closed loop** control: you give it an angle, and its controller keeps adjusting the voltage until the encoder says the arm is there. **Open loop** commands (`set` and `setVoltage`) send an output straight to the motor instead. [Open loop and closed loop](../tutorials/how-yams-drives-a-motor.md#open-loop-and-closed-loop) explains both.
+YAMS drives the arm to a target with **closed loop** control: you give it an angle, and its controller keeps adjusting the voltage until the encoder says the arm is there. **Open loop** commands ([`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)) send an output straight to the motor instead. [Open loop and closed loop](../tutorials/how-yams-drives-a-motor.md#open-loop-and-closed-loop) explains both.
 
 An arm's target is an `Angle` (`org.wpilib.units.measure.Angle`), for example `Degrees.of(25)`. YAMS gives you three ways to set it:
 
 | Use                                       | When                                                                    | Ends?                                                                         |
 | ----------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `arm.run(angle)`                          | Hold an angle for as long as a button is held, or as a default command. | No. It runs until something interrupts it.                                    |
-| `arm.runTo(angle, tolerance)`             | A step in a sequence or autonomous routine: go there, then move on.     | Yes, once the arm has stayed within `tolerance` of the angle for 0.1 seconds. |
+| [`arm.run(angle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)                          | Hold an angle for as long as a button is held, or as a default command. | No. It runs until something interrupts it.                                    |
+| [`arm.runTo(angle, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)             | A step in a sequence or autonomous routine: go there, then move on.     | Yes, once the arm has stayed within `tolerance` of the angle for 0.1 seconds. |
 | `arm.setMechanismPositionSetpoint(angle)` | Your own code, inside a command you already wrote.                      | It is a method, not a command. It sets the target once.                       |
 
-All three start the closed loop controller again if an open loop command stopped it. [When mechanism commands end](../understanding/run-vs-runto.md) explains `run` and `runTo` with the default command.
+All three start the closed loop controller again if an open loop command stopped it. [When mechanism commands end](../understanding/run-vs-runto.md) explains [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) with the default command.
 
 ## Add the commands to your subsystem
 
@@ -100,7 +100,7 @@ Declare the three in `ArmSubsystem.hpp`, as the [Arm tutorial](../tutorials/arm/
 
 ## Bind them to buttons
 
-Every target must be inside your soft limits. The [Arm tutorial](../tutorials/arm/motor-controller.md) sets `.withSoftLimits(Degrees.of(-20), Degrees.of(30))` in the `SmartMotorControllerConfig`, so -5 and 25 degrees are both reachable.
+Every target must be inside your soft limits. The [Arm tutorial](../tutorials/arm/motor-controller.md) sets `.withSoftLimits(Degrees.of(-20), Degrees.of(30))` in the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config), so -5 and 25 degrees are both reachable.
 
 {% tabs %}
 {% tab title="Commands v2" %}
@@ -155,21 +155,21 @@ driverController.FaceLeft().OnTrue(arm.RunTo(25_deg, 2_deg));
 {% endtab %}
 {% endtabs %}
 
-In Commands v3 a `Mechanism` already has a `run(...)` method that takes a coroutine, so the wrappers are called `setAngle`, `moveTo` and `hold`, as in the tutorial.
+In Commands v3 a `Mechanism` already has a [`run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) method that takes a coroutine, so the wrappers are called [`setAngle`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), `moveTo` and `hold`, as in the tutorial.
 
-If the target comes from a `Supplier<Angle>` (for example an aiming calculation), `run(supplier)` and `runTo(supplier, tolerance)` follow the supplier every loop. `runTo` ends once the arm has been within the tolerance of the supplier's current value for 0.1 seconds.
+If the target comes from a `Supplier<Angle>` (for example an aiming calculation), [`run(supplier)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`runTo(supplier, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) follow the supplier every loop. [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) ends once the arm has been within the tolerance of the supplier's current value for 0.1 seconds.
 
 ## Check it
 
-1. Start the simulation (or enable the robot) and open **NetworkTables > Mechanisms > Arm > mechanism** in your dashboard. `Arm` is the name you gave `ArmConfig.withTelemetry`.
+1. Start the simulation (or enable the robot) and open **NetworkTables > Mechanisms > Arm > mechanism** in your dashboard. [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) is the name you gave [`ArmConfig.withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config#builder-methods).
 2. Hold B. The drawn arm should swing to 25 degrees and stay there.
 3. Release B. The default command takes over and the arm returns to 0 degrees.
 
 ## If it did not work
 
-* **The arm stops short of the target.** The target is outside your soft limits. YAMS clamps the setpoint to the nearest limit and prints a warning ("Setpoint is higher than Mechanism ... upper limit") in the Driver Station. Widen the soft limits or pick a target inside them. A `runTo` to a clamped target never ends, because the arm never gets within tolerance.
+* **The arm stops short of the target.** The target is outside your soft limits. YAMS clamps the setpoint to the nearest limit and prints a warning ("Setpoint is higher than Mechanism ... upper limit") in the Driver Station. Widen the soft limits or pick a target inside them. A [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) to a clamped target never ends, because the arm never gets within tolerance.
 * **The arm sags below the target, or falls when you let go.** `kG` is still 0. The gains in the tutorial are placeholders; find `kG` and then `kP` with [Step 5: Tune it](../tutorials/arm/tune.md).
-* **`runTo` never ends.** The tolerance is tighter than the arm can hold. Try 2 or 3 degrees, and tune `kP`.
+* **[`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) never ends.** The tolerance is tighter than the arm can hold. Try 2 or 3 degrees, and tune `kP`.
 * **Something else.** See [Troubleshooting](../tutorials/troubleshooting.md).
 
 ## Read more

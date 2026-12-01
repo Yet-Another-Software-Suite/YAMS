@@ -12,7 +12,7 @@ The gains from step 1 are placeholders: `kS` is 0.1, `kV` is 0.12 and `kP` is 0.
 A flywheel is tuned the way [the shooter's tune step](../shooter-flywheels/tune.md) does it: `kV` first, with `kP` turned off, then a little `kP`. The difference here is that there are two wheels. This tutorial's wheels are alike, a Kraken X60 on each at 1:1, so you tune one and copy its gains to the other.
 
 {% hint style="info" %}
-**In simulation you are tuning the simulation's gains.** While the code runs in simulation, live tuning changes the `withSimClosedLoopController` and `withSimFeedforward` values. On the real robot it changes `withClosedLoopController` and `withFeedforward`.
+**In simulation you are tuning the simulation's gains.** While the code runs in simulation, live tuning changes the [`withSimClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) and [`withSimFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) values. On the real robot it changes [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control).
 {% endhint %}
 
 ## Before you start
@@ -38,7 +38,7 @@ Open [tuning.yassrobotics.com](https://tuning.yassrobotics.com/), pick **Simulat
 {% step %}
 ### Pick both wheels
 
-1. Under **Telemetry name**, choose `UpperFlyWheel`: the name from the upper motor's `withTelemetry`.
+1. Under **Telemetry name**, choose `UpperFlyWheel`: the name from the upper motor's [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config#builder-methods).
 2. Under **Live Tuning command**, choose `DoubleFlywheelSubsystem` (Commands v2 and C++) or `DoubleFlywheelMechanism` (Commands v3). Both wheels share it.
 3. Set **Type** to **Flywheel**, and **Second flywheel** to `LowerFlyWheel`.
 4. Press **Continue**.
@@ -62,7 +62,7 @@ The inversions are checked one wheel at a time, starting with `UpperFlyWheel`.
 
 <figure><img src="../../.gitbook/assets/live-tuner-tutorial-double-flywheel-inversions-upper.png" alt="Checking the upper wheel: the slider held at 1.00 V, the speed at 502 RPM, and Positive voltage moves forward ticked"><figcaption><p>The upper wheel spins forward at 1 V. The lower wheel is checked the same way next.</p></figcaption></figure>
 
-**Check it:** both wheels read **passed**, and the Live tune card opens. If the Live Tuner warns that a wheel's speed went the wrong way, that wheel's `withMotorInverted` in step 1 is wrong.
+**Check it:** both wheels read **passed**, and the Live tune card opens. If the Live Tuner warns that a wheel's speed went the wrong way, that wheel's [`withMotorInverted`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) in step 1 is wrong.
 {% endstep %}
 
 {% step %}
@@ -186,7 +186,7 @@ The numbers above are an example. Use the ones you found.
 
 ## If it did not work
 
-* **Only one wheel is in the Telemetry name list.** Check that `setupTelemetry()` is called on both `SmartMotorController`s, as in step 1.
+* **Only one wheel is in the Telemetry name list.** Check that [`setupTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) is called on both [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s, as in step 1.
 * **AdvantageScope: typing a value does nothing.** Turn on AdvantageScope's tuning mode, check the `Live Tuning` command is still running, and check you typed under `NT:/Tuning`, not `NT:/Mechanisms`.
 * **Live tuning stopped on its own.** A button press took over the subsystem. On the Live Tuner, the current trip or pressing Space also stops it. Start it again.
 * **The two wheels settle at different speeds with the same gains.** The wheels are not alike after all. Tune each one on its own.
@@ -202,4 +202,4 @@ Put it on the robot with [the arm's step 6: Run it on the robot](../arm/robot.md
 * A flywheel has no starting position and no soft limits, so skip those parts.
 * For the direction check, positive should spin each wheel the way that throws a game piece **out**.
 * On the first enable, press **A** (3000 RPM on both wheels) before you try the spin shots.
-* Tune `kS`, then `kV`, then `kP` again on the robot. Friction means real wheels need some `kS`. Copy the robot's numbers into `withClosedLoopController` and `withFeedforward`.
+* Tune `kS`, then `kV`, then `kP` again on the robot. Friction means real wheels need some `kS`. Copy the robot's numbers into [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control).

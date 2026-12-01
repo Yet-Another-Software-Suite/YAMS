@@ -3,7 +3,7 @@
 **Group:** [other](./)\
 **Source:** `vendordep/src/test/java/yams/ChineseRemainderTheoremTest.java`
 
-Checks `EasyCRT`, which finds a mechanism's position over more than one rotation from two absolute encoders on different pinions of the same gear (the Chinese remainder theorem). This lets a mechanism know where it is at boot without homing.
+Checks [`EasyCRT`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html), which finds a mechanism's position over more than one rotation from two absolute encoders on different pinions of the same gear (the Chinese remainder theorem). This lets a mechanism know where it is at boot without homing.
 
 ## Setup
 

@@ -24,7 +24,7 @@ layout:
 
 # Smart motor controllers
 
-A `SmartMotorController` is how YAMS drives one motor. You describe the motor once in a `SmartMotorControllerConfig` (its gearing, gains, limits and encoders), and a wrapper such as `TalonFXWrapper`, `SparkWrapper`, `NovaWrapper` or `A301Wrapper` applies it to the vendor's motor controller. The same config works on every supported motor controller.
+A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) is how YAMS drives one motor. You describe the motor once in a [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) (its gearing, gains, limits and encoders), and a wrapper such as `TalonFXWrapper`, [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper), [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) or [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) applies it to the vendor's motor controller. The same config works on every supported motor controller.
 
 New to YAMS? Read [How YAMS drives a motor](../../tutorials/how-yams-drives-a-motor.md) first. It explains the three layers (motor controller, mechanism, subsystem), the words rotor, mechanism and measurement, open and closed loop, and the units your gains are in.
 
@@ -38,7 +38,7 @@ New to YAMS? Read [How YAMS drives a motor](../../tutorials/how-yams-drives-a-mo
 | Keep settings already saved on the motor controller     | [`withResetPreviousConfig`](config/motor-basics.md#withresetpreviousconfig)                                                     |
 | Use different gains in simulation                       | [Simulation-only PID + feedforward](../../understanding/simulation-only-pid-+-feedforward.md)                                   |
 | Stop brownouts                                          | [Limiting power consumption](../../how-to-motor-controllers-and-sensors/limiting-power-consumption.md)                          |
-| Choose between a trapezoidal and an exponential profile | [Exponential profiles](../../understanding/exponential-profiles.md#when-to-use-each-profile-type)                               |
+| Choose between a trapezoidal and an exponential profile | [Exponential profiles](../../understanding/exponential-profiles/README.md#when-to-use-each-profile-type)                               |
 | Replace PID with a model based controller               | [LQR controllers](../../understanding/lqr-controllers.md)                                                                       |
 | Find your gains                                         | [Live tuning](../../how-to-tuning/live-tuning/)                                                                                 |
 
@@ -48,7 +48,7 @@ Not every option works on every motor controller. See [which options are not sup
 
 ## Reach the vendor objects yourself
 
-YAMS does not have an option for every vendor setting. For a setting it does not have, start from your own vendor config with [`withVendorConfig`](config/motor-basics.md#withvendorconfig). To call the vendor's API directly, fetch the vendor objects from the `SmartMotorController`. Both methods return `Object`, so cast to the class your wrapper holds:
+YAMS does not have an option for every vendor setting. For a setting it does not have, start from your own vendor config with [`withVendorConfig`](config/motor-basics.md#withvendorconfig). To call the vendor's API directly, fetch the vendor objects from the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller). Both methods return `Object`, so cast to the class your wrapper holds:
 
 ```java
 // A SparkWrapper around a SPARK Flex
@@ -58,11 +58,11 @@ SparkFlexConfig sparkFlexConfig = (SparkFlexConfig) smartMotorController.getMoto
 
 ## Motor options stay on the motor config
 
-A mechanism config such as `ArmConfig` never changes the `SmartMotorControllerConfig`. Soft limits, the starting position, gearing and gains are always set on the motor config. [Mechanism configs](../mechanism-configs/) lists what each mechanism config sets.
+A mechanism config such as [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config) never changes the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). Soft limits, the starting position, gearing and gains are always set on the motor config. [Mechanism configs](../mechanism-configs/) lists what each mechanism config sets.
 
 ## Simulation without a mechanism
 
-A mechanism class simulates its motor for you. A `SmartMotorController` used on its own needs `simIterate()` and `updateTelemetry()` called every loop: see [Running the simulation](config/simulation.md#running-the-simulation).
+A mechanism class simulates its motor for you. A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) used on its own needs [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) and [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) called every loop: see [Running the simulation](config/simulation.md#running-the-simulation).
 
 ## Learn more about motors
 

@@ -4,7 +4,7 @@ icon: sliders
 
 # LQRConfig
 
-An `LQRConfig` describes a mechanism and your tolerances for an [LQR](../../understanding/lqr-controllers.md). Build an `LQRController` from it and pass that to `withClosedLoopController(...)` on the motor config, in place of PID gains. To set one up step by step, see [How do I use LQR instead of PID?](../../how-to-tuning/how-do-i-use-lqr/).
+An [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config) describes a mechanism and your tolerances for an [LQR](../../understanding/lqr-controllers.md). Build an [`LQRController`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller) from it and pass that to [`withClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) on the motor config, in place of PID gains. To set one up step by step, see [How do I use LQR instead of PID?](../../how-to-tuning/how-do-i-use-lqr/).
 
 {% tabs %}
 {% tab title="Java" %}
@@ -46,7 +46,7 @@ The class is `yams::math::LQRConfig`, and the motor config takes it directly wit
 
 The motor, the gearing, and the moment of inertia. Required.
 
-`new LQRConfig(DCMotor motor, MechanismGearing gearing, MomentOfInertia moi)`. The model is built from these. An elevator does not use the moment of inertia, since its model comes from the carriage mass and drum radius given to `withElevator`, but the constructor still needs one: pass any, such as `KilogramSquareMeters.of(0.01)`.
+`new LQRConfig(DCMotor motor, MechanismGearing gearing, MomentOfInertia moi)`. The model is built from these. An elevator does not use the moment of inertia, since its model comes from the carriage mass and drum radius given to [`withElevator`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods), but the constructor still needs one: pass any, such as `KilogramSquareMeters.of(0.01)`.
 
 In C++ the model comes with the type: `WithFlywheelSystem(motor, moi, reduction)`, `WithArmSystem(motor, moi, reduction)` or `WithElevatorSystem(motor, mass, drumRadius, reduction)`.
 
@@ -104,7 +104,7 @@ Smaller `qelms` reaches speed faster. In C++: `WithFlywheelSystem(motor, moi, re
 
 ## `withControlEffort`
 
-The voltage the LQR treats as acceptable, its "relms". Default 12 V. Lower it for a gentler response that uses less voltage; raise it, up to 12 V, for a faster one. `withRelms(...)` is the same setting. In C++: `WithRElems({12.0})`.
+The voltage the LQR treats as acceptable, its "relms". Default 12 V. Lower it for a gentler response that uses less voltage; raise it, up to 12 V, for a faster one. [`withRelms(...)`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods) is the same setting. In C++: `WithRElems({12.0})`.
 
 ## `withMaxVoltage`
 
@@ -112,7 +112,7 @@ The most voltage the LQR outputs. Default 12 V. Lower it to cap the output, for 
 
 ## The loop period
 
-The LQR's model is worked out for a 20 ms period, the default closed loop control period. Java has no setter, so keep the default period with an LQR: `withClosedLoopControlPeriod` changes how often the loop runs but not the period the LQR was built for, and the Talon wrappers refuse it. In C++, `WithPeriod(...)` sets it.
+The LQR's model is worked out for a 20 ms period, the default closed loop control period. Java has no setter, so keep the default period with an LQR: [`withClosedLoopControlPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) changes how often the loop runs but not the period the LQR was built for, and the Talon wrappers refuse it. In C++, `WithPeriod(...)` sets it.
 
 ## `withAggressiveness` and `withMeasurementDelay`
 
@@ -128,16 +128,16 @@ Every value is a starting point. Change one at a time, as in [Tune it live](../.
 | Velocity qelms                 | `RadiansPerSecond.of(1.0)`, `MetersPerSecond.of(0.5)`                            | Lower it if an arm or elevator overshoots, or a flywheel is slow to reach speed. |
 | Model trust                    | `Radians.of(0.01)`, `RadiansPerSecond.of(0.1)`, or the same in meters            | Raise it if the estimate lags behind the real mechanism.                         |
 | Encoder trust                  | `Radians.of(0.01)`, `RadiansPerSecond.of(0.1)` on a flywheel, `Meters.of(0.001)` | Raise it if the output is noisy.                                                 |
-| `withControlEffort`            | `Volts.of(12)`                                                                   | Lower it for a gentler response.                                                 |
-| `withMaxVoltage`               | `Volts.of(12)`                                                                   | Lower it to cap the output.                                                      |
+| [`withControlEffort`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods)            | `Volts.of(12)`                                                                   | Lower it for a gentler response.                                                 |
+| [`withMaxVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods)               | `Volts.of(12)`                                                                   | Lower it to cap the output.                                                      |
 
-The qelms and trusts have no defaults: `withFlyWheel`, `withArm` or `withElevator` sets them.
+The qelms and trusts have no defaults: [`withFlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods), [`withArm`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods) or [`withElevator`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods) sets them.
 
 **The trust values** are standard deviations, and only their ratio matters. Measure the encoder trust as the encoder's noise, and set the model trust against it: [Find the encoder and model trust](../../how-to-tuning/how-do-i-use-lqr/#find-the-encoder-and-model-trust) shows how.
 
 ## Simulation only
 
-`withSimClosedLoopController(lqrController)` on the motor config uses the LQR only in simulation, with the real robot keeping its PID. Use it to try LQR, or to compare it with the PID, before deploying.
+[`withSimClosedLoopController(lqrController)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) on the motor config uses the LQR only in simulation, with the real robot keeping its PID. Use it to try LQR, or to compare it with the PID, before deploying.
 
 ```java
 config.withClosedLoopController(5.0, 0, 0.5)       // the robot runs this PID
@@ -148,7 +148,7 @@ config.withClosedLoopController(5.0, 0, 0.5)       // the robot runs this PID
 
 With `HIGH` telemetry, the LQR's values are tunable under `NT:/Tuning/<Mechanism>/<Motor>/closedloop/lqr/`, in the same units as the tunable setpoints. A field the LQR's type does not use is not published.
 
-| Field              | `LQRConfig` value      | Flywheel | Arm     | Elevator |
+| Field              | [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config) value      | Flywheel | Arm     | Elevator |
 | ------------------ | ---------------------- | -------- | ------- | -------- |
 | `qelms/position`   | Position qelms         |          | Degrees | Meters   |
 | `qelms/velocity`   | Velocity qelms         | RPM      | RPM     | m/s      |
@@ -164,7 +164,7 @@ A change rebuilds the LQR from every field, starting from the old one's estimate
 ## Things to know
 
 * **It always runs on the SystemCore,** on every motor controller, in a `Notifier` the wrapper starts in closed loop mode, with or without a mechanism class.
-* **No closed loop tolerance:** `withClosedLoopTolerance` with an `LQRController` throws an `IllegalArgumentException`.
+* **No closed loop tolerance:** [`withClosedLoopTolerance`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) with an [`LQRController`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller) throws an `IllegalArgumentException`.
 * **The feedforward still applies:** kS, kV, kG and kA are added to the LQR's output.
 * **Motion profiles still apply:** with a trapezoidal or exponential profile, the LQR tracks the profile's position and velocity.
 
@@ -173,11 +173,11 @@ A change rebuilds the LQR from every field, starting from the old one's estimate
 | Method                                    | What it does                                                                   |
 | ----------------------------------------- | ------------------------------------------------------------------------------ |
 | `LQRController(LQRConfig)`                | Builds the model, the regulator and the Kalman filter.                         |
-| `calculate(measured, position, velocity)` | One step for an arm (angles) or elevator (distances): the voltage to apply.    |
-| `calculate(measured, velocity)`           | One step for a flywheel.                                                       |
-| `reset(position, velocity)`               | Starts the Kalman filter at a state.                                           |
-| `retune(LQRConfig)`                       | Rebuilds the LQR from a new config, keeping its estimate. Live tuning uses it. |
-| `getType()`, `getConfig()`                | The LQR's type, and its config.                                                |
+| [`calculate(measured, position, velocity)`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller#calculate-overloads) | One step for an arm (angles) or elevator (distances): the voltage to apply.    |
+| [`calculate(measured, velocity)`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller#calculate-overloads)           | One step for a flywheel.                                                       |
+| [`reset(position, velocity)`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller#methods)               | Starts the Kalman filter at a state.                                           |
+| [`retune(LQRConfig)`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller#methods)                       | Rebuilds the LQR from a new config, keeping its estimate. Live tuning uses it. |
+| [`getType()`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#getters), [`getConfig()`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller#getters)                | The LQR's type, and its config.                                                |
 
 ## Code reference
 

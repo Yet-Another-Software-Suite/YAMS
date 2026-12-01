@@ -3,7 +3,7 @@
 **Group:** [swerve-drive](./)\
 **Source:** `vendordep/src/test/java/yams/commands3/telemetry/SwerveInputStreamTelemetryTest.java`
 
-Checks `SwerveInputStream.withTelemetry` in Commands v3: what each `TelemetryVerbosity` publishes, that reading the stream publishes it, and live tuning at `HIGH`. Valid dashboard edits change the stream's output while the Live Tuning command runs, invalid edits are replaced with the stream's value, and changes made in code are published without being overridden. It mirrors the [Commands v2 version](swerve-input-stream-telemetry-test-commands2.md), with the Live Tuning command run on the Commands v3 `Scheduler`.
+Checks `SwerveInputStream.withTelemetry` in Commands v3: what each [`TelemetryVerbosity`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/enums/TelemetryVerbosity.html) publishes, that reading the stream publishes it, and live tuning at `HIGH`. Valid dashboard edits change the stream's output while the Live Tuning command runs, invalid edits are replaced with the stream's value, and changes made in code are published without being overridden. It mirrors the [Commands v2 version](swerve-input-stream-telemetry-test-commands2.md), with the Live Tuning command run on the Commands v3 `Scheduler`.
 
 ## Setup
 

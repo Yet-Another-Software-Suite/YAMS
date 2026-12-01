@@ -3,7 +3,7 @@
 **Group:** [elevator](./)\
 **Source:** `vendordep/src/test/java/yams/mechs/ElevatorTest.java`
 
-Checks that an `Elevator` and its motor controller respond to duty cycle and height commands in simulation, on every motor controller YAMS supports. It also checks that the elevator turns a height setpoint into drum rotations correctly.
+Checks that an [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html) and its motor controller respond to duty cycle and height commands in simulation, on every motor controller YAMS supports. It also checks that the elevator turns a height setpoint into drum rotations correctly.
 
 ## Setup
 

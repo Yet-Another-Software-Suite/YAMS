@@ -49,7 +49,7 @@ The file starts as `WPILIB_TBD_<random>.wpilog`. Once the Driver Station connect
 {% step %}
 ### Turn on the DataLog for the swerve drive
 
-A DataLog name turns logging on, and it is set on each telemetry config. The drive, each module and each motor have their own config, and setting one does not set the others. In the swerve tutorial, change three `withTelemetry(...)` calls:
+A DataLog name turns logging on, and it is set on each telemetry config. The drive, each module and each motor have their own config, and setting one does not set the others. In the swerve tutorial, change three [`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) calls:
 
 <figure><img src="../.gitbook/assets/datalog-walkthrough-1-configure.gif" alt="Scrolling through SwerveSubsystem in the editor, stopping on each withDataLogName call: on the azimuth motor&#x27;s telemetry config in createModule, on each module&#x27;s telemetry config, and on the drive&#x27;s telemetry config in the constructor."><figcaption><p>The three places a DataLog name goes.</p></figcaption></figure>
 
@@ -100,7 +100,7 @@ The azimuth motor takes a `yams::telemetry::SmartMotorControllerTelemetryConfig`
 Starting each name with `Swerve/` puts everything in one `Swerve` group in AdvantageScope. The drive motors are left out here; give them a DataLog name the same way if you want them.
 
 {% hint style="info" %}
-**At competition**, keep the DataLog but stop sending to NetworkTables, so the dashboard link stays light. `withNetworkTables(...)` is read once, when the code starts, so drive it from a constant you set to `true` before you deploy for matches:
+**At competition**, keep the DataLog but stop sending to NetworkTables, so the dashboard link stays light. [`withNetworkTables(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config#builder-methods-output-channels) is read once, when the code starts, so drive it from a constant you set to `true` before you deploy for matches:
 
 ```java
 // Constants.COMPETITION is a boolean you add to Constants.java.
@@ -175,6 +175,6 @@ The sidebar has a `Swerve` group with the entries in the table above, and draggi
 ## If it did not work
 
 * **There is no `.wpilog` file.** The DataLog never started. Call `DataLogManager.start()` in the `Robot` constructor, as in [Start the DataLog](how-do-i-view-my-datalog-in-advantagescope.md#start-the-datalog).
-* **The `Swerve` group is missing, but NetworkTables shows the values.** That telemetry config has no `withDataLogName(...)`. The drive, each module and each motor need their own.
+* **The `Swerve` group is missing, but NetworkTables shows the values.** That telemetry config has no [`withDataLogName(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config#builder-methods-output-channels). The drive, each module and each motor need their own.
 * **A number you can see live isn't in the file.** Values you can edit under `NT:/Tuning`, such as gains, are not written to the DataLog.
 * **Something else.** See [Troubleshooting](../tutorials/troubleshooting.md).

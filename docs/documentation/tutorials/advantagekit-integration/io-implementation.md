@@ -4,9 +4,9 @@ icon: code
 
 # Step 2: Implement the IO class
 
-With YAMS, you only need **one IO implementation** that works for both real hardware and simulation. The `SmartMotorController` detects when it is running in simulation, and simulates the motor and the arm instead of talking to hardware.
+With YAMS, you only need **one IO implementation** that works for both real hardware and simulation. The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) detects when it is running in simulation, and simulates the motor and the arm instead of talking to hardware.
 
-The IO class builds the same YAMS arm as the [Arm tutorial](../arm/): a `SmartMotorControllerConfig`, a `TalonFXWrapper` and an `Arm`. It takes the subsystem (or mechanism) that owns it in its constructor, because the `SmartMotorControllerConfig` needs it. That class builds its own IO class in [Step 3](subsystem-and-robotcontainer.md), passing itself in.
+The IO class builds the same YAMS arm as the [Arm tutorial](../arm/): a [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config), a `TalonFXWrapper` and an [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm). It takes the subsystem (or mechanism) that owns it in its constructor, because the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) needs it. That class builds its own IO class in [Step 3](subsystem-and-robotcontainer.md), passing itself in.
 
 ## Arm IO implementation (works for real and sim)
 
@@ -208,7 +208,7 @@ public class ArmIOTalonFX implements ArmIO {
 {% endtab %}
 {% endtabs %}
 
-The subsystem only talks to the arm through this class, and only reads the logged inputs. Don't call the YAMS `Arm`'s own commands (`run()`, `runTo()`) from the subsystem: they read the motor directly, so replay could not reproduce them.
+The subsystem only talks to the arm through this class, and only reads the logged inputs. Don't call the YAMS [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm)'s own commands ([`run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`runTo()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)) from the subsystem: they read the motor directly, so replay could not reproduce them.
 
 {% hint style="success" %}
 **Why this works**: YAMS's simulation is built into every wrapper. When `Robot.isSimulation()` is true, the `TalonFXWrapper` (and every other wrapper) uses the `DCMotor`, the gearing and the arm's length to simulate the physics. You get a simulation without writing any simulation-specific code.

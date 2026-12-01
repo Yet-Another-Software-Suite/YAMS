@@ -4,7 +4,7 @@
 **Source:** `vendordep/src/test/native/cpp/TalonWrapperParityTest.cpp`\
 **Tags:** `[TalonParity]`
 
-Checks that the C++ `TalonFXWrapper` and `TalonFXSWrapper` configure a Talon the same way the Java wrappers do: gains, slots, commutation, Motion Magic, soft limits, ramps, followers, external encoders and simulation. Each test only uses API that existed before the fixes, so it would catch the old bug. New Talon API is tested in [TalonWrapperApiTest](../motor-controllers/talon-wrapper-api-test.md).
+Checks that the C++ [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html) and [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) configure a Talon the same way the Java wrappers do: gains, slots, commutation, Motion Magic, soft limits, ramps, followers, external encoders and simulation. Each test only uses API that existed before the fixes, so it would catch the old bug. New Talon API is tested in [TalonWrapperApiTest](../motor-controllers/talon-wrapper-api-test.md).
 
 ## Setup
 
