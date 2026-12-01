@@ -11,10 +11,10 @@ The [`swerve_skid_detection` example](https://github.com/Yet-Another-Software-Su
 
 [Swerve skid detection](./) is the reference for the ideas, and explains why the gyro's turn rate is needed. This page connects them to the code: what each file does, and where each idea lives in it.
 
-**It builds on:** the [Swerve Drive](../../tutorials/swerve-drive/) tutorial, whose [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) setup and [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) it reuses unchanged.
+**It builds on:** the [Swerve Drive](../../tutorials/swerve-drive/) tutorial, whose [`SwerveDrive`](../../../api-reference/java-reference/swerve/swerve-drive.md) setup and [`SwerveInputStream`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) it reuses unchanged.
 
 {% hint style="info" %}
-The example only uses public [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) getters ([`getModuleStates()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), [`getModulePositions()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), [`getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro)), so YAMS itself does not change. The threshold and deadband are starting points, and the robot has only run in simulation. The C++ port of YAMS has the same getters (`GetModuleStates()`, `GetModulePositions()`, `GetGyroRotation3d()`), so the C++ tab below shows the same detector in C++. There is no C++ example robot.
+The example only uses public [`SwerveDrive`](../../../api-reference/java-reference/swerve/swerve-drive.md) getters ([`getModuleStates()`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose), [`getModulePositions()`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose), [`getGyroRotation3d()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro)), so YAMS itself does not change. The threshold and deadband are starting points, and the robot has only run in simulation. The C++ port of YAMS has the same getters (`GetModuleStates()`, `GetModulePositions()`, `GetGyroRotation3d()`), so the C++ tab below shows the same detector in C++. There is no C++ example robot.
 {% endhint %}
 
 ## Run it first
@@ -61,7 +61,7 @@ Add `NT:/Mechanisms/swerve/field` to a 2D field. It shows the robot and the `Fil
 
 **What you should see:** simulated wheels never slip, so `Ratio` stays at about `1.0`, `IsSkidding` stays `false`, `SlippingModuleCount` stays at `0`, and `Filtered Pose` sits on top of the robot as it drives. The simulation shows the wiring works, not that a skid is caught. `SkidDetectorTest` checks the detecting itself: it feeds the detector two slipping left wheels, one slipping wheel, crawling speeds and random driving with no slip, and checks that a slipping wheel gets the gripping wheels' travel. To see a skid, try it on the robot: drive slowly into a wall, or have someone push the robot sideways while it drives, and watch `Ratio` jump above `1.35`.
 
-In simulation, the example uses the drive's own turn rate ([`drive.getFieldRelativeSpeed().omega`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)) in place of the gyro's, because the simulated Pigeon 2 does not report one. That is the wheel-fit turn rate the reference page warns about, and it is only safe because simulated wheels cannot slip. On the robot, `getGyroYawRate()` reads the Pigeon 2.
+In simulation, the example uses the drive's own turn rate ([`drive.getFieldRelativeSpeed().omega`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose)) in place of the gyro's, because the simulated Pigeon 2 does not report one. That is the wheel-fit turn rate the reference page warns about, and it is only safe because simulated wheels cannot slip. On the robot, `getGyroYawRate()` reads the Pigeon 2.
 
 ## Where each idea is in the code
 
@@ -81,7 +81,7 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `m
 
 `detect(...)` works out each wheel's translational speed, skips the check while the slowest wheel is under the deadband, and then decides which wheels slip. A wheel slips when its speed is more than the threshold away from the median wheel speed. When two wheels slip together (both left wheels, say), the median lands between the two pairs and no wheel is far enough from it, so it flags the wheels that are more than the threshold faster than the slowest one instead.
 
-`updateFilteredOdometry()` runs every loop from `periodic()`. It calls `detect(...)`, then `correctSlippingDeltas(...)`, which replaces each slipping wheel's new distance with the distance the gripping wheels say it rolled. It averages the gripping wheels' travel, after taking out the turn the gyro measured, then works out how far the slipping wheel moved along the way it points. Just skipping a slipping wheel would not work: the pose estimator would read it as stopped, and count about a quarter less travel with four wheels. The filtered estimator gets the gyro's own angle, [`drive.getGyroRotation3d().toRotation2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro), because [`drive.getRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) is YAMS's estimated heading, which vision and [`zeroGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) change.
+`updateFilteredOdometry()` runs every loop from `periodic()`. It calls `detect(...)`, then `correctSlippingDeltas(...)`, which replaces each slipping wheel's new distance with the distance the gripping wheels say it rolled. It averages the gripping wheels' travel, after taking out the turn the gyro measured, then works out how far the slipping wheel moved along the way it points. Just skipping a slipping wheel would not work: the pose estimator would read it as stopped, and count about a quarter less travel with four wheels. The filtered estimator gets the gyro's own angle, [`drive.getGyroRotation3d().toRotation2d()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro), because [`drive.getRotation()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) is YAMS's estimated heading, which vision and [`zeroGyro()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) change.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -380,7 +380,7 @@ The threshold and deadband in the example are starting points. Change these for 
 {% step %}
 ### Match your module locations
 
-Set `MODULE_LOCATIONS` in `Constants.SkidConstants` to the same `Translation2d` you give each module's [`SwerveModuleConfig.withLocation(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods), in the same order (front left, front right, back left, back right).
+Set `MODULE_LOCATIONS` in `Constants.SkidConstants` to the same `Translation2d` you give each module's [`SwerveModuleConfig.withLocation(...)`](../../../api-reference/java-reference/swerve/swerve-module-config.md#builder-methods), in the same order (front left, front right, back left, back right).
 
 **Check it:** drive straight and then spin in place on the robot. `Ratio` stays near `1.0` for both.
 {% endstep %}
@@ -404,7 +404,7 @@ Drive hard on carpet with `NT:/SkidDetection/Ratio` graphed in AdvantageScope. S
 {% step %}
 ### Reset both estimates together
 
-The example only resets the heading (`zeroHeading()`, on the zero gyro button). If you add a full reset (at the start of auto, for example), call [`drive.resetOdometry(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), then `filteredPoseEstimator.resetPosition(drive.getGyroRotation3d().toRotation2d(), filteredPositions, pose)`. Always pass the gyro's own angle, as `zeroHeading()` does.
+The example only resets the heading (`zeroHeading()`, on the zero gyro button). If you add a full reset (at the start of auto, for example), call [`drive.resetOdometry(pose)`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose), then `filteredPoseEstimator.resetPosition(drive.getGyroRotation3d().toRotation2d(), filteredPositions, pose)`. Always pass the gyro's own angle, as `zeroHeading()` does.
 
 **Check it:** after the reset, the robot and `Filtered Pose` sit on the same spot on the 2D field.
 {% endstep %}
@@ -415,5 +415,5 @@ The example only resets the heading (`zeroHeading()`, on the zero gyro button). 
 * **`IsSkidding` turns true while the robot spins in place.** Your gyro's yaw rate has the wrong sign for WPILib (`+Z` up, counterclockwise positive). Negate the rate `getGyroYawRate()` returns.
 * **`IsSkidding` flickers true at crawling speed.** Raise `MIN_MODULE_TRANSLATIONAL_SPEED`, from `0.20 m/s` to `0.30 m/s` for example.
 * **`IsSkidding` turns true on every hard acceleration.** `SKID_RATIO_THRESHOLD` is too low for your robot: raise it as in [Log before you filter](#log-before-you-filter).
-* **`Filtered Pose` drifts away from the robot during normal driving.** Check that `MODULE_LOCATIONS` is in the same order as [`drive.getModulePositions()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose): front left, front right, back left, back right.
+* **`Filtered Pose` drifts away from the robot during normal driving.** Check that `MODULE_LOCATIONS` is in the same order as [`drive.getModulePositions()`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose): front left, front right, back left, back right.
 * **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).
