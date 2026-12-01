@@ -34,3 +34,4 @@ The examples live in [`examples/`](https://github.com/Yet-Another-Software-Suite
 | [Shoot on the move](shoot-on-the-move/) | Aims, sets its shooter speed and feeds only when the shot is ready, while it keeps driving. |
 | [Collision and jerk detection](collision-jerk-detection/) | Notices when it hits a wall or another robot, without mistaking hard driving for a hit. |
 | [Power health monitoring](power-health-monitoring/) | Watches the battery voltage and slows the drive smoothly as it sags, before the robot browns out. |
+| [Swerve skid detection](swerve-skid-detection/) | Spots a swerve wheel slipping on the carpet, using the gyro's turn rate, and counts it as rolling only as far as the gripping wheels did, so its position estimate stays right. |
