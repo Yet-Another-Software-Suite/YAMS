@@ -203,9 +203,9 @@ For a flywheel, use its diameter as the length. If you know the moment of inerti
 
 `getContinuousWrapping()` and `getContinuousWrappingMin()` are now `getWrappingMax()` and `getWrappingMin()`, with `isWrappingContinuous()` (`GetWrappingMax`, `GetWrappingMin` and `IsWrappingContinuous` in C++). Continuous wrapping can't be combined with soft limits; [`withWrapping`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) can.
 
-### Live tuning you set up yourself
+### Live tuning
 
-YAMS mechanisms register the "Live Tuning" command for you. Only if you call [`setupTelemetry(NetworkTable, NetworkTable)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) yourself, call [`setupLiveTuning()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) on the config after it:
+Live tuning is still automatic when a motor's telemetry is `TelemetryVerbosity.HIGH`: YAMS mechanisms, and [`setupTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) with no arguments, register the "Live Tuning" command for you. Nothing changes unless you call [`setupTelemetry(NetworkTable, NetworkTable)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) yourself. Then call [`setupLiveTuning()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) after it:
 
 ```java
 motor.setupTelemetry(telemetryTable, tuningTable);
