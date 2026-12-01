@@ -142,6 +142,8 @@
   * [The power health monitoring example](advanced/power-health-monitoring/the-example.md)
 * [Swerve skid detection](advanced/swerve-skid-detection/README.md)
   * [The swerve skid detection example](advanced/swerve-skid-detection/the-example.md)
+* [Tilt-scaled odometry](advanced/tilt-scaled-odometry/README.md)
+  * [The tilt-scaled odometry example](advanced/tilt-scaled-odometry/the-example.md)
 
 ## Reference
 
