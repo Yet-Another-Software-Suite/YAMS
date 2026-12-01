@@ -143,7 +143,15 @@ There is no direct accessor for the underlying `SwerveDrivePoseEstimator`. [`Swe
 | Method              | Returns | Description                                                                                                        |
 | ------------------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
 | [`updateTelemetry()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#updateTelemetry%28%29) | `void`  | Updates the pose estimator and publishes pose, module states, and speeds to NetworkTables. Call from `periodic()`. |
-| [`simIterate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#simIterate%28%29)      | `void`  | Advances the swerve physics simulation by one loop iteration. Call from `simulationPeriodic()`.                    |
+| [`simIterate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#simIterate%28%29)      | `void`  | Advances the swerve physics simulation by one simulation period of its motor controllers, 20 ms by default. Call from `simulationPeriodic()`, or from a `Notifier` as often as that period. |
+
+`simIterate()`, `updateTelemetry()`, `addVisionMeasurement(...)`, `setVisionMeasurementStdDevs(...)` and `resetOdometry(...)`, which change the pose estimator and the simulation, hold the drive's lock. So `simIterate()` can run from its own thread, such as a `Notifier` stepping the simulation every millisecond, while the robot loop updates telemetry and a vision thread adds measurements. Getters read the latest value without the lock. The gyro supplier runs while the lock is held, so it must never wait on another thread: see [Gyro](swerve-drive-config.md#gyro).
+
+```java
+// Every motor's config: new SmartMotorControllerConfig(...).withSimulationPeriod(Milliseconds.of(1))
+Notifier simulation = new Notifier(drive::simIterate);
+simulation.startPeriodic(0.001);
+```
 
 ***
 

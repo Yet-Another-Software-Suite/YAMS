@@ -89,6 +89,10 @@ Both overloads require a name; there is no name-less [`withTelemetry(...)`](http
 
 `withRotation` (or `withGyro`) takes the gyro's full attitude as a `Rotation3d` supplier (most gyros expose one, e.g. `Pigeon2.getRotation3d()`).
 
+{% hint style="warning" %}
+The [`SwerveDrive`](swerve-drive.md) calls the gyro supplier while holding its lock. Keep the supplier fast, and never let it wait on another thread. If it waits for a lock, or a result, from a thread that is itself waiting to use the drive, such as a vision thread calling `addVisionMeasurement(...)`, the two lock up. Read the gyro's latest value instead, as `pigeon::getRotation3d` does.
+{% endhint %}
+
 [`GyroAxis`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/enums/GyroAxis.html) ([`yams.core.mechanisms.config.enums.GyroAxis`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/enums/GyroAxis.html)) says which axis of the gyro points up through the robot, so a gyro mounted on its side still reads the robot's heading:
 
 | Value   | Meaning                                                                                                                                |
