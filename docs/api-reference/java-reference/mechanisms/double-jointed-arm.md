@@ -173,6 +173,8 @@ Both packages have the same method names and parameters. Commands v2 returns `or
 | [`getPosition()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DoubleJointedArm.html#getPosition%28%29)         | `Translation2d` | The end of the upper arm, from the lower arm's axis                                                                                                        |
 | [`getName()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DoubleJointedArm.html#getName%28%29)             | `String`        | The mechanism telemetry name                                                                                                                               |
 
+`simIterate()` and `updateTelemetry()` hold the double jointed arm's lock, so `simIterate()` can run from its own thread, such as a `Notifier` stepping the simulation every millisecond, while the robot loop runs `updateTelemetry()`. The motor controllers are not thread safe: setpoints and getters go straight to them, without the lock.
+
 ***
 
 ## Examples

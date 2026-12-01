@@ -55,6 +55,6 @@ public class ShootOnTheMoveTeleop implements OpMode {
     ready.whileTrue(robot.feeder.feed());
 
     // Press Y to make the way the robot faces now "forward".
-    robot.driverController.y().onTrue(robot.drive.zeroGyro());
+    robot.driverController.y().onTrue(robot.drive.zeroOdometryHeading());
   }
 }

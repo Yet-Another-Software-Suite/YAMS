@@ -65,6 +65,11 @@ class SwerveDriveConfig {
    * The attitude is taken to be this yaw with no roll or pitch, so anti-tipping does nothing and
    * WithGyroHeadingAxis has nothing to rotate. Use the Rotation3d overload for either.
    *
+   * The drive calls this supplier while holding its lock. Keep it fast, and never let it wait on
+   * another thread: if it waits for a lock, or a result, from a thread that is itself waiting to use
+   * the SwerveDrive, such as a vision thread calling AddVisionMeasurement(), the two lock up. Read
+   * the gyro's latest value instead.
+   *
    * @param gyroSupplier Callable returning the current gyro angle.
    * @return *this for chaining.
    */
@@ -72,6 +77,11 @@ class SwerveDriveConfig {
 
   /**
    * Same as WithRotation: supply the gyro's full 3D attitude.
+   *
+   * The drive calls this supplier while holding its lock. Keep it fast, and never let it wait on
+   * another thread: if it waits for a lock, or a result, from a thread that is itself waiting to use
+   * the SwerveDrive, such as a vision thread calling AddVisionMeasurement(), the two lock up. Read
+   * the gyro's latest value instead.
    *
    * @param gyroSupplier Callable returning the gyro's attitude.
    * @return *this for chaining.
@@ -81,6 +91,11 @@ class SwerveDriveConfig {
   /**
    * Supply the robot's rotation from the gyro, as its full 3D attitude. See WithGyroHeadingAxis for
    * a gyro that is not mounted flat.
+   *
+   * The drive calls this supplier while holding its lock. Keep it fast, and never let it wait on
+   * another thread: if it waits for a lock, or a result, from a thread that is itself waiting to use
+   * the SwerveDrive, such as a vision thread calling AddVisionMeasurement(), the two lock up. Read
+   * the gyro's latest value instead.
    *
    * @param rotationSupplier Callable returning the gyro's attitude.
    * @return *this for chaining.

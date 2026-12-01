@@ -375,6 +375,12 @@ public abstract class SwerveDriveConfig<T extends SwerveDriveConfig<T>> {
    * (or the axis set with {@link #withGyroHeadingAxis(GyroAxis)}), and its roll and pitch are what
    * anti-tipping corrects with (see {@link #withAntiTipping(AntiTipping)}).
    *
+   * <p><b>The drive calls this supplier while holding its lock.</b> Keep it fast, and never let it wait on
+   * another thread: if it waits for a lock, or a result, from a thread that is itself waiting to use the
+   * {@link yams.core.mechanisms.swerve.SwerveDrive}, such as a vision thread calling
+   * {@code addVisionMeasurement(...)}, the two lock up. Read the gyro's latest value instead, as
+   * {@code pigeon::getRotation3d} does.
+   *
    * @param rotation {@link Supplier} for the robot's attitude, such as {@code pigeon::getRotation3d}
    *                 or {@code imu::getRotation3d}.
    * @return {@link SwerveDriveConfig} for chaining.
@@ -387,6 +393,12 @@ public abstract class SwerveDriveConfig<T extends SwerveDriveConfig<T>> {
 
   /**
    * Same as {@link #withRotation(Supplier)}: set the gyro, as the robot's attitude.
+   *
+   * <p><b>The drive calls this supplier while holding its lock.</b> Keep it fast, and never let it wait on
+   * another thread: if it waits for a lock, or a result, from a thread that is itself waiting to use the
+   * {@link yams.core.mechanisms.swerve.SwerveDrive}, such as a vision thread calling
+   * {@code addVisionMeasurement(...)}, the two lock up. Read the gyro's latest value instead, as
+   * {@code pigeon::getRotation3d} does.
    *
    * @param gyro {@link Supplier} for the robot's attitude, such as {@code pigeon::getRotation3d} or
    *             {@code imu::getRotation3d}.

@@ -227,14 +227,14 @@ public class DifferentialMechanism extends SmartPositionalMechanism {
   }
 
   @Override
-  public void updateTelemetry() {
+  public synchronized void updateTelemetry() {
     m_leftSMC.updateTelemetry();
     m_rightSMC.updateTelemetry();
     m_telemetry.updateLoopTime();
   }
 
   @Override
-  public void simIterate() {
+  public synchronized void simIterate() {
     if (m_leftSim.isPresent() && m_leftSMC.getSimSupplier().isPresent() && m_rightSim.isPresent() && m_rightSMC.getSimSupplier().isPresent()) {
       m_leftSMC.getSimSupplier().get().updateSimState();
       m_leftSMC.simIterate();

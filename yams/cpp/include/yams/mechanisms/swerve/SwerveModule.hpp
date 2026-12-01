@@ -4,6 +4,7 @@
 #pragma once
 
 #include <functional>
+#include <mutex>
 #include <optional>
 #include <string>
 #include <wpi/math/kinematics/SwerveModulePosition.hpp>
@@ -167,6 +168,11 @@ class SwerveModule {
   motorcontrollers::SmartMotorController* GetAzimuthMotorController() const;
 
  private:
+  /**
+   * Held by SimIterate() and UpdateTelemetry(), so SimIterate() can run from its own thread, such as a
+   * Notifier stepping the simulation every millisecond, while the robot loop runs UpdateTelemetry().
+   */
+  std::mutex m_mutex;
   config::SwerveModuleConfig* m_config{nullptr};
   /** Used for the loop time only; module state/encoder telemetry lives in m_swerveModuleTelemetry.
    */

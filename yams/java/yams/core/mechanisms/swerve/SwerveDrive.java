@@ -49,6 +49,14 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  * <p>This core class holds swerve state, odometry, and physics simulation only. Command
  * factories such as {@code drive()} live on {@link yams.commands2.swerve.SwerveDrive}, which
  * extends this class. See that class's Javadoc for a full usage example.
+ *
+ * <p>{@link #simIterate()}, {@link #updateTelemetry()}, {@link #addVisionMeasurement(Pose2d, double)},
+ * {@link #setVisionMeasurementStdDevs(Matrix)} and {@link #resetOdometry(Pose2d)}, which change the pose
+ * estimator and the simulation, hold the drive's lock. So
+ * {@link #simIterate()} can run from its own thread, such as a {@link org.wpilib.system.Notifier} stepping the
+ * simulation every millisecond, while the robot loop updates telemetry and a vision thread adds measurements.
+ * Getters read the latest value without the lock. The gyro supplier runs while the lock is held: see
+ * {@link SwerveDriveConfig#withGyro(java.util.function.Supplier)}.
  */
 public class SwerveDrive {
   /**
@@ -434,7 +442,12 @@ public class SwerveDrive {
     resetOdometry(new Pose2d(getPose().getTranslation(), Rotation2d.ZERO));
   }
 
-  /** Same as {@link #zeroOdometryHeading()}: field relative "forward" becomes the way the robot faces. */
+  /**
+   * Same as {@link #zeroOdometryHeading()}: field relative "forward" becomes the way the robot faces.
+   *
+   * @deprecated Use {@link #zeroOdometryHeading()}, or {@link #resetOdometry(Pose2d)} to set the whole pose.
+   */
+  @Deprecated
   public void zeroGyro() {
     zeroOdometryHeading();
   }
@@ -457,7 +470,7 @@ public class SwerveDrive {
    * @param pose The pose to set the odometry to. Field relative, blue-origin where 0deg is facing
    *             towards RED alliance.
    */
-  public void resetOdometry(Pose2d pose) {
+  public synchronized void resetOdometry(Pose2d pose) {
     //    if (RobotBase.isSimulation() && m_config.getMapleDriveSim().isPresent())
     //    {
     //      m_config.getMapleDriveSim().get().resetOdometry(pose);
@@ -607,7 +620,7 @@ public class SwerveDrive {
    *                                 fit a line to it with the calculated optimal standard deviation. (Units should be meters per
    *                                 pixel). By optimizing this you can get * vision accurate to inches instead of feet.
    */
-  public void addVisionMeasurement(Pose2d robotPose, double timestamp, Matrix<N3, N1> visionMeasurementStdDevs) {
+  public synchronized void addVisionMeasurement(Pose2d robotPose, double timestamp, Matrix<N3, N1> visionMeasurementStdDevs) {
     m_poseEstimator.addVisionMeasurement(robotPose, timestamp, visionMeasurementStdDevs);
   }
 
@@ -620,7 +633,7 @@ public class SwerveDrive {
    *                                 numbers to trust global measurements from vision less. This
    *                                 matrix is in the form [x, y, theta], with units in meters and radians.
    */
-  public void setVisionMeasurementStdDevs(Matrix<N3, N1> visionMeasurementStdDevs) {
+  public synchronized void setVisionMeasurementStdDevs(Matrix<N3, N1> visionMeasurementStdDevs) {
     m_poseEstimator.setVisionMeasurementStdDevs(visionMeasurementStdDevs);
   }
 
@@ -632,7 +645,7 @@ public class SwerveDrive {
    * @param timestamp Timestamp the measurement was taken as time since startup, should be taken
    *                  from {@link Timer#getTimestamp()} or similar sources.
    */
-  public void addVisionMeasurement(Pose2d robotPose, double timestamp) {
+  public synchronized void addVisionMeasurement(Pose2d robotPose, double timestamp) {
     m_poseEstimator.addVisionMeasurement(robotPose, timestamp);
   }
 
@@ -645,7 +658,7 @@ public class SwerveDrive {
   }
 
   /** Update the telemetry and {@link SwerveDrivePoseEstimator} of the drive. */
-  public void updateTelemetry() {
+  public synchronized void updateTelemetry() {
     updatePoseEstimator();
     Pose2d robotPose = getPose();
     SwerveModuleVelocity[] currentStates = getModuleStates();
@@ -668,7 +681,7 @@ public class SwerveDrive {
   }
 
   /** Simulate the drive, updating the gyroscope based off of module states. */
-  public void simIterate() {
+  public synchronized void simIterate() {
     // If MapleSim is configured, update it.
     //    if (m_config.getMapleDriveSim().isPresent())
     //    {

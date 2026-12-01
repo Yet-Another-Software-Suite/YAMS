@@ -51,6 +51,8 @@ JAVA_GROUPS = [
     # A pivot driven into its hard stops, and a Talon set to a position, on every motor controller:
     # simulated Talons, which Phoenix runs in real time.
     {"group": "hard-stops", "test-filter": '--tests "yams.mechs.HardStopTest"'},
+    # Every mechanism's simIterate() on a Notifier while the robot loop runs updateTelemetry(): none lock up.
+    {"group": "mechanism-concurrency", "test-filter": '--tests "yams.mechs.MechanismConcurrencyTest"'},
     # Four module swerve drives on a Pigeon2: TalonFX and SPARK MAX both ways round, and mixes of
     # SPARK MAX, SPARK Flex, TalonFXS and TalonFX, all with the same PID gains. Also SwerveInputStream
     # aiming and telemetry for Commands v2 and v3, on SPARK MAX swerve drives, which take a second.

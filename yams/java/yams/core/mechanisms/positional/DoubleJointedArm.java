@@ -321,14 +321,14 @@ public class DoubleJointedArm extends SmartPositionalMechanism {
   //        self.l2*np.cos(theta2)) return np.array([[theta1, theta2]]).T
 
   @Override
-  public void updateTelemetry() {
+  public synchronized void updateTelemetry() {
     m_lowerSMC.updateTelemetry();
     m_upperSMC.updateTelemetry();
     m_telemetry.updateLoopTime();
   }
 
   @Override
-  public void simIterate() {
+  public synchronized void simIterate() {
     if (m_lowerArmSim.isPresent() && m_lowerSMC.getSimSupplier().isPresent() && m_upperArmSim.isPresent() && m_upperSMC.getSimSupplier().isPresent()) {
       m_lowerSMC.getSimSupplier().get().updateSimState();
       m_lowerSMC.simIterate();

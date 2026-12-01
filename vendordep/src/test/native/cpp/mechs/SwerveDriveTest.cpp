@@ -29,7 +29,13 @@
 #include <wpi/system/Timer.hpp>
 #include <wpi/util/array.hpp>
 
+#include <atomic>
+#include <chrono>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <future>
+#include <thread>
 #include <stdexcept>
 #include <functional>
 #include <wpi/units/force.hpp>
@@ -59,6 +65,16 @@
 #include "yams/mechanisms/swerve/utility/SwerveInputStream.hpp"
 #include "yams/motorcontrollers/SmartMotorControllerConfig.hpp"
 #include "yams/motorcontrollers/remote/TalonFXWrapper.hpp"
+
+// Wrap statements that call a deprecated function, for the tests that keep testing it until it is removed.
+#if defined(_MSC_VER)
+#define YAMS_BEGIN_IGNORE_DEPRECATED __pragma(warning(push)) __pragma(warning(disable : 4996))
+#define YAMS_END_IGNORE_DEPRECATED __pragma(warning(pop))
+#else
+#define YAMS_BEGIN_IGNORE_DEPRECATED \
+  _Pragma("GCC diagnostic push") _Pragma("GCC diagnostic ignored \"-Wdeprecated-declarations\"")
+#define YAMS_END_IGNORE_DEPRECATED _Pragma("GCC diagnostic pop")
+#endif
 
 namespace yams::test {
 
@@ -439,6 +455,59 @@ TEST_CASE_METHOD(SwerveDriveTestFixture, "SwerveDriveTest.TelemetryAndSimRunWith
   CHECK_NOTHROW(SchedulerHelper::RunForDuration(0.5_s));
 }
 
+// The robot loop's UpdateTelemetry(), a vision thread's AddVisionMeasurement(), and a thread stepping the
+// simulation every millisecond, as a Notifier does, use the drive at the same time without ever locking up: the loop
+// finishes in time, and the simulation and vision threads keep running. A lockup ends the test run with a failure
+// instead of hanging it.
+TEST_CASE_METHOD(SwerveDriveTestFixture, "SwerveDriveTest.ConcurrentUseNeverLocksUp",
+                 "[SwerveDriveTest]") {
+  std::atomic<bool> running{true};
+  std::atomic<int> simSteps{0};
+  std::thread simulation([&] {
+    while (running) {
+      m_drive->SimIterate();
+      ++simSteps;
+      std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+  });
+  // A camera pipeline on its own thread, adding a measurement as soon as each one is ready.
+  std::atomic<int> visionMeasurements{0};
+  std::thread vision([&] {
+    while (running) {
+      m_drive->AddVisionMeasurement(m_drive->GetPose(), wpi::Timer::GetTimestamp());
+      ++visionMeasurements;
+    }
+  });
+  auto loop = std::async(std::launch::async, [&] {
+    for (int i = 0; i < 500; ++i) {
+      m_drive->UpdateTelemetry();
+      m_drive->SetRobotRelativeChassisSpeeds(wpi::math::ChassisVelocities{1_mps, 0.5_mps, 1_rad_per_s});
+      (void)m_drive->GetPose();
+      (void)m_drive->GetModuleStates();
+      (void)m_drive->GetModulePositions();
+      (void)m_drive->GetRobotRelativeSpeed();
+      if (i % 50 == 0) {
+        m_drive->ResetOdometry(wpi::math::Pose2d{});
+        m_drive->ZeroOdometryHeading();
+        m_drive->LockPose();
+      }
+      std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+  });
+  if (loop.wait_for(std::chrono::seconds(30)) != std::future_status::ready) {
+    std::fputs("SwerveDriveTest.ConcurrentUseNeverLocksUp: the robot loop locked up while the simulation stepped\n",
+               stderr);
+    std::fflush(stderr);
+    std::_Exit(1);
+  }
+  running = false;
+  simulation.join();
+  vision.join();
+  CHECK_NOTHROW(loop.get());
+  CHECK(simSteps > 0);
+  CHECK(visionMeasurements > 0);
+}
+
 // The initial pose matches the starting pose supplied in the config.
 TEST_CASE_METHOD(SwerveDriveTestFixture, "SwerveDriveTest.InitialPoseIsOrigin",
                  "[SwerveDriveTest]") {
@@ -474,9 +543,11 @@ TEST_CASE_METHOD(SwerveDriveTestFixture, "SwerveDriveTest.ResetOdometryLeavesThe
   CHECK(m_drive->GetGyroAngle().value() == Catch::Approx(gyroBefore).margin(0.1));
   CHECK(m_drive->GetRotation().Degrees().value() == Catch::Approx(0.0).margin(0.1));
 
-  // ZeroGyro is the same.
+  // ZeroGyro is the same. It is deprecated, and still tested until it is removed.
   m_drive->ResetOdometry(wpi::math::Pose2d{1.0_m, 2.0_m, wpi::math::Rotation2d{45.0_deg}});
+  YAMS_BEGIN_IGNORE_DEPRECATED
   m_drive->ZeroGyro();
+  YAMS_END_IGNORE_DEPRECATED
   CHECK(m_drive->GetGyroAngle().value() == Catch::Approx(gyroBefore).margin(0.1));
   CHECK(m_drive->GetRotation().Degrees().value() == Catch::Approx(0.0).margin(0.1));
   CHECK(m_drive->GetPose().X().value() == Catch::Approx(1.0).margin(0.01));
@@ -552,7 +623,9 @@ TEST_CASE_METHOD(SwerveDriveTestFixture, "SwerveDriveTest.ZeroGyroDoesNotCrash",
                  "[SwerveDriveTest]") {
   m_simGyro = 45.0_deg;
   m_drive->ResetOdometry(wpi::math::Pose2d{0_m, 0_m, wpi::math::Rotation2d{45.0_deg}});
+  YAMS_BEGIN_IGNORE_DEPRECATED
   CHECK_NOTHROW(m_drive->ZeroGyro());
+  YAMS_END_IGNORE_DEPRECATED
   CHECK(m_drive->GetPose().Rotation().Degrees().value() == Catch::Approx(0.0).margin(1.0));
 }
 

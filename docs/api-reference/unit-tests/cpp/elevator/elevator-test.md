@@ -21,6 +21,7 @@ Checks that an elevator moves in simulation on every supported motor controller,
 | `ElevatorTest.SMCPositionPID`      | A command that calls `SetPosition(2 m)` on the motor controller moves the elevator toward the setpoint. It runs for 20 s, or 1 s on a Talon.                                      |
 | `ElevatorTest.ElevatorDutyCycle`   | With an [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html) and its `Set(1.0)` command scheduled, a full duty cycle command moves the elevator up.                                                                         |
 | `ElevatorTest.ElevatorPositionPID` | `SetMeasurementPositionSetpoint(0.5 m)` makes `GetMeasurementSetpoint()` return 0.5 m. Then, with the [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html)'s `RunTo(2 m)` command scheduled, the elevator moves toward 2 m. |
+| `ElevatorTest.ElevatorNeverLocksUpWithASimulationThread` | On a SPARK MAX, an `Elevator`'s `SimIterate()` runs on its own thread every millisecond while the robot loop drives the motor and runs `UpdateTelemetry()` 300 times. That loop finishes within 30 s and the simulation keeps stepping. A lockup ends the test run with a failure instead of hanging it. |
 
 ## Run it
 

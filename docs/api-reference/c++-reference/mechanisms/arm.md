@@ -76,6 +76,8 @@ C++ keeps the `IsNear(...)` name for this trigger factory. The Java API renamed 
 | `VisualizationUpdate`  | `void VisualizationUpdate() override`                | Syncs Mechanism2d with current encoder reading, and publishes the Mechanism2d window again (protected `SmartMechanism::PublishMechanismWindow()`) so it moves in the Sim GUI and dashboards |
 | `GetName`              | `std::string GetName() const override`               | Returns the mechanism name                                                                                                                                                                  |
 
+`SimIterate()` and `UpdateTelemetry()` hold the arm's mutex, so `SimIterate()` can run from its own thread, such as a `Notifier` stepping the simulation every millisecond, while the robot loop runs `UpdateTelemetry()`. The motor controllers are not thread safe: setpoints and getters go straight to them, without the mutex.
+
 ***
 
 ## Inherited from SmartMechanism

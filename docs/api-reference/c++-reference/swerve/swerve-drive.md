@@ -44,7 +44,7 @@ explicit SwerveDrive(SwerveDriveConfig* config)
 | `GetPose`                             | `wpi::math::Pose2d GetPose()`                                                                            | Current estimated robot pose from the pose estimator.                               |
 | `ResetOdometry`                       | `void ResetOdometry(wpi::math::Pose2d pose)`                                                             | Resets the estimator to `pose`. The gyro is not changed.                            |
 | `ZeroOdometryHeading`                 | `void ZeroOdometryHeading()`                                                                             | Resets the odometry heading to zero, keeping the position. The gyro is not changed. |
-| `ZeroGyro`                            | `void ZeroGyro()`                                                                                        | Same as `ZeroOdometryHeading()`.                                                    |
+| `ZeroGyro`                            | `void ZeroGyro()`                                                                                        | **Deprecated.** Same as `ZeroOdometryHeading()`. Use it instead, or `ResetOdometry(pose)` to set the whole pose. |
 | `AddVisionMeasurement`                | `void AddVisionMeasurement(wpi::math::Pose2d robotPose, wpi::units::second_t timestamp)`                 | Fuses a vision pose measurement.                                                    |
 | `AddVisionMeasurement` (with stddevs) | `void AddVisionMeasurement(wpi::math::Pose2d, wpi::units::second_t, const wpi::util::array<double, 3>&)` | Vision measurement with custom standard deviations.                                 |
 | `SetVisionMeasurementStdDevs`         | `void SetVisionMeasurementStdDevs(const wpi::util::array<double, 3>& stdDevs)`                           | Sets default vision measurement standard deviations.                                |
@@ -95,7 +95,7 @@ There is no direct accessor for the underlying `wpi::math::SwerveDrivePoseEstima
 | `ResetTranslationPID` | `void ResetTranslationPID()`                                                     | Resets the translation PID controller state.                                                                                                                                                                                                              |
 
 {% hint style="info" %}
-When both a translation and a rotation controller are configured, `SwerveDrive` also publishes a live-tuning command through WPILib tunables at `Mechanisms/<name>/tuning` (see [Telemetry & DataLog](swerve-drive.md#telemetry--datalog) below). Running it resets both PID controllers, then every loop checks a tunable `AutoAlignEnabled` boolean and, while `true`, calls `DriveToPoseSetpoint(...)` against a tunable target pose (`autoalign/setpoint/x`/`autoalign/setpoint/y`/`autoalign/setpoint/rot`, published under `Tuning/<name>/` in NetworkTables), useful for tuning `WithTranslationController`/`WithRotationController` gains (or driving to an arbitrary pose) without redeploying code. The same command also drives the shared module drive/azimuth PID tuning fields (`modules/drive/*`, `modules/azimuth/*`); see [Telemetry & DataLog](swerve-drive.md#telemetry--datalog) below.
+When both a translation and a rotation controller are configured, `SwerveDrive` also publishes a live-tuning command through WPILib tunables at `Mechanisms/<name>/tuning` (see [Telemetry & DataLog](swerve-drive.md#telemetry-and-datalog) below). Running it resets both PID controllers, then every loop checks a tunable `AutoAlignEnabled` boolean and, while `true`, calls `DriveToPoseSetpoint(...)` against a tunable target pose (`autoalign/setpoint/x`/`autoalign/setpoint/y`/`autoalign/setpoint/rot`, published under `Tuning/<name>/` in NetworkTables), useful for tuning `WithTranslationController`/`WithRotationController` gains (or driving to an arbitrary pose) without redeploying code. The same command also drives the shared module drive/azimuth PID tuning fields (`modules/drive/*`, `modules/azimuth/*`); see [Telemetry & DataLog](swerve-drive.md#telemetry-and-datalog) below.
 
 `ApplyTuningValues()` applies the tuning values once, as the command does every loop, for running them from your own loop.
 {% endhint %}
@@ -107,10 +107,12 @@ When both a translation and a rotation controller are configured, `SwerveDrive` 
 | Method            | Signature                                                       | Description                                                 |
 | ----------------- | --------------------------------------------------------------- | ----------------------------------------------------------- |
 | `UpdateTelemetry` | `void UpdateTelemetry()`                                        | Publishes pose, module states, and speeds to NetworkTables. |
-| `SimIterate`      | `void SimIterate()`                                             | Advances swerve simulation one loop iteration.              |
+| `SimIterate`      | `void SimIterate()`                                             | Advances swerve simulation by one simulation period of its motor controllers, 20 ms by default. |
 | `GetName`         | `std::string GetName() const`                                   | Drivetrain name from config.                                |
 | `GetConfig`       | `SwerveDriveConfig& GetConfig()`                                | Returns a reference to the config.                          |
 | `GetKinematics`   | `wpi::math::SwerveDriveKinematics<NumModules>& GetKinematics()` | Returns the kinematics object.                              |
+
+The drive is thread safe: every method that reads or changes its state holds the drive's recursive mutex. So `SimIterate()` can run from its own thread, such as a `wpi::Notifier` stepping the simulation every millisecond, while the robot loop drives the robot. The gyro supplier runs while the lock is held, so it must never wait on another thread: see [SwerveDriveConfig](swerve-drive-config.md#builder-methods).
 
 ***
 

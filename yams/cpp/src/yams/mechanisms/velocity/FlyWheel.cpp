@@ -72,6 +72,7 @@ FlyWheel::FlyWheel(config::FlyWheelConfig* config, motorcontrollers::SmartMotorC
 // ---- SmartMechanism overrides -----------------------------------------------
 
 void FlyWheel::SimIterate() {
+  std::scoped_lock lock{m_mechanismMutex};
   if (auto* ss = m_smc->GetSimSupplier()) {
     ss->UpdateSim();
     m_smc->SimIterate();
@@ -80,7 +81,10 @@ void FlyWheel::SimIterate() {
   }
 }
 
-void FlyWheel::UpdateTelemetry() { m_smc->UpdateTelemetry(); }
+void FlyWheel::UpdateTelemetry() {
+  std::scoped_lock lock{m_mechanismMutex};
+  m_smc->UpdateTelemetry();
+}
 
 void FlyWheel::VisualizationUpdate() {
   if (!m_mechanismLigament) {

@@ -313,15 +313,18 @@ public class SwerveModule {
   }
 
   /** Update the telemetry of the module. */
-  public void updateTelemetry() {
+  public synchronized void updateTelemetry() {
     m_driveMotorController.updateTelemetry();
     m_azimuthMotorController.updateTelemetry();
     m_swerveModuleTelemetry.publish(this);
     m_telemetry.updateLoopTime();
   }
 
-  /** Update the simulation of the module. */
-  public void simIterate() {
+  /**
+   * Update the simulation of the module. Holds the module's lock, as {@link #updateTelemetry()} does, so it can run
+   * from its own thread. The motor controllers are not thread safe.
+   */
+  public synchronized void simIterate() {
     m_driveMotorController.simIterate();
     m_azimuthMotorController.simIterate();
   }

@@ -13,6 +13,7 @@ The Java unit tests use JUnit 5. CI runs each group in its own JVM, with Gradle'
 | [follower-simulation](follower-simulation/)         | 1            | 10    |
 | [vendor-simulation](vendor-simulation/)             | 1            | 4     |
 | [hard-stops](hard-stops/)                           | 1            | 4     |
+| [mechanism-concurrency](mechanism-concurrency/)     | 1            | 6     |
 | [swerve-drive](swerve-drive/)                       | 5            | 89    |
 | [mecanum-drive](mecanum-drive/)                     | 1            | 32    |
 | [continuous-wrapping](continuous-wrapping/)         | 1            | 9     |

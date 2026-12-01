@@ -25,7 +25,7 @@ The examples build on the tutorials, so do the ones for the mechanisms an exampl
 
 ## Running an example
 
-The examples live in [`examples/`](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples) in the YAMS repository, one folder per example in `commands2/` and `commands3/`. Each folder holds only the robot's own code: the [examples README](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples#readme) explains how `make` turns it into a complete WPILib project you can open in VS Code and run with **WPILib: Simulate Robot Code**.
+The examples live in [`examples/`](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples) in the YAMS repository, one folder per example in `commands2/` and `commands3/`. Each folder holds only the robot's own code: the [examples README](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples#readme) explains how `make` turns it into a complete WPILib project you can open in VS Code and run with **WPILib: Simulate Robot Code**. [Example Robots](../example-robots.md) lists every example and walks through running one.
 
 ## In this section
 
@@ -33,3 +33,6 @@ The examples live in [`examples/`](https://github.com/Yet-Another-Software-Suite
 | --- | --- |
 | [Shoot on the move](shoot-on-the-move/) | Aims, sets its shooter speed and feeds only when the shot is ready, while it keeps driving. |
 | [Collision and jerk detection](collision-jerk-detection/) | Notices when it hits a wall or another robot, without mistaking hard driving for a hit. |
+| [Power health monitoring](power-health-monitoring/) | Watches the battery voltage and slows the drive smoothly as it sags, before the robot browns out. |
+| [Swerve skid detection](swerve-skid-detection/) | Spots a swerve wheel slipping on the carpet, using the gyro's turn rate, and counts it as rolling only as far as the gripping wheels did, so its position estimate stays right. |
+| [Tilt-scaled odometry](tilt-scaled-odometry/) | Uses the gyro's tilt to correct how far it thinks it has driven on ramps and bumps, and ignores the camera while tilted. |

@@ -160,6 +160,7 @@ Elevator::Elevator(config::ElevatorConfig* config, motorcontrollers::SmartMotorC
 // ---- SmartMechanism overrides -----------------------------------------------
 
 void Elevator::SimIterate() {
+  std::scoped_lock lock{m_mechanismMutex};
   if (m_elevatorSim.has_value() && m_smc->GetSimSupplier()) {
     auto* ss = m_smc->GetSimSupplier();
     ss->UpdateSim();
@@ -169,7 +170,10 @@ void Elevator::SimIterate() {
   }
 }
 
-void Elevator::UpdateTelemetry() { m_smc->UpdateTelemetry(); }
+void Elevator::UpdateTelemetry() {
+  std::scoped_lock lock{m_mechanismMutex};
+  m_smc->UpdateTelemetry();
+}
 
 void Elevator::VisualizationUpdate() {
   if (m_mechanismLigament) {

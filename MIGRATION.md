@@ -280,8 +280,8 @@ or the simulated gyro, since the pose estimator keeps the offset between the gyr
 the same reason `withGyroOffset` is removed: a heading offset belongs in the starting pose or a
 `resetOdometry` call. `getGyroRotation3d()` and the `gyro` telemetry keep reading the gyro after a reset, while
 `getRotation()` reads the reset pose's heading. `zeroOdometryHeading()` (C++ `ZeroOdometryHeading()`)
-turns the pose to face 0 so field relative "forward" is the way the robot faces, and `zeroGyro()`
-does the same.
+turns the pose to face 0 so field relative "forward" is the way the robot faces. `zeroGyro()` does
+the same, and is deprecated: use `zeroOdometryHeading()`, or `resetOdometry(Pose2d)` to set the whole pose.
 
 ### Trigger factory rename
 

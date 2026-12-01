@@ -24,6 +24,7 @@
 #include <wpi/units/moment_of_inertia.hpp>
 
 #include "helpers/MockHardware.h"
+#include "helpers/MechanismConcurrency.h"
 #include "helpers/MotorControllerFactory.h"
 #include "helpers/SchedulerHelper.h"
 #include "yams/mechanisms/config/PivotConfig.hpp"
@@ -420,6 +421,19 @@ TEST_CASE_METHOD(PivotTestFixture, "PivotTest.ContinuousTurnsPastWhereItWraps", 
   SchedulerHelper::CancelAll();
   CloseBundle(bundle);
   delete pivot;
+}
+
+// The pivot's SimIterate() on its own thread every millisecond, as a Notifier steps it, while the robot loop
+// drives the motor and runs UpdateTelemetry(), never locks up.
+TEST_CASE_METHOD(PivotTestFixture, "PivotTest.PivotNeverLocksUpWithASimulationThread", "[PivotTest]") {
+  MotorTestParam param{HardwareType::SparkMax, ProfileType::None, "ConcurrentPivot"};
+  auto cfg = MakePivotSMCConfig(param.profile, param.hardware, nullptr, param.name);
+  auto bundle = MakeBundle(param, cfg);
+  bundle.smc->SetupSimulation();
+  auto* mechanism = CreatePivot(bundle.smc, bundle.subsystem.get());
+  CheckMechanismNeverLocksUp(*mechanism, bundle.smc);
+  CloseBundle(bundle);
+  delete mechanism;
 }
 
 }  // namespace yams::test

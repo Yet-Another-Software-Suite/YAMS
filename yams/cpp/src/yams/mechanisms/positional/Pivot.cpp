@@ -126,6 +126,7 @@ Pivot::Pivot(config::PivotConfig* config, motorcontrollers::SmartMotorController
 // ---- SmartMechanism overrides -----------------------------------------------
 
 void Pivot::SimIterate() {
+  std::scoped_lock lock{m_mechanismMutex};
   if (m_dcMotorSim.has_value() && m_smc->GetSimSupplier()) {
     auto* ss = m_smc->GetSimSupplier();
     ss->UpdateSim();
@@ -153,7 +154,10 @@ void Pivot::SimIterate() {
   }
 }
 
-void Pivot::UpdateTelemetry() { m_smc->UpdateTelemetry(); }
+void Pivot::UpdateTelemetry() {
+  std::scoped_lock lock{m_mechanismMutex};
+  m_smc->UpdateTelemetry();
+}
 
 void Pivot::VisualizationUpdate() {
   if (m_mechanismLigament) {

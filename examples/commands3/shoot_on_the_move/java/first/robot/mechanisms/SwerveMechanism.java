@@ -153,10 +153,10 @@ public class SwerveMechanism implements Mechanism {
   }
 
   /** Make the way the robot faces now "forward" for field relative driving. */
-  public Command zeroGyro() {
+  public Command zeroOdometryHeading() {
     return run(coroutine -> {
-      drive.zeroGyro();
-    }).named("Zero Gyro");
+      drive.zeroOdometryHeading();
+    }).named("Zero Odometry Heading");
   }
 
   /** Turn three controller axes into field relative chassis speeds. */

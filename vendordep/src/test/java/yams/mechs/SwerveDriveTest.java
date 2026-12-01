@@ -7,8 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Centimeters;
@@ -29,11 +31,16 @@ import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
 import com.thrifty.canEncoder.CanEncoder;
 import com.thrifty.nova.Nova;
+import java.lang.management.ManagementFactory;
+import java.lang.management.ThreadMXBean;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
@@ -58,6 +65,7 @@ import org.wpilib.math.util.MathUtil;
 import org.wpilib.networktables.NetworkTable;
 import org.wpilib.networktables.NetworkTableInstance;
 import org.wpilib.preferences.Preferences;
+import org.wpilib.system.Notifier;
 import org.wpilib.system.Timer;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.config.SwerveDriveConfig;
@@ -662,6 +670,7 @@ public class SwerveDriveTest {
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("layouts")
+  @SuppressWarnings("deprecation") // zeroGyro is deprecated, and still tested until it is removed.
   void resetOdometryLeavesTheGyro(Layout layout) {
     build(layout);
     // Field relative driving and heading control use the odometry rotation, so resetting odometry
@@ -784,6 +793,110 @@ public class SwerveDriveTest {
     for (int i = 0; i < modules.length; i++) {
       assertEquals(stopped[i], modules[i].getState().angle.getDegrees(), 2, modules[i].getName() + " is held where it stopped");
     }
+  }
+
+  /**
+   * The drive is thread safe: while one thread holds the drive's lock, simIterate() and updateTelemetry() from another
+   * thread, such as a Notifier stepping the simulation, wait for it.
+   */
+  @Test
+  void simIterateWaitsForTheDrivesLock() throws InterruptedException {
+    build(kTalonFXDriveSparkMaxAzimuth);
+    AtomicInteger steps = new AtomicInteger();
+    Thread simulation =
+        new Thread(
+            () -> {
+              drive.simIterate();
+              drive.updateTelemetry();
+              steps.incrementAndGet();
+            },
+            "Swerve simulation");
+    synchronized (drive) {
+      simulation.start();
+      long deadline = System.nanoTime() + 2_000_000_000L;
+      while (simulation.getState() != Thread.State.BLOCKED && System.nanoTime() < deadline) {
+        Thread.sleep(1);
+      }
+      assertEquals(Thread.State.BLOCKED, simulation.getState(), "simIterate waits while another thread holds the drive's lock");
+      assertEquals(0, steps.get(), "nothing ran while the lock was held");
+    }
+    simulation.join(2000);
+    assertEquals(1, steps.get(), "simIterate and updateTelemetry run once the lock is released");
+  }
+
+  /**
+   * The robot loop's updateTelemetry(), a vision thread's addVisionMeasurement(), and a Notifier stepping the
+   * simulation every millisecond, as a robot's simulation does, use the drive at the same time without ever locking
+   * up: the loop finishes in time, the Notifier and the vision thread keep running, and the JVM finds no deadlocked
+   * threads.
+   */
+  @Test
+  void concurrentUseNeverLocksUp() {
+    build(kTalonFXDriveSparkMaxAzimuth);
+    AtomicInteger simSteps = new AtomicInteger();
+    AtomicReference<Throwable> simError = new AtomicReference<>();
+    Notifier simulation =
+        new Notifier(
+            () -> {
+              try {
+                drive.simIterate();
+                simSteps.incrementAndGet();
+              } catch (Throwable t) {
+                simError.compareAndSet(null, t);
+              }
+            });
+    simulation.setName("Swerve simulation");
+    // A camera pipeline on its own thread, adding a measurement as soon as each one is ready.
+    AtomicBoolean seeing = new AtomicBoolean(true);
+    AtomicInteger visionMeasurements = new AtomicInteger();
+    AtomicReference<Throwable> visionError = new AtomicReference<>();
+    Thread vision =
+        new Thread(
+            () -> {
+              try {
+                while (seeing.get()) {
+                  drive.addVisionMeasurement(drive.getPose(), Timer.getTimestamp());
+                  visionMeasurements.incrementAndGet();
+                }
+              } catch (Throwable t) {
+                visionError.compareAndSet(null, t);
+              }
+            },
+            "Vision");
+    ThreadMXBean threads = ManagementFactory.getThreadMXBean();
+    simulation.startPeriodic(0.001);
+    vision.start();
+    try {
+      assertTimeoutPreemptively(
+          Duration.ofSeconds(30),
+          () -> {
+            for (int i = 0; i < 500; i++) {
+              drive.updateTelemetry();
+              drive.setRobotRelativeChassisSpeeds(new ChassisVelocities(1, 0.5, 1));
+              drive.getPose();
+              drive.getModuleStates();
+              drive.getModulePositions();
+              drive.getRobotRelativeSpeed();
+              if (i % 50 == 0) {
+                drive.resetOdometry(new Pose2d());
+                drive.zeroOdometryHeading();
+                drive.lockPose();
+              }
+              assertNull(threads.findDeadlockedThreads(), "no threads are deadlocked");
+              Thread.sleep(1);
+            }
+          },
+          "the robot loop locked up while the Notifier stepped the simulation");
+    } finally {
+      seeing.set(false);
+      simulation.stop();
+      simulation.close();
+    }
+    assertTimeoutPreemptively(Duration.ofSeconds(5), () -> vision.join(), "the vision thread locked up");
+    assertNull(simError.get(), () -> "the simulation step threw " + simError.get());
+    assertNull(visionError.get(), () -> "the vision thread threw " + visionError.get());
+    assertTrue(simSteps.get() > 0, "the Notifier stepped the simulation");
+    assertTrue(visionMeasurements.get() > 0, "the vision thread added measurements");
   }
 
   @Test
