@@ -64,6 +64,18 @@ Any missing step is the most important finding in the review.
 * When two tutorials repeat the same steps (arm and elevator), the second should say what is the same, link back, and spend its words on what differs (gravity, linear units, carriage mass).
 * Flag two pages that explain the same confusion in different ways (for example `run()` vs `runTo()` and setpoint methods). Merge them, or give each a clear different job.
 
+### Splitting a long page into subpages
+
+When a concept page runs long or mixes types (a concept with a setup walkthrough, troubleshooting or a complete example), split it the way Swerve Drive, Arms, Elevators, Turrets/Wrists, Flywheels/Intakes, Exponential profiles and EasyCRT are split:
+
+* **Turn the page into a folder.** Move `page.md` to `page/README.md` with `git mv`. GitBook serves a folder's README at the old URL, so links and bookmarks keep working. Relative links and image paths in the moved text gain one `../`.
+* **The overview keeps the concept:** how it works, creating and controlling it, its options. It ends with a "More on ..." table listing each subpage and what it covers.
+* **Each subpage covers one job,** such as "Configure and tune an arm", "Gear layouts" or "Troubleshooting EasyCRT", and opens with a sentence saying what it covers and linking back to the overview.
+* **Nothing says "above" or "below" about text on another page.** Link to it by name instead.
+* **Update every link into a moved section,** across the documentation and API reference spaces, and in other repos' docs that link here (YAGSL's `docs/`). Keep a short section with the old heading where other pages link to it, pointing to the new place, so the old anchor still lands somewhere.
+* **Renaming a page changes its URL.** `.gitbook.yaml` redirects are ignored by this repo's site setup, so add the redirect in GitBook's site settings, and say so in the PR.
+* **Parallel variants go in tabs, not headings:** one tab per mechanism (Elevator, Arm, Flywheel, Custom) rather than four "For elevators" headings. Check nothing links to the headings first.
+
 ### Steps: steppers first, sub-step pages for complex work
 
 Anything the reader does in order, such as setup steps, a tuning sequence or checks on the robot, goes in a GitBook stepper on the page, not in numbered headings:
@@ -100,6 +112,9 @@ Flag numbered headings (`## 1. ...`) for ordered steps as **Minor**. Flag a shor
 * Every tutorial has a complete file at the end, with imports.
 * Java, Commands v3 and C++ tabs agree with the Commands v2 tab, apart from the documented differences.
 * Placeholder gains are called out as placeholders, with what the reader should expect to see with them.
+* A complete file has its imports. Check every call in it exists in the current API (the Javadoc's search index lists every method).
+* CAN devices in examples are on `CANPort.CAN_S0` (from `org.wpilib.hardware.bus.CANPort`), the SystemCore's first CAN port, not `CANPorts.fromBusId(1)`. Anything on FIRST A301 motors is on `CANPort.CAN_D0`, the MotionCore's first CAN port.
+* Every code fence closes on a line of its own. Text after a closing ` ``` ` leaves the block open, and the rest of the page renders as code. Each page has an even number of fence lines.
 
 ## Step 6: YAMS house style
 
@@ -115,6 +130,20 @@ These apply to every page:
 * Java signatures take WPILib `Measure` types, never `double` for physical quantities. `Telemetry.log` takes a `Measure` directly.
 * Images have alt text that describes what the reader should notice.
 * Link text names the destination ("Live tuning"), never "here".
+* Never tell the reader to press Enter on a dashboard: that disables the robot. Values are applied by clicking away from the field.
+* **Link every function and class.** In `docs/documentation`, every YAMS function or class named in inline code links to the section of its page in the API reference that lists it, such as ``[`setAngle(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)``. In `docs/api-reference`, every YAMS class and function links to the hosted Javadoc, at the method's anchor. Leave user code (`Robot.robotPeriodic()`), WPILib methods and C++ names as plain code. A class not in the hosted Javadoc yet (such as one still in an open PR) stays plain until it is released.
+* **Link the right class.** A method name several classes share (`withTelemetry`, `withGyro`, `run`, `clone`) links to the class the sentence is about. A command the reader writes themselves, such as a tutorial's `driveFieldRelative`, is not linked.
+* **A class with no API reference page gets one** before it is linked, in the format of its neighbours (constructors, methods tables, an example, related pages), and is added to the API reference `SUMMARY.md`.
+* **Never put a link inside a link.** Code such as `setSwerveModuleStates(SwerveModuleVelocity[])` holds square brackets; check it is wrapped once.
+* **Anchors follow GitBook's ids:** lowercase, `&` becomes `and`, `<` and `>` become `less-than` and `greater-than`, and every other run of punctuation and spaces becomes one hyphen. "Builder methods: gearing & measurement" is `#builder-methods-gearing-and-measurement`. A link or code in a heading does not change its id.
+* Links to another GitBook space use the absolute `https://yams.yassrobotics.com/...` URL. Links to the examples use their GitHub URL on master.
+* Headings are not escaped: `\## Heading` renders as text.
+
+## Step 7: Check it renders
+
+GitBook adds a preview to each PR: `gh pr checks <number>` lists a "GitBook (./documentation)" and a "GitBook (./api-reference)" check whose link is the preview revision. Open every page the PR changes in the preview, not on the live site, and look for Markdown that rendered as text: `{% %}` tags, `](https://` link syntax, code fences, table rows, `**`, `#` headings and raw HTML. Check every relative link, image and anchor resolves, and that every link added to the API reference or the Javadoc lands on an anchor that exists.
+
+Flag anything that renders wrong as a **Blocker**.
 
 ## Report
 
