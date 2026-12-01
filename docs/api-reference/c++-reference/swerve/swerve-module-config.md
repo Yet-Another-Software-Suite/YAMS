@@ -64,7 +64,7 @@ All methods return `SwerveModuleConfig&` for chaining.
 
 ## DataLog telemetry
 
-`SwerveModuleConfig` has no `WithDataLogName(...)` method: DataLog output is configured on a [`telemetry::SwerveModuleTelemetryConfig`](swerve-module.md#telemetry--datalog) and wired in via `WithTelemetry(name, SwerveModuleTelemetryConfig)`:
+`SwerveModuleConfig` has no `WithDataLogName(...)` method: DataLog output is configured on a [`telemetry::SwerveModuleTelemetryConfig`](swerve-module.md#telemetry-and-datalog) and wired in via `WithTelemetry(name, SwerveModuleTelemetryConfig)`:
 
 ```cpp
 SwerveModuleConfig frontLeftConfig{&driveMotorFL, &azimuthMotorFL};

@@ -25,7 +25,7 @@ The examples build on the tutorials, so do the ones for the mechanisms an exampl
 
 ## Running an example
 
-The examples live in [`examples/`](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples) in the YAMS repository, one folder per example in `commands2/` and `commands3/`. Each folder holds only the robot's own code: the [examples README](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples#readme) explains how `make` turns it into a complete WPILib project you can open in VS Code and run with **WPILib: Simulate Robot Code**.
+The examples live in [`examples/`](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples) in the YAMS repository, one folder per example in `commands2/` and `commands3/`. Each folder holds only the robot's own code: the [examples README](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples#readme) explains how `make` turns it into a complete WPILib project you can open in VS Code and run with **WPILib: Simulate Robot Code**. [Example Robots](../example-robots.md) lists every example and walks through running one.
 
 ## In this section
 

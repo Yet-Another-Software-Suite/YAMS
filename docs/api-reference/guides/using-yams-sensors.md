@@ -11,7 +11,7 @@ In simulation there is no real sensor, so code that waits for a beam break or a 
 * **On the robot**, it returns the real reading, from the supplier you give it.
 * **In simulation**, it returns the value shown in the Sim GUI, which starts at the default you give it and which you can change by hand. You can also script it: make it read a value while a condition is true, such as the arm being at the angle where it breaks the beam.
 
-[Sensors](https://yams.yassrobotics.com/documentation/details/sensors) in the documentation explains the idea with pictures. This guide is the API for it in Java and C++.
+[Sensors](https://yams.yassrobotics.com/documentation/understanding/sensors) in the documentation explains the idea with pictures. This guide is the API for it in Java and C++.
 
 The examples use a beam break that detects a game piece. A beam break usually reads `true` while the beam is clear and `false` when something blocks it, so the code inverts it: the `NotePresent` field reads `true` when a note is there. If your sensor reads `true` when it detects something, drop the `!`.
 
@@ -315,7 +315,7 @@ The `simple_robot-2027` arm declares a beam break with a time window and a condi
 
 ## Related pages
 
-* [Sensors](https://yams.yassrobotics.com/documentation/details/sensors): what a sensor is and how it gets its value, with pictures
+* [Sensors](https://yams.yassrobotics.com/documentation/understanding/sensors): what a sensor is and how it gets its value, with pictures
 * [How do I home a mechanism with limit switches?](https://yams.yassrobotics.com/documentation/how-to-mechanisms/how-do-i-home-a-mechanism-with-limit-switches)
 * [SensorConfig (Java)](../java-reference/config/sensor-config.md)
 * [SimSensorConfig (C++)](../c++-reference/config/sim-sensor-config.md)

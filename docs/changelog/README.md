@@ -38,9 +38,9 @@ Pre-release, November 25, 2026 ([release](https://github.com/Yet-Another-Softwar
 
 ### Changed
 
-* **Behavior change:** field relative driving (`setFieldRelativeChassisSpeeds`), `getFieldRelativeSpeed()`, driving to a pose and `SwerveInputStream`'s heading, aim and locked-heading control use the robot's rotation from odometry, `getRotation()`, instead of the gyro, in Java and C++. Vision measurements that correct the pose's heading now also correct which way "forward" is. Without vision, it is the gyro's heading, so nothing changes. If vision's heading is noisy, give it a larger heading standard deviation. See [Gyro integration](https://yams.yassrobotics.com/documentation/understanding/swerve-drive#gyro-integration-and-field-vs.-robot-relative-speeds).
+* **Behavior change:** field relative driving (`setFieldRelativeChassisSpeeds`), `getFieldRelativeSpeed()`, driving to a pose and `SwerveInputStream`'s heading, aim and locked-heading control use the robot's rotation from odometry, `getRotation()`, instead of the gyro, in Java and C++. Vision measurements that correct the pose's heading now also correct which way "forward" is. Without vision, it is the gyro's heading, so nothing changes. If vision's heading is noisy, give it a larger heading standard deviation. See [Gyro integration](https://yams.yassrobotics.com/documentation/understanding/swerve-drive/driving#field-relative-and-robot-relative-speeds).
 * **Behavior change:** `resetOdometry(Pose2d)` (C++ `ResetOdometry`) resets only the pose, and no longer changes the gyro offset or the simulated gyro. `getGyroRotation3d()` and the `gyro` telemetry keep the gyro's reading after a reset; `getRotation()`, which field relative driving uses, reads the reset pose's heading. `zeroGyro()` resets the pose's heading the same way.
-* **Breaking (telemetry):** a swerve drive's `gyro` is a `Rotation2d` instead of a `double` in degrees, in Java and C++. Dashboards and AdvantageScope layouts that read it as a number need to read the `Rotation2d`. `DoubleTelemetryField.Gyro` is replaced by `StructTelemetryField.Gyro`. See [Telemetry verbosity](https://yams.yassrobotics.com/documentation/understanding/swerve-drive#telemetry-verbosity).
+* **Breaking (telemetry):** a swerve drive's `gyro` is a `Rotation2d` instead of a `double` in degrees, in Java and C++. Dashboards and AdvantageScope layouts that read it as a number need to read the `Rotation2d`. `DoubleTelemetryField.Gyro` is replaced by `StructTelemetryField.Gyro`. See [Telemetry verbosity](https://yams.yassrobotics.com/documentation/understanding/swerve-drive/telemetry-and-tuning#drive-telemetry).
 
 ### Removed
 
@@ -53,7 +53,7 @@ Released November 24, 2026. Download the example robot projects from [the releas
 ### Added
 
 * Rivet says hi on the Driver Station display the first time a motor controller config or swerve drive is built, with the YAMS version. The docked Display panel shows a short welcome, and popping it out shows Rivet. Lines your own code writes to the display replace it. `Rivet.getVersion()` (C++ `Rivet::GetVersion()`) gives the YAMS version, or `dev` when built from source.
-* Swerve drive telemetry: `.type`, which reads `SwerveDrive` so a dashboard can recognize the drive's table, and `maxModuleVelocity`, the modules' maximum speed in m/s, with `withMaximumModuleVelocity()` (C++ `WithMaximumModuleVelocity()`). See [Telemetry verbosity](https://yams.yassrobotics.com/documentation/understanding/swerve-drive#telemetry-verbosity).
+* Swerve drive telemetry: `.type`, which reads `SwerveDrive` so a dashboard can recognize the drive's table, and `maxModuleVelocity`, the modules' maximum speed in m/s, with `withMaximumModuleVelocity()` (C++ `WithMaximumModuleVelocity()`). See [Telemetry verbosity](https://yams.yassrobotics.com/documentation/understanding/swerve-drive/telemetry-and-tuning#drive-telemetry).
 * Simulation: each motor controller raises an alert while it is simulated with the default moment of inertia, 0.02 kg·m².
 * **C++:** YAMS and YAGSL report their usage to the HAL, as Java does.
 
@@ -191,9 +191,9 @@ Pre-release, October 19, 2026 ([release](https://github.com/Yet-Another-Software
 * `getPose3d()` on every mechanism (C++ `GetPose3d()`): its `Pose3d` relative to the robot, to publish as a component of an AdvantageScope robot model. It is worked out from the motor's position, so it works on the robot as well as in simulation: an arm's or pivot's axis turned to its angle, an elevator's carriage at its height, or a flywheel's axle turned by its position. `DoubleJointedArm.getUpperPose3d()` gives the upper arm's. See [How do I show my mechanisms on a 3D robot model?](https://yams.yassrobotics.com/documentation/how-to-simulation-and-logging/how-do-i-show-my-mechanisms-on-a-3d-robot-model).
 * `MechanismPositionConfig.withRelativePosition(Transform3d)`, which also sets how the mechanism is turned where it is mounted, and `withParent(Supplier<Pose3d>)`, which mounts it on another mechanism, such as an arm on `elevator::getPose3d`. `getMountPose()`, `getRotatedPose(Angle)` and `getTranslatedPose(Distance, Angle)` do the math for parts YAMS has no mechanism for.
 * **C++:** `ArmConfig`, `ElevatorConfig`, `PivotConfig` and `FlyWheelConfig` take a `MechanismPositionConfig` with `WithMechanismPositionConfig(...)`.
-* `ElevatorConfig.withStages(Distance... stageHeights)` (C++ `WithStages(0.6_m, 0.6_m, 0.5_m)`): how far each of the elevator's moving stages travels relative to the stage below it, one height for each stage, the carriage last. `Elevator.getCascadePose3d()` and `getContinuousPose3d(boolean carriageFirst)` (C++ `GetCascadePose3d()` and `GetContinuousPose3d(bool carriageFirst)`) then give each stage's pose, from the stage nearest the fixed stage to the carriage: a cascade elevator's stages all move at once, each by its share of the carriage's height, and a continuous elevator's stages move one at a time, the carriage first or last. Both need 2 or more stages. The stage heights must add up to the elevator's maximum height, or the `Elevator` throws an `ElevatorConfigurationException`, and without hard limits they give the elevator's height, from 0 to their total (`getStageHeightTotal()`). See [Elevator stages](https://yams.yassrobotics.com/documentation/how-to-simulation-and-logging/how-do-i-show-my-mechanisms-on-a-3d-robot-model#elevator-stages).
+* `ElevatorConfig.withStages(Distance... stageHeights)` (C++ `WithStages(0.6_m, 0.6_m, 0.5_m)`): how far each of the elevator's moving stages travels relative to the stage below it, one height for each stage, the carriage last. `Elevator.getCascadePose3d()` and `getContinuousPose3d(boolean carriageFirst)` (C++ `GetCascadePose3d()` and `GetContinuousPose3d(bool carriageFirst)`) then give each stage's pose, from the stage nearest the fixed stage to the carriage: a cascade elevator's stages all move at once, each by its share of the carriage's height, and a continuous elevator's stages move one at a time, the carriage first or last. Both need 2 or more stages. The stage heights must add up to the elevator's maximum height, or the `Elevator` throws an `ElevatorConfigurationException`, and without hard limits they give the elevator's height, from 0 to their total (`getStageHeightTotal()`). See [Elevator stages](https://yams.yassrobotics.com/documentation/how-to-simulation-and-logging/how-do-i-show-my-mechanisms-on-a-3d-robot-model/how-do-i-show-an-elevators-stages-on-a-3d-robot-model).
 * `YMotors.getThriftyPulsar(int)`: a `DCMotor` of the Thrifty Pulsar 775 from Thrifty's specs, since WPILib has none. `TalonFXSWrapper` drives it as `NEO_JST`.
-* Swerve live tuning can drive the modules at a voltage, without their closed loops, to characterize them: `modules/drive/voltage/enabled` and `modules/drive/voltage/setpoint` while drive tuning is on, and `modules/azimuth/voltage/enabled` and `modules/azimuth/voltage/setpoint` while azimuth tuning is on, under `Tuning/<name>/`. A closed loop that runs on the SystemCore is stopped while its voltage is on. The YAGSL config generator's Live mode uses these for its **Auto** gains. See [Characterize the modules](https://yams.yassrobotics.com/documentation/understanding/live-tuning#characterize-the-modules).
+* Swerve live tuning can drive the modules at a voltage, without their closed loops, to characterize them: `modules/drive/voltage/enabled` and `modules/drive/voltage/setpoint` while drive tuning is on, and `modules/azimuth/voltage/enabled` and `modules/azimuth/voltage/setpoint` while azimuth tuning is on, under `Tuning/<name>/`. A closed loop that runs on the SystemCore is stopped while its voltage is on. The YAGSL config generator's Live mode uses these for its **Auto** gains. See [Characterize the modules](https://yams.yassrobotics.com/documentation/how-to-tuning/live-tuning/swerve-drive#characterize-the-modules).
 * `SmartMotorController.getClosedLoopControllerPeriod()` (C++ `GetClosedLoopControllerPeriod()`): how often the closed loop runs, 1 ms on the motor controller or the closed loop control period on the SystemCore. Published as `closedloop/period` at `HIGH`, or with `withClosedLoopPeriod()` (`WithClosedLoopPeriod()`).
 * `SwerveModule.getCouplingVelocity()` (C++ `GetCouplingVelocity()`) is public, and the C++ `SwerveDrive` has `ApplyTuningValues()`, as Java does.
 * SPARK and TalonFX feedback and feedforward gains are checked with the vendor's status code when they change, retrying for up to 15 ms, and raise an alert if they still aren't applied. Only the SPARK's closed loop or feedforward config, or the TalonFX's slot, is sent, to use less of the CAN bus.
@@ -381,41 +381,41 @@ YAMS now targets **WPILib 2027** (`2027_alpha7`) and the SystemCore. Robot code 
 
 ### Added
 
-* `SwerveDrive.getSimPose()` (Java) / `SwerveDrive::GetSimPose()` (C++) — a ground-truth simulated pose that assumes every module reached its last-commanded `SwerveModuleState` perfectly. It's integrated in `simIterate()`/`SimIterate()` from the desired (not measured) module states via a `Twist2d`/`frc::Twist2d`, independent of the noisy, gyro/odometry-fused pose returned by `getPose()`/`GetPose()`. `resetOdometry(...)`/`ResetOdometry(...)` also snaps it to the given pose, keeping it in sync with the fused estimate. Intended as a "known truth" source for simulated vision systems.
-* `SwerveDrive.getRobotRelativeChassisSpeedsFromState(SwerveModuleState[])` (Java) / `SwerveDrive::GetRobotRelativeChassisSpeedsFromState(...)` (C++) — converts an arbitrary set of module states back into robot-relative chassis speeds.
-* `SwerveDrive.getDesiredModuleStates()` (Java) / `SwerveDrive::GetDesiredModuleStates()` (C++) — returns the last-commanded module states, mirroring the existing `getDesiredChassisSpeeds()`/`GetDesiredChassisSpeeds()`.
+* `SwerveDrive.getSimPose()` (Java) / `SwerveDrive::GetSimPose()` (C++): a ground-truth simulated pose that assumes every module reached its last-commanded `SwerveModuleState` perfectly. It's integrated in `simIterate()`/`SimIterate()` from the desired (not measured) module states via a `Twist2d`/`frc::Twist2d`, independent of the noisy, gyro/odometry-fused pose returned by `getPose()`/`GetPose()`. `resetOdometry(...)`/`ResetOdometry(...)` also snaps it to the given pose, keeping it in sync with the fused estimate. Intended as a "known truth" source for simulated vision systems.
+* `SwerveDrive.getRobotRelativeChassisSpeedsFromState(SwerveModuleState[])` (Java) / `SwerveDrive::GetRobotRelativeChassisSpeedsFromState(...)` (C++): converts an arbitrary set of module states back into robot-relative chassis speeds.
+* `SwerveDrive.getDesiredModuleStates()` (Java) / `SwerveDrive::GetDesiredModuleStates()` (C++): returns the last-commanded module states, mirroring the existing `getDesiredChassisSpeeds()`/`GetDesiredChassisSpeeds()`.
 
 ### Removed
 
-* **Breaking:** `SwerveDrive.getPoseEstimator()` (Java) / `SwerveDrive::GetPoseEstimator()` (C++) — direct access to the underlying `SwerveDrivePoseEstimator` was too easy to misuse (calling `update(...)`/`resetPosition(...)`/`resetPose(...)` on it directly corrupts the pose estimate or desyncs it from the drive's gyro offset). Use `getPose()`, `resetOdometry(Pose2d)`, and `addVisionMeasurement(...)` instead.
+* **Breaking:** `SwerveDrive.getPoseEstimator()` (Java) / `SwerveDrive::GetPoseEstimator()` (C++): direct access to the underlying `SwerveDrivePoseEstimator` was too easy to misuse (calling `update(...)`/`resetPosition(...)`/`resetPose(...)` on it directly corrupts the pose estimate or desyncs it from the drive's gyro offset). Use `getPose()`, `resetOdometry(Pose2d)`, and `addVisionMeasurement(...)` instead.
 
 ## 2026.8.20
 
 ### Added
 
-* `BatterySim` (Java & C++) now models a single, shared robot battery in simulation. Every simulated `SmartMotorController` — via its `SimSupplier` (`ArmSimSupplier`, `ElevatorSimSupplier`, `DCMotorSimSupplier`) or hardware wrapper (`SparkWrapper`, `TalonFXWrapper`, `TalonFXSWrapper`) — reports its own current draw into one combined loaded-voltage calculation, instead of each mechanism computing `RoboRioSim` voltage sag from only its own current draw and overwriting the others.
-* `BatterySim.enableDischarge(double, Voltage, Resistance)` (Java) / `BatterySim::EnableDischarge(double, units::volt_t, units::ohm_t)` (C++) — optional realistic battery discharge simulation. Current draw is integrated into amp-hours consumed over time, sagging the open-circuit voltage and raising internal resistance as the battery empties, following a typical FRC sealed lead-acid discharge curve. Also added `disableDischarge()`/`DisableDischarge()`, `resetDischarge()`/`ResetDischarge()`, and `getStateOfCharge()`/`GetStateOfCharge()`.
-* `BatterySim.replaceSOCInterpolation(InterpolatingDoubleTreeMap)` (Java) / `BatterySim::ReplaceSOCInterpolation(const std::map<double, double>&)` (C++) — swap in a custom state-of-charge → voltage discharge curve, for modeling a well-used competition battery, a different chemistry, or a curve measured from a real battery on a load tester.
+* `BatterySim` (Java & C++) now models a single, shared robot battery in simulation. Every simulated `SmartMotorController`, through its `SimSupplier` (`ArmSimSupplier`, `ElevatorSimSupplier`, `DCMotorSimSupplier`) or hardware wrapper (`SparkWrapper`, `TalonFXWrapper`, `TalonFXSWrapper`), reports its own current draw into one combined loaded-voltage calculation, instead of each mechanism computing `RoboRioSim` voltage sag from only its own current draw and overwriting the others.
+* `BatterySim.enableDischarge(double, Voltage, Resistance)` (Java) / `BatterySim::EnableDischarge(double, units::volt_t, units::ohm_t)` (C++): optional realistic battery discharge simulation. Current draw is integrated into amp-hours consumed over time, sagging the open-circuit voltage and raising internal resistance as the battery empties, following a typical FRC sealed lead-acid discharge curve. Also added `disableDischarge()`/`DisableDischarge()`, `resetDischarge()`/`ResetDischarge()`, and `getStateOfCharge()`/`GetStateOfCharge()`.
+* `BatterySim.replaceSOCInterpolation(InterpolatingDoubleTreeMap)` (Java) / `BatterySim::ReplaceSOCInterpolation(const std::map<double, double>&)` (C++): swap in a custom state-of-charge → voltage discharge curve, for modeling a well-used competition battery, a different chemistry, or a curve measured from a real battery on a load tester.
 
 ### Changed
 
 * **C++:** `Arm`, `Elevator`, `Pivot`, and `FlyWheel` no longer call `RoboRioSim::SetVInVoltage(...)` directly from their own current draw. Voltage now comes from the shared `BatterySim`, so combined load across multiple mechanisms sags the simulated bus voltage realistically instead of only reflecting whichever mechanism updated last.
 
 {% hint style="info" %}
-Discharge simulation is off by default and only affects simulation — on a real robot, `RobotController.getBatteryVoltage()`/`frc::RobotController::GetBatteryVoltage()` always reflects actual hardware.
+Discharge simulation is off by default and only affects simulation: on a real robot, `RobotController.getBatteryVoltage()`/`frc::RobotController::GetBatteryVoltage()` always reflects actual hardware.
 {% endhint %}
 
 ## 2026.8.18
 
 ### Added
 
-* `SwerveDriveConfig.getDiscretization()` — returns the discretization time used by `optimizeRobotRelativeChassisSpeeds(...)`, automatically preferring the simulation-specific override from `withSimDiscretizationTime(...)` when running in simulation.
+* `SwerveDriveConfig.getDiscretization()`: returns the discretization time used by `optimizeRobotRelativeChassisSpeeds(...)`, automatically preferring the simulation-specific override from `withSimDiscretizationTime(...)` when running in simulation.
 
 ## 2026.8.17
 
 ### Added
 
-* `SmartMotorControllerTelemetryConfig.withCustom(DoubleTelemetryField, boolean)` / `withCustom(BooleanTelemetryField, boolean)` (Java, plus array overloads) — an escape hatch to enable or disable a telemetry field directly when there isn't a dedicated `with*()` setter for it yet.
+* `SmartMotorControllerTelemetryConfig.withCustom(DoubleTelemetryField, boolean)` / `withCustom(BooleanTelemetryField, boolean)` (Java, plus array overloads): an escape hatch to enable or disable a telemetry field directly when there isn't a dedicated `with*()` setter for it yet.
 
 ### Changed
 
@@ -431,8 +431,8 @@ Discharge simulation is off by default and only affects simulation — on a real
 ### Added
 
 * `MechanismTelemetry` is now the primary coordinator of all mechanism telemetry, and gained explicit DataLog support alongside NetworkTables.
-* `SwerveDriveConfig.withDataLogName(String)`/`getDataLogName()` — logs the drive's pose, gyro, and chassis speeds/module states to a WPILib DataLog under the given name, in addition to NetworkTables.
-* `SwerveModuleConfig.withDataLogName(String)`/`getDataLogName()` — logs that module's absolute encoder angle to a WPILib DataLog under the given name, in addition to NetworkTables.
+* `SwerveDriveConfig.withDataLogName(String)`/`getDataLogName()`: logs the drive's pose, gyro, and chassis speeds/module states to a WPILib DataLog under the given name, in addition to NetworkTables.
+* `SwerveModuleConfig.withDataLogName(String)`/`getDataLogName()`: logs that module's absolute encoder angle to a WPILib DataLog under the given name, in addition to NetworkTables.
 
 ### Changed
 
@@ -446,7 +446,7 @@ Neither `SwerveDriveConfig.withDataLogName(...)` nor `SwerveModuleConfig.withDat
 
 ### Added
 
-* **C++:** `SmartMotorControllerConfig::WithFeedforward(...)` — a single overloaded setter that takes a WPILib feedforward object directly (`frc::ArmFeedforward`, `frc::ElevatorFeedforward`, or `frc::SimpleMotorFeedforward<units::turns>`), replacing the setters removed below.
+* **C++:** `SmartMotorControllerConfig::WithFeedforward(...)`: a single overloaded setter that takes a WPILib feedforward object directly (`frc::ArmFeedforward`, `frc::ElevatorFeedforward`, or `frc::SimpleMotorFeedforward<units::turns>`), replacing the setters removed below.
 
 ### Removed
 
@@ -465,7 +465,7 @@ Neither `SwerveDriveConfig.withDataLogName(...)` nor `SwerveModuleConfig.withDat
 
 ### Fixed
 
-* `SwerveDrive`'s desired module states now reflect the actual post-optimization `SwerveModuleState` returned by `setSwerveModuleState(...)` above, instead of the pre-optimization input — fixes desired-state telemetry/logging showing the wrong angle after a flip.
+* `SwerveDrive`'s desired module states now reflect the actual post-optimization `SwerveModuleState` returned by `setSwerveModuleState(...)` above, instead of the pre-optimization input, which fixes desired-state telemetry/logging showing the wrong angle after a flip.
 
 ## 2026.7.06
 
