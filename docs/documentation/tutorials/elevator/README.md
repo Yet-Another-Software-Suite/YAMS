@@ -6,12 +6,12 @@ icon: elevator
 # Elevator
 
 {% hint style="info" %}
-Two motors on one shaft or gearbox? Add the second as a follower with [`withFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry). Two motors that aren't on the same shaft or gearbox, such as one on each side of the mechanism? Make the second a loosely coupled follower with [`withLooselyCoupledFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): the mechanism still works as this tutorial shows. [Followers](../../reference/editor/config/followers.md) explains both.
+Two motors on one shaft or gearbox? Add the second as a follower with [`withFollowers`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry). Two motors that aren't on the same shaft or gearbox, such as one on each side of the mechanism? Make the second a loosely coupled follower with [`withLooselyCoupledFollowers`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry): the mechanism still works as this tutorial shows. [Followers](../../reference/editor/config/followers.md) explains both.
 {% endhint %}
 
 ## Intro
 
-At the end of this tutorial you will have an [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) that works in both real life and simulation with the same code!
+At the end of this tutorial you will have an [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md) that works in both real life and simulation with the same code!
 
 {% columns %}
 {% column %}
@@ -31,16 +31,16 @@ At the end of this tutorial you will have an [`Elevator`](https://yams.yassrobot
 
 ## Details
 
-This [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) uses the following hardware and controls:
+This [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md) uses the following hardware and controls:
 
-* A `SparkMax` driving one NEO controls the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator)
-* A `12:1` gearbox on the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator)
+* A `SparkMax` driving one NEO controls the [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md)
+* A `12:1` gearbox on the [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md)
 * \#25 chain on a 22 tooth sprocket lifts the carriage
-* Holding the bottom face button (`A` on an Xbox controller) takes the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) to 0.5 m
-* Holding the right face button (`B` on an Xbox controller) takes the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) to 1 m
-* Holding the left face button (`X` on an Xbox controller) drives the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) up
-* Holding the top face button (`Y` on an Xbox controller) drives the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) down
-* With no button held, the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) goes to 0 m
+* Holding the bottom face button (`A` on an Xbox controller) takes the [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md) to 0.5 m
+* Holding the right face button (`B` on an Xbox controller) takes the [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md) to 1 m
+* Holding the left face button (`X` on an Xbox controller) drives the [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md) up
+* Holding the top face button (`Y` on an Xbox controller) drives the [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md) down
+* With no button held, the [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md) goes to 0 m
 
 ## The steps
 
@@ -51,9 +51,9 @@ Every step has a tab for **Java with Commands v2**, **Java with Commands v3** an
 | Step                                                | What you do                                                                                   |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | [Before you start](../project-setup/)               | Create a WPILib project and install YAMS and REVLib. Skip this if you already have a project. |
-| [Step 1: The motor controller](motor-controller.md) | Configure the `SparkMax` and wrap it in a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller).                             |
-| [Step 2: The elevator](mechanism.md)                | Describe the elevator with an [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config) and create the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator).                     |
-| [Step 3: Commands and buttons](commands.md)         | Turn the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) into commands and bind them to controller buttons.                        |
+| [Step 1: The motor controller](motor-controller.md) | Configure the `SparkMax` and wrap it in a [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md).                             |
+| [Step 2: The elevator](mechanism.md)                | Describe the elevator with an [`ElevatorConfig`](../../../api-reference/java-reference/config/elevator-config.md) and create the [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md).                     |
+| [Step 3: Commands and buttons](commands.md)         | Turn the [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md) into commands and bind them to controller buttons.                        |
 | [Step 4: Simulate it](simulate.md)                  | Run the code on your computer and drive the elevator with a controller.                       |
 | [Step 5: Tune it](tune.md)                          | Find `kG`, `kP` and the profile while the simulation runs, and copy them into your code.      |
 | [Step 6: Run it on the robot](../arm/robot.md)      | The arm's robot step, with the elevator differences listed at the end of step 5.              |

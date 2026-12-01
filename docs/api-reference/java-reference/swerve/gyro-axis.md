@@ -31,5 +31,5 @@ The drive applies it for you: [`SwerveDriveConfig.getGyroRotation3d()`](https://
 ## Related pages
 
 * [SwerveDriveConfig](swerve-drive-config.md)
-* [How do I use a gyro mounted on its side?](https://yams.yassrobotics.com/documentation/how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side)
-* [The gyro](https://yams.yassrobotics.com/documentation/understanding/swerve-drive/gyro)
+* [How do I use a gyro mounted on its side?](../../../documentation/how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)
+* [The gyro](../../../documentation/understanding/swerve-drive/gyro.md)

@@ -2,7 +2,7 @@
 
 **Goal:** Create a fully functional [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html) subsystem with field-relative driving, odometry, and simulation.
 
-The gains and encoder offsets in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains. The [Swerve Drive tutorial](https://yams.yassrobotics.com/documentation/tutorials/swerve-drive) explains each setting, how to tune it, and how to measure the offsets on the robot.
+The gains and encoder offsets in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains. The [Swerve Drive tutorial](../../documentation/tutorials/swerve-drive/README.md) explains each setting, how to tune it, and how to measure the offsets on the robot.
 
 ***
 
@@ -347,11 +347,11 @@ Simulated SPARK MAX and SPARK FLEX controllers close their loop at 1 kHz, like t
 ## If it did not work
 
 * **The robot drives the wrong way, or spins when it should drive straight.** Check each module's `withLocation` signs, then that the drive motors are not inverted.
-* **A wheel points the wrong way, or the wheels fight each other.** The absolute encoder offsets are wrong. Measure them as in [On the real robot](https://yams.yassrobotics.com/documentation/tutorials/swerve-drive/real-robot).
+* **A wheel points the wrong way, or the wheels fight each other.** The absolute encoder offsets are wrong. Measure them as in [On the real robot](../../documentation/tutorials/swerve-drive/real-robot.md).
 * **Field-relative driving is rotated.** The gyro supplier or `withGyroHeadingAxis` is wrong, or the gyro was not zeroed facing away from the driver.
 * **Nothing moves in simulation.** Commands v2: check that `simulationPeriodic()` calls `simIterate()`. Commands v3: check that `simulationInit()` calls `startSimulation(...)`.
 
-[Troubleshooting](https://yams.yassrobotics.com/documentation/tutorials/troubleshooting) covers more.
+[Troubleshooting](../../documentation/tutorials/troubleshooting.md) covers more.
 
 ***
 

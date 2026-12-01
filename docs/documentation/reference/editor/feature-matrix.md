@@ -4,7 +4,7 @@ icon: table-cells
 
 # Motor controller feature matrix
 
-Every [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) option against every motor controller wrapper in YAMS. This is the one full list: each [SmartMotorControllerConfig](config/) page repeats the row for its own options.
+Every [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md) option against every motor controller wrapper in YAMS. This is the one full list: each [SmartMotorControllerConfig](config/) page repeats the row for its own options.
 
 ## Supported motor controllers
 
@@ -12,26 +12,26 @@ Every [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference
 | ----------------- | --------------- | ------------------------------------------------ | ----------------------------------- | -------------------------------------------------- |
 | `TalonFXWrapper`  | CTRE            | TalonFX (Kraken X60, Falcon 500)                 | `yams.core.motorcontrollers.remote` | `yams/motorcontrollers/remote/TalonFXWrapper.hpp`  |
 | `TalonFXSWrapper` | CTRE            | TalonFXS (controls NEO, NEO 550, Vortex, Minion) | `yams.core.motorcontrollers.remote` | `yams/motorcontrollers/remote/TalonFXSWrapper.hpp` |
-| [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper)    | REV             | SparkMax, SparkFlex                              | `yams.core.motorcontrollers.local`  | `yams/motorcontrollers/local/SparkWrapper.hpp`     |
-| [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper)     | The Thrifty Bot | Thrifty Nova (NEO, Minion, Pulsar, brushed)      | `yams.core.motorcontrollers.local`  | `yams/motorcontrollers/local/NovaWrapper.hpp`      |
-| [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper)     | FIRST (REVLib)  | FIRST A301 smart motor                           | `yams.core.motorcontrollers.local`  | `yams/motorcontrollers/local/A301Wrapper.hpp`      |
+| [`SparkWrapper`](../../../api-reference/java-reference/motor-controllers/spark-wrapper.md)    | REV             | SparkMax, SparkFlex                              | `yams.core.motorcontrollers.local`  | `yams/motorcontrollers/local/SparkWrapper.hpp`     |
+| [`NovaWrapper`](../../../api-reference/java-reference/motor-controllers/nova-wrapper.md)     | The Thrifty Bot | Thrifty Nova (NEO, Minion, Pulsar, brushed)      | `yams.core.motorcontrollers.local`  | `yams/motorcontrollers/local/NovaWrapper.hpp`      |
+| [`A301Wrapper`](../../../api-reference/java-reference/motor-controllers/a301-wrapper.md)     | FIRST (REVLib)  | FIRST A301 smart motor                           | `yams.core.motorcontrollers.local`  | `yams/motorcontrollers/local/A301Wrapper.hpp`      |
 
 {% hint style="info" %}
-The wrappers live in `yams.core`, but you build them with the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) from your command framework's package: `yams.commands2.config.SmartMotorControllerConfig` (Commands v2) or `yams.commands3.config.SmartMotorControllerConfig` (Commands v3).
+The wrappers live in `yams.core`, but you build them with the [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md) from your command framework's package: `yams.commands2.config.SmartMotorControllerConfig` (Commands v2) or `yams.commands3.config.SmartMotorControllerConfig` (Commands v3).
 {% endhint %}
 
 ## Vendor configuration classes
 
-Each wrapper accepts a specific vendor configuration class via [`SmartMotorControllerConfig.withVendorConfig()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry). This allows you to pass through vendor-specific settings that YAMS doesn't directly expose.
+Each wrapper accepts a specific vendor configuration class via [`SmartMotorControllerConfig.withVendorConfig()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry). This allows you to pass through vendor-specific settings that YAMS doesn't directly expose.
 
 | Wrapper                    | Accepted Vendor Config Class                   | Package                        |
 | -------------------------- | ---------------------------------------------- | ------------------------------ |
 | `TalonFXWrapper`           | `TalonFXConfiguration`                         | `com.ctre.phoenix6.configs`    |
 | `TalonFXSWrapper`          | `TalonFXSConfiguration`                        | `com.ctre.phoenix6.configs`    |
-| [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) (SparkMax)  | `SparkMaxConfig`                               | `com.revrobotics.spark.config` |
-| [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) (SparkFlex) | `SparkFlexConfig`                              | `com.revrobotics.spark.config` |
-| [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper)              | `NovaConfig.Config`, such as `NovaConfigBatch` | `com.thrifty.nova`             |
-| [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper)              | None: the A301 has no vendor config            |                                |
+| [`SparkWrapper`](../../../api-reference/java-reference/motor-controllers/spark-wrapper.md) (SparkMax)  | `SparkMaxConfig`                               | `com.revrobotics.spark.config` |
+| [`SparkWrapper`](../../../api-reference/java-reference/motor-controllers/spark-wrapper.md) (SparkFlex) | `SparkFlexConfig`                              | `com.revrobotics.spark.config` |
+| [`NovaWrapper`](../../../api-reference/java-reference/motor-controllers/nova-wrapper.md)              | `NovaConfig.Config`, such as `NovaConfigBatch` | `com.thrifty.nova`             |
+| [`A301Wrapper`](../../../api-reference/java-reference/motor-controllers/a301-wrapper.md)              | None: the A301 has no vendor config            |                                |
 
 {% hint style="warning" %}
 **SparkWrapper Note**: The vendor config class must match the actual hardware. Use `SparkMaxConfig` for `SparkMax` controllers and `SparkFlexConfig` for `SparkFlex` controllers. Using the wrong config type will throw a `SmartMotorControllerConfigurationException`.
@@ -42,13 +42,13 @@ Each wrapper accepts a specific vendor configuration class via [`SmartMotorContr
 {% endhint %}
 
 {% hint style="warning" %}
-**A301Wrapper Note**: The A301 has no vendor config, so [`withVendorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) throws a `SmartMotorControllerConfigurationException`.
+**A301Wrapper Note**: The A301 has no vendor config, so [`withVendorConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) throws a `SmartMotorControllerConfigurationException`.
 {% endhint %}
 
 [How do I use a vendor hardware config?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-vendor-hardware-config.md) has an example for each vendor.
 
 {% hint style="info" %}
-**Configuration Priority**: Settings in [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) always take precedence over vendor config settings. The vendor config is applied first as a base, then YAMS overwrites any settings it manages directly.
+**Configuration Priority**: Settings in [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md) always take precedence over vendor config settings. The vendor config is applied first as a base, then YAMS overwrites any settings it manages directly.
 {% endhint %}
 
 ## Feature support matrix
@@ -78,7 +78,7 @@ This is every option against every motor controller. What each option does, with
 | Starting Position             | ✅       | ✅        | ✅             | ✅    | ✅            |
 
 {% hint style="warning" %}
-**A301 Encoder Inversion**: [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) throws an `IllegalArgumentException` if [`withEncoderInverted`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) is set. Invert the motor with [`withMotorInverted`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) instead.
+**A301 Encoder Inversion**: [`A301Wrapper`](../../../api-reference/java-reference/motor-controllers/a301-wrapper.md) throws an `IllegalArgumentException` if [`withEncoderInverted`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) is set. Invert the motor with [`withMotorInverted`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) instead.
 {% endhint %}
 
 ### Current limits
@@ -89,7 +89,7 @@ This is every option against every motor controller. What each option does, with
 | Supply Current Limit | ✅       | ✅        | ❌             | ✅    | ❌    |
 
 {% hint style="warning" %}
-**A301 Current Limits**: the A301 has no current limits, so [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) throws a `SmartMotorControllerConfigurationException` if either is configured, and [`setStatorCurrentLimit`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#configuration) and [`setSupplyCurrentLimit`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#configuration) throw an `UnsupportedOperationException`. See [Limiting power consumption](../../how-to-motor-controllers-and-sensors/limiting-power-consumption.md).
+**A301 Current Limits**: the A301 has no current limits, so [`A301Wrapper`](../../../api-reference/java-reference/motor-controllers/a301-wrapper.md) throws a `SmartMotorControllerConfigurationException` if either is configured, and [`setStatorCurrentLimit`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#configuration) and [`setSupplyCurrentLimit`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#configuration) throw an `UnsupportedOperationException`. See [Limiting power consumption](../../how-to-motor-controllers-and-sensors/limiting-power-consumption.md).
 {% endhint %}
 
 ### Voltage configuration
@@ -100,11 +100,11 @@ This is every option against every motor controller. What each option does, with
 | Closed Loop Max Voltage | ✅       | ✅        | ⚠️ (requires an exponential profile or [LQR controller](../../understanding/lqr-controllers.md)) | ⚠️ (exponential, velocity profile or [LQR](../../understanding/lqr-controllers.md) only) | ✅    |
 
 {% hint style="warning" %}
-**Voltage Compensation**: `TalonFXWrapper` and `TalonFXSWrapper` throw an `IllegalArgumentException` if voltage compensation is configured; it's supported on [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) and [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper). [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) throws a `SmartMotorControllerConfigurationException`, since the A301 has no voltage compensation.
+**Voltage Compensation**: `TalonFXWrapper` and `TalonFXSWrapper` throw an `IllegalArgumentException` if voltage compensation is configured; it's supported on [`SparkWrapper`](../../../api-reference/java-reference/motor-controllers/spark-wrapper.md) and [`NovaWrapper`](../../../api-reference/java-reference/motor-controllers/nova-wrapper.md). [`A301Wrapper`](../../../api-reference/java-reference/motor-controllers/a301-wrapper.md) throws a `SmartMotorControllerConfigurationException`, since the A301 has no voltage compensation.
 {% endhint %}
 
 {% hint style="warning" %}
-**Closed Loop Max Voltage on Sparks and Novas**: [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) and [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) only support [`withClosedLoopControllerMaximumVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) when the closed loop controller runs on the SystemCore (an Exponential Profile or [LQR controller](../../understanding/lqr-controllers.md), or on a Nova a velocity trapezoidal profile or another loop the Nova can't run); otherwise they throw a `SmartMotorControllerConfigurationException`.
+**Closed Loop Max Voltage on Sparks and Novas**: [`SparkWrapper`](../../../api-reference/java-reference/motor-controllers/spark-wrapper.md) and [`NovaWrapper`](../../../api-reference/java-reference/motor-controllers/nova-wrapper.md) only support [`withClosedLoopControllerMaximumVoltage`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) when the closed loop controller runs on the SystemCore (an Exponential Profile or [LQR controller](../../understanding/lqr-controllers.md), or on a Nova a velocity trapezoidal profile or another loop the Nova can't run); otherwise they throw a `SmartMotorControllerConfigurationException`.
 {% endhint %}
 
 ### Ramp rates
@@ -115,11 +115,11 @@ This is every option against every motor controller. What each option does, with
 | Closed Loop Ramp Rate | ✅       | ✅        | ✅             | ⚠️ (one ramp rate) | ❌    |
 
 {% hint style="warning" %}
-**Nova Ramp Rate**: The Thrifty Nova has one ramp rate for both open and closed loop control. [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) throws a `SmartMotorControllerConfigurationException` if [`withOpenLoopRampRate`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) and [`withClosedLoopRampRate`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) are given different values; set one of them, or both to the same value.
+**Nova Ramp Rate**: The Thrifty Nova has one ramp rate for both open and closed loop control. [`NovaWrapper`](../../../api-reference/java-reference/motor-controllers/nova-wrapper.md) throws a `SmartMotorControllerConfigurationException` if [`withOpenLoopRampRate`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) and [`withClosedLoopRampRate`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) are given different values; set one of them, or both to the same value.
 {% endhint %}
 
 {% hint style="warning" %}
-**A301 Ramp Rates**: the A301 has no ramp rates. [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) throws a `SmartMotorControllerConfigurationException` if either is configured, and the live setters throw an `UnsupportedOperationException`.
+**A301 Ramp Rates**: the A301 has no ramp rates. [`A301Wrapper`](../../../api-reference/java-reference/motor-controllers/a301-wrapper.md) throws a `SmartMotorControllerConfigurationException` if either is configured, and the live setters throw an `UnsupportedOperationException`.
 {% endhint %}
 
 ### Gearing
@@ -131,7 +131,7 @@ This is every option against every motor controller. What each option does, with
 | Mechanism Circumference (Linear) | ✅       | ✅        | ✅             | ✅    | ✅                               |
 
 {% hint style="info" %}
-**A301 Gearing**: [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) is from the A301's rotor to the mechanism, so it includes the gearbox on the A301 (135:1, 64:1, 36:1, 27:1, 13.5:1 or 3:1) and anything after it. YAMS does not detect the gearbox. The external encoder gearing is from the A301's output shaft, where its absolute encoder is, to the mechanism.
+**A301 Gearing**: [`withGearing`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement) is from the A301's rotor to the mechanism, so it includes the gearbox on the A301 (135:1, 64:1, 36:1, 27:1, 13.5:1 or 3:1) and anything after it. YAMS does not detect the gearbox. The external encoder gearing is from the A301's output shaft, where its absolute encoder is, to the mechanism.
 {% endhint %}
 
 ### Closed-loop control
@@ -145,15 +145,15 @@ This is every option against every motor controller. What each option does, with
 | Closed Loop Slots                                        | ⚠️ (`SLOT_0` to `SLOT_2`) | ⚠️ (`SLOT_0` to `SLOT_2`) | ✅                                                                                                | ⚠️ (`SLOT_0` and `SLOT_1` when the Nova runs the loop)                                   | ✅                                                           |
 
 {% hint style="warning" %}
-**LQR Controller Execution**: LQR is **not natively supported** by any motor controller hardware. When configured, the closed loop control runs on the **SystemCore**: the wrapper starts a `Notifier` that calls [`SmartMotorController.iterateClosedLoopController()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) every closed loop control period (20 ms unless you set [`withClosedLoopControlPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)), so there is nothing to call yourself. See [LQR Controllers](../../understanding/lqr-controllers.md) for details.
+**LQR Controller Execution**: LQR is **not natively supported** by any motor controller hardware. When configured, the closed loop control runs on the **SystemCore**: the wrapper starts a `Notifier` that calls [`SmartMotorController.iterateClosedLoopController()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#closed-loop-controller) every closed loop control period (20 ms unless you set [`withClosedLoopControlPeriod`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control)), so there is nothing to call yourself. See [LQR Controllers](../../understanding/lqr-controllers.md) for details.
 {% endhint %}
 
 {% hint style="info" %}
-**Nova Closed Loop Execution**: [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) runs a PID, and a trapezoidal position profile with its feedforward, on the Nova, in its two slots. An [LQR](../../understanding/lqr-controllers.md), an exponential profile or a velocity trapezoidal profile runs on the SystemCore, which commands the Nova with voltage, and a YAMS alert reports it. The Nova only applies its motion profile slot's kS, kV, kA and kG in a motion profile, so a feedforward without a trapezoidal profile runs on the SystemCore with its PID, and a YAMS alert says why. An absolute encoder closing the loop over a range other than \[0, 1) without continuous wrapping, and continuous wrapping of an absolute encoder geared to the mechanism, run on the SystemCore. Continuous wrapping over any range of a 1:1 absolute encoder, the motor's encoder or a quadrature encoder runs on the Nova. ThriftyLib's simulation ignores the Nova's onboard PID gains, so in simulation YAMS runs the Nova's closed loop itself, with the gains, profile and limits the Nova was sent. There, as on the Nova, the motion profile slot's feedforward only applies in a motion profile.
+**Nova Closed Loop Execution**: [`NovaWrapper`](../../../api-reference/java-reference/motor-controllers/nova-wrapper.md) runs a PID, and a trapezoidal position profile with its feedforward, on the Nova, in its two slots. An [LQR](../../understanding/lqr-controllers.md), an exponential profile or a velocity trapezoidal profile runs on the SystemCore, which commands the Nova with voltage, and a YAMS alert reports it. The Nova only applies its motion profile slot's kS, kV, kA and kG in a motion profile, so a feedforward without a trapezoidal profile runs on the SystemCore with its PID, and a YAMS alert says why. An absolute encoder closing the loop over a range other than \[0, 1) without continuous wrapping, and continuous wrapping of an absolute encoder geared to the mechanism, run on the SystemCore. Continuous wrapping over any range of a 1:1 absolute encoder, the motor's encoder or a quadrature encoder runs on the Nova. ThriftyLib's simulation ignores the Nova's onboard PID gains, so in simulation YAMS runs the Nova's closed loop itself, with the gains, profile and limits the Nova was sent. There, as on the Nova, the motion profile slot's feedforward only applies in a motion profile.
 {% endhint %}
 
 {% hint style="info" %}
-**A301 Closed Loop Execution**: the A301 has no closed loop gains, so [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) always runs its closed loop controller (PID or [LQR](../../understanding/lqr-controllers.md), motion profiles and feedforwards) on the SystemCore and commands the A301 with voltage. A YAMS alert reports that the closed loop controller is running on the SystemCore.
+**A301 Closed Loop Execution**: the A301 has no closed loop gains, so [`A301Wrapper`](../../../api-reference/java-reference/motor-controllers/a301-wrapper.md) always runs its closed loop controller (PID or [LQR](../../understanding/lqr-controllers.md), motion profiles and feedforwards) on the SystemCore and commands the A301 with voltage. A YAMS alert reports that the closed loop controller is running on the SystemCore.
 {% endhint %}
 
 ### Motion profiles
@@ -215,11 +215,11 @@ This is every option against every motor controller. What each option does, with
 | A301          | The `A301` itself (its own absolute encoder, on its output shaft)                                                                                                                                                                         |
 
 {% hint style="info" %}
-**Nova external encoders**: pass `FeedbackSensorType.ABS` or `FeedbackSensorType.QUAD` (from `com.thrifty.core.Motor`) to [`withExternalEncoder`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-external-encoder). The encoder's type comes from the vendor config, for example `NovaConfig.absoluteEncoderType(Motor.AbsoluteEncoderType.REV_ENCODER)` or `NovaConfig.quadratureEncoderType(Motor.QuadratureEncoderType.custom(2048))`. Zero offset and the [wrapping range](config/encoders.md#withwrapping) only apply to absolute and CAN encoders.
+**Nova external encoders**: pass `FeedbackSensorType.ABS` or `FeedbackSensorType.QUAD` (from `com.thrifty.core.Motor`) to [`withExternalEncoder`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-external-encoder). The encoder's type comes from the vendor config, for example `NovaConfig.absoluteEncoderType(Motor.AbsoluteEncoderType.REV_ENCODER)` or `NovaConfig.quadratureEncoderType(Motor.QuadratureEncoderType.custom(2048))`. Zero offset and the [wrapping range](config/encoders.md#withwrapping) only apply to absolute and CAN encoders.
 {% endhint %}
 
 {% hint style="info" %}
-**A301 external encoder**: pass the `A301` itself to [`withExternalEncoder`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-external-encoder) to use its absolute encoder, which is on its output shaft, after the gearbox. Anything else throws an `IllegalArgumentException`. YAMS applies the zero offset, inversion and wrapping range itself; without [`withWrapping`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) the encoder reads \[0, 1). The A301 does not report the absolute encoder's velocity, so the external encoder velocity comes from the relative encoder.
+**A301 external encoder**: pass the `A301` itself to [`withExternalEncoder`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-external-encoder) to use its absolute encoder, which is on its output shaft, after the gearbox. Anything else throws an `IllegalArgumentException`. YAMS applies the zero offset, inversion and wrapping range itself; without [`withWrapping`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement) the encoder reads \[0, 1). The A301 does not report the absolute encoder's velocity, so the external encoder velocity comes from the relative encoder.
 {% endhint %}
 
 ### Follower motors
@@ -231,7 +231,7 @@ This is every option against every motor controller. What each option does, with
 | Loosely Coupled Followers | ✅       | ✅        | ✅             | ✅    | ✅    |
 
 {% hint style="warning" %}
-**Follower Compatibility**: Followers must be the same brand as the leader motor controller. You cannot mix vendors for hardware followers. Within a vendor the models can be mixed: a TalonFX can follow a TalonFXS and a TalonFXS can follow a TalonFX, and a SPARK MAX and a SPARK Flex can follow each other. Loosely coupled followers are different: each one runs its own closed loop, so you can mix brands freely, such as a SPARK leading a TalonFX. An A301 cannot have hardware followers: [`withFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) throws a `SmartMotorControllerConfigurationException`, so use loosely coupled followers.
+**Follower Compatibility**: Followers must be the same brand as the leader motor controller. You cannot mix vendors for hardware followers. Within a vendor the models can be mixed: a TalonFX can follow a TalonFXS and a TalonFXS can follow a TalonFX, and a SPARK MAX and a SPARK Flex can follow each other. Loosely coupled followers are different: each one runs its own closed loop, so you can mix brands freely, such as a SPARK leading a TalonFX. An A301 cannot have hardware followers: [`withFollowers`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) throws a `SmartMotorControllerConfigurationException`, so use loosely coupled followers.
 {% endhint %}
 
 ### Telemetry
@@ -242,7 +242,7 @@ This is every option against every motor controller. What each option does, with
 | Telemetry Verbosity     | ✅       | ✅        | ✅             | ✅    | ✅    |
 | Custom Telemetry Config | ✅       | ✅        | ✅             | ✅    | ✅    |
 
-[`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) does not report supply current, current limits or ramp rates.
+[`A301Wrapper`](../../../api-reference/java-reference/motor-controllers/a301-wrapper.md) does not report supply current, current limits or ramp rates.
 
 ### Simulation
 
@@ -254,7 +254,7 @@ This is every option against every motor controller. What each option does, with
 | External Encoder Sim | ✅       | ✅        | ✅             | ✅    | ✅    |
 
 {% hint style="info" %}
-**A301 Simulation**: REVLib does not simulate the A301, so [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) drives a WPILib `DCMotorSim` of the A301's motor, `YMotors.getA301(1)`. A mechanism's own sim, such as an Arm's, replaces it, as on any other motor controller.
+**A301 Simulation**: REVLib does not simulate the A301, so [`A301Wrapper`](../../../api-reference/java-reference/motor-controllers/a301-wrapper.md) drives a WPILib `DCMotorSim` of the A301's motor, `YMotors.getA301(1)`. A mechanism's own sim, such as an Arm's, replaces it, as on any other motor controller.
 {% endhint %}
 
 ### Safety features
@@ -264,7 +264,7 @@ This is every option against every motor controller. What each option does, with
 | Temperature Cutoff | ⚠️ (requires an [LQR controller](../../understanding/lqr-controllers.md)) | ⚠️ (requires an [LQR controller](../../understanding/lqr-controllers.md)) | ⚠️ (requires an exponential profile or [LQR controller](../../understanding/lqr-controllers.md)) | ⚠️ (exponential, velocity profile or [LQR](../../understanding/lqr-controllers.md) only) | ⚠️ (requires closed loop mode) |
 
 {% hint style="warning" %}
-**Temperature Cutoff**: the cutoff is checked by the closed loop running on the SystemCore, so it only works where the loop runs there. That is an [LQR controller](../../understanding/lqr-controllers.md) on any motor controller, an Exponential Profile on a [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) or [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper), a velocity trapezoidal profile or another loop the Nova can't run on a [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper), and always on an [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper). With PID or a profile that runs on the motor controller, it does not work.
+**Temperature Cutoff**: the cutoff is checked by the closed loop running on the SystemCore, so it only works where the loop runs there. That is an [LQR controller](../../understanding/lqr-controllers.md) on any motor controller, an Exponential Profile on a [`SparkWrapper`](../../../api-reference/java-reference/motor-controllers/spark-wrapper.md) or [`NovaWrapper`](../../../api-reference/java-reference/motor-controllers/nova-wrapper.md), a velocity trapezoidal profile or another loop the Nova can't run on a [`NovaWrapper`](../../../api-reference/java-reference/motor-controllers/nova-wrapper.md), and always on an [`A301Wrapper`](../../../api-reference/java-reference/motor-controllers/a301-wrapper.md). With PID or a profile that runs on the motor controller, it does not work.
 {% endhint %}
 
 ***
@@ -301,7 +301,7 @@ Set with the `MotorType` given to the `Nova` constructor (`com.thrifty.core.Moto
 
 ### A301Wrapper
 
-Every A301 has the same motor, so [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) takes no `DCMotor`: it uses `YMotors.getA301(1)` (C++ `YMotors::A301()`).
+Every A301 has the same motor, so [`A301Wrapper`](../../../api-reference/java-reference/motor-controllers/a301-wrapper.md) takes no `DCMotor`: it uses `YMotors.getA301(1)` (C++ `YMotors::A301()`).
 
 ***
 
@@ -430,8 +430,8 @@ The [`a301_arm` example](../../../../examples/commands2/a301_arm) (Commands v2) 
 * PID and trapezoidal position profiles run on the Nova, in two slots; exponential and velocity profiles, LQR and wrapping the Nova can't do run on the SystemCore
 * Soft limits need both an upper and a lower limit
 * One ramp rate for open and closed loop control
-* The internal encoder cannot be inverted ([`withEncoderInverted`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) throws an `IllegalArgumentException`)
-* Vendor control requests ([`withVendorControlRequest`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry)) are not supported
+* The internal encoder cannot be inverted ([`withEncoderInverted`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) throws an `IllegalArgumentException`)
+* Vendor control requests ([`withVendorControlRequest`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry)) are not supported
 * Hardware followers must be `Nova` controllers
 * Setting the encoder velocity is only supported in simulation
 
@@ -442,7 +442,7 @@ The [`a301_arm` example](../../../../examples/commands2/a301_arm) (Commands v2) 
 * All closed loop control, motion profiles and feedforwards run on the SystemCore
 * No current limits, ramp rates, voltage compensation, vendor config or vendor control requests: configuring them throws a `SmartMotorControllerConfigurationException`
 * No hardware followers; use loosely coupled followers
-* The internal encoder cannot be inverted ([`withEncoderInverted`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) throws an `IllegalArgumentException`)
+* The internal encoder cannot be inverted ([`withEncoderInverted`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) throws an `IllegalArgumentException`)
 * The only external encoder is the A301's own absolute encoder, on its output shaft
 * Soft limits move a position setpoint to the limit, but do not stop a voltage or duty cycle
 * About 28 W peak, much less than a NEO, so an arm needs a big reduction

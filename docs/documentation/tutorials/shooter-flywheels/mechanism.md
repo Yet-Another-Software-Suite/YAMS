@@ -5,7 +5,7 @@ icon: fan
 
 # Step 2: The flywheel
 
-The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) from step 1 is configured, but nothing tells it to move yet. A [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) adds what makes it a flywheel: a physics simulation, a drawing of the mechanism for your dashboard, and the commands and triggers you will use in step 3.
+The [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md) from step 1 is configured, but nothing tells it to move yet. A [`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md) adds what makes it a flywheel: a physics simulation, a drawing of the mechanism for your dashboard, and the commands and triggers you will use in step 3.
 
 <figure><img src="../../.gitbook/assets/mech-two-configs.png" alt="A diagram. A mechanism config, which says what the mechanism is, such as its length, mass, hard stops and how it is drawn, and a SmartMotorControllerConfig, which says how its motor behaves, such as gearing, PID, feedforward, soft limits and current, both go into the mechanism class. The mechanism then drives the simulation&#x27;s physics and Mechanism2d, and the real robot&#x27;s commands and telemetry."><figcaption><p>Two configs go into one mechanism.</p></figcaption></figure>
 
@@ -17,7 +17,7 @@ The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-re
 {% step %}
 ### Describe the flywheel
 
-[`FlyWheelConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config) describes the flywheel itself. Its diameter sets the size of the drawing on your dashboard, and it is what lets you ask for a surface speed in meters per second as well as a rotation speed. The simulation does not use the diameter to spin the wheel: it uses the moment of inertia you gave the motor controller config in step 1.
+[`FlyWheelConfig`](../../../api-reference/java-reference/config/flywheel-config.md) describes the flywheel itself. Its diameter sets the size of the drawing on your dashboard, and it is what lets you ask for a surface speed in meters per second as well as a rotation speed. The simulation does not use the diameter to spin the wheel: it uses the moment of inertia you gave the motor controller config in step 1.
 
 <figure><img src="../../.gitbook/assets/mech-flywheel-diameter.png" alt="A flywheel with its diameter marked, spinning at 3000 RPM and throwing a game piece from its surface. For a 4 inch wheel the circumference is 0.319 meters, 3000 RPM is 50 rotations per second, and the surface speed is 16 meters per second. getLinearVelocity and getAngularVelocity on the config convert between the two."><figcaption><p>The diameter converts rotation speed to surface speed.</p></figcaption></figure>
 
@@ -75,7 +75,7 @@ Want the details? [Flywheels/Intakes](../../understanding/flywheels-intakes/READ
 {% step %}
 ### Create the FlyWheel
 
-Hand the config, and the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) from step 1, to the [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel).
+Hand the config, and the [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md) from step 1, to the [`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md).
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -110,11 +110,11 @@ m_shooter.emplace(&m_shooterConfig, &m_motor.value());
 {% step %}
 ### Update it every loop
 
-Two calls keep the mechanism alive. [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) publishes its telemetry and applies anything you change through live tuning. [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) runs the physics simulation, and only needs to run in simulation.
+Two calls keep the mechanism alive. [`updateTelemetry()`](../../../api-reference/java-reference/mechanisms/flywheel.md#visualization-and-simulation) publishes its telemetry and applies anything you change through live tuning. [`simIterate()`](../../../api-reference/java-reference/mechanisms/flywheel.md#visualization-and-simulation) runs the physics simulation, and only needs to run in simulation.
 
 In Commands v2 and C++ the scheduler calls a subsystem's periodic methods for you, so there is nothing more to do.
 
-In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it, the same way as in [the arm tutorial's step 2](../arm/mechanism.md#update-it-every-loop), which explains each part. Every mechanism gets one line in `robotPeriodic()`, before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity), and one in `simulationInit()`.
+In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it, the same way as in [the arm tutorial's step 2](../arm/mechanism.md#update-it-every-loop), which explains each part. Every mechanism gets one line in `robotPeriodic()`, before [`scheduler.run()`](../../../api-reference/java-reference/mechanisms/flywheel.md#run-supplier-less-than-t-greater-than-velocity), and one in `simulationInit()`.
 
 If your `Robot.java` already has `simulationInit()` and `startSimulation(...)` from the arm tutorial, add the lines below. If not, copy the whole `Robot.java` from the Commands v3 tab of [the complete file](mechanism.md#the-complete-file).
 
@@ -419,7 +419,7 @@ public class Robot extends OpModeRobot {
 {% tab title="C++" %}
 The highlighted lines are new in this step.
 
-`WithRollerDiameter` is the C++ name of [`withDiameter`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config#builder-methods). The C++ mechanism configs take a telemetry name only.
+`WithRollerDiameter` is the C++ name of [`withDiameter`](../../../api-reference/java-reference/config/flywheel-config.md#builder-methods). The C++ mechanism configs take a telemetry name only.
 
 <pre class="language-cpp" data-title="include/subsystems/ShooterSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
@@ -527,4 +527,4 @@ ShooterSubsystem::ShooterSubsystem() {
 
 Build the code again. You can already run the simulation as in [step 4](simulate.md): the flywheel is drawn, standing still. It does not spin yet, because nothing gives it a setpoint.
 
-* **[`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) cannot be found:** the import is from the other command framework. Commands v2 uses `yams.commands2.mechanisms.FlyWheel`, Commands v3 uses `yams.commands3.mechanisms.FlyWheel`.
+* **[`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md) cannot be found:** the import is from the other command framework. Commands v2 uses `yams.commands2.mechanisms.FlyWheel`, Commands v3 uses `yams.commands3.mechanisms.FlyWheel`.

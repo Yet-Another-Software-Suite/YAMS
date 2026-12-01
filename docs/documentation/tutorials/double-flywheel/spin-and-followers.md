@@ -618,7 +618,7 @@ void DoubleFlywheelSubsystem::SimulationPeriodic() {
 
 ## Two motors on one wheel
 
-So far each wheel has one motor. If a wheel is driven by two motors on the same shaft or gearbox, the second motor must always turn with the first. Make it a **follower**: it copies the leader's output, and you do not give it a config or a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) of its own.
+So far each wheel has one motor. If a wheel is driven by two motors on the same shaft or gearbox, the second motor must always turn with the first. Make it a **follower**: it copies the leader's output, and you do not give it a config or a [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md) of its own.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -631,7 +631,7 @@ private final SmartMotorControllerConfig upperConfig = new SmartMotorControllerC
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
-The same as Commands v2, with [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) from `yams.commands3.config`.
+The same as Commands v2, with [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md) from `yams.commands3.config`.
 
 ```java
 private final SmartMotorControllerConfig upperConfig = new SmartMotorControllerConfig(this)
@@ -656,7 +656,7 @@ m_upperConfig
 {% endtab %}
 {% endtabs %}
 
-`Pair` is `org.wpilib.util.Pair`. Change the `DCMotor` in that wheel's [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) to two motors, `DCMotor.getKrakenX60(2)`, so the simulation knows. The follower must be the same vendor as the leader. [Followers](../../reference/editor/config/followers.md#withfollowers) has the details.
+`Pair` is `org.wpilib.util.Pair`. Change the `DCMotor` in that wheel's [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md) to two motors, `DCMotor.getKrakenX60(2)`, so the simulation knows. The follower must be the same vendor as the leader. [Followers](../../reference/editor/config/followers.md#withfollowers) has the details.
 
 ## Both wheels at the same speed
 
@@ -680,7 +680,7 @@ SmartMotorController upperMotor = new TalonFXWrapper(upperTalon, DCMotor.getKrak
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
-The same as Commands v2, with [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) from `yams.commands3.config`.
+The same as Commands v2, with [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md) from `yams.commands3.config`.
 
 ```java
 SmartMotorControllerConfig lowerConfig = new SmartMotorControllerConfig(this)
@@ -713,7 +713,7 @@ m_upperMotor.emplace(&m_upperTalon, wpi::math::DCMotor::KrakenX60(1), &m_upperCo
 {% endtabs %}
 
 {% hint style="warning" %}
-Loosely coupled followers are only given velocity and position requests, **NOT** duty cycle or voltage requests. Command each [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) yourself when you need fully independent control, as the rest of this tutorial does.
+Loosely coupled followers are only given velocity and position requests, **NOT** duty cycle or voltage requests. Command each [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md) yourself when you need fully independent control, as the rest of this tutorial does.
 {% endhint %}
 
 [Followers](../../reference/editor/config/followers.md) explains the difference between loosely and tightly coupled followers.
@@ -729,6 +729,6 @@ You now have a double flywheel shooter with:
 
 The differences from a single flywheel are:
 
-1. Two [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)s and two [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s, controlled directly instead of through a [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) mechanism
-2. The subsystem calls [`setupTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry), [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) and [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) on each [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) itself
+1. Two [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md)s and two [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md)s, controlled directly instead of through a [`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md) mechanism
+2. The subsystem calls [`setupTelemetry()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry), [`updateTelemetry()`](../../../api-reference/java-reference/mechanisms/flywheel.md#visualization-and-simulation) and [`simIterate()`](../../../api-reference/java-reference/mechanisms/flywheel.md#visualization-and-simulation) on each [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md) itself
 3. One command sets both velocity setpoints

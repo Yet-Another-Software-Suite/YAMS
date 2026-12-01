@@ -9,7 +9,7 @@ icon: sliders
 
 The module gains from step 1 are placeholders: the azimuth motors' `kP` is 4, and the drive motors have `kV` 0.85 and `kP` 0.3. On this page you go through the swerve tuning steps in simulation, so you know them before you tune the real modules on blocks in [step 5](real-robot.md).
 
-[`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) has its own tuning command. It turns all four modules together, to an angle or at a speed you type, so you tune one set of azimuth gains and one set of drive gains for every module. The YAMS Live Tuner does not tune a swerve drive, so this page uses [AdvantageScope](https://docs.advantagescope.org/) to type the values and graph the result.
+[`SwerveDrive`](../../../api-reference/java-reference/swerve/swerve-drive.md) has its own tuning command. It turns all four modules together, to an angle or at a speed you type, so you tune one set of azimuth gains and one set of drive gains for every module. The YAMS Live Tuner does not tune a swerve drive, so this page uses [AdvantageScope](https://docs.advantagescope.org/) to type the values and graph the result.
 
 {% hint style="info" %}
 **Simulation is practice, not tuning.** These configs use the same gains on the robot and in simulation, and a simulated module is never exactly like a real one. Do not copy the numbers you find here into your code: step 5 tunes the real modules the same way, and those are the numbers to keep.
@@ -25,7 +25,7 @@ While it runs, the tuning command pauses the default drive command from step 3, 
 * Open AdvantageScope and connect it to the simulation (**File > Connect to Simulator**).
 * Turn on **tuning mode**: the sliders icon beside the search box at the top of the sidebar. Without it, the values you type and the dots you click are not sent to the robot.
 
-The names on this page come from the tutorial's code: `swerve` from [`SwerveDriveConfig.withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), `frontleft` from the module's, and `angleMotor` and `driveMotor` from the motors'.
+The names on this page come from the tutorial's code: `swerve` from [`SwerveDriveConfig.withTelemetry`](../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods), `frontleft` from the module's, and `angleMotor` and `driveMotor` from the motors'.
 
 {% stepper %}
 {% step %}
@@ -107,7 +107,7 @@ Open the drive graph. The drive values are under `Tuning/swerve/modules/drive`.
 {% step %}
 ### Stop
 
-1. Click `enabled` under [`drive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands) so that it turns red, and type `0` into `velocity`.
+1. Click `enabled` under [`drive`](../../../api-reference/java-reference/swerve/swerve-drive.md#commands) so that it turns red, and type `0` into `velocity`.
 2. Click `running` under `Tuning/swerve/Live Tuning` so that it turns red.
 
 **Check it:** the sticks drive the robot again.
@@ -117,7 +117,7 @@ Open the drive graph. The drive values are under `Tuning/swerve/modules/drive`.
 ## If it did not work
 
 * **Typing a value or clicking a dot does nothing.** Turn on AdvantageScope's tuning mode, and check that `running` under `Tuning/swerve/Live Tuning` is green.
-* **`Tuning/swerve/Live Tuning` is missing.** The tuning command is only there when [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) has both a translation and a rotation controller, as in step 2, and the drive's telemetry is `TelemetryVerbosity.HIGH`.
+* **`Tuning/swerve/Live Tuning` is missing.** The tuning command is only there when [`SwerveDriveConfig`](../../../api-reference/java-reference/swerve/swerve-drive-config.md) has both a translation and a rotation controller, as in step 2, and the drive's telemetry is `TelemetryVerbosity.HIGH`.
 * **The modules do not turn to the angle.** Check that `enabled` under `azimuth` is green, and that `running` under `Tuning/swerve/Live Tuning` still is.
 * **A wheel turns the other way and runs backwards.** The angle changed by 90 degrees or more. Step between closer angles, such as 0 and 45.
 

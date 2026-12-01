@@ -4,17 +4,17 @@ icon: elevator
 
 # How do I set an elevator's target height?
 
-**Goal:** send your [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) to a height from a button, an autonomous routine or your own code.
+**Goal:** send your [`Elevator`](../../api-reference/java-reference/mechanisms/elevator.md) to a height from a button, an autonomous routine or your own code.
 
-This page assumes you already have an [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) in a subsystem. If you do not, build one with the [Elevator tutorial](../tutorials/elevator/) first; it ends with complete files you can copy.
+This page assumes you already have an [`Elevator`](../../api-reference/java-reference/mechanisms/elevator.md) in a subsystem. If you do not, build one with the [Elevator tutorial](../tutorials/elevator/) first; it ends with complete files you can copy.
 
-An elevator works the same way as an arm: [How do I set an arm's target angle?](how-to-set-an-arms-target-angle.md) explains [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) and the setpoint method, the default command and the Commands v3 names. This page covers only what differs.
+An elevator works the same way as an arm: [How do I set an arm's target angle?](how-to-set-an-arms-target-angle.md) explains [`run`](../../api-reference/java-reference/mechanisms/elevator.md#command-factories), [`runTo`](../../api-reference/java-reference/mechanisms/elevator.md#command-factories) and the setpoint method, the default command and the Commands v3 names. This page covers only what differs.
 
 ## What differs from an arm
 
-* **The target is a `Distance`** (`org.wpilib.units.measure.Distance`), such as `Meters.of(1)` or `Inches.of(30)`, not an `Angle`. The tolerance of [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) is a `Distance` too, such as `Centimeters.of(2)`.
+* **The target is a `Distance`** (`org.wpilib.units.measure.Distance`), such as `Meters.of(1)` or `Inches.of(30)`, not an `Angle`. The tolerance of [`runTo`](../../api-reference/java-reference/mechanisms/elevator.md#command-factories) is a `Distance` too, such as `Centimeters.of(2)`.
 * **The setpoint method is `setMeasurementPositionSetpoint(height)`**, the method for a distance, not `setMechanismPositionSetpoint`.
-* **YAMS needs the drum or sprocket size** to turn meters into motor rotations: [`withDrumRadius(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) or [`withMechanismCircumference(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) in the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). See [How do I tell YAMS my drum or sprocket size?](../how-to-motor-controllers-and-sensors/how-to-find-your-mechanism-circumference.md)
+* **YAMS needs the drum or sprocket size** to turn meters into motor rotations: [`withDrumRadius(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement) or [`withMechanismCircumference(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement) in the [`SmartMotorControllerConfig`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md). See [How do I tell YAMS my drum or sprocket size?](../how-to-motor-controllers-and-sensors/how-to-find-your-mechanism-circumference.md)
 * **The carriage needs `kG` at every height,** since gravity pulls it down the same wherever it is, where an arm's `kG` is scaled by the cosine of its angle.
 
 ## Add the commands and bind them
@@ -121,13 +121,13 @@ driverController.FaceLeft().OnTrue(elevator.RunTo(1_m, 2_cm));
 
 ## Check it
 
-1. Start the simulation (or enable the robot) and open **NetworkTables > Mechanisms > Elevator > mechanism** in your dashboard. [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) is the name you gave [`ElevatorConfig.withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#builder-methods).
+1. Start the simulation (or enable the robot) and open **NetworkTables > Mechanisms > Elevator > mechanism** in your dashboard. [`Elevator`](../../api-reference/java-reference/mechanisms/elevator.md) is the name you gave [`ElevatorConfig.withTelemetry`](../../api-reference/java-reference/config/elevator-config.md#builder-methods).
 2. Hold B. The drawn carriage should rise to 1 meter and stay there.
 3. Release B. The default command takes over and the carriage returns to the bottom.
 
 ## If it did not work
 
-* **The carriage stops short of the target.** The target is outside your soft limits. YAMS clamps the setpoint to the nearest limit and prints a warning in the Driver Station. A [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) to a clamped target never ends.
+* **The carriage stops short of the target.** The target is outside your soft limits. YAMS clamps the setpoint to the nearest limit and prints a warning in the Driver Station. A [`runTo`](../../api-reference/java-reference/mechanisms/elevator.md#command-factories) to a clamped target never ends.
 * **The carriage sags below the target, or slides down when you let go.** `kG` is still 0. The tutorial's gains are placeholders. Find `kG` first (the voltage that holds the carriage still), then `kP`, with the [Elevator tutorial's Tune it step](../tutorials/elevator/tune.md).
 * **The carriage goes to the wrong height, off by the same factor every time.** The drum radius, circumference or cascading stage count is wrong. See [How do I tell YAMS my drum or sprocket size?](../how-to-motor-controllers-and-sensors/how-to-find-your-mechanism-circumference.md)
 * **Something else.** See [Troubleshooting](../tutorials/troubleshooting.md).

@@ -87,7 +87,7 @@ auto offCenter = crt.Solve(encoderA.GetAbsolutePosition().GetValue(),
 ```
 
 {% hint style="info" %}
-The pinions can mesh with the turret gear, the motor drive gear, their own common gear, or a second gear on the drive shaft. See [Gear layouts](https://yams.yassrobotics.com/documentation/understanding/easycrt/layouts) in the EasyCRT guide for a drawing and an example of each.
+The pinions can mesh with the turret gear, the motor drive gear, their own common gear, or a second gear on the drive shaft. See [Gear layouts](../../../documentation/understanding/easycrt/layouts.md) in the EasyCRT guide for a drawing and an example of each.
 {% endhint %}
 
 ### Seeding a `SmartMotorController` with `MechanismGearing`

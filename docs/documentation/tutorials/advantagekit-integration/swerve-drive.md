@@ -216,7 +216,7 @@ public class SwerveSubsystem extends SubsystemBase {
 }
 ```
 
-The [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) output is field relative, so bind it through [`setFieldRelativeChassisSpeeds`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving). [`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) on the stream publishes its mode and configuration, and at `HIGH` adds a `Live Tuning` command (see [SwerveInputStream](../../reference/swerve-input-stream/)):
+The [`SwerveInputStream`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) output is field relative, so bind it through [`setFieldRelativeChassisSpeeds`](../../../api-reference/java-reference/swerve/swerve-drive.md#driving). [`withTelemetry(...)`](../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods) on the stream publishes its mode and configuration, and at `HIGH` adds a `Live Tuning` command (see [SwerveInputStream](../../reference/swerve-input-stream/)):
 
 ```java
 // In RobotContainer
@@ -228,7 +228,7 @@ drive.setDefaultCommand(drive.setFieldRelativeChassisSpeeds(
 ```
 
 {% hint style="warning" %}
-[`SwerveDrive.lockPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) turns every module to its corner (the X pattern) with zero drive speed, but it is marked as not compatible with AdvantageKit. The YAMS AdvantageKit example builds the same X pattern itself in `lock()`, turning each module with [`SwerveModule.setAzimuthAngle(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control) so the [velocity deadband](../../understanding/swerve-drive/swerve-module.md#velocity-deadband) doesn't hold the wheels where they are, and the desired states are recorded with `Logger.recordOutput()` like every other drive command.
+[`SwerveDrive.lockPose()`](../../../api-reference/java-reference/swerve/swerve-drive.md#driving) turns every module to its corner (the X pattern) with zero drive speed, but it is marked as not compatible with AdvantageKit. The YAMS AdvantageKit example builds the same X pattern itself in `lock()`, turning each module with [`SwerveModule.setAzimuthAngle(...)`](../../../api-reference/java-reference/swerve/swerve-module.md#control) so the [velocity deadband](../../understanding/swerve-drive/swerve-module.md#velocity-deadband) doesn't hold the wheels where they are, and the desired states are recorded with `Logger.recordOutput()` like every other drive command.
 {% endhint %}
 
 **Check:** run the code in simulation and drive with the left stick. In AdvantageScope, `AdvantageKit/Swerve/EstimatedPose` on a 2D field moves with the robot, and `AdvantageKit/RealOutputs/Swerve/DesiredStates` changes as you drive.
@@ -239,8 +239,8 @@ The [Commands v3 AdvantageKit example](../../../../examples/commands3/advantage_
 
 * The class implements `org.wpilib.command3.Mechanism` instead of extending `SubsystemBase`, and imports `yams.commands3.config.SmartMotorControllerConfig`, `yams.commands3.config.SwerveDriveConfig`, `yams.commands3.swerve.SwerveDrive` and `yams.commands3.swerve.SwerveInputStream`.
 * Commands are coroutines (`while (true)` + `coroutine.yield()`).
-* `periodic()` and `simulationPeriodic()` are plain methods that `Robot.robotPeriodic()` and `Robot.simulationPeriodic()` call before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories).
-* The teleop opmode creates the [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) and hands it to the drive mechanism.
+* `periodic()` and `simulationPeriodic()` are plain methods that `Robot.robotPeriodic()` and `Robot.simulationPeriodic()` call before [`scheduler.run()`](../../../api-reference/java-reference/mechanisms/arm.md#command-factories).
+* The teleop opmode creates the [`SwerveInputStream`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) and hands it to the drive mechanism.
 
 ```java
 // SwerveMechanism
@@ -286,16 +286,16 @@ robot.drive.setDefaultCommand(robot.drive.driveInputStream());
 ## Key points for swerve with AdvantageKit
 
 1. **Create an `@AutoLog` inputs class** with module states, positions, gyro, and pose
-2. **Call [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#lifecycle) BEFORE `updateInputs()`**: the pose estimator and internal state update in [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#lifecycle)
+2. **Call [`updateTelemetry()`](../../../api-reference/java-reference/swerve/swerve-drive.md#lifecycle) BEFORE `updateInputs()`**: the pose estimator and internal state update in [`updateTelemetry()`](../../../api-reference/java-reference/swerve/swerve-drive.md#lifecycle)
 3. **Feed the gyro from the logged yaw** (`withGyro(() -> new Rotation3d(getGyroAngle()))`) so odometry is deterministic in replay
-4. **Turn field relative speeds into robot relative ones with the logged pose's heading** ([`getPose().getRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)), the odometry heading YAMS drives with, so replay gives the same module states
+4. **Turn field relative speeds into robot relative ones with the logged pose's heading** ([`getPose().getRotation()`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose)), the odometry heading YAMS drives with, so replay gives the same module states
 5. **Log desired states and speeds** using `Logger.recordOutput()` for replay debugging
-6. **Call [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#lifecycle) in `simulationPeriodic()`** for physics simulation
+6. **Call [`simIterate()`](../../../api-reference/java-reference/swerve/swerve-drive.md#lifecycle) in `simulationPeriodic()`** for physics simulation
 
 {% hint style="warning" %}
 **Important: Replay Data Scope**
 
-During AdvantageKit log replay, **only data inside the `@AutoLog` inputs classes is mutated**. YAMS's built-in telemetry (published via [`withTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)) is NOT affected by replay: it will show live simulation values, not replayed values.
+During AdvantageKit log replay, **only data inside the `@AutoLog` inputs classes is mutated**. YAMS's built-in telemetry (published via [`withTelemetry()`](../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods)) is NOT affected by replay: it will show live simulation values, not replayed values.
 
 This means:
 

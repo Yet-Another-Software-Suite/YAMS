@@ -9,11 +9,11 @@ icon: microchip
 This page assumes a project with YAMS and REVLib installed. If you do not have one yet, start at [Create a project and install YAMS](../project-setup/).
 {% endhint %}
 
-A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) is how YAMS talks to a motor controller. It takes three things:
+A [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md) is how YAMS talks to a motor controller. It takes three things:
 
 1. **The vendor's motor controller object**, here a `SparkMax`.
 2. **The motor** that is plugged into it, here one NEO.
-3. **A [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)** that says what the motor controller should do: its control mode, its PID and feedforward gains, the gearing between the motor and the flywheel, and how heavy the wheel is for the simulation.
+3. **A [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md)** that says what the motor controller should do: its control mode, its PID and feedforward gains, the gearing between the motor and the flywheel, and how heavy the wheel is for the simulation.
 
 YAMS applies the config to the `SparkMax` for you, and uses the same config to build the simulation.
 
@@ -37,9 +37,9 @@ The config comes from `yams.commands3.config`, and it takes the `Mechanism` wher
 {% tab title="C++" %}
 Create `ShooterSubsystem.hpp` in `src/main/include/subsystems` and `ShooterSubsystem.cpp` in `src/main/cpp/subsystems`.
 
-YAMS keeps a pointer to the config and to the `SparkMax`, so in C++ both are members of the subsystem. The constructor fills in the config and then creates the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller), which is why that one is a `std::optional`.
+YAMS keeps a pointer to the config and to the `SparkMax`, so in C++ both are members of the subsystem. The constructor fills in the config and then creates the [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md), which is why that one is a `std::optional`.
 
-`WithFeedback` is the C++ name of [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), and `WithMotorGearing` of [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).
+`WithFeedback` is the C++ name of [`withClosedLoopController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control), and `WithMotorGearing` of [`withGearing`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement).
 {% endtab %}
 {% endtabs %}
 
@@ -47,7 +47,7 @@ YAMS keeps a pointer to the config and to the `SparkMax`, so in C++ both are mem
 {% step %}
 ### Start the config
 
-Everything the motor controller should do goes into one [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). Start it, and put it in closed loop mode so that it can hold a speed. A flywheel holds a speed and has no position to protect, so this config has no motion profile, no starting position and no soft limits. It coasts at zero power, so that the wheel is not braked to a stop every time a command ends.
+Everything the motor controller should do goes into one [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md). Start it, and put it in closed loop mode so that it can hold a speed. A flywheel holds a speed and has no position to protect, so this config has no motion profile, no starting position and no soft limits. It coasts at zero power, so that the wheel is not braked to a stop every time a command ends.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -571,7 +571,7 @@ ShooterSubsystem::ShooterSubsystem() {
 
 ## Read more
 
-Every option used here has its own section in the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) pages:
+Every option used here has its own section in the [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md) pages:
 
 * [Motor basics](../../reference/editor/config/motor-basics.md): control mode, inversion, what the motor does at zero power
 * [Gearing and units](../../reference/editor/config/gearing-and-units.md): gearing, and how rotations become distance
@@ -585,5 +585,5 @@ The PID and feedforward numbers on this page are a place to start, not tuned val
 
 Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Robot Code**. It should build. Nothing moves yet, because nothing tells the motor what to do.
 
-* **`SparkMax` or [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
-* **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
+* **`SparkMax` or [`SparkWrapper`](../../../api-reference/java-reference/motor-controllers/spark-wrapper.md) cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
+* **[`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).

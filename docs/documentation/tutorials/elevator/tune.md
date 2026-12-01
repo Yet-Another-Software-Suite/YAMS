@@ -14,7 +14,7 @@ You change one number at a time on a dashboard and watch a graph. Nothing is sav
 If you did [the arm's tune step](../arm/tune.md), this is the same except for gravity (`kG` is the same at every height) and the units (meters, not degrees).
 
 {% hint style="info" %}
-**In simulation you are tuning the simulation's gains.** While the code runs in simulation, live tuning changes the [`withSimClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) and [`withSimFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) values. On the real robot it changes [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control). The two sets are kept apart because a simulated elevator is never exactly like the real one.
+**In simulation you are tuning the simulation's gains.** While the code runs in simulation, live tuning changes the [`withSimClosedLoopController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides) and [`withSimFeedforward`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides) values. On the real robot it changes [`withClosedLoopController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control). The two sets are kept apart because a simulated elevator is never exactly like the real one.
 {% endhint %}
 
 ## Before you start
@@ -42,7 +42,7 @@ Open [tuning.yassrobotics.com](https://tuning.yassrobotics.com/), pick **Simulat
 {% step %}
 ### Pick the elevator
 
-1. Under **Telemetry name**, choose `Elevator/ElevatorMotor`: the names from the elevator's and the motor's [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#builder-methods).
+1. Under **Telemetry name**, choose `Elevator/ElevatorMotor`: the names from the elevator's and the motor's [`withTelemetry`](../../../api-reference/java-reference/config/elevator-config.md#builder-methods).
 2. Under **Live Tuning command**, choose `ElevatorSubsystem` (Commands v2 and C++) or `ElevatorMechanism` (Commands v3).
 3. Set **Type** to **Elevator**. Setpoints are in meters.
 4. Press **Continue**.
@@ -148,7 +148,7 @@ YAMS gives the elevator a `Live Tuning` command. While it runs, numbers you type
 {% step %}
 ### Find the numbers and graph the elevator
 
-The elevator's values are under two tables. Both use the names from [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#builder-methods): [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) for the elevator and `ElevatorMotor` for its motor.
+The elevator's values are under two tables. Both use the names from [`withTelemetry`](../../../api-reference/java-reference/config/elevator-config.md#builder-methods): [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md) for the elevator and `ElevatorMotor` for its motor.
 
 |                  | Where                                    | Used for                                          |
 | ---------------- | ---------------------------------------- | ------------------------------------------------- |
@@ -235,7 +235,7 @@ Dashboard changes are lost when the code restarts. Write the numbers you ended u
 ```
 {% endcode %}
 
-Copy the motion profile limits into [`withTrapezoidalProfile`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) too.
+Copy the motion profile limits into [`withTrapezoidalProfile`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) too.
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
@@ -251,7 +251,7 @@ Copy the motion profile limits into [`withTrapezoidalProfile`](https://yams.yass
 ```
 {% endcode %}
 
-Copy the motion profile limits into [`withTrapezoidalProfile`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) too.
+Copy the motion profile limits into [`withTrapezoidalProfile`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) too.
 {% endtab %}
 
 {% tab title="C++" %}
@@ -295,5 +295,5 @@ Step 6 puts the code on the real robot. Follow [the arm's step 6: Run it on the 
 * The CAN ID is the elevator's `SparkMax`, 4 in this tutorial.
 * Before each time the code starts, rest the carriage at its starting position, 0 m: all the way down.
 * For the direction check, positive should move the carriage **up**.
-* Tune `kG` again on the robot: a real carriage usually needs more than the simulation, and some `kS` for friction. Copy the robot's numbers into [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control).
+* Tune `kG` again on the robot: a real carriage usually needs more than the simulation, and some `kS` for friction. Copy the robot's numbers into [`withClosedLoopController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control).
 * Check the soft limits with `2` (the top one) and `0`.

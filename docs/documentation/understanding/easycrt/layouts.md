@@ -4,7 +4,7 @@ icon: gears
 
 # Gear layouts
 
-There are four common places to put [EasyCRT](./)'s two encoder pinions on a turret. In every one, the gear both pinions mesh with is the shared gear, and its tooth count is what you give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt). [Set up EasyCRT](setup.md) has the code for layouts 1, 2 and 3.
+There are four common places to put [EasyCRT](./)'s two encoder pinions on a turret. In every one, the gear both pinions mesh with is the shared gear, and its tooth count is what you give [`EasyCRT`](../../../api-reference/java-reference/units/easy-crt.md). [Set up EasyCRT](setup.md) has the code for layouts 1, 2 and 3.
 
 <figure><img src="../../.gitbook/assets/easycrt-layouts.png" alt="Four EasyCRT gear layouts: pinions on the turret gear, on the drive gear, on a common gear, or on a second gear on the drive shaft"><figcaption><p>The four places to put the CRT pinions. Not to scale.</p></figcaption></figure>
 
@@ -12,7 +12,7 @@ There are four common places to put [EasyCRT](./)'s two encoder pinions on a tur
 
 <figure><img src="../../.gitbook/assets/easycrt-shortcut.png" alt="Turret gear, drive gear and encoder pinion in a row: 200 over 40 times 40 over 19 is 200 over 19, so the drive gear cancels"><figcaption><p>A gear that only meshes passes teeth through one for one.</p></figcaption></figure>
 
-When every gear between the pinions and the turret simply meshes with the next one, the gears in between cancel out: each pinion turns `200 / 19` or `200 / 21` times per turret turn, whichever gear it touches. So in these three layouts you give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) the **turret** gear's tooth count, and `solve` returns the turret angle with no conversion:
+When every gear between the pinions and the turret simply meshes with the next one, the gears in between cancel out: each pinion turns `200 / 19` or `200 / 21` times per turret turn, whichever gear it touches. So in these three layouts you give [`EasyCRT`](../../../api-reference/java-reference/units/easy-crt.md) the **turret** gear's tooth count, and `solve` returns the turret angle with no conversion:
 
 | Layout | Where the pinions mesh                                  | Encoder direction                                                            |
 | ------ | ------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -30,7 +30,7 @@ When every gear between the pinions and the turret simply meshes with the next o
 
 <figure><img src="../../.gitbook/assets/easycrt-layout-3-motion.gif" alt="Animation of layout 3: the turret gear turns the common gear, which turns both encoder pinions"><figcaption><p>Layout 3: the pinions mesh with a common gear.</p></figcaption></figure>
 
-You can also give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) the drive gear's or common gear's own tooth count and scale the result by that stage's [`MechanismGearing`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/mechanism-gearing), as in layout 4. The answer and the unique range in turret turns are the same.
+You can also give [`EasyCRT`](../../../api-reference/java-reference/units/easy-crt.md) the drive gear's or common gear's own tooth count and scale the result by that stage's [`MechanismGearing`](../../../api-reference/java-reference/gearing/mechanism-gearing.md), as in layout 4. The answer and the unique range in turret turns are the same.
 
 </details>
 
@@ -42,7 +42,7 @@ The code is in [Solve once at startup and seed the motor](setup.md#solve-once-at
 
 <figure><img src="../../.gitbook/assets/easycrt-compound.png" alt="A 60 tooth shared gear and a 40 tooth drive gear on the same shaft, with the drive gear meshing with the turret gear, so the tooth counts do not cancel"><figcaption><p>Two different gears on one shaft change the ratio.</p></figcaption></figure>
 
-Both pinions mesh with a second gear fixed to the same shaft as the motor's drive gear. Two different gears on one shaft do not cancel, so the shortcut does not work. Give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) the 60 tooth gear, which makes `solve` return the shaft angle, and multiply by the shaft to turret [`MechanismGearing`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/mechanism-gearing). The same applies whenever the shared gear sits behind a gearbox stage. The pinions turn the same way as the turret.
+Both pinions mesh with a second gear fixed to the same shaft as the motor's drive gear. Two different gears on one shaft do not cancel, so the shortcut does not work. Give [`EasyCRT`](../../../api-reference/java-reference/units/easy-crt.md) the 60 tooth gear, which makes `solve` return the shaft angle, and multiply by the shaft to turret [`MechanismGearing`](../../../api-reference/java-reference/gearing/mechanism-gearing.md). The same applies whenever the shared gear sits behind a gearbox stage. The pinions turn the same way as the turret.
 
 {% tabs %}
 {% tab title="Java" %}
@@ -91,11 +91,11 @@ if (auto shaftAngle = crt.Solve(encoderA, encoderB)) {
 {% endtab %}
 {% endtabs %}
 
-Layout 4 also has a shorter unique range. 399 teeth of the 60 tooth gear is `399 / 60 = 6.65` turns of the shaft, which is `6.65 / 5 = 1.33` turns of the turret, against 1.995 in layouts 1 to 3. A bigger gear on the shaft uses the range up faster. The unique range in turret turns is [`getUniqueRange()`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) multiplied by [`shaftToTurret.getRotorToMechanismRatio()`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/mechanism-gearing#methods).
+Layout 4 also has a shorter unique range. 399 teeth of the 60 tooth gear is `399 / 60 = 6.65` turns of the shaft, which is `6.65 / 5 = 1.33` turns of the turret, against 1.995 in layouts 1 to 3. A bigger gear on the shaft uses the range up faster. The unique range in turret turns is [`getUniqueRange()`](../../../api-reference/java-reference/units/easy-crt.md#methods) multiplied by [`shaftToTurret.getRotorToMechanismRatio()`](../../../api-reference/java-reference/gearing/mechanism-gearing.md#methods).
 
 ## Travel that is not centered on zero
 
-[`solve(a, b)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) assumes the mechanism's zero is in the middle of its travel, and returns an angle within half the unique range either side of zero. For a turret that goes from 0 to 540 degrees, give the travel:
+[`solve(a, b)`](../../../api-reference/java-reference/units/easy-crt.md#methods) assumes the mechanism's zero is in the middle of its travel, and returns an angle within half the unique range either side of zero. For a turret that goes from 0 to 540 degrees, give the travel:
 
 {% tabs %}
 {% tab title="Java" %}

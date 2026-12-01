@@ -25,7 +25,7 @@ Sets the PID gains.
 
 Write gains in volts per mechanism rotation, or volts per meter for a [distance based controller](closed-loop-control.md#withlinearclosedloopcontroller). YAMS converts them for each motor controller, so the same numbers behave the same on every vendor: see [Under the hood](closed-loop-control.md#under-the-hood) if you want the details.
 
-Passing an [`LQRController`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller) instead replaces the PID with an LQR: see [LQR controllers](../../../understanding/lqr-controllers.md). To use an ADRC, see [`withADRCController`](closed-loop-control.md#withadrccontroller).
+Passing an [`LQRController`](../../../../api-reference/java-reference/math/lqr-controller.md) instead replaces the PID with an LQR: see [LQR controllers](../../../understanding/lqr-controllers.md). To use an ADRC, see [`withADRCController`](closed-loop-control.md#withadrccontroller).
 
 **Supported on every motor controller.** Every controller accepts PID gains. An [LQR controller](../../../understanding/lqr-controllers.md) or an [ADRC](../../../understanding/adrc-controllers/) always runs on the SystemCore, on every controller, and so does every loop of an A301, which has no closed loop gains of its own.
 
@@ -43,7 +43,7 @@ Replaces the slot's PID, LQR and feedforward with an ADRC, written by FRC Team 8
     .withSettlingTime(Seconds.of(0.3)))
 ```
 
-**Supported on every motor controller.** It always runs on the SystemCore, so [`withClosedLoopControllerMaximumVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withClosedLoopRampRate`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) apply to it on every controller.
+**Supported on every motor controller.** It always runs on the SystemCore, so [`withClosedLoopControllerMaximumVoltage`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withClosedLoopRampRate`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) apply to it on every controller.
 
 | TalonFX | TalonFXS | SPARK MAX / Flex | Thrifty Nova | A301 |
 | ------- | -------- | ---------------- | ------------ | ---- |
@@ -97,7 +97,7 @@ How close to the setpoint counts as being there.
 .withClosedLoopTolerance(Degrees.of(1))
 ```
 
-Call it after [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control): it is set on the PID controllers that exist at that moment, and throws a `SmartMotorControllerConfigurationException` if there are none.
+Call it after [`withClosedLoopController`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control): it is set on the PID controllers that exist at that moment, and throws a `SmartMotorControllerConfigurationException` if there are none.
 
 **Not supported everywhere.** It throws a `SmartMotorControllerConfigurationException` on a TalonFX or TalonFXS.
 
@@ -118,7 +118,7 @@ Tells the controller that the two ends of the range are the same place, so it ta
 
 It needs a closed loop controller first, and cannot be combined with [soft limits](limits-and-protection.md#withsoftlimits) or a distance based controller, because a mechanism with ends cannot wrap. Setting both throws a `SmartMotorControllerConfigurationException`, in either order.
 
-It also sets the range an absolute external encoder reads, as [`withWrapping`](encoders.md#withwrapping) does. A mechanism with ends whose absolute encoder must read across zero, such as an arm, uses [`withWrapping`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) instead: the encoder reads the same range, but the closed loop never takes the mechanism the other way round, and soft limits still work.
+It also sets the range an absolute external encoder reads, as [`withWrapping`](encoders.md#withwrapping) does. A mechanism with ends whose absolute encoder must read across zero, such as an arm, uses [`withWrapping`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement) instead: the encoder reads the same range, but the closed loop never takes the mechanism the other way round, and soft limits still work.
 
 **Not the same everywhere.** A Thrifty Nova wraps continuously itself over any one rotation range, such as -180° to 180°, of an absolute encoder closing its loop and mounted 1:1 on the mechanism. It also wraps its motor's own encoder or a quadrature encoder: YAMS sends each target as the equivalent nearest the mechanism, so the Nova takes the short way. A Nova swerve azimuth seeded from a `CANcoder` runs entirely on the Nova, like a SPARK MAX with one. Only an absolute encoder geared to the mechanism runs the closed loop [on the SystemCore](closed-loop-control.md#where-the-loop-runs): it wraps once per encoder rotation, inside the mechanism's range. An encoder's own range has its own limits: see [`withWrapping`](encoders.md#withwrapping).
 
@@ -144,7 +144,7 @@ Caps the voltage the closed loop controller may ask for.
 
 ## Where the loop runs
 
-Some combinations run on the motor controller, at 1 kHz, and some on the SystemCore, every 20 ms by default. It matters for a few options, and YAMS raises an alert when the loop is on the SystemCore. [`getClosedLoopControllerPeriod()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) also tells you: 1 ms on the motor controller, the closed loop control period on the SystemCore. The figure does not show the A301: it has no closed loop of its own, so PID, both profiles and LQR all run on the SystemCore. An ADRC runs on the SystemCore on every controller.
+Some combinations run on the motor controller, at 1 kHz, and some on the SystemCore, every 20 ms by default. It matters for a few options, and YAMS raises an alert when the loop is on the SystemCore. [`getClosedLoopControllerPeriod()`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#closed-loop-controller) also tells you: 1 ms on the motor controller, the closed loop control period on the SystemCore. The figure does not show the A301: it has no closed loop of its own, so PID, both profiles and LQR all run on the SystemCore. An ADRC runs on the SystemCore on every controller.
 
 A Thrifty Nova also runs the loop on the SystemCore when the Nova can't run it: a feedforward without a trapezoidal profile (the Nova only applies a feedforward in a motion profile), an absolute encoder closing the loop over a range other than 0° to 360° without continuous wrapping, or continuous wrapping of an absolute encoder geared to the mechanism (see [`withContinuousWrapping`](closed-loop-control.md#withcontinuouswrapping)).
 
@@ -257,7 +257,7 @@ The Nova's `sensorToMechanismRatio` is set to the gear ratio, or to the external
 | YAMS                               | On the Nova                                                                                               | Conversion                                          |
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
 | `kP`, `kI`, `kD`                   | the slot's PID (`Pid0` or `Pid1`), outputting volts                                                       | ÷ mechanism rotations per meter when distance based |
-| [`withClosedLoopTolerance`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement)          | the slot's allowable error                                                                                | in mechanism rotations                              |
+| [`withClosedLoopTolerance`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement)          | the slot's allowable error                                                                                | in mechanism rotations                              |
 | Trapezoidal profile                | the slot's motion profile (`Mp0` or `Mp1`) maximum velocity and acceleration                              | ÷ mechanism rotations per meter when distance based |
 | Feedforward `kS`, `kV`, `kA`, `kG` | the slot's motion profile, with cosine gravity for an arm; the Nova only applies them in a motion profile | elevator `kV`, `kA` ÷ mechanism rotations per meter |
 
@@ -273,4 +273,4 @@ The units are the same on every controller, but [where the loop runs](closed-loo
 
 ## Code reference
 
-* [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)
+* [`SmartMotorControllerConfig`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md)

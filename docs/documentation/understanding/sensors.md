@@ -19,7 +19,7 @@ Fields hold `boolean`, `int`, `long` or `double` values.
 
 ## How do I create a `Sensor`?
 
-Build it with a [`SensorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/sensor-config), which takes the sensor's name, then a field for each value it reports.
+Build it with a [`SensorConfig`](../../api-reference/java-reference/config/sensor-config.md), which takes the sensor's name, then a field for each value it reports.
 
 {% hint style="warning" %}
 Declare the `Sensor` field after every field its lambdas use, such as the `DigitalInput`, the motor and the mechanism. Java does not let a field's initializer use a field declared after it, even inside a lambda.
@@ -46,7 +46,7 @@ Reading through a `Sensor` is a little slower than reading the input directly. F
 
 ## How do I add simulated values to a sensor?
 
-You can add a simulated value to a `Sensor` you already have with [`addSimTrigger(field, value, condition)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor#simulation-methods). The value is a `HALValue` (`org.wpilib.hardware.hal.HALValue`), for example `HALValue.makeBoolean(true)`.
+You can add a simulated value to a `Sensor` you already have with [`addSimTrigger(field, value, condition)`](../../api-reference/java-reference/sensor/README.md#simulation-methods). The value is a `HALValue` (`org.wpilib.hardware.hal.HALValue`), for example `HALValue.makeBoolean(true)`.
 
 ```java
 // Fragment: coralSensor is the Sensor above, without its second withSimulatedValue
@@ -78,11 +78,11 @@ public boolean getBeamBreak()
 }
 ```
 
-[`getAsInt`](https://yams.yassrobotics.com/api-reference/java-reference/sensor#field-access-methods), [`getAsLong`](https://yams.yassrobotics.com/api-reference/java-reference/sensor#field-access-methods) and [`getAsDouble`](https://yams.yassrobotics.com/api-reference/java-reference/sensor#field-access-methods) read the other kinds of field.
+[`getAsInt`](../../api-reference/java-reference/sensor/README.md#field-access-methods), [`getAsLong`](../../api-reference/java-reference/sensor/README.md#field-access-methods) and [`getAsDouble`](../../api-reference/java-reference/sensor/README.md#field-access-methods) read the other kinds of field.
 
 ## How do I simulate the sensor value?
 
-You can set a field by hand: get it with [`getField`](https://yams.yassrobotics.com/api-reference/java-reference/sensor#field-access-methods) and call [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories). The new value stays until it is changed again, from the simulation GUI or with [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories).
+You can set a field by hand: get it with [`getField`](../../api-reference/java-reference/sensor/README.md#field-access-methods) and call [`set`](../../api-reference/java-reference/mechanisms/arm.md#command-factories). The new value stays until it is changed again, from the simulation GUI or with [`set`](../../api-reference/java-reference/mechanisms/arm.md#command-factories).
 
 {% hint style="info" %}
 This only changes the value in simulation. It does not affect the real sensor on the robot.
@@ -111,7 +111,7 @@ public void setBeamBreakWhenArmIsLow()
 
 ## How do I simulate a sensor the mechanism triggers?
 
-Some sensors are triggered by the mechanism itself, like a limit switch at a hard stop, or a beam break the arm passes through. Simulate those from where the simulated mechanism really is, rather than from what its encoder says. The motor's sim supplier ([`SmartMotorController.getSimSupplier()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation)) has the simulated mechanism's position. It is empty on a real robot, so the condition is `false` there.
+Some sensors are triggered by the mechanism itself, like a limit switch at a hard stop, or a beam break the arm passes through. Simulate those from where the simulated mechanism really is, rather than from what its encoder says. The motor's sim supplier ([`SmartMotorController.getSimSupplier()`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#simulation)) has the simulated mechanism's position. It is empty on a real robot, so the condition is `false` there.
 
 ```java
 // Fields of ArmSubsystem, after motor
@@ -127,7 +127,7 @@ private final Sensor lowerSwitch = new SensorConfig("ArmLowerSwitch")
 
 For an elevator, convert the simulated position to a height with the motor controller's config: `smcConfig.convertFromMechanism(sim.getMechanismPosition())`.
 
-A real limit switch is pressed by the mechanism, not by its encoder. If the encoder is off, say after a belt skips, a switch simulated from the encoder ([`arm.isNear(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries)) is pressed in the wrong place. One simulated from the sim supplier is pressed at the hard stop, as the real one is.
+A real limit switch is pressed by the mechanism, not by its encoder. If the encoder is off, say after a belt skips, a switch simulated from the encoder ([`arm.isNear(...)`](../../api-reference/java-reference/mechanisms/arm.md#state-queries)) is pressed in the wrong place. One simulated from the sim supplier is pressed at the hard stop, as the real one is.
 
 A SystemCore Smart IO port reads `true` while a normally open switch, wired between the signal and power pins, is pressed. So the field is `input::get`, not `!input.get()`.
 

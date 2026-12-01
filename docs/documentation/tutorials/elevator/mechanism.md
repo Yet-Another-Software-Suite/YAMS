@@ -5,7 +5,7 @@ icon: elevator
 
 # Step 2: The elevator
 
-The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) from step 1 is configured, but nothing tells it to move yet. An [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) adds what makes it an elevator: a physics simulation, a drawing of the mechanism for your dashboard, and the commands and triggers you will use in step 3.
+The [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md) from step 1 is configured, but nothing tells it to move yet. An [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md) adds what makes it an elevator: a physics simulation, a drawing of the mechanism for your dashboard, and the commands and triggers you will use in step 3.
 
 <figure><img src="../../.gitbook/assets/mech-two-configs.png" alt="A diagram. A mechanism config, which says what the mechanism is, such as its length, mass, hard stops and how it is drawn, and a SmartMotorControllerConfig, which says how its motor behaves, such as gearing, PID, feedforward, soft limits and current, both go into the mechanism class. The mechanism then drives the simulation&#x27;s physics and Mechanism2d, and the real robot&#x27;s commands and telemetry."><figcaption><p>Two configs go into one mechanism.</p></figcaption></figure>
 
@@ -17,7 +17,7 @@ The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-re
 {% step %}
 ### Describe the elevator
 
-[`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config) describes the elevator itself: its hard limits and the weight of its carriage. The simulation uses both. The hard limits are where the carriage physically stops, which is different from the soft limits you set in step 1.
+[`ElevatorConfig`](../../../api-reference/java-reference/config/elevator-config.md) describes the elevator itself: its hard limits and the weight of its carriage. The simulation uses both. The hard limits are where the carriage physically stops, which is different from the soft limits you set in step 1.
 
 <figure><img src="../../.gitbook/assets/tutorial-elevator-heights.png" alt="A side view of the elevator and the heights used in this tutorial. The hard limits are 0 and 3 meters: where the carriage physically stops, set on ElevatorConfig and used by the simulation. The soft limits are 0 and 2 meters: as far as the closed loop will go, set on SmartMotorControllerConfig. Inside them are the setpoints: 0.5 meters for the A button, 1 meter for the B button, and 0 meters for the default command, which is also where the carriage starts."><figcaption><p>The soft limits from step 1 sit inside the hard limits from this step.</p></figcaption></figure>
 
@@ -82,7 +82,7 @@ Want the details? [Elevators](../../understanding/elevators/README.md) and [Elev
 {% step %}
 ### Create the Elevator
 
-Hand the config, and the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) from step 1, to the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator).
+Hand the config, and the [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md) from step 1, to the [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md).
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -117,11 +117,11 @@ m_elevator.emplace(&m_elevatorConfig, &m_motor.value());
 {% step %}
 ### Update it every loop
 
-Two calls keep the mechanism alive. [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation) publishes its telemetry and applies anything you change through live tuning. [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation) runs the physics simulation, and only needs to run in simulation.
+Two calls keep the mechanism alive. [`updateTelemetry()`](../../../api-reference/java-reference/mechanisms/elevator.md#visualization-and-simulation) publishes its telemetry and applies anything you change through live tuning. [`simIterate()`](../../../api-reference/java-reference/mechanisms/elevator.md#visualization-and-simulation) runs the physics simulation, and only needs to run in simulation.
 
 In Commands v2 and C++ the scheduler calls a subsystem's periodic methods for you, so there is nothing more to do.
 
-In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it, the same way as in [the arm tutorial's step 2](../arm/mechanism.md#update-it-every-loop), which explains each part. Every mechanism gets one line in `robotPeriodic()`, before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories), and one in `simulationInit()`.
+In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it, the same way as in [the arm tutorial's step 2](../arm/mechanism.md#update-it-every-loop), which explains each part. Every mechanism gets one line in `robotPeriodic()`, before [`scheduler.run()`](../../../api-reference/java-reference/mechanisms/elevator.md#command-factories), and one in `simulationInit()`.
 
 If your `Robot.java` already has `simulationInit()` and `startSimulation(...)` from the arm tutorial, add the lines below. If not, copy the whole `Robot.java` from the Commands v3 tab of [the complete file](mechanism.md#the-complete-file).
 
@@ -446,7 +446,7 @@ public class Robot extends OpModeRobot {
 {% tab title="C++" %}
 The highlighted lines are new in this step.
 
-[`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config) in C++ takes the two hard limits separately, with `WithMinimumHeight` and `WithMaximumHeight`, and `WithCarriageMass` is the C++ name of [`withCarriageWeight`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#builder-methods). The C++ mechanism configs take a telemetry name only.
+[`ElevatorConfig`](../../../api-reference/java-reference/config/elevator-config.md) in C++ takes the two hard limits separately, with `WithMinimumHeight` and `WithMaximumHeight`, and `WithCarriageMass` is the C++ name of [`withCarriageWeight`](../../../api-reference/java-reference/config/elevator-config.md#builder-methods). The C++ mechanism configs take a telemetry name only.
 
 <pre class="language-cpp" data-title="include/subsystems/ElevatorSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
@@ -565,4 +565,4 @@ ElevatorSubsystem::ElevatorSubsystem() {
 
 Build the code again. You can already run the simulation as in [step 4](simulate.md): the elevator is drawn with the carriage at 0 m, its starting position. It does not move yet, because nothing gives it a setpoint.
 
-* **[`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) cannot be found:** the import is from the other command framework. Commands v2 uses `yams.commands2.mechanisms.Elevator`, Commands v3 uses `yams.commands3.mechanisms.Elevator`.
+* **[`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md) cannot be found:** the import is from the other command framework. Commands v2 uses `yams.commands2.mechanisms.Elevator`, Commands v3 uses `yams.commands3.mechanisms.Elevator`.

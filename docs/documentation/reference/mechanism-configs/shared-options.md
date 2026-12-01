@@ -4,7 +4,7 @@ icon: share-nodes
 
 # Shared options
 
-[`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config), [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config), [`PivotConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/pivot-config) and [`FlyWheelConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config) share these options. They work the same way on each.
+[`ArmConfig`](../../../api-reference/java-reference/config/arm-config.md), [`ElevatorConfig`](../../../api-reference/java-reference/config/elevator-config.md), [`PivotConfig`](../../../api-reference/java-reference/config/pivot-config.md) and [`FlyWheelConfig`](../../../api-reference/java-reference/config/flywheel-config.md) share these options. They work the same way on each.
 
 ## `withTelemetry`
 
@@ -20,7 +20,7 @@ The name is the `<Mechanism>` part of every NetworkTables path, and the name [li
 
 **Used in:** simulation and on the real robot.
 
-**Available on:** [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config), [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config), [`PivotConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/pivot-config), [`FlyWheelConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config).
+**Available on:** [`ArmConfig`](../../../api-reference/java-reference/config/arm-config.md), [`ElevatorConfig`](../../../api-reference/java-reference/config/elevator-config.md), [`PivotConfig`](../../../api-reference/java-reference/config/pivot-config.md), [`FlyWheelConfig`](../../../api-reference/java-reference/config/flywheel-config.md).
 
 ## `withHardLimits`
 
@@ -36,9 +36,9 @@ new PivotConfig().withHardLimits(Degrees.of(-180), Degrees.of(180));
 
 The simulated mechanism stops dead at them, as the real one would against metal. They do not stop the real motor: that is what [`withSoftLimits`](../editor/config/limits-and-protection.md#withsoftlimits) is for. Set both, with the soft limits a little inside the hard ones.
 
-**Used in:** simulation, where they are **required** for an [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) or [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) to be created, and on the real robot by [`max()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#triggers), [`min()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#triggers), [`isAtMax()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) and [`isAtMin()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) when no soft limit is set. On the real robot they never stop the motor.
+**Used in:** simulation, where they are **required** for an [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md), [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md) or [`Pivot`](../../../api-reference/java-reference/mechanisms/pivot.md) to be created, and on the real robot by [`max()`](../../../api-reference/java-reference/mechanisms/arm.md#triggers), [`min()`](../../../api-reference/java-reference/mechanisms/arm.md#triggers), [`isAtMax()`](../../../api-reference/java-reference/mechanisms/arm.md#state-queries) and [`isAtMin()`](../../../api-reference/java-reference/mechanisms/arm.md#state-queries) when no soft limit is set. On the real robot they never stop the motor.
 
-**Available on:** [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config) and [`PivotConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/pivot-config) (angles), [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config) (distances). **Not on** [`FlyWheelConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config): a flywheel has no end to its travel.
+**Available on:** [`ArmConfig`](../../../api-reference/java-reference/config/arm-config.md) and [`PivotConfig`](../../../api-reference/java-reference/config/pivot-config.md) (angles), [`ElevatorConfig`](../../../api-reference/java-reference/config/elevator-config.md) (distances). **Not on** [`FlyWheelConfig`](../../../api-reference/java-reference/config/flywheel-config.md): a flywheel has no end to its travel.
 
 ## `withSimColor`
 
@@ -50,7 +50,7 @@ The color of the mechanism's line in its `Mechanism2d` window. The default is or
 
 **Used in:** simulation only.
 
-**Available on:** [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config), [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config), [`PivotConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/pivot-config), [`FlyWheelConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config).
+**Available on:** [`ArmConfig`](../../../api-reference/java-reference/config/arm-config.md), [`ElevatorConfig`](../../../api-reference/java-reference/config/elevator-config.md), [`PivotConfig`](../../../api-reference/java-reference/config/pivot-config.md), [`FlyWheelConfig`](../../../api-reference/java-reference/config/flywheel-config.md).
 
 ## `withMechanismPositionConfig`
 
@@ -68,13 +68,13 @@ Places the mechanism on a drawing of the robot, so several mechanisms line up wh
 
 | Option                                     | What it sets                                                                            |
 | ------------------------------------------ | --------------------------------------------------------------------------------------- |
-| [`withRelativePosition`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods)                     | Where the mechanism's root is on the robot.                                             |
-| [`withMaxRobotLength`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods), [`withMaxRobotHeight`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods) | The size of the window. Without them it is twice the mechanism's length.                |
-| [`withMovementPlane`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods)                        | The plane the mechanism moves in: `XZ` (seen from the side, the default), `YZ` or `XY`. |
+| [`withRelativePosition`](../../../api-reference/java-reference/config/mechanism-position-config.md#builder-methods)                     | Where the mechanism's root is on the robot.                                             |
+| [`withMaxRobotLength`](../../../api-reference/java-reference/config/mechanism-position-config.md#builder-methods), [`withMaxRobotHeight`](../../../api-reference/java-reference/config/mechanism-position-config.md#builder-methods) | The size of the window. Without them it is twice the mechanism's length.                |
+| [`withMovementPlane`](../../../api-reference/java-reference/config/mechanism-position-config.md#builder-methods)                        | The plane the mechanism moves in: `XZ` (seen from the side, the default), `YZ` or `XY`. |
 
 **Used in:** simulation only. It changes the drawing and the mechanism's reported 3D position, never how the mechanism moves.
 
-**Available on:** [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config), [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config), [`PivotConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/pivot-config), [`FlyWheelConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config).
+**Available on:** [`ArmConfig`](../../../api-reference/java-reference/config/arm-config.md), [`ElevatorConfig`](../../../api-reference/java-reference/config/elevator-config.md), [`PivotConfig`](../../../api-reference/java-reference/config/pivot-config.md), [`FlyWheelConfig`](../../../api-reference/java-reference/config/flywheel-config.md).
 
 ## Code reference
 

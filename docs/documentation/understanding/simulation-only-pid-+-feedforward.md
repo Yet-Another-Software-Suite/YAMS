@@ -4,7 +4,7 @@ icon: robot
 
 # Simulation-only PID + feedforward
 
-A simulated mechanism is an ideal motor and load: no friction, no backlash, no cable drag, and exactly the mass you told YAMS. A real mechanism has all of those. So the gains that hold a real arm usually do something different in simulation, and the other way round. [`withSimClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) and [`withSimFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) let you keep one set of gains for each, so tuning one never breaks the other.
+A simulated mechanism is an ideal motor and load: no friction, no backlash, no cable drag, and exactly the mass you told YAMS. A real mechanism has all of those. So the gains that hold a real arm usually do something different in simulation, and the other way round. [`withSimClosedLoopController`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides) and [`withSimFeedforward`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides) let you keep one set of gains for each, so tuning one never breaks the other.
 
 ## An example
 

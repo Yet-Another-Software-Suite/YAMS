@@ -60,7 +60,7 @@ An [exponential profile](../../../understanding/exponential-profiles/README.md) 
 
 |              | Feedforward `kV` and `kA`                                                    | Exponential profile `kV` and `kA`                                                                                                |
 | ------------ | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Set with     | [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)                                                       | [`withExponentialProfile(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)                                                                                                    |
+| Set with     | [`withFeedforward(...)`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control)                                                       | [`withExponentialProfile(...)`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control)                                                                                                    |
 | What they do | Turn the velocity and acceleration of the setpoint into volts for the motor. | Shape the plan. The maximum voltage divided by `kV` is the profile's top speed, and divided by `kA` is its maximum acceleration. |
 | Raising them | Sends the motor more voltage.                                                | Makes the profile slower. No extra voltage is sent.                                                                              |
 | Tuned by     | Watching how well the mechanism follows the setpoint.                        | Watching whether the mechanism can keep up with the profile.                                                                     |
@@ -84,4 +84,4 @@ A feedforward can be given a slot, so it switches together with the [PID gains i
 
 ## Code reference
 
-* [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)
+* [`SmartMotorControllerConfig`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md)

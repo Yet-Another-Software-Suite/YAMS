@@ -29,7 +29,7 @@ AdvantageKit uses an [IO interface pattern](https://docs.advantagekit.org/data-f
 
 ## YAMS simplification: one IO class for real and sim
 
-**With YAMS, you don't need separate Real and Sim IO implementations.** Every [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) wrapper (TalonFXWrapper, SparkWrapper, etc.) and every Mechanism class (Arm, Elevator, FlyWheel, SwerveModule, SwerveDrive, etc.) includes **passive simulation** that runs automatically when `Robot.isSimulation()` returns true.
+**With YAMS, you don't need separate Real and Sim IO implementations.** Every [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md) wrapper (TalonFXWrapper, SparkWrapper, etc.) and every Mechanism class (Arm, Elevator, FlyWheel, SwerveModule, SwerveDrive, etc.) includes **passive simulation** that runs automatically when `Robot.isSimulation()` returns true.
 
 The YAMS mechanism under the IO class picks real hardware or its own simulation by itself, based on `Robot.isSimulation()`.
 
@@ -41,7 +41,7 @@ This means:
 * **Physics are automatic:** based on your DCMotor, gearing, and mass/MOI configuration
 
 {% hint style="success" %}
-**Key Insight**: When you create a `TalonFXWrapper`, `TalonFXSWrapper`, [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper), or any YAMS Mechanism, the simulation physics run automatically in sim mode. You write your IO class once using real hardware objects, and YAMS handles the rest.
+**Key Insight**: When you create a `TalonFXWrapper`, `TalonFXSWrapper`, [`SparkWrapper`](../../../api-reference/java-reference/motor-controllers/spark-wrapper.md), or any YAMS Mechanism, the simulation physics run automatically in sim mode. You write your IO class once using real hardware objects, and YAMS handles the rest.
 {% endhint %}
 
 ## Tutorial

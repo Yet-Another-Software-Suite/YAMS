@@ -21,7 +21,7 @@ This page sets one up and tunes it. [ADRC controllers](../understanding/adrc-con
 {% step %}
 ### Replace the gains with an ADRC
 
-On the motor config, swap [`withClosedLoopController(kP, kI, kD)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) for `withADRCController(...)`. This is the example arm: a NEO on a 60:1 reduction moving a 3 kg, 0.5 m arm.
+On the motor config, swap [`withClosedLoopController(kP, kI, kD)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) for `withADRCController(...)`. This is the example arm: a NEO on a 60:1 reduction moving a 3 kg, 0.5 m arm.
 
 {% tabs %}
 {% tab title="Commands v2" %}
@@ -93,7 +93,7 @@ m_motorConfig.WithSubsystem(this)
 {% endtab %}
 {% endtabs %}
 
-Nothing else changes: the mechanism's commands, such as the example's [`setAngle(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`setHeight(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) and `spinUp(...)`, work as they do with a PID.
+Nothing else changes: the mechanism's commands, such as the example's [`setAngle(...)`](../../api-reference/java-reference/mechanisms/arm.md#command-factories), [`setHeight(...)`](../../api-reference/java-reference/mechanisms/elevator.md#command-factories) and `spinUp(...)`, work as they do with a PID.
 
 **Check it:** the robot code builds and starts in simulation, with no configuration error.
 {% endstep %}
@@ -112,7 +112,7 @@ The system order tells the ADRC what kind of mechanism it drives:
 
 For an arm, pivot or elevator, YAMS chooses between two kinds of position control when the robot starts, from the motor, the gearing and the inertia. A heavily geared mechanism and a lightly geared one need different ones, and the wrong one overshoots badly. [ADRC controllers](../understanding/adrc-controllers/#two-kinds-of-position-loop) explains why.
 
-An elevator also needs [`withLinearClosedLoopController(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and its [drum or sprocket size](../how-to-motor-controllers-and-sensors/how-to-find-your-mechanism-circumference.md), so its ADRC works in meters.
+An elevator also needs [`withLinearClosedLoopController(true)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and its [drum or sprocket size](../how-to-motor-controllers-and-sensors/how-to-find-your-mechanism-circumference.md), so its ADRC works in meters.
 
 **Check it:** in AdvantageScope, `closedloop/adrc/systemOrder` under the motor's `NT:/Mechanisms` entry is 1 or 2.
 {% endstep %}
@@ -120,7 +120,7 @@ An elevator also needs [`withLinearClosedLoopController(true)`](https://yams.yas
 {% step %}
 ### Give it the moment of inertia
 
-[`withMomentOfInertia(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) lets YAMS work out the ADRC's model. Use the length and mass form for an arm, a wheel's diameter and mass for a shooter, or a value from CAD. An elevator can do without one.
+[`withMomentOfInertia(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-model) lets YAMS work out the ADRC's model. Use the length and mass form for an arm, a wheel's diameter and mass for a shooter, or a value from CAD. An elevator can do without one.
 
 **Check it:** the robot starts without a "cannot choose the form of its position loop" or "has no b0" error.
 {% endstep %}
@@ -128,13 +128,13 @@ An elevator also needs [`withLinearClosedLoopController(true)`](https://yams.yas
 {% step %}
 ### Limit the output
 
-[`withClosedLoopControllerMaximumVoltage(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) caps the voltage the ADRC can ask for, as it does for a PID. Always set it: the ADRC has no limit of its own, and a short settling time drives the output to the limit at the start of every move, so without one it applies whatever the battery has.
+[`withClosedLoopControllerMaximumVoltage(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) caps the voltage the ADRC can ask for, as it does for a PID. Always set it: the ADRC has no limit of its own, and a short settling time drives the output to the limit at the start of every move, so without one it applies whatever the battery has.
 
 * **12 V for normal use,** as in the examples. A move then comes out the same on a fresh battery and a tired one.
 * **About 6 V the first time on the robot,** so a wrong setting can't slam the mechanism. Raise it once the mechanism behaves.
 * **A lower limit needs a longer settling time.** The mechanism can't move as fast, and if the voltage sits at the limit for most of a move, a shorter settling time only adds overshoot.
 
-[`withClosedLoopRampRate(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) limits how fast the voltage changes; leave it off unless the mechanism needs it, since it slows the response and adds overshoot.
+[`withClosedLoopRampRate(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) limits how fast the voltage changes; leave it off unless the mechanism needs it, since it slows the response and adds overshoot.
 
 **Check it:** in the graph below, `motor/outputVoltage` never goes past the limit.
 {% endstep %}
@@ -209,8 +209,8 @@ The example arm, pivot, elevator and shooter in simulation, each stepping throug
 ## If it did not work
 
 * **"has no system order" at startup.** Add `withSystemOrder(...)` to the `ADRCConfig`.
-* **"cannot choose the form of its position loop without a moment of inertia".** Add [`withMomentOfInertia(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) to the motor config, as in [Give it the moment of inertia](how-do-i-use-adrc.md#give-it-the-moment-of-inertia).
-* **"is an elevator's ADRC, but the closed loop is not linear".** Add [`withLinearClosedLoopController(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and the mechanism circumference to the motor config.
+* **"cannot choose the form of its position loop without a moment of inertia".** Add [`withMomentOfInertia(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-model) to the motor config, as in [Give it the moment of inertia](how-do-i-use-adrc.md#give-it-the-moment-of-inertia).
+* **"is an elevator's ADRC, but the closed loop is not linear".** Add [`withLinearClosedLoopController(true)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and the mechanism circumference to the motor config.
 * **It overshoots or rings whatever the settling time.** Check the moment of inertia: a wrong value can make YAMS choose the wrong kind of position control. If it is right, lower `b0` live: half the derived value often calms it.
 * **A step setpoint slams the mechanism.** Add a motion profile to the motor config, or a [tracking differentiator](../understanding/adrc-controllers/adrc-tracking-differentiators.md) to the `ADRCConfig`, not both.
 * **"has a tracking differentiator and a motion profile".** Both shape the setpoint. Remove one: the motion profile from the motor config, or `withTrackingDifferentiator(...)` from the `ADRCConfig`.

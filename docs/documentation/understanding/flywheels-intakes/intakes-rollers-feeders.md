@@ -4,7 +4,7 @@ icon: arrows-spin
 
 # Intakes, rollers and feeders
 
-A roller that only needs to push a game piece in or out does not need a speed. Make it a [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) in its own subsystem, with its motor in open loop, and give it a voltage:
+A roller that only needs to push a game piece in or out does not need a speed. Make it a [`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md) in its own subsystem, with its motor in open loop, and give it a voltage:
 
 ```java
 // Fragment of FeederSubsystem (Commands v2). spark is the SparkMax for the roller.
@@ -35,4 +35,4 @@ public Command stop()
 }
 ```
 
-[`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle) takes a duty cycle from -1 to 1, and [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#setvoltage-voltage-volts) a voltage. A voltage gives the same push as the battery drains, so prefer it. An intake is the same class with an `intake()` command. In Commands v3, write `stop()` as a lowest priority default command, as for the shooter in [Controlling a flywheel](.#controlling-a-flywheel). [How do I set up an intake roller?](../../how-to-mechanisms/how-do-i-set-up-an-intake-roller.md) has complete files for both.
+[`set`](../../../api-reference/java-reference/mechanisms/flywheel.md#set-double-dutycycle) takes a duty cycle from -1 to 1, and [`setVoltage`](../../../api-reference/java-reference/mechanisms/flywheel.md#setvoltage-voltage-volts) a voltage. A voltage gives the same push as the battery drains, so prefer it. An intake is the same class with an `intake()` command. In Commands v3, write `stop()` as a lowest priority default command, as for the shooter in [Controlling a flywheel](.#controlling-a-flywheel). [How do I set up an intake roller?](../../how-to-mechanisms/how-do-i-set-up-an-intake-roller.md) has complete files for both.

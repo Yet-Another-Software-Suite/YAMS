@@ -95,7 +95,7 @@ This shows that as velocity (ω) increases, the available acceleration (α) decr
 
 ## Exponential profiles in YAMS
 
-YAMS provides [`ExponentialProfilePIDController`](https://yams.yassrobotics.com/api-reference/java-reference/math/exponential-profile-pid-controller) (`yams.core.math.ExponentialProfilePIDController`), which combines an exponential motion profile with a PID controller and has factory methods for the profile's constraints. In a [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) you set the PID gains with [`withClosedLoopController(kP, kI, kD)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and the profile with [`withExponentialProfile(constraints)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), instead of a trapezoidal profile ([`withTrapezoidalProfile`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)) or no profile at all.
+YAMS provides [`ExponentialProfilePIDController`](../../../api-reference/java-reference/math/exponential-profile-pid-controller.md) (`yams.core.math.ExponentialProfilePIDController`), which combines an exponential motion profile with a PID controller and has factory methods for the profile's constraints. In a [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md) you set the PID gains with [`withClosedLoopController(kP, kI, kD)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and the profile with [`withExponentialProfile(constraints)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control), instead of a trapezoidal profile ([`withTrapezoidalProfile`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control)) or no profile at all.
 
 Exponential profiles in YAMS follow the same idea as CTRE's Motion Magic Expo, on every supported motor controller. CTRE's documentation is a good companion to this page:
 
@@ -114,7 +114,7 @@ The second row is the same relationship [CTRE's Motion Magic Expo documentation]
 
 From there you adjust kV and kA directly, either [live](tune.md#refine-the-profile-live) or by passing your own with `ExponentialProfile.Constraints.fromCharacteristics(maxVoltage, kV, kA)`.
 
-[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) takes all of these directly:
+[`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md) takes all of these directly:
 
 ```java
 .withExponentialProfile(Volts.of(10), DCMotor.getKrakenX60(1), KilogramSquareMeters.of(0.5))  // arm or flywheel; also sets the moment of inertia
@@ -124,7 +124,7 @@ From there you adjust kV and kA directly, either [live](tune.md#refine-the-profi
 
 ### Creating constraints
 
-YAMS provides factory methods to create exponential profile constraints for common mechanism types. These are fragments: `gearing` is your [`MechanismGearing`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/mechanism-gearing), the same one you give [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).
+YAMS provides factory methods to create exponential profile constraints for common mechanism types. These are fragments: `gearing` is your [`MechanismGearing`](../../../api-reference/java-reference/gearing/mechanism-gearing.md), the same one you give [`withGearing`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement).
 
 {% tabs %}
 {% tab title="Elevator" %}

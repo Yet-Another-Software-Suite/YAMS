@@ -5,7 +5,7 @@ icon: gamepad
 
 # Step 3: Commands and buttons
 
-The [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) makes commands for you. Your class hands them out, and the buttons schedule them.
+The [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md) makes commands for you. Your class hands them out, and the buttons schedule them.
 
 {% hint style="success" %}
 **In a hurry?** Jump to [the complete file](commands.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
@@ -15,13 +15,13 @@ The [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanism
 {% step %}
 ### Make the commands
 
-The [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) makes the commands. Your class only hands them out, so that the rest of the robot code never touches the motor directly.
+The [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md) makes the commands. Your class only hands them out, so that the rest of the robot code never touches the motor directly.
 
 | What it does                                                  | Java, Commands v2             | Java, Commands v3             | C++                              |
 | ------------------------------------------------------------- | ----------------------------- | ----------------------------- | -------------------------------- |
-| Go to an angle and hold it. It never ends on its own.         | [`arm.run(angle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)              | [`arm.setAngle(angle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)         | `m_arm->Run(angle)`              |
-| Go to an angle, and end when the arm is within the tolerance. | [`arm.runTo(angle, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) | [`arm.runTo(angle, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) | `m_arm->RunTo(angle, tolerance)` |
-| Drive at a duty cycle from -1 to 1, with the closed loop off. | [`arm.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)          | [`arm.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)          | `m_arm->Set(dutycycle)`          |
+| Go to an angle and hold it. It never ends on its own.         | [`arm.run(angle)`](../../../api-reference/java-reference/mechanisms/arm.md#command-factories)              | [`arm.setAngle(angle)`](../../../api-reference/java-reference/mechanisms/arm.md#command-factories)         | `m_arm->Run(angle)`              |
+| Go to an angle, and end when the arm is within the tolerance. | [`arm.runTo(angle, tolerance)`](../../../api-reference/java-reference/mechanisms/arm.md#command-factories) | [`arm.runTo(angle, tolerance)`](../../../api-reference/java-reference/mechanisms/arm.md#command-factories) | `m_arm->RunTo(angle, tolerance)` |
+| Drive at a duty cycle from -1 to 1, with the closed loop off. | [`arm.set(dutycycle)`](../../../api-reference/java-reference/mechanisms/arm.md#command-factories)          | [`arm.set(dutycycle)`](../../../api-reference/java-reference/mechanisms/arm.md#command-factories)          | `m_arm->Set(dutycycle)`          |
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -402,7 +402,7 @@ The highlighted lines are new in this step.
 
 Add the commands to `ArmMechanism.java`, set the default command in `Robot.java`, and bind the buttons in `ExampleTeleop.java`.
 
-A `Mechanism` already has a [`run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) method that takes a coroutine, so the commands here have their own names. The default command is wrapped with `Command.LOWEST_PRIORITY`, so that any other command for the arm can interrupt it.
+A `Mechanism` already has a [`run(...)`](../../../api-reference/java-reference/mechanisms/arm.md#command-factories) method that takes a coroutine, so the commands here have their own names. The default command is wrapped with `Command.LOWEST_PRIORITY`, so that any other command for the arm can interrupt it.
 
 <pre class="language-java" data-title="mechanisms/ArmMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 

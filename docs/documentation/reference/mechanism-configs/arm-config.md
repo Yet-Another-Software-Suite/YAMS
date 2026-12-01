@@ -6,7 +6,7 @@ icon: hand-fist
 
 An arm is a mechanism that swings about a pivot and has to hold itself up against gravity. The [Arms](../../understanding/arms/README.md) page shows a complete arm.
 
-[`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config) has the [shared options](shared-options.md) and one of its own.
+[`ArmConfig`](../../../api-reference/java-reference/config/arm-config.md) has the [shared options](shared-options.md) and one of its own.
 
 ## `withLength`
 
@@ -20,11 +20,11 @@ new ArmConfig().withLength(Feet.of(3));
 
 The simulation uses the length for its physics and for the drawing. A longer arm is harder to hold and to swing, so retune the gains if the length changes.
 
-**Used in:** simulation only. **Required** for an [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) to be created in simulation.
+**Used in:** simulation only. **Required** for an [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md) to be created in simulation.
 
 ## Zero is level
 
-Angles on an [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) are measured from level: 0° is parallel to the ground and 90° is straight up. That is what [`ArmFeedforward`](../editor/config/feedforward.md#withfeedforward) expects, and it is why an arm's encoder must read 0 when the arm is level.
+Angles on an [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md) are measured from level: 0° is parallel to the ground and 90° is straight up. That is what [`ArmFeedforward`](../editor/config/feedforward.md#withfeedforward) expects, and it is why an arm's encoder must read 0 when the arm is level.
 
 * With an absolute encoder, set its [zero offset](../editor/config/encoders.md#withexternalencoderzerooffset) so it reads 0 when the arm is level.
 * Without one, set a [starting position](../editor/config/encoders.md#withstartingposition) and always turn the robot on with the arm there.
@@ -33,7 +33,7 @@ Angles on an [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/
 
 | For                            | Use                                                                                                              |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| The physical stops             | [`withHardLimits`](shared-options.md#withhardlimits) on [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config)                                              |
+| The physical stops             | [`withHardLimits`](shared-options.md#withhardlimits) on [`ArmConfig`](../../../api-reference/java-reference/config/arm-config.md)                                              |
 | The limits the motor obeys     | [`withSoftLimits`](../editor/config/limits-and-protection.md#withsoftlimits) on the motor config                 |
 | The arm's weight in simulation | [`withMomentOfInertia(length, mass)`](../editor/config/simulation.md#withmomentofinertia) on the motor config    |
 | Holding against gravity        | [`ArmFeedforward`](../editor/config/feedforward.md#withfeedforward) with `kG`                                    |

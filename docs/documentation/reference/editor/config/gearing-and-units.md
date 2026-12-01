@@ -19,9 +19,9 @@ The reduction between the rotor and the mechanism.
 .withGearing(12)                                                       // the same, as one number
 ```
 
-A reduction is a number greater than 1: a "3:1" gearbox is `3`, and a "1:2" overdrive is `0.5`. [`GearBox.fromReductionStages`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/gearbox#factory-methods) and [`Sprocket.fromStages`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/sprocket#factory-methods) let you write the stages as they are on the robot.
+A reduction is a number greater than 1: a "3:1" gearbox is `3`, and a "1:2" overdrive is `0.5`. [`GearBox.fromReductionStages`](../../../../api-reference/java-reference/gearing/gearbox.md#factory-methods) and [`Sprocket.fromStages`](../../../../api-reference/java-reference/gearing/sprocket.md#factory-methods) let you write the stages as they are on the robot.
 
-On an A301 the rotor is inside the A301, so the gearing includes the gearbox on it (135:1, 64:1, 36:1, 27:1, 13.5:1 or 3:1) as well as anything after it: a 64:1 gearbox and a 3:1 chain is [`GearBox.fromReductionStages(64, 3)`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/gearbox#factory-methods). YAMS does not detect which gearbox is fitted.
+On an A301 the rotor is inside the A301, so the gearing includes the gearbox on it (135:1, 64:1, 36:1, 27:1, 13.5:1 or 3:1) as well as anything after it: a 64:1 gearbox and a 3:1 chain is [`GearBox.fromReductionStages(64, 3)`](../../../../api-reference/java-reference/gearing/gearbox.md#factory-methods). YAMS does not detect which gearbox is fitted.
 
 **Supported on:** every supported motor controller.
 
@@ -40,7 +40,7 @@ How far the mechanism travels in one rotation of its output. Setting it lets you
 
 All of these set the same value. Use whichever matches what you can measure. [How do I find my mechanism's circumference?](../../../how-to-motor-controllers-and-sensors/how-to-find-your-mechanism-circumference.md) covers the measuring.
 
-Several options need it first and throw a `SmartMotorControllerConfigurationException` without it: distance [`withSoftLimits`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), distance [`withExternalEncoderZeroOffset`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), and anything else that takes a `Distance`.
+Several options need it first and throw a `SmartMotorControllerConfigurationException` without it: distance [`withSoftLimits`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement), distance [`withExternalEncoderZeroOffset`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement), and anything else that takes a `Distance`.
 
 **Supported on:** every supported motor controller.
 
@@ -55,10 +55,10 @@ Divides the gearing by the number of cascading stages, because each stage adds t
 .withCascadingElevatorStages(2)
 ```
 
-Call it after [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement): it changes the gearing that is already set. Continuous elevators, where one belt or rope runs through every stage, do not need it.
+Call it after [`withGearing`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement): it changes the gearing that is already set. Continuous elevators, where one belt or rope runs through every stage, do not need it.
 
 **Supported on:** every supported motor controller.
 
 ## Code reference
 
-* [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)
+* [`SmartMotorControllerConfig`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md)

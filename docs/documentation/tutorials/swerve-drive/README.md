@@ -41,8 +41,8 @@ Every step has a tab for **Java with Commands v2**, **Java with Commands v3** an
 | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | [Before you start](../project-setup/)                     | Create a WPILib project and install YAMS, REVLib and Phoenix 6. Skip this if you already have a project. |
 | [Step 1: The module motors](module-motors.md)             | A config for the drive motors and a config for the azimuth motors.                                       |
-| [Step 2: The modules and the drive](modules-and-drive.md) | Build four [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module)s, add the gyro, and create the [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive).                                  |
-| [Step 3: Driving](driving.md)                             | Drive commands, a [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) for the sticks, and the bindings.                                  |
+| [Step 2: The modules and the drive](modules-and-drive.md) | Build four [`SwerveModule`](../../../api-reference/java-reference/swerve/swerve-module.md)s, add the gyro, and create the [`SwerveDrive`](../../../api-reference/java-reference/swerve/swerve-drive.md).                                  |
+| [Step 3: Driving](driving.md)                             | Drive commands, a [`SwerveInputStream`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) for the sticks, and the bindings.                                  |
 | [Step 4: Tune it](tune.md)                                | Practice tuning the azimuth and drive motors in simulation with AdvantageScope.                          |
 | [Step 5: On the real robot](real-robot.md)                | Set the encoder offsets, check every direction, tune the modules and drive on the ground.                |
 

@@ -24,7 +24,7 @@ Give the reduction from the motor to the arm's pivot with [`withGearing`](../../
 {% step %}
 ### Make up positive
 
-Apply a small positive voltage with [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories). If the arm goes down, flip [`withMotorInverted`](../../reference/editor/config/motor-basics.md#withmotorinverted). If the angle counts down while it goes up, an [encoder is backwards](../../reference/editor/config/encoders.md#withencoderinverted).
+Apply a small positive voltage with [`setVoltage`](../../../api-reference/java-reference/mechanisms/arm.md#command-factories). If the arm goes down, flip [`withMotorInverted`](../../reference/editor/config/motor-basics.md#withmotorinverted). If the angle counts down while it goes up, an [encoder is backwards](../../reference/editor/config/encoders.md#withencoderinverted).
 {% endstep %}
 
 {% step %}

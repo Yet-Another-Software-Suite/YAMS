@@ -70,7 +70,7 @@ Both `WithTelemetry` overloads require a name; there is no name-less `WithTeleme
 
 ## DataLog telemetry
 
-`SwerveDriveConfig` has no `WithDataLogName(...)` method: DataLog output is configured on a [`SwerveDriveTelemetryConfig`](swerve-drive.md#telemetry--datalog) and wired in via `WithTelemetry(name, SwerveDriveTelemetryConfig)`:
+`SwerveDriveConfig` has no `WithDataLogName(...)` method: DataLog output is configured on a [`SwerveDriveTelemetryConfig`](swerve-drive.md#telemetry-and-datalog) and wired in via `WithTelemetry(name, SwerveDriveTelemetryConfig)`:
 
 ```cpp
 SwerveDriveConfig driveConfig;

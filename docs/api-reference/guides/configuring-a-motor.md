@@ -227,7 +227,7 @@ If you are using an **absolute encoder** and the mechanism works across the poin
 * **It throws when the code starts.** Read the exception message: YAMS names the missing setting and the method that sets it.
 * **Nothing shows in NetworkTables.** Telemetry needs `withTelemetry(...)` on the config, and the mechanism's `updateTelemetry()` running every loop.
 
-[Troubleshooting](https://yams.yassrobotics.com/documentation/tutorials/troubleshooting) covers more.
+[Troubleshooting](../../documentation/tutorials/troubleshooting.md) covers more.
 
 ***
 

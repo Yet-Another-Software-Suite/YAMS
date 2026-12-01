@@ -92,9 +92,9 @@ public boolean isLowerSwitchPressed() {
 {% endtab %}
 {% endtabs %}
 
-These are fragments of the class that owns the arm: `motor` is its [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller), and the fields go after `motor` and `arm` (see the pitfall below).
+These are fragments of the class that owns the arm: `motor` is its [`SmartMotorController`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md), and the fields go after `motor` and `arm` (see the pitfall below).
 
-For an elevator, compare the height and set it in meters: `smcConfig.convertFromMechanism(sim.getMechanismPosition()).lte(Meters.of(0.0005))` and [`motor.setEncoderPosition(Meters.of(0))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder).
+For an elevator, compare the height and set it in meters: `smcConfig.convertFromMechanism(sim.getMechanismPosition()).lte(Meters.of(0.0005))` and [`motor.setEncoderPosition(Meters.of(0))`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#encoder).
 
 The trigger runs its command once each time the switch goes from released to pressed, so the encoder is set once per press. The scheduler checks triggers every loop, which also reads the `Sensor` every loop, as its simulated values need.
 
@@ -154,7 +154,7 @@ public Command home() {
 
 ### The switch is wired or read like an older controller's
 
-A SystemCore Smart IO port is the opposite of the DIO ports on older FRC controllers. It has a pull-down resistor, not a pull-up, and runs at 3.3 V. Wire a switch between the port's **signal** and **power** pins: the input reads low (`false`) while the switch is open, and high (`true`) while it is closed. A normally open switch therefore reads `true` while it is pressed, so its field is [`input.get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods). A normally closed switch reads `false` while it is pressed, so its field is `!input.get()`. See [Digital Inputs - Hardware](https://docs.wpilib.org/en/latest/docs/hardware/sensors/digital-inputs-hardware.html).
+A SystemCore Smart IO port is the opposite of the DIO ports on older FRC controllers. It has a pull-down resistor, not a pull-up, and runs at 3.3 V. Wire a switch between the port's **signal** and **power** pins: the input reads low (`false`) while the switch is open, and high (`true`) while it is closed. A normally open switch therefore reads `true` while it is pressed, so its field is [`input.get()`](../../api-reference/java-reference/swerve/swerve-input-stream.md#output-methods). A normally closed switch reads `false` while it is pressed, so its field is `!input.get()`. See [Digital Inputs - Hardware](https://docs.wpilib.org/en/latest/docs/hardware/sensors/digital-inputs-hardware.html).
 
 Code ported from an older robot often reads `!input.get()`, because the older controllers' pull-up made a pressed switch read `false`. On a SystemCore that reads backwards, and the mechanism homes whenever the switch is _not_ pressed.
 
@@ -186,7 +186,7 @@ The simulated value's lambda uses `motor` (or the mechanism). Java does not let 
 
 ### The simulation presses the switch from the encoder
 
-Press the simulated switch from where the simulated mechanism really is, [`motor.getSimSupplier()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation), rather than from the encoder, [`arm.getAngle()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries). A real switch is pressed by the mechanism, not by what the encoder says. If the encoder is off, a switch pressed from the encoder is pressed in the wrong place, and homing never corrects it.
+Press the simulated switch from where the simulated mechanism really is, [`motor.getSimSupplier()`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#simulation), rather than from the encoder, [`arm.getAngle()`](../../api-reference/java-reference/mechanisms/arm.md#state-queries). A real switch is pressed by the mechanism, not by what the encoder says. If the encoder is off, a switch pressed from the encoder is pressed in the wrong place, and homing never corrects it.
 
 ### The sensor is not read every loop
 
@@ -198,7 +198,7 @@ A duty cycle absolute encoder, such as a Through Bore Encoder on the SystemCore,
 
 ### A SPARK does not home in simulation
 
-In REVLib 2027.0.0-alpha-7, the simulated SPARK sets its encoder back to its own position on the next loop, whatever sets it. The switches are still pressed at the hard stops in simulation, but [`setEncoderPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder) does not change the simulated SPARK's encoder. Homing a real SPARK is not affected.
+In REVLib 2027.0.0-alpha-7, the simulated SPARK sets its encoder back to its own position on the next loop, whatever sets it. The switches are still pressed at the hard stops in simulation, but [`setEncoderPosition`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#encoder) does not change the simulated SPARK's encoder. Homing a real SPARK is not affected.
 
 ## If it did not work
 

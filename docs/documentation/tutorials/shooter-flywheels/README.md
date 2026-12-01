@@ -6,7 +6,7 @@ icon: fan
 # Shooter/FlyWheels
 
 {% hint style="info" %}
-Two motors on one shaft or gearbox? Add the second as a follower with [`withFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry). Two motors that aren't on the same shaft or gearbox, such as one on each side of the mechanism? Make the second a loosely coupled follower with [`withLooselyCoupledFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): the mechanism still works as this tutorial shows. [Followers](../../reference/editor/config/followers.md) explains both.
+Two motors on one shaft or gearbox? Add the second as a follower with [`withFollowers`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry). Two motors that aren't on the same shaft or gearbox, such as one on each side of the mechanism? Make the second a loosely coupled follower with [`withLooselyCoupledFollowers`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry): the mechanism still works as this tutorial shows. [Followers](../../reference/editor/config/followers.md) explains both.
 {% endhint %}
 
 ## Intro
@@ -37,9 +37,9 @@ Every step has a tab for **Java with Commands v2**, **Java with Commands v3** an
 | Step                                                | What you do                                                                                   |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | [Before you start](../project-setup/)               | Create a WPILib project and install YAMS and REVLib. Skip this if you already have a project. |
-| [Step 1: The motor controller](motor-controller.md) | Configure the `SparkMax` and wrap it in a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller).                             |
-| [Step 2: The flywheel](mechanism.md)                | Describe the flywheel with a [`FlyWheelConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config) and create the [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel).                      |
-| [Step 3: Commands and buttons](commands.md)         | Turn the [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) into commands and bind them to controller buttons.                        |
+| [Step 1: The motor controller](motor-controller.md) | Configure the `SparkMax` and wrap it in a [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md).                             |
+| [Step 2: The flywheel](mechanism.md)                | Describe the flywheel with a [`FlyWheelConfig`](../../../api-reference/java-reference/config/flywheel-config.md) and create the [`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md).                      |
+| [Step 3: Commands and buttons](commands.md)         | Turn the [`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md) into commands and bind them to controller buttons.                        |
 | [Step 4: Simulate it](simulate.md)                  | Run the code on your computer and drive the flywheel with a controller.                       |
 | [Step 5: Tune it](tune.md)                          | Find `kV` and `kP` while the simulation runs, and copy them into your code.                   |
 | [Step 6: Run it on the robot](../arm/robot.md)      | The arm's robot step, with the flywheel differences listed at the end of step 5.              |

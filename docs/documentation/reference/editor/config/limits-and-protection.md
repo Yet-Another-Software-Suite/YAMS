@@ -33,7 +33,7 @@ Soft limits rely on the encoder being right. If the mechanism does not start whe
 
 ## `withStatorCurrentLimit` and `withSupplyCurrentLimit`
 
-[`withStatorCurrentLimit`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) limits the current through the motor, which limits its torque and heat. [`withSupplyCurrentLimit`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) limits the current drawn from the battery, which protects the breaker and the battery voltage.
+[`withStatorCurrentLimit`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) limits the current through the motor, which limits its torque and heat. [`withSupplyCurrentLimit`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) limits the current drawn from the battery, which protects the breaker and the battery voltage.
 
 <figure><img src="../../../.gitbook/assets/power-supply-stator.png" alt="Supply current flows from the battery to the motor controller, and stator current flows from the motor controller through the motor. A supply limit protects the battery and breaker, a stator limit protects the motor and limits torque"><figcaption><p>Supply current and stator current.</p></figcaption></figure>
 
@@ -42,11 +42,11 @@ Soft limits rely on the encoder being right. If the mechanism does not start whe
 .withSupplyCurrentLimit(Amps.of(30))
 ```
 
-[`withOutputCurrentLimit`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) is another name for [`withStatorCurrentLimit`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings), and [`withInputCurrentLimit`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) is another name for [`withSupplyCurrentLimit`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings). They do exactly the same thing.
+[`withOutputCurrentLimit`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) is another name for [`withStatorCurrentLimit`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings), and [`withInputCurrentLimit`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) is another name for [`withSupplyCurrentLimit`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings). They do exactly the same thing.
 
 [How do I limit power consumption?](../../../how-to-motor-controllers-and-sensors/limiting-power-consumption.md#set-a-starting-limit-on-each-motor) explains how to choose them, with starting limits for common motors, and how to test them against the [battery simulation](../../../understanding/battery-simulation.md).
 
-**Not supported everywhere.** [`withSupplyCurrentLimit`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) is not available on SPARKs. The A301 has no current limits at all: either one throws a `SmartMotorControllerConfigurationException`.
+**Not supported everywhere.** [`withSupplyCurrentLimit`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) is not available on SPARKs. The A301 has no current limits at all: either one throws a `SmartMotorControllerConfigurationException`.
 
 | TalonFX | TalonFXS | SPARK MAX / Flex                                                                           | Thrifty Nova | A301 |
 | ------- | -------- | ------------------------------------------------------------------------------------------ | ------------ | ---- |
@@ -54,7 +54,7 @@ Soft limits rely on the encoder being right. If the mechanism does not start whe
 
 ## `withOpenLoopRampRate` and `withClosedLoopRampRate`
 
-[`withOpenLoopRampRate`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) and [`withClosedLoopRampRate`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) set the shortest time the output may take to go from zero to full.
+[`withOpenLoopRampRate`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) and [`withClosedLoopRampRate`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) set the shortest time the output may take to go from zero to full.
 
 <figure><img src="../../../.gitbook/assets/power-ramp-rate.png" alt="A graph of output against time. Without a ramp rate the output jumps to full at once. With a ramp rate it rises in a straight line over the ramp time"><figcaption><p>The output with and without a ramp rate.</p></figcaption></figure>
 
@@ -111,4 +111,4 @@ On a SPARK MAX, SPARK Flex or Thrifty Nova with a **trapezoidal** position profi
 
 ## Code reference
 
-* [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)
+* [`SmartMotorControllerConfig`](../../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md)

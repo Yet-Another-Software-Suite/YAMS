@@ -11,7 +11,7 @@ What to do when [EasyCRT](./)'s `solve` comes back empty or wrong, and a checkli
 
 If `solve` comes back empty near the ends of travel, your turret is probably sitting just outside the range you gave. Use a range with room on both sides.
 
-For example, instead of [`solve(a, b, Rotations.of(0), Rotations.of(2))`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) use [`solve(a, b, Rotations.of(-0.1), Rotations.of(2.1))`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods), as long as the range is still shorter than [`getUniqueRange()`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods). [`solve(a, b)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) already does this for travel centered on zero: it allows half of the unique range either side of zero.
+For example, instead of [`solve(a, b, Rotations.of(0), Rotations.of(2))`](../../../api-reference/java-reference/units/easy-crt.md#methods) use [`solve(a, b, Rotations.of(-0.1), Rotations.of(2.1))`](../../../api-reference/java-reference/units/easy-crt.md#methods), as long as the range is still shorter than [`getUniqueRange()`](../../../api-reference/java-reference/units/easy-crt.md#methods). [`solve(a, b)`](../../../api-reference/java-reference/units/easy-crt.md#methods) already does this for travel centered on zero: it allows half of the unique range either side of zero.
 
 If your turret is outside the unique range, your CRT reading will be very **VERY** off.
 {% endhint %}
@@ -30,7 +30,7 @@ Two failures are worth seeing in motion.
 | Angle is off by a fixed amount                               | Encoder A's zero is off. The result follows encoder A.                                                                   |
 | Angle is off by a whole number of pinion turns               | The readings were taken while moving, or encoder B's zero is off.                                                        |
 | Angle is mirrored                                            | Both encoders count the wrong way.                                                                                       |
-| [`solve(a, b, min, max)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) throws an `IllegalArgumentException` | The travel is longer than the unique range. Choose different pinions.                                                    |
+| [`solve(a, b, min, max)`](../../../api-reference/java-reference/units/easy-crt.md#methods) throws an `IllegalArgumentException` | The travel is longer than the unique range. Choose different pinions.                                                    |
 
 ## Checklist
 

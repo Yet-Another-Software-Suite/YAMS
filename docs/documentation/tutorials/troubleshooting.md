@@ -11,7 +11,7 @@ Find what you see, then work down its list. The first check is the most likely c
 
 ## It does not build
 
-**[`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller), [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) or another YAMS class cannot be found**
+**[`SmartMotorController`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md), [`Arm`](../../api-reference/java-reference/mechanisms/arm.md) or another YAMS class cannot be found**
 
 * YAMS is not installed. Install it as in [Create a project and install YAMS](project-setup/#install-yams).
 * Both YAMS vendordeps are installed. Install only one: Commands v2 or Commands v3. Remove the other from the `vendordeps` folder.
@@ -27,16 +27,16 @@ Read the first error in the Driver Station or the simulation console. YAMS names
 
 | The error says                                         | Fix                                                                                            |
 | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| `Arm starting angle is empty`                          | Add [`withStartingPosition(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) to the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config).                           |
-| `Arm starting angle is outside hard limits`            | Make the starting position fall between the [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config) hard limits.                           |
-| `Arm Length is empty`, `Arm lower hard limit is empty` | Add [`withLength(...)`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config#builder-methods) and `withHardLimits(...)` to the [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config). The simulation needs them. |
+| `Arm starting angle is empty`                          | Add [`withStartingPosition(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-model) to the [`SmartMotorControllerConfig`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md).                           |
+| `Arm starting angle is outside hard limits`            | Make the starting position fall between the [`ArmConfig`](../../api-reference/java-reference/config/arm-config.md) hard limits.                           |
+| `Arm Length is empty`, `Arm lower hard limit is empty` | Add [`withLength(...)`](../../api-reference/java-reference/config/arm-config.md#builder-methods) and `withHardLimits(...)` to the [`ArmConfig`](../../api-reference/java-reference/config/arm-config.md). The simulation needs them. |
 | An elevator, pivot or flywheel error                   | The same idea: the error names the method to add.                                              |
 
 ## I can't find the mechanism on the dashboard
 
-* It is not under `SmartDashboard`. The simulated mechanism is at **NetworkTables > Mechanisms >&#x20;**_**name**_**&#x20;> mechanism**, where _name_ is the name given to the mechanism config's [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config#builder-methods), such as [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm).
+* It is not under `SmartDashboard`. The simulated mechanism is at **NetworkTables > Mechanisms >&#x20;**_**name**_**&#x20;> mechanism**, where _name_ is the name given to the mechanism config's [`withTelemetry`](../../api-reference/java-reference/config/flywheel-config.md#builder-methods), such as [`Arm`](../../api-reference/java-reference/mechanisms/arm.md).
 * The motor's values are at `NT:/Mechanisms/<mechanism name>/<motor name>/`, such as `NT:/Mechanisms/Arm/ArmMotor/`.
-* Nothing publishes until the mechanism's [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) runs. Commands v2: check that the subsystem's `periodic()` calls it. Commands v3: check that the mechanism's `periodic()` calls it, and that `Robot.robotPeriodic()` calls the mechanism's `periodic()`. See [Step 2: The arm](arm/mechanism.md#update-it-every-loop).
+* Nothing publishes until the mechanism's [`updateTelemetry()`](../../api-reference/java-reference/mechanisms/flywheel.md#visualization-and-simulation) runs. Commands v2: check that the subsystem's `periodic()` calls it. Commands v3: check that the mechanism's `periodic()` calls it, and that `Robot.robotPeriodic()` calls the mechanism's `periodic()`. See [Step 2: The arm](arm/mechanism.md#update-it-every-loop).
 
 ## It does not move in simulation
 
@@ -44,7 +44,7 @@ Read the first error in the Driver Station or the simulation console. YAMS names
 * The controller is not on the port the code reads. Drag it from **System Joysticks** to **Joystick\[0]**, or **Joystick\[1]** for Commands v3: the Command v3 template's controller is on port 1 (`DriverConstants.DRIVER_CONTROLLER_PORT`).
 * Commands v3: the wrong op mode is selected. Pick `ExampleTeleop`, where the buttons are bound.
 * Commands v3: the mechanism's simulation never runs. Check that `Robot.simulationInit()` starts it with `startSimulation(...)`.
-* Commands v2: check that `simulationPeriodic()` in the subsystem calls the mechanism's [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation).
+* Commands v2: check that `simulationPeriodic()` in the subsystem calls the mechanism's [`simIterate()`](../../api-reference/java-reference/mechanisms/flywheel.md#visualization-and-simulation).
 * The setpoint is outside the soft limits. The closed loop holds a setpoint at the nearest soft limit, so a target past the limit never moves the mechanism further.
 
 ## It moves, but not as it should
@@ -67,7 +67,7 @@ Read the first error in the Driver Station or the simulation console. YAMS names
 
 **It moves the wrong way, or runs straight into a hard stop**
 
-* The motor direction is wrong. Check it with the robot disabled as in [Step 6: Run it on the robot](arm/robot.md#check-the-direction-with-the-robot-disabled), and set [`withMotorInverted(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) if positive is the wrong way.
+* The motor direction is wrong. Check it with the robot disabled as in [Step 6: Run it on the robot](arm/robot.md#check-the-direction-with-the-robot-disabled), and set [`withMotorInverted(true)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) if positive is the wrong way.
 
 **It goes the wrong distance**
 
@@ -76,12 +76,12 @@ Read the first error in the Driver Station or the simulation console. YAMS names
 
 **Angles are off by the same amount every time**
 
-* The mechanism was not at its starting position when the code started. Rest it there before the code starts, or change [`withStartingPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) to where it really rests.
+* The mechanism was not at its starting position when the code started. Rest it there before the code starts, or change [`withStartingPosition`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-model) to where it really rests.
 
 **A command that should end never ends**
 
-* [`run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity) never ends on its own: it holds the setpoint until another command takes over. Use [`runTo(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#runto-angularvelocity-velocity-angularvelocity-tolerance) with a tolerance to end once the mechanism gets there.
-* The [`runTo(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#runto-angularvelocity-velocity-angularvelocity-tolerance) tolerance is too tight, or the setpoint is past a soft limit, so the mechanism never gets close enough. Widen the tolerance, or move the setpoint inside the limits.
+* [`run(...)`](../../api-reference/java-reference/mechanisms/flywheel.md#run-supplier-less-than-t-greater-than-velocity) never ends on its own: it holds the setpoint until another command takes over. Use [`runTo(...)`](../../api-reference/java-reference/mechanisms/flywheel.md#runto-angularvelocity-velocity-angularvelocity-tolerance) with a tolerance to end once the mechanism gets there.
+* The [`runTo(...)`](../../api-reference/java-reference/mechanisms/flywheel.md#runto-angularvelocity-velocity-angularvelocity-tolerance) tolerance is too tight, or the setpoint is past a soft limit, so the mechanism never gets close enough. Widen the tolerance, or move the setpoint inside the limits.
 
 ## Live tuning does nothing
 
@@ -89,7 +89,7 @@ Read the first error in the Driver Station or the simulation console. YAMS names
 * The `Live Tuning` command is not running. It is at `NT:/Tuning/<subsystem or mechanism name>/Live Tuning`, such as `NT:/Tuning/ArmSubsystem/Live Tuning`. Start it again after pressing any of the mechanism's buttons, which take over from it.
 * The value was typed under `NT:/Mechanisms`. Type values under `NT:/Tuning`. `NT:/Mechanisms` only shows what the mechanism is doing.
 * The motor's telemetry is not `TelemetryVerbosity.HIGH`.
-* The config has no subsystem (`new SmartMotorControllerConfig(this)` or [`withSubsystem(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry), Commands v2) or mechanism (`new SmartMotorControllerConfig(this)` or [`withMechanism(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry), Commands v3), so YAMS has nothing to register the `Live Tuning` command with.
+* The config has no subsystem (`new SmartMotorControllerConfig(this)` or [`withSubsystem(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry), Commands v2) or mechanism (`new SmartMotorControllerConfig(this)` or [`withMechanism(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry), Commands v3), so YAMS has nothing to register the `Live Tuning` command with.
 * The values were lost after a restart. Copy them into your code, as in [Step 5](arm/tune.md#copy-the-numbers-into-your-code).
 
 See [Live tuning](../how-to-tuning/live-tuning/) for more.
@@ -108,7 +108,7 @@ See [Live tuning](../how-to-tuning/live-tuning/) for more.
 
 **It worked in simulation but not on the robot**
 
-* The real robot uses [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control). The simulation uses the `withSim...` versions. Tune the robot separately, as in [Step 6](arm/robot.md#tune-it-on-the-robot).
+* The real robot uses [`withClosedLoopController`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control). The simulation uses the `withSim...` versions. Tune the robot separately, as in [Step 6](arm/robot.md#tune-it-on-the-robot).
 
 ## When tuning does not help
 

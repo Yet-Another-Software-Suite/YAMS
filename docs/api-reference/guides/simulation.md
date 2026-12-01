@@ -92,7 +92,7 @@ private void startSimulation(String name, Runnable simulationPeriodic) {
 }
 ```
 
-This is the same helper as in the Commands v3 examples and in [Update it every loop](https://yams.yassrobotics.com/documentation/tutorials/arm/mechanism#update-it-every-loop) in the Arm tutorial.
+This is the same helper as in the Commands v3 examples and in [Update it every loop](../../documentation/tutorials/arm/mechanism.md#update-it-every-loop) in the Arm tutorial.
 {% endtab %}
 {% endtabs %}
 
@@ -163,7 +163,7 @@ A real SPARK MAX or SPARK FLEX closes its loop onboard every millisecond. [`Spar
 * **It throws when the code starts.** A physical value from the table in the first step is missing.
 * **It falls or stops when the robot is disabled.** That is expected: a disabled robot's simulated motors get 0 V.
 
-[Troubleshooting](https://yams.yassrobotics.com/documentation/tutorials/troubleshooting) covers more.
+[Troubleshooting](../../documentation/tutorials/troubleshooting.md) covers more.
 
 ***
 

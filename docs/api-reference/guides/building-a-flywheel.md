@@ -2,7 +2,7 @@
 
 **Goal:** Create a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) subsystem with velocity control and physics simulation.
 
-The gains in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains. The [Shooter/FlyWheels tutorial](https://yams.yassrobotics.com/documentation/tutorials/shooter-flywheels) explains each setting.
+The gains in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains. The [Shooter/FlyWheels tutorial](../../documentation/tutorials/shooter-flywheels/README.md) explains each setting.
 
 ***
 
@@ -271,10 +271,10 @@ shooter.readyToShoot().whileTrue(indexer.feedCommand());
 ## If it did not work
 
 * **The wheel never spins in simulation.** Commands v2: check that `simulationPeriodic()` calls `flyWheel.simIterate()`. Commands v3: check that `simulationInit()` calls `startSimulation(...)` for the mechanism.
-* **The wheel spins up very slowly or never reaches speed.** Expected with the placeholder gains: most of a flywheel's voltage comes from `kV`. Tune them as in [Tune it](https://yams.yassrobotics.com/documentation/tutorials/shooter-flywheels/tune).
+* **The wheel spins up very slowly or never reaches speed.** Expected with the placeholder gains: most of a flywheel's voltage comes from `kV`. Tune them as in [Tune it](../../documentation/tutorials/shooter-flywheels/tune.md).
 * **`spinUpAndWait` never ends.** The wheel never gets within the tolerance. Check the velocity in telemetry, then the gains or the tolerance.
 
-[Troubleshooting](https://yams.yassrobotics.com/documentation/tutorials/troubleshooting) covers more.
+[Troubleshooting](../../documentation/tutorials/troubleshooting.md) covers more.
 
 ***
 

@@ -58,4 +58,4 @@ SwerveModuleConfig moduleConfig = new SwerveModuleConfig(driveMotor, azimuthMoto
 
 * [SwerveDriveTelemetryConfig](swerve-drive-telemetry-config.md)
 * [SwerveModuleConfig](swerve-module-config.md)
-* [Telemetry and tuning](https://yams.yassrobotics.com/documentation/understanding/swerve-drive/telemetry-and-tuning#module-telemetry)
+* [Telemetry and tuning](../../../documentation/understanding/swerve-drive/telemetry-and-tuning.md#module-telemetry)

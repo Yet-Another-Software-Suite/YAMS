@@ -12,7 +12,7 @@ There are three ways to set it without a switch, from simplest to most automatic
 
 ## Always start in the same place
 
-Pick a position the mechanism can always rest in when the robot is turned on, usually against its lower hard stop, and tell YAMS that position with [`withStartingPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) on the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). A `Distance` starting position needs the drum size first, so it goes after [`withMechanismCircumference`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) (or [`withDrumRadius`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement)): without it, YAMS cannot turn meters into rotations and throws.
+Pick a position the mechanism can always rest in when the robot is turned on, usually against its lower hard stop, and tell YAMS that position with [`withStartingPosition`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-model) on the [`SmartMotorControllerConfig`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md). A `Distance` starting position needs the drum size first, so it goes after [`withMechanismCircumference`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement) (or [`withDrumRadius`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement)): without it, YAMS cannot turn meters into rotations and throws.
 
 {% code title="ElevatorSubsystem.java (fragment)" %}
 ```java
@@ -30,7 +30,7 @@ This only works if the whole team follows the rule: **the mechanism must be at t
 
 ## A "zero here" button
 
-When the encoder is wrong, a human can push the mechanism to its hard stop and press a button that says "you are here". [`SmartMotorController.setEncoderPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder) sets the encoder to the position you give it. `motor` is the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) your mechanism was built with; these methods go in the same class.
+When the encoder is wrong, a human can push the mechanism to its hard stop and press a button that says "you are here". [`SmartMotorController.setEncoderPosition`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#encoder) sets the encoder to the position you give it. `motor` is the [`SmartMotorController`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md) your mechanism was built with; these methods go in the same class.
 
 {% tabs %}
 {% tab title="Commands v2" %}

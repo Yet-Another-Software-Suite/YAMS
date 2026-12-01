@@ -7,7 +7,7 @@
 
 Give it to a mechanism with `withMechanismPositionConfig(...)` on [ArmConfig](arm-config.md), [ElevatorConfig](elevator-config.md), [PivotConfig](pivot-config.md), [FlyWheelConfig](flywheel-config.md) or [DifferentialMechanismConfig](differential-mechanism-config.md).
 
-See also: [How do I show my mechanisms on a 3D robot model?](https://yams.yassrobotics.com/documentation/how-to-simulation-and-logging/how-do-i-show-my-mechanisms-on-a-3d-robot-model)
+See also: [How do I show my mechanisms on a 3D robot model?](../../../documentation/how-to-simulation-and-logging/how-do-i-show-my-mechanisms-on-a-3d-robot-model/README.md)
 
 ***
 

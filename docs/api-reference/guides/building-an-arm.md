@@ -2,7 +2,7 @@
 
 **Goal:** Create an [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) subsystem with position control and physics simulation.
 
-The gains in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains. To learn what each setting does, follow the [Arm tutorial](https://yams.yassrobotics.com/documentation/tutorials/arm) instead.
+The gains in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains. To learn what each setting does, follow the [Arm tutorial](../../documentation/tutorials/arm/README.md) instead.
 
 ***
 
@@ -225,7 +225,7 @@ In `Robot`:
 
 * Set the default command with `shoulder.setDefaultCommand(shoulder.stow())`.
 * Call `shoulder.periodic()` from `robotPeriodic()`, before `scheduler.run()`.
-* Start the simulation in `simulationInit()` with `startSimulation("Shoulder", shoulder::simulationPeriodic)`, which runs it in its own `Notifier` so it does not add to the robot loop's time. [Update it every loop](https://yams.yassrobotics.com/documentation/tutorials/arm/mechanism#update-it-every-loop) in the Arm tutorial shows `startSimulation(...)`.
+* Start the simulation in `simulationInit()` with `startSimulation("Shoulder", shoulder::simulationPeriodic)`, which runs it in its own `Notifier` so it does not add to the robot loop's time. [Update it every loop](../../documentation/tutorials/arm/mechanism.md#update-it-every-loop) in the Arm tutorial shows `startSimulation(...)`.
 {% endtab %}
 {% endtabs %}
 
@@ -253,9 +253,9 @@ Trigger atScore = shoulder.near(Degrees.of(45), Degrees.of(2));
 
 * **The arm is not in the NetworkTables menu.** Look under **Mechanisms**, not **SmartDashboard**, and check that `updateTelemetry()` runs every loop.
 * **The arm never moves in simulation.** Commands v2: check that `simulationPeriodic()` calls `arm.simIterate()`. Commands v3: check that `simulationInit()` calls `startSimulation(...)` for the mechanism.
-* **The arm sags or overshoots.** Expected with the placeholder gains. Tune them as in [Tune it](https://yams.yassrobotics.com/documentation/tutorials/arm/tune).
+* **The arm sags or overshoots.** Expected with the placeholder gains. Tune them as in [Tune it](../../documentation/tutorials/arm/tune.md).
 
-[Troubleshooting](https://yams.yassrobotics.com/documentation/tutorials/troubleshooting) covers more.
+[Troubleshooting](../../documentation/tutorials/troubleshooting.md) covers more.
 
 ***
 

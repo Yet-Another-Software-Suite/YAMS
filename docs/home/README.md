@@ -40,9 +40,9 @@ layout:
 ### Getting started
 
 1. **Create a project and install YAMS.** It is one vendordep in a standard WPILib 2027 project.
-2. **Describe your mechanism.** Configure the motor controller, then the mechanism, inside a subsystem, as in the code here. [How YAMS drives a motor](https://yams.yassrobotics.com/documentation/tutorials/how-yams-drives-a-motor) explains how those pieces fit together, the [Arm tutorial](https://yams.yassrobotics.com/documentation/tutorials/arm) walks you through them, or [YAMG](https://yamg.yassrobotics.com) writes them for you from a form.
+2. **Describe your mechanism.** Configure the motor controller, then the mechanism, inside a subsystem, as in the code here. [How YAMS drives a motor](../documentation/tutorials/how-yams-drives-a-motor.md) explains how those pieces fit together, the [Arm tutorial](../documentation/tutorials/arm/README.md) walks you through them, or [YAMG](https://yamg.yassrobotics.com) writes them for you from a form.
 3. **Run it in simulation.** Every mechanism simulates itself. Drive it, tune it, and graph it in AdvantageScope before the robot is built.
-4. **Run it on the robot.** Set the CAN IDs, check the motor direction with the robot disabled, and rest the mechanism at its starting position. Then enable it and tune it on the real mechanism, as in [Run it on the robot](https://yams.yassrobotics.com/documentation/tutorials/arm/robot). If it misbehaves, [Troubleshooting](https://yams.yassrobotics.com/documentation/tutorials/troubleshooting) covers the common failures.
+4. **Run it on the robot.** Set the CAN IDs, check the motor direction with the robot disabled, and rest the mechanism at its starting position. Then enable it and tune it on the real mechanism, as in [Run it on the robot](../documentation/tutorials/arm/robot.md). If it misbehaves, [Troubleshooting](../documentation/tutorials/troubleshooting.md) covers the common failures.
 
 <a href="https://yams.yassrobotics.com/documentation/tutorials/project-setup" class="button primary" data-icon="rocket-launch">Get started</a> <a href="https://yamg.yassrobotics.com" class="button secondary" data-icon="wand-magic-sparkles">Open YAMG</a> <a href="https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest" class="button secondary" data-icon="download">Download examples</a>
 {% endcolumn %}
@@ -81,7 +81,7 @@ Command raise = arm.setAngle(Degrees.of(90));
 ```
 {% endcode %}
 
-For the whole subsystem with its imports, see [the complete arm file](https://yams.yassrobotics.com/documentation/tutorials/arm/mechanism#the-complete-file) in the Arm tutorial.
+For the whole subsystem with its imports, see [the complete arm file](../documentation/tutorials/arm/mechanism.md#the-complete-file) in the Arm tutorial.
 {% endcolumn %}
 {% endcolumns %}
 
@@ -109,12 +109,12 @@ YAMS brings those ideas together in one open-source library. Now any team can us
 {% column %}
 ### Everything a mechanism needs, built in
 
-* **Simulation** of every mechanism with no extra code, including a [battery simulation](https://yams.yassrobotics.com/documentation/how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation) of the whole robot.
-* [**Live tuning**](https://yams.yassrobotics.com/documentation/how-to-tuning/live-tuning) of the gains, the profile, and the limits from a dashboard, applied while the robot runs.
-* [**Telemetry**](https://yams.yassrobotics.com/documentation/understanding/telemetry) of the motor and the mechanism, at the verbosity you choose.
-* **Control** beyond PID: trapezoidal and [exponential profiles](https://yams.yassrobotics.com/documentation/how-to-motor-controllers-and-sensors/how-do-i-use-exponential-profiles), and [LQR](https://yams.yassrobotics.com/documentation/details/editor/lqr-controllers).
-* [**Absolute encoders**](https://yams.yassrobotics.com/documentation/how-to-mechanisms/how-do-i-use-absolute-encoders-on-my-arm) that know where the mechanism is from power up, plus [EasyCRT](https://yams.yassrobotics.com/documentation/understanding/easycrt) to find a turret's angle from two of them.
-* **Sensors** that simulate themselves: wrap a limit switch, a beam break, or any other [sensor](https://yams.yassrobotics.com/documentation/details/sensors), and the simulation triggers it just like the real one, such as a [homing switch](https://yams.yassrobotics.com/documentation/how-to-mechanisms/how-do-i-home-a-mechanism-with-limit-switches) that presses when the mechanism reaches its hard stop.
+* **Simulation** of every mechanism with no extra code, including a [battery simulation](../documentation/how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md) of the whole robot.
+* [**Live tuning**](../documentation/how-to-tuning/live-tuning/README.md) of the gains, the profile, and the limits from a dashboard, applied while the robot runs.
+* [**Telemetry**](../documentation/understanding/telemetry.md) of the motor and the mechanism, at the verbosity you choose.
+* **Control** beyond PID: trapezoidal and [exponential profiles](../documentation/how-to-motor-controllers-and-sensors/how-do-i-use-exponential-profiles.md), and [LQR](../documentation/understanding/lqr-controllers.md).
+* [**Absolute encoders**](../documentation/how-to-mechanisms/how-do-i-use-absolute-encoders-on-my-arm.md) that know where the mechanism is from power up, plus [EasyCRT](../documentation/understanding/easycrt/README.md) to find a turret's angle from two of them.
+* **Sensors** that simulate themselves: wrap a limit switch, a beam break, or any other [sensor](../documentation/understanding/sensors.md), and the simulation triggers it just like the real one, such as a [homing switch](../documentation/how-to-mechanisms/how-do-i-home-a-mechanism-with-limit-switches.md) that presses when the mechanism reaches its hard stop.
 * **Every common mechanism**: arms, elevators, pivots, turrets, flywheels, double-jointed arms, differential mechanisms, and swerve drives.
 * **Your hardware**: TalonFX, TalonFXS, SPARK MAX, SPARK Flex, and Thrifty Nova are all supported in Java and C++, using WPILib Commands v2 or v3.
 {% endcolumn %}

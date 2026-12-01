@@ -42,7 +42,7 @@ Create `SwerveSubsystem.hpp` in `src/main/include/subsystems` and `SwerveSubsyst
 
 YAMS keeps a pointer to each config, so in C++ a config cannot be a temporary. These two methods fill in a config that someone else owns; step 2 gives every module its own.
 
-`WithFeedback` is the C++ name of [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), `WithMotorGearing` of [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), and `WithMechanismDiameter` of [`withWheelDiameter`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods).
+`WithFeedback` is the C++ name of [`withClosedLoopController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control), `WithMotorGearing` of [`withGearing`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement), and `WithMechanismDiameter` of [`withWheelDiameter`](../../../api-reference/java-reference/swerve/swerve-module-config.md#builder-methods).
 {% endtab %}
 {% endtabs %}
 
@@ -135,7 +135,7 @@ void SwerveSubsystem::ConfigureDrive(Cfg& config) {
 {% endtab %}
 {% endtabs %}
 
-**For your robot:** Set your wheel diameter and your module's drive gear ratio. Your module's maker publishes the ratio: this tutorial uses an MK4 L2, which is 6.75:1. Leave [`withMotorInverted(false)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) for now: [Step 5](real-robot.md#check-the-directions) checks which way the wheel spins and tells you when to change it.
+**For your robot:** Set your wheel diameter and your module's drive gear ratio. Your module's maker publishes the ratio: this tutorial uses an MK4 L2, which is 6.75:1. Leave [`withMotorInverted(false)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) for now: [Step 5](real-robot.md#check-the-directions) checks which way the wheel spins and tells you when to change it.
 
 Want the details? [Live tuning](../../how-to-tuning/live-tuning/) has a section on tuning a swerve module's drive motor.
 {% endstep %}
@@ -145,8 +145,8 @@ Want the details? [Live tuning](../../how-to-tuning/live-tuning/) has a section 
 
 The azimuth motor steers the module and is **position** controlled. Two settings matter here:
 
-* **[`withContinuousWrapping`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement)** tells the controller that the wheel can turn all the way round, so -180 and +180 degrees are the same angle. Without it a wheel at 170 degrees asked for -170 degrees spins nearly a full turn the long way, instead of 20 degrees the short way. It must come after [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control).
-* **[`withMotorInverted`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings)** sets which way the motor turns. Angles are counter-clockwise positive, seen from above, so a positive command must turn the wheel counter-clockwise. [Step 5](real-robot.md#check-the-directions) checks it.
+* **[`withContinuousWrapping`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement)** tells the controller that the wheel can turn all the way round, so -180 and +180 degrees are the same angle. Without it a wheel at 170 degrees asked for -170 degrees spins nearly a full turn the long way, instead of 20 degrees the short way. It must come after [`withClosedLoopController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control).
+* **[`withMotorInverted`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings)** sets which way the motor turns. Angles are counter-clockwise positive, seen from above, so a positive command must turn the wheel counter-clockwise. [Step 5](real-robot.md#check-the-directions) checks it.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}

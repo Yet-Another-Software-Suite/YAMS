@@ -356,10 +356,10 @@ At `TelemetryVerbosity::HIGH`, `SwerveDrive<N>` also publishes a live tuning com
 
 * **It does not build.** Check the vendordep, the wrapper `#include`, and that every hardware object, config, wrapper and module is a member that outlives what points at it.
 * **The robot drives the wrong way, or spins when it should drive straight.** Check each module's `WithLocation` signs, then that the drive motors are not inverted.
-* **A wheel points the wrong way, or the wheels fight each other.** The absolute encoder offsets are wrong. Measure them as in [On the real robot](https://yams.yassrobotics.com/documentation/tutorials/swerve-drive/real-robot).
+* **A wheel points the wrong way, or the wheels fight each other.** The absolute encoder offsets are wrong. Measure them as in [On the real robot](../../documentation/tutorials/swerve-drive/real-robot.md).
 * **Field-relative driving is rotated.** The gyro supplier is wrong, or the gyro was not zeroed facing away from the driver.
 
-[Troubleshooting](https://yams.yassrobotics.com/documentation/tutorials/troubleshooting) covers more.
+[Troubleshooting](../../documentation/tutorials/troubleshooting.md) covers more.
 
 ***
 

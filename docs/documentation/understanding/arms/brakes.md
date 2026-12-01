@@ -27,11 +27,11 @@ These are suggestions, not rules. With an automatic brake you do not control whe
 
 Resting means an output of zero with the closed loop controller stopped. If the closed loop kept running it would go on driving the arm to its setpoint, against the brake.
 
-The [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) helper command does all of it. It stops the closed loop controller, holds the output at zero, and starts the closed loop again when another command takes over. So you can ignore the closed loop entirely: make [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) the arm's default command, and the arm rests whenever nothing else is moving it.
+The [`set(0)`](../../../api-reference/java-reference/mechanisms/arm.md#command-factories) helper command does all of it. It stops the closed loop controller, holds the output at zero, and starts the closed loop again when another command takes over. So you can ignore the closed loop entirely: make [`set(0)`](../../../api-reference/java-reference/mechanisms/arm.md#command-factories) the arm's default command, and the arm rests whenever nothing else is moving it.
 
 ## With an automatic brake
 
-There is nothing to command on the brake. Move with [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), which ends when the arm arrives, and the default command rests the motor so the brake bites:
+There is nothing to command on the brake. Move with [`runTo`](../../../api-reference/java-reference/mechanisms/arm.md#command-factories), which ends when the arm arrives, and the default command rests the motor so the brake bites:
 
 {% tabs %}
 {% tab title="Commands v2" %}
@@ -112,7 +112,7 @@ arm.setDefaultCommand(arm.rest());                     // then the motor rests
 {% endtabs %}
 
 {% hint style="info" %}
-Resting the motor with [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) or `arm.setDutyCycleSetpoint(0)` stops a closed loop that runs on the SystemCore. The next move, with a command such as [`runTo(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) or a function such as `arm.setMechanismPositionSetpoint(...)`, starts it again for you. Only when you call [`arm.getMotorController()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) directly do you start and stop it yourself: see [Driving the motor controller yourself](../../how-to-mechanisms/how-do-i-write-my-own-mechanism-command.md#driving-the-motor-controller-yourself).
+Resting the motor with [`set(0)`](../../../api-reference/java-reference/mechanisms/arm.md#command-factories) or `arm.setDutyCycleSetpoint(0)` stops a closed loop that runs on the SystemCore. The next move, with a command such as [`runTo(...)`](../../../api-reference/java-reference/mechanisms/arm.md#command-factories) or a function such as `arm.setMechanismPositionSetpoint(...)`, starts it again for you. Only when you call [`arm.getMotorController()`](../../../api-reference/java-reference/mechanisms/arm.md#state-queries) directly do you start and stop it yourself: see [Driving the motor controller yourself](../../how-to-mechanisms/how-do-i-write-my-own-mechanism-command.md#driving-the-motor-controller-yourself).
 {% endhint %}
 
 Soft limits still apply while the arm moves, with either kind of brake. The brake does not replace them.
@@ -126,5 +126,5 @@ Then look at how the arm and the brake work together. These are things to check 
 * **Watch the start of a move.** A lurch or a spike in `current/stator` at the start is the motor pushing on a brake that has not let go yet. A slower start to the [profile](../../reference/editor/config/motion-profiles.md#withtrapezoidalprofile) gives an automatic brake time to release. With a manual brake, release it a moment earlier.
 * **Watch the end of a move.** If `mechanism/position` sags as the brake bites, the motor let go before the brake held. With a manual brake, engage it before resting the motor. With an automatic one, a sag of a known size can be allowed for in the setpoint.
 * **Check the rest.** With the arm braked, `current/stator` should be close to zero. If it is not, something is still commanding the motor: look for a default command that holds a setpoint.
-* **Widen the tolerance if it hunts.** A brake holds wherever it bites. If [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) takes a long time to finish, the last fraction of a degree is not worth the wait.
+* **Widen the tolerance if it hunts.** A brake holds wherever it bites. If [`runTo`](../../../api-reference/java-reference/mechanisms/arm.md#command-factories) takes a long time to finish, the last fraction of a degree is not worth the wait.
 * **Keep an eye on `motor/temperature`** over a few minutes of use. If the motor still runs hot, it is working against the brake somewhere.

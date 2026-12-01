@@ -4,9 +4,9 @@ icon: plug
 
 # How do I use a DCMotor that isn't in WPILib?
 
-**Goal:** simulate a motor that WPILib has no `DCMotor` for, by building one from its datasheet and giving it to your [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller).
+**Goal:** simulate a motor that WPILib has no `DCMotor` for, by building one from its datasheet and giving it to your [`SmartMotorController`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md).
 
-Every YAMS wrapper but one ([`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper), `TalonFXWrapper`, `TalonFXSWrapper`, [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper)) takes a `DCMotor` (`org.wpilib.math.system.DCMotor`). YAMS uses it to simulate the motor, so a wrong `DCMotor` makes the simulation faster or slower and stronger or weaker than the real robot.
+Every YAMS wrapper but one ([`SparkWrapper`](../../api-reference/java-reference/motor-controllers/spark-wrapper.md), `TalonFXWrapper`, `TalonFXSWrapper`, [`NovaWrapper`](../../api-reference/java-reference/motor-controllers/nova-wrapper.md)) takes a `DCMotor` (`org.wpilib.math.system.DCMotor`). YAMS uses it to simulate the motor, so a wrong `DCMotor` makes the simulation faster or slower and stronger or weaker than the real robot.
 
 First look for a ready-made one:
 
@@ -14,7 +14,7 @@ First look for a ready-made one:
 * **`YMotors`** (`yams.core.motorcontrollers.YMotors`, Java) adds the motors WPILib does not have yet: `YMotors.getThriftyPulsar(1)` for a Thrifty Pulsar 775, and `YMotors.getA301(1)` for the motor inside a FIRST A301 (in C++, `YMotors::A301()` from `yams/motorcontrollers/YMotors.hpp`).
 
 {% hint style="info" %}
-[`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) takes no `DCMotor`. Every A301 has the same motor, so the wrapper always uses `YMotors.getA301(1)`: 13,500 RPM free and 0.078 N·m stalled at 12 V, before the A301's gearbox. FIRST does not publish its currents, so it uses the NEO 550's for now (100 A stalled, 1.4 A free).
+[`A301Wrapper`](../../api-reference/java-reference/motor-controllers/a301-wrapper.md) takes no `DCMotor`. Every A301 has the same motor, so the wrapper always uses `YMotors.getA301(1)`: 13,500 RPM free and 0.078 N·m stalled at 12 V, before the A301's gearbox. FIRST does not publish its currents, so it uses the NEO 550's for now (100 A stalled, 1.4 A free).
 {% endhint %}
 
 Use one of those if your motor is listed, and skip the rest of this page. Each is just a call to the `DCMotor` constructor, which you can make yourself for any other motor.
@@ -89,7 +89,7 @@ private final SmartMotorController motor = new SparkWrapper(spark, minion, smcCo
 
 ## Check it
 
-1. Start the simulation and run the mechanism at full output (for example a [`set(1)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle) command).
+1. Start the simulation and run the mechanism at full output (for example a [`set(1)`](../../api-reference/java-reference/mechanisms/flywheel.md#set-double-dutycycle) command).
 2. Watch the motor's `rotor/velocity` under **NetworkTables > Mechanisms**. With little load it should level off near the motor's free speed: 7200 RPM is 120 rotations per second.
 
 ## If it did not work

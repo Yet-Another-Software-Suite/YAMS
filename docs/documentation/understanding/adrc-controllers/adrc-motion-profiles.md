@@ -62,7 +62,7 @@ With what YAMS does, the pivot stayed within 0.1° to 1.5° of the profile while
 
 ## On a Talon in simulation
 
-A Talon is simulated on CTRE's own real-time thread, whose timing shifts by up to a loop from run to run. Following a profile there, the modeled back-EMF stayed within 2° to 5° of it once that shift is allowed for. But holding a setpoint in a [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) mechanism, a TalonFXS with the back-EMF modeled sometimes settled into a slow oscillation, about 3 Hz, which the lumped observer only rarely did, and far less. No fixed delay, jitter, sensor resolution, misreported voltage or inertia error up to twice the real one reproduced it in a deterministic simulation, where the modeled back-EMF did as well or better, so it is put down to that thread.
+A Talon is simulated on CTRE's own real-time thread, whose timing shifts by up to a loop from run to run. Following a profile there, the modeled back-EMF stayed within 2° to 5° of it once that shift is allowed for. But holding a setpoint in a [`Pivot`](../../../api-reference/java-reference/mechanisms/pivot.md) mechanism, a TalonFXS with the back-EMF modeled sometimes settled into a slow oscillation, about 3 Hz, which the lumped observer only rarely did, and far less. No fixed delay, jitter, sensor resolution, misreported voltage or inertia error up to twice the real one reproduced it in a deterministic simulation, where the modeled back-EMF did as well or better, so it is put down to that thread.
 
 {% hint style="info" %}
 If a mechanism slowly oscillates around its setpoint while holding, with the back-EMF modeled, try `withBackEmfModel(false)`.

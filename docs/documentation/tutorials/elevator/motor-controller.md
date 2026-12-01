@@ -20,11 +20,11 @@ This page assumes a project with YAMS and REVLib installed. If you do not have o
 Skim the parts you know and read those four.
 {% endhint %}
 
-A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) is how YAMS talks to a motor controller. It takes three things:
+A [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md) is how YAMS talks to a motor controller. It takes three things:
 
 1. **The vendor's motor controller object**, here a `SparkMax`.
 2. **The motor** that is plugged into it, here one NEO.
-3. **A [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)** that says what the motor controller should do: its control mode, its PID and feedforward gains, its motion profile, the gearing between the motor and the sprocket, how far the carriage moves for each turn of the sprocket, where the carriage starts, and how far the closed loop may take it.
+3. **A [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md)** that says what the motor controller should do: its control mode, its PID and feedforward gains, its motion profile, the gearing between the motor and the sprocket, how far the carriage moves for each turn of the sprocket, where the carriage starts, and how far the closed loop may take it.
 
 YAMS applies the config to the `SparkMax` for you, and uses the same config to build the simulation.
 
@@ -48,9 +48,9 @@ The config comes from `yams.commands3.config`, and it takes the `Mechanism` wher
 {% tab title="C++" %}
 Create `ElevatorSubsystem.hpp` in `src/main/include/subsystems` and `ElevatorSubsystem.cpp` in `src/main/cpp/subsystems`.
 
-YAMS keeps a pointer to the config and to the `SparkMax`, so in C++ both are members of the subsystem. The constructor fills in the config and then creates the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller), which is why that one is a `std::optional`.
+YAMS keeps a pointer to the config and to the `SparkMax`, so in C++ both are members of the subsystem. The constructor fills in the config and then creates the [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md), which is why that one is a `std::optional`.
 
-`WithFeedback` is the C++ name of [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), `WithMotorGearing` of [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), `WithLinearTrapezoidProfile` of the linear [`withTrapezoidalProfile`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), and `WithMeasurementLimits` of the linear [`withSoftLimits`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement). The sprocket is described with `WithMechanismCircumference(pitch, teeth)` where Java uses [`withDrumRadius(pitch, teeth)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).
+`WithFeedback` is the C++ name of [`withClosedLoopController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control), `WithMotorGearing` of [`withGearing`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement), `WithLinearTrapezoidProfile` of the linear [`withTrapezoidalProfile`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control), and `WithMeasurementLimits` of the linear [`withSoftLimits`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement). The sprocket is described with `WithMechanismCircumference(pitch, teeth)` where Java uses [`withDrumRadius(pitch, teeth)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement).
 {% endtab %}
 {% endtabs %}
 
@@ -58,7 +58,7 @@ YAMS keeps a pointer to the config and to the `SparkMax`, so in C++ both are mem
 {% step %}
 ### Start the config
 
-Everything the motor controller should do goes into one [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). Start it, and put it in closed loop mode so that it can hold a position.
+Everything the motor controller should do goes into one [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md). Start it, and put it in closed loop mode so that it can hold a position.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -145,7 +145,7 @@ An elevator has to know how far the carriage moves for each turn of the output s
 {% endtab %}
 {% endtabs %}
 
-[`withDrumRadius(pitch, teeth)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) works the radius out from the chain for you: one turn of the sprocket moves the chain one pitch per tooth, 0.25 inch x 22 = 5.5 inches here.
+[`withDrumRadius(pitch, teeth)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement) works the radius out from the chain for you: one turn of the sprocket moves the chain one pitch per tooth, 0.25 inch x 22 = 5.5 inches here.
 
 **For your robot:** Use your own chain pitch and tooth count, or the radius of your drum:
 
@@ -317,7 +317,7 @@ The gearing tells YAMS how many turns of the motor make one turn of the sprocket
 
 **For your robot:** List your gearbox stages in order, from the motor outward. `3, 4` here is a 3:1 stage followed by a 4:1 stage.
 
-**Cascading elevator?** In a cascading elevator each stage rides on the one below, so the top carriage moves faster than the chain. Add the number of stages right **after** [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement). It divides the gearing that is already set, so put before [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) it would be overwritten:
+**Cascading elevator?** In a cascading elevator each stage rides on the one below, so the top carriage moves faster than the chain. Add the number of stages right **after** [`withGearing`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement). It divides the gearing that is already set, so put before [`withGearing`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement) it would be overwritten:
 
 {% tabs %}
 {% tab title="Java" %}
@@ -426,7 +426,7 @@ The starting position is where the elevator is when the robot turns on. The soft
 {% endtab %}
 {% endtabs %}
 
-Both take meters, so they need the sprocket from part 2 first: YAMS uses its circumference to turn meters into rotations. That is why [`withDrumRadius`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) comes earlier in the config. In C++, `WithStartingPosition(meters)` and `WithMeasurementLimits` throw an error if `WithMechanismCircumference` has not been called yet, and in Java [`withStartingPosition(meters)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) and [`withSoftLimits(meters)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) do the same without [`withDrumRadius`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).
+Both take meters, so they need the sprocket from part 2 first: YAMS uses its circumference to turn meters into rotations. That is why [`withDrumRadius`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement) comes earlier in the config. In C++, `WithStartingPosition(meters)` and `WithMeasurementLimits` throw an error if `WithMechanismCircumference` has not been called yet, and in Java [`withStartingPosition(meters)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-model) and [`withSoftLimits(meters)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement) do the same without [`withDrumRadius`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement).
 
 The lower soft limit here is 0 m, the same as the bottom hard stop and the starting height. That is on purpose: the carriage rests on the bottom stop, and the default command parks it there, so the closed loop never asks for a height below it.
 
@@ -781,7 +781,7 @@ ElevatorSubsystem::ElevatorSubsystem() {
 
 ## Read more
 
-Every option used here has its own section in the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) pages:
+Every option used here has its own section in the [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md) pages:
 
 * [Motor basics](../../reference/editor/config/motor-basics.md): control mode, inversion, what the motor does at zero power
 * [Gearing and units](../../reference/editor/config/gearing-and-units.md): gearing, and how rotations become distance
@@ -795,5 +795,5 @@ The PID and feedforward numbers on this page are a place to start, not tuned val
 
 Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Robot Code**. It should build. Nothing moves yet, because nothing tells the motor what to do.
 
-* **`SparkMax` or [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
-* **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
+* **`SparkMax` or [`SparkWrapper`](../../../api-reference/java-reference/motor-controllers/spark-wrapper.md) cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
+* **[`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).

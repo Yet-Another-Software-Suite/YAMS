@@ -211,9 +211,9 @@ shooter_->ReadyToShoot().WhileTrue(indexer_->FeedCommand());
 
 * **It does not build.** Check the vendordep, the `#include` for the wrapper (`YAMS.hpp` does not include it), and that the TalonFX and the config are members that outlive the wrapper.
 * **The wheel never spins in simulation.** Check that `SimulationPeriodic()` calls `SimIterate()`, that `WithSubsystem(this)` is set, and that `WithMOI(...)` is on the motor config.
-* **The wheel spins up very slowly or never reaches speed.** Expected with the placeholder gains: most of a flywheel's voltage comes from `kV`. Tune them as in [Tune it](https://yams.yassrobotics.com/documentation/tutorials/shooter-flywheels/tune).
+* **The wheel spins up very slowly or never reaches speed.** Expected with the placeholder gains: most of a flywheel's voltage comes from `kV`. Tune them as in [Tune it](../../documentation/tutorials/shooter-flywheels/tune.md).
 
-[Troubleshooting](https://yams.yassrobotics.com/documentation/tutorials/troubleshooting) covers more.
+[Troubleshooting](../../documentation/tutorials/troubleshooting.md) covers more.
 
 ***
 

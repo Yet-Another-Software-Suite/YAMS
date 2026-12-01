@@ -5,7 +5,7 @@ icon: gamepad
 
 # Step 3: Commands and buttons
 
-The [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) makes commands for you. Your class hands them out, and the buttons schedule them.
+The [`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md) makes commands for you. Your class hands them out, and the buttons schedule them.
 
 {% hint style="success" %}
 **In a hurry?** Jump to [the complete file](commands.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
@@ -15,13 +15,13 @@ The [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mech
 {% step %}
 ### Make the commands
 
-The [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) makes the commands. Your class only hands them out, so that the rest of the robot code never touches the motor directly.
+The [`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md) makes the commands. Your class only hands them out, so that the rest of the robot code never touches the motor directly.
 
 | What it does                                                  | Java, Commands v2                | Java, Commands v3                | C++                                   |
 | ------------------------------------------------------------- | -------------------------------- | -------------------------------- | ------------------------------------- |
-| Spin at a speed and hold it. It never ends on its own.        | [`shooter.run(speed)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity)             | [`shooter.run(speed)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity)             | `m_shooter->Run(speed)`               |
-| Drive at a duty cycle from -1 to 1, with the closed loop off. | [`shooter.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle)         | [`shooter.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle)         | `m_shooter->Set(dutycycle)`           |
-| A `Trigger` that is true while the flywheel is near a speed.  | [`shooter.near(speed, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#near-angularvelocity-speed-angularvelocity-within) | [`shooter.near(speed, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#near-angularvelocity-speed-angularvelocity-within) | `m_shooter->IsNear(speed, tolerance)` |
+| Spin at a speed and hold it. It never ends on its own.        | [`shooter.run(speed)`](../../../api-reference/java-reference/mechanisms/flywheel.md#run-supplier-less-than-t-greater-than-velocity)             | [`shooter.run(speed)`](../../../api-reference/java-reference/mechanisms/flywheel.md#run-supplier-less-than-t-greater-than-velocity)             | `m_shooter->Run(speed)`               |
+| Drive at a duty cycle from -1 to 1, with the closed loop off. | [`shooter.set(dutycycle)`](../../../api-reference/java-reference/mechanisms/flywheel.md#set-double-dutycycle)         | [`shooter.set(dutycycle)`](../../../api-reference/java-reference/mechanisms/flywheel.md#set-double-dutycycle)         | `m_shooter->Set(dutycycle)`           |
+| A `Trigger` that is true while the flywheel is near a speed.  | [`shooter.near(speed, tolerance)`](../../../api-reference/java-reference/mechanisms/flywheel.md#near-angularvelocity-speed-angularvelocity-within) | [`shooter.near(speed, tolerance)`](../../../api-reference/java-reference/mechanisms/flywheel.md#near-angularvelocity-speed-angularvelocity-within) | `m_shooter->IsNear(speed, tolerance)` |
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -399,7 +399,7 @@ The highlighted lines are new in this step.
 
 Add the commands to `ShooterMechanism.java`, set the default command in `Robot.java`, and bind the buttons in `ExampleTeleop.java`.
 
-A `Mechanism` already has a [`run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity) method that takes a coroutine, so the commands here have their own names. The default command is wrapped with `Command.LOWEST_PRIORITY`, so that any other command for the flywheel can interrupt it.
+A `Mechanism` already has a [`run(...)`](../../../api-reference/java-reference/mechanisms/flywheel.md#run-supplier-less-than-t-greater-than-velocity) method that takes a coroutine, so the commands here have their own names. The default command is wrapped with `Command.LOWEST_PRIORITY`, so that any other command for the flywheel can interrupt it.
 
 <pre class="language-java" data-title="mechanisms/ShooterMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 

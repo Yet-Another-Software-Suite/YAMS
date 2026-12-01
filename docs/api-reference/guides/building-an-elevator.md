@@ -279,9 +279,9 @@ Trigger atScore  = elevatorSubsystem.gte(Meters.of(1.0));
 
 * **The elevator moves the wrong distance.** The circumference or the gearing is wrong. The circumference is the distance the carriage moves for one turn of the drum or sprocket; for a cascade, set the stage count too.
 * **It throws when the code starts in simulation.** A carriage weight, the hard limits, or a starting position inside the hard limits is missing.
-* **The carriage falls or never reaches the setpoint.** Expected with the placeholder gains, especially `kG`. Tune them as in [Tune it](https://yams.yassrobotics.com/documentation/tutorials/elevator/tune).
+* **The carriage falls or never reaches the setpoint.** Expected with the placeholder gains, especially `kG`. Tune them as in [Tune it](../../documentation/tutorials/elevator/tune.md).
 
-[Troubleshooting](https://yams.yassrobotics.com/documentation/tutorials/troubleshooting) covers more.
+[Troubleshooting](../../documentation/tutorials/troubleshooting.md) covers more.
 
 ***
 

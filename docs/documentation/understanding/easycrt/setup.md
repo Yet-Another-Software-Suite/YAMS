@@ -33,7 +33,7 @@ Pick pinions with no common factor (coprime), so the lcm is their product. Shari
 | 25       | 27       | 675           | 6.75 turns                | 3.375 turns               |
 | 30       | 31       | 930           | 9.30 turns                | 4.65 turns                |
 
-The range has to be at least your full travel, including how far the mechanism can coast past its soft limits. [`getUniqueRange()`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) returns it, and [`solve(a, b, min, max)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) throws an `IllegalArgumentException` if the travel you pass is longer.
+The range has to be at least your full travel, including how far the mechanism can coast past its soft limits. [`getUniqueRange()`](../../../api-reference/java-reference/units/easy-crt.md#methods) returns it, and [`solve(a, b, min, max)`](../../../api-reference/java-reference/units/easy-crt.md#methods) throws an `IllegalArgumentException` if the travel you pass is longer.
 
 To check a pair before you build it:
 
@@ -61,9 +61,9 @@ wpi::units::turn_t range = yams::units::EasyCRT{200, 19, 21}.GetUniqueRange(); /
 
 <figure><img src="../../.gitbook/assets/easycrt-encoder-direction.gif" alt="Animation: with encoder B counting down, solve returns empty; after inverting encoder B so both count up, solve returns the turret angle"><figcaption><p>Both encoders have to count up when the turret turns in its positive direction.</p></figcaption></figure>
 
-[`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) takes the two readings as they are, so the encoders have to be set up first:
+[`EasyCRT`](../../../api-reference/java-reference/units/easy-crt.md) takes the two readings as they are, so the encoders have to be set up first:
 
-* **Zero both encoders with the mechanism at zero.** Use the vendor tool to set each encoder's offset. If an encoder cannot store an offset, subtract it yourself: [`crt.solve(encoderA.get().minus(offsetA), encoderB.get().minus(offsetB))`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods).
+* **Zero both encoders with the mechanism at zero.** Use the vendor tool to set each encoder's offset. If an encoder cannot store an offset, subtract it yourself: [`crt.solve(encoderA.get().minus(offsetA), encoderB.get().minus(offsetB))`](../../../api-reference/java-reference/units/easy-crt.md#methods).
 * **Both encoders must count up when the mechanism moves in its positive direction.** A pinion turns the opposite way to the gear it meshes with, so the direction depends on the layout (see [Gear layouts](layouts.md)). Set the direction on the encoder, or negate the reading before passing it in.
 * **Read while the mechanism is still.** The two readings are taken one after the other, so any motion between them looks like disagreement.
 
@@ -81,10 +81,10 @@ Where the pinions mesh decides which tooth count to give EasyCRT. This is the co
 
 Two gearings are involved, and they are not the same thing:
 
-* **The motor's gearing** (`motorToTurret`) goes in the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) with [`withGearing(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement). It is the whole reduction from the motor to the turret.
+* **The motor's gearing** (`motorToTurret`) goes in the [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md) with [`withGearing(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-gearing-and-measurement). It is the whole reduction from the motor to the turret.
 * **The shared gear's gearing** is only needed in layout 4, to turn the solved angle into the turret angle.
 
-[`setEncoderPosition(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder) always takes the turret angle, and applies the motor's gearing itself. The tooth counts below are examples.
+[`setEncoderPosition(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#encoder) always takes the turret angle, and applies the motor's gearing itself. The tooth counts below are examples.
 
 {% tabs %}
 {% tab title="Java" %}
@@ -128,7 +128,7 @@ if (auto turretAngle = crt.Solve(encoderA, encoderB)) {
 {% endtabs %}
 
 {% hint style="info" %}
-Pass [`setEncoderPosition(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder) the mechanism angle, not the rotor angle: it applies the [`MechanismGearing`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/mechanism-gearing) from the config, so multiplying first would apply the gearing twice. The rotor angle it ends up setting is `turretAngle.times(motorToTurret.getMechanismToRotorRatio())`.
+Pass [`setEncoderPosition(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#encoder) the mechanism angle, not the rotor angle: it applies the [`MechanismGearing`](../../../api-reference/java-reference/gearing/mechanism-gearing.md) from the config, so multiplying first would apply the gearing twice. The rotor angle it ends up setting is `turretAngle.times(motorToTurret.getMechanismToRotorRatio())`.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -143,7 +143,7 @@ The `BroncBotz_2026` examples have a complete `Turret` class: [Commands v2](http
 {% step %}
 ### Check your margin
 
-[`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) has no tolerance setting. It works the tolerance out from the gears:
+[`EasyCRT`](../../../api-reference/java-reference/units/easy-crt.md) has no tolerance setting. It works the tolerance out from the gears:
 
 * Neighboring candidates predict encoder B readings `gcd(a, b) / b` of a rotation apart. For 19 and 21 teeth that is 1/21 of a rotation, about 17 degrees of encoder B.
 * A match is accepted when encoder B is within a quarter of that gap of its prediction, about 4.3 degrees here. Anything further off returns empty instead of a guess.

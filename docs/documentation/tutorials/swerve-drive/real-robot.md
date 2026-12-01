@@ -21,7 +21,7 @@ Keep one person at the Driver Station, ready to disable the robot, every time it
 
 Put the robot on blocks so that every wheel is clear of the blocks and of the ground, and can spin and steer freely. Use a charged battery. Deploy the code with **WPILib: Deploy Robot Code** from the command palette (<kbd>Ctrl+Shift+P</kbd>).
 
-Connect AdvantageScope to the robot (**File > Connect to Robot**), or open an Elastic dashboard. Everything below is under `NT:/Mechanisms/swerve`, the name given to the drive's [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) in step 2.
+Connect AdvantageScope to the robot (**File > Connect to Robot**), or open an Elastic dashboard. Everything below is under `NT:/Mechanisms/swerve`, the name given to the drive's [`withTelemetry`](../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods) in step 2.
 
 In Commands v3, pick the `ExampleTeleop` op mode before you enable.
 
@@ -123,7 +123,7 @@ Enable the robot in Teleoperated, still on blocks, and start the tuning command 
 
 **What you should see:** every wheel turns a quarter turn counter-clockwise, seen from above, and ends up pointing to the robot's left.
 
-**If not:** if every wheel turns clockwise, set [`withMotorInverted(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) in the azimuth config from step 1. The four modules share the config, so one change fixes all four.
+**If not:** if every wheel turns clockwise, set [`withMotorInverted(true)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) in the azimuth config from step 1. The four modules share the config, so one change fixes all four.
 
 **Drive.** Set `modules/azimuth/enabled` to `false`. Type `0` into `modules/drive/velocity`, set `modules/drive/enabled` to `true`, then type `0.5`.
 
@@ -131,7 +131,7 @@ Enable the robot in Teleoperated, still on blocks, and start the tuning command 
 
 **If not:**
 
-* **Every wheel rolls backward.** Set [`withMotorInverted(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) in the drive config from step 1.
+* **Every wheel rolls backward.** Set [`withMotorInverted(true)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings) in the drive config from step 1.
 * **One wheel rolls backward and the others forward.** That module's offset is 180 degrees off, because its bevel gear faced right when you read it. Add 180 to its offset.
 
 Then set `modules/drive/inplace` to `true`. The wheels turn to form a circle, so the robot would spin counter-clockwise in place. If one wheel is not on the circle, its location in step 2 has the wrong sign.
@@ -148,7 +148,7 @@ Disable the robot. Watch `NT:/Mechanisms/swerve/gyro`, the heading in degrees, a
 
 **If not:**
 
-* **It goes down.** Add `.withGyroInverted(true)` to the [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) in step 2.
+* **It goes down.** Add `.withGyroInverted(true)` to the [`SwerveDriveConfig`](../../../api-reference/java-reference/swerve/swerve-drive-config.md) in step 2.
 * **It does not change.** Check the `Pigeon2`'s CAN ID. If the ID is right, the gyro is mounted on its side: see [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md).
 {% endstep %}
 
@@ -169,7 +169,7 @@ Copy the gains you find into `buildAzimuthCfg()` and `buildDriveCfg()` (C++: `Co
 
 Take the robot off the blocks and put it in an open space. Keep the maximum speed at 1 m/s from step 3: it is slow on purpose.
 
-1. Point the robot **away from the driver station**, then turn it on. If it is already on, point it away from you and press the zero gyro button (the top face button) to run [`zeroGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro).
+1. Point the robot **away from the driver station**, then turn it on. If it is already on, point it away from you and press the zero gyro button (the top face button) to run [`zeroGyro()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro).
 2. Enable Teleoperated and push the left stick forward gently.
 
 **What you should see:** the robot drives straight away from you. Left stick left drives it to your left without turning. Right stick left turns it counter-clockwise in place.
@@ -191,7 +191,7 @@ These make a good drive better. Do them once the robot drives well by hand:
 * **Speed limits.** Measure the real top speed by driving flat out, and set [`withMaximumModuleSpeed` and `withMaximumChassisSpeed`](../../reference/mechanism-configs/swerve-drive-config.md#speed-limits) a little below it.
 * **Drift while spinning.** Drive in a straight line while spinning. If the path bends, set [`withDiscretizationTime`](../../reference/mechanism-configs/swerve-drive-config.md#withdiscretizationtime) to the loop time, then [`withGyroAngularVelocityScaleFactor`](../../reference/mechanism-configs/swerve-drive-config.md#withgyroangularvelocityscalefactor) if some remains.
 * **Odometry creep.** If the pose moves when the wheels only steer, set [`withCouplingRatio`](../../reference/mechanism-configs/swerve-module-config.md#withcouplingratio).
-* **Auto-align.** Tune the [`driveToPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands) controllers last: see [Tune auto-align](../../how-to-tuning/live-tuning/swerve-drive.md#tune-auto-align).
+* **Auto-align.** Tune the [`driveToPose()`](../../../api-reference/java-reference/swerve/swerve-drive.md#commands) controllers last: see [Tune auto-align](../../how-to-tuning/live-tuning/swerve-drive.md#tune-auto-align).
 
 ## Read more
 

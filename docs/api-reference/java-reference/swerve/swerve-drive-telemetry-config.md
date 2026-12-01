@@ -7,7 +7,7 @@ Chooses what a [SwerveDrive](swerve-drive.md) publishes, and where. Every field 
 
 For most robots, [`SwerveDriveConfig.withTelemetry(String name, TelemetryVerbosity verbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html#withTelemetry%28java.lang.String,yams.core.telemetry.enums.TelemetryVerbosity%29) is enough. Use this config to choose fields yourself, turn the tuning keys off, or send the telemetry to a DataLog instead of NetworkTables. The drive's modules have their own [SwerveModuleTelemetryConfig](swerve-module-telemetry-config.md), and each drive and azimuth motor its own [SmartMotorControllerTelemetryConfig](../motor-controllers/smart-motor-controller-telemetry-config.md).
 
-The drive publishes under `NT:/Mechanisms/<name>`, and its tunable keys under `NT:/Tuning/<name>`. [Telemetry and tuning](https://yams.yassrobotics.com/documentation/understanding/swerve-drive/telemetry-and-tuning) shows the tree and explains the fields.
+The drive publishes under `NT:/Mechanisms/<name>`, and its tunable keys under `NT:/Tuning/<name>`. [Telemetry and tuning](../../../documentation/understanding/swerve-drive/telemetry-and-tuning.md) shows the tree and explains the fields.
 
 ## Constructors
 
@@ -91,5 +91,5 @@ SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, ba
 * [SwerveModuleTelemetryConfig](swerve-module-telemetry-config.md)
 * [SwerveDriveConfig](swerve-drive-config.md)
 * [SmartMotorControllerTelemetryConfig](../motor-controllers/smart-motor-controller-telemetry-config.md)
-* [Telemetry and tuning](https://yams.yassrobotics.com/documentation/understanding/swerve-drive/telemetry-and-tuning)
-* [Tune a swerve drive](https://yams.yassrobotics.com/documentation/how-to-tuning/live-tuning/swerve-drive)
+* [Telemetry and tuning](../../../documentation/understanding/swerve-drive/telemetry-and-tuning.md)
+* [Tune a swerve drive](../../../documentation/how-to-tuning/live-tuning/swerve-drive.md)

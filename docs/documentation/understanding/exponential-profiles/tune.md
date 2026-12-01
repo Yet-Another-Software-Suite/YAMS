@@ -145,7 +145,7 @@ Find the moment the velocity reached 63% of the steady speed, and how long after
 {% endstepper %}
 
 {% hint style="info" %}
-**Gravity gets in the way of this test.** On an elevator, subtract kG as well: `kV = (voltage - kS - kG) / steady speed`. On an arm the pull of gravity changes with the angle, so the speed never settles: start from [`createArmConstraints(...)`](https://yams.yassrobotics.com/api-reference/java-reference/math/exponential-profile-pid-controller#constraints-factory-methods) and refine it live instead.
+**Gravity gets in the way of this test.** On an elevator, subtract kG as well: `kV = (voltage - kS - kG) / steady speed`. On an arm the pull of gravity changes with the angle, so the speed never settles: start from [`createArmConstraints(...)`](../../../api-reference/java-reference/math/exponential-profile-pid-controller.md#constraints-factory-methods) and refine it live instead.
 {% endhint %}
 
 ## Refine the profile live

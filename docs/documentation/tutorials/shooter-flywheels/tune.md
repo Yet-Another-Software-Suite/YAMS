@@ -12,7 +12,7 @@ The gains from step 1 are placeholders worked out from the motor: `kV` is 0.19 a
 A flywheel is tuned differently from [an arm](../arm/tune.md) or an elevator. There is no gravity to hold up and no motion profile. `kV` does most of the work, so you find it first, with `kP` turned off, then add a little `kP` to fix what is left.
 
 {% hint style="info" %}
-**In simulation you are tuning the simulation's gains.** While the code runs in simulation, live tuning changes the [`withSimClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) and [`withSimFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) values. On the real robot it changes [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control). The two sets are kept apart because a simulated flywheel is never exactly like the real one.
+**In simulation you are tuning the simulation's gains.** While the code runs in simulation, live tuning changes the [`withSimClosedLoopController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides) and [`withSimFeedforward`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides) values. On the real robot it changes [`withClosedLoopController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control). The two sets are kept apart because a simulated flywheel is never exactly like the real one.
 {% endhint %}
 
 ## Before you start
@@ -40,7 +40,7 @@ Open [tuning.yassrobotics.com](https://tuning.yassrobotics.com/), pick **Simulat
 {% step %}
 ### Pick the flywheel
 
-1. Under **Telemetry name**, choose `Shooter/ShooterMotor`: the names from the flywheel's and the motor's [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config#builder-methods).
+1. Under **Telemetry name**, choose `Shooter/ShooterMotor`: the names from the flywheel's and the motor's [`withTelemetry`](../../../api-reference/java-reference/config/flywheel-config.md#builder-methods).
 2. Under **Live Tuning command**, choose `ShooterSubsystem` (Commands v2 and C++) or `ShooterMechanism` (Commands v3).
 3. Set **Type** to **Flywheel**, and leave **Second flywheel** at **None**. Speeds are in RPM, both on the slider and on the graph.
 4. Press **Continue**.
@@ -125,7 +125,7 @@ YAMS gives the flywheel a `Live Tuning` command. While it runs, numbers you type
 {% step %}
 ### Find the numbers and graph the flywheel
 
-The flywheel's values are under two tables. Both use the names from [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config#builder-methods): `Shooter` for the flywheel and `ShooterMotor` for its motor.
+The flywheel's values are under two tables. Both use the names from [`withTelemetry`](../../../api-reference/java-reference/config/flywheel-config.md#builder-methods): `Shooter` for the flywheel and `ShooterMotor` for its motor.
 
 |                  | Where                                  | Used for                                             |
 | ---------------- | -------------------------------------- | ---------------------------------------------------- |
@@ -254,4 +254,4 @@ Step 6 puts the code on the real robot. Follow [the arm's step 6: Run it on the 
 * A flywheel has no starting position and no soft limits, so skip those parts.
 * For the direction check, positive should spin the wheel the way that throws a game piece **out**.
 * On the first enable, hold **A** (2000 RPM) before you try **B**.
-* Tune `kS`, then `kV`, then `kP` again on the robot, as in the kV and kP steps above. Friction means a real wheel needs some `kS`. Copy the robot's numbers into [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control).
+* Tune `kS`, then `kV`, then `kP` again on the robot, as in the kV and kP steps above. Friction means a real wheel needs some `kS`. Copy the robot's numbers into [`withClosedLoopController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control).

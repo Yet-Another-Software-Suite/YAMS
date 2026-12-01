@@ -21,7 +21,7 @@ Writing a motor subsystem from scratch is repetitive and error-prone. A producti
 
 ## What YAMS replaces
 
-A typical Arm subsystem created from scratch is 150-300 lines of code: config, sim state, periodic updates, command factories, limit enforcement, and telemetry. The YAMS equivalent is about 20 lines: one [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config), one [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller), one [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config), and one [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), whose commands you use directly.
+A typical Arm subsystem created from scratch is 150-300 lines of code: config, sim state, periodic updates, command factories, limit enforcement, and telemetry. The YAMS equivalent is about 20 lines: one [`SmartMotorControllerConfig`](../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md), one [`SmartMotorController`](../api-reference/java-reference/motor-controllers/smart-motor-controller.md), one [`ArmConfig`](../api-reference/java-reference/config/arm-config.md), and one [`Arm`](../api-reference/java-reference/mechanisms/arm.md), whose commands you use directly.
 
 {% code title="Inside an arm subsystem's constructor (Java, Commands v2)" %}
 ```java
@@ -48,7 +48,7 @@ Command raise = arm.setAngle(Degrees.of(90));
 ```
 {% endcode %}
 
-Add two calls to the subsystem, [`arm.updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#visualization-and-simulation) in `periodic()` and [`arm.simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#visualization-and-simulation) in `simulationPeriodic()`, and that's it. Simulation, telemetry, hard limits, and a physics-backed `Mechanism2d`, all in one library. The [Arm tutorial](tutorials/arm/) builds this subsystem step by step, with the complete file.
+Add two calls to the subsystem, [`arm.updateTelemetry()`](../api-reference/java-reference/mechanisms/arm.md#visualization-and-simulation) in `periodic()` and [`arm.simIterate()`](../api-reference/java-reference/mechanisms/arm.md#visualization-and-simulation) in `simulationPeriodic()`, and that's it. Simulation, telemetry, hard limits, and a physics-backed `Mechanism2d`, all in one library. The [Arm tutorial](tutorials/arm/) builds this subsystem step by step, with the complete file.
 
 ## Built-in physics simulation
 
@@ -56,10 +56,10 @@ Every YAMS mechanism type ships with a physics model:
 
 * **Arm:** WPILib's `SingleJointedArmSim`, with gravity included.
 * **Pivot:** a `DCMotorSim` built from the pivot's moment of inertia.
-* **Elevator:** `ElevatorSim`, with the carriage weight ([`withCarriageWeight`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#builder-methods)) and the elevator's angle ([`withAngle`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#builder-methods)).
+* **Elevator:** `ElevatorSim`, with the carriage weight ([`withCarriageWeight`](../api-reference/java-reference/config/elevator-config.md#builder-methods)) and the elevator's angle ([`withAngle`](../api-reference/java-reference/config/elevator-config.md#builder-methods)).
 * **FlyWheel:** a `DCMotorSim` built from the flywheel's moment of inertia.
 
-YAMS creates the model for you when the code runs in simulation. Your code only calls [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) every loop in simulation. In Commands v2 that is the subsystem's `simulationPeriodic()`. In Commands v3, `Robot.java` starts it, as [Update it every loop](tutorials/arm/mechanism.md#update-it-every-loop) shows.
+YAMS creates the model for you when the code runs in simulation. Your code only calls [`simIterate()`](../api-reference/java-reference/motor-controllers/smart-motor-controller.md#simulation) every loop in simulation. In Commands v2 that is the subsystem's `simulationPeriodic()`. In Commands v3, `Robot.java` starts it, as [Update it every loop](tutorials/arm/mechanism.md#update-it-every-loop) shows.
 
 Because the simulation uses accurate physics, the PID and feedforward gains you tune in sim are a reliable starting point for real hardware. You may still need minor adjustments, but you won't be starting from zero on the field.
 
@@ -71,7 +71,7 @@ You can watch closed-loop error, plot signal graphs, and verify your gains in Tu
 
 ## Live tuning without redeploying
 
-`TelemetryVerbosity.HIGH` publishes all PID gains, feedforward constants, motion profile constraints, soft limits, and current limits as values you can change from a dashboard. At `HIGH` verbosity YAMS also registers a `Live Tuning` command for each motor (call [`setupLiveTuning()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) on the config to register it in other cases). While that command runs, from Elastic or any other NetworkTables dashboard, YAMS applies the values you change to the running motor controller.
+`TelemetryVerbosity.HIGH` publishes all PID gains, feedforward constants, motion profile constraints, soft limits, and current limits as values you can change from a dashboard. At `HIGH` verbosity YAMS also registers a `Live Tuning` command for each motor (call [`setupLiveTuning()`](../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) on the config to register it in other cases). While that command runs, from Elastic or any other NetworkTables dashboard, YAMS applies the values you change to the running motor controller.
 
 Changing `kP` from 4 to 6 and seeing the mechanism respond takes seconds, not the minutes a redeploy would cost. [Live tuning](how-to-tuning/live-tuning/) shows how to tune a mechanism this way, and [Live tuning keys and units](reference/keys-and-units.md) lists every value you can change.
 
@@ -89,7 +89,7 @@ YAMS enforces mechanism safety automatically:
 * **Soft limits** are pushed to the motor controller, so the closed-loop controller respects them independent of your command logic.
 * **Misconfigured limits** throw an exception when the code starts (for example, a lower limit greater than the upper limit), so the mistake shows up in testing rather than during a match.
 
-You can also set a **temperature cutoff** with [`withTemperatureCutoff`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings), which stops the motor if it overheats.
+You can also set a **temperature cutoff** with [`withTemperatureCutoff`](../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-motor-settings), which stops the motor if it overheats.
 
 ## AdvantageKit integration
 

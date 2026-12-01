@@ -22,16 +22,16 @@ This only changes simulation. Nothing on this page has any effect on the real ro
 |                                                                                                                                         | Default                                             | High fidelity                                      |
 | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------- |
 | Physics step ([`withSimulationPeriod`](../reference/editor/config/simulation.md#withsimulationperiod))                                  | 20 ms                                               | 1 ms                                               |
-| What calls [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation)                                                                                                               | `simulationPeriodic()`, every 20 ms                 | A `Notifier`, every 1 ms                           |
+| What calls [`simIterate()`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#simulation)                                                                                                               | `simulationPeriodic()`, every 20 ms                 | A `Notifier`, every 1 ms                           |
 | Loop on the motor controller                                                                                                            | Runs every 1 ms, gets a new measurement every 20 ms | Runs every 1 ms, gets a new measurement every 1 ms |
 | Loop on the SystemCore ([`withClosedLoopControlPeriod`](../reference/editor/config/closed-loop-control.md#withclosedloopcontrolperiod)) | 20 ms                                               | Unchanged                                          |
-| [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry)                                                                                                                     | `periodic()`                                        | Unchanged                                          |
+| [`updateTelemetry()`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry)                                                                                                                     | `periodic()`                                        | Unchanged                                          |
 
 ## Which motor controllers it helps
 
 [Where the loop runs](../reference/editor/config/closed-loop-control.md#where-the-loop-runs) decides how much you gain.
 
-* **TalonFX and TalonFXS.** PID and motion profiles run on the motor controller. Phoenix simulates the motor controller's own loop, and YAMS gives it the rotor position and velocity on every [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation). YAMS also raises the update rate of the motor's status signals to match the simulation period, in simulation only, so the values you read keep up with the physics.
+* **TalonFX and TalonFXS.** PID and motion profiles run on the motor controller. Phoenix simulates the motor controller's own loop, and YAMS gives it the rotor position and velocity on every [`simIterate()`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#simulation). YAMS also raises the update rate of the motor's status signals to match the simulation period, in simulation only, so the values you read keep up with the physics.
 * **SPARK MAX and SPARK Flex.** PID and trapezoidal profiles run on the motor controller. YAMS already runs the SPARK's simulated loop once per millisecond inside every step, but the mechanism's velocity is frozen for the whole step. At 1 ms every run of the loop gets a fresh one.
 * **Exponential profiles or** [**LQR**](../understanding/lqr-controllers.md) **on any motor controller, velocity trapezoidal profiles and other loops a Thrifty Nova can't run, and every loop on an A301.** The loop runs on the SystemCore, every closed loop control period. Those loops gain nothing from a faster simulation period apart from smoother physics.
 
@@ -41,7 +41,7 @@ This only changes simulation. Nothing on this page has any effect on the real ro
 {% step %}
 #### Set the simulation period to 1 ms
 
-Add [`withSimulationPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) to the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) of every motor the `Notifier` will step. For a swerve drive that is the drive motor and the azimuth motor of every module.
+Add [`withSimulationPeriod`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides) to the [`SmartMotorControllerConfig`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md) of every motor the `Notifier` will step. For a swerve drive that is the drive motor and the azimuth motor of every module.
 
 {% tabs %}
 {% tab title="Java" %}
@@ -62,16 +62,16 @@ import static org.wpilib.units.Units.Milliseconds;
 The simulated supply current filter and the shared [battery simulation](../understanding/battery-simulation.md) follow the simulation period on their own, so there is nothing else to set for them.
 
 {% hint style="warning" %}
-**The simulation period must match how often [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) is called.** Each call moves the simulated mechanism forward by exactly one simulation period, however much time has really passed. With a 20 ms period called every 1 ms, the mechanism moves 20 times faster than real time. With a 1 ms period called every 20 ms, it moves 20 times slower.
+**The simulation period must match how often [`simIterate()`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#simulation) is called.** Each call moves the simulated mechanism forward by exactly one simulation period, however much time has really passed. With a 20 ms period called every 1 ms, the mechanism moves 20 times faster than real time. With a 1 ms period called every 20 ms, it moves 20 times slower.
 {% endhint %}
 {% endstep %}
 
 {% step %}
 #### Step the simulation from a `Notifier`
 
-Create a `Notifier` that calls [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) every millisecond, and only start it in simulation. Then take [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) out of `simulationPeriodic()`. If both call it, the mechanism is stepped twice and moves faster than real time.
+Create a `Notifier` that calls [`simIterate()`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#simulation) every millisecond, and only start it in simulation. Then take [`simIterate()`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#simulation) out of `simulationPeriodic()`. If both call it, the mechanism is stepped twice and moves faster than real time.
 
-Keep [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) where it is. Publishing telemetry every millisecond only costs time.
+Keep [`updateTelemetry()`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry) where it is. Publishing telemetry every millisecond only costs time.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -136,7 +136,7 @@ private void startSimulation(String name, Runnable simulationPeriodic, Time peri
 ```
 {% endcode %}
 
-`arm` is the `ArmMechanism` field in the tutorial's `Robot`, and `ArmMechanism.simulationPeriodic()` stays as it is, calling [`arm.simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#visualization-and-simulation). Mechanisms left on the default 20 ms period keep calling the two-argument `startSimulation(...)`.
+`arm` is the `ArmMechanism` field in the tutorial's `Robot`, and `ArmMechanism.simulationPeriodic()` stays as it is, calling [`arm.simIterate()`](../../api-reference/java-reference/mechanisms/arm.md#visualization-and-simulation). Mechanisms left on the default 20 ms period keep calling the two-argument `startSimulation(...)`.
 {% endtab %}
 
 {% tab title="C++" %}
@@ -178,7 +178,7 @@ void ArmSubsystem::Periodic() {
 {% endtab %}
 {% endtabs %}
 
-The same pattern works for every mechanism class, and for a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) used without one: call its [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) from the `Notifier`. A mechanism class also updates its Mechanism2d drawing on every step, and an [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) or [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) enforces its simulated hard limits there too, so those keep up with the physics. For a swerve drive, call the drive's [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) from the `Notifier`.
+The same pattern works for every mechanism class, and for a [`SmartMotorController`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md) used without one: call its [`simIterate()`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#simulation) from the `Notifier`. A mechanism class also updates its Mechanism2d drawing on every step, and an [`Arm`](../../api-reference/java-reference/mechanisms/arm.md) or [`Pivot`](../../api-reference/java-reference/mechanisms/pivot.md) enforces its simulated hard limits there too, so those keep up with the physics. For a swerve drive, call the drive's [`simIterate()`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#simulation) from the `Notifier`.
 {% endstep %}
 
 {% step %}
@@ -188,15 +188,15 @@ Gains that were tuned against 20 ms physics may now behave differently, usually 
 
 Nothing else needs to change:
 
-* **Leave [`withClosedLoopControlPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) alone.** It sets how often a loop on the SystemCore runs, not the physics. An LQR controller must keep the default 20 ms.
-* **Leave the real-robot config alone.** [`withSimulationPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) is ignored on the robot.
+* **Leave [`withClosedLoopControlPeriod`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) alone.** It sets how often a loop on the SystemCore runs, not the physics. An LQR controller must keep the default 20 ms.
+* **Leave the real-robot config alone.** [`withSimulationPeriod`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides) is ignored on the robot.
 {% endstep %}
 {% endstepper %}
 
 ## Things to know
 
-* **The `Notifier` runs on its own thread**, at the same time as your periodic methods and commands. YAMS runs its own SystemCore closed loops the same way. Call [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) for a mechanism from one place only.
-* **It costs CPU.** Every mechanism now runs its physics 1000 times a second. If your computer cannot keep up, the `Notifier` runs late, and since each call still adds exactly 1 ms, the simulation runs slower than real time. With many mechanisms, one `Notifier` that calls every [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) is lighter than one per mechanism. A period of 2 ms or 5 ms is a good compromise: it is still 10 or 4 times finer than the default.
+* **The `Notifier` runs on its own thread**, at the same time as your periodic methods and commands. YAMS runs its own SystemCore closed loops the same way. Call [`simIterate()`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#simulation) for a mechanism from one place only.
+* **It costs CPU.** Every mechanism now runs its physics 1000 times a second. If your computer cannot keep up, the `Notifier` runs late, and since each call still adds exactly 1 ms, the simulation runs slower than real time. With many mechanisms, one `Notifier` that calls every [`simIterate()`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#simulation) is lighter than one per mechanism. A period of 2 ms or 5 ms is a good compromise: it is still 10 or 4 times finer than the default.
 * **Keep unit tests on the default period.** Stepping every millisecond makes tests much slower, especially on CI.
 
 ## Check it
@@ -209,4 +209,4 @@ Start the simulation and hold the arm at a setpoint. With stiff gains that oscil
 
 ## Code Reference
 
-* [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)
+* [`SmartMotorControllerConfig`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md)

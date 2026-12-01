@@ -381,9 +381,9 @@ When running in simulation, the mechanism constructors throw their own configura
 * **It does not build.** Check the vendordep, the `#include` for your motor controller's wrapper (`YAMS.hpp` does not include it), and that the hardware object and the config are members that outlive the wrapper.
 * **It throws when the code starts in simulation.** The exception names the missing value, as the warning above lists.
 * **The mechanism never moves in simulation.** Check that `SimulationPeriodic()` calls `SimIterate()`, and that `WithSubsystem(this)` is set.
-* **It sags or overshoots.** Expected with the placeholder gains. Tune them as in [Tune it](https://yams.yassrobotics.com/documentation/tutorials/arm/tune).
+* **It sags or overshoots.** Expected with the placeholder gains. Tune them as in [Tune it](../../documentation/tutorials/arm/tune.md).
 
-[Troubleshooting](https://yams.yassrobotics.com/documentation/tutorials/troubleshooting) covers more.
+[Troubleshooting](../../documentation/tutorials/troubleshooting.md) covers more.
 
 ***
 
