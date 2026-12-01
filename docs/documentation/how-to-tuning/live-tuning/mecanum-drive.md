@@ -4,11 +4,11 @@ icon: car-side
 
 # Tune a mecanum drive
 
-**Goal:** tune the wheel motors on the real robot, lifted on blocks, and then its drive to pose, with the [`MecanumDrive`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive) tuning command.
+**Goal:** tune the wheel motors on the real robot, lifted on blocks, and then its drive to pose, with the [`MecanumDrive`](../../../api-reference/java-reference/mecanum/mecanum-drive.md) tuning command.
 
 [Live tuning](./) explains how live tuning works for any mechanism, and [Mecanum Drive](../../understanding/mecanum-drive.md) explains the drive.
 
-[`MecanumDrive`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive) has its own tuning command and its own keys. It can tune two things, one at a time:
+[`MecanumDrive`](../../../api-reference/java-reference/mecanum/mecanum-drive.md) has its own tuning command and its own keys. It can tune two things, one at a time:
 
 | Mode          | Turn it on with        | What it does                                                                       |
 | ------------- | ---------------------- | ---------------------------------------------------------------------------------- |
@@ -21,12 +21,12 @@ icon: car-side
 | The tuning command      | `NT:/Tuning/<name>/Live Tuning` |
 | The robot pose to watch | `NT:/Mechanisms/<name>/pose`    |
 
-`<name>` is the name given to [`MecanumDriveConfig.withTelemetry(name, ...)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#telemetry). The keys are published at `TelemetryVerbosity.HIGH`.
+`<name>` is the name given to [`MecanumDriveConfig.withTelemetry(name, ...)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#telemetry). The keys are published at `TelemetryVerbosity.HIGH`.
 
 Only one mode drives the robot at a time. Drive to pose outranks wheel tuning: turning it on turns wheel tuning back off, in NetworkTables too, so the dashboard shows what is actually running.
 
 {% hint style="warning" %}
-The tuning command is only published when both a translation and a rotation controller are set with [`withTranslationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#drive-to-pose) and [`withRotationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#drive-to-pose). Nothing you type is applied unless the command is running.
+The tuning command is only published when both a translation and a rotation controller are set with [`withTranslationController(...)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#drive-to-pose) and [`withRotationController(...)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#drive-to-pose). Nothing you type is applied unless the command is running.
 {% endhint %}
 
 ## Start the tuning command
@@ -66,7 +66,7 @@ The gains start at the front left motor's configured values. [Gains from simulat
 | One motor                | `measurement/velocity` and `closedloop/setpoint/velocity` under `NT:/Mechanisms/<name>/motors/<motor>/` |
 | All four wheels at once  | `NT:/Mechanisms/<name>/wheels/desired` and `wheels/current`                                   |
 
-`<motor>` is the name given to the motor's [`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#telemetry).
+`<motor>` is the name given to the motor's [`withTelemetry(...)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#telemetry).
 
 {% hint style="warning" %}
 Always start on the real robot with it lifted on blocks, and every wheel clear of the blocks and of the ground.
@@ -134,7 +134,7 @@ Take the robot off the blocks and set `wheels/drive/inplace` to `true`. Each whe
 {% step %}
 ### Save the gains and turn the mode off
 
-Copy the gains into each wheel motor's [`withClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), then set `wheels/drive/enabled` to `false`. Values typed on the dashboard are lost when the robot code restarts. The wheels are commanded to 0 m/s once it is off.
+Copy the gains into each wheel motor's [`withClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control), then set `wheels/drive/enabled` to `false`. Values typed on the dashboard are lost when the robot code restarts. The wheels are commanded to 0 m/s once it is off.
 
 **Check it:** after restarting the code, the gains under `NT:/Tuning/<name>/wheels/drive/` show your values.
 {% endstep %}
@@ -191,7 +191,7 @@ A voltage has no speed limit. On a real robot, do this on blocks with every whee
 | `autoalign/translation/p`, `i`, `d`            | PID on meters  | Translation gains.              |
 | `autoalign/rotation/p`, `i`, `d`               | PID on radians | Rotation gains.                 |
 
-The gains start at the values given to [`withTranslationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#drive-to-pose) and [`withRotationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#drive-to-pose), not `0`.
+The gains start at the values given to [`withTranslationController(...)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#drive-to-pose) and [`withRotationController(...)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#drive-to-pose), not `0`.
 
 {% stepper %}
 {% step %}
@@ -231,7 +231,7 @@ Change a gain and watch `NT:/Mechanisms/<name>/pose` on a 2D field. Raise `p` un
 {% step %}
 ### Copy the gains and turn it off
 
-Copy the gains you like into [`withTranslationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#drive-to-pose) and [`withRotationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#drive-to-pose). Set `autoalign/enabled` back to `false` before handing control back to the driver.
+Copy the gains you like into [`withTranslationController(...)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#drive-to-pose) and [`withRotationController(...)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#drive-to-pose). Set `autoalign/enabled` back to `false` before handing control back to the driver.
 
 **Check it:** after restarting the code, the `autoalign/translation/` and `autoalign/rotation/` gains show your values.
 {% endstep %}
@@ -241,4 +241,4 @@ Copy the gains you like into [`withTranslationController(...)`](https://yams.yas
 
 * **One mode at a time.** If both `enabled` keys are `true`, drive to pose wins and `wheels/drive/enabled` is set back to `false`.
 * **Every wheel shares the values.** The `wheels/drive/*` keys apply to all four motors at once. There are no per-wheel keys.
-* **Practice in simulation.** The simulated drive tracks its own heading, so you can go through these steps before writing any gyro code. Gains found in simulation can't be relied on for the real wheels: tune again on the lifted robot. On a real robot, [`MecanumDrive`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive) throws an `IllegalStateException` if [`withGyro(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#gyro) was never called, unless three odometry pods measure the heading.
+* **Practice in simulation.** The simulated drive tracks its own heading, so you can go through these steps before writing any gyro code. Gains found in simulation can't be relied on for the real wheels: tune again on the lifted robot. On a real robot, [`MecanumDrive`](../../../api-reference/java-reference/mecanum/mecanum-drive.md) throws an `IllegalStateException` if [`withGyro(...)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro) was never called, unless three odometry pods measure the heading.

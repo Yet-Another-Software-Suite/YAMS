@@ -6,21 +6,21 @@ icon: plug-circle-plus
 
 Live tuning lets you change gains, motion profiles and limits from a dashboard while the robot is enabled, and see the result straight away. It works over NetworkTables with AdvantageScope or Elastic.
 
-This page shows how to turn it on, start it, change values and drive a motor at a voltage. [Tune a swerve drive](swerve-drive.md) covers the [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) tuning command, and [Tune a mecanum drive](mecanum-drive.md) the [`MecanumDrive`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive) one. For every key, its units and what to watch, see [Live tuning keys and units](../../reference/keys-and-units.md).
+This page shows how to turn it on, start it, change values and drive a motor at a voltage. [Tune a swerve drive](swerve-drive.md) covers the [`SwerveDrive`](../../../api-reference/java-reference/swerve/swerve-drive.md) tuning command, and [Tune a mecanum drive](mecanum-drive.md) the [`MecanumDrive`](../../../api-reference/java-reference/mecanum/mecanum-drive.md) one. For every key, its units and what to watch, see [Live tuning keys and units](../../reference/keys-and-units.md).
 
 <figure><img src="../../.gitbook/assets/live-tuning-loop.png" alt="A loop: the dashboard sends tunable values under NT:/Tuning to the Live Tuning command, which applies them to the SmartMotorController every loop, and telemetry under NT:/Mechanisms flows back to the dashboard"><figcaption><p>Change a number, watch the graph, change it again.</p></figcaption></figure>
 
 ## Turn it on
 
-**If you followed a tutorial, live tuning is already on.** It comes from this one line on the motor's [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config):
+**If you followed a tutorial, live tuning is already on.** It comes from this one line on the motor's [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md):
 
 ```java
 .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH) // yams.core.telemetry.enums.TelemetryVerbosity
 ```
 
-`TelemetryVerbosity.HIGH` publishes the tunable values and registers the `Live Tuning` command. That is all most robots need. Live tuning also needs `.withControlMode(ControlMode.CLOSED_LOOP)` on the same config, and a subsystem (Commands v2) or mechanism (Commands v3) on it, from `new SmartMotorControllerConfig(this)`, [`withSubsystem(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) or [`withMechanism(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): the command is registered with it.
+`TelemetryVerbosity.HIGH` publishes the tunable values and registers the `Live Tuning` command. That is all most robots need. Live tuning also needs `.withControlMode(ControlMode.CLOSED_LOOP)` on the same config, and a subsystem (Commands v2) or mechanism (Commands v3) on it, from `new SmartMotorControllerConfig(this)`, [`withSubsystem(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) or [`withMechanism(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry): the command is registered with it.
 
-Only what the config has is published. The motion profile keys, `closedloop/motionprofile/...`, only exist when the config has a profile, such as [`withTrapezoidalProfile(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) or [`withExponentialProfile(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), and `closedloop/feedforward/kG` only with a feedforward.
+Only what the config has is published. The motion profile keys, `closedloop/motionprofile/...`, only exist when the config has a profile, such as [`withTrapezoidalProfile(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) or [`withExponentialProfile(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control), and `closedloop/feedforward/kG` only with a feedforward.
 
 A fragment of a flywheel motor config, with the line in place:
 
@@ -39,10 +39,10 @@ A fragment of a flywheel motor config, with the line in place:
 
 | How the motor's telemetry is set up                                                                               | Live Tuning command                                       |
 | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| [`withTelemetry(name, TelemetryVerbosity.HIGH)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry)                                                                    | Registered for you                                        |
-| [`withTelemetry(name, telemetryConfig)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) with a [`SmartMotorControllerTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config)                               | Registered for you                                        |
-| A mechanism, such as an [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) or [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel), with [`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) on its own config too | Registered for you, for the mechanism's motor controllers |
-| You call [`setupTelemetry(NetworkTable, NetworkTable)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) yourself (Java)                                             | Call [`setupLiveTuning()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) afterwards, see below            |
+| [`withTelemetry(name, TelemetryVerbosity.HIGH)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry)                                                                    | Registered for you                                        |
+| [`withTelemetry(name, telemetryConfig)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) with a [`SmartMotorControllerTelemetryConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config.md)                               | Registered for you                                        |
+| A mechanism, such as an [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md), [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md), [`Pivot`](../../../api-reference/java-reference/mechanisms/pivot.md) or [`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md), with [`withTelemetry(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) on its own config too | Registered for you, for the mechanism's motor controllers |
+| You call [`setupTelemetry(NetworkTable, NetworkTable)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry) yourself (Java)                                             | Call [`setupLiveTuning()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) afterwards, see below            |
 | C++ with `TelemetryVerbosity::HIGH` and a subsystem on the config                                                 | Registered for you when `SetupTelemetry()` runs           |
 
 YAMS registers **one** `Live Tuning` command per subsystem (Commands v2) or mechanism (Commands v3). Every motor controller in that subsystem or mechanism joins the same command.
@@ -51,7 +51,7 @@ YAMS registers **one** `Live Tuning` command per subsystem (Commands v2) or mech
 
 <summary>Setting up live tuning explicitly</summary>
 
-If you set up telemetry yourself, the `Live Tuning` command is not registered for you. Call [`setupLiveTuning()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) on the config after the telemetry is set up:
+If you set up telemetry yourself, the `Live Tuning` command is not registered for you. Call [`setupLiveTuning()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) on the config after the telemetry is set up:
 
 ```java
 SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
@@ -62,9 +62,9 @@ motor.setupTelemetry(telemetryTable, tuningTable);
 motorConfig.setupLiveTuning();
 ```
 
-[`setupLiveTuning()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) does nothing when:
+[`setupLiveTuning()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) does nothing when:
 
-* the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) has not set up its telemetry yet (that is what attaches the controller to the config), or
+* the [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md) has not set up its telemetry yet (that is what attaches the controller to the config), or
 * the config has no subsystem (Commands v2) or mechanism (Commands v3).
 
 Registering two different subsystem or mechanism instances with the same name throws an `IllegalStateException`. Give each one a unique name, for example `LeftTurret` and `RightTurret`.
@@ -87,19 +87,19 @@ Using CTRE TalonFX or TalonFXS motors? Phoenix Tuner X can connect to your simul
 Like all tuning, live tuning can be **dangerous**. It's best to practice in simulation before the real robot.
 {% endhint %}
 
-The steps below are a first run with the arm from the [Arm tutorial](../../tutorials/arm/): `ArmSubsystem` in Commands v2 and C++, `ArmMechanism` in Commands v3. Its mechanism is named [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) and its motor `ArmMotor`, so:
+The steps below are a first run with the arm from the [Arm tutorial](../../tutorials/arm/): `ArmSubsystem` in Commands v2 and C++, `ArmMechanism` in Commands v3. Its mechanism is named [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md) and its motor `ArmMotor`, so:
 
-* The `Live Tuning` command is at `NT:/Tuning/ArmSubsystem/Live Tuning` (Commands v2 and C++, the subsystem's name) or `NT:/Tuning/ArmMechanism/Live Tuning` (Commands v3, the `Mechanism`'s [`getName()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry)).
+* The `Live Tuning` command is at `NT:/Tuning/ArmSubsystem/Live Tuning` (Commands v2 and C++, the subsystem's name) or `NT:/Tuning/ArmMechanism/Live Tuning` (Commands v3, the `Mechanism`'s [`getName()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry)).
 * The values you type are under `NT:/Tuning/Arm/ArmMotor/`.
 * The values you watch are under `NT:/Mechanisms/Arm/ArmMotor/`.
 
-For your own robot, swap in your subsystem's class name and the names you gave [`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry). [NetworkTables keys](../../reference/keys-and-units.md#networktables-keys) explains each part.
+For your own robot, swap in your subsystem's class name and the names you gave [`withTelemetry(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry). [NetworkTables keys](../../reference/keys-and-units.md#networktables-keys) explains each part.
 
 {% stepper %}
 {% step %}
 ### Run the code in simulation
 
-Run the robot code in simulation and go through these steps there first. In simulation you are tuning the [`withSimClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) and [`withSimFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) gains: the simulation uses those when they are set, so the values the dashboard starts at, and the ones you find, belong in the `withSim...` lines.
+Run the robot code in simulation and go through these steps there first. In simulation you are tuning the [`withSimClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides) and [`withSimFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides) gains: the simulation uses those when they are set, so the values the dashboard starts at, and the ones you find, belong in the `withSim...` lines.
 
 **Check it:** the arm shows on the simulation's `Mechanism2d` and `NT:/Mechanisms/Arm/ArmMotor/mechanism/position` updates.
 {% endstep %}
@@ -137,7 +137,7 @@ Pressing the right stick starts it, and pressing it again stops it.
 {% endtab %}
 
 {% tab title="Commands v3" %}
-Commands v3 commands are not dashboard widgets themselves, so YAMS publishes the command through `yams.commands3.telemetry.CommandTunable`. It shows up with a single `running` boolean at `NT:/Tuning/ArmMechanism/Live Tuning/running`, named after the Commands v3 `Mechanism`'s [`getName()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry), which is its class name unless you change it. In AdvantageScope, turn on tuning mode first.
+Commands v3 commands are not dashboard widgets themselves, so YAMS publishes the command through `yams.commands3.telemetry.CommandTunable`. It shows up with a single `running` boolean at `NT:/Tuning/ArmMechanism/Live Tuning/running`, named after the Commands v3 `Mechanism`'s [`getName()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry), which is its class name unless you change it. In AdvantageScope, turn on tuning mode first.
 
 * Set `running` to `true` to schedule the command on the default `Scheduler`.
 * Set `running` to `false` to cancel it.
@@ -200,7 +200,7 @@ Try it: type `10` into `NT:/Tuning/Arm/ArmMotor/closedloop/setpoint/position`.
 {% step %}
 ### Tune, then copy the values into your code
 
-Follow the [Tuning order](./#tuning-order) for your mechanism. Values typed on the dashboard are lost when the robot code restarts, so the last step is always to copy them into your config: in simulation into the `withSim...` lines, on the robot into [`withClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control).
+Follow the [Tuning order](./#tuning-order) for your mechanism. Values typed on the dashboard are lost when the robot code restarts, so the last step is always to copy them into your config: in simulation into the `withSim...` lines, on the robot into [`withClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control).
 
 **Check it:** after restarting the robot code, the values under `NT:/Tuning` start at the ones you found.
 {% endstep %}
@@ -234,7 +234,7 @@ Use the same order on the robot, and start again from the tutorial's placeholder
 * **kS is real.** The simulation has almost no friction, so kS there is near 0. On the robot, find the voltage that just starts the mechanism moving with [Drive a motor at a voltage](./#drive-a-motor-at-a-voltage).
 * **Friction and binding make kG and kS harder to read.** Holding an arm or elevator with kP and reading the voltage lands anywhere between the voltage that moves it up and the one that lets it move down. Find both with a voltage: `kG = (up + down) / 2` and `kS = (up - down) / 2`.
 * **Springs change kG.** A constant force spring on an elevator does part of the motor's job: see [Elevators with a constant force spring](./#elevators-with-a-constant-force-spring).
-* **The robot gains go in different lines.** Copy what you find on the robot into [`withClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), not the `withSim...` lines.
+* **The robot gains go in different lines.** Copy what you find on the robot into [`withClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control), not the `withSim...` lines.
 
 {% hint style="info" %}
 **With an LQR**, tune the feedforward the same way, then the `closedloop/lqr/` fields where the steps say kP and kD. See [Tune it live](../how-do-i-use-lqr/#tune-it-live).
@@ -298,7 +298,7 @@ A voltage has no speed limit and no motion profile. Start low, keep the mechanis
 {% endhint %}
 
 {% hint style="info" %}
-Live tuning needs `ControlMode.CLOSED_LOOP`. The voltage keys are published at `TelemetryVerbosity.HIGH`, or with [`withCustom(DoubleTelemetryField.TunableVoltage, true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config#builder-methods-custom-escape-hatch) and [`withCustom(BooleanTelemetryField.TunableVoltageEnabled, true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config#builder-methods-custom-escape-hatch) on a [`SmartMotorControllerTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config).
+Live tuning needs `ControlMode.CLOSED_LOOP`. The voltage keys are published at `TelemetryVerbosity.HIGH`, or with [`withCustom(DoubleTelemetryField.TunableVoltage, true)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config.md#builder-methods-custom-escape-hatch) and [`withCustom(BooleanTelemetryField.TunableVoltageEnabled, true)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config.md#builder-methods-custom-escape-hatch) on a [`SmartMotorControllerTelemetryConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config.md).
 {% endhint %}
 
 ## Elevators with a constant force spring
@@ -361,7 +361,7 @@ Follow the [Elevator tutorial's Tune it step](../../tutorials/elevator/tune.md),
 | A drift when the load changes | A spring sized for the empty carriage is too weak with a game piece, and the other way round. Tune for the load you hold longest. |
 
 {% hint style="warning" %}
-The simulation does not know about the spring: it models the full carriage weight from [`ElevatorConfig.withCarriageWeight(...)`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#builder-methods). Keep a separate kG for simulation with [`withSimFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides), so a sprung robot's small kG does not make the simulated elevator sag.
+The simulation does not know about the spring: it models the full carriage weight from [`ElevatorConfig.withCarriageWeight(...)`](../../../api-reference/java-reference/config/elevator-config.md#builder-methods). Keep a separate kG for simulation with [`withSimFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides), so a sprung robot's small kG does not make the simulated elevator sag.
 {% endhint %}
 
 ## Troubleshooting
@@ -378,6 +378,6 @@ For problems outside live tuning, such as a mechanism that does not move at all 
 | There is no `NT:/Tuning/.../Live Tuning`                     | The motor is not at `TelemetryVerbosity.HIGH`, you set up telemetry yourself, or the config has no subsystem (Commands v2) or mechanism (Commands v3) | See [Turn it on](./#turn-it-on).                                                                                |
 | Live tuning throws "Live tuning does not work in OPEN\_LOOP" | The config is open loop                                                                                                                               | Add `.withControlMode(ControlMode.CLOSED_LOOP)`.                                                                |
 | The gains reset when the code restarts                       | Dashboard values are not saved                                                                                                                        | Copy them into your config, the last step of each tutorial's Tune it step: see [Tuning order](./#tuning-order). |
-| The gains you found in simulation do nothing on the robot    | Simulation uses the `withSim...` gains                                                                                                                | Copy them into [`withClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) too, then tune again on the robot.    |
+| The gains you found in simulation do nothing on the robot    | Simulation uses the `withSim...` gains                                                                                                                | Copy them into [`withClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) too, then tune again on the robot.    |
 
 When the gains are right but the mechanism still cannot reach its setpoint, see [When tuning does not help](../../tutorials/troubleshooting.md#when-tuning-does-not-help).
