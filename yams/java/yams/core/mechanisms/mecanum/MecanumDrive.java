@@ -65,6 +65,14 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  *
  * <p>Each wheel is one {@link SmartMotorController}, with any other motors in its gearbox as
  * followers. Wheels are always in FL, FR, BL, BR order.
+ *
+ * <p>{@link #simIterate()}, {@link #updateTelemetry()}, {@link #addVisionMeasurement(Pose2d, double)},
+ * {@link #setVisionMeasurementStdDevs(Matrix)} and {@link #resetOdometry(Pose2d)}, which change the pose
+ * estimator and the simulation, hold the drive's lock. So
+ * {@link #simIterate()} can run from its own thread, such as a {@link org.wpilib.system.Notifier} stepping the
+ * simulation every millisecond, while the robot loop updates telemetry and a vision thread adds measurements.
+ * Getters read the latest value without the lock. The gyro supplier and the odometry pods' encoders are read
+ * while the lock is held: see {@link MecanumDriveConfig#withGyro(java.util.function.Supplier)}.
  */
 public class MecanumDrive {
   /** Default deadband of {@link #driveCartesian}, as WPILib's {@code RobotDriveBase}. */
@@ -641,7 +649,7 @@ public class MecanumDrive {
    * @param pose The pose to set the odometry to. Field relative, blue-origin where 0deg is facing
    *             towards RED alliance.
    */
-  public void resetOdometry(Pose2d pose) {
+  public synchronized void resetOdometry(Pose2d pose) {
     m_poseEstimator.resetPosition(odometryHeading(), odometryWheelPositions(), pose);
     m_desiredChassisSpeeds = new ChassisVelocities();
     m_desiredWheelVelocities = new MecanumDriveWheelVelocities();
@@ -779,7 +787,7 @@ public class MecanumDrive {
    * @param visionMeasurementStdDevs Standard deviations of the measurement, [x, y, theta] in meters
    *                                 and radians. Increase these to trust it less.
    */
-  public void addVisionMeasurement(Pose2d robotPose, double timestamp, Matrix<N3, N1> visionMeasurementStdDevs) {
+  public synchronized void addVisionMeasurement(Pose2d robotPose, double timestamp, Matrix<N3, N1> visionMeasurementStdDevs) {
     m_poseEstimator.addVisionMeasurement(robotPose, timestamp, visionMeasurementStdDevs);
   }
 
@@ -789,7 +797,7 @@ public class MecanumDrive {
    * @param visionMeasurementStdDevs Standard deviations of the vision measurements, [x, y, theta] in
    *                                 meters and radians. Increase these to trust vision less.
    */
-  public void setVisionMeasurementStdDevs(Matrix<N3, N1> visionMeasurementStdDevs) {
+  public synchronized void setVisionMeasurementStdDevs(Matrix<N3, N1> visionMeasurementStdDevs) {
     m_poseEstimator.setVisionMeasurementStdDevs(visionMeasurementStdDevs);
   }
 
@@ -800,7 +808,7 @@ public class MecanumDrive {
    * @param timestamp Timestamp the measurement was taken as time since startup, from
    *                  {@link Timer#getTimestamp()} or similar sources.
    */
-  public void addVisionMeasurement(Pose2d robotPose, double timestamp) {
+  public synchronized void addVisionMeasurement(Pose2d robotPose, double timestamp) {
     m_poseEstimator.addVisionMeasurement(robotPose, timestamp);
   }
 
@@ -886,7 +894,7 @@ public class MecanumDrive {
   }
 
   /** Update the telemetry and {@link MecanumDrivePoseEstimator} of the drive. */
-  public void updateTelemetry() {
+  public synchronized void updateTelemetry() {
     updatePoseEstimator();
 
     m_mecanumTelemetry.publish(this);
@@ -900,7 +908,7 @@ public class MecanumDrive {
   }
 
   /** Simulate the drive, updating the gyroscope based off of the wheel velocities. */
-  public void simIterate() {
+  public synchronized void simIterate() {
     if (!m_simTimer.isRunning()) {
       m_simTimer.start();
     }

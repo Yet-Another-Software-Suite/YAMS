@@ -141,6 +141,14 @@ A closed loop controller run on the SystemCore, such as a Nova's or an A301's, w
 
 Call `updateTelemetry()` every loop, from `periodic()`, and `simIterate()` from `simulationPeriodic()`. `updateTelemetry()` also updates the pose estimator.
 
+`simIterate()`, `updateTelemetry()`, `addVisionMeasurement(...)`, `setVisionMeasurementStdDevs(...)` and `resetOdometry(...)`, which change the pose estimator and the simulation, hold the drive's lock. So `simIterate()` can run from its own thread, such as a `Notifier` stepping the simulation every millisecond, while the robot loop updates telemetry and a vision thread adds measurements. Getters read the latest value without the lock. The gyro supplier and the odometry pods' encoders are read while the lock is held, so they must never wait on another thread: see [Gyro](mecanum-drive-config.md#gyro).
+
+```java
+// Every motor's config: new SmartMotorControllerConfig(...).withSimulationPeriod(Milliseconds.of(1))
+Notifier simulation = new Notifier(drive::simIterate);
+simulation.startPeriodic(0.001);
+```
+
 The drive publishes under `Mechanisms/<name>` with `.type` `MecanumDrive`: `pose`, `rotation`, `gyro`, `chassis/desired`, `chassis/current`, `chassis/field`, `wheels/desired`, `wheels/current`, `wheels/positions` and `maxWheelVelocity`, chosen by `MecanumDriveTelemetryConfig` or the telemetry verbosity. Each wheel motor publishes its own telemetry under `Mechanisms/<name>/motors/<motor>`, by the motor's telemetry name. The `Field2d` at `Mechanisms/<name>/field` shows the robot; `getField2d()` returns it.
 
 With both drive to pose controllers configured, a `Live Tuning` command is published under `Tuning/<name>`. It tunes the drive to pose gains and drives to a target pose (`autoalign/...`), and tunes every wheel's drive gains, drives every wheel at a velocity (`wheels/drive/velocity`) or voltage (`wheels/drive/voltage/...`), and can spin the robot in place (`wheels/drive/inplace`). Auto-align turns wheel drive tuning off.

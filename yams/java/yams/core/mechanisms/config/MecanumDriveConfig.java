@@ -424,6 +424,12 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
   /**
    * Same as {@link #withRotation(Supplier)}: set the gyro, as the robot's attitude.
    *
+   * <p><b>The drive calls this supplier while holding its lock.</b> Keep it fast, and never let it wait on
+   * another thread: if it waits for a lock, or a result, from a thread that is itself waiting to use the
+   * {@link yams.core.mechanisms.mecanum.MecanumDrive}, such as a vision thread calling
+   * {@code addVisionMeasurement(...)}, the two lock up. Read the gyro's latest value instead, as
+   * {@code pigeon::getRotation3d} does. The same goes for the odometry pods' encoders.
+   *
    * @param gyro {@link Supplier} for the robot's attitude, such as {@code pigeon::getRotation3d} or
    *             {@code imu::getRotation3d}.
    * @return {@link MecanumDriveConfig} for chaining.

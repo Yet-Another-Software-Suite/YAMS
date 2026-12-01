@@ -52,6 +52,10 @@ Each wheel is one [`SmartMotorController`](https://javadocs.yassrobotics.com/yam
 | `withGyroHeadingAxis(GyroAxis axis)`                      | Which gyro axis points up through the robot, for a gyro mounted on its side.                                         |
 | `withGyroInverted(boolean inverted)`                      | Invert the heading.                                                                                                 |
 
+{% hint style="warning" %}
+The [`MecanumDrive`](mecanum-drive.md) calls the gyro supplier, and reads the odometry pods' encoders, while holding its lock. Keep them fast, and never let them wait on another thread. If one waits for a lock, or a result, from a thread that is itself waiting to use the drive, such as a vision thread calling `addVisionMeasurement(...)`, the two lock up. Read the gyro's latest value instead, as `pigeon::getRotation3d` does.
+{% endhint %}
+
 ## Odometry pods
 
 | Method                                    | Description                                                                                                                                                       |
