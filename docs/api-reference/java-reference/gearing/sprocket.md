@@ -3,7 +3,7 @@
 **Package:** `yams.core.gearing`\
 **Javadoc:** [`Sprocket`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/Sprocket.html)
 
-`Sprocket` models a chain or belt drive stage. The API is identical to `GearBox`. The distinction is semantic, reflecting the physical mechanism (toothed sprockets and chain vs. meshed gears).
+[`Sprocket`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/Sprocket.html) models a chain or belt drive stage. The API is identical to [`GearBox`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html). The distinction is semantic, reflecting the physical mechanism (toothed sprockets and chain vs. meshed gears).
 
 ***
 
@@ -20,7 +20,7 @@ Sprocket(String[] reductionStage)   // "IN:OUT" format
 
 | Method                                         | Description                                           |
 | ---------------------------------------------- | ----------------------------------------------------- |
-| `static Sprocket fromStages(String... stages)` | Creates from `"IN:OUT"` sprocket tooth count strings. |
+| [`static Sprocket fromStages(String... stages)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/Sprocket.html#fromStages%28java.lang.String...%29) | Creates from `"IN:OUT"` sprocket tooth count strings. |
 
 ***
 
@@ -28,10 +28,10 @@ Sprocket(String[] reductionStage)   // "IN:OUT" format
 
 | Method                               | Returns    | Description                                                            |
 | ------------------------------------ | ---------- | ---------------------------------------------------------------------- |
-| `getInputToOutputConversionFactor()` | `double`   | Mechanism rotations per motor rotation (`OUT/IN`).                     |
-| `getOutputToInputConversionFactor()` | `double`   | Motor rotations per mechanism rotation (`IN/OUT`).                     |
-| `times(double x)`                    | `Sprocket` | Multiplies reduction by `x`. Returns the same `Sprocket` for chaining. |
-| `div(double x)`                      | `Sprocket` | Divides reduction by `x`. Returns the same `Sprocket` for chaining.    |
+| [`getInputToOutputConversionFactor()`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/Sprocket.html#getInputToOutputConversionFactor%28%29) | `double`   | Mechanism rotations per motor rotation (`OUT/IN`).                     |
+| [`getOutputToInputConversionFactor()`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/Sprocket.html#getOutputToInputConversionFactor%28%29) | `double`   | Motor rotations per mechanism rotation (`IN/OUT`).                     |
+| [`times(double x)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/Sprocket.html#times%28double%29)                    | [`Sprocket`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/Sprocket.html) | Multiplies reduction by `x`. Returns the same [`Sprocket`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/Sprocket.html) for chaining. |
+| [`div(double x)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/Sprocket.html#div%28double%29)                      | [`Sprocket`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/Sprocket.html) | Divides reduction by `x`. Returns the same [`Sprocket`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/Sprocket.html) for chaining.    |
 
 ***
 

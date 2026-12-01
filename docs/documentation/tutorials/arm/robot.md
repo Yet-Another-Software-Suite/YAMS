@@ -34,7 +34,7 @@ Before each time the robot code starts, rest the arm at that angle. Here that is
 If the arm starts somewhere else, every angle, setpoint and soft limit is off by the difference. An arm started 30 degrees too high thinks a hard stop is 30 degrees further away than it is.
 {% endhint %}
 
-Change `withStartingPosition` to wherever your arm really rests, such as on a hard stop.
+Change [`withStartingPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) to wherever your arm really rests, such as on a hard stop.
 {% endstep %}
 
 {% step %}
@@ -81,7 +81,7 @@ Do not skip this check. If the direction is wrong, the closed loop pushes the ar
 {% step %}
 ### Tune it on the robot
 
-Tune the real arm the same way you tuned the simulation in [step 5](tune.md). On the robot the dashboard changes `withClosedLoopController` and `withFeedforward`, not the `Sim` versions.
+Tune the real arm the same way you tuned the simulation in [step 5](tune.md). On the robot the dashboard changes [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), not the `Sim` versions.
 
 The real arm usually needs a larger `kG` than the simulation, because of the arm's real weight, and some `kS` to get past friction. To find `kS`, raise `closedloop/feedforward/kS` until the arm just starts to creep, then back it off a little.
 
@@ -117,7 +117,7 @@ The numbers are an example. Use the ones you found.
 1. With live tuning running, type `30` into `NT:/Tuning/Arm/ArmMotor/closedloop/setpoint/position`.
 2. The arm should stop at 30 degrees, the upper soft limit, short of the hard stop.
 
-Do the same with `-20` for the lower soft limit. Set `withSoftLimits` in step 1 to just inside your arm's real hard stops.
+Do the same with `-20` for the lower soft limit. Set [`withSoftLimits`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) in step 1 to just inside your arm's real hard stops.
 {% endstep %}
 {% endstepper %}
 
@@ -136,4 +136,4 @@ More problems and fixes: [Troubleshooting](../troubleshooting.md).
 Your arm works on the robot. From here:
 
 * Keep your constants tidy as the robot grows: [Organizing configs in constants](../../understanding/config-organization.md)
-* Everything an arm can do: [Arms](../../understanding/arms.md)
+* Everything an arm can do: [Arms](../../understanding/arms/README.md)

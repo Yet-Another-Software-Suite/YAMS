@@ -164,6 +164,9 @@ public class BatterySim {
    * @param nomResistance           Nominal internal resistance of the battery.
    */
   public static synchronized void enableDischarge(double batteryCapacityAmpHours, Voltage nomVoltage, Resistance nomResistance) {
+    if (!Double.isFinite(batteryCapacityAmpHours) || batteryCapacityAmpHours <= 0.0) {
+      throw new IllegalArgumentException("batteryCapacityAmpHours must be finite and positive.");
+    }
     dischargeEnabled = true;
     BatterySim.batteryCapacityAmpHours = batteryCapacityAmpHours;
     BatterySim.batteryResistance = nomResistance;
@@ -219,6 +222,7 @@ public class BatterySim {
    */
   public static synchronized void reset() {
     currents.clear();
+    simulatedByLeader.clear();
     dischargeEnabled = false;
     ampHoursUsed = 0.0;
     lastTimestampSeconds = Double.NaN;
@@ -247,7 +251,11 @@ public class BatterySim {
     if (!Double.isNaN(lastTimestampSeconds)) {
       double dtHours = (now - lastTimestampSeconds) / 3600.0;
       if (dtHours > 0) {
-        double capacityFraction = CURRENT_TO_CAPACITY_FRACTION.get(totalCurrentAmps);
+        Double rawFraction = CURRENT_TO_CAPACITY_FRACTION.get(totalCurrentAmps);
+        double capacityFraction =
+            (rawFraction != null && Double.isFinite(rawFraction) && rawFraction > 1e-3)
+                ? rawFraction
+                : 1.0;
         ampHoursUsed += (totalCurrentAmps * dtHours) / capacityFraction;
         ampHoursUsed = Math.clamp(ampHoursUsed, 0.0, batteryCapacityAmpHours);
       }

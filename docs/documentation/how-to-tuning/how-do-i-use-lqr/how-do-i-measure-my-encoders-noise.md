@@ -103,16 +103,16 @@ For the example arm: 0.020 ÷ 60 × 360 = **0.12°**. For the example flywheel, 
 
 ## If it did not work
 
-*   **There is no `rotor/gearRatio` or `measurement/circumference`.** Your YAMS is older than the release that logs them. Work the gear ratio out from your motor config's `withGearing(...)`, or print it with `System.out.println(config.getGearing().getMechanismToRotorRatio())` (C++ `config.GetMotorGearing()->GetMechanismToRotorRatio()`):
+*   **There is no `rotor/gearRatio` or `measurement/circumference`.** Your YAMS is older than the release that logs them. Work the gear ratio out from your motor config's [`withGearing(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), or print it with `System.out.println(config.getGearing().getMechanismToRotorRatio())` (C++ `config.GetMotorGearing()->GetMechanismToRotorRatio()`):
 
     | Your config                                                                              | Gear ratio     |
     | ---------------------------------------------------------------------------------------- | -------------- |
     | `new MechanismGearing(60)`                                                               | 60             |
-    | `new MechanismGearing(GearBox.fromReductionStages(3, 4))`, or `fromStages("3:1", "4:1")` | 3 × 4 = 12     |
+    | `new MechanismGearing(GearBox.fromReductionStages(3, 4))`, or [`fromStages("3:1", "4:1")`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/gearbox#factory-methods) | 3 × 4 = 12     |
     | `new MechanismGearing(GearBox.fromTeeth(12, 60))`                                        | 60 ÷ 12 = 5    |
     | `new MechanismGearing(GearBox.fromReductionStages(3, 4), Sprocket.fromStages("12:24"))`  | 3 × 4 × 2 = 24 |
 
-    A sprocket written as a number, such as `new Sprocket(2)`, is a 1:2 step-up, which divides the ratio instead: print it to be sure. An elevator's circumference is what you gave `withMechanismCircumference(...)`, or 2 × π × the drum radius.
+    A sprocket written as a number, such as `new Sprocket(2)`, is a 1:2 step-up, which divides the ratio instead: print it to be sure. An elevator's circumference is what you gave [`withMechanismCircumference(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), or 2 × π × the drum radius.
 * **Count is 1, or the table shows dashes.** The time range does not cover the log: set Time Range to Full Log, or zoom the timeline to the part you want with Visible Range.
 * **Standard Deviation is 0.000 for `rotor/position` too.** The noise is smaller than one count of the encoder. Use one count divided by 3.5 (√12) instead: a NEO's built-in encoder counts 42 times a motor turn, so on a 60:1 arm one count is 360° ÷ (42 × 60) = 0.14°, and its trust about 0.04°.
 * **The mechanism has its own encoder,** such as an absolute encoder on the arm's shaft. Its field, `externalencoder/position`, is in rotations of the mechanism, so it rounds to 0.000 too: use one count of that encoder divided by 3.5. A 4,096-count encoder gives 0.088° ÷ 3.5 = 0.025°.

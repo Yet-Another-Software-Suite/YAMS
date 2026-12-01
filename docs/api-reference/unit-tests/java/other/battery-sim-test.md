@@ -3,7 +3,7 @@
 **Group:** [other](./)\
 **Source:** `vendordep/src/test/java/yams/core/motorcontrollers/simulation/BatterySimTest.java`
 
-Checks that `BatterySim` models the shared simulated battery sagging and draining when several motor controllers draw heavy current at once, as on a real robot when several mechanisms run together. It also checks the battery's charge curve, its capacity derating, and that it is safe to use from several threads.
+Checks that [`BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html) models the shared simulated battery sagging and draining when several motor controllers draw heavy current at once, as on a real robot when several mechanisms run together. It also checks the battery's charge curve, its capacity derating, and that it is safe to use from several threads.
 
 ## Setup
 

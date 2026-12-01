@@ -4,7 +4,7 @@
 **Source:** `vendordep/src/test/native/cpp/EasyCRTTest.cpp`\
 **Tags:** `[EasyCRT]`
 
-Checks the math in `EasyCRT`, which finds a mechanism's position past one rotation from two absolute encoders on different pinions, using the Chinese Remainder Theorem. No hardware or simulation is used.
+Checks the math in [`EasyCRT`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html), which finds a mechanism's position past one rotation from two absolute encoders on different pinions, using the Chinese Remainder Theorem. No hardware or simulation is used.
 
 ## Setup
 
@@ -23,7 +23,7 @@ Checks the math in `EasyCRT`, which finds a mechanism's position past one rotati
 | `EasyCRT is empty when the encoders disagree`         | Readings halfway between two candidates (encoder B off by 1 / 42 of a rotation) return no result.                                          |
 | `EasyCRT is empty for readings that are not numbers`  | A NaN reading returns no result.                                                                                                           |
 | `EasyCRT rejects travel longer than the unique range` | `Solve` throws `std::invalid_argument` for a 0 to 4 rotation range (longer than 3.99), and for a range whose minimum is above its maximum. |
-| `EasyCRT rejects tooth counts that are not positive`  | Building an `EasyCRT` with a zero or negative tooth count on any gear throws `std::invalid_argument`.                                      |
+| `EasyCRT rejects tooth counts that are not positive`  | Building an [`EasyCRT`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html) with a zero or negative tooth count on any gear throws `std::invalid_argument`.                                      |
 
 ## Run it
 

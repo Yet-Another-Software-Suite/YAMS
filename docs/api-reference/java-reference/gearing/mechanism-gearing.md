@@ -3,7 +3,7 @@
 **Package:** `yams.core.gearing`\
 **Javadoc:** [`MechanismGearing`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html)
 
-`MechanismGearing` is the type accepted by `SmartMotorControllerConfig.withGearing()`. It combines a `GearBox` and an optional `Sprocket` into a single ratio describing the motor-to-mechanism reduction.
+[`MechanismGearing`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html) is the type accepted by [`SmartMotorControllerConfig.withGearing()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withGearing%28double%29). It combines a [`GearBox`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html) and an optional [`Sprocket`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/Sprocket.html) into a single ratio describing the motor-to-mechanism reduction.
 
 The constant `MechanismGearing.kOne` represents a 1:1 (direct drive) gearing.
 
@@ -32,9 +32,9 @@ MechanismGearing(GearBox gearBox, Sprocket sprockets)
 
 | Method                       | Returns            | Description                                                                                   |
 | ---------------------------- | ------------------ | --------------------------------------------------------------------------------------------- |
-| `getRotorToMechanismRatio()` | `double`           | Motor rotations per mechanism rotation (the reduction ratio). For a 10:1 box, returns `10.0`. |
-| `getMechanismToRotorRatio()` | `double`           | Mechanism rotations per motor rotation. For a 10:1 box, returns `0.1`.                        |
-| `div(double i)`              | `MechanismGearing` | Divides the gearbox portion by `i`.                                                           |
+| [`getRotorToMechanismRatio()`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html#getRotorToMechanismRatio%28%29) | `double`           | Motor rotations per mechanism rotation (the reduction ratio). For a 10:1 box, returns `10.0`. |
+| [`getMechanismToRotorRatio()`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html#getMechanismToRotorRatio%28%29) | `double`           | Mechanism rotations per motor rotation. For a 10:1 box, returns `0.1`.                        |
+| [`div(double i)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html#div%28double%29)              | [`MechanismGearing`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html) | Divides the gearbox portion by `i`.                                                           |
 
 ***
 
@@ -53,7 +53,7 @@ SmartMotorControllerConfig config = new SmartMotorControllerConfig()
 ```
 
 {% hint style="info" %}
-`getRotorToMechanismRatio()` is what YAMS passes to WPILib's encoder conversion factor. A 10:1 reduction means 10 motor rotations per mechanism rotation, so this method returns `10.0`.
+[`getRotorToMechanismRatio()`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html#getRotorToMechanismRatio%28%29) is what YAMS passes to WPILib's encoder conversion factor. A 10:1 reduction means 10 motor rotations per mechanism rotation, so this method returns `10.0`.
 {% endhint %}
 
 ***

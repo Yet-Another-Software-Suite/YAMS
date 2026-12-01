@@ -4,11 +4,11 @@ icon: car-side
 
 # Tune a swerve drive
 
-**Goal:** tune the swerve modules on the real robot, lifted on blocks, and then its auto-align, with the `SwerveDrive` tuning command.
+**Goal:** tune the swerve modules on the real robot, lifted on blocks, and then its auto-align, with the [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) tuning command.
 
 To learn these steps first, go through the [Swerve Drive tutorial's Tune it step](../../tutorials/swerve-drive/tune.md) in simulation. [Live tuning](./) explains how live tuning works for any mechanism.
 
-`SwerveDrive` has its own tuning command and its own keys. It can tune three things, one at a time:
+[`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) has its own tuning command and its own keys. It can tune three things, one at a time:
 
 | Mode                  | Turn it on with           | What it does                                                                       |
 | --------------------- | ------------------------- | ---------------------------------------------------------------------------------- |
@@ -22,12 +22,12 @@ To learn these steps first, go through the [Swerve Drive tutorial's Tune it step
 | The tuning command      | `NT:/Tuning/<name>/Live Tuning` |
 | The robot pose to watch | `NT:/Mechanisms/<name>/pose`    |
 
-`<name>` is the name given to `SwerveDriveConfig.withTelemetry(name, ...)`. The keys are published at `TelemetryVerbosity.HIGH`.
+`<name>` is the name given to [`SwerveDriveConfig.withTelemetry(name, ...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods). The keys are published at `TelemetryVerbosity.HIGH`.
 
 Only one mode drives the robot at a time. Auto-align outranks drive tuning, and drive tuning outranks azimuth tuning: turning on a mode turns the ones below it back off, in NetworkTables too, so the dashboard shows what is actually running.
 
 {% hint style="warning" %}
-The tuning command is only published when both a translation and a rotation controller are set with `withTranslationController(...)` and `withRotationController(...)`. Nothing you type is applied unless the command is running.
+The tuning command is only published when both a translation and a rotation controller are set with [`withTranslationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and [`withRotationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods). Nothing you type is applied unless the command is running.
 {% endhint %}
 
 ## Start the tuning command
@@ -56,7 +56,7 @@ The module keys are shared. One value is applied to all four modules, which is w
 | One motor's telemetry    | `NT:/Mechanisms/<name>/modules/<module>/<motor>/...`                              |
 | All four modules at once | `NT:/Mechanisms/<name>/states/desired` and `states/current`                       |
 
-`<module>` and `<motor>` are the names given to the module's and the motor's `withTelemetry(...)`. In AdvantageScope, drag `states/desired` and `states/current` onto a **Swerve** tab to see every module's target and actual state together.
+`<module>` and `<motor>` are the names given to the module's and the motor's [`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods). In AdvantageScope, drag `states/desired` and `states/current` onto a **Swerve** tab to see every module's target and actual state together.
 
 {% hint style="warning" %}
 Always start on the real robot with it lifted on blocks, and every wheel clear of the blocks and of the ground, for the azimuth and drive steps.
@@ -125,7 +125,7 @@ If they settle a degree or two away from the angle, a little kS overcomes the fr
 {% step %}
 ### Save the gains and turn the mode off
 
-Copy the gains into the azimuth motor's `withClosedLoopController(...)` and `withFeedforward(...)`. Values typed on the dashboard are lost when the robot code restarts. Set `modules/azimuth/enabled` to `false`. The modules stay at the last angle; they do not return to 0°.
+Copy the gains into the azimuth motor's [`withClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control). Values typed on the dashboard are lost when the robot code restarts. Set `modules/azimuth/enabled` to `false`. The modules stay at the last angle; they do not return to 0°.
 
 **Check it:** after restarting the code, the azimuth gains under `NT:/Tuning/<name>/modules/azimuth/` show your values.
 {% endstep %}
@@ -203,7 +203,7 @@ Take the robot off the blocks and set `modules/drive/inplace` to `true`. The mod
 {% step %}
 ### Save the gains and turn the mode off
 
-Copy the gains into the drive motor's `withClosedLoopController(...)` and `withFeedforward(...)`, then set `modules/drive/enabled` to `false`. The drive motors are commanded to 0 m/s once it is off.
+Copy the gains into the drive motor's [`withClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), then set `modules/drive/enabled` to `false`. The drive motors are commanded to 0 m/s once it is off.
 
 **Check it:** after restarting the code, the drive gains under `NT:/Tuning/<name>/modules/drive/` show your values.
 {% endstep %}
@@ -220,7 +220,7 @@ Instead of tuning by hand, the modules can be driven at a voltage and the gains 
 * **Drive:** every drive motor runs at the voltage, without its closed loop. The wheels point forward, or around the robot with `modules/drive/inplace`, and are not optimized, so they always drive the same way.
 * **Azimuth:** every azimuth motor turns at the voltage, without its closed loop, and the drive motors are held still.
 
-A closed loop that runs on the SystemCore (with an [LQR](../../understanding/lqr-controllers.md) or an [exponential profile](../../understanding/exponential-profiles.md), or a velocity trapezoidal profile or another loop a Thrifty Nova can't run), would replace the voltage on its next loop, so YAMS stops it while the voltage is on and starts it again when the voltage turns off. The setpoint you typed is sent again then, or the wheels are held where they are if no mode is on.
+A closed loop that runs on the SystemCore (with an [LQR](../../understanding/lqr-controllers.md) or an [exponential profile](../../understanding/exponential-profiles/README.md), or a velocity trapezoidal profile or another loop a Thrifty Nova can't run), would replace the voltage on its next loop, so YAMS stops it while the voltage is on and starts it again when the voltage turns off. The setpoint you typed is sent again then, or the wheels are held where they are if no mode is on.
 
 {% hint style="info" %}
 The YAGSL config generator's [Quick Start Guide](https://config.yagsl.com/guide) uses these keys in its Live mode: **Auto**, next to the gain fields, runs a slow ramp and a quick step each way, fits the feedforward, works out the feedback with an LQR, and fills in all six gains. The feedback depends on how often the closed loop runs, which each motor controller publishes as `closedloop/period` at `TelemetryVerbosity.HIGH`.
@@ -240,7 +240,7 @@ A voltage has no speed limit. On a real robot, do this on blocks with every whee
 | `autoalign/translation/p`, `i`, `d`            | PID on meters  | Translation gains.              |
 | `autoalign/rotation/p`, `i`, `d`               | PID on radians | Rotation gains.                 |
 
-The gains start at the values given to `withTranslationController(...)` and `withRotationController(...)`, not `0`.
+The gains start at the values given to [`withTranslationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and [`withRotationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), not `0`.
 
 {% stepper %}
 {% step %}
@@ -278,7 +278,7 @@ Change a gain and watch `NT:/Mechanisms/<name>/pose` on a 2D field. Changing a g
 {% step %}
 ### Copy the gains and turn it off
 
-Copy the gains you like into `withTranslationController(...)` and `withRotationController(...)`. Values typed on the dashboard are lost when the robot code restarts. Set `autoalign/enabled` back to `false` before handing control back to the driver.
+Copy the gains you like into [`withTranslationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and [`withRotationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods). Values typed on the dashboard are lost when the robot code restarts. Set `autoalign/enabled` back to `false` before handing control back to the driver.
 
 **Check it:** after restarting the code, the `autoalign/translation/` and `autoalign/rotation/` gains show your values.
 {% endstep %}
@@ -294,5 +294,5 @@ Copy the gains you like into `withTranslationController(...)` and `withRotationC
 
 * **One mode at a time.** If more than one `enabled` key is `true`, YAMS keeps one and sets the others back to `false`. Auto-align wins over drive tuning, and drive tuning wins over azimuth tuning.
 * **Every module shares the values.** The `modules/drive/*` and `modules/azimuth/*` keys apply to all modules at once. There are no per-module keys.
-* **Module optimization still applies.** Both module modes go through `SwerveDrive.setSwerveModuleStates(...)`, so `withOptimization(true)` behaves the same as it does while driving.
-* **No gyro needed in simulation.** The simulated drive tracks its own heading, so you can practice tuning the drive and azimuth motors before writing any gyro code. On a real robot, `SwerveDrive` throws an `IllegalStateException` if `withGyro(...)` was never called.
+* **Module optimization still applies.** Both module modes go through [`SwerveDrive.setSwerveModuleStates(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving), so [`withOptimization(true)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) behaves the same as it does while driving.
+* **No gyro needed in simulation.** The simulated drive tracks its own heading, so you can practice tuning the drive and azimuth motors before writing any gyro code. On a real robot, [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) throws an `IllegalStateException` if [`withGyro(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) was never called.

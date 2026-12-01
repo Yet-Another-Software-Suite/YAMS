@@ -32,4 +32,5 @@ The examples live in [`examples/`](https://github.com/Yet-Another-Software-Suite
 | Page | What the robot does |
 | --- | --- |
 | [Shoot on the move](shoot-on-the-move/) | Aims, sets its shooter speed and feeds only when the shot is ready, while it keeps driving. |
+| [Collision and jerk detection](collision-jerk-detection/) | Notices when it hits a wall or another robot, without mistaking hard driving for a hit. |
 | [Tilt-scaled odometry](tilt-scaled-odometry/) | Uses the gyro's tilt to correct how far it thinks it has driven on ramps and bumps, and ignores the camera while tilted. |

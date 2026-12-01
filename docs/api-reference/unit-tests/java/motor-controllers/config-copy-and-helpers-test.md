@@ -3,7 +3,7 @@
 **Group:** [motor-controllers](./)\
 **Source:** `vendordep/src/test/java/yams/core/motorcontrollers/ConfigCopyAndHelpersTest.java`
 
-Covers fixes found while reviewing the docs: copying a `SmartMotorControllerConfig`, the wheel moment of inertia helper, and the elevator exponential profile constraints. None of these tests create a motor controller.
+Covers fixes found while reviewing the docs: copying a [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html), the wheel moment of inertia helper, and the elevator exponential profile constraints. None of these tests create a motor controller.
 
 ## Tests
 

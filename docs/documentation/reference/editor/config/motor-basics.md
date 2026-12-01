@@ -92,7 +92,7 @@ By default YAMS resets the motor controller to factory defaults before applying 
 
 ## `withVendorConfig`
 
-Gives YAMS a vendor config to start from, for settings YAMS has no option for. Your `SmartMotorControllerConfig` options are applied on top of it and win where both set the same thing.
+Gives YAMS a vendor config to start from, for settings YAMS has no option for. Your [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) options are applied on top of it and win where both set the same thing.
 
 ```java
 .withVendorConfig(new TalonFXConfiguration()
@@ -137,7 +137,7 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
 ```
 {% endcode %}
 
-Nothing else changes. `arm.run(Degrees.of(45))`, `arm.runTo(Degrees.of(45), Degrees.of(2))` and every other command work as before, and now send your request.
+Nothing else changes. [`arm.run(Degrees.of(45))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`arm.runTo(Degrees.of(45), Degrees.of(2))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and every other command work as before, and now send your request.
 
 ### Rules
 
@@ -169,10 +169,10 @@ Names the motor and chooses how much it publishes.
 .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH)
 ```
 
-`HIGH` is what [live tuning](../../../how-to-tuning/live-tuning/) needs. [Telemetry](../../../understanding/telemetry.md) lists every key and how to choose fields one by one with a `SmartMotorControllerTelemetryConfig`.
+`HIGH` is what [live tuning](../../../how-to-tuning/live-tuning/) needs. [Telemetry](../../../understanding/telemetry.md) lists every key and how to choose fields one by one with a [`SmartMotorControllerTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config).
 
 **Supported on:** every supported motor controller.
 
 ## Code reference
 
-* [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html)
+* [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)

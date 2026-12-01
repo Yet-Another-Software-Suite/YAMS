@@ -5,7 +5,7 @@ icon: gamepad
 
 # Step 3: Commands and buttons
 
-The `Elevator` makes commands for you. Your class hands them out, and the buttons schedule them.
+The [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) makes commands for you. Your class hands them out, and the buttons schedule them.
 
 {% hint style="success" %}
 **In a hurry?** Jump to [the complete file](commands.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
@@ -15,13 +15,13 @@ The `Elevator` makes commands for you. Your class hands them out, and the button
 {% step %}
 ### Make the commands
 
-The `Elevator` makes the commands. Your class only hands them out, so that the rest of the robot code never touches the motor directly.
+The [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) makes the commands. Your class only hands them out, so that the rest of the robot code never touches the motor directly.
 
 | What it does                                                       | Java, Commands v2                   | Java, Commands v3                   | C++                                    |
 | ------------------------------------------------------------------ | ----------------------------------- | ----------------------------------- | -------------------------------------- |
-| Go to a height and hold it. It never ends on its own.              | `elevator.run(height)`              | `elevator.setHeight(height)`        | `m_elevator->Run(height)`              |
-| Go to a height, and end when the carriage is within the tolerance. | `elevator.runTo(height, tolerance)` | `elevator.runTo(height, tolerance)` | `m_elevator->RunTo(height, tolerance)` |
-| Drive at a duty cycle from -1 to 1, with the closed loop off.      | `elevator.set(dutycycle)`           | `elevator.set(dutycycle)`           | `m_elevator->Set(dutycycle)`           |
+| Go to a height and hold it. It never ends on its own.              | [`elevator.run(height)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)              | [`elevator.setHeight(height)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)        | `m_elevator->Run(height)`              |
+| Go to a height, and end when the carriage is within the tolerance. | [`elevator.runTo(height, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) | [`elevator.runTo(height, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) | `m_elevator->RunTo(height, tolerance)` |
+| Drive at a duty cycle from -1 to 1, with the closed loop off.      | [`elevator.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)           | [`elevator.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)           | `m_elevator->Set(dutycycle)`           |
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -407,7 +407,7 @@ The highlighted lines are new in this step.
 
 Add the commands to `ElevatorMechanism.java`, set the default command in `Robot.java`, and bind the buttons in `ExampleTeleop.java`.
 
-A `Mechanism` already has a `run(...)` method that takes a coroutine, so the commands here have their own names. The default command is wrapped with `Command.LOWEST_PRIORITY`, so that any other command for the elevator can interrupt it.
+A `Mechanism` already has a [`run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) method that takes a coroutine, so the commands here have their own names. The default command is wrapped with `Command.LOWEST_PRIORITY`, so that any other command for the elevator can interrupt it.
 
 <pre class="language-java" data-title="mechanisms/ElevatorMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 

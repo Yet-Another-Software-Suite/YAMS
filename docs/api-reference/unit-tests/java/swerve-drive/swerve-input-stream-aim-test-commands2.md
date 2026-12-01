@@ -3,7 +3,7 @@
 **Group:** [swerve-drive](./)\
 **Source:** `vendordep/src/test/java/yams/commands2/swerve/SwerveInputStreamAimTest.java`
 
-Checks the aim options of the Commands v2 `SwerveInputStream`: `withAim`, `withAimLookahead`, `withAimFeedforward`, `withAimHeadingOffset`, and the `aimLock` and `isAimLocked` checks. These decide how fast the robot turns to face a target while the driver moves it. The [Commands v3 version](swerve-input-stream-aim-test-commands3.md) runs the same tests.
+Checks the aim options of the Commands v2 [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html): `withAim`, `withAimLookahead`, `withAimFeedforward`, `withAimHeadingOffset`, and the `aimLock` and `isAimLocked` checks. These decide how fast the robot turns to face a target while the driver moves it. The [Commands v3 version](swerve-input-stream-aim-test-commands3.md) runs the same tests.
 
 ## Setup
 

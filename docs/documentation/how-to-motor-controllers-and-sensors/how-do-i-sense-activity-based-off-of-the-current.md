@@ -6,7 +6,7 @@ icon: bolt
 
 **Goal:** know when your intake has a game piece, without a beam break or limit switch, by watching the roller motor's current.
 
-When a game piece jams against a spinning roller, the roller slows and the motor draws more current. **Stator current** is the current through the motor's windings, and it rises with the load. YAMS reads it with `SmartMotorController.getStatorCurrent()`, so you can turn "current has been high for a moment" into a `Trigger`.
+When a game piece jams against a spinning roller, the roller slows and the motor draws more current. **Stator current** is the current through the motor's windings, and it rises with the load. YAMS reads it with [`SmartMotorController.getStatorCurrent()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#electrical), so you can turn "current has been high for a moment" into a `Trigger`.
 
 This is a fallback for when there is no room or time for a real sensor. A beam break is more reliable, so ask for one if you can.
 
@@ -25,7 +25,7 @@ Simulation does not model a game piece, so this step has to be done on the real 
 Choose a threshold between the two, well clear of both: if it runs at 10 A empty and climbs to the 40 A limit with a game piece, try 25 A.
 
 {% hint style="warning" %}
-**Keep the threshold below the stator current limit.** The limit (`withStatorCurrentLimit(Amps.of(40))`) stops the current from going over 40 A, so a stalled roller reads at or just under 40 A. A threshold equal to the limit may never be reached, or flicker on and off.
+**Keep the threshold below the stator current limit.** The limit ([`withStatorCurrentLimit(Amps.of(40))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings)) stops the current from going over 40 A, so a stalled roller reads at or just under 40 A. A threshold equal to the limit may never be reached, or flicker on and off.
 {% endhint %}
 
 **Check it:** you have two readings, empty and jammed, at least 10 A apart, and a threshold between them.
@@ -115,7 +115,7 @@ To use it as a `Trigger` elsewhere, wrap it: `new Trigger(intake::hasGamePiece)`
 
 * **It never detects the game piece.** The threshold is too high, or the same as the current limit. Lower it toward the middle of your empty and jammed readings.
 * **It detects a game piece when the intake starts.** The start up spike lasts longer than 0.1 seconds. Raise the `Debouncer` time to 0.2 or 0.25 seconds, or the threshold.
-* **It works with a full battery but not a low one.** A tired battery slows the roller and changes the current. Use `setVoltage` rather than `set` for the intake, and measure again with a used battery.
+* **It works with a full battery but not a low one.** A tired battery slows the roller and changes the current. Use [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#setvoltage-voltage-volts) rather than [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle) for the intake, and measure again with a used battery.
 
 ## Read more
 

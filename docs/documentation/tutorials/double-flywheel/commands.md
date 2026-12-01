@@ -917,7 +917,7 @@ wpi::cmd::CommandPtr RobotContainer::GetAutonomousCommand() {
 
 ## Check it in simulation
 
-There is no `FlyWheel` mechanism here, so there is no drawing of the wheels. Watch their speeds on a graph instead.
+There is no [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) mechanism here, so there is no drawing of the wheels. Watch their speeds on a graph instead.
 
 1. Start the simulation as in [the shooter's step 4](../shooter-flywheels/simulate.md), with the controller on **Joystick\[0]** (**Joystick\[1]** for Commands v3). Commands v3: pick the `ExampleTeleop` op mode, and check that `Robot.simulationInit()` starts the double flywheel's simulation.
 2.  Open [AdvantageScope](https://docs.advantagescope.org/), connect it to the simulation (**File > Connect to Simulator**), and make a **Line Graph** of:
@@ -925,7 +925,7 @@ There is no `FlyWheel` mechanism here, so there is no drawing of the wheels. Wat
     * `NT:/Mechanisms/UpperFlyWheel/mechanism/velocity`
     * `NT:/Mechanisms/LowerFlyWheel/mechanism/velocity`
 
-    Each motor's values are under the name from its `withTelemetry`. The speeds are in rotations per second: divide RPM by 60.
+    Each motor's values are under the name from its [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config#builder-methods). The speeds are in rotations per second: divide RPM by 60.
 3. Enable **Teleoperated** and press the buttons.
 
 **What you should see:**
@@ -935,4 +935,4 @@ There is no `FlyWheel` mechanism here, so there is no drawing of the wheels. Wat
 * **X** (topspin): the other way round.
 * **Y**: both lines fall back toward 0 as the wheels coast down.
 
-If a line stays at 0, check that `setupTelemetry()` and `simIterate()` are called for that motor, as in step 1. More problems and fixes: [Troubleshooting](../troubleshooting.md).
+If a line stays at 0, check that [`setupTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) and [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) are called for that motor, as in step 1. More problems and fixes: [Troubleshooting](../troubleshooting.md).
