@@ -112,7 +112,7 @@ public class MecanumDrive {
    * updateTelemetry.
    */
   private ChassisVelocities m_desiredChassisSpeeds = new ChassisVelocities();
-  /** The simulated pose of the robot if the commanded wheel velocities were met perfectly. */
+  /** The simulated pose of the robot, moved by the wheels' measured velocities. */
   private Pose2d m_simPose = new Pose2d();
 
   /** Odometry pods the pose is tracked with instead of the wheels, if configured. */
@@ -234,7 +234,7 @@ public class MecanumDrive {
   }
 
   /**
-   * Get the simulated pose of the robot, assuming the wheel velocities commanded are met perfectly.
+   * Get the simulated pose of the robot, moved by the wheels' measured velocities.
    * Useful for feeding a simulated vision system with ground-truth poses.
    *
    * @return Simulated {@link Pose2d} of the robot. Only updated in simulation by
@@ -907,7 +907,11 @@ public class MecanumDrive {
     m_field2d.setRobotPose(getPose());
   }
 
-  /** Simulate the drive, updating the gyroscope based off of the wheel velocities. */
+  /**
+   * Simulate the drive: step each wheel motor's simulation, then move the simulated pose, gyro and
+   * odometry pods by the wheels' measured velocities over the time since the last call, at most
+   * 0.1 s.
+   */
   public synchronized void simIterate() {
     if (!m_simTimer.isRunning()) {
       m_simTimer.start();
@@ -915,14 +919,14 @@ public class MecanumDrive {
     for (SmartMotorController motor : m_motors) {
       motor.simIterate();
     }
-    ChassisVelocities desired = m_kinematics.toChassisVelocities(m_desiredWheelVelocities);
+    ChassisVelocities actual = m_kinematics.toChassisVelocities(getWheelVelocities());
 
-    var dt = m_simTimer.get();
-    Twist2d twist = new Twist2d(desired.vx * dt, desired.vy * dt, desired.omega * dt);
+    double dt = Math.min(0.1, Math.max(0.0, m_simTimer.get()));
+    Twist2d twist = new Twist2d(actual.vx * dt, actual.vy * dt, actual.omega * dt);
     m_simPose = m_simPose.plus(twist.exp());
     // Move each odometry pod's simulated encoder by how far its spot on the robot moved.
     m_pods.ifPresent(pods -> pods.simulate(twist, dt));
-    m_simGyroAngle = m_simGyroAngle.plus(Radians.of(getRobotRelativeSpeed().omega * dt));
+    m_simGyroAngle = m_simGyroAngle.plus(Radians.of(actual.omega * dt));
     m_simTimer.reset();
   }
 

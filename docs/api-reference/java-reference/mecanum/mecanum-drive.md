@@ -133,7 +133,7 @@ A closed loop controller run on the SystemCore, such as a Nova's or an A301's, w
 | `getWheelVelocities()`                                                                        | `MecanumDriveWheelVelocities` | Measured wheel velocities.                                                                     |
 | `getDesiredChassisSpeeds()` / `getDesiredWheelVelocities()`                                   | various                       | The last commanded setpoints.                                                                  |
 | `getKinematics()`                                                                             | `MecanumDriveKinematics`      | Kinematics built from the wheel locations.                                                     |
-| `getSimPose()`                                                                                | `Pose2d`                      | In simulation, where the robot would be if every commanded wheel velocity were met perfectly.  |
+| `getSimPose()`                                                                                | `Pose2d`                      | In simulation, where the simulated robot is, moved by the wheels' measured velocities.          |
 
 ***
 
