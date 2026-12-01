@@ -203,17 +203,6 @@ For a flywheel, use its diameter as the length. If you know the moment of inerti
 
 `getContinuousWrapping()` and `getContinuousWrappingMin()` are now `getWrappingMax()` and `getWrappingMin()`, with `isWrappingContinuous()` (`GetWrappingMax`, `GetWrappingMin` and `IsWrappingContinuous` in C++). Continuous wrapping can't be combined with soft limits; [`withWrapping`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) can.
 
-### Live tuning you set up yourself
-
-YAMS mechanisms register the "Live Tuning" command for you. Only if you call [`setupTelemetry(NetworkTable, NetworkTable)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) yourself, call [`setupLiveTuning()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) on the config after it:
-
-```java
-motor.setupTelemetry(telemetryTable, tuningTable);
-motorConfig.setupLiveTuning();
-```
-
-Tunable values are in degrees and RPM (meters and meters per second for linear mechanisms). See [Live tuning](../how-to-tuning/live-tuning/).
-
 ### Motor controllers
 
 * **Thrifty Nova:** a PID, and a trapezoidal position profile with its feedforward, now run on the Nova itself. Then only `SLOT_0` and `SLOT_1` exist, soft limits need both limits, and the temperature cutoff, closed loop maximum voltage, feedback synchronization threshold and control period are rejected. Other loops still run on the SystemCore. See [Where the loop runs](../reference/editor/config/closed-loop-control.md#where-the-loop-runs).
