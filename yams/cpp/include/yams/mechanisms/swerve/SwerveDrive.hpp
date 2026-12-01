@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <cassert>
 #include <cstdio>
 #include <functional>
@@ -571,9 +572,8 @@ class SwerveDrive {
   /**
    * Advance the simulation model.
    *
-   * Iterates each module's sim model, integrates the simulated ground-truth pose from the
-   * commanded (desired) module states assuming they are met perfectly, and integrates the
-   * simulated gyro angle from the measured chassis angular velocity.
+   * Iterates each module's sim model, then moves the simulated pose and gyro angle by the
+   * modules' measured states over the time since the last call, at most 0.1 s.
    */
   void SimIterate() {
     std::scoped_lock lock{m_mutex};
@@ -581,15 +581,13 @@ class SwerveDrive {
     for (auto* mod : m_config->GetModules()) {
       mod->SimIterate();
     }
-    auto desired = m_kinematics.ToChassisVelocities(m_desiredModuleStates);
+    auto actual = m_kinematics.ToChassisVelocities(GetModuleStates());
 
-    auto dt = m_simTimer.Get();
-    wpi::math::Twist2d twist{desired.vx * dt, desired.vy * dt, desired.omega * dt};
+    wpi::units::second_t dt = std::clamp(m_simTimer.Get(), 0_s, 0.1_s);
+    wpi::math::Twist2d twist{actual.vx * dt, actual.vy * dt, actual.omega * dt};
     m_simPose = m_simPose + twist.Exp();
-
-    auto speeds = m_kinematics.ToChassisVelocities(GetModuleStates());
     m_simGyroAngle +=
-        wpi::units::degree_t{wpi::units::degrees_per_second_t{speeds.omega}.value() * dt.value()};
+        wpi::units::degree_t{wpi::units::degrees_per_second_t{actual.omega}.value() * dt.value()};
     m_simTimer.Reset();
   }
 
@@ -636,9 +634,8 @@ class SwerveDrive {
   }
 
   /**
-   * Get the simulated pose of the robot, assuming the commanded module states are met perfectly.
-   * Useful for feeding a simulated vision system with ground-truth poses under perfect-world
-   * conditions.
+   * Get the simulated pose of the robot, moved by the modules' measured states. Useful for
+   * feeding a simulated vision system with ground-truth poses.
    *
    * Only updated in simulation by SimIterate(); on a real robot this remains the configured
    * starting pose.

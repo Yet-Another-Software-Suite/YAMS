@@ -25,6 +25,43 @@ layout:
 
 # Changelog
 
+## Unreleased
+
+Not released yet. These changes are on `master` and will be in the next release.
+
+### Added
+
+* Thread safety, so `simIterate()` can run from a `Notifier` stepping the simulation every millisecond. A `SwerveDrive`'s `simIterate()`, `updateTelemetry()`, `addVisionMeasurement(...)`, `setVisionMeasurementStdDevs(...)` and `resetOdometry(...)` hold the drive's lock, in Java and C++, so the robot loop can update telemetry and a vision thread can add measurements at the same time. Every mechanism's `simIterate()` and `updateTelemetry()` hold the mechanism's lock: arm, elevator, pivot, flywheel, double jointed arm, differential mechanism and swerve module. Motor controllers are not thread safe. The gyro supplier runs while the drive's lock is held, so it must never wait on another thread. See [`withGyro`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#gyro).
+
+### Changed
+
+* **Behavior change (C++):** a swerve drive's `SimIterate()` moves the simulated pose, `GetSimPose()`, by the modules' measured states, as Java has since 2026.11.30, instead of the commanded ones. A module still turning or speeding up moves the simulated robot as it really would. Each step is at most 0.1 s.
+
+### Deprecated
+
+* `SwerveDrive.zeroGyro()` (C++ `ZeroGyro()`). Use `zeroOdometryHeading()`, or `resetOdometry(pose)` to set the whole pose. Neither changes the gyro.
+
+## 2026.11.30
+
+Pre-release, November 30, 2026 ([release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/tag/v2026.11.30)). Download the example robot projects from the release.
+
+### Added
+
+* An **Advanced** section in the docs, each guide with a Commands v2 and a Commands v3 example robot: shoot on the move, power health monitoring, collision and jerk detection, swerve skid detection, and tilt-scaled odometry.
+* An **Example Robots** page in the docs, where each example downloads straight from the latest release.
+
+### Changed
+
+* **Behavior change (Java):** a swerve drive's `simIterate()` moves the simulated pose, `getSimPose()`, by the modules' measured states instead of the commanded ones, so a module still turning or speeding up moves the simulated robot as it really would. Each step is at most 0.1 s.
+* The upgrade guide is simpler, with import rules instead of tables, and is at the top of the docs. The swerve, mechanism, exponential profile and EasyCRT pages are split into subpages.
+
+### Fixed
+
+* `DoubleJointedArm.getPosition()` measures the upper arm's angle from the lower arm, as `getAnglesForPosition(...)` does, so the two agree. With `invert`, `getAnglesForPosition(...)` no longer adds 90° to the elbow angle, and a target out of reach gives the arm's furthest reach toward it instead of `NaN`. An arm with a length of 0 or less throws an `IllegalStateException`.
+* ADRC's discretization stays accurate on fast plants with a long period.
+* `BatterySim.enableDischarge(...)` throws an `IllegalArgumentException` for a capacity that isn't a positive number, and a very small draw no longer drains the simulated battery at an infinite rate. `BatterySim.reset()` also forgets which motors are simulated by their leader.
+* `LQRController`'s period is safe to change from another thread.
+
 ## 2026.11.25
 
 Pre-release, November 25, 2026 ([release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/tag/v2026.11.25)). Download the example robot projects from the release. See the [migration guide](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/MIGRATION.md#renamed-and-removed-apis).
