@@ -21,6 +21,7 @@
 #include <wpi/units/velocity.hpp>
 
 #include "helpers/MockHardware.h"
+#include "helpers/MechanismConcurrency.h"
 #include "helpers/MotorControllerFactory.h"
 #include "helpers/SchedulerHelper.h"
 #include "yams/mechanisms/config/ElevatorConfig.hpp"
@@ -226,6 +227,19 @@ TEST_CASE_METHOD(ElevatorTestFixture, "ElevatorTest.ElevatorPositionPID", "[Elev
       delete elevator;
     }
   }
+}
+
+// The elevator's SimIterate() on its own thread every millisecond, as a Notifier steps it, while the robot loop
+// drives the motor and runs UpdateTelemetry(), never locks up.
+TEST_CASE_METHOD(ElevatorTestFixture, "ElevatorTest.ElevatorNeverLocksUpWithASimulationThread", "[ElevatorTest]") {
+  MotorTestParam param{HardwareType::SparkMax, ProfileType::None, "ConcurrentElevator"};
+  auto cfg = MakeElevatorSMCConfig(param.profile, param.hardware, nullptr, param.name);
+  auto bundle = MakeBundle(param, cfg);
+  bundle.smc->SetupSimulation();
+  auto* mechanism = CreateElevator(bundle.smc, bundle.subsystem.get());
+  CheckMechanismNeverLocksUp(*mechanism, bundle.smc);
+  CloseBundle(bundle);
+  delete mechanism;
 }
 
 }  // namespace yams::test

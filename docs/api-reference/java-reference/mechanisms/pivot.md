@@ -175,6 +175,8 @@ public Command aimAt(Angle angle)
 | [`updateTelemetry()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#updateTelemetry%28%29)      | `void`                 | Publishes current state to NetworkTables                                                                                                                                         |
 | [`visualizationUpdate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#visualizationUpdate%28%29)  | `void`                 | Syncs the Mechanism2d ligaments with the current angle and setpoint, and logs the Mechanism2d again so it moves in the Sim GUI and dashboards                                    |
 
+`simIterate()` and `updateTelemetry()` hold the pivot's lock, so `simIterate()` can run from its own thread, such as a `Notifier` stepping the simulation every millisecond, while the robot loop runs `updateTelemetry()`. The motor controllers are not thread safe: setpoints and getters go straight to them, without the lock.
+
 Call [`updateTelemetry()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#updateTelemetry%28%29) from `periodic()` and [`simIterate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#simIterate%28%29) from `simulationPeriodic()`. [`simIterate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#simIterate%28%29) already calls [`visualizationUpdate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#visualizationUpdate%28%29).
 
 ## Examples

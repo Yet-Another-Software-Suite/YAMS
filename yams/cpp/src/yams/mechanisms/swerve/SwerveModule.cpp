@@ -156,6 +156,7 @@ wpi::units::degree_t SwerveModule::GetRawAbsoluteEncoderAngle() const {
 }
 
 void SwerveModule::UpdateTelemetry() {
+  std::scoped_lock lock{m_mutex};
   m_driveMotorController->UpdateTelemetry();
   m_azimuthMotorController->UpdateTelemetry();
   m_swerveModuleTelemetry->Publish(*this);
@@ -163,6 +164,7 @@ void SwerveModule::UpdateTelemetry() {
 }
 
 void SwerveModule::SimIterate() {
+  std::scoped_lock lock{m_mutex};
   m_driveMotorController->SimIterate();
   m_azimuthMotorController->SimIterate();
 }

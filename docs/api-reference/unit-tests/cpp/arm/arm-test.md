@@ -21,6 +21,7 @@ Checks that a single jointed arm moves in simulation on every supported motor co
 | `ArmTest.SMCPositionPID` | A command that calls `SetPosition(80 deg)` on the motor controller moves the arm toward the setpoint within 1 s. |
 | `ArmTest.ArmDutyCycle`   | With an [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) and its `Set(0.5)` command scheduled, a 0.5 duty cycle command moves the arm.                      |
 | `ArmTest.ArmPositionPID` | With an [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) and its `RunTo(80 deg)` command scheduled, the arm moves toward 80 degrees.                        |
+| `ArmTest.ArmNeverLocksUpWithASimulationThread` | On a SPARK MAX, an `Arm`'s `SimIterate()` runs on its own thread every millisecond while the robot loop drives the motor and runs `UpdateTelemetry()` 300 times. That loop finishes within 30 s and the simulation keeps stepping. A lockup ends the test run with a failure instead of hanging it. |
 
 ## Run it
 

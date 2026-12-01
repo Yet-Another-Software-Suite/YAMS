@@ -142,7 +142,7 @@ public class Elevator extends SmartPositionalMechanism {
   }
 
   @Override
-  public void updateTelemetry() {
+  public synchronized void updateTelemetry() {
     //    m_telemetry.updatePosition(getHeight());
     //    m_motor.getMechanismPositionSetpoint().ifPresent(m_setpoint ->
     //    m_telemetry.updateSetpoint(m_setpoint));
@@ -151,7 +151,7 @@ public class Elevator extends SmartPositionalMechanism {
   }
 
   @Override
-  public void simIterate() {
+  public synchronized void simIterate() {
     if (m_sim.isPresent() && m_smc.getSimSupplier().isPresent()) {
       m_smc.getSimSupplier().get().updateSimState();
       m_smc.simIterate();

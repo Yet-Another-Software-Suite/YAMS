@@ -21,6 +21,7 @@
 #include <wpi/units/mass.hpp>
 
 #include "helpers/MockHardware.h"
+#include "helpers/MechanismConcurrency.h"
 #include "helpers/MotorControllerFactory.h"
 #include "helpers/SchedulerHelper.h"
 #include "yams/mechanisms/config/ArmConfig.hpp"
@@ -215,6 +216,19 @@ TEST_CASE_METHOD(ArmTestFixture, "ArmTest.ArmPositionPID", "[ArmTest]") {
       delete arm;
     }
   }
+}
+
+// The arm's SimIterate() on its own thread every millisecond, as a Notifier steps it, while the robot loop
+// drives the motor and runs UpdateTelemetry(), never locks up.
+TEST_CASE_METHOD(ArmTestFixture, "ArmTest.ArmNeverLocksUpWithASimulationThread", "[ArmTest]") {
+  MotorTestParam param{HardwareType::SparkMax, ProfileType::None, "ConcurrentArm"};
+  auto cfg = MakeArmSMCConfig(param.profile, param.hardware, nullptr, param.name);
+  auto bundle = MakeBundle(param, cfg);
+  bundle.smc->SetupSimulation();
+  auto* mechanism = CreateArm(bundle.smc, bundle.subsystem.get(), IsCTRE(bundle));
+  CheckMechanismNeverLocksUp(*mechanism, bundle.smc);
+  CloseBundle(bundle);
+  delete mechanism;
 }
 
 }  // namespace yams::test
