@@ -2,6 +2,8 @@
 
 * [Welcome](README.md)
 * [Why YAMS?](why-yams.md)
+* [Example Robots](example-robots.md)
+* [Upgrading from 2026 to 2027](upgrading/upgrading-from-2026-to-2027.md)
 
 ## Tutorials
 
@@ -169,6 +171,3 @@
   * [Input stream telemetry and live tuning](reference/swerve-input-stream/swerve-input-stream-telemetry.md)
 * [Live tuning keys and units](reference/keys-and-units.md)
 
-## Upgrading
-
-* [Upgrading from 2026 to 2027](upgrading/upgrading-from-2026-to-2027.md)
