@@ -138,6 +138,8 @@
   * [The shoot on the move example](advanced/shoot-on-the-move/the-example.md)
 * [Collision and jerk detection](advanced/collision-jerk-detection/README.md)
   * [The collision and jerk detection example](advanced/collision-jerk-detection/the-example.md)
+* [Power health monitoring](advanced/power-health-monitoring/README.md)
+  * [The power health monitoring example](advanced/power-health-monitoring/the-example.md)
 * [Swerve skid detection](advanced/swerve-skid-detection/README.md)
   * [The swerve skid detection example](advanced/swerve-skid-detection/the-example.md)
 
