@@ -57,6 +57,8 @@ explicit SwerveModule(config::SwerveModuleConfig* config)
 | `UpdateTelemetry` | `void UpdateTelemetry()` | Publishes module state to NetworkTables. |
 | `SimIterate`      | `void SimIterate()`      | Advances module simulation.              |
 
+`SimIterate()` and `UpdateTelemetry()` hold the module's mutex, so `SimIterate()` can run from its own thread, such as a `Notifier` stepping the simulation every millisecond, while the robot loop runs `UpdateTelemetry()`. The motor controllers are not thread safe: setpoints and getters go straight to them, without the mutex.
+
 ***
 
 ## Telemetry & DataLog

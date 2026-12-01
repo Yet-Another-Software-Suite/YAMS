@@ -20,6 +20,7 @@
 #include <wpi/units/mass.hpp>
 
 #include "helpers/MockHardware.h"
+#include "helpers/MechanismConcurrency.h"
 #include "helpers/MotorControllerFactory.h"
 #include "helpers/SchedulerHelper.h"
 #include "yams/mechanisms/config/FlyWheelConfig.hpp"
@@ -251,6 +252,19 @@ TEST_CASE_METHOD(ShooterTestFixture, "ShooterTest.ShooterVelocityPID", "[Shooter
       delete shooter;
     }
   }
+}
+
+// The flywheel's SimIterate() on its own thread every millisecond, as a Notifier steps it, while the robot loop
+// drives the motor and runs UpdateTelemetry(), never locks up.
+TEST_CASE_METHOD(ShooterTestFixture, "ShooterTest.FlyWheelNeverLocksUpWithASimulationThread", "[ShooterTest]") {
+  MotorTestParam param{HardwareType::SparkMax, ProfileType::None, "ConcurrentFlyWheel"};
+  auto cfg = MakeShooterSMCConfig(param.profile, param.hardware, nullptr, param.name);
+  auto bundle = MakeBundle(param, cfg);
+  bundle.smc->SetupSimulation();
+  auto* mechanism = CreateShooter(bundle.smc, bundle.subsystem.get());
+  CheckMechanismNeverLocksUp(*mechanism, bundle.smc);
+  CloseBundle(bundle);
+  delete mechanism;
 }
 
 }  // namespace yams::test

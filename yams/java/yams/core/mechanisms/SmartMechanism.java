@@ -172,11 +172,21 @@ public abstract class SmartMechanism {
 
   /**
    * Iterate sim
+   *
+   * <p>YAMS's mechanisms hold the mechanism's lock while this runs, so {@link #simIterate()} can run from its own
+   * thread, such as a {@link org.wpilib.system.Notifier} stepping the simulation every millisecond, while the
+   * robot loop runs {@link #updateTelemetry()}. The motor controller is not thread safe: its setpoints and
+   * getters do not take this lock.
    */
   public abstract void simIterate();
 
   /**
    * Update the mechanism's telemetry.
+   *
+   * <p>YAMS's mechanisms hold the mechanism's lock while this runs, so {@link #simIterate()} can run from its own
+   * thread, such as a {@link org.wpilib.system.Notifier} stepping the simulation every millisecond, while the
+   * robot loop runs {@link #updateTelemetry()}. The motor controller is not thread safe: its setpoints and
+   * getters do not take this lock.
    */
   public abstract void updateTelemetry();
 

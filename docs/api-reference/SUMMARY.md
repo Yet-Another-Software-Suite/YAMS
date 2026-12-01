@@ -141,6 +141,8 @@
     * [VendorSimulationTest](unit-tests/java/vendor-simulation/vendor-simulation-test.md)
   * [hard-stops](unit-tests/java/hard-stops/README.md)
     * [HardStopTest](unit-tests/java/hard-stops/hard-stop-test.md)
+  * [mechanism-concurrency](unit-tests/java/mechanism-concurrency/README.md)
+    * [MechanismConcurrencyTest](unit-tests/java/mechanism-concurrency/mechanism-concurrency-test.md)
   * [swerve-drive](unit-tests/java/swerve-drive/README.md)
     * [SwerveDriveTest](unit-tests/java/swerve-drive/swerve-drive-test.md)
     * [SwerveInputStreamAimTest (Commands v2)](unit-tests/java/swerve-drive/swerve-input-stream-aim-test-commands2.md)

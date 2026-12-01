@@ -130,6 +130,7 @@ Arm::Arm(config::ArmConfig* config, motorcontrollers::SmartMotorController* smc)
 // ---- SmartMechanism overrides -----------------------------------------------
 
 void Arm::SimIterate() {
+  std::scoped_lock lock{m_mechanismMutex};
   if (m_armSim.has_value() && m_smc->GetSimSupplier()) {
     auto* ss = m_smc->GetSimSupplier();
     ss->UpdateSim();
@@ -148,7 +149,10 @@ void Arm::SimIterate() {
   }
 }
 
-void Arm::UpdateTelemetry() { m_smc->UpdateTelemetry(); }
+void Arm::UpdateTelemetry() {
+  std::scoped_lock lock{m_mechanismMutex};
+  m_smc->UpdateTelemetry();
+}
 
 void Arm::VisualizationUpdate() {
   if (m_mechanismLigament) {

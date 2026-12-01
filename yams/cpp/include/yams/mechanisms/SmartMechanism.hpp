@@ -4,6 +4,7 @@
 #pragma once
 
 #include <functional>
+#include <mutex>
 #include <optional>
 #include <string>
 #include <wpi/commands2/CommandPtr.hpp>
@@ -146,6 +147,12 @@ class SmartMechanism {
   wpi::Mechanism2d* GetMechanismWindow();
 
  protected:
+  /**
+   * Held by SimIterate() and UpdateTelemetry(), so SimIterate() can run from its own thread, such as a
+   * Notifier stepping the simulation every millisecond, while the robot loop runs UpdateTelemetry().
+   */
+  std::mutex m_mechanismMutex;
+
   /** Subsystem that this mechanism belongs to (provides command requirements). */
   wpi::cmd::SubsystemBase* m_subsystem{nullptr};
 

@@ -89,6 +89,8 @@ C++ keeps the `IsNear(...)` name for this trigger factory. The Java API renamed 
 | `GetMechanismRoot`     | `wpi::MechanismRoot2d* GetMechanismRoot()`                    | The Mechanism2d visualization root                                                                                                                                                    |
 | `GetName`              | `std::string GetName() const override`                        | Returns the mechanism name                                                                                                                                                            |
 
+`SimIterate()` and `UpdateTelemetry()` hold the flywheel's mutex, so `SimIterate()` can run from its own thread, such as a `Notifier` stepping the simulation every millisecond, while the robot loop runs `UpdateTelemetry()`. The motor controllers are not thread safe: setpoints and getters go straight to them, without the mutex.
+
 ***
 
 ## Inherited from SmartMechanism
