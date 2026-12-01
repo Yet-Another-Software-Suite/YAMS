@@ -43,6 +43,7 @@ import org.wpilib.networktables.NetworkTableInstance;
 import org.wpilib.smartdashboard.Field2d;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.AngularVelocity;
+import org.wpilib.units.measure.Distance;
 import yams.commands3.config.SmartMotorControllerConfig;
 import yams.commands3.config.SwerveDriveConfig;
 import yams.commands3.swerve.SwerveDrive;
@@ -221,20 +222,21 @@ public class SwerveMechanism implements Mechanism {
     lastSkidResult = skidDetector.detect(drive.getModuleStates(), getGyroYawRate());
     SwerveModulePosition[] rawPositions = drive.getModulePositions();
     Rotation2d gyroAngle = drive.getGyroRotation3d().toRotation2d();
-    double[] deltasMeters = new double[rawPositions.length];
+    Distance[] deltas = new Distance[rawPositions.length];
     Rotation2d[] moduleAngles = new Rotation2d[rawPositions.length];
     for (int i = 0; i < rawPositions.length; i++) {
-      deltasMeters[i] = rawPositions[i].distance - lastRawPositions[i].distance;
+      deltas[i] = Meters.of(rawPositions[i].distance - lastRawPositions[i].distance);
       moduleAngles[i] = rawPositions[i].angle;
     }
     // A slipping wheel gets the travel the gripping wheels say it had, rather than its own (too far)
     // or none (which would read as stopped and undercount the robot's travel).
-    double[] correctedDeltas =
+    Distance[] correctedDeltas =
         skidDetector.correctSlippingDeltas(
-            deltasMeters, moduleAngles, gyroAngle.minus(lastGyroAngle).getRadians(), lastSkidResult);
+            deltas, moduleAngles, gyroAngle.minus(lastGyroAngle).getMeasure(), lastSkidResult);
     for (int i = 0; i < rawPositions.length; i++) {
       filteredPositions[i] =
-          new SwerveModulePosition(filteredPositions[i].distance + correctedDeltas[i], rawPositions[i].angle);
+          new SwerveModulePosition(
+              filteredPositions[i].distance + correctedDeltas[i].in(Meters), rawPositions[i].angle);
       lastRawPositions[i] = new SwerveModulePosition(rawPositions[i].distance, rawPositions[i].angle);
     }
     lastGyroAngle = gyroAngle;

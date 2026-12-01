@@ -4,7 +4,9 @@
 package first.robot;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.wpilib.units.Units.Meters;
 import static org.wpilib.units.Units.MetersPerSecond;
+import static org.wpilib.units.Units.Radians;
 import static org.wpilib.units.Units.RadiansPerSecond;
 
 import java.util.SplittableRandom;
@@ -14,6 +16,7 @@ import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
 import org.wpilib.math.kinematics.SwerveDriveKinematics;
 import org.wpilib.math.kinematics.SwerveModuleVelocity;
+import org.wpilib.units.measure.Distance;
 
 class SkidDetectorTest {
   private static final Translation2d[] SQUARE_06M = new Translation2d[] {
@@ -110,7 +113,9 @@ class SkidDetectorTest {
         new SkidDetector.Result(1.75, true, new boolean[] {true, false, false, false}, 1);
 
     double[] corrected =
-        detector.correctSlippingDeltas(new double[] {0.035, 0.02, 0.02, 0.02}, angles, 0.0, slipping);
+        inMeters(
+            detector.correctSlippingDeltas(
+                meters(0.035, 0.02, 0.02, 0.02), angles, Radians.of(0.0), slipping));
 
     assertArrayEquals(new double[] {0.02, 0.02, 0.02, 0.02}, corrected, 1e-12);
   }
@@ -135,7 +140,9 @@ class SkidDetectorTest {
     SkidDetector.Result slipping =
         new SkidDetector.Result(1.5, true, new boolean[] {false, false, true, false}, 1);
 
-    double[] corrected = detector.correctSlippingDeltas(measured, angles, dTheta, slipping);
+    double[] corrected =
+        inMeters(
+            detector.correctSlippingDeltas(meters(measured), angles, Radians.of(dTheta), slipping));
 
     assertArrayEquals(truth, corrected, 1e-12);
   }
@@ -147,8 +154,29 @@ class SkidDetectorTest {
     double[] deltas = {0.03, 0.02, 0.02, 0.01};
 
     assertArrayEquals(
-        deltas, detector.correctSlippingDeltas(deltas, angles, 0.0, SkidDetector.Result.noSkid(4)));
+        deltas,
+        inMeters(
+            detector.correctSlippingDeltas(
+                meters(deltas), angles, Radians.of(0.0), SkidDetector.Result.noSkid(4))));
     SkidDetector.Result all = new SkidDetector.Result(3.0, true, new boolean[] {true, true, true, true}, 4);
-    assertArrayEquals(deltas, detector.correctSlippingDeltas(deltas, angles, 0.0, all));
+    assertArrayEquals(
+        deltas,
+        inMeters(detector.correctSlippingDeltas(meters(deltas), angles, Radians.of(0.0), all)));
+  }
+
+  private static Distance[] meters(double... values) {
+    Distance[] out = new Distance[values.length];
+    for (int i = 0; i < values.length; i++) {
+      out[i] = Meters.of(values[i]);
+    }
+    return out;
+  }
+
+  private static double[] inMeters(Distance[] values) {
+    double[] out = new double[values.length];
+    for (int i = 0; i < values.length; i++) {
+      out[i] = values[i].in(Meters);
+    }
+    return out;
   }
 }

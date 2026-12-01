@@ -3,7 +3,9 @@
 
 package first.robot;
 
+import static org.wpilib.units.Units.Meters;
 import static org.wpilib.units.Units.MetersPerSecond;
+import static org.wpilib.units.Units.Radians;
 import static org.wpilib.units.Units.RadiansPerSecond;
 
 import java.util.Arrays;
@@ -11,7 +13,9 @@ import java.util.Objects;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.kinematics.SwerveModuleVelocity;
+import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.AngularVelocity;
+import org.wpilib.units.measure.Distance;
 import org.wpilib.units.measure.LinearVelocity;
 
 /**
@@ -168,28 +172,31 @@ public final class SkidDetector {
    * module is slipping, nothing can be trusted more than anything else, so the deltas are returned
    * unchanged.
    *
-   * @param deltasMeters Each module's distance change since the last loop, in meters.
+   * @param deltas Each module's distance change since the last loop.
    * @param moduleAngles Each module's angle.
-   * @param headingChangeRadians How far the gyro says the robot turned since the last loop (CCW
+   * @param headingChange How far the gyro says the robot turned since the last loop (CCW
    *     positive).
    * @param result This loop's {@link Result} from {@link #detect}.
    * @return The distance changes to give the pose estimator, with slipping modules replaced.
    */
-  public double[] correctSlippingDeltas(
-      double[] deltasMeters,
-      Rotation2d[] moduleAngles,
-      double headingChangeRadians,
-      Result result) {
-    Objects.requireNonNull(deltasMeters, "deltasMeters");
+  public Distance[] correctSlippingDeltas(
+      Distance[] deltas, Rotation2d[] moduleAngles, Angle headingChange, Result result) {
+    Objects.requireNonNull(deltas, "deltas");
     Objects.requireNonNull(moduleAngles, "moduleAngles");
+    Objects.requireNonNull(headingChange, "headingChange");
     Objects.requireNonNull(result, "result");
     int n = moduleLocations.length;
-    if (deltasMeters.length != n || moduleAngles.length != n) {
+    if (deltas.length != n || moduleAngles.length != n) {
       throw new IllegalArgumentException("Expected " + n + " module deltas and angles.");
     }
-    double[] corrected = deltasMeters.clone();
+    Distance[] corrected = deltas.clone();
+    double headingChangeRadians = headingChange.in(Radians);
     if (result.slippingModuleCount() == 0 || !Double.isFinite(headingChangeRadians)) {
       return corrected;
+    }
+    double[] deltasMeters = new double[n];
+    for (int i = 0; i < n; i++) {
+      deltasMeters[i] = deltas[i].in(Meters);
     }
 
     // Chassis translation from the gripping modules: each one's travel minus the turn's share.
@@ -220,7 +227,8 @@ public final class SkidDetector {
       Translation2d loc = moduleLocations[i];
       double moduleX = translationX - headingChangeRadians * loc.getY();
       double moduleY = translationY + headingChangeRadians * loc.getX();
-      corrected[i] = moduleX * moduleAngles[i].getCos() + moduleY * moduleAngles[i].getSin();
+      corrected[i] =
+          Meters.of(moduleX * moduleAngles[i].getCos() + moduleY * moduleAngles[i].getSin());
     }
     return corrected;
   }
