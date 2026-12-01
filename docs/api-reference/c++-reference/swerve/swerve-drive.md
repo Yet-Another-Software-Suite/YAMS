@@ -112,7 +112,7 @@ When both a translation and a rotation controller are configured, `SwerveDrive` 
 | `GetConfig`       | `SwerveDriveConfig& GetConfig()`                                | Returns a reference to the config.                          |
 | `GetKinematics`   | `wpi::math::SwerveDriveKinematics<NumModules>& GetKinematics()` | Returns the kinematics object.                              |
 
-The drive is thread safe: every method that reads or changes its state holds the drive's recursive mutex. So `SimIterate()` can run from its own thread, such as a `wpi::Notifier` stepping the simulation every millisecond, while the robot loop drives the robot.
+The drive is thread safe: every method that reads or changes its state holds the drive's recursive mutex. So `SimIterate()` can run from its own thread, such as a `wpi::Notifier` stepping the simulation every millisecond, while the robot loop drives the robot. The gyro supplier runs while the lock is held, so it must never wait on another thread: see [SwerveDriveConfig](swerve-drive-config.md#builder-methods).
 
 ***
 

@@ -66,7 +66,7 @@ public class SwerveDrive extends yams.core.mechanisms.swerve.SwerveDrive {
       // The tuning command requires the drive, so the default drive command does not undo its setpoints.
       Subsystem[] requirements = subsystem == null ? new Subsystem[0] : new Subsystem[] {subsystem};
       NetworkTablesBackends.ensureTuningTunableBackend();
-      Tunables.publish("Tuning/" + getName() + "/Live Tuning", Commands.startRun(this::startDriveToPoseTuning, this::applyTuningValues, requirements).finallyDo(this::stopTuning).withName("Live Tuning"));
+      Tunables.publish("Tuning/" + getName() + "/Live Tuning", Commands.startRun(this::startDriveToPoseTuning, this::applyTuningValues, requirements).finallyDo(() -> m_swerveTelemetry.stopTuning(this)).withName("Live Tuning"));
     }
   }
 

@@ -66,6 +66,10 @@ All methods return `SwerveDriveConfig&` for chaining.
 Both `WithTelemetry` overloads require a name; there is no name-less `WithTelemetry(...)` or standalone `WithTelemetryName(...)` on `SwerveDriveConfig` (unlike, say, `SmartMotorControllerConfig`). `SwerveDriveConfig` also has no `WithDataLogName(...)`/`GetDataLogName()` of its own: DataLog output is configured on a `SwerveDriveTelemetryConfig` instead. See below.
 {% endhint %}
 
+{% hint style="warning" %}
+The [`SwerveDrive`](swerve-drive.md) calls the gyro supplier given to `WithRotation` or `WithGyro` while holding its lock. Keep the supplier fast, and never let it wait on another thread. If it waits for a lock, or a result, from a thread that is itself waiting to use the drive, such as a vision thread calling `AddVisionMeasurement()`, the two lock up. Read the gyro's latest value instead.
+{% endhint %}
+
 ***
 
 ## DataLog telemetry

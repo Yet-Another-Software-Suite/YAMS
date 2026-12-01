@@ -246,16 +246,12 @@ class SwerveDrive {
    */
   bool IsNear(wpi::math::Pose2d pose, wpi::units::meter_t translationTolerance,
               wpi::units::degree_t rotationTolerance) {
-    std::scoped_lock lock{m_mutex};
     return GetDistanceFromPose(pose) <= translationTolerance &&
            wpi::units::math::abs(GetAngleDifferenceFromPose(pose)) <= rotationTolerance;
   }
 
   /** Stop the drive by commanding zero chassis speeds. */
-  void Stop() {
-    std::scoped_lock lock{m_mutex};
-    SetRobotRelativeChassisSpeeds(wpi::math::ChassisVelocities{});
-  }
+  void Stop() { SetRobotRelativeChassisSpeeds(wpi::math::ChassisVelocities{}); }
 
   /**
    * Drive to the target pose, primarily for use in Live Tuning; could also be used for setpoint
@@ -269,7 +265,6 @@ class SwerveDrive {
    *     not configured.
    */
   wpi::math::ChassisVelocities DriveToPoseSetpoint(wpi::math::Pose2d targetPose) {
-    std::scoped_lock lock{m_mutex};
     return DriveToPoseSetpoint(targetPose, GetPose(), GetRotation());
   }
 
@@ -430,7 +425,6 @@ class SwerveDrive {
    * @param fieldRelativeSpeeds Desired field-relative chassis speeds.
    */
   void SetFieldRelativeChassisSpeeds(wpi::math::ChassisVelocities fieldRelativeSpeeds) {
-    std::scoped_lock lock{m_mutex};
     SetRobotRelativeChassisSpeeds(
         (fieldRelativeSpeeds)
             .ToRobotRelative(GetRotation()));
@@ -482,10 +476,7 @@ class SwerveDrive {
    * correct. Field-relative driving, driving to a pose and SwerveInputStream's heading control use
    * it to turn field-relative speeds into module states. GetGyroAngle() is the gyro's own reading.
    */
-  wpi::math::Rotation2d GetRotation() {
-    std::scoped_lock lock{m_mutex};
-    return GetPose().Rotation();
-  }
+  wpi::math::Rotation2d GetRotation() { return GetPose().Rotation(); }
 
   /**
    * Reset odometry to the given pose. Field-relative driving and heading control use the odometry
@@ -518,10 +509,7 @@ class SwerveDrive {
    * @deprecated Use ZeroOdometryHeading(), or ResetOdometry(pose) to set the whole pose.
    */
   [[deprecated("Use ZeroOdometryHeading(), or ResetOdometry(pose) to set the whole pose.")]]
-  void ZeroGyro() {
-    std::scoped_lock lock{m_mutex};
-    ZeroOdometryHeading();
-  }
+  void ZeroGyro() { ZeroOdometryHeading(); }
 
   /**
    * Add a vision measurement to the pose estimator.
@@ -635,7 +623,6 @@ class SwerveDrive {
 
   /** Reset the drive to pose controllers, as at the start of a drive to pose tuning run. */
   void StartDriveToPoseTuning() {
-    std::scoped_lock lock{m_mutex};
     ResetTranslationPID();
     ResetRotationPID();
   }
@@ -663,13 +650,11 @@ class SwerveDrive {
 
   /** Get the robot-relative chassis speeds derived from the module states. */
   wpi::math::ChassisVelocities GetRobotRelativeSpeed() {
-    std::scoped_lock lock{m_mutex};
     return m_kinematics.ToChassisVelocities(GetModuleStates());
   }
 
   /** Get the field-relative chassis speeds derived from the module states and the odometry rotation. */
   wpi::math::ChassisVelocities GetFieldRelativeSpeed() {
-    std::scoped_lock lock{m_mutex};
     return GetRobotRelativeSpeed().ToFieldRelative(GetRotation());
   }
 
@@ -700,7 +685,6 @@ class SwerveDrive {
    * @return Distance in metres.
    */
   wpi::units::meter_t GetDistanceFromPose(wpi::math::Pose2d pose) {
-    std::scoped_lock lock{m_mutex};
     return wpi::units::meter_t{GetPose().Translation().Distance(pose.Translation())};
   }
 
@@ -711,7 +695,6 @@ class SwerveDrive {
    * @return Heading difference in degrees.
    */
   wpi::units::degree_t GetAngleDifferenceFromPose(wpi::math::Pose2d pose) {
-    std::scoped_lock lock{m_mutex};
     return (GetPose() - pose).Rotation().Degrees();
   }
 
@@ -885,10 +868,7 @@ class SwerveDrive {
       // Stop any tuning voltage when the command ends.
       m_driveToPoseTuningCommand.emplace(
           std::move(tuningCommand)
-              .FinallyDo([this] {
-                std::scoped_lock lock{m_mutex};
-                m_swerveTelemetry->StopTuning(this);
-              })
+              .FinallyDo([this] { m_swerveTelemetry->StopTuning(this); })
               .WithName("Live Tuning"));
       telemetry::EnsureTuningTunableBackend();
       wpi::tunables::Publish("Tuning/" + GetName() + "/Live Tuning",

@@ -50,9 +50,13 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  * factories such as {@code drive()} live on {@link yams.commands2.swerve.SwerveDrive}, which
  * extends this class. See that class's Javadoc for a full usage example.
  *
- * <p>The drive is thread safe: every method that reads or changes its state holds the drive's lock, so
+ * <p>{@link #simIterate()}, {@link #updateTelemetry()}, {@link #addVisionMeasurement(Pose2d, double)},
+ * {@link #setVisionMeasurementStdDevs(Matrix)} and {@link #resetOdometry(Pose2d)}, which change the pose
+ * estimator and the simulation, hold the drive's lock. So
  * {@link #simIterate()} can run from its own thread, such as a {@link org.wpilib.system.Notifier} stepping the
- * simulation every millisecond, while the robot loop drives the robot.
+ * simulation every millisecond, while the robot loop updates telemetry and a vision thread adds measurements.
+ * Getters read the latest value without the lock. The gyro supplier runs while the lock is held: see
+ * {@link SwerveDriveConfig#withGyro(java.util.function.Supplier)}.
  */
 public class SwerveDrive {
   /**
@@ -165,7 +169,7 @@ public class SwerveDrive {
    * command layer, e.g. via {@code yams.commands2.swerve.SwerveDrive}'s drive-to-pose tuning
    * command.
    */
-  public synchronized void startDriveToPoseTuning() {
+  public void startDriveToPoseTuning() {
     resetTranslationPID();
     resetRotationPID();
   }
@@ -180,16 +184,8 @@ public class SwerveDrive {
    *                               but no gyro supplier was set with
    *                               {@link SwerveDriveConfig#withGyro(java.util.function.Supplier)}.
    */
-  public synchronized void applyTuningValues() {
+  public void applyTuningValues() {
     m_swerveTelemetry.applyTuningValues(this);
-  }
-
-  /**
-   * Stop live tuning: turn every tuning mode off and hold the modules where they are. Called by the command layer
-   * when its Live Tuning command ends.
-   */
-  protected synchronized void stopTuning() {
-    m_swerveTelemetry.stopTuning(this);
   }
 
   /**
@@ -198,7 +194,7 @@ public class SwerveDrive {
    *
    * @return The robot's attitude.
    */
-  public synchronized Rotation3d getGyroRotation3d() {
+  public Rotation3d getGyroRotation3d() {
     if (RobotBase.isSimulation()) {
       //      if (m_config.getMapleDriveSim().isPresent())
       //      {
@@ -219,7 +215,7 @@ public class SwerveDrive {
    * @return Simulated {@link Pose2d} of the robot. Only updated in simulation by
    *         {@link #simIterate()}; on a real robot this remains the configured starting pose.
    */
-  public synchronized Pose2d getSimPose() {
+  public Pose2d getSimPose() {
     return m_simPose;
   }
 
@@ -229,7 +225,7 @@ public class SwerveDrive {
    *
    * @implNote Not compatible with AdvantageKit
    */
-  public synchronized void lockPose() {
+  public void lockPose() {
     // Turn each wheel toward the robot center without driving it. SwerveModule#setAzimuthAngle skips
     // the velocity deadband, which would otherwise hold these zero speed states where the wheels are.
     for (int i = 0; i < m_modules.length; i++) {
@@ -245,7 +241,7 @@ public class SwerveDrive {
    *
    * @param angle Angle to turn every module to.
    */
-  public synchronized void setAzimuthAngles(Rotation2d angle) {
+  public void setAzimuthAngles(Rotation2d angle) {
     for (int i = 0; i < m_modules.length; i++) {
       m_desiredModuleStates[i] = m_modules[i].setAzimuthAngle(angle);
     }
@@ -260,7 +256,7 @@ public class SwerveDrive {
    *               Clockwise from FL.
    * @implNote Not compatible with AdvantageKit if MapleSim is defined.
    */
-  public synchronized void setSwerveModuleStates(SwerveModuleVelocity[] states) {
+  public void setSwerveModuleStates(SwerveModuleVelocity[] states) {
     for (int i = 0; i < states.length; i++) {
       // if MapleSim is configured, run the swerve states through it.
       //      if (RobotBase.isSimulation() && m_config.getMapleDriveSim().isPresent())
@@ -283,7 +279,7 @@ public class SwerveDrive {
    *                          FR, BL, BR order as {@code states}.
    * @implNote Not compatible with AdvantageKit if MapleSim is defined.
    */
-  public synchronized void setSwerveModuleStates(SwerveModuleVelocity[] states, Force[] feedforwardForces) {
+  public void setSwerveModuleStates(SwerveModuleVelocity[] states, Force[] feedforwardForces) {
     for (int i = 0; i < states.length; i++) {
       m_desiredModuleStates[i] = m_modules[i].setSwerveModuleState(states[i], feedforwardForces[i]);
     }
@@ -343,7 +339,7 @@ public class SwerveDrive {
    *                               but no gyro supplier was set with
    *                               {@link SwerveDriveConfig#withGyro(java.util.function.Supplier)}.
    */
-  public synchronized void setRobotRelativeChassisSpeeds(ChassisVelocities robotRelativeChassisSpeeds) {
+  public void setRobotRelativeChassisSpeeds(ChassisVelocities robotRelativeChassisSpeeds) {
     setRobotRelativeChassisSpeeds(robotRelativeChassisSpeeds, new Force[0]);
   }
 
@@ -362,7 +358,7 @@ public class SwerveDrive {
    *                                  but no gyro supplier was set with
    *                                  {@link SwerveDriveConfig#withGyro(java.util.function.Supplier)}.
    */
-  public synchronized void setRobotRelativeChassisSpeeds(ChassisVelocities robotRelativeChassisSpeeds, Force[] feedforwardForces) {
+  public void setRobotRelativeChassisSpeeds(ChassisVelocities robotRelativeChassisSpeeds, Force[] feedforwardForces) {
     m_desiredChassisSpeeds = robotRelativeChassisSpeeds;
     SwerveModuleVelocity[] states = getStateFromRobotRelativeChassisSpeeds(robotRelativeChassisSpeeds);
     if (feedforwardForces.length == 0) {
@@ -384,7 +380,7 @@ public class SwerveDrive {
    *                               but no gyro supplier was set with
    *                               {@link SwerveDriveConfig#withGyro(java.util.function.Supplier)}.
    */
-  public synchronized void setFieldRelativeChassisSpeeds(ChassisVelocities fieldRelativeChassisSpeeds) {
+  public void setFieldRelativeChassisSpeeds(ChassisVelocities fieldRelativeChassisSpeeds) {
     setRobotRelativeChassisSpeeds(fieldRelativeChassisSpeeds.toRobotRelative(getRotation()));
   }
 
@@ -396,7 +392,7 @@ public class SwerveDrive {
    *
    * @return The robot's rotation from odometry.
    */
-  public synchronized Rotation2d getRotation() {
+  public Rotation2d getRotation() {
     return getPose().getRotation();
   }
 
@@ -405,7 +401,7 @@ public class SwerveDrive {
    *
    * @return The robot's pose
    */
-  public synchronized Pose2d getPose() {
+  public Pose2d getPose() {
     //    if (RobotBase.isSimulation() && m_config.getMapleDriveSim().isPresent())
     //    {
     //      return m_config.getMapleDriveSim().get().getOdometryEstimatedPose();
@@ -442,7 +438,7 @@ public class SwerveDrive {
    * Resets odometry to the same position, but facing toward 0 (red alliance station), so
    * {@link #getRotation()}, which field relative driving uses, reads 0. The gyro is not changed.
    */
-  public synchronized void zeroOdometryHeading() {
+  public void zeroOdometryHeading() {
     resetOdometry(new Pose2d(getPose().getTranslation(), Rotation2d.ZERO));
   }
 
@@ -452,7 +448,7 @@ public class SwerveDrive {
    * @deprecated Use {@link #zeroOdometryHeading()}, or {@link #resetOdometry(Pose2d)} to set the whole pose.
    */
   @Deprecated
-  public synchronized void zeroGyro() {
+  public void zeroGyro() {
     zeroOdometryHeading();
   }
 
@@ -487,12 +483,12 @@ public class SwerveDrive {
   }
 
   /** Resets the auto-align rotational PID controller, if one is configured. */
-  public synchronized void resetRotationPID() {
+  public void resetRotationPID() {
     m_config.getRotationPID().ifPresent(PIDController::reset);
   }
 
   /** Resets the auto-align translation PID controller, if one is configured. */
-  public synchronized void resetTranslationPID() {
+  public void resetTranslationPID() {
     m_config.getTranslationPID().ifPresent(PIDController::reset);
   }
 
@@ -501,7 +497,7 @@ public class SwerveDrive {
    *
    * @param controller {@link PIDController} to use, units given is in Radians.
    */
-  public synchronized void setRotationPID(PIDController controller) {
+  public void setRotationPID(PIDController controller) {
     var currentRotationPID = m_config.getRotationPID();
     if (currentRotationPID.isEmpty() || currentRotationPID.get().getP() != controller.getP() || currentRotationPID.get().getI() != controller.getI() || currentRotationPID.get().getD() != controller.getD()) {
       controller.reset();
@@ -514,7 +510,7 @@ public class SwerveDrive {
    *
    * @param controller {@link PIDController} to reset, Units given is in Meters.
    */
-  public synchronized void setTranslationPID(PIDController controller) {
+  public void setTranslationPID(PIDController controller) {
     var currentTranslationPID = m_config.getTranslationPID();
     if (currentTranslationPID.isEmpty() || currentTranslationPID.get().getP() != controller.getP() || currentTranslationPID.get().getI() != controller.getI() || currentTranslationPID.get().getD() != controller.getD()) {
       controller.reset();
@@ -528,7 +524,7 @@ public class SwerveDrive {
    * @param pose {@link Pose2d} to get the distance from.
    * @return {@link Distance} from the given pose to the robot.
    */
-  public synchronized Distance getDistanceFromPose(Pose2d pose) {
+  public Distance getDistanceFromPose(Pose2d pose) {
     return Meters.of(getPose().getTranslation().getDistance(pose.getTranslation()));
   }
 
@@ -538,7 +534,7 @@ public class SwerveDrive {
    * @param pose {@link Pose2d} to get the angle difference from.
    * @return {@link Angle} difference between the robot's current pose and the given pose.
    */
-  public synchronized Angle getAngleDifferenceFromPose(Pose2d pose) {
+  public Angle getAngleDifferenceFromPose(Pose2d pose) {
     return getPose().minus(pose).getRotation().getMeasure();
   }
 
@@ -550,7 +546,7 @@ public class SwerveDrive {
    * @param rotationTolerance    Maximum heading error from the pose.
    * @return True if the robot is within both tolerances of the pose.
    */
-  public synchronized boolean isNear(Pose2d pose, Distance translationTolerance, Angle rotationTolerance) {
+  public boolean isNear(Pose2d pose, Distance translationTolerance, Angle rotationTolerance) {
     return getDistanceFromPose(pose).lte(translationTolerance) &&
            Math.abs(getAngleDifferenceFromPose(pose).in(Radians)) <= rotationTolerance.in(Radians);
   }
@@ -561,7 +557,7 @@ public class SwerveDrive {
    * @throws IllegalStateException if a gyro angular velocity scale factor is configured but no gyro
    *                               supplier was set with {@code withGyro(Supplier)}.
    */
-  public synchronized void stop() {
+  public void stop() {
     setRobotRelativeChassisSpeeds(new ChassisVelocities());
   }
 
@@ -576,7 +572,7 @@ public class SwerveDrive {
    * @throws SwerveDriveConfigurationException if the translation PID controller is not configured.
    * @throws SwerveDriveConfigurationException if the rotation PID controller is not configured.
    */
-  public synchronized ChassisVelocities driveToPoseSetpoint(Pose2d targetPose) {
+  public ChassisVelocities driveToPoseSetpoint(Pose2d targetPose) {
     return driveToPoseSetpoint(targetPose, getPose(), getRotation());
   }
 
@@ -594,7 +590,7 @@ public class SwerveDrive {
    * @throws SwerveDriveConfigurationException if the translation PID controller is not configured.
    * @throws SwerveDriveConfigurationException if the rotation PID controller is not configured.
    */
-  public synchronized ChassisVelocities driveToPoseSetpoint(Pose2d targetPose, Pose2d currentPose, Rotation2d heading) {
+  public ChassisVelocities driveToPoseSetpoint(Pose2d targetPose, Pose2d currentPose, Rotation2d heading) {
     var rotationPID = m_config.getRotationPID().orElseThrow(() -> new SwerveDriveConfigurationException("No rotation PID controller configured", "Cannot drive to pose", "withRotationController(PIDController)"));
     var translationPID = m_config.getTranslationPID().orElseThrow(() -> new SwerveDriveConfigurationException("No translation PID controller configured", "Cannot drive to pose", "withTranslationController(PIDController)"));
     // Plain field-frame translation delta (not Pose2d.minus(), which expresses the result in
@@ -709,7 +705,7 @@ public class SwerveDrive {
    *
    * @return Robot relative speed of the drive.
    */
-  public synchronized ChassisVelocities getRobotRelativeSpeed() {
+  public ChassisVelocities getRobotRelativeSpeed() {
     return m_kinematics.toChassisVelocities(getModuleStates());
   }
 
@@ -718,7 +714,7 @@ public class SwerveDrive {
    *
    * @return Field relative speed of the drive.
    */
-  public synchronized ChassisVelocities getFieldRelativeSpeed() {
+  public ChassisVelocities getFieldRelativeSpeed() {
     return getRobotRelativeSpeed().toFieldRelative(getRotation());
   }
 
@@ -727,7 +723,7 @@ public class SwerveDrive {
    *
    * @return {@link SwerveModulePosition} of the modules.
    */
-  public synchronized SwerveModulePosition[] getModulePositions() {
+  public SwerveModulePosition[] getModulePositions() {
     // If MapleSim is configured, return the simulated positions.
     //    if (RobotBase.isSimulation() && m_config.getMapleDriveSim().isPresent())
     //    {
@@ -741,7 +737,7 @@ public class SwerveDrive {
    *
    * @return {@link SwerveModuleVelocity} of the modules.
    */
-  public synchronized SwerveModuleVelocity[] getModuleStates() {
+  public SwerveModuleVelocity[] getModuleStates() {
     // If MapleSim is configured, return the simulated states.
     //    if (RobotBase.isSimulation() && m_config.getMapleDriveSim().isPresent())
     //    {
@@ -784,7 +780,7 @@ public class SwerveDrive {
    * @return Robot-relative {@link ChassisVelocities} last commanded to the drive. Defaults to a
    *         zeroed {@link ChassisVelocities} if the drive has never been commanded.
    */
-  public synchronized ChassisVelocities getDesiredChassisSpeeds() {
+  public ChassisVelocities getDesiredChassisSpeeds() {
     return m_desiredChassisSpeeds;
   }
 
@@ -794,7 +790,7 @@ public class SwerveDrive {
    * @return {@link SwerveModuleVelocity}s last commanded to the drive. Defaults to a zeroed
    *         {@link SwerveModuleVelocity}s if the drive has never been commanded.
    */
-  public synchronized SwerveModuleVelocity[] getDesiredModuleStates() {
+  public SwerveModuleVelocity[] getDesiredModuleStates() {
     return m_desiredModuleStates;
   }
 

@@ -80,7 +80,7 @@ public class SwerveDrive extends yams.core.mechanisms.swerve.SwerveDrive {
       };
       var builder = mechanism == null ? Command.noRequirements(tuning) : mechanism.run(tuning);
       NetworkTablesBackends.ensureTuningTunableBackend();
-      Tunables.publish("Tuning/" + getName() + "/Live Tuning", new CommandTunable(builder.whenCanceled(this::stopTuning).named("Live Tuning")));
+      Tunables.publish("Tuning/" + getName() + "/Live Tuning", new CommandTunable(builder.whenCanceled(() -> m_swerveTelemetry.stopTuning(this)).named("Live Tuning")));
     }
   }
 
