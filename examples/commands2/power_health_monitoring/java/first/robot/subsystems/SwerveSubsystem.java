@@ -172,7 +172,7 @@ public class SwerveSubsystem extends SubsystemBase {
     statePub = table.getStringTopic("State").publish();
   }
 
-  /** Sums supply current (or stator current fallback on SPARK controllers) across drive motors. */
+  /** Sums supply current (or stator current on SPARK controllers) across all eight swerve motors. */
   public Current getTotalMotorCurrent() {
     double totalAmps = 0.0;
     for (SmartMotorController motor : allMotors) {
