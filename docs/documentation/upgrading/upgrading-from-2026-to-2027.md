@@ -45,12 +45,10 @@ WPILib's packages now start with `org.wpilib` instead of `edu.wpi.first`. Use yo
 
 Build. A few classes moved to a different package too, so their imports still show red. For each one, delete the import, then click the class name and use VS Code's quick fix (**Ctrl+.**, or **Cmd+.** on macOS) to import it from its new place. The common ones:
 
-| Class | 2027 import |
-| --- | --- |
-| `DCMotor` | `org.wpilib.math.system.DCMotor` |
-| `Matrix`, `VecBuilder` | `org.wpilib.math.linalg.Matrix`, `org.wpilib.math.linalg.VecBuilder` |
-| `Timer` | `org.wpilib.system.Timer` |
-| `Trigger` | `org.wpilib.command2.button.Trigger` |
+* `DCMotor` from `org.wpilib.math.system.DCMotor`
+* `Matrix`, `VecBuilder` from `org.wpilib.math.linalg.Matrix`, `org.wpilib.math.linalg.VecBuilder`
+* `Timer` from `org.wpilib.system.Timer`
+* `Trigger` from `org.wpilib.command2.button.Trigger`
 
 Some vendor constructors now take a CAN bus too, for example `new TalonFX(1, new CANBus(CANPort.CAN_S0))` and `new SparkMax(CANPorts.fromBusId(1), 2, MotorType.kBrushless)`.
 
@@ -64,12 +62,9 @@ YAMS is now split into `yams.core`, which works with any command framework, and 
 
 1. **Add `.core` after `yams`**: replace `import yams.` with `import yams.core.`. For example, `yams.motorcontrollers.local.SparkWrapper` becomes `yams.core.motorcontrollers.local.SparkWrapper`, and `yams.mechanisms.config.ArmConfig` becomes `yams.core.mechanisms.config.ArmConfig`.
 2. **Then import these from `yams.commands2`** (or `yams.commands3`) instead:
-
-| Classes | Import from |
-| --- | --- |
-| `Arm`, `Elevator`, `Pivot`, `FlyWheel`, `DifferentialMechanism`, `DoubleJointedArm` | `yams.commands2.mechanisms` |
-| `SmartMotorControllerConfig`, `SwerveDriveConfig` | `yams.commands2.config` |
-| `SwerveDrive`, `SwerveInputStream` | `yams.commands2.swerve` |
+   * `Arm`, `Elevator`, `Pivot`, `FlyWheel`, `DifferentialMechanism`, `DoubleJointedArm` from `yams.commands2.mechanisms`
+   * `SmartMotorControllerConfig`, `SwerveDriveConfig` from `yams.commands2.config`
+   * `SwerveDrive`, `SwerveInputStream` from `yams.commands2.swerve`
 
 `yams.core` has classes with the same names, but they can't create commands, so always import these ones from `yams.commands2`.
 
@@ -166,10 +161,8 @@ For a flywheel, use its diameter as the length. If you know the moment of inerti
 
 #### Renamed: `isNear` Trigger and `withIdleMode`
 
-| 2026 | 2027 |
-| --- | --- |
-| `arm.isNear(angle, tolerance)` used as a `Trigger` | [`arm.near(angle, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#triggers) |
-| `.withIdleMode(MotorMode.BRAKE)` | [`.withZeroPower(MotorMode.BRAKE)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) |
+* `arm.isNear(angle, tolerance)` used as a `Trigger` → [`arm.near(angle, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#triggers)
+* `.withIdleMode(MotorMode.BRAKE)` → [`.withZeroPower(MotorMode.BRAKE)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings)
 
 [`isNear(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) still exists as a `boolean` check, for use outside a command. In C++ the Trigger factory is still `IsNear(...)`, and `withIdleMode` is `WithZeroPower`.
 
@@ -177,13 +170,12 @@ For a flywheel, use its diameter as the length. If you know the moment of inerti
 
 #### Renamed getters
 
-| 2026 | 2027 (Java) | 2027 (C++) |
-| --- | --- | --- |
-| `getZeroOffset()` | `getExternalEncoderZeroOffset()` | `GetExternalEncoderZeroOffset()` |
-| `getExternalEncoderPosition()` | `getExternalEncoderMechanismPosition()` | `GetExternalEncoderMechanismPosition()` |
-| `getExternalEncoderVelocity()` | `getExternalEncoderMechanismVelocity()` | `GetExternalEncoderMechanismVelocity()` |
-| (new) | `getRelativeMechanismPosition()` | `GetRelativeMechanismPosition()` |
-| (new) | `getRelativeMechanismVelocity()` | `GetRelativeMechanismVelocity()` |
+* `getZeroOffset()` → `getExternalEncoderZeroOffset()` (C++ `GetExternalEncoderZeroOffset()`)
+* `getExternalEncoderPosition()` → `getExternalEncoderMechanismPosition()` (C++ `GetExternalEncoderMechanismPosition()`)
+* `getExternalEncoderVelocity()` → `getExternalEncoderMechanismVelocity()` (C++ `GetExternalEncoderMechanismVelocity()`)
+* New: `getRelativeMechanismPosition()` and `getRelativeMechanismVelocity()` (C++ `GetRelativeMechanismPosition()`, `GetRelativeMechanismVelocity()`)
+
+Good to know:
 
 * `getMechanismPosition()` and `getMechanismVelocity()` are unchanged: they read the external encoder when [`withUseExternalFeedbackEncoder(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-external-encoder) is set, otherwise the motor's own encoder.
 * The external encoder getters return an empty `Optional` when no external encoder is attached.
