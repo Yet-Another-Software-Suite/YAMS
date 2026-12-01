@@ -56,7 +56,7 @@ Each row is one part of the idea, and how `PowerHealthMonitor` in the example do
 | Slowing the drive smoothly | A throttle scale from 1.0 at `throttleStartVoltage` (11.0 V) down to `minThrottleScale` (0.35) at `throttleFloorVoltage` (9.0 V), in a straight line. The drive multiplies its speeds by it. |
 
 {% hint style="info" %}
-**Testing in simulation:** turn on battery discharge in YAMS with [`BatterySim.enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) (see [How do I enable battery discharge simulation?](../../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md)) so long runs drain the simulated battery. The example does this in its `Robot` constructor.
+**Testing in simulation:** turn on battery discharge in YAMS with [`BatterySim.enableDischarge(...)`](../../../api-reference/java-reference/sensor/battery-sim.md#discharge-simulation) (see [How do I enable battery discharge simulation?](../../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md)) so long runs drain the simulated battery. The example does this in its `Robot` constructor.
 {% endhint %}
 
 ## WPILib building blocks
