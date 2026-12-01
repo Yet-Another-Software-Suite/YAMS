@@ -15,7 +15,7 @@ The [`tilt_scaled_odometry` example](https://github.com/Yet-Another-Software-Sui
 **It builds on:** the [Swerve Drive](../../tutorials/swerve-drive/) tutorial, whose drive it reuses.
 
 {% hint style="info" %}
-The example uses only the drive's public getters ([`getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) and [`getModulePositions()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)), so it needs no changes to YAMS. The C++ port of YAMS has the same getters (`GetGyroRotation3d()` and `GetModulePositions()`), so the same approach works there too.
+The example uses only the drive's public getters ([`getGyroRotation3d()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) and [`getModulePositions()`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose)), so it needs no changes to YAMS. The C++ port of YAMS has the same getters (`GetGyroRotation3d()` and `GetModulePositions()`), so the same approach works there too.
 {% endhint %}
 
 ## Run it first
@@ -192,7 +192,7 @@ public void robotPeriodic() {
 
 The example has no camera, so nothing calls `addVisionMeasurement` yet. It returns whether the measurement was used, so you can log how many frames the tilt check drops.
 
-The tilt-scaled estimator gets the gyro's own angle (`attitude.toRotation2d()`), not [`drive.getRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro). That is YAMS's estimated heading, which vision and [`zeroGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) change, so the second estimate's heading would jump with them. The **Y** button (`zeroGyro()` on the subsystem) runs `zeroHeading()`, which zeroes the heading of both estimates.
+The tilt-scaled estimator gets the gyro's own angle (`attitude.toRotation2d()`), not [`drive.getRotation()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro). That is YAMS's estimated heading, which vision and [`zeroGyro()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) change, so the second estimate's heading would jump with them. The **Y** button (`zeroGyro()` on the subsystem) runs `zeroHeading()`, which zeroes the heading of both estimates.
 
 ## Make it yours
 
@@ -233,7 +233,7 @@ boolean used = swerve.addVisionMeasurement(visionPose, Seconds.of(timestampSecon
 {% step %}
 ### Reset both estimates together
 
-When you set the robot's pose, such as at the start of autonomous, call the subsystem's `resetOdometry(Pose2d)`, which also calls `tiltScaler.reset(...)`. Resetting only the YAMS drive leaves the second estimate where it was. If you reset it yourself, pass the gyro's own angle ([`drive.getGyroRotation3d().toRotation2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro)) to `resetPosition`, as `resetOdometry` does.
+When you set the robot's pose, such as at the start of autonomous, call the subsystem's `resetOdometry(Pose2d)`, which also calls `tiltScaler.reset(...)`. Resetting only the YAMS drive leaves the second estimate where it was. If you reset it yourself, pass the gyro's own angle ([`drive.getGyroRotation3d().toRotation2d()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro)) to `resetPosition`, as `resetOdometry` does.
 
 **Check it:** right after a reset, the robot and the `Tilt-Scaled Pose` sit on the same spot on the 2D field.
 {% endstep %}
