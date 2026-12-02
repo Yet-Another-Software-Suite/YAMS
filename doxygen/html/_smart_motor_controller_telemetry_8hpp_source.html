@@ -235,7 +235,7 @@ $(function() { codefold.init(0); });
 <div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <span class="keywordflow">if</span> (tuningTable &amp;&amp; m_tunable) {</div>
 <div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>      <span class="keyword">auto</span> topic = tuningTable-&gt;GetDoubleTopic(m_key);</div>
 <div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>      <span class="keywordflow">if</span> (m_unit != <span class="stringliteral">&quot;none&quot;</span>) {</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        topic.SetProperties(wpi::util::json{{<span class="stringliteral">&quot;units&quot;</span>, m_unit}});</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        topic.SetProperties(wpi::util::json::object(<span class="stringliteral">&quot;unit&quot;</span>, std::string{m_unit}));</div>
 <div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>      }</div>
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>      m_subPublisher = topic.Publish();</div>
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>      m_subPublisher-&gt;SetDefault(m_defaultValue);</div>
@@ -243,7 +243,7 @@ $(function() { codefold.init(0); });
 <div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (dataTable) {</div>
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>      <span class="keyword">auto</span> topic = dataTable-&gt;GetDoubleTopic(m_key);</div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>      <span class="keywordflow">if</span> (m_unit != <span class="stringliteral">&quot;none&quot;</span>) {</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        topic.SetProperties(wpi::util::json{{<span class="stringliteral">&quot;units&quot;</span>, m_unit}});</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        topic.SetProperties(wpi::util::json::object(<span class="stringliteral">&quot;unit&quot;</span>, std::string{m_unit}));</div>
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>      }</div>
 <div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>      m_publisher = topic.Publish();</div>
 <div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>      m_publisher-&gt;SetDefault(m_defaultValue);</div>
@@ -263,336 +263,338 @@ $(function() { codefold.init(0); });
 <div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    std::string path = prefix;</div>
 <div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <span class="keywordflow">if</span> (!path.empty() &amp;&amp; path.back() != <span class="charliteral">&#39;/&#39;</span>) path += <span class="charliteral">&#39;/&#39;</span>;</div>
 <div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    path += m_unit + <span class="charliteral">&#39;/&#39;</span> + m_key;</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    m_dataLogEntry = wpi::log::DoubleLogEntry{wpi::DataLogManager::GetLog(), path};</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>  }</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    m_dataLogEntry = wpi::log::DoubleLogEntry{</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        wpi::DataLogManager::GetLog(), path,</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        m_unit != <span class="stringliteral">&quot;none&quot;</span> ? <span class="stringliteral">&quot;{\&quot;unit\&quot;: \&quot;&quot;</span> + m_unit + <span class="stringliteral">&quot;\&quot;}&quot;</span> : std::string{}};</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>  }</div>
 </div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span> </div>
-<div class="foldopen" id="foldopen00229" data-start="{" data-end="}">
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a3b18023311bde305553bbfd145675cd9">  229</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a3b18023311bde305553bbfd145675cd9">TransformUnit</a>(<span class="keyword">const</span> <a class="code hl_class" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller_config.html">motorcontrollers::SmartMotorControllerConfig</a>&amp; cfg) {</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    <span class="keywordtype">bool</span> linear = cfg.<a class="code hl_function" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller_config.html#a11580935170d2a9aef3a3ee2745b678e">GetLinearClosedLoopControllerUse</a>();</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    <span class="keywordflow">if</span> (m_unit == <span class="stringliteral">&quot;tunable_position&quot;</span>) {</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>      m_unit = linear ? <span class="stringliteral">&quot;meter&quot;</span> : <span class="stringliteral">&quot;degrees&quot;</span>;</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_unit == <span class="stringliteral">&quot;position&quot;</span>) {</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>      m_unit = linear ? <span class="stringliteral">&quot;meter&quot;</span> : <span class="stringliteral">&quot;rotations&quot;</span>;</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_unit == <span class="stringliteral">&quot;tunable_velocity&quot;</span>) {</div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>      m_unit = linear ? <span class="stringliteral">&quot;meter_per_second&quot;</span> : <span class="stringliteral">&quot;rotations_per_minute&quot;</span>;</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_unit == <span class="stringliteral">&quot;velocity&quot;</span>) {</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>      m_unit = linear ? <span class="stringliteral">&quot;meter_per_second&quot;</span> : <span class="stringliteral">&quot;rotation_per_second&quot;</span>;</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_unit == <span class="stringliteral">&quot;tunable_acceleration&quot;</span>) {</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>      m_unit = linear ? <span class="stringliteral">&quot;meter_per_second_per_second&quot;</span> : <span class="stringliteral">&quot;rotations_per_minute_per_second&quot;</span>;</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_unit == <span class="stringliteral">&quot;acceleration&quot;</span>) {</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>      m_unit = linear ? <span class="stringliteral">&quot;meter_per_second_per_second&quot;</span> : <span class="stringliteral">&quot;rotation_per_second_per_second&quot;</span>;</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    }</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>  }</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span> </div>
+<div class="foldopen" id="foldopen00231" data-start="{" data-end="}">
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a3b18023311bde305553bbfd145675cd9">  231</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a3b18023311bde305553bbfd145675cd9">TransformUnit</a>(<span class="keyword">const</span> <a class="code hl_class" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller_config.html">motorcontrollers::SmartMotorControllerConfig</a>&amp; cfg) {</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    <span class="keywordtype">bool</span> linear = cfg.<a class="code hl_function" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller_config.html#a11580935170d2a9aef3a3ee2745b678e">GetLinearClosedLoopControllerUse</a>();</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    <span class="keywordflow">if</span> (m_unit == <span class="stringliteral">&quot;tunable_position&quot;</span>) {</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>      m_unit = linear ? <span class="stringliteral">&quot;meter&quot;</span> : <span class="stringliteral">&quot;degrees&quot;</span>;</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_unit == <span class="stringliteral">&quot;position&quot;</span>) {</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>      m_unit = linear ? <span class="stringliteral">&quot;meter&quot;</span> : <span class="stringliteral">&quot;rotations&quot;</span>;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_unit == <span class="stringliteral">&quot;tunable_velocity&quot;</span>) {</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>      m_unit = linear ? <span class="stringliteral">&quot;meter_per_second&quot;</span> : <span class="stringliteral">&quot;rotations_per_minute&quot;</span>;</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_unit == <span class="stringliteral">&quot;velocity&quot;</span>) {</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>      m_unit = linear ? <span class="stringliteral">&quot;meter_per_second&quot;</span> : <span class="stringliteral">&quot;rotation_per_second&quot;</span>;</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_unit == <span class="stringliteral">&quot;tunable_acceleration&quot;</span>) {</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>      m_unit = linear ? <span class="stringliteral">&quot;meter_per_second_per_second&quot;</span> : <span class="stringliteral">&quot;rotations_per_minute_per_second&quot;</span>;</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_unit == <span class="stringliteral">&quot;acceleration&quot;</span>) {</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>      m_unit = linear ? <span class="stringliteral">&quot;meter_per_second_per_second&quot;</span> : <span class="stringliteral">&quot;rotation_per_second_per_second&quot;</span>;</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    }</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>  }</div>
 </div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span> </div>
-<div class="foldopen" id="foldopen00253" data-start="{" data-end="}">
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#ab0dd3e32ff448a1f3c45a1e7a4aa5321">  253</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#ab0dd3e32ff448a1f3c45a1e7a4aa5321">ForceSet</a>(<span class="keywordtype">double</span> value) {</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    <span class="keywordflow">if</span> (m_subPublisher) {</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>      m_subPublisher-&gt;Set(value);</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_publisher) {</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>      m_publisher-&gt;Set(value);</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    }</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>  }</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span> </div>
+<div class="foldopen" id="foldopen00255" data-start="{" data-end="}">
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#ab0dd3e32ff448a1f3c45a1e7a4aa5321">  255</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#ab0dd3e32ff448a1f3c45a1e7a4aa5321">ForceSet</a>(<span class="keywordtype">double</span> value) {</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    <span class="keywordflow">if</span> (m_subPublisher) {</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>      m_subPublisher-&gt;Set(value);</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_publisher) {</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>      m_publisher-&gt;Set(value);</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    }</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>  }</div>
 </div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span> </div>
-<div class="foldopen" id="foldopen00267" data-start="{" data-end="}">
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a80f0342145e609386038a6c86412aba9">  267</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a80f0342145e609386038a6c86412aba9">Set</a>(<span class="keywordtype">double</span> value) {</div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    <span class="keywordflow">if</span> (!m_enabled) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    <span class="keywordflow">if</span> (m_dataLogEntry) {</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>      m_dataLogEntry-&gt;Append(value);</div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    }</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    <span class="keywordflow">if</span> (m_subscriber) {</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>      <span class="keywordtype">double</span> tuningValue = m_subscriber-&gt;Get(m_defaultValue);</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>      <span class="keywordflow">if</span> (tuningValue != value) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    }</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    <span class="keywordflow">if</span> (m_publisher) {</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>      m_publisher-&gt;Set(value);</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    }</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>  }</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span> </div>
+<div class="foldopen" id="foldopen00269" data-start="{" data-end="}">
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a80f0342145e609386038a6c86412aba9">  269</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a80f0342145e609386038a6c86412aba9">Set</a>(<span class="keywordtype">double</span> value) {</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    <span class="keywordflow">if</span> (!m_enabled) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    <span class="keywordflow">if</span> (m_dataLogEntry) {</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>      m_dataLogEntry-&gt;Append(value);</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    }</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    <span class="keywordflow">if</span> (m_subscriber) {</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>      <span class="keywordtype">double</span> tuningValue = m_subscriber-&gt;Get(m_defaultValue);</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>      <span class="keywordflow">if</span> (tuningValue != value) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    }</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    <span class="keywordflow">if</span> (m_publisher) {</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>      m_publisher-&gt;Set(value);</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    }</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>  }</div>
 </div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span> </div>
-<div class="foldopen" id="foldopen00287" data-start="{" data-end="}">
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a26004a1e3c13914925147b9d34393f21">  287</a></span>  <span class="keywordtype">double</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a26004a1e3c13914925147b9d34393f21">Get</a>()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    <span class="keywordflow">if</span> (!m_enabled) <span class="keywordflow">return</span> m_defaultValue;</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    <span class="keywordflow">if</span> (m_subscriber) {</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>      <span class="keywordflow">return</span> m_subscriber-&gt;Get(m_defaultValue);</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    }</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Tuning table not configured for &quot;</span> + m_key + <span class="stringliteral">&quot;!&quot;</span>);</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>  }</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span> </div>
+<div class="foldopen" id="foldopen00289" data-start="{" data-end="}">
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a26004a1e3c13914925147b9d34393f21">  289</a></span>  <span class="keywordtype">double</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a26004a1e3c13914925147b9d34393f21">Get</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>    <span class="keywordflow">if</span> (!m_enabled) <span class="keywordflow">return</span> m_defaultValue;</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    <span class="keywordflow">if</span> (m_subscriber) {</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>      <span class="keywordflow">return</span> m_subscriber-&gt;Get(m_defaultValue);</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    }</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Tuning table not configured for &quot;</span> + m_key + <span class="stringliteral">&quot;!&quot;</span>);</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>  }</div>
 </div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span> </div>
-<div class="foldopen" id="foldopen00300" data-start="{" data-end="}">
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a3068f091eb0c2fdb22982493b1032d32">  300</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a3068f091eb0c2fdb22982493b1032d32">IsTunable</a>() {</div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    <span class="keywordflow">if</span> (m_subscriber &amp;&amp; m_tunable &amp;&amp; m_enabled) {</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>      <span class="keywordtype">double</span> current = m_subscriber-&gt;Get(m_defaultValue);</div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>      <span class="keywordflow">if</span> (current != m_cachedValue) {</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>        m_cachedValue = current;</div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>      }</div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    }</div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>  }</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span> </div>
+<div class="foldopen" id="foldopen00302" data-start="{" data-end="}">
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a3068f091eb0c2fdb22982493b1032d32">  302</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a3068f091eb0c2fdb22982493b1032d32">IsTunable</a>() {</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    <span class="keywordflow">if</span> (m_subscriber &amp;&amp; m_tunable &amp;&amp; m_enabled) {</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>      <span class="keywordtype">double</span> current = m_subscriber-&gt;Get(m_defaultValue);</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>      <span class="keywordflow">if</span> (current != m_cachedValue) {</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        m_cachedValue = current;</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>      }</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    }</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>  }</div>
 </div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span> </div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a3ccef9335a5267465a9417eb6b5a4743">  312</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a3ccef9335a5267465a9417eb6b5a4743">Enable</a>() { m_enabled = <span class="keyword">true</span>; }</div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a5b40513788a7d188a470e7d7d8875544">  314</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a5b40513788a7d188a470e7d7d8875544">Disable</a>() { m_enabled = <span class="keyword">false</span>; }</div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a8a683794cb17be3f5f626a0507065ad3">  320</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a8a683794cb17be3f5f626a0507065ad3">Display</a>(<span class="keywordtype">bool</span> state) { m_enabled = state; }</div>
-<div class="line"><a id="l00322" name="l00322"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a30b8e0a2de40b5821b9ab9776c152abe">  322</a></span>  F <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a30b8e0a2de40b5821b9ab9776c152abe">GetField</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_field; }</div>
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#ac6663473aba5e21c53daa4a8b0ac541c">  324</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#ac6663473aba5e21c53daa4a8b0ac541c">IsEnabled</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_enabled; }</div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span> </div>
-<div class="foldopen" id="foldopen00327" data-start="{" data-end="}">
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#ae4883a8a85841522306ab9f241ebea55">  327</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#ae4883a8a85841522306ab9f241ebea55">Close</a>() {</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    m_subscriber.reset();</div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    m_subPublisher.reset();</div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    m_publisher.reset();</div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    <span class="keywordflow">if</span> (m_dataTable) {</div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>      m_dataTable-&gt;GetEntry(m_key).Unpublish();</div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>    }</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    <span class="keywordflow">if</span> (m_tuningTable) {</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>      m_tuningTable-&gt;GetEntry(m_key).Unpublish();</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    }</div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>  }</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span> </div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a3ccef9335a5267465a9417eb6b5a4743">  314</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a3ccef9335a5267465a9417eb6b5a4743">Enable</a>() { m_enabled = <span class="keyword">true</span>; }</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a5b40513788a7d188a470e7d7d8875544">  316</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a5b40513788a7d188a470e7d7d8875544">Disable</a>() { m_enabled = <span class="keyword">false</span>; }</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a8a683794cb17be3f5f626a0507065ad3">  322</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a8a683794cb17be3f5f626a0507065ad3">Display</a>(<span class="keywordtype">bool</span> state) { m_enabled = state; }</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#a30b8e0a2de40b5821b9ab9776c152abe">  324</a></span>  F <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#a30b8e0a2de40b5821b9ab9776c152abe">GetField</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_field; }</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#ac6663473aba5e21c53daa4a8b0ac541c">  326</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#ac6663473aba5e21c53daa4a8b0ac541c">IsEnabled</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_enabled; }</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span> </div>
+<div class="foldopen" id="foldopen00329" data-start="{" data-end="}">
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_double_telemetry.html#ae4883a8a85841522306ab9f241ebea55">  329</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_double_telemetry.html#ae4883a8a85841522306ab9f241ebea55">Close</a>() {</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    m_subscriber.reset();</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    m_subPublisher.reset();</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    m_publisher.reset();</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>    <span class="keywordflow">if</span> (m_dataTable) {</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>      m_dataTable-&gt;GetEntry(m_key).Unpublish();</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    }</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    <span class="keywordflow">if</span> (m_tuningTable) {</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>      m_tuningTable-&gt;GetEntry(m_key).Unpublish();</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    }</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>  }</div>
 </div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span> </div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span> <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>  F m_field;</div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>  std::string m_key;</div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>  <span class="keywordtype">bool</span> m_tunable;</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>  <span class="keywordtype">bool</span> m_enabled{<span class="keyword">false</span>};</div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>  std::string m_unit;</div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>  <span class="keywordtype">double</span> m_defaultValue;</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>  <span class="keywordtype">double</span> m_cachedValue;</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span> </div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>  std::optional&lt;wpi::nt::DoublePublisher&gt; m_publisher;</div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>  std::optional&lt;wpi::nt::DoubleSubscriber&gt; m_subscriber;</div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>  std::optional&lt;wpi::nt::DoublePublisher&gt; m_subPublisher;  <span class="comment">// tunable: publish + subscribe</span></div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>  std::optional&lt;wpi::log::DoubleLogEntry&gt; m_dataLogEntry;</div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span> </div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>  std::shared_ptr&lt;wpi::nt::NetworkTable&gt; m_tuningTable;</div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>  std::shared_ptr&lt;wpi::nt::NetworkTable&gt; m_dataTable;</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>};</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span> </div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>  F m_field;</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>  std::string m_key;</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>  <span class="keywordtype">bool</span> m_tunable;</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>  <span class="keywordtype">bool</span> m_enabled{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>  std::string m_unit;</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>  <span class="keywordtype">double</span> m_defaultValue;</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>  <span class="keywordtype">double</span> m_cachedValue;</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span> </div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>  std::optional&lt;wpi::nt::DoublePublisher&gt; m_publisher;</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>  std::optional&lt;wpi::nt::DoubleSubscriber&gt; m_subscriber;</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>  std::optional&lt;wpi::nt::DoublePublisher&gt; m_subPublisher;  <span class="comment">// tunable: publish + subscribe</span></div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>  std::optional&lt;wpi::log::DoubleLogEntry&gt; m_dataLogEntry;</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span> </div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>  std::shared_ptr&lt;wpi::nt::NetworkTable&gt; m_tuningTable;</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>  std::shared_ptr&lt;wpi::nt::NetworkTable&gt; m_dataTable;</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>};</div>
 </div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span> </div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span><span class="comment">// ---- BooleanTelemetry -------------------------------------------------------</span></div>
 <div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span> </div>
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;</div>
-<div class="foldopen" id="foldopen00370" data-start="{" data-end="};">
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html">  370</a></span><span class="keyword">class </span><a class="code hl_class" href="classyams_1_1telemetry_1_1_boolean_telemetry.html">BooleanTelemetry</a> {</div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span> <span class="keyword">public</span>:</div>
-<div class="foldopen" id="foldopen00380" data-start="{" data-end="}">
-<div class="line"><a id="l00380" name="l00380"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aff39e99bb5ee5663af2c8038b65757fd">  380</a></span>  <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aff39e99bb5ee5663af2c8038b65757fd">BooleanTelemetry</a>(std::string key, <span class="keywordtype">bool</span> defaultVal, F field, <span class="keywordtype">bool</span> tunable)</div>
-<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>      : m_field{field},</div>
-<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>        m_key{std::move(key)},</div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>        m_tunable{tunable},</div>
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>        m_defaultValue{defaultVal},</div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>        m_cachedValue{defaultVal} {}</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span><span class="comment">// ---- BooleanTelemetry -------------------------------------------------------</span></div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span> </div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;</div>
+<div class="foldopen" id="foldopen00372" data-start="{" data-end="};">
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html">  372</a></span><span class="keyword">class </span><a class="code hl_class" href="classyams_1_1telemetry_1_1_boolean_telemetry.html">BooleanTelemetry</a> {</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span> <span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00382" data-start="{" data-end="}">
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aff39e99bb5ee5663af2c8038b65757fd">  382</a></span>  <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aff39e99bb5ee5663af2c8038b65757fd">BooleanTelemetry</a>(std::string key, <span class="keywordtype">bool</span> defaultVal, F field, <span class="keywordtype">bool</span> tunable)</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>      : m_field{field},</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>        m_key{std::move(key)},</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>        m_tunable{tunable},</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>        m_defaultValue{defaultVal},</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>        m_cachedValue{defaultVal} {}</div>
 </div>
-<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span> </div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a3eacb3e091173f5c589feb2cc3fe0b28">  392</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a3eacb3e091173f5c589feb2cc3fe0b28">SetDefaultValue</a>(<span class="keywordtype">bool</span> value) { m_cachedValue = m_defaultValue = value; }</div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span> </div>
-<div class="foldopen" id="foldopen00400" data-start="{" data-end="}">
-<div class="line"><a id="l00400" name="l00400"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aa82cb268c36e7da139d24b8d071e749b">  400</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aa82cb268c36e7da139d24b8d071e749b">SetupNetworkTables</a>(std::shared_ptr&lt;wpi::nt::NetworkTable&gt; dataTable,</div>
-<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>                          std::shared_ptr&lt;wpi::nt::NetworkTable&gt; tuningTable) {</div>
-<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    m_dataTable = dataTable;</div>
-<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>    m_tuningTable = tuningTable;</div>
-<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    <span class="keywordflow">if</span> (!m_enabled) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span> </div>
-<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    <span class="keywordflow">if</span> (tuningTable &amp;&amp; m_tunable) {</div>
-<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>      <span class="keyword">auto</span> topic = tuningTable-&gt;GetBooleanTopic(m_key);</div>
-<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>      m_pubSub = topic.Publish();</div>
-<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>      m_pubSub-&gt;SetDefault(m_defaultValue);</div>
-<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>      m_subscriber = topic.Subscribe(m_defaultValue);</div>
-<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (dataTable) {</div>
-<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>      <span class="keyword">auto</span> topic = dataTable-&gt;GetBooleanTopic(m_key);</div>
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>      m_publisher = topic.Publish();</div>
-<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>      m_publisher-&gt;SetDefault(m_defaultValue);</div>
-<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>    }</div>
-<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>  }</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span> </div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a3eacb3e091173f5c589feb2cc3fe0b28">  394</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a3eacb3e091173f5c589feb2cc3fe0b28">SetDefaultValue</a>(<span class="keywordtype">bool</span> value) { m_cachedValue = m_defaultValue = value; }</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span> </div>
+<div class="foldopen" id="foldopen00402" data-start="{" data-end="}">
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aa82cb268c36e7da139d24b8d071e749b">  402</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aa82cb268c36e7da139d24b8d071e749b">SetupNetworkTables</a>(std::shared_ptr&lt;wpi::nt::NetworkTable&gt; dataTable,</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>                          std::shared_ptr&lt;wpi::nt::NetworkTable&gt; tuningTable) {</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>    m_dataTable = dataTable;</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    m_tuningTable = tuningTable;</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    <span class="keywordflow">if</span> (!m_enabled) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span> </div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>    <span class="keywordflow">if</span> (tuningTable &amp;&amp; m_tunable) {</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>      <span class="keyword">auto</span> topic = tuningTable-&gt;GetBooleanTopic(m_key);</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>      m_pubSub = topic.Publish();</div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>      m_pubSub-&gt;SetDefault(m_defaultValue);</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>      m_subscriber = topic.Subscribe(m_defaultValue);</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (dataTable) {</div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>      <span class="keyword">auto</span> topic = dataTable-&gt;GetBooleanTopic(m_key);</div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>      m_publisher = topic.Publish();</div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>      m_publisher-&gt;SetDefault(m_defaultValue);</div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>    }</div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>  }</div>
 </div>
-<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span> </div>
-<div class="foldopen" id="foldopen00423" data-start="{" data-end="}">
-<div class="line"><a id="l00423" name="l00423"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#af7adbc530d9144b8652cf2b585acdd34">  423</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#af7adbc530d9144b8652cf2b585acdd34">SetupNetworkTable</a>(std::shared_ptr&lt;wpi::nt::NetworkTable&gt; dataTable) {</div>
-<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>    <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aa82cb268c36e7da139d24b8d071e749b">SetupNetworkTables</a>(dataTable, <span class="keyword">nullptr</span>);</div>
-<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>  }</div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span> </div>
+<div class="foldopen" id="foldopen00425" data-start="{" data-end="}">
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#af7adbc530d9144b8652cf2b585acdd34">  425</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#af7adbc530d9144b8652cf2b585acdd34">SetupNetworkTable</a>(std::shared_ptr&lt;wpi::nt::NetworkTable&gt; dataTable) {</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>    <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aa82cb268c36e7da139d24b8d071e749b">SetupNetworkTables</a>(dataTable, <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>  }</div>
 </div>
-<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span> </div>
-<div class="foldopen" id="foldopen00432" data-start="{" data-end="}">
-<div class="line"><a id="l00432" name="l00432"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a55121cb68d17f1b254d79332584a9790">  432</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a55121cb68d17f1b254d79332584a9790">SetupDataLog</a>(<span class="keyword">const</span> std::string&amp; prefix) {</div>
-<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>    <span class="keywordflow">if</span> (m_tunable) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>    std::string path = prefix;</div>
-<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>    <span class="keywordflow">if</span> (!path.empty() &amp;&amp; path.back() != <span class="charliteral">&#39;/&#39;</span>) path += <span class="charliteral">&#39;/&#39;</span>;</div>
-<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>    path += m_key;</div>
-<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>    m_dataLogEntry = wpi::log::BooleanLogEntry{wpi::DataLogManager::GetLog(), path};</div>
-<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>  }</div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span> </div>
+<div class="foldopen" id="foldopen00434" data-start="{" data-end="}">
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a55121cb68d17f1b254d79332584a9790">  434</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a55121cb68d17f1b254d79332584a9790">SetupDataLog</a>(<span class="keyword">const</span> std::string&amp; prefix) {</div>
+<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>    <span class="keywordflow">if</span> (m_tunable) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>    std::string path = prefix;</div>
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>    <span class="keywordflow">if</span> (!path.empty() &amp;&amp; path.back() != <span class="charliteral">&#39;/&#39;</span>) path += <span class="charliteral">&#39;/&#39;</span>;</div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>    path += m_key;</div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>    m_dataLogEntry = wpi::log::BooleanLogEntry{wpi::DataLogManager::GetLog(), path};</div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>  }</div>
 </div>
-<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span> </div>
-<div class="foldopen" id="foldopen00446" data-start="{" data-end="}">
-<div class="line"><a id="l00446" name="l00446"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a52e64c08dd64c8bf13dcaebae718d1ea">  446</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a52e64c08dd64c8bf13dcaebae718d1ea">Set</a>(<span class="keywordtype">bool</span> value) {</div>
-<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>    <span class="keywordflow">if</span> (!m_enabled) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span>    <span class="keywordflow">if</span> (m_dataLogEntry) {</div>
-<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span>      m_dataLogEntry-&gt;Append(value);</div>
-<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>    }</div>
-<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span>    <span class="keywordflow">if</span> (m_subscriber) {</div>
-<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span>      <span class="keywordtype">bool</span> tuningValue = m_subscriber-&gt;Get(m_defaultValue);</div>
-<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>      <span class="keywordflow">if</span> (tuningValue != value) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>    }</div>
-<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>    <span class="keywordflow">if</span> (m_publisher) {</div>
-<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>      m_publisher-&gt;Set(value);</div>
-<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>    }</div>
-<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>  }</div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span> </div>
+<div class="foldopen" id="foldopen00448" data-start="{" data-end="}">
+<div class="line"><a id="l00448" name="l00448"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a52e64c08dd64c8bf13dcaebae718d1ea">  448</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a52e64c08dd64c8bf13dcaebae718d1ea">Set</a>(<span class="keywordtype">bool</span> value) {</div>
+<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span>    <span class="keywordflow">if</span> (!m_enabled) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>    <span class="keywordflow">if</span> (m_dataLogEntry) {</div>
+<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span>      m_dataLogEntry-&gt;Append(value);</div>
+<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span>    }</div>
+<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>    <span class="keywordflow">if</span> (m_subscriber) {</div>
+<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>      <span class="keywordtype">bool</span> tuningValue = m_subscriber-&gt;Get(m_defaultValue);</div>
+<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>      <span class="keywordflow">if</span> (tuningValue != value) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>    }</div>
+<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>    <span class="keywordflow">if</span> (m_publisher) {</div>
+<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>      m_publisher-&gt;Set(value);</div>
+<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>    }</div>
+<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span>  }</div>
 </div>
-<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span> </div>
-<div class="foldopen" id="foldopen00466" data-start="{" data-end="}">
-<div class="line"><a id="l00466" name="l00466"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a4d9d45d5e9dc0011c2936c54f3e75c88">  466</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a4d9d45d5e9dc0011c2936c54f3e75c88">Get</a>()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span>    <span class="keywordflow">if</span> (!m_enabled) <span class="keywordflow">return</span> m_defaultValue;</div>
-<div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>    <span class="keywordflow">if</span> (m_subscriber) {</div>
-<div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>      <span class="keywordflow">return</span> m_subscriber-&gt;Get(m_defaultValue);</div>
-<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span>    }</div>
-<div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>    <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Tuning table not configured for &quot;</span> + m_key + <span class="stringliteral">&quot;!&quot;</span>);</div>
-<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>  }</div>
+<div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span> </div>
+<div class="foldopen" id="foldopen00468" data-start="{" data-end="}">
+<div class="line"><a id="l00468" name="l00468"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a4d9d45d5e9dc0011c2936c54f3e75c88">  468</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a4d9d45d5e9dc0011c2936c54f3e75c88">Get</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>    <span class="keywordflow">if</span> (!m_enabled) <span class="keywordflow">return</span> m_defaultValue;</div>
+<div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span>    <span class="keywordflow">if</span> (m_subscriber) {</div>
+<div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>      <span class="keywordflow">return</span> m_subscriber-&gt;Get(m_defaultValue);</div>
+<div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>    }</div>
+<div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span>    <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Tuning table not configured for &quot;</span> + m_key + <span class="stringliteral">&quot;!&quot;</span>);</div>
+<div class="line"><a id="l00474" name="l00474"></a><span class="lineno">  474</span>  }</div>
 </div>
-<div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span> </div>
-<div class="foldopen" id="foldopen00482" data-start="{" data-end="}">
-<div class="line"><a id="l00482" name="l00482"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a3f99067a6e11e913d73e296773138f9b">  482</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a3f99067a6e11e913d73e296773138f9b">ForceSet</a>(<span class="keywordtype">bool</span> value) {</div>
-<div class="line"><a id="l00483" name="l00483"></a><span class="lineno">  483</span>    <span class="keywordflow">if</span> (m_pubSub) {</div>
-<div class="line"><a id="l00484" name="l00484"></a><span class="lineno">  484</span>      m_pubSub-&gt;Set(value);</div>
-<div class="line"><a id="l00485" name="l00485"></a><span class="lineno">  485</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_publisher) {</div>
-<div class="line"><a id="l00486" name="l00486"></a><span class="lineno">  486</span>      m_publisher-&gt;Set(value);</div>
-<div class="line"><a id="l00487" name="l00487"></a><span class="lineno">  487</span>    }</div>
-<div class="line"><a id="l00488" name="l00488"></a><span class="lineno">  488</span>  }</div>
+<div class="line"><a id="l00475" name="l00475"></a><span class="lineno">  475</span> </div>
+<div class="foldopen" id="foldopen00484" data-start="{" data-end="}">
+<div class="line"><a id="l00484" name="l00484"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a3f99067a6e11e913d73e296773138f9b">  484</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a3f99067a6e11e913d73e296773138f9b">ForceSet</a>(<span class="keywordtype">bool</span> value) {</div>
+<div class="line"><a id="l00485" name="l00485"></a><span class="lineno">  485</span>    <span class="keywordflow">if</span> (m_pubSub) {</div>
+<div class="line"><a id="l00486" name="l00486"></a><span class="lineno">  486</span>      m_pubSub-&gt;Set(value);</div>
+<div class="line"><a id="l00487" name="l00487"></a><span class="lineno">  487</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (m_publisher) {</div>
+<div class="line"><a id="l00488" name="l00488"></a><span class="lineno">  488</span>      m_publisher-&gt;Set(value);</div>
+<div class="line"><a id="l00489" name="l00489"></a><span class="lineno">  489</span>    }</div>
+<div class="line"><a id="l00490" name="l00490"></a><span class="lineno">  490</span>  }</div>
 </div>
-<div class="line"><a id="l00489" name="l00489"></a><span class="lineno">  489</span> </div>
-<div class="foldopen" id="foldopen00495" data-start="{" data-end="}">
-<div class="line"><a id="l00495" name="l00495"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aeb8a2ca4fb7e7e8eeb628ed9080ef5d2">  495</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aeb8a2ca4fb7e7e8eeb628ed9080ef5d2">IsTunable</a>() {</div>
-<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span>    <span class="keywordflow">if</span> (m_subscriber &amp;&amp; m_tunable &amp;&amp; m_enabled) {</div>
-<div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span>      <span class="keywordtype">bool</span> current = m_subscriber-&gt;Get(m_defaultValue);</div>
-<div class="line"><a id="l00498" name="l00498"></a><span class="lineno">  498</span>      <span class="keywordflow">if</span> (current != m_cachedValue) {</div>
-<div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span>        m_cachedValue = current;</div>
-<div class="line"><a id="l00500" name="l00500"></a><span class="lineno">  500</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span>      }</div>
-<div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span>    }</div>
-<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>  }</div>
+<div class="line"><a id="l00491" name="l00491"></a><span class="lineno">  491</span> </div>
+<div class="foldopen" id="foldopen00497" data-start="{" data-end="}">
+<div class="line"><a id="l00497" name="l00497"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aeb8a2ca4fb7e7e8eeb628ed9080ef5d2">  497</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aeb8a2ca4fb7e7e8eeb628ed9080ef5d2">IsTunable</a>() {</div>
+<div class="line"><a id="l00498" name="l00498"></a><span class="lineno">  498</span>    <span class="keywordflow">if</span> (m_subscriber &amp;&amp; m_tunable &amp;&amp; m_enabled) {</div>
+<div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span>      <span class="keywordtype">bool</span> current = m_subscriber-&gt;Get(m_defaultValue);</div>
+<div class="line"><a id="l00500" name="l00500"></a><span class="lineno">  500</span>      <span class="keywordflow">if</span> (current != m_cachedValue) {</div>
+<div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span>        m_cachedValue = current;</div>
+<div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>      }</div>
+<div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>    }</div>
+<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span>  }</div>
 </div>
-<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span> </div>
-<div class="line"><a id="l00507" name="l00507"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a9f9c10c849a4a3838b9bc4dd7770ee79">  507</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a9f9c10c849a4a3838b9bc4dd7770ee79">Enable</a>() { m_enabled = <span class="keyword">true</span>; }</div>
-<div class="line"><a id="l00509" name="l00509"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#adac3070a3bbd1082a59ba00ee366bff3">  509</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#adac3070a3bbd1082a59ba00ee366bff3">Disable</a>() { m_enabled = <span class="keyword">false</span>; }</div>
-<div class="line"><a id="l00515" name="l00515"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#add8dd4313a52c3500781b856bc475737">  515</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#add8dd4313a52c3500781b856bc475737">Display</a>(<span class="keywordtype">bool</span> state) { m_enabled = state; }</div>
-<div class="line"><a id="l00517" name="l00517"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a960746dbeab527cbdbed5df5a3c23c78">  517</a></span>  F <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a960746dbeab527cbdbed5df5a3c23c78">GetField</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_field; }</div>
-<div class="line"><a id="l00519" name="l00519"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a715daa03809b2cf0d3bacda471b6aef4">  519</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a715daa03809b2cf0d3bacda471b6aef4">IsEnabled</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_enabled; }</div>
-<div class="line"><a id="l00520" name="l00520"></a><span class="lineno">  520</span> </div>
-<div class="foldopen" id="foldopen00522" data-start="{" data-end="}">
-<div class="line"><a id="l00522" name="l00522"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a6a544365050642caedf131bd24433942">  522</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a6a544365050642caedf131bd24433942">Close</a>() {</div>
-<div class="line"><a id="l00523" name="l00523"></a><span class="lineno">  523</span>    m_subscriber.reset();</div>
-<div class="line"><a id="l00524" name="l00524"></a><span class="lineno">  524</span>    m_pubSub.reset();</div>
-<div class="line"><a id="l00525" name="l00525"></a><span class="lineno">  525</span>    m_publisher.reset();</div>
-<div class="line"><a id="l00526" name="l00526"></a><span class="lineno">  526</span>    <span class="keywordflow">if</span> (m_dataTable) {</div>
-<div class="line"><a id="l00527" name="l00527"></a><span class="lineno">  527</span>      m_dataTable-&gt;GetEntry(m_key).Unpublish();</div>
-<div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span>    }</div>
-<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span>    <span class="keywordflow">if</span> (m_tuningTable) {</div>
-<div class="line"><a id="l00530" name="l00530"></a><span class="lineno">  530</span>      m_tuningTable-&gt;GetEntry(m_key).Unpublish();</div>
-<div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span>    }</div>
-<div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span>  }</div>
+<div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span> </div>
+<div class="line"><a id="l00509" name="l00509"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a9f9c10c849a4a3838b9bc4dd7770ee79">  509</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a9f9c10c849a4a3838b9bc4dd7770ee79">Enable</a>() { m_enabled = <span class="keyword">true</span>; }</div>
+<div class="line"><a id="l00511" name="l00511"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#adac3070a3bbd1082a59ba00ee366bff3">  511</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#adac3070a3bbd1082a59ba00ee366bff3">Disable</a>() { m_enabled = <span class="keyword">false</span>; }</div>
+<div class="line"><a id="l00517" name="l00517"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#add8dd4313a52c3500781b856bc475737">  517</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#add8dd4313a52c3500781b856bc475737">Display</a>(<span class="keywordtype">bool</span> state) { m_enabled = state; }</div>
+<div class="line"><a id="l00519" name="l00519"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a960746dbeab527cbdbed5df5a3c23c78">  519</a></span>  F <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a960746dbeab527cbdbed5df5a3c23c78">GetField</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_field; }</div>
+<div class="line"><a id="l00521" name="l00521"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a715daa03809b2cf0d3bacda471b6aef4">  521</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a715daa03809b2cf0d3bacda471b6aef4">IsEnabled</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_enabled; }</div>
+<div class="line"><a id="l00522" name="l00522"></a><span class="lineno">  522</span> </div>
+<div class="foldopen" id="foldopen00524" data-start="{" data-end="}">
+<div class="line"><a id="l00524" name="l00524"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a6a544365050642caedf131bd24433942">  524</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a6a544365050642caedf131bd24433942">Close</a>() {</div>
+<div class="line"><a id="l00525" name="l00525"></a><span class="lineno">  525</span>    m_subscriber.reset();</div>
+<div class="line"><a id="l00526" name="l00526"></a><span class="lineno">  526</span>    m_pubSub.reset();</div>
+<div class="line"><a id="l00527" name="l00527"></a><span class="lineno">  527</span>    m_publisher.reset();</div>
+<div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span>    <span class="keywordflow">if</span> (m_dataTable) {</div>
+<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span>      m_dataTable-&gt;GetEntry(m_key).Unpublish();</div>
+<div class="line"><a id="l00530" name="l00530"></a><span class="lineno">  530</span>    }</div>
+<div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span>    <span class="keywordflow">if</span> (m_tuningTable) {</div>
+<div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span>      m_tuningTable-&gt;GetEntry(m_key).Unpublish();</div>
+<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span>    }</div>
+<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span>  }</div>
 </div>
-<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span> </div>
-<div class="line"><a id="l00534" name="l00534"></a><span class="lineno">  534</span> <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00535" name="l00535"></a><span class="lineno">  535</span>  F m_field;</div>
-<div class="line"><a id="l00536" name="l00536"></a><span class="lineno">  536</span>  std::string m_key;</div>
-<div class="line"><a id="l00537" name="l00537"></a><span class="lineno">  537</span>  <span class="keywordtype">bool</span> m_tunable;</div>
-<div class="line"><a id="l00538" name="l00538"></a><span class="lineno">  538</span>  <span class="keywordtype">bool</span> m_enabled{<span class="keyword">false</span>};</div>
-<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span>  <span class="keywordtype">bool</span> m_defaultValue;</div>
-<div class="line"><a id="l00540" name="l00540"></a><span class="lineno">  540</span>  <span class="keywordtype">bool</span> m_cachedValue;</div>
-<div class="line"><a id="l00541" name="l00541"></a><span class="lineno">  541</span> </div>
-<div class="line"><a id="l00542" name="l00542"></a><span class="lineno">  542</span>  std::optional&lt;wpi::nt::BooleanPublisher&gt; m_publisher;</div>
-<div class="line"><a id="l00543" name="l00543"></a><span class="lineno">  543</span>  std::optional&lt;wpi::nt::BooleanSubscriber&gt; m_subscriber;</div>
-<div class="line"><a id="l00544" name="l00544"></a><span class="lineno">  544</span>  std::optional&lt;wpi::nt::BooleanPublisher&gt; m_pubSub;  <span class="comment">// tunable: publish + subscribe</span></div>
-<div class="line"><a id="l00545" name="l00545"></a><span class="lineno">  545</span>  std::optional&lt;wpi::log::BooleanLogEntry&gt; m_dataLogEntry;</div>
-<div class="line"><a id="l00546" name="l00546"></a><span class="lineno">  546</span> </div>
-<div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span>  std::shared_ptr&lt;wpi::nt::NetworkTable&gt; m_tuningTable;</div>
-<div class="line"><a id="l00548" name="l00548"></a><span class="lineno">  548</span>  std::shared_ptr&lt;wpi::nt::NetworkTable&gt; m_dataTable;</div>
-<div class="line"><a id="l00549" name="l00549"></a><span class="lineno">  549</span>};</div>
+<div class="line"><a id="l00535" name="l00535"></a><span class="lineno">  535</span> </div>
+<div class="line"><a id="l00536" name="l00536"></a><span class="lineno">  536</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00537" name="l00537"></a><span class="lineno">  537</span>  F m_field;</div>
+<div class="line"><a id="l00538" name="l00538"></a><span class="lineno">  538</span>  std::string m_key;</div>
+<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span>  <span class="keywordtype">bool</span> m_tunable;</div>
+<div class="line"><a id="l00540" name="l00540"></a><span class="lineno">  540</span>  <span class="keywordtype">bool</span> m_enabled{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00541" name="l00541"></a><span class="lineno">  541</span>  <span class="keywordtype">bool</span> m_defaultValue;</div>
+<div class="line"><a id="l00542" name="l00542"></a><span class="lineno">  542</span>  <span class="keywordtype">bool</span> m_cachedValue;</div>
+<div class="line"><a id="l00543" name="l00543"></a><span class="lineno">  543</span> </div>
+<div class="line"><a id="l00544" name="l00544"></a><span class="lineno">  544</span>  std::optional&lt;wpi::nt::BooleanPublisher&gt; m_publisher;</div>
+<div class="line"><a id="l00545" name="l00545"></a><span class="lineno">  545</span>  std::optional&lt;wpi::nt::BooleanSubscriber&gt; m_subscriber;</div>
+<div class="line"><a id="l00546" name="l00546"></a><span class="lineno">  546</span>  std::optional&lt;wpi::nt::BooleanPublisher&gt; m_pubSub;  <span class="comment">// tunable: publish + subscribe</span></div>
+<div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span>  std::optional&lt;wpi::log::BooleanLogEntry&gt; m_dataLogEntry;</div>
+<div class="line"><a id="l00548" name="l00548"></a><span class="lineno">  548</span> </div>
+<div class="line"><a id="l00549" name="l00549"></a><span class="lineno">  549</span>  std::shared_ptr&lt;wpi::nt::NetworkTable&gt; m_tuningTable;</div>
+<div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span>  std::shared_ptr&lt;wpi::nt::NetworkTable&gt; m_dataTable;</div>
+<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span>};</div>
 </div>
-<div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span> </div>
-<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span><span class="comment">// ---- SmartMotorControllerTelemetry ------------------------------------------</span></div>
 <div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span> </div>
-<div class="foldopen" id="foldopen00560" data-start="{" data-end="};">
-<div class="line"><a id="l00560" name="l00560"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html">  560</a></span><span class="keyword">class </span><a class="code hl_class" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html">SmartMotorControllerTelemetry</a> {</div>
-<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span> <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00573" name="l00573"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a0d8910293b2e2edbb224284c46804edd">  573</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a0d8910293b2e2edbb224284c46804edd">SetupTelemetry</a>(</div>
-<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>      <a class="code hl_class" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller.html">motorcontrollers::SmartMotorController</a>&amp; smc,</div>
-<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>      std::shared_ptr&lt;wpi::nt::NetworkTable&gt; publishTable,</div>
-<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>      std::shared_ptr&lt;wpi::nt::NetworkTable&gt; tuningTable,</div>
-<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>      std::unordered_map&lt;<a class="code hl_enumeration" href="namespaceyams_1_1telemetry.html#a22dea677a14f77eebd6f2123521ea7db">DoubleTelemetryField</a>, <a class="code hl_class" href="classyams_1_1telemetry_1_1_double_telemetry.html">DoubleTelemetry&lt;DoubleTelemetryField&gt;</a>&gt;&amp; doubleFields,</div>
-<div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span>      std::unordered_map&lt;<a class="code hl_enumeration" href="namespaceyams_1_1telemetry.html#a238ac794488fd869e4dda99a31cfd4c3">BooleanTelemetryField</a>, <a class="code hl_class" href="classyams_1_1telemetry_1_1_boolean_telemetry.html">BooleanTelemetry&lt;BooleanTelemetryField&gt;</a>&gt;&amp;</div>
-<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>          boolFields,</div>
-<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>      <span class="keywordtype">bool</span> nt4Enabled, std::optional&lt;std::string&gt; dataLogName);</div>
-<div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span> </div>
-<div class="line"><a id="l00587" name="l00587"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a0c3ecc937727e3fa1c0c691d7f95cb28">  587</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a0c3ecc937727e3fa1c0c691d7f95cb28">Publish</a>(<a class="code hl_class" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller.html">motorcontrollers::SmartMotorController</a>&amp; smc);</div>
-<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span> </div>
-<div class="line"><a id="l00594" name="l00594"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a72068b66003a10b8f8a385a943b97754">  594</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a72068b66003a10b8f8a385a943b97754">ApplyTuningValues</a>(<a class="code hl_class" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller.html">motorcontrollers::SmartMotorController</a>&amp; smc);</div>
-<div class="line"><a id="l00595" name="l00595"></a><span class="lineno">  595</span> </div>
-<div class="line"><a id="l00603" name="l00603"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a62796212e003fa84ddd8af39eef4b033">  603</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a62796212e003fa84ddd8af39eef4b033">StopTuning</a>(<a class="code hl_class" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller.html">motorcontrollers::SmartMotorController</a>&amp; smc);</div>
-<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span> </div>
-<div class="line"><a id="l00606" name="l00606"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#aea15afadf8180621a6e5964c44f1a93f">  606</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#aea15afadf8180621a6e5964c44f1a93f">TuningEnabled</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span> </div>
-<div class="line"><a id="l00609" name="l00609"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a4208ee1107aa52ea8ea382b7af1f64ab">  609</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a4208ee1107aa52ea8ea382b7af1f64ab">Close</a>();</div>
-<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span> </div>
-<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span> <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>  <span class="keywordtype">void</span> ApplyADRCTuning(<a class="code hl_class" href="classyams_1_1math_1_1_a_d_r_c_config.html">math::ADRCConfig</a>&amp; adrcConfig);</div>
-<div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span> </div>
-<div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span>  std::shared_ptr&lt;wpi::nt::NetworkTable&gt; m_dataTable;</div>
-<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>  std::shared_ptr&lt;wpi::nt::NetworkTable&gt; m_tuningTable;</div>
-<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span> </div>
-<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>  std::unordered_map&lt;DoubleTelemetryField, DoubleTelemetry&lt;DoubleTelemetryField&gt;&gt;* m_doubleFields{</div>
-<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>      <span class="keyword">nullptr</span>};</div>
-<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>  std::unordered_map&lt;BooleanTelemetryField, BooleanTelemetry&lt;BooleanTelemetryField&gt;&gt;* m_boolFields{</div>
+<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span><span class="comment">// ---- SmartMotorControllerTelemetry ------------------------------------------</span></div>
+<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span> </div>
+<div class="foldopen" id="foldopen00562" data-start="{" data-end="};">
+<div class="line"><a id="l00562" name="l00562"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html">  562</a></span><span class="keyword">class </span><a class="code hl_class" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html">SmartMotorControllerTelemetry</a> {</div>
+<div class="line"><a id="l00563" name="l00563"></a><span class="lineno">  563</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00575" name="l00575"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a0d8910293b2e2edbb224284c46804edd">  575</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a0d8910293b2e2edbb224284c46804edd">SetupTelemetry</a>(</div>
+<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>      <a class="code hl_class" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller.html">motorcontrollers::SmartMotorController</a>&amp; smc,</div>
+<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>      std::shared_ptr&lt;wpi::nt::NetworkTable&gt; publishTable,</div>
+<div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span>      std::shared_ptr&lt;wpi::nt::NetworkTable&gt; tuningTable,</div>
+<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>      std::unordered_map&lt;<a class="code hl_enumeration" href="namespaceyams_1_1telemetry.html#a22dea677a14f77eebd6f2123521ea7db">DoubleTelemetryField</a>, <a class="code hl_class" href="classyams_1_1telemetry_1_1_double_telemetry.html">DoubleTelemetry&lt;DoubleTelemetryField&gt;</a>&gt;&amp; doubleFields,</div>
+<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>      std::unordered_map&lt;<a class="code hl_enumeration" href="namespaceyams_1_1telemetry.html#a238ac794488fd869e4dda99a31cfd4c3">BooleanTelemetryField</a>, <a class="code hl_class" href="classyams_1_1telemetry_1_1_boolean_telemetry.html">BooleanTelemetry&lt;BooleanTelemetryField&gt;</a>&gt;&amp;</div>
+<div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span>          boolFields,</div>
+<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>      <span class="keywordtype">bool</span> nt4Enabled, std::optional&lt;std::string&gt; dataLogName);</div>
+<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span> </div>
+<div class="line"><a id="l00589" name="l00589"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a0c3ecc937727e3fa1c0c691d7f95cb28">  589</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a0c3ecc937727e3fa1c0c691d7f95cb28">Publish</a>(<a class="code hl_class" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller.html">motorcontrollers::SmartMotorController</a>&amp; smc);</div>
+<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span> </div>
+<div class="line"><a id="l00596" name="l00596"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a72068b66003a10b8f8a385a943b97754">  596</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a72068b66003a10b8f8a385a943b97754">ApplyTuningValues</a>(<a class="code hl_class" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller.html">motorcontrollers::SmartMotorController</a>&amp; smc);</div>
+<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span> </div>
+<div class="line"><a id="l00605" name="l00605"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a62796212e003fa84ddd8af39eef4b033">  605</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a62796212e003fa84ddd8af39eef4b033">StopTuning</a>(<a class="code hl_class" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller.html">motorcontrollers::SmartMotorController</a>&amp; smc);</div>
+<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span> </div>
+<div class="line"><a id="l00608" name="l00608"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#aea15afadf8180621a6e5964c44f1a93f">  608</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#aea15afadf8180621a6e5964c44f1a93f">TuningEnabled</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span> </div>
+<div class="line"><a id="l00611" name="l00611"></a><span class="lineno"><a class="line" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a4208ee1107aa52ea8ea382b7af1f64ab">  611</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a4208ee1107aa52ea8ea382b7af1f64ab">Close</a>();</div>
+<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span> </div>
+<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span>  <span class="keywordtype">void</span> ApplyADRCTuning(<a class="code hl_class" href="classyams_1_1math_1_1_a_d_r_c_config.html">math::ADRCConfig</a>&amp; adrcConfig);</div>
+<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span> </div>
+<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>  std::shared_ptr&lt;wpi::nt::NetworkTable&gt; m_dataTable;</div>
+<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>  std::shared_ptr&lt;wpi::nt::NetworkTable&gt; m_tuningTable;</div>
+<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span> </div>
+<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>  std::unordered_map&lt;DoubleTelemetryField, DoubleTelemetry&lt;DoubleTelemetryField&gt;&gt;* m_doubleFields{</div>
 <div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>      <span class="keyword">nullptr</span>};</div>
-<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>};</div>
+<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>  std::unordered_map&lt;BooleanTelemetryField, BooleanTelemetry&lt;BooleanTelemetryField&gt;&gt;* m_boolFields{</div>
+<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span>      <span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span>};</div>
 </div>
-<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span> </div>
-<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span>}  <span class="comment">// namespace yams::telemetry</span></div>
+<div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span> </div>
+<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>}  <span class="comment">// namespace yams::telemetry</span></div>
 <div class="ttc" id="a_smart_motor_controller_config_8hpp_html"><div class="ttname"><a href="_smart_motor_controller_config_8hpp.html">SmartMotorControllerConfig.hpp</a></div></div>
 <div class="ttc" id="aclassyams_1_1math_1_1_a_d_r_c_config_html"><div class="ttname"><a href="classyams_1_1math_1_1_a_d_r_c_config.html">yams::math::ADRCConfig</a></div><div class="ttdef"><b>Definition</b> ADRCConfig.hpp:82</div></div>
 <div class="ttc" id="aclassyams_1_1motorcontrollers_1_1_smart_motor_controller_config_html"><div class="ttname"><a href="classyams_1_1motorcontrollers_1_1_smart_motor_controller_config.html">yams::motorcontrollers::SmartMotorControllerConfig</a></div><div class="ttdef"><b>Definition</b> SmartMotorControllerConfig.hpp:66</div></div>
 <div class="ttc" id="aclassyams_1_1motorcontrollers_1_1_smart_motor_controller_config_html_a11580935170d2a9aef3a3ee2745b678e"><div class="ttname"><a href="classyams_1_1motorcontrollers_1_1_smart_motor_controller_config.html#a11580935170d2a9aef3a3ee2745b678e">yams::motorcontrollers::SmartMotorControllerConfig::GetLinearClosedLoopControllerUse</a></div><div class="ttdeci">bool GetLinearClosedLoopControllerUse() const</div></div>
 <div class="ttc" id="aclassyams_1_1motorcontrollers_1_1_smart_motor_controller_html"><div class="ttname"><a href="classyams_1_1motorcontrollers_1_1_smart_motor_controller.html">yams::motorcontrollers::SmartMotorController</a></div><div class="ttdef"><b>Definition</b> SmartMotorController.hpp:49</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html">yams::telemetry::BooleanTelemetry</a></div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:370</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a3eacb3e091173f5c589feb2cc3fe0b28"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a3eacb3e091173f5c589feb2cc3fe0b28">yams::telemetry::BooleanTelemetry::SetDefaultValue</a></div><div class="ttdeci">void SetDefaultValue(bool value)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:392</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a3f99067a6e11e913d73e296773138f9b"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a3f99067a6e11e913d73e296773138f9b">yams::telemetry::BooleanTelemetry::ForceSet</a></div><div class="ttdeci">void ForceSet(bool value)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:482</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a4d9d45d5e9dc0011c2936c54f3e75c88"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a4d9d45d5e9dc0011c2936c54f3e75c88">yams::telemetry::BooleanTelemetry::Get</a></div><div class="ttdeci">bool Get() const</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:466</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a52e64c08dd64c8bf13dcaebae718d1ea"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a52e64c08dd64c8bf13dcaebae718d1ea">yams::telemetry::BooleanTelemetry::Set</a></div><div class="ttdeci">bool Set(bool value)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:446</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a55121cb68d17f1b254d79332584a9790"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a55121cb68d17f1b254d79332584a9790">yams::telemetry::BooleanTelemetry::SetupDataLog</a></div><div class="ttdeci">void SetupDataLog(const std::string &amp;prefix)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:432</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a6a544365050642caedf131bd24433942"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a6a544365050642caedf131bd24433942">yams::telemetry::BooleanTelemetry::Close</a></div><div class="ttdeci">void Close()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:522</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a715daa03809b2cf0d3bacda471b6aef4"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a715daa03809b2cf0d3bacda471b6aef4">yams::telemetry::BooleanTelemetry::IsEnabled</a></div><div class="ttdeci">bool IsEnabled() const</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:519</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a960746dbeab527cbdbed5df5a3c23c78"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a960746dbeab527cbdbed5df5a3c23c78">yams::telemetry::BooleanTelemetry::GetField</a></div><div class="ttdeci">F GetField() const</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:517</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a9f9c10c849a4a3838b9bc4dd7770ee79"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a9f9c10c849a4a3838b9bc4dd7770ee79">yams::telemetry::BooleanTelemetry::Enable</a></div><div class="ttdeci">void Enable()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:507</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_aa82cb268c36e7da139d24b8d071e749b"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aa82cb268c36e7da139d24b8d071e749b">yams::telemetry::BooleanTelemetry::SetupNetworkTables</a></div><div class="ttdeci">void SetupNetworkTables(std::shared_ptr&lt; wpi::nt::NetworkTable &gt; dataTable, std::shared_ptr&lt; wpi::nt::NetworkTable &gt; tuningTable)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:400</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_adac3070a3bbd1082a59ba00ee366bff3"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#adac3070a3bbd1082a59ba00ee366bff3">yams::telemetry::BooleanTelemetry::Disable</a></div><div class="ttdeci">void Disable()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:509</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_add8dd4313a52c3500781b856bc475737"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#add8dd4313a52c3500781b856bc475737">yams::telemetry::BooleanTelemetry::Display</a></div><div class="ttdeci">void Display(bool state)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:515</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_aeb8a2ca4fb7e7e8eeb628ed9080ef5d2"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aeb8a2ca4fb7e7e8eeb628ed9080ef5d2">yams::telemetry::BooleanTelemetry::IsTunable</a></div><div class="ttdeci">bool IsTunable()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:495</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_af7adbc530d9144b8652cf2b585acdd34"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#af7adbc530d9144b8652cf2b585acdd34">yams::telemetry::BooleanTelemetry::SetupNetworkTable</a></div><div class="ttdeci">void SetupNetworkTable(std::shared_ptr&lt; wpi::nt::NetworkTable &gt; dataTable)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:423</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_aff39e99bb5ee5663af2c8038b65757fd"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aff39e99bb5ee5663af2c8038b65757fd">yams::telemetry::BooleanTelemetry::BooleanTelemetry</a></div><div class="ttdeci">BooleanTelemetry(std::string key, bool defaultVal, F field, bool tunable)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:380</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html">yams::telemetry::BooleanTelemetry</a></div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:372</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a3eacb3e091173f5c589feb2cc3fe0b28"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a3eacb3e091173f5c589feb2cc3fe0b28">yams::telemetry::BooleanTelemetry::SetDefaultValue</a></div><div class="ttdeci">void SetDefaultValue(bool value)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:394</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a3f99067a6e11e913d73e296773138f9b"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a3f99067a6e11e913d73e296773138f9b">yams::telemetry::BooleanTelemetry::ForceSet</a></div><div class="ttdeci">void ForceSet(bool value)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:484</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a4d9d45d5e9dc0011c2936c54f3e75c88"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a4d9d45d5e9dc0011c2936c54f3e75c88">yams::telemetry::BooleanTelemetry::Get</a></div><div class="ttdeci">bool Get() const</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:468</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a52e64c08dd64c8bf13dcaebae718d1ea"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a52e64c08dd64c8bf13dcaebae718d1ea">yams::telemetry::BooleanTelemetry::Set</a></div><div class="ttdeci">bool Set(bool value)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:448</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a55121cb68d17f1b254d79332584a9790"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a55121cb68d17f1b254d79332584a9790">yams::telemetry::BooleanTelemetry::SetupDataLog</a></div><div class="ttdeci">void SetupDataLog(const std::string &amp;prefix)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:434</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a6a544365050642caedf131bd24433942"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a6a544365050642caedf131bd24433942">yams::telemetry::BooleanTelemetry::Close</a></div><div class="ttdeci">void Close()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:524</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a715daa03809b2cf0d3bacda471b6aef4"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a715daa03809b2cf0d3bacda471b6aef4">yams::telemetry::BooleanTelemetry::IsEnabled</a></div><div class="ttdeci">bool IsEnabled() const</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:521</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a960746dbeab527cbdbed5df5a3c23c78"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a960746dbeab527cbdbed5df5a3c23c78">yams::telemetry::BooleanTelemetry::GetField</a></div><div class="ttdeci">F GetField() const</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:519</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_a9f9c10c849a4a3838b9bc4dd7770ee79"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#a9f9c10c849a4a3838b9bc4dd7770ee79">yams::telemetry::BooleanTelemetry::Enable</a></div><div class="ttdeci">void Enable()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:509</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_aa82cb268c36e7da139d24b8d071e749b"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aa82cb268c36e7da139d24b8d071e749b">yams::telemetry::BooleanTelemetry::SetupNetworkTables</a></div><div class="ttdeci">void SetupNetworkTables(std::shared_ptr&lt; wpi::nt::NetworkTable &gt; dataTable, std::shared_ptr&lt; wpi::nt::NetworkTable &gt; tuningTable)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:402</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_adac3070a3bbd1082a59ba00ee366bff3"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#adac3070a3bbd1082a59ba00ee366bff3">yams::telemetry::BooleanTelemetry::Disable</a></div><div class="ttdeci">void Disable()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:511</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_add8dd4313a52c3500781b856bc475737"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#add8dd4313a52c3500781b856bc475737">yams::telemetry::BooleanTelemetry::Display</a></div><div class="ttdeci">void Display(bool state)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:517</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_aeb8a2ca4fb7e7e8eeb628ed9080ef5d2"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aeb8a2ca4fb7e7e8eeb628ed9080ef5d2">yams::telemetry::BooleanTelemetry::IsTunable</a></div><div class="ttdeci">bool IsTunable()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:497</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_af7adbc530d9144b8652cf2b585acdd34"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#af7adbc530d9144b8652cf2b585acdd34">yams::telemetry::BooleanTelemetry::SetupNetworkTable</a></div><div class="ttdeci">void SetupNetworkTable(std::shared_ptr&lt; wpi::nt::NetworkTable &gt; dataTable)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:425</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_boolean_telemetry_html_aff39e99bb5ee5663af2c8038b65757fd"><div class="ttname"><a href="classyams_1_1telemetry_1_1_boolean_telemetry.html#aff39e99bb5ee5663af2c8038b65757fd">yams::telemetry::BooleanTelemetry::BooleanTelemetry</a></div><div class="ttdeci">BooleanTelemetry(std::string key, bool defaultVal, F field, bool tunable)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:382</div></div>
 <div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html">yams::telemetry::DoubleTelemetry</a></div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:145</div></div>
 <div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a11f5a7dea14999ed590665df60a4b77b"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a11f5a7dea14999ed590665df60a4b77b">yams::telemetry::DoubleTelemetry::SetupDataLog</a></div><div class="ttdeci">void SetupDataLog(const std::string &amp;prefix)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:215</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a26004a1e3c13914925147b9d34393f21"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a26004a1e3c13914925147b9d34393f21">yams::telemetry::DoubleTelemetry::Get</a></div><div class="ttdeci">double Get() const</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:287</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a3068f091eb0c2fdb22982493b1032d32"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a3068f091eb0c2fdb22982493b1032d32">yams::telemetry::DoubleTelemetry::IsTunable</a></div><div class="ttdeci">bool IsTunable()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:300</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a30b8e0a2de40b5821b9ab9776c152abe"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a30b8e0a2de40b5821b9ab9776c152abe">yams::telemetry::DoubleTelemetry::GetField</a></div><div class="ttdeci">F GetField() const</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:322</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a3b18023311bde305553bbfd145675cd9"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a3b18023311bde305553bbfd145675cd9">yams::telemetry::DoubleTelemetry::TransformUnit</a></div><div class="ttdeci">void TransformUnit(const motorcontrollers::SmartMotorControllerConfig &amp;cfg)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:229</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a3ccef9335a5267465a9417eb6b5a4743"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a3ccef9335a5267465a9417eb6b5a4743">yams::telemetry::DoubleTelemetry::Enable</a></div><div class="ttdeci">void Enable()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:312</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a26004a1e3c13914925147b9d34393f21"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a26004a1e3c13914925147b9d34393f21">yams::telemetry::DoubleTelemetry::Get</a></div><div class="ttdeci">double Get() const</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:289</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a3068f091eb0c2fdb22982493b1032d32"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a3068f091eb0c2fdb22982493b1032d32">yams::telemetry::DoubleTelemetry::IsTunable</a></div><div class="ttdeci">bool IsTunable()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:302</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a30b8e0a2de40b5821b9ab9776c152abe"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a30b8e0a2de40b5821b9ab9776c152abe">yams::telemetry::DoubleTelemetry::GetField</a></div><div class="ttdeci">F GetField() const</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:324</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a3b18023311bde305553bbfd145675cd9"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a3b18023311bde305553bbfd145675cd9">yams::telemetry::DoubleTelemetry::TransformUnit</a></div><div class="ttdeci">void TransformUnit(const motorcontrollers::SmartMotorControllerConfig &amp;cfg)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:231</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a3ccef9335a5267465a9417eb6b5a4743"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a3ccef9335a5267465a9417eb6b5a4743">yams::telemetry::DoubleTelemetry::Enable</a></div><div class="ttdeci">void Enable()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:314</div></div>
 <div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a3e8d99b0217c74e9d15347b557e5fa26"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a3e8d99b0217c74e9d15347b557e5fa26">yams::telemetry::DoubleTelemetry::SetDefaultValue</a></div><div class="ttdeci">void SetDefaultValue(double value)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:169</div></div>
 <div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a46cf8b0862267c87800f51096e360e0b"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a46cf8b0862267c87800f51096e360e0b">yams::telemetry::DoubleTelemetry::SetupNetworkTables</a></div><div class="ttdeci">void SetupNetworkTables(std::shared_ptr&lt; wpi::nt::NetworkTable &gt; dataTable, std::shared_ptr&lt; wpi::nt::NetworkTable &gt; tuningTable)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:177</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a5b40513788a7d188a470e7d7d8875544"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a5b40513788a7d188a470e7d7d8875544">yams::telemetry::DoubleTelemetry::Disable</a></div><div class="ttdeci">void Disable()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:314</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a80f0342145e609386038a6c86412aba9"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a80f0342145e609386038a6c86412aba9">yams::telemetry::DoubleTelemetry::Set</a></div><div class="ttdeci">bool Set(double value)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:267</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a8a683794cb17be3f5f626a0507065ad3"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a8a683794cb17be3f5f626a0507065ad3">yams::telemetry::DoubleTelemetry::Display</a></div><div class="ttdeci">void Display(bool state)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:320</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a5b40513788a7d188a470e7d7d8875544"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a5b40513788a7d188a470e7d7d8875544">yams::telemetry::DoubleTelemetry::Disable</a></div><div class="ttdeci">void Disable()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:316</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a80f0342145e609386038a6c86412aba9"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a80f0342145e609386038a6c86412aba9">yams::telemetry::DoubleTelemetry::Set</a></div><div class="ttdeci">bool Set(double value)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:269</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a8a683794cb17be3f5f626a0507065ad3"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a8a683794cb17be3f5f626a0507065ad3">yams::telemetry::DoubleTelemetry::Display</a></div><div class="ttdeci">void Display(bool state)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:322</div></div>
 <div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a94a21d31f5a1f1245896d3731d6cbbb3"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a94a21d31f5a1f1245896d3731d6cbbb3">yams::telemetry::DoubleTelemetry::DoubleTelemetry</a></div><div class="ttdeci">DoubleTelemetry(std::string key, double defaultVal, F field, bool tunable, std::string unit)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:156</div></div>
 <div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_a97dbd1c5a8d5524dde951ef776f8585d"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#a97dbd1c5a8d5524dde951ef776f8585d">yams::telemetry::DoubleTelemetry::SetupNetworkTable</a></div><div class="ttdeci">void SetupNetworkTable(std::shared_ptr&lt; wpi::nt::NetworkTable &gt; dataTable)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:206</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_ab0dd3e32ff448a1f3c45a1e7a4aa5321"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#ab0dd3e32ff448a1f3c45a1e7a4aa5321">yams::telemetry::DoubleTelemetry::ForceSet</a></div><div class="ttdeci">void ForceSet(double value)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:253</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_ac6663473aba5e21c53daa4a8b0ac541c"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#ac6663473aba5e21c53daa4a8b0ac541c">yams::telemetry::DoubleTelemetry::IsEnabled</a></div><div class="ttdeci">bool IsEnabled() const</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:324</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_ae4883a8a85841522306ab9f241ebea55"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#ae4883a8a85841522306ab9f241ebea55">yams::telemetry::DoubleTelemetry::Close</a></div><div class="ttdeci">void Close()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:327</div></div>
-<div class="ttc" id="aclassyams_1_1telemetry_1_1_smart_motor_controller_telemetry_html"><div class="ttname"><a href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html">yams::telemetry::SmartMotorControllerTelemetry</a></div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:560</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_ab0dd3e32ff448a1f3c45a1e7a4aa5321"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#ab0dd3e32ff448a1f3c45a1e7a4aa5321">yams::telemetry::DoubleTelemetry::ForceSet</a></div><div class="ttdeci">void ForceSet(double value)</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:255</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_ac6663473aba5e21c53daa4a8b0ac541c"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#ac6663473aba5e21c53daa4a8b0ac541c">yams::telemetry::DoubleTelemetry::IsEnabled</a></div><div class="ttdeci">bool IsEnabled() const</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:326</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_double_telemetry_html_ae4883a8a85841522306ab9f241ebea55"><div class="ttname"><a href="classyams_1_1telemetry_1_1_double_telemetry.html#ae4883a8a85841522306ab9f241ebea55">yams::telemetry::DoubleTelemetry::Close</a></div><div class="ttdeci">void Close()</div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:329</div></div>
+<div class="ttc" id="aclassyams_1_1telemetry_1_1_smart_motor_controller_telemetry_html"><div class="ttname"><a href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html">yams::telemetry::SmartMotorControllerTelemetry</a></div><div class="ttdef"><b>Definition</b> SmartMotorControllerTelemetry.hpp:562</div></div>
 <div class="ttc" id="aclassyams_1_1telemetry_1_1_smart_motor_controller_telemetry_html_a0c3ecc937727e3fa1c0c691d7f95cb28"><div class="ttname"><a href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a0c3ecc937727e3fa1c0c691d7f95cb28">yams::telemetry::SmartMotorControllerTelemetry::Publish</a></div><div class="ttdeci">void Publish(motorcontrollers::SmartMotorController &amp;smc)</div></div>
 <div class="ttc" id="aclassyams_1_1telemetry_1_1_smart_motor_controller_telemetry_html_a0d8910293b2e2edbb224284c46804edd"><div class="ttname"><a href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a0d8910293b2e2edbb224284c46804edd">yams::telemetry::SmartMotorControllerTelemetry::SetupTelemetry</a></div><div class="ttdeci">void SetupTelemetry(motorcontrollers::SmartMotorController &amp;smc, std::shared_ptr&lt; wpi::nt::NetworkTable &gt; publishTable, std::shared_ptr&lt; wpi::nt::NetworkTable &gt; tuningTable, std::unordered_map&lt; DoubleTelemetryField, DoubleTelemetry&lt; DoubleTelemetryField &gt; &gt; &amp;doubleFields, std::unordered_map&lt; BooleanTelemetryField, BooleanTelemetry&lt; BooleanTelemetryField &gt; &gt; &amp;boolFields, bool nt4Enabled, std::optional&lt; std::string &gt; dataLogName)</div></div>
 <div class="ttc" id="aclassyams_1_1telemetry_1_1_smart_motor_controller_telemetry_html_a4208ee1107aa52ea8ea382b7af1f64ab"><div class="ttname"><a href="classyams_1_1telemetry_1_1_smart_motor_controller_telemetry.html#a4208ee1107aa52ea8ea382b7af1f64ab">yams::telemetry::SmartMotorControllerTelemetry::Close</a></div><div class="ttdeci">void Close()</div></div>
