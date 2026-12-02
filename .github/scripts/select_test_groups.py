@@ -140,7 +140,9 @@ JAVA_GROUPS = [
                     ' --tests "yams.core.motorcontrollers.simulation.*"'
                     ' --tests "yams.ChineseRemainderTheoremTest"'
                     ' --tests "yams.core.math.ADRCControllerTest"'
-                    ' --tests "yams.commands2.mechanisms.RunToSupplierTest"'},
+                    ' --tests "yams.commands2.mechanisms.RunToSupplierTest"'
+                    ' --tests "yams.core.telemetry.DataLogTimestampTest"'
+                    ' --tests "yams.core.telemetry.UnitMetadataTest"'},
 ]
 
 # C++ unit test groups: the same groups as the Java unit tests, for the groups the C++ tests cover.
