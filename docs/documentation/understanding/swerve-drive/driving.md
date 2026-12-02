@@ -160,7 +160,7 @@ In Java, each module is locked through [`SwerveModule.setAzimuthAngle(Rotation2d
 * With optimization on, each wheel turns to whichever is nearer, the lock angle or its opposite, since both hold the robot the same way.
 * C++ `LockPose()` does the same through `SwerveModule::SetAzimuthAngle(...)`.
 
-To turn every module to one angle without driving, as the azimuth live tuning does, use [`setAzimuthAngles(Rotation2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) (C++ `SetAzimuthAngles(...)`).
+To turn every module to exactly one angle without driving, as the azimuth live tuning does, send zero speed states with `force` set to `true` through [`setSwerveModuleStates(states, true)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) (C++ `SetSwerveModuleStates(states, true)`). Forced states skip optimization and the velocity deadband.
 
 {% hint style="info" %}
 [`lockPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) is not compatible with AdvantageKit, like the other [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) methods that command the modules directly.

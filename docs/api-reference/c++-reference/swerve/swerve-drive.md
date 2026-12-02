@@ -38,8 +38,6 @@ explicit SwerveDrive(SwerveDriveConfig* config)
   * Signature: `void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states, bool force)`
 * **`LockPose`**: Commands every module to zero speed with its wheel pointed along its location vector (the X pattern) and clears the desired chassis speeds. Call it every loop (for example from a `Run` command) to hold the lock.
   * Signature: `void LockPose()`
-* **`SetAzimuthAngles`**: Turns every module to `angle` with zero drive speed, skipping the velocity deadband that would hold the wheels where they are, and clears the desired chassis speeds. Used by the azimuth live tuning.
-  * Signature: `void SetAzimuthAngles(wpi::math::Rotation2d angle)`
 * **`GetStateFromRobotRelativeChassisSpeeds`**: Converts robot-relative speeds into module states, applying `SwerveDriveConfig::OptimizeRobotRelativeChassisSpeeds(...)` and the configured center of rotation.
   * Signature: `wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> GetStateFromRobotRelativeChassisSpeeds(wpi::math::ChassisVelocities robotRelativeSpeeds)`
 

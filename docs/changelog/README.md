@@ -31,8 +31,13 @@ Not released yet. These changes are on `master` and will be in the next release.
 
 ### Fixed
 
+* Swerve azimuth live tuning turned the wheels to the opposite angle for any step over 90°: from 100°, a target of -100° went to 80° with the drive reversed. It now turns every wheel to exactly the typed angle.
 * Swerve drive live tuning couldn't drive a speed at or below the modules' velocity deadband, 0.1 m/s by default: a 0.1 m/s setpoint, as the YAGSL config generator offers, held the wheels at zero. Drive tuning now forces its states with the new `SwerveDrive.setSwerveModuleStates(states, force)` overload (C++ `SetSwerveModuleStates(states, force)`), and `SwerveModule.setSwerveModuleState(state, force)`. A forced state is sent exactly as given, without optimization, the deadband or cosine compensation. Tuning sends its setpoint once, so compensation worked out while a wheel was still turning had left it slower than the setpoint for good. Driving the robot still optimizes its states.
 * Simulated TalonFX and TalonFXS motors reported a 1 ms velocity measurement delay, Phoenix 6's filtering, even though YAMS moves the simulated motor and its sensors only once a simulation period, 20 ms by default. Gains worked out from that delay, such as by the YAGSL config generator's **Auto**, were too high for the simulation and made the wheels oscillate. In simulation, `getVelocityMeasurementDelay()` (C++ `GetVelocityMeasurementDelay()`) is now the simulation period when that is longer, as it already was for every other motor controller. On a robot nothing changes.
+
+### Removed
+
+* `SwerveDrive.setAzimuthAngles(Rotation2d)` (C++ `SetAzimuthAngles`). To point every wheel at one angle without driving, send zero speed states with `force` set to `true`: `drive.setSwerveModuleStates(states, true)`. Forced states go exactly to the angle, skipping optimization and the velocity deadband. `lockPose()` still turns the wheels into an X.
 
 ## 2026.12.01
 

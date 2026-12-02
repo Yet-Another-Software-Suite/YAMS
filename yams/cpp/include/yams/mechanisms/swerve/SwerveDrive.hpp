@@ -460,23 +460,6 @@ class SwerveDrive {
     m_desiredChassisSpeeds = wpi::math::ChassisVelocities{};
   }
 
-  /**
-   * Turn every module to the given angle without driving, such as to point every wheel one way
-   * before a match. The velocity deadband does not hold the wheels where they are. With
-   * optimization on, each wheel turns to whichever of the angle and its opposite is nearer (see
-   * SwerveModule::SetAzimuthAngle()). Azimuth live tuning instead turns the wheels to exactly the
-   * tuned angle.
-   *
-   * @param angle Angle to turn every module to.
-   */
-  void SetAzimuthAngles(wpi::math::Rotation2d angle) {
-    std::scoped_lock lock{m_mutex};
-    for (size_t i = 0; i < NumModules; ++i) {
-      m_desiredModuleStates[i] = m_config->GetModules()[i]->SetAzimuthAngle(angle);
-    }
-    m_desiredChassisSpeeds = wpi::math::ChassisVelocities{};
-  }
-
   // ---- Odometry & pose -------------------------------------------------------
 
   /**
