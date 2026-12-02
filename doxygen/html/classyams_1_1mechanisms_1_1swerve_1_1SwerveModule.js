@@ -13,6 +13,7 @@ var classyams_1_1mechanisms_1_1swerve_1_1SwerveModule =
     [ "SeedAzimuthEncoder", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#aaf2817e114f192b47085cd9823bcd4a8", null ],
     [ "SetAzimuthAngle", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#a687f39e4184906ca8f08f89e4017c850", null ],
     [ "SetSwerveModuleState", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#a0310c228f897cdf7004818dcaa0ad77a", null ],
+    [ "SetSwerveModuleState", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#a3645f932b20785600396da59c61fb421", null ],
     [ "SetSwerveModuleState", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#aae6b7a692d286188fe9922b3d71f6f05", null ],
     [ "SetupTelemetry", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#a26597742ece6410b9c2cbca44979fbcd", null ],
     [ "SimIterate", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#ae3589b21d0f6d77472843f67fc4acd8a", null ],

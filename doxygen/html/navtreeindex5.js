@@ -1,5 +1,9 @@
 var NAVTREEINDEX5 =
 {
+"classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#ab001a1404e607c45a196720edd7078b9":[2,0,0,4,2,0,1,36],
+"classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#ab001a1404e607c45a196720edd7078b9":[3,0,0,4,2,0,1,36],
+"classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#ab6059b7858ad84146390bc8620d76ee2":[2,0,0,4,2,0,1,1],
+"classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#ab6059b7858ad84146390bc8620d76ee2":[3,0,0,4,2,0,1,1],
 "classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#ac4212ef749da864102f0153b854ee775":[2,0,0,4,2,0,1,33],
 "classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#ac4212ef749da864102f0153b854ee775":[3,0,0,4,2,0,1,33],
 "classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#ac50ea06789785fc43168e7a7908b95e5":[2,0,0,4,2,0,1,42],
@@ -245,9 +249,5 @@ var NAVTREEINDEX5 =
 "classyams_1_1motorcontrollers_1_1SmartMotorController.html#a1236dab38dc06d341b2ef2b114d124ce":[2,0,0,2,4,138],
 "classyams_1_1motorcontrollers_1_1SmartMotorController.html#a1236dab38dc06d341b2ef2b114d124ce":[3,0,0,2,4,138],
 "classyams_1_1motorcontrollers_1_1SmartMotorController.html#a16215a9ff6b9e5d5bef45e716a5f1b48":[2,0,0,2,4,60],
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a16215a9ff6b9e5d5bef45e716a5f1b48":[3,0,0,2,4,60],
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a18475605501a4dfc2e8c992b91e87648":[2,0,0,2,4,10],
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a18475605501a4dfc2e8c992b91e87648":[3,0,0,2,4,10],
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a1b9711f019905a08fad877ad0433f91a":[2,0,0,2,4,56],
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a1b9711f019905a08fad877ad0433f91a":[3,0,0,2,4,56]
+"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a16215a9ff6b9e5d5bef45e716a5f1b48":[3,0,0,2,4,60]
 };

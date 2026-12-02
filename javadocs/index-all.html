@@ -1108,7 +1108,8 @@ attempt is made to violate a config invariant.</div>
 </dd>
 <dt><a href="yams/core/motorcontrollers/remote/TalonFXWrapper.html#disableFOC()" class="member-name-link">disableFOC()</a> - Method in class yams.core.motorcontrollers.remote.<a href="yams/core/motorcontrollers/remote/TalonFXWrapper.html" title="class in yams.core.motorcontrollers.remote">TalonFXWrapper</a></dt>
 <dd>
-<div class="block">Disable FOC control, ignored if the device isn't PRO licensed.</div>
+<div class="block">Disable FOC control, ignored if the device isn't PRO licensed, and drive the non-FOC version of
+the <code>DCMotor</code>, such as <code>DCMotor.getKrakenX60(1)</code> for a Kraken X60.</div>
 </dd>
 <dt><a href="yams/core/mechanisms/config/FlyWheelConfig.html#disableSpeedometerSimulation()" class="member-name-link">disableSpeedometerSimulation()</a> - Method in class yams.core.mechanisms.config.<a href="yams/core/mechanisms/config/FlyWheelConfig.html" title="class in yams.core.mechanisms.config">FlyWheelConfig</a></dt>
 <dd>
@@ -1441,7 +1442,8 @@ pinions with different tooth counts that both mesh with it.</div>
 </dd>
 <dt><a href="yams/core/motorcontrollers/remote/TalonFXWrapper.html#enableFOC()" class="member-name-link">enableFOC()</a> - Method in class yams.core.motorcontrollers.remote.<a href="yams/core/motorcontrollers/remote/TalonFXWrapper.html" title="class in yams.core.motorcontrollers.remote">TalonFXWrapper</a></dt>
 <dd>
-<div class="block">Enable FOC control, ignored if the device isn't PRO licensed.</div>
+<div class="block">Enable FOC control, ignored if the device isn't PRO licensed, and drive the FOC version of the
+<code>DCMotor</code>, such as <code>DCMotor.getKrakenX60Foc(1)</code> for a Kraken X60.</div>
 </dd>
 <dt><a href="yams/core/telemetry/package-summary.html#enabling-telemetry-heading" class="search-tag-link">Enabling telemetry</a> - Section in package yams.core.telemetry</dt>
 <dd>&nbsp;</dd>
@@ -7264,6 +7266,12 @@ applied per module, e.g.</div>
 <dd>
 <div class="block">Set the <code>SwerveModuleVelocity</code> of the module.</div>
 </dd>
+<dt><a href="yams/core/mechanisms/swerve/SwerveModule.html#setSwerveModuleState(org.wpilib.math.kinematics.SwerveModuleVelocity,boolean)" class="member-name-link">setSwerveModuleState(SwerveModuleVelocity, boolean)</a> - Method in class yams.core.mechanisms.swerve.<a href="yams/core/mechanisms/swerve/SwerveModule.html" title="class in yams.core.mechanisms.swerve">SwerveModule</a></dt>
+<dd>
+<div class="block">Set the <code>SwerveModuleVelocity</code> of the module, optionally forcing it: a forced state is sent
+exactly as given, without optimization, the velocity deadband or cosine compensation, so even a
+slow speed such as 0.1 m/s is driven, as drive tuning needs.</div>
+</dd>
 <dt><a href="yams/core/mechanisms/swerve/SwerveModule.html#setSwerveModuleState(org.wpilib.math.kinematics.SwerveModuleVelocity,org.wpilib.units.measure.Force)" class="member-name-link">setSwerveModuleState(SwerveModuleVelocity, Force)</a> - Method in class yams.core.mechanisms.swerve.<a href="yams/core/mechanisms/swerve/SwerveModule.html" title="class in yams.core.mechanisms.swerve">SwerveModule</a></dt>
 <dd>
 <div class="block">Set the <code>SwerveModuleVelocity</code> of the module with an additional drive wheel feedforward
@@ -7272,6 +7280,12 @@ applied per module, e.g.</div>
 <dt><a href="yams/core/mechanisms/swerve/SwerveDrive.html#setSwerveModuleStates(org.wpilib.math.kinematics.SwerveModuleVelocity%5B%5D)" class="member-name-link">setSwerveModuleStates(SwerveModuleVelocity[])</a> - Method in class yams.core.mechanisms.swerve.<a href="yams/core/mechanisms/swerve/SwerveDrive.html" title="class in yams.core.mechanisms.swerve">SwerveDrive</a></dt>
 <dd>
 <div class="block">Set the <code>SwerveModuleVelocity</code>s of the swerve drive directly.</div>
+</dd>
+<dt><a href="yams/core/mechanisms/swerve/SwerveDrive.html#setSwerveModuleStates(org.wpilib.math.kinematics.SwerveModuleVelocity%5B%5D,boolean)" class="member-name-link">setSwerveModuleStates(SwerveModuleVelocity[], boolean)</a> - Method in class yams.core.mechanisms.swerve.<a href="yams/core/mechanisms/swerve/SwerveDrive.html" title="class in yams.core.mechanisms.swerve">SwerveDrive</a></dt>
+<dd>
+<div class="block">Set the <code>SwerveModuleVelocity</code>s of the swerve drive directly, optionally forcing them:
+forced states are sent exactly as given, without optimization, the modules' velocity deadband or
+cosine compensation, so even a slow speed such as 0.1 m/s is driven.</div>
 </dd>
 <dt><a href="yams/core/mechanisms/swerve/SwerveDrive.html#setSwerveModuleStates(org.wpilib.math.kinematics.SwerveModuleVelocity%5B%5D,org.wpilib.units.measure.Force%5B%5D)" class="member-name-link">setSwerveModuleStates(SwerveModuleVelocity[], Force[])</a> - Method in class yams.core.mechanisms.swerve.<a href="yams/core/mechanisms/swerve/SwerveDrive.html" title="class in yams.core.mechanisms.swerve">SwerveDrive</a></dt>
 <dd>

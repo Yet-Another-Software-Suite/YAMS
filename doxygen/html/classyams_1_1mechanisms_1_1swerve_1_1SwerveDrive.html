@@ -106,6 +106,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:accec3a13dac3626fd6ba7ffec7c42968" id="r_accec3a13dac3626fd6ba7ffec7c42968"><td class="memItemLeft" align="right" valign="top">wpi::math::ChassisVelocities&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#accec3a13dac3626fd6ba7ffec7c42968">DriveToPoseSetpoint</a> (wpi::math::Pose2d targetPose)</td></tr>
 <tr class="memitem:a31ca7bc88c3d1199ab1f6b70a834eeb3" id="r_a31ca7bc88c3d1199ab1f6b70a834eeb3"><td class="memItemLeft" align="right" valign="top">wpi::math::ChassisVelocities&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31ca7bc88c3d1199ab1f6b70a834eeb3">DriveToPoseSetpoint</a> (wpi::math::Pose2d targetPose, wpi::math::Pose2d currentPose, wpi::math::Rotation2d heading)</td></tr>
 <tr class="memitem:af4a29d586ae3a7af6e3f630e9c262e00" id="r_af4a29d586ae3a7af6e3f630e9c262e00"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4a29d586ae3a7af6e3f630e9c262e00">SetSwerveModuleStates</a> (wpi::util::array&lt; wpi::math::SwerveModuleVelocity, NumModules &gt; states)</td></tr>
+<tr class="memitem:a135b6379304d864947b5e7360328692b" id="r_a135b6379304d864947b5e7360328692b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a135b6379304d864947b5e7360328692b">SetSwerveModuleStates</a> (wpi::util::array&lt; wpi::math::SwerveModuleVelocity, NumModules &gt; states, bool force)</td></tr>
 <tr class="memitem:a2de39c3345aa69b6b44ca10b1d19b943" id="r_a2de39c3345aa69b6b44ca10b1d19b943"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2de39c3345aa69b6b44ca10b1d19b943">SetSwerveModuleStates</a> (wpi::util::array&lt; wpi::math::SwerveModuleVelocity, NumModules &gt; states, std::span&lt; const wpi::units::newton_t &gt; feedforwardForces)</td></tr>
 <tr class="memitem:a457462468a5bd619a092bb82a65c1b76" id="r_a457462468a5bd619a092bb82a65c1b76"><td class="memItemLeft" align="right" valign="top">wpi::util::array&lt; wpi::math::SwerveModuleVelocity, NumModules &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a457462468a5bd619a092bb82a65c1b76">GetStateFromRobotRelativeChassisSpeeds</a> (wpi::math::ChassisVelocities robotRelativeSpeeds)</td></tr>
 <tr class="memitem:a05dc7eeb2b575ce9f154994e84ba8ad5" id="r_a05dc7eeb2b575ce9f154994e84ba8ad5"><td class="memItemLeft" align="right" valign="top">wpi::math::ChassisVelocities&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05dc7eeb2b575ce9f154994e84ba8ad5">GetRobotRelativeChassisSpeedsFromState</a> (const wpi::util::array&lt; wpi::math::SwerveModuleVelocity, NumModules &gt; &amp;states)</td></tr>
@@ -1558,7 +1559,7 @@ template&lt;size_t NumModules = 4&gt; </div>
 </div>
 </div>
 <a id="af4a29d586ae3a7af6e3f630e9c262e00" name="af4a29d586ae3a7af6e3f630e9c262e00"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af4a29d586ae3a7af6e3f630e9c262e00">&#9670;&#160;</a></span>SetSwerveModuleStates() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af4a29d586ae3a7af6e3f630e9c262e00">&#9670;&#160;</a></span>SetSwerveModuleStates() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1591,8 +1592,47 @@ template&lt;size_t NumModules = 4&gt; </div>
 
 </div>
 </div>
+<a id="a135b6379304d864947b5e7360328692b" name="a135b6379304d864947b5e7360328692b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a135b6379304d864947b5e7360328692b">&#9670;&#160;</a></span>SetSwerveModuleStates() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;size_t NumModules = 4&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html">yams::mechanisms::swerve::SwerveDrive</a>&lt; NumModules &gt;::SetSwerveModuleStates </td>
+          <td>(</td>
+          <td class="paramtype">wpi::util::array&lt; wpi::math::SwerveModuleVelocity, NumModules &gt;</td>          <td class="paramname"><span class="paramname"><em>states</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>force</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Directly command the swerve modules, optionally forcing the states: forced states are sent exactly as given, without optimization, the velocity deadband or cosine compensation, so even a slow speed such as 0.1 m/s is driven. Drive live tuning forces its setpoint.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">states</td><td>Array of states (one per module, clockwise from front-left). </td></tr>
+    <tr><td class="paramname">force</td><td>Send the states exactly as given. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a2de39c3345aa69b6b44ca10b1d19b943" name="a2de39c3345aa69b6b44ca10b1d19b943"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2de39c3345aa69b6b44ca10b1d19b943">&#9670;&#160;</a></span>SetSwerveModuleStates() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a2de39c3345aa69b6b44ca10b1d19b943">&#9670;&#160;</a></span>SetSwerveModuleStates() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">

@@ -81,6 +81,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#getName()" tabindex="0">getName()</a></li>
 <li><a href="#getConfig()" tabindex="0">getConfig()</a></li>
 <li><a href="#setAzimuthAngle(org.wpilib.math.geometry.Rotation2d)" tabindex="0">setAzimuthAngle(Rotation2d)</a></li>
+<li><a href="#setSwerveModuleState(org.wpilib.math.kinematics.SwerveModuleVelocity,boolean)" tabindex="0">setSwerveModuleState(SwerveModuleVelocity, boolean)</a></li>
 <li><a href="#setSwerveModuleState(org.wpilib.math.kinematics.SwerveModuleVelocity)" tabindex="0">setSwerveModuleState(SwerveModuleVelocity)</a></li>
 <li><a href="#setSwerveModuleState(org.wpilib.math.kinematics.SwerveModuleVelocity,org.wpilib.units.measure.Force)" tabindex="0">setSwerveModuleState(SwerveModuleVelocity, Force)</a></li>
 <li><a href="#getState()" tabindex="0">getState()</a></li>
@@ -255,28 +256,36 @@ tuning the azimuth motor.</div>
 <div class="block">Set the <code>SwerveModuleVelocity</code> of the module.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.math.kinematics.SwerveModuleVelocity</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSwerveModuleState(org.wpilib.math.kinematics.SwerveModuleVelocity,org.wpilib.units.measure.Force)" class="member-name-link">setSwerveModuleState</a><wbr>(org.wpilib.math.kinematics.SwerveModuleVelocity&nbsp;state,
- org.wpilib.units.measure.Force&nbsp;feedforwardForce)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSwerveModuleState(org.wpilib.math.kinematics.SwerveModuleVelocity,boolean)" class="member-name-link">setSwerveModuleState</a><wbr>(org.wpilib.math.kinematics.SwerveModuleVelocity&nbsp;state,
+ boolean&nbsp;force)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Set the <code>SwerveModuleVelocity</code> of the module, optionally forcing it: a forced state is sent
+exactly as given, without optimization, the velocity deadband or cosine compensation, so even a
+slow speed such as 0.1 m/s is driven, as drive tuning needs.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.math.kinematics.SwerveModuleVelocity</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSwerveModuleState(org.wpilib.math.kinematics.SwerveModuleVelocity,org.wpilib.units.measure.Force)" class="member-name-link">setSwerveModuleState</a><wbr>(org.wpilib.math.kinematics.SwerveModuleVelocity&nbsp;state,
+ org.wpilib.units.measure.Force&nbsp;feedforwardForce)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Set the <code>SwerveModuleVelocity</code> of the module with an additional drive wheel feedforward
 <code>Force</code> applied on top, e.g.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setupTelemetry(java.lang.String)" class="member-name-link">setupTelemetry</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;mechName)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setupTelemetry(java.lang.String)" class="member-name-link">setupTelemetry</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;mechName)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Setup telemetry for the module; the <a href="../../telemetry/SwerveModuleTelemetry.html" title="class in yams.core.telemetry"><code>SwerveModuleTelemetry</code></a> config used is either the one
 supplied via <a href="../config/SwerveModuleConfig.html#withTelemetry(java.lang.String,yams.core.telemetry.SwerveModuleTelemetryConfig)"><code>SwerveModuleConfig.withTelemetry(String, SwerveModuleTelemetryConfig)</code></a> or a
 default built from <a href="../config/SwerveModuleConfig.html#getTelemetryVerbosity()"><code>SwerveModuleConfig.getTelemetryVerbosity()</code></a> (defaulting to
 <a href="../../telemetry/enums/TelemetryVerbosity.html#HIGH"><code>TelemetryVerbosity.HIGH</code></a>).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#simIterate()" class="member-name-link">simIterate</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#simIterate()" class="member-name-link">simIterate</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Update the simulation of the module.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateTelemetry()" class="member-name-link">updateTelemetry</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateTelemetry()" class="member-name-link">updateTelemetry</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Update the telemetry of the module.</div>
 </div>
 </div>
@@ -429,6 +438,30 @@ steer by where it is, does not apply (see <a href="../config/SwerveModuleConfig.
 <dd><code>angle</code> - Angle to turn the wheel to.</dd>
 <dt>Returns:</dt>
 <dd>The zero speed <code>SwerveModuleVelocity</code> the module was set to.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="../../exceptions/SmartMotorControllerConfigurationException.html" title="class in yams.core.exceptions">SmartMotorControllerConfigurationException</a></code> - if the drive motor has no mechanism
+                                                   circumference configured (e.g. via
+                                                   <a href="../config/SwerveModuleConfig.html#withWheelRadius(org.wpilib.units.measure.Distance)"><code>SwerveModuleConfig.withWheelRadius(org.wpilib.units.measure.Distance)</code></a>).</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setSwerveModuleState(org.wpilib.math.kinematics.SwerveModuleVelocity,boolean)">
+<h3>setSwerveModuleState</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.math.kinematics.SwerveModuleVelocity</span>&nbsp;<span class="element-name">setSwerveModuleState</span><wbr><span class="parameters">(org.wpilib.math.kinematics.SwerveModuleVelocity&nbsp;state,
+ boolean&nbsp;force)</span></div>
+<div class="block">Set the <code>SwerveModuleVelocity</code> of the module, optionally forcing it: a forced state is sent
+exactly as given, without optimization, the velocity deadband or cosine compensation, so even a
+slow speed such as 0.1 m/s is driven, as drive tuning needs.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>state</code> - State to set.</dd>
+<dd><code>force</code> - Send the state exactly as given. Otherwise it is optimized with
+             <a href="../config/SwerveModuleConfig.html#getOptimizedState(org.wpilib.math.kinematics.SwerveModuleVelocity,yams.core.mechanisms.swerve.SwerveModuleVelocityWithAzimuth)"><code>SwerveModuleConfig.getOptimizedState(SwerveModuleVelocity, SwerveModuleVelocityWithAzimuth)</code></a>.</dd>
+<dt>Returns:</dt>
+<dd>The <code>SwerveModuleVelocity</code> sent.</dd>
 <dt>Throws:</dt>
 <dd><code><a href="../../exceptions/SmartMotorControllerConfigurationException.html" title="class in yams.core.exceptions">SmartMotorControllerConfigurationException</a></code> - if the drive motor has no mechanism
                                                    circumference configured (e.g. via

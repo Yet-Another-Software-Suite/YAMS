@@ -173,16 +173,22 @@ the wrapping range, such as [-0.5, 0.5) or [0, 1): its <code>AbsoluteSensorDisco
 the wrapping maximum, from 0 to 1 rotation. Without continuous wrapping, the encoder keeps its
 own range.
 
+<p><b>FOC:</b> the <code>DCMotor</code> decides whether the Talon FX drives with FOC: the FOC version of the Kraken
+X60, Kraken X44 or Falcon 500, such as <code>DCMotor.getKrakenX60Foc(1)</code>, drives with FOC, and the non-FOC
+version without. Another motor drives with FOC, Phoenix's default. <a href="#enableFOC()"><code>enableFOC()</code></a> and
+<a href="#disableFOC()"><code>disableFOC()</code></a> change it, and switch the <code>DCMotor</code> to the matching version, so the simulation
+models the motor as the Talon FX drives it. FOC needs a Phoenix Pro license on the robot.
+
 <h2 id="example-heading">Example</h2>
 
-<pre><code>// Configure and create a Kraken X60 TalonFX on CAN ID 5
+<pre><code>// Configure and create a Kraken X60 TalonFX on CAN ID 5, driven with FOC
 SmartMotorControllerConfig config = new SmartMotorControllerConfig()
     .withMotorInverted(false)
     .withStatorCurrentLimit(Amps.of(60))
     .withSupplyCurrentLimit(Amps.of(80))
     .withClosedLoopController(0.3, 0.1, 0.12);
 SmartMotorController motor = new TalonFXWrapper(
-    new TalonFX(5), DCMotor.getKrakenX60(1), config);
+    new TalonFX(5), DCMotor.getKrakenX60Foc(1), config);
 Elevator elevator = new Elevator(new ElevatorConfig(motor).withDrumRadius(Inches.of(1)));
 </code></pre></div>
 </div>
@@ -248,12 +254,14 @@ Elevator elevator = new Elevator(new ElevatorConfig(motor).withDrumRadius(Inches
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXWrapper.html" title="class in yams.core.motorcontrollers.remote">TalonFXWrapper</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#disableFOC()" class="member-name-link">disableFOC</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Disable FOC control, ignored if the device isn't PRO licensed.</div>
+<div class="block">Disable FOC control, ignored if the device isn't PRO licensed, and drive the non-FOC version of
+the <code>DCMotor</code>, such as <code>DCMotor.getKrakenX60(1)</code> for a Kraken X60.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="TalonFXWrapper.html" title="class in yams.core.motorcontrollers.remote">TalonFXWrapper</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#enableFOC()" class="member-name-link">enableFOC</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Enable FOC control, ignored if the device isn't PRO licensed.</div>
+<div class="block">Enable FOC control, ignored if the device isn't PRO licensed, and drive the FOC version of the
+<code>DCMotor</code>, such as <code>DCMotor.getKrakenX60Foc(1)</code> for a Kraken X60.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/StatusCode.html" title="class or interface in com.ctre.phoenix6" class="external-link">StatusCode</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#forceConfigApply()" class="member-name-link">forceConfigApply</a>()</code></div>
@@ -719,7 +727,8 @@ it, as WPILib's SysId works it out for its presets.</div>
 <h3>enableFOC</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXWrapper.html" title="class in yams.core.motorcontrollers.remote">TalonFXWrapper</a></span>&nbsp;<span class="element-name">enableFOC</span>()</div>
-<div class="block">Enable FOC control, ignored if the device isn't PRO licensed.</div>
+<div class="block">Enable FOC control, ignored if the device isn't PRO licensed, and drive the FOC version of the
+<code>DCMotor</code>, such as <code>DCMotor.getKrakenX60Foc(1)</code> for a Kraken X60.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><a href="TalonFXWrapper.html" title="class in yams.core.motorcontrollers.remote"><code>TalonFXWrapper</code></a> for ease of use.</dd>
@@ -737,7 +746,8 @@ it, as WPILib's SysId works it out for its presets.</div>
 <h3>disableFOC</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="TalonFXWrapper.html" title="class in yams.core.motorcontrollers.remote">TalonFXWrapper</a></span>&nbsp;<span class="element-name">disableFOC</span>()</div>
-<div class="block">Disable FOC control, ignored if the device isn't PRO licensed.</div>
+<div class="block">Disable FOC control, ignored if the device isn't PRO licensed, and drive the non-FOC version of
+the <code>DCMotor</code>, such as <code>DCMotor.getKrakenX60(1)</code> for a Kraken X60.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><a href="TalonFXWrapper.html" title="class in yams.core.motorcontrollers.remote"><code>TalonFXWrapper</code></a> for ease of use.</dd>

@@ -120,6 +120,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ad77c79f9097a965df6785d19ad004045" id="r_ad77c79f9097a965df6785d19ad004045"><td class="memItemLeft" align="right" valign="top">wpi::units::degree_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad77c79f9097a965df6785d19ad004045">GetRawAbsoluteEncoderAngle</a> () const</td></tr>
 <tr class="memitem:abb315aee8dda7a6e06e046fe38f3b82d" id="r_abb315aee8dda7a6e06e046fe38f3b82d"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classyams_1_1mechanisms_1_1config_1_1SwerveModuleConfig.html">config::SwerveModuleConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb315aee8dda7a6e06e046fe38f3b82d">GetConfig</a> () const</td></tr>
 <tr class="memitem:a0310c228f897cdf7004818dcaa0ad77a" id="r_a0310c228f897cdf7004818dcaa0ad77a"><td class="memItemLeft" align="right" valign="top">wpi::math::SwerveModuleVelocity&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0310c228f897cdf7004818dcaa0ad77a">SetSwerveModuleState</a> (wpi::math::SwerveModuleVelocity state)</td></tr>
+<tr class="memitem:a3645f932b20785600396da59c61fb421" id="r_a3645f932b20785600396da59c61fb421"><td class="memItemLeft" align="right" valign="top">wpi::math::SwerveModuleVelocity&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3645f932b20785600396da59c61fb421">SetSwerveModuleState</a> (wpi::math::SwerveModuleVelocity state, bool force)</td></tr>
 <tr class="memitem:aae6b7a692d286188fe9922b3d71f6f05" id="r_aae6b7a692d286188fe9922b3d71f6f05"><td class="memItemLeft" align="right" valign="top">wpi::math::SwerveModuleVelocity&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aae6b7a692d286188fe9922b3d71f6f05">SetSwerveModuleState</a> (wpi::math::SwerveModuleVelocity state, wpi::units::newton_t feedforwardForce)</td></tr>
 <tr class="memitem:ad57faa3393f68457d96c5099834b5b7c" id="r_ad57faa3393f68457d96c5099834b5b7c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classyams_1_1mechanisms_1_1config_1_1SwerveModuleConfig.html">config::SwerveModuleConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad57faa3393f68457d96c5099834b5b7c">GetMutableConfig</a> ()</td></tr>
 <tr class="memitem:a687f39e4184906ca8f08f89e4017c850" id="r_a687f39e4184906ca8f08f89e4017c850"><td class="memItemLeft" align="right" valign="top">wpi::math::SwerveModuleVelocity&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a687f39e4184906ca8f08f89e4017c850">SetAzimuthAngle</a> (wpi::math::Rotation2d angle)</td></tr>
@@ -454,7 +455,7 @@ Example usage (inside a subsystem constructor)</h3>
 </div>
 </div>
 <a id="a0310c228f897cdf7004818dcaa0ad77a" name="a0310c228f897cdf7004818dcaa0ad77a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0310c228f897cdf7004818dcaa0ad77a">&#9670;&#160;</a></span>SetSwerveModuleState() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0310c228f897cdf7004818dcaa0ad77a">&#9670;&#160;</a></span>SetSwerveModuleState() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -478,8 +479,38 @@ Example usage (inside a subsystem constructor)</h3>
 
 </div>
 </div>
+<a id="a3645f932b20785600396da59c61fb421" name="a3645f932b20785600396da59c61fb421"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3645f932b20785600396da59c61fb421">&#9670;&#160;</a></span>SetSwerveModuleState() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">wpi::math::SwerveModuleVelocity yams::mechanisms::swerve::SwerveModule::SetSwerveModuleState </td>
+          <td>(</td>
+          <td class="paramtype">wpi::math::SwerveModuleVelocity</td>          <td class="paramname"><span class="paramname"><em>state</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>force</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set the swerve module state, optionally forcing it: a forced state is sent exactly as given, without optimization, the velocity deadband or cosine compensation, so even a slow speed such as 0.1 m/s is driven, as drive tuning needs.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">state</td><td>Target module state. </td></tr>
+    <tr><td class="paramname">force</td><td>Send the state exactly as given. Otherwise it is optimized with GetOptimizedState(). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The state the module was sent. </dd></dl>
+
+</div>
+</div>
 <a id="aae6b7a692d286188fe9922b3d71f6f05" name="aae6b7a692d286188fe9922b3d71f6f05"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aae6b7a692d286188fe9922b3d71f6f05">&#9670;&#160;</a></span>SetSwerveModuleState() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aae6b7a692d286188fe9922b3d71f6f05">&#9670;&#160;</a></span>SetSwerveModuleState() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">

@@ -40,6 +40,7 @@ var classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive =
     [ "SetRobotRelativeChassisSpeeds", "classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#aecbfd0cb10801ef026e397c588f9e5f7", null ],
     [ "SetRotationPID", "classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#a9fc339f5996956154910c9022f1313b4", null ],
     [ "SetSwerveModuleStates", "classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#af4a29d586ae3a7af6e3f630e9c262e00", null ],
+    [ "SetSwerveModuleStates", "classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#a135b6379304d864947b5e7360328692b", null ],
     [ "SetSwerveModuleStates", "classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#a2de39c3345aa69b6b44ca10b1d19b943", null ],
     [ "SetTranslationPID", "classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#aae3dde0bb946df164f4278d86523f205", null ],
     [ "SetVisionMeasurementStdDevs", "classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#adc203ea8545ab52281df881f0539520a", null ],

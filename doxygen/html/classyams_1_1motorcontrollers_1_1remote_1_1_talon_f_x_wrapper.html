@@ -432,6 +432,7 @@ Additional Inherited Members</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller.html">SmartMotorController</a> implementation for the CTRE TalonFX motor controller (Phoenix 6).</p>
 <p>Wraps a TalonFX hardware object and exposes the full <a class="el" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller.html">SmartMotorController</a> interface including MotionMagic profiles, CANcoder/CANdi synchronization, and simulation support.</p>
+<p>The DCMotor decides whether the Talon FX drives with FOC: the FOC version of the Kraken X60, Kraken X44 or Falcon 500, such as DCMotor::KrakenX60FOC(1), drives with FOC, and the non-FOC version without. Another motor drives with FOC, Phoenix's default. <a class="el" href="#a005c823a6831f3bdbf77597eb445dd28">EnableFOC()</a> and <a class="el" href="#a19a71880189711d284b50ff5f0be6122">DisableFOC()</a> change it, and switch the DCMotor to the matching version, so the simulation models the motor as the Talon FX drives it. FOC needs a Phoenix Pro license on the robot.</p>
 <h3><a class="anchor" id="autotoc_md15"></a>
 Example usage (inside a subsystem constructor)</h3>
 <div class="fragment"><div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespaceyams_1_1motorcontrollers.html">yams::motorcontrollers</a>;</div>
@@ -458,7 +459,7 @@ Example usage (inside a subsystem constructor)</h3>
 <div class="line">   .WithClosedLoopMode()</div>
 <div class="line">   .<a class="code hl_function" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller_config.html#a06a2b48cc33bc36a2e289b30a12baf30">WithTelemetry</a>(<span class="stringliteral">&quot;ArmMotor&quot;</span>, Cfg::TelemetryVerbosity::HIGH);</div>
 <div class="line"> </div>
-<div class="line">m_smc.emplace(m_talon, wpi::math::DCMotor::KrakenX60(1), &amp;cfg);</div>
+<div class="line">m_smc.emplace(m_talon, wpi::math::DCMotor::KrakenX60FOC(1), &amp;cfg);</div>
 <div class="ttc" id="aclassyams_1_1gearing_1_1_mechanism_gearing_html"><div class="ttname"><a href="classyams_1_1gearing_1_1_mechanism_gearing.html">yams::gearing::MechanismGearing</a></div><div class="ttdef"><b>Definition</b> MechanismGearing.hpp:19</div></div>
 <div class="ttc" id="aclassyams_1_1motorcontrollers_1_1_smart_motor_controller_config_html"><div class="ttname"><a href="classyams_1_1motorcontrollers_1_1_smart_motor_controller_config.html">yams::motorcontrollers::SmartMotorControllerConfig</a></div><div class="ttdef"><b>Definition</b> SmartMotorControllerConfig.hpp:66</div></div>
 <div class="ttc" id="aclassyams_1_1motorcontrollers_1_1_smart_motor_controller_config_html_a06a2b48cc33bc36a2e289b30a12baf30"><div class="ttname"><a href="classyams_1_1motorcontrollers_1_1_smart_motor_controller_config.html#a06a2b48cc33bc36a2e289b30a12baf30">yams::motorcontrollers::SmartMotorControllerConfig::WithTelemetry</a></div><div class="ttdeci">SmartMotorControllerConfig &amp; WithTelemetry(const std::string &amp;name, TelemetryVerbosity verbosity=TelemetryVerbosity::HIGH)</div></div>
@@ -578,7 +579,7 @@ Example usage (inside a subsystem constructor)</h3>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Disable FOC for the position and velocity control requests.</p>
+<p>Disable FOC for the position and velocity control requests. Drives the non-FOC version of the DCMotor, such as DCMotor::KrakenX60(1) for a Kraken X60.</p>
 <p>Throws SmartMotorControllerConfigurationException if a request is a TorqueCurrentFOC request.</p>
 <dl class="section return"><dt>Returns</dt><dd>*this for chaining. </dd></dl>
 
@@ -598,7 +599,7 @@ Example usage (inside a subsystem constructor)</h3>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Enable FOC for the position and velocity control requests; ignored by unlicensed devices.</p>
+<p>Enable FOC for the position and velocity control requests; ignored by unlicensed devices. Drives the FOC version of the DCMotor, such as DCMotor::KrakenX60FOC(1) for a Kraken X60.</p>
 <p>Throws SmartMotorControllerConfigurationException if a request is a TorqueCurrentFOC request (set through WithVendorControlRequest), which cannot toggle FOC.</p>
 <dl class="section return"><dt>Returns</dt><dd>*this for chaining. </dd></dl>
 

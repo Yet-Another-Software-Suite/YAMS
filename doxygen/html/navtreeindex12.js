@@ -1,5 +1,9 @@
 var NAVTREEINDEX12 =
 {
+"classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#aa6af17fe481f261c084ce9a9d76d089a":[2,0,0,2,0,2,6],
+"classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#aa6af17fe481f261c084ce9a9d76d089a":[3,0,0,2,0,2,6],
+"classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#aba877187a9cd476043fc1a1dcf0f2d04":[2,0,0,2,0,2,4],
+"classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#aba877187a9cd476043fc1a1dcf0f2d04":[3,0,0,2,0,2,4],
 "classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#abb05f892f436a280229dc59575fa217e":[2,0,0,2,0,2,10],
 "classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#abb05f892f436a280229dc59575fa217e":[3,0,0,2,0,2,10],
 "classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#abcf0b822897ef3409cd1496fcafd9c30":[2,0,0,2,0,2,20],
@@ -245,9 +249,5 @@ var NAVTREEINDEX12 =
 "classyams_1_1motorcontrollers_1_1simulation_1_1SensorData.html#ab4947beadfde814bf9fd2c7805e6bd08":[2,0,0,2,0,7,13],
 "classyams_1_1motorcontrollers_1_1simulation_1_1SensorData.html#ab4947beadfde814bf9fd2c7805e6bd08":[3,0,0,2,0,7,13],
 "classyams_1_1motorcontrollers_1_1simulation_1_1SensorData.html#abe628eb9f51b5cc0bb892ae2b5939fd5":[2,0,0,2,0,7,16],
-"classyams_1_1motorcontrollers_1_1simulation_1_1SensorData.html#abe628eb9f51b5cc0bb892ae2b5939fd5":[3,0,0,2,0,7,16],
-"classyams_1_1motorcontrollers_1_1simulation_1_1SensorData.html#accae2d55f0fa929db30bd0dc10234049":[2,0,0,2,0,7,18],
-"classyams_1_1motorcontrollers_1_1simulation_1_1SensorData.html#accae2d55f0fa929db30bd0dc10234049":[3,0,0,2,0,7,18],
-"classyams_1_1motorcontrollers_1_1simulation_1_1SensorData.html#ad4e4f80d3a365fdf82c721348c9b1014":[2,0,0,2,0,7,14],
-"classyams_1_1motorcontrollers_1_1simulation_1_1SensorData.html#ad4e4f80d3a365fdf82c721348c9b1014":[3,0,0,2,0,7,14]
+"classyams_1_1motorcontrollers_1_1simulation_1_1SensorData.html#abe628eb9f51b5cc0bb892ae2b5939fd5":[3,0,0,2,0,7,16]
 };

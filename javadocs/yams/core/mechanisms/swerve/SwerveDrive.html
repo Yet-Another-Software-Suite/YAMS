@@ -76,6 +76,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#lockPose()" tabindex="0">lockPose()</a></li>
 <li><a href="#setAzimuthAngles(org.wpilib.math.geometry.Rotation2d)" tabindex="0">setAzimuthAngles(Rotation2d)</a></li>
 <li><a href="#setSwerveModuleStates(org.wpilib.math.kinematics.SwerveModuleVelocity%5B%5D)" tabindex="0">setSwerveModuleStates(SwerveModuleVelocity[])</a></li>
+<li><a href="#setSwerveModuleStates(org.wpilib.math.kinematics.SwerveModuleVelocity%5B%5D,boolean)" tabindex="0">setSwerveModuleStates(SwerveModuleVelocity[], boolean)</a></li>
 <li><a href="#setSwerveModuleStates(org.wpilib.math.kinematics.SwerveModuleVelocity%5B%5D,org.wpilib.units.measure.Force%5B%5D)" tabindex="0">setSwerveModuleStates(SwerveModuleVelocity[], Force[])</a></li>
 <li><a href="#getStateFromRobotRelativeChassisSpeeds(org.wpilib.math.kinematics.ChassisVelocities)" tabindex="0">getStateFromRobotRelativeChassisSpeeds(ChassisVelocities)</a></li>
 <li><a href="#getRobotRelativeChassisSpeedsFromState(org.wpilib.math.kinematics.SwerveModuleVelocity%5B%5D)" tabindex="0">getRobotRelativeChassisSpeedsFromState(SwerveModuleVelocity[])</a></li>
@@ -395,54 +396,62 @@ applied per module, e.g.</div>
 <div class="block">Set the <code>SwerveModuleVelocity</code>s of the swerve drive directly.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSwerveModuleStates(org.wpilib.math.kinematics.SwerveModuleVelocity%5B%5D,org.wpilib.units.measure.Force%5B%5D)" class="member-name-link">setSwerveModuleStates</a><wbr>(org.wpilib.math.kinematics.SwerveModuleVelocity[]&nbsp;states,
- org.wpilib.units.measure.Force[]&nbsp;feedforwardForces)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSwerveModuleStates(org.wpilib.math.kinematics.SwerveModuleVelocity%5B%5D,boolean)" class="member-name-link">setSwerveModuleStates</a><wbr>(org.wpilib.math.kinematics.SwerveModuleVelocity[]&nbsp;states,
+ boolean&nbsp;force)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Set the <code>SwerveModuleVelocity</code>s of the swerve drive directly, optionally forcing them:
+forced states are sent exactly as given, without optimization, the modules' velocity deadband or
+cosine compensation, so even a slow speed such as 0.1 m/s is driven.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSwerveModuleStates(org.wpilib.math.kinematics.SwerveModuleVelocity%5B%5D,org.wpilib.units.measure.Force%5B%5D)" class="member-name-link">setSwerveModuleStates</a><wbr>(org.wpilib.math.kinematics.SwerveModuleVelocity[]&nbsp;states,
+ org.wpilib.units.measure.Force[]&nbsp;feedforwardForces)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Set the <code>SwerveModuleVelocity</code>s of the swerve drive directly, with an additional drive
 wheel feedforward <code>Force</code> applied per module, e.g.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setTranslationPID(org.wpilib.math.controller.PIDController)" class="member-name-link">setTranslationPID</a><wbr>(org.wpilib.math.controller.PIDController&nbsp;controller)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setTranslationPID(org.wpilib.math.controller.PIDController)" class="member-name-link">setTranslationPID</a><wbr>(org.wpilib.math.controller.PIDController&nbsp;controller)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the auto-align translation PID controller.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setVisionMeasurementStdDevs(org.wpilib.math.linalg.Matrix)" class="member-name-link">setVisionMeasurementStdDevs</a><wbr>(org.wpilib.math.linalg.Matrix&lt;org.wpilib.math.numbers.N3, org.wpilib.math.numbers.N1&gt;&nbsp;visionMeasurementStdDevs)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setVisionMeasurementStdDevs(org.wpilib.math.linalg.Matrix)" class="member-name-link">setVisionMeasurementStdDevs</a><wbr>(org.wpilib.math.linalg.Matrix&lt;org.wpilib.math.numbers.N3, org.wpilib.math.numbers.N1&gt;&nbsp;visionMeasurementStdDevs)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the pose estimator's trust of global measurements.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#simIterate()" class="member-name-link">simIterate</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#simIterate()" class="member-name-link">simIterate</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Simulate the drive: step each module's simulation, then move the simulated pose and gyro by the
 modules' measured states over the time since the last call, at most 0.1 s.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startDriveToPoseTuning()" class="member-name-link">startDriveToPoseTuning</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startDriveToPoseTuning()" class="member-name-link">startDriveToPoseTuning</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Reset the auto-align PID controllers and pull the live-tuned values (from NetworkTables) into
 this <a href="SwerveDrive.html" title="class in yams.core.mechanisms.swerve"><code>SwerveDrive</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stop()" class="member-name-link">stop</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stop()" class="member-name-link">stop</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Stop the drive by commanding zero chassis speeds.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateTelemetry()" class="member-name-link">updateTelemetry</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateTelemetry()" class="member-name-link">updateTelemetry</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Update the telemetry and <code>SwerveDrivePoseEstimator</code> of the drive.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code><a href="#zeroGyro()" class="member-name-link">zeroGyro</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code><a href="#zeroGyro()" class="member-name-link">zeroGyro</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6">
 <div class="block"><span class="deprecated-label">Deprecated.</span>
 <div class="deprecation-comment">Use <a href="#zeroOdometryHeading()"><code>zeroOdometryHeading()</code></a>, or <a href="#resetOdometry(org.wpilib.math.geometry.Pose2d)"><code>resetOdometry(Pose2d)</code></a> to set the whole pose.</div>
 </div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#zeroOdometryHeading()" class="member-name-link">zeroOdometryHeading</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#zeroOdometryHeading()" class="member-name-link">zeroOdometryHeading</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Resets odometry to the same position, but facing toward 0 (red alliance station), so
 <a href="#getRotation()"><code>getRotation()</code></a>, which field relative driving uses, reads 0.</div>
 </div>
@@ -613,6 +622,24 @@ velocity deadband does not hold the wheels where they are (see
               Clockwise from FL.</dd>
 <dt>Implementation Note:</dt>
 <dd>Not compatible with AdvantageKit if MapleSim is defined.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setSwerveModuleStates(org.wpilib.math.kinematics.SwerveModuleVelocity[],boolean)">
+<h3>setSwerveModuleStates</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setSwerveModuleStates</span><wbr><span class="parameters">(org.wpilib.math.kinematics.SwerveModuleVelocity[]&nbsp;states,
+ boolean&nbsp;force)</span></div>
+<div class="block">Set the <code>SwerveModuleVelocity</code>s of the swerve drive directly, optionally forcing them:
+forced states are sent exactly as given, without optimization, the modules' velocity deadband or
+cosine compensation, so even a slow speed such as 0.1 m/s is driven. Drive live tuning forces its
+setpoint.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>states</code> - <code>SwerveModuleVelocity</code>s to use, FL, FR, BL, BR.</dd>
+<dd><code>force</code> - Send the states exactly as given.</dd>
 </dl>
 </div>
 </section>
