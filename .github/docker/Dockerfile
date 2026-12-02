@@ -16,10 +16,13 @@ RUN apt-get update \
 
 # Run the tasks CI runs, so Gradle downloads the wrapper, the toolchain and every dependency they
 # need. Then delete the sources and build output: only GRADLE_USER_HOME stays in the image.
+# installSystemCoreToolchain gets its own run, as in CI: any other task in the same run is skipped.
 COPY yams /warm/yams
 COPY vendordep /warm/vendordep
 WORKDIR /warm/vendordep
 RUN chmod +x gradlew \
- && ./gradlew --no-daemon installSystemCoreToolchain compileTestJava installYAMSTestLinuxx86-64DebugGoogleTestExe \
+ && ./gradlew --no-daemon installSystemCoreToolchain \
+ && ./gradlew --no-daemon compileTestJava installYAMSTestLinuxx86-64DebugGoogleTestExe \
+ && test -d build/install \
  && rm -rf /warm "$GRADLE_USER_HOME/daemon" "$GRADLE_USER_HOME/.tmp"
 WORKDIR /
