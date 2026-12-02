@@ -4,19 +4,36 @@ icon: chart-line
 
 # ADRC and motion profiles
 
-A [motion profile](../../reference/editor/config/motion-profiles.md) turns a step into a trajectory: a setpoint that moves at a limited speed and acceleration. An [ADRC](./) follows one well only if it is fed the profile the right way and its observer knows about the motor's back-EMF. This page explains both. You do not need to do anything: YAMS does this for you when a motor config has a motion profile and an ADRC. **ADRC in YAMS was written by FRC Team 8331.**
+A [motion profile](../../reference/editor/config/motion-profiles.md) turns a step into a trajectory: a setpoint that moves at a limited speed and acceleration. An [ADRC](./) follows one well only if two things are true:
 
-Every number here was measured in simulation with one pivot: a NEO on a 12:1 reduction, a 0.1 kg·m² moment of inertia, `SystemOrder.PIVOT` with a 0.3 s settling time, and a trapezoidal profile that moves it 90° in about 0.4 s. At 12:1 this pivot runs a [second order position loop](./#two-kinds-of-position-loop).
+* it's fed the profile the right way
+* its observer knows about the motor's back-EMF
+
+This page explains both. You don't need to do anything: YAMS does this for you when a motor config has a motion profile and an ADRC. **ADRC in YAMS was written by FRC Team 8331.**
+
+Every number here was measured in simulation with one pivot:
+
+* a NEO on a 12:1 reduction, with a 0.1 kg·m² moment of inertia
+* `SystemOrder.PIVOT` with a 0.3 s settling time
+* a trapezoidal profile that moves it 90° in about 0.4 s
+
+At 12:1, this pivot runs a [second order position loop](./#two-kinds-of-position-loop).
 
 ## Feeding the profile
 
 ### Only the position: the ADRC trails behind
 
-Told only where the profile is, the ADRC treats each setpoint as standing still: it tries to bring the mechanism's speed to zero while the profile is moving. So it trails the profile, by 15° to 32° depending on the motor controller, and catches up after the profile ends. It still arrives within 3° of the goal, so a step response hides the lag, but an arm that has to be somewhere at a given time, such as in step with an intake, is late.
+Told only where the profile is, the ADRC treats each setpoint as standing still. It tries to bring the mechanism's speed to zero while the profile is moving.
+
+* So it trails the profile, by 15° to 32° depending on the motor controller, and catches up after the profile ends.
+* It still arrives within 3° of the goal, so a step response hides the lag.
+* But an arm that has to be somewhere at a given time, such as in step with an intake, is late.
 
 ### The next state: the ADRC runs a loop ahead
 
-A closed loop on the SystemCore is given the profile's state one control period ahead, which suits a PID. An ADRC's feedback is much stiffer: here it asks for 400 rotations per second squared of acceleration for each rotation of error. Aiming a whole period ahead while the profile moves asks for about 10 rotations per second squared of extra acceleration at top speed, more than the profile itself uses. Fed that way, the pivot ran ahead of the profile and past the goal, by 3° to 11°.
+A closed loop on the SystemCore is given the profile's state one control period ahead, which suits a PID. An ADRC's feedback is much stiffer: here it asks for 400 rotations per second squared of acceleration for each rotation of error.
+
+Aiming a whole period ahead while the profile moves asks for about 10 rotations per second squared of extra acceleration at top speed, more than the profile itself uses. Fed that way, the pivot ran ahead of the profile and past the goal, by 3° to 11°.
 
 ### Now and next: what YAMS does
 
@@ -35,7 +52,11 @@ Without a motion profile, both states are the setpoint standing still, so a plai
 
 The ADRC's [observer](./#what-is-adrc) estimates the total disturbance: everything that moves the mechanism other than its voltage. For a DC motor that includes its **back-EMF**: as the motor spins faster it generates a voltage against its supply, which brakes it in proportion to its speed.
 
-Lumped into the disturbance, the back-EMF changes as fast as the mechanism's speed does, and the observer can only follow a change so fast. While the pivot speeds up, the observer underestimates the braking; while it slows down at the end of the profile, it overestimates it and keeps pushing. The pivot runs past the goal. On the SPARK MAX and SPARK Flex the push was enough to make it oscillate around the goal after the profile ended.
+Lumped into the disturbance, the back-EMF changes as fast as the mechanism's speed does, and the observer can only follow a change so fast.
+
+* While the pivot speeds up, the observer underestimates the braking.
+* While it slows down at the end of the profile, it overestimates it, and keeps pushing. The pivot runs past the goal.
+* On the SPARK MAX and SPARK Flex, the push was enough to make it oscillate around the goal after the profile ended.
 
 A kV feedforward does not help. The observer has already lumped the back-EMF into the disturbance and cancels it, so a feedforward cancels it a second time: in testing, that made the overshoot worse, up to 15°.
 
@@ -58,11 +79,15 @@ How far the pivot ran past 90°:
 | Now and next, back-EMF lumped             | +6.7°     | +8.3°      | +1.7°        | +0.4°     |
 | **Now and next, back-EMF modeled (YAMS)** | **+0.8°** | **+1.1°**  | **+0.3°**    | **+0.1°** |
 
-With what YAMS does, the pivot stayed within 0.1° to 1.5° of the profile while it moved, against 15° to 25° given only the next position, and every motor controller ended within 0.01° of the goal.
+With what YAMS does, the pivot stayed within 0.1° to 1.5° of the profile while it moved, against 15° to 25° when given only the next position. Every motor controller ended within 0.01° of the goal.
 
 ## On a Talon in simulation
 
-A Talon is simulated on CTRE's own real-time thread, whose timing shifts by up to a loop from run to run. Following a profile there, the modeled back-EMF stayed within 2° to 5° of it once that shift is allowed for. But holding a setpoint in a [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) mechanism, a TalonFXS with the back-EMF modeled sometimes settled into a slow oscillation, about 3 Hz, which the lumped observer only rarely did, and far less. No fixed delay, jitter, sensor resolution, misreported voltage or inertia error up to twice the real one reproduced it in a deterministic simulation, where the modeled back-EMF did as well or better, so it is put down to that thread.
+A Talon is simulated on CTRE's own real-time thread, whose timing shifts by up to a loop from run to run.
+
+* Following a profile there, the modeled back-EMF stayed within 2° to 5° of it, once that shift is allowed for.
+* But holding a setpoint in a [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) mechanism, a TalonFXS with the back-EMF modeled sometimes settled into a slow oscillation, about 3 Hz. The lumped observer only rarely did, and far less.
+* Nothing else reproduced it in a deterministic simulation: no fixed delay, jitter, sensor resolution, misreported voltage, or inertia error up to twice the real one. There, the modeled back-EMF did as well or better. So it's put down to that thread.
 
 {% hint style="info" %}
 If a mechanism slowly oscillates around its setpoint while holding, with the back-EMF modeled, try `withBackEmfModel(false)`.
@@ -70,7 +95,12 @@ If a mechanism slowly oscillates around its setpoint while holding, with the bac
 
 ## Flywheels
 
-A flywheel's speed loop lumps the back-EMF too, and the back-EMF is the whole voltage a spinning flywheel needs. Modeling it let a flywheel settle up to twice as fast at a settling time of 0.3 s or more, but at 0.15 s on a Talon it overshot by 6% to 7% instead of under 1%. So a `FLYWHEEL` still lumps the back-EMF, and keeps a short settling time.
+A flywheel's speed loop lumps the back-EMF too, and the back-EMF is the whole voltage a spinning flywheel needs.
+
+* Modeling it let a flywheel settle up to twice as fast, at a settling time of 0.3 s or more.
+* But at 0.15 s on a Talon, it overshot by 6% to 7%, instead of under 1%.
+
+So a `FLYWHEEL` still lumps the back-EMF, and keeps a short settling time.
 
 ## Tracking differentiators
 

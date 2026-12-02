@@ -62,14 +62,18 @@ The profile only plans the move. It does not drive the motor: the voltage that f
 
 Start with the maximum voltage and a description of the mechanism, and let YAMS work out a kV and a kA to begin with. Then tune them directly in [Refine the profile live](#refine-the-profile-live):
 
-| Option                              | How                                                                                                        | Good for                                                               |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| The mechanism                       | The motor, with the moment of inertia or the mass and drum radius                                          | A first version, and simulation                                        |
-| A maximum velocity and acceleration | The fastest you want the profile to go, and the hardest you want it to accelerate                          | Real mechanisms: both numbers are easy to see on a graph and to adjust |
-| kV and kA, measured                 | One constant voltage test, see [Measure kV and kA](#measure-kv-and-ka) | Starting closer to the real mechanism, so there is less to tune        |
+* **The mechanism**
+  * How: The motor, with the moment of inertia or the mass and drum radius.
+  * Good for: A first version, and simulation.
+* **A maximum velocity and acceleration**
+  * How: The fastest you want the profile to go, and the hardest you want it to accelerate.
+  * Good for: Real mechanisms: both numbers are easy to see on a graph and to adjust.
+* **kV and kA, measured**
+  * How: One constant voltage test, see [Measure kV and kA](#measure-kv-and-ka)
+  * Good for: Starting closer to the real mechanism, so there is less to tune.
 
 {% hint style="info" %}
-**Start slower than you think the mechanism can go.** CTRE's advice for Motion Magic Expo is that it is safer to start from a higher kV and kA than ideal, which is a profile with a lower maximum velocity and acceleration. So if the starting values are in doubt, raise kV and kA, or start from a lower maximum velocity and acceleration, and bring them down once the mechanism follows the profile well.
+**Start slower than you think the mechanism can go.** CTRE's advice for Motion Magic Expo: it's safer to start from a higher kV and kA than ideal, which gives a profile with a lower top velocity and acceleration. So if the starting values are in doubt, raise kV and kA (or start from a lower top velocity and acceleration). Bring them down once the mechanism follows the profile well.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -233,9 +237,7 @@ With a good feedforward and a profile the mechanism can follow, the PID only fix
 
 ## If it did not work
 
-| What you see | What to try |
-| --- | --- |
-| Profile is too slow | Increase maximum voltage. Check that your mechanism parameters (mass, length, gearing) are accurate. Verify motor type matches actual hardware. |
-| Profile overshoots target | Decrease kP. Add kD for damping. Slow the profile down: a profile that asks for more than the mechanism can do overshoots. |
-| Mechanism can't keep up with profile | Your motor may be undersized for the mechanism. Reduce maximum voltage. Check for mechanical binding or excessive friction. |
-| Profile works in sim but not on real robot | Slow the profile down: lower the maximum velocity and acceleration, or see [Refine the profile live](#refine-the-profile-live). Account for friction with kS in feedforward. Check current limits aren't restricting torque. |
+* **Profile is too slow**: Increase maximum voltage. Check that your mechanism parameters (mass, length, gearing) are accurate. Verify motor type matches actual hardware.
+* **Profile overshoots target**: Decrease kP. Add kD for damping. Slow the profile down: a profile that asks for more than the mechanism can do overshoots.
+* **Mechanism can't keep up with profile**: Your motor may be undersized for the mechanism. Reduce maximum voltage. Check for mechanical binding or excessive friction.
+* **Profile works in sim but not on real robot**: Slow the profile down: lower the maximum velocity and acceleration, or see [Refine the profile live](#refine-the-profile-live). Account for friction with kS in feedforward. Check current limits aren't restricting torque.

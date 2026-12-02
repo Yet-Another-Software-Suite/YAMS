@@ -15,14 +15,14 @@ Checks that a shooter (a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yam
 
 ## Tests
 
-| Test                                              | What it checks                                                                                                                                                                                                                                                     |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `ShooterTest.SMCDutyCycle`                        | A 0.5 duty cycle command on the motor controller's subsystem spins the shooter within 1 s.                                                                                                                                                                         |
-| `ShooterTest.SMCVelocityPID`                      | A command that calls `SetVelocity(12000 deg/s)` (about 2000 RPM) on the motor controller changes the shooter's speed within 2 s, or 1 s on a Talon.                                                                                                                |
-| `ShooterTest.ShooterDutyCycle`                    | With a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) and its `Set(0.5)` command scheduled, a 0.5 duty cycle command spins the shooter.                                                                                                                                                                |
-| `ShooterTest.SimIterateKeepsSharedBatteryVoltage` | On a SPARK MAX without a profile: when something else draws 100 A from the simulated battery, the voltage drops by more than 1 V, and the idle shooter's next `SimIterate()` leaves the RoboRIO voltage within 0.5 V of that shared value instead of resetting it. |
-| `ShooterTest.ShooterVelocityPID`                  | With a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) and its `RunTo(480 deg/s)` command (about 80 RPM) scheduled, the shooter's speed changes.                                                                                                                                                        |
-| `ShooterTest.FlyWheelNeverLocksUpWithASimulationThread` | On a SPARK MAX, a `FlyWheel`'s `SimIterate()` runs on its own thread every millisecond while the robot loop drives the motor and runs `UpdateTelemetry()` 300 times. That loop finishes within 30 s and the simulation keeps stepping. A lockup ends the test run with a failure instead of hanging it. |
+* **`ShooterTest.SMCDutyCycle`**: A 0.5 duty cycle command on the motor controller's subsystem spins the shooter within 1 s.
+* **`ShooterTest.SMCVelocityPID`**: A command that calls `SetVelocity(12000 deg/s)` (about 2000 RPM) on the motor controller changes the shooter's speed within 2 s, or 1 s on a Talon.
+* **`ShooterTest.ShooterDutyCycle`**: With a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) and its `Set(0.5)` command scheduled, a 0.5 duty cycle command spins the shooter.
+* **`ShooterTest.SimIterateKeepsSharedBatteryVoltage`**: on a SPARK MAX without a profile:
+  * When something else draws 100 A from the simulated battery, the voltage drops by more than 1 V.
+  * The idle shooter's next `SimIterate()` leaves the simulated SystemCore voltage within 0.5 V of that shared value, instead of resetting it.
+* **`ShooterTest.ShooterVelocityPID`**: With a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) and its `RunTo(480 deg/s)` command (about 80 RPM) scheduled, the shooter's speed changes.
+* **`ShooterTest.FlyWheelNeverLocksUpWithASimulationThread`**: On a SPARK MAX, a `FlyWheel`'s `SimIterate()` runs on its own thread every millisecond while the robot loop drives the motor and runs `UpdateTelemetry()` 300 times. That loop finishes within 30 s and the simulation keeps stepping. A lockup ends the test run with a failure instead of hanging it.
 
 ## Run it
 

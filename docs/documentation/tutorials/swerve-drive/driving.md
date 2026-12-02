@@ -145,14 +145,16 @@ The gyro starts at 0 when the code starts, and step 2 set the starting pose to 0
 * **Press the zero heading button** (bound in part 3) with the robot facing away from you, whenever forward on the stick stops matching forward on the field. That happens after the robot is turned on facing another way, or after the gyro drifts.
 
 {% hint style="info" %}
-This tutorial leaves out [`withAllianceRelativeControl()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#field-orientation). It flips the sticks 180 degrees on the red alliance, which is only right when the robot's pose is a real field pose: on red, a robot facing away from its driver station has a heading of 180 degrees, not 0. Add it once your autonomous routine or vision sets the real pose. See [Alliance-relative control](../../reference/swerve-input-stream/#alliance-relative-control).
+This tutorial leaves out [`withAllianceRelativeControl()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#field-orientation). It flips the sticks 180 degrees on the red alliance. That's only right when the robot's pose is a real field pose: on red, a robot facing away from its driver station has a heading of 180 degrees, not 0. Add it once your autonomous routine or vision sets the real pose. See [Alliance-relative control](../../reference/swerve-input-stream/#alliance-relative-control).
 {% endhint %}
 {% endstep %}
 
 {% step %}
 ### Drive to a pose, lock the wheels and zero the gyro
 
-[`driveToPose(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands) uses the two PID controllers from step 2 to drive to a pose on the field. `lock()` turns every module toward the robot center, the X pattern, and holds it there. [`zeroOdometryHeading()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) makes the way the robot faces now the new 0 degrees, so forward on the stick drives the way the robot faced when you pressed it.
+* [`driveToPose(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands) uses the two PID controllers from step 2 to drive to a pose on the field.
+* `lock()` turns every module toward the robot's center (the X pattern) and holds it there.
+* [`zeroOdometryHeading()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) makes the way the robot faces now the new 0 degrees. So forward on the stick drives the way the robot faced when you pressed it.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}

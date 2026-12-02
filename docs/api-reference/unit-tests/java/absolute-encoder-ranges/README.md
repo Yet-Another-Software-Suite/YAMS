@@ -4,9 +4,7 @@ Every absolute encoder under every closed loop controller, reporting the range c
 
 ## Test classes
 
-| Test class                                                 | Tests | What it checks                                                                                                                      |
-| ---------------------------------------------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| [AbsoluteEncoderRangeTest](absolute-encoder-range-test.md) | 1     | Checks that continuous wrapping sets the range every absolute encoder reports, under every closed loop controller, across 84 cases. |
+* **[AbsoluteEncoderRangeTest](absolute-encoder-range-test.md)** (1 test): Checks that continuous wrapping sets the range every absolute encoder reports, under every closed loop controller, across 84 cases.
 
 ## Run the group
 

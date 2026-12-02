@@ -64,20 +64,32 @@ C++ keeps the `IsNear(...)` name for this trigger factory. The Java API renamed 
 
 ## Other public methods
 
-| Method                 | Signature                                                                      | Description                                                                                                                                                                                                                                                                                                                               |
-| ---------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SetHeight`            | `void SetHeight(wpi::units::meter_t height)`                                   | Directly commands the setpoint without a command wrapper                                                                                                                                                                                                                                                                                  |
-| `GetPose3d`            | `wpi::math::Pose3d GetPose3d() const`                                          | The carriage, moved by its height along the elevator's angle, relative to the robot, from its [`MechanismPositionConfig`](../config/mechanism-position-config.md)                                                                                                                                                                         |
-| `GetCascadePose3d`     | `std::vector<wpi::math::Pose3d> GetCascadePose3d() const`                      | Each moving stage's pose for a cascade elevator, whose stages all move at once, each by its share of the carriage's height. From the stage nearest the fixed stage to the carriage, which is `GetPose3d()`. Needs 2 or more stages from `ElevatorConfig::WithStages(...)`, or throws `ElevatorConfigurationException`                     |
-| `GetContinuousPose3d`  | `std::vector<wpi::math::Pose3d> GetContinuousPose3d(bool carriageFirst) const` | Each moving stage's pose for a continuous elevator, whose stages move one at a time. `true`: the carriage moves the whole of its travel first, then the stage below it, and so on. `false`: the stage nearest the fixed stage moves first, and the carriage last. In the same order and with the same requirement as `GetCascadePose3d()` |
-| `GetConfig`            | `const config::ElevatorConfig& GetConfig() const`                              | Returns the configuration this elevator was constructed with                                                                                                                                                                                                                                                                              |
-| `GetMotor`             | `motorcontrollers::SmartMotorController* GetMotor()`                           | Returns the underlying motor controller pointer                                                                                                                                                                                                                                                                                           |
-| `GetMechanismLigament` | `wpi::MechanismLigament2d* GetMechanismLigament()`                             | The Mechanism2d visualization ligament                                                                                                                                                                                                                                                                                                    |
-| `GetMechanismRoot`     | `wpi::MechanismRoot2d* GetMechanismRoot()`                                     | The Mechanism2d visualization root                                                                                                                                                                                                                                                                                                        |
-| `SimIterate`           | `void SimIterate() override`                                                   | Advances elevator physics simulation one loop iteration                                                                                                                                                                                                                                                                                   |
-| `UpdateTelemetry`      | `void UpdateTelemetry() override`                                              | Publishes current state to NetworkTables                                                                                                                                                                                                                                                                                                  |
-| `VisualizationUpdate`  | `void VisualizationUpdate() override`                                          | Syncs Mechanism2d with current encoder reading, and publishes the Mechanism2d window again (protected `SmartMechanism::PublishMechanismWindow()`) so it moves in the Sim GUI and dashboards                                                                                                                                               |
-| `GetName`              | `std::string GetName() const override`                                         | Returns the mechanism name                                                                                                                                                                                                                                                                                                                |
+* **`SetHeight`**: Directly commands the setpoint without a command wrapper.
+  * Signature: `void SetHeight(wpi::units::meter_t height)`
+* **`GetPose3d`**: The carriage, moved by its height along the elevator's angle, relative to the robot, from its [`MechanismPositionConfig`](../config/mechanism-position-config.md)
+  * Signature: `wpi::math::Pose3d GetPose3d() const`
+* **`GetCascadePose3d`**: Each moving stage's pose for a cascade elevator, whose stages all move at once, each by its share of the carriage's height. From the stage nearest the fixed stage to the carriage, which is `GetPose3d()`. Needs 2 or more stages from `ElevatorConfig::WithStages(...)`, or throws `ElevatorConfigurationException`
+  * Signature: `std::vector<wpi::math::Pose3d> GetCascadePose3d() const`
+* **`GetContinuousPose3d`**: each moving stage's pose, for a continuous elevator whose stages move one at a time. Same order and requirement as `GetCascadePose3d()`.
+  * `true`: the carriage moves its whole travel first, then the stage below it, and so on.
+  * `false`: the stage nearest the fixed stage moves first, and the carriage last.
+  * Signature: `std::vector<wpi::math::Pose3d> GetContinuousPose3d(bool carriageFirst) const`
+* **`GetConfig`**: Returns the configuration this elevator was constructed with.
+  * Signature: `const config::ElevatorConfig& GetConfig() const`
+* **`GetMotor`**: Returns the underlying motor controller pointer.
+  * Signature: `motorcontrollers::SmartMotorController* GetMotor()`
+* **`GetMechanismLigament`**: The Mechanism2d visualization ligament.
+  * Signature: `wpi::MechanismLigament2d* GetMechanismLigament()`
+* **`GetMechanismRoot`**: The Mechanism2d visualization root.
+  * Signature: `wpi::MechanismRoot2d* GetMechanismRoot()`
+* **`SimIterate`**: Advances elevator physics simulation one loop iteration.
+  * Signature: `void SimIterate() override`
+* **`UpdateTelemetry`**: Publishes current state to NetworkTables.
+  * Signature: `void UpdateTelemetry() override`
+* **`VisualizationUpdate`**: Syncs Mechanism2d with current encoder reading, and publishes the Mechanism2d window again (protected `SmartMechanism::PublishMechanismWindow()`) so it moves in the Sim GUI and dashboards.
+  * Signature: `void VisualizationUpdate() override`
+* **`GetName`**: Returns the mechanism name.
+  * Signature: `std::string GetName() const override`
 
 `SimIterate()` and `UpdateTelemetry()` hold the elevator's mutex, so `SimIterate()` can run from its own thread, such as a `Notifier` stepping the simulation every millisecond, while the robot loop runs `UpdateTelemetry()`. The motor controllers are not thread safe: setpoints and getters go straight to them, without the mutex.
 

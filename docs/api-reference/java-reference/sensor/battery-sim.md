@@ -3,7 +3,13 @@
 **Package:** `yams.core.motorcontrollers.simulation`\
 **Javadoc:** [`BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html)
 
-[`BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html) models a single, shared robot battery in simulation. Every simulated [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) (via its [`ArmSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/ArmSimSupplier.html), [`ElevatorSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/ElevatorSimSupplier.html), or [`DCMotorSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/DCMotorSimSupplier.html), or directly from [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/SparkWrapper.html)/[`NovaWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/NovaWrapper.html)/[`A301Wrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/A301Wrapper.html)/[`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html)/[`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html)) registers its own current draw here every loop. [`BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html) combines the currently-registered draw of every mechanism into one loaded-voltage calculation, which the sim suppliers write to the simulated SystemCore input voltage (WPILib's `RoboRioSim.setVInVoltage(...)`), so voltage sag reflects the whole robot's load, not just one mechanism in isolation.
+[`BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html) simulates one shared robot battery.
+
+1. Every simulated [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) registers its own current draw here every loop. That's through its [`ArmSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/ArmSimSupplier.html), [`ElevatorSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/ElevatorSimSupplier.html) or [`DCMotorSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/DCMotorSimSupplier.html), or straight from [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/SparkWrapper.html), [`NovaWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/NovaWrapper.html), [`A301Wrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/A301Wrapper.html), [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html) or [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html).
+2. `BatterySim` combines every mechanism's draw into one loaded voltage.
+3. The sim suppliers write it to the simulated SystemCore input voltage (WPILib's `RoboRioSim.setVInVoltage(...)`).
+
+So the voltage sag reflects the whole robot's load, not just one mechanism alone.
 
 {% hint style="info" %}
 This class is entirely static and requires no setup for basic voltage sag under combined load; every built-in sim supplier and hardware wrapper registers with it automatically.
@@ -13,27 +19,27 @@ This class is entirely static and requires no setup for basic voltage sag under 
 The current draw registered here comes directly out of each mechanism's physics simulation, which derives current from the torque needed to produce a given acceleration. An unrealistic moment of inertia understates that current, and therefore the voltage sag [`BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html) computes. Set a real MOI via [`SmartMotorControllerConfig.withMomentOfInertia(...)`](../motor-controllers/smart-motor-controller-config.md) for more realistic results.
 {% endhint %}
 
-By default, before [`enableDischarge(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#enableDischarge%28double,org.wpilib.units.measure.Voltage,org.wpilib.units.measure.Resistance%29) is ever called, [`BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html) holds a constant nominal open-circuit voltage of `12V` and internal resistance of `20 mΩ`, enough to model voltage sag under instantaneous combined load, but not a battery weakening over a match.
+By default, before [`enableDischarge(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#enableDischarge%28double,org.wpilib.units.measure.Voltage,org.wpilib.units.measure.Resistance%29) is called, [`BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html) holds a constant resting voltage of `12V` and internal resistance of `20 mΩ`. That models voltage sag under combined load, but not a battery weakening over a match.
 
 ## Voltage calculation
 
-| Method                                       | Returns  | Description                                                                                                        |
-| -------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
-| [`calculateVoltage(UUID id, double current)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#calculateVoltage%28java.util.UUID,double%29)  | `double` | Registers `current` (amps) under `id` and returns the resulting loaded battery voltage across every registered id. |
-| [`calculateVoltage(UUID id, Current current)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#calculateVoltage%28java.util.UUID,org.wpilib.units.measure.Current%29) | `double` | `Current`-typed overload of the above.                                                                             |
+* **[`calculateVoltage(UUID id, double current)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#calculateVoltage%28java.util.UUID,double%29)** (returns `double`): Registers `current` (amps) under `id` and returns the resulting loaded battery voltage across every registered id.
+* **[`calculateVoltage(UUID id, Current current)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#calculateVoltage%28java.util.UUID,org.wpilib.units.measure.Current%29)** (returns `double`): `Current`-typed overload of the above.
 
 `id` should be a stable identity for the calling mechanism; YAMS uses each [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)'s `m_batterySimUUID` field internally, generated once per controller instance.
 
 ## Managing registered draws
 
-| Method                   | Returns | Description                                                                                                                        |
-| ------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| [`removeCurrent(UUID id)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#removeCurrent%28java.util.UUID%29) | `void`  | Stops counting `id`'s draw toward the shared load. [`SmartMotorController.close()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html#close%28%29) calls this automatically.                        |
-| [`reset()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#reset%28%29)                | `void`  | Clears every registered draw and resets discharge simulation to a fresh, fully-charged, disabled state. Useful between unit tests. |
+* **[`removeCurrent(UUID id)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#removeCurrent%28java.util.UUID%29)**: Stops counting `id`'s draw toward the shared load. [`SmartMotorController.close()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html#close%28%29) calls this automatically.
+* **[`reset()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#reset%28%29)**: Clears every registered draw and resets discharge simulation to a fresh, fully-charged, disabled state. Useful between unit tests.
 
 ## Discharge simulation
 
-Enable discharge modeling to layer state-of-charge tracking on top of the constant nominal voltage/resistance: current draw is integrated into amp-hours consumed over time (derated by discharge rate; see [Capacity Derating](battery-sim.md#capacity-derating) below), and the open-circuit voltage droops along an interpolation table (flat through most of the charge, sagging quickly near depletion; see [Custom Discharge Curves](battery-sim.md#custom-discharge-curves) below) while internal resistance rises as the battery empties.
+Turn on discharge modeling to add state-of-charge tracking on top of the constant voltage and resistance:
+
+* Current draw is added up into amp-hours used over time, derated by discharge rate. See [Capacity Derating](battery-sim.md#capacity-derating) below.
+* The resting voltage droops along a lookup table: flat through most of the charge, sagging quickly near empty. See [Custom Discharge Curves](battery-sim.md#custom-discharge-curves) below.
+* The internal resistance rises as the battery empties.
 
 | Method                                                                                          | Returns  | Description                                                                                        |
 | ----------------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------- |
@@ -89,7 +95,10 @@ Keys and values should span the full `[0, 1]` state-of-charge range; `Interpolat
 
 ## Capacity derating
 
-Sealed lead-acid batteries deliver noticeably fewer amp-hours the faster they're discharged (the Peukert effect), unlike lithium chemistries, which stay close to their rated capacity across a wide range of discharge currents. A battery rated for 18 Ah at a light 0.9 A draw might only deliver \~11 Ah at a sustained 54 A draw, which is well within normal FRC match currents. [`enableDischarge(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#enableDischarge%28double,org.wpilib.units.measure.Voltage,org.wpilib.units.measure.Resistance%29) derates the amp-hours consumed by a discharge-current → capacity-fraction table so the modeled state of charge drops faster under heavy sustained load, matching this behavior instead of assuming the full rated capacity is available at any current.
+Sealed lead-acid batteries deliver fewer amp-hours the faster they're drained (the Peukert effect). Lithium batteries stay close to their rated capacity across a wide range of currents.
+
+* A battery rated for 18 Ah at a light 0.9 A might only deliver \~11 Ah at a sustained 54 A, well within normal FRC match currents.
+* [`enableDischarge(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#enableDischarge%28double,org.wpilib.units.measure.Voltage,org.wpilib.units.measure.Resistance%29) derates the amp-hours used with a table from discharge current to capacity fraction. So the modeled charge drops faster under heavy, sustained load, instead of assuming the full rated capacity at any current.
 
 | Method                                                                          | Returns | Description                                                                                                 |
 | ------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------- |

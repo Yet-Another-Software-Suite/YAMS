@@ -183,7 +183,7 @@ public class ArmMechanism implements Mechanism {
 {% endtab %}
 {% endtabs %}
 
-[`isNear()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) and [`getAngle()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) read the logged inputs, not the motor, so anything that waits on them (such as `goToAngle`) waits the same way in replay. [`isNear()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) is WPILib's, and works with any unit type (`Angle`, `Distance`, `AngularVelocity`).
+[`isNear()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) and [`getAngle()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) read the logged inputs, not the motor. So anything that waits on them (such as `goToAngle`) waits the same way in replay. `isNear()` is WPILib's, and works with any unit type (`Angle`, `Distance`, `AngularVelocity`).
 
 {% hint style="warning" %}
 See [When mechanism commands end](../../understanding/run-vs-runto.md) for important information about when commands end and how that interacts with default commands.
@@ -342,7 +342,11 @@ public class ExampleTeleop implements OpMode {
 {% endtab %}
 {% endtabs %}
 
-**Check:** run the code in simulation, and drive it as in [Simulate it](../arm/simulate.md) from the Arm tutorial: put a controller (or **Keyboard 0**) on the template's controller port, which is **Joystick\[0]** for Commands v2 and **Joystick\[1]** for Commands v3. For Commands v3, pick the `ExampleTeleop` op mode. Enable **Teleoperated** and hold A (`faceDown`).
+**Check:** run the code in simulation, and drive it as in [Simulate it](../arm/simulate.md) from the Arm tutorial.
+
+1. Put a controller (or **Keyboard 0**) on the template's controller port: **Joystick\[0]** for Commands v2, **Joystick\[1]** for Commands v3.
+2. For Commands v3, pick the `ExampleTeleop` op mode.
+3. Enable **Teleoperated** and hold A (`faceDown`).
 
 * The arm swings to 45 degrees in **NetworkTables > Mechanisms > Arm > mechanism**.
 * In AdvantageScope (**File > Connect to Simulator**), `AdvantageKit/Arm/PositionRotations` rises to about `0.125` (45 degrees) within about a second, and `AdvantageKit/Arm/TargetPositionRotations` is `0.125`.

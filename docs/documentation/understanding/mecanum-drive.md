@@ -12,7 +12,12 @@ This page explains how [`MecanumDrive`](../../api-reference/java-reference/mecan
 
 A mecanum wheel has rollers set at 45 degrees around its rim. Each wheel pushes the robot both forward and sideways, so by spinning the four wheels at different speeds the robot can drive in any direction and turn at the same time, without steering anything.
 
-You tell the drive how the whole robot should move, as a `ChassisVelocities`: forward speed, sideways speed and turn rate. The drive's kinematics, WPILib's `MecanumDriveKinematics` built from where each wheel is, turn that into a speed for every wheel. Going the other way, the drive adds up how far each wheel has rolled and combines it with the gyro to estimate where the robot is on the field, with WPILib's `MecanumDrivePoseEstimator`. That pose is what makes field relative driving, drive to pose and path following possible.
+You tell the drive how the whole robot should move, as a `ChassisVelocities`: forward speed, sideways speed and turn rate.
+
+* The drive's kinematics (WPILib's `MecanumDriveKinematics`, built from where each wheel is) turn that into a speed for every wheel.
+* Going the other way, the drive adds up how far each wheel has rolled, and combines it with the gyro to estimate where the robot is on the field, with WPILib's `MecanumDrivePoseEstimator`.
+
+That pose is what makes field relative driving, drive to pose and path following possible.
 
 Every wheel needs its own motor. To strafe left, the front left and back left wheels turn opposite ways, so the two wheels on a side can't share one motor the way a tank drive's can.
 
@@ -136,14 +141,22 @@ If a motor spins backward when driven forward, invert it in its own config with 
 
 The drive can run its wheels two ways, and switches between them on its own:
 
-| Way         | You give it                                | The wheels                                                                                                   |
-| ----------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| Closed loop | A `ChassisVelocities`, in meters per second and radians per second | Run at a velocity with each motor's PID and feedforward, so the robot drives at the speed asked for, whatever the battery voltage. |
-| Open loop   | Three numbers from -1 to 1, as from a joystick | Run at a duty cycle, a fraction of full power from -1 to 1, like WPILib's [`MecanumDrive`](../../api-reference/java-reference/mecanum/mecanum-drive.md). No gains needed, but the speed changes with the battery and the load.   |
+* **Closed loop**
+  * You give it: A `ChassisVelocities`, in meters per second and radians per second.
+  * The wheels: Run at a velocity with each motor's PID and feedforward, so the robot drives at the speed asked for, whatever the battery voltage.
+* **Open loop**
+  * You give it: Three numbers from -1 to 1, as from a joystick.
+  * The wheels: Run at a duty cycle, a fraction of full power from -1 to 1, like WPILib's [`MecanumDrive`](../../api-reference/java-reference/mecanum/mecanum-drive.md). No gains needed, but the speed changes with the battery and the load.
 
 Closed loop is what you want for autonomous, paths, drive to pose and anything that needs a known speed. Open loop is a good way to drive a new robot before its motors are tuned.
 
-Open loop works the same way as WPILib's [`MecanumDrive.driveCartesian`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop): x and y are clamped to [-1, 1] and given a 0.02 deadband, the duty cycles are scaled down together if any is above 1, then multiplied by the maximum output. [`setDeadband`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) and [`setMaxOutput`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) change those. Y is left positive and counterclockwise rotation is positive, the same as closed loop driving.
+Open loop works the same way as WPILib's [`MecanumDrive.driveCartesian`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop):
+
+1. x and y are clamped to \[-1, 1], with a 0.02 deadband.
+2. If any duty cycle is above 1, they're all scaled down together.
+3. Then they're multiplied by the maximum output.
+
+[`setDeadband`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) and [`setMaxOutput`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) change those. Y is positive to the left, and counterclockwise rotation is positive, the same as closed loop driving.
 
 {% hint style="info" %}
 An A301 always runs its closed loop on the SystemCore, and a Thrifty Nova can too, instead of on the motor controller. Before driving open loop, the drive stops those closed loops, so they can't overwrite the duty cycle on their next loop. The next closed loop command starts them again. You don't need to do anything for this.
@@ -250,7 +263,9 @@ The gains in the example were found by driving the drive in simulation and chang
 | FIRST A301, 27:1 gearbox            | 1.44     | 4        | 4             | 4          |
 | NEO 550 on a SPARK MAX, 20:1, 30 A  | 1.31     | 1        | 6             | 6          |
 
-kV is 12 V divided by the wheel's free speed in rotations per second: an A301 turns 13,500 RPM, so 8.33 wheel rotations per second through 27:1. kV and kP are in volts per wheel rotation per second. kS is 0, because the simulation has no friction: find it on the real robot.
+* **kV** is 12 V divided by the wheel's free speed in rotations per second. An A301 turns 13,500 RPM, so 8.33 wheel rotations per second through 27:1.
+* **kV and kP** are in volts per wheel rotation per second.
+* **kS** is 0, because the simulation has no friction. Find it on the real robot.
 
 <figure><img src="../.gitbook/assets/live-tuning-mecanum-drive.png" alt="A graph of wheel speed against time for the A301 drive asked for 1.5 meters per second. With kP 0 the wheels reach the setpoint in about 0.8 seconds, with kP 1 in about 0.5 seconds, and with kP 4 in under 0.3 seconds without overshooting."><figcaption><p>The A301 wheels with kV 1.44 and three values of kP.</p></figcaption></figure>
 
@@ -260,7 +275,11 @@ These are a starting point. Friction, a heavier robot and worn rollers change th
 
 ## Odometry, vision and simulation
 
-Call [`updateTelemetry()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#telemetry-and-simulation) every loop: it updates the pose estimate from the wheels and the gyro, or from [odometry pods](#odometry-pods) if the robot has them, as well as the telemetry. [`getPose()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#odometry-and-vision) returns the estimate, [`resetOdometry(pose)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#odometry-and-vision) moves it, and [`zeroGyro()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#gyro) makes the robot's current heading the field's forward.
+Call [`updateTelemetry()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#telemetry-and-simulation) every loop. It updates the telemetry, and the pose estimate from the wheels and the gyro (or from [odometry pods](#odometry-pods), if the robot has them).
+
+* [`getPose()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#odometry-and-vision) returns the estimate.
+* [`resetOdometry(pose)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#odometry-and-vision) moves it.
+* [`zeroGyro()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#gyro) makes the robot's current heading the field's forward.
 
 Vision measurements are added with [`addVisionMeasurement(pose, timestamp)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#odometry-and-vision), or with standard deviations, as for WPILib's `MecanumDrivePoseEstimator`.
 
@@ -268,9 +287,18 @@ In simulation, call [`simIterate()`](../../api-reference/java-reference/mecanum/
 
 ## Odometry pods
 
-Mecanum wheels slip, most of all when strafing, so a pose worked out from them drifts. FTC robots usually add odometry pods, also called dead wheels: small unpowered omni wheels sprung against the floor, each with an encoder. Nothing drives them, so they don't slip, and they read where the robot really went. With pods set with [`withOdometryPods(...)`](../../api-reference/java-reference/mecanum/mecanum-drive-config.md#odometry-pods), the drive works out its pose from them instead of from its wheels. The wheels still drive the robot, and [`getRobotRelativeSpeed()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#odometry-and-vision) still comes from them.
+Mecanum wheels slip, most of all when strafing, so a pose worked out from them drifts.
 
-Each pod is a WPILib `Encoder` reading meters, and where the pod touches the floor. Most robots have two: one reading forward (X), one reading left (Y), with the heading from the gyro. Three pods, two reading forward on either side of the center, measure the heading themselves. A pod that is off center rolls when the robot turns in place, and the drive takes that out using the pod's location.
+FTC robots usually add odometry pods, also called dead wheels: small unpowered omni wheels sprung against the floor, each with an encoder. Nothing drives them, so they don't slip, and they read where the robot really went.
+
+* With pods set with [`withOdometryPods(...)`](../../api-reference/java-reference/mecanum/mecanum-drive-config.md#odometry-pods), the drive works out its pose from them instead of its wheels.
+* The wheels still drive the robot, and [`getRobotRelativeSpeed()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#odometry-and-vision) still comes from them.
+
+Each pod is a WPILib `Encoder` reading meters, plus where the pod touches the floor.
+
+* Most robots have two: one reading forward (X), one reading left (Y), with the heading from the gyro.
+* Three pods, two reading forward on either side of the center, measure the heading themselves.
+* A pod that's off center rolls when the robot turns in place. The drive takes that out using the pod's location.
 
 [`getPose()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#odometry-and-vision), [`resetOdometry(pose)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#odometry-and-vision), [`zeroGyro()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#gyro), vision measurements and drive to pose all work the same on the pose from the pods. In simulation, YAMS moves each pod's encoder with WPILib's `EncoderSim`.
 

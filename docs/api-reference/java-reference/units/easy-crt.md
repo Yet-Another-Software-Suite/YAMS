@@ -25,11 +25,9 @@ Use [`EasyCRT`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.h
 EasyCRT(int sharedGearTeeth, int encoderATeeth, int encoderBTeeth)
 ```
 
-| Parameter         | Description                                                                                   |
-| ----------------- | --------------------------------------------------------------------------------------------- |
-| `sharedGearTeeth` | Teeth on the gear both encoder pinions mesh with. The solved angle is the angle of this gear. |
-| `encoderATeeth`   | Teeth on encoder A's pinion.                                                                  |
-| `encoderBTeeth`   | Teeth on encoder B's pinion.                                                                  |
+* **`sharedGearTeeth`**: Teeth on the gear both encoder pinions mesh with. The solved angle is the angle of this gear.
+* **`encoderATeeth`**: Teeth on encoder A's pinion.
+* **`encoderBTeeth`**: Teeth on encoder B's pinion.
 
 Throws `IllegalArgumentException` if any tooth count is zero or negative.
 
@@ -37,11 +35,9 @@ Throws `IllegalArgumentException` if any tooth count is zero or negative.
 
 ## Methods
 
-| Method                                                                  | Returns           | Description                                                                                                                                                                                                                                                                                                                                       |
-| ----------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`solve(Angle encoderA, Angle encoderB)`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html#solve%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29)                                 | `Optional<Angle>` | Solves for the angle of the shared gear, assuming its travel is centered on zero. The result is within half of [`getUniqueRange()`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html#getUniqueRange%28%29) either side of zero. Empty if the two readings do not agree on one angle.                                                                                                                                       |
-| [`solve(Angle encoderA, Angle encoderB, Angle minAngle, Angle maxAngle)`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html#solve%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) | `Optional<Angle>` | Solves for the angle of the shared gear when its travel is not centered on zero. `minAngle` and `maxAngle` are the lowest and highest angle the shared gear can be at. Empty if the two readings do not agree on one angle. Throws `IllegalArgumentException` if the travel is longer than [`getUniqueRange()`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html#getUniqueRange%28%29), or `maxAngle` is below `minAngle`. |
-| [`getUniqueRange()`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html#getUniqueRange%28%29)                                                      | `Angle`           | How far the shared gear can turn before the pair of encoder readings repeats.                                                                                                                                                                                                                                                                     |
+* **[`solve(Angle encoderA, Angle encoderB)`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html#solve%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29)** (returns `Optional<Angle>`): Solves for the angle of the shared gear, assuming its travel is centered on zero. The result is within half of [`getUniqueRange()`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html#getUniqueRange%28%29) either side of zero. Empty if the two readings do not agree on one angle.
+* **[`solve(Angle encoderA, Angle encoderB, Angle minAngle, Angle maxAngle)`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html#solve%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29)** (returns `Optional<Angle>`): Solves for the angle of the shared gear when its travel is not centered on zero. `minAngle` and `maxAngle` are the lowest and highest angle the shared gear can be at. Empty if the two readings do not agree on one angle. Throws `IllegalArgumentException` if the travel is longer than [`getUniqueRange()`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html#getUniqueRange%28%29), or `maxAngle` is below `minAngle`.
+* **[`getUniqueRange()`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html#getUniqueRange%28%29)** (returns `Angle`): How far the shared gear can turn before the pair of encoder readings repeats.
 
 ***
 
@@ -50,9 +46,12 @@ Throws `IllegalArgumentException` if any tooth count is zero or negative.
 * **Readings are used as they are.** [`EasyCRT`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html) has no offset or inversion settings. Both encoders must be zeroed with the mechanism at zero, and both must read increasing angles when the mechanism moves in its positive direction. Set the offset and inversion on the encoders themselves, or adjust the readings before passing them in.
 * **Readings are wrapped for you.** Each reading is wrapped into one rotation before solving, so signed or multi-turn readings are fine.
 * **The result is the angle of the shared gear.** If the mechanism is geared to that gear, convert the result yourself.
-* **Not a textbook Chinese Remainder Theorem solve.** Every angle consistent with encoder A is tried, and the one whose predicted encoder B reading is closest to the real one wins, which stays stable with backlash and sensor noise.
+* **Not a textbook Chinese Remainder Theorem solve.** It tries every angle consistent with encoder A, and picks the one whose predicted encoder B reading is closest to the real one. That stays stable with backlash and sensor noise.
 * **The tolerance comes from the gears.** Neighboring candidates predict encoder B readings `gcd(encoderATeeth, encoderBTeeth) / encoderBTeeth` of a rotation apart. A match is accepted when encoder B is within a quarter of that gap of its prediction.
-* **Empty instead of a guess.** `solve` returns an empty `Optional` when no candidate is within the tolerance, when two candidates are (which happens at the very ends of the unique range), or when a reading is not finite.
+* **Empty instead of a guess.** `solve` returns an empty `Optional` when:
+  * no candidate is within the tolerance
+  * two candidates are (which happens at the very ends of the unique range)
+  * a reading isn't finite
 * **No state.** [`EasyCRT`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html) holds no suppliers and keeps nothing between calls. There are no status, error or iteration getters.
 
 ***

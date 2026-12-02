@@ -13,14 +13,12 @@ Checks that every mechanism's `simIterate()` can run from a `Notifier` stepping 
 
 ## Tests
 
-| Test                                 | What it checks                                                                                     |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| `armNeverLocksUp`                    | An [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html), 0.5 m long, with hard limits at -100° and 100°.  |
-| `elevatorNeverLocksUp`               | An [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html) up to 3 m, with a 16 lb carriage.          |
-| `pivotNeverLocksUp`                  | A [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) with hard limits at -100° and 150°.              |
-| `flyWheelNeverLocksUp`               | A 4 inch [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html).                                     |
-| `doubleJointedArmNeverLocksUp`       | A [`DoubleJointedArm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DoubleJointedArm.html) with a 0.6 m lower arm and a 0.4 m upper arm, both motors driven. |
-| `differentialMechanismNeverLocksUp`  | A 14 inch [`DifferentialMechanism`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html), both motors driven.                |
+* **`armNeverLocksUp`**: An [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html), 0.5 m long, with hard limits at -100° and 100°.
+* **`elevatorNeverLocksUp`**: An [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html) up to 3 m, with a 16 lb carriage.
+* **`pivotNeverLocksUp`**: A [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) with hard limits at -100° and 150°.
+* **`flyWheelNeverLocksUp`**: A 4 inch [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html).
+* **`doubleJointedArmNeverLocksUp`**: A [`DoubleJointedArm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DoubleJointedArm.html) with a 0.6 m lower arm and a 0.4 m upper arm, both motors driven.
+* **`differentialMechanismNeverLocksUp`**: A 14 inch [`DifferentialMechanism`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html), both motors driven.
 
 ## Run it
 

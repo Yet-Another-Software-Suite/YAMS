@@ -7,7 +7,12 @@ icon: robot
 
 # Step 5: On the real robot
 
-The code from steps 1 to 3 drives in simulation. A real swerve drive needs four more things before it can drive safely: the right CAN IDs, an absolute encoder offset for every module, every motor and the gyro turning the right way, and tuned gains. This step does them in that order, and ends with the first drive on the ground.
+The code from steps 1 to 3 drives in simulation. A real swerve drive needs four more things before it can drive safely. This step does them in order, and ends with the first drive on the ground:
+
+1. the right CAN IDs
+2. an absolute encoder offset for every module
+3. every motor and the gyro turning the right way
+4. tuned gains
 
 Do the checks in order. Each one ends with **What you should see** and **If not**. Do not go on to the next check until the one before it passes: a wrong offset makes the direction checks lie, and untuned modules make the first drive lie.
 

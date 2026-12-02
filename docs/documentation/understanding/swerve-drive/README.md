@@ -16,7 +16,11 @@ Going the other way, the drive adds up how far each wheel has rolled and combine
 
 ## Why `SwerveDrive` is different from other mechanisms
 
-Every other mechanism in YAMS ([`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot), [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel)) wraps a single [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller). [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) is a mechanism made of mechanisms: it owns an array of [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module)s, and each [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) owns two [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s of its own (drive and azimuth). [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) is where the two levels meet: you build each [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) (and its own [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config)) first, then hand the finished modules to [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config), which derives the robot's kinematics automatically from where you told each module it physically sits.
+Every other mechanism in YAMS ([`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot), [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel)) wraps one [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller). [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) is a mechanism made of mechanisms:
+
+* It owns an array of [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module)s.
+* Each `SwerveModule` owns two `SmartMotorController`s of its own: drive and azimuth.
+* [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) is where the two levels meet. You build each `SwerveModule` (with its own [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config)) first, then hand the finished modules to `SwerveDriveConfig`. It works out the robot's kinematics from where you told each module it sits.
 
 ## Basic swerve config
 
@@ -101,7 +105,7 @@ SwerveDrive drive = new SwerveDrive(config);
 
 ## Module location drives the kinematics
 
-[`SwerveModuleConfig.withLocation(front, left)`](../../reference/mechanism-configs/swerve-module-config.md#withlocation) is not just bookkeeping. [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) builds its `SwerveDriveKinematics` directly from the locations of every module you pass it, so the drive and rotate math is always right for your chassis without you ever constructing a `SwerveDriveKinematics` yourself.
+[`SwerveModuleConfig.withLocation(front, left)`](../../reference/mechanism-configs/swerve-module-config.md#withlocation) isn't just bookkeeping. [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) builds its `SwerveDriveKinematics` straight from the locations of every module you pass it. So the drive and rotate math is always right for your chassis, without you building a `SwerveDriveKinematics` yourself.
 
 {% hint style="warning" %}
 Every module needs its location set before it's handed to [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config). A missing or wrong location silently produces incorrect kinematics rather than a compile error, so double check trackwidth/wheelbase math when a robot doesn't drive straight.
@@ -115,13 +119,11 @@ Setting the encoder offsets, checking every direction, tuning the modules and th
 
 ## The rest of the drive
 
-| Page | What it covers |
-| --- | --- |
-| [Driving](driving.md) | The commands, the driving functions, field and robot relative speeds, driving from a controller, locking the wheels, and asking the drive where it is. |
-| [The gyro](gyro.md) | Giving the drive its gyro, inverting it, gyros mounted on their side, and reading the heading. |
-| [Auto-align and paths](auto-align-and-paths.md) | Driving to a pose, and following PathPlanner paths with feedforward forces. |
-| [Telemetry and tuning](telemetry-and-tuning.md) | What the drive and its modules publish at each verbosity, and the live tuning keys. |
-| [Swerve Module](swerve-module.md) | One module: its absolute encoder, optimization, velocity deadband and coupling. |
+* **[Driving](driving.md)**: The commands, the driving functions, field and robot relative speeds, driving from a controller, locking the wheels, and asking the drive where it is.
+* **[The gyro](gyro.md)**: Giving the drive its gyro, inverting it, gyros mounted on their side, and reading the heading.
+* **[Auto-align and paths](auto-align-and-paths.md)**: Driving to a pose, and following PathPlanner paths with feedforward forces.
+* **[Telemetry and tuning](telemetry-and-tuning.md)**: What the drive and its modules publish at each verbosity, and the live tuning keys.
+* **[Swerve Module](swerve-module.md)**: One module: its absolute encoder, optimization, velocity deadband and coupling.
 
 ## Code reference
 

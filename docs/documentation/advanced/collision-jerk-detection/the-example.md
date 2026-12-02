@@ -29,19 +29,29 @@ Open AdvantageScope and graph these:
 * `NT:/Collision/JerkGsPerSecond`: the jerk the monitor compares with its threshold.
 * `NT:/Collision/BumpedRecently` and `NT:/Collision/CollisionCount`: the latch, and how many hits it has counted.
 
-The simulated Pigeon 2 does not feel the robot's acceleration, so in simulation the jerk stays near 0 and the count stays at 0 however you drive: it shows the robot runs and publishes the values, not that it catches hits. `CollisionJerkMonitorTest` checks the detecting itself: it feeds the monitor a 0.9 g side hit, smooth 1.2 g driving, a robot resting on a ramp, and readings that are not numbers. To see a real hit, run it on a robot, as in [Tune it for your robot](#tune-it-for-your-robot).
+The simulated Pigeon 2 doesn't feel the robot's acceleration. So in simulation the jerk stays near 0 and the count stays at 0, however you drive. Simulation only shows that the robot runs and publishes the values.
+
+`CollisionJerkMonitorTest` checks the detecting itself. It feeds the monitor a 0.9 g side hit, smooth 1.2 g driving, a robot resting on a ramp, and readings that aren't numbers. To see a real hit, run it on a robot, as in [Tune it for your robot](#tune-it-for-your-robot).
 
 ## Where each idea is in the code
 
 The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `SwerveMechanism`, and the driving that `RobotContainer` sets up is in `opmodes/teleop/CollisionJerkTeleop`. `CollisionJerkMonitor` is the same file in both.
 
-| Idea | Read about it in | In the example |
-| --- | --- | --- |
-| Subtracting gravity as a direction | [Why checking the total acceleration fails](./#why-checking-the-total-acceleration-fails) | `CollisionJerkMonitor.removeGravity(...)` |
-| Jerk, the threshold, the cooldown and the latch | [How the monitor works](./#how-the-monitor-works) | `CollisionJerkMonitor.update(...)` |
-| The thresholds and times | [Tune it for your robot](#tune-it-for-your-robot), below | `CollisionConstants` in `Constants` |
-| Feeding the gyro into the monitor every loop | [The monitor in the drive](#the-monitor-in-the-drive), below | `periodic()` in `SwerveSubsystem` (in Commands v3, `SwerveMechanism.periodic()`, called from `Robot.robotPeriodic()`) |
-| Checking the math without a robot | [Why checking the total acceleration fails](./#why-checking-the-total-acceleration-fails) | `CollisionJerkMonitorTest` for the monitor, and `CollisionJerkDetectionTest`, which runs the whole robot in simulation and checks that driving counts no hits |
+* **Subtracting gravity as a direction**
+  * Read about it in: [Why checking the total acceleration fails](./#why-checking-the-total-acceleration-fails)
+  * In the example: `CollisionJerkMonitor.removeGravity(...)`
+* **Jerk, the threshold, the cooldown and the latch**
+  * Read about it in: [How the monitor works](./#how-the-monitor-works)
+  * In the example: `CollisionJerkMonitor.update(...)`
+* **The thresholds and times**
+  * Read about it in: [Tune it for your robot](#tune-it-for-your-robot), below.
+  * In the example: `CollisionConstants` in `Constants`
+* **Feeding the gyro into the monitor every loop**
+  * Read about it in: [The monitor in the drive](#the-monitor-in-the-drive), below.
+  * In the example: `periodic()` in `SwerveSubsystem` (in Commands v3, `SwerveMechanism.periodic()`, called from `Robot.robotPeriodic()`)
+* **Checking the math without a robot**
+  * Read about it in: [Why checking the total acceleration fails](./#why-checking-the-total-acceleration-fails)
+  * In the example: `CollisionJerkMonitorTest` for the monitor, and `CollisionJerkDetectionTest`, which runs the whole robot in simulation and checks that driving counts no hits.
 
 ## The jerk check
 
@@ -157,7 +167,8 @@ Drive slowly into a padded wall, then a little faster. If a hit is not counted, 
 {% step %}
 ### Set the latch and the cooldown
 
-`BUMP_LATCH_DURATION` (0.6 seconds in the example) is how long `BumpedRecently` stays true after a hit: long enough for the driver to feel a rumble, or for a scoring sequence to wait for the robot to stop bouncing. `COLLISION_COOLDOWN` (0.25 seconds) keeps one hit that rattles for a few loops from counting twice.
+* **`BUMP_LATCH_DURATION`** (0.6 seconds in the example): how long `BumpedRecently` stays true after a hit. Long enough for the driver to feel a rumble, or for a scoring sequence to wait for the robot to stop bouncing.
+* **`COLLISION_COOLDOWN`** (0.25 seconds): keeps one hit that rattles for a few loops from counting twice.
 
 **Check it:** one hit raises the count by exactly one, and `Collision/BumpedRecently` stays true for about the latch time.
 {% endstep %}
@@ -166,7 +177,9 @@ Drive slowly into a padded wall, then a little faster. If a hit is not counted, 
 ## If it does not work
 
 * **`LinearAccelGs` reads about 2 g with the robot still on flat ground.** Your IMU reports gravity as -1 g on Z instead of +1 g, so subtracting +1 g doubles it. Negate the Z reading before passing it to `update(...)`.
-* **`LinearAccelGs` is not near 0 after you swap in your own gyro.** Pass `update(...)` the attitude and the accelerations from the same IMU, in the same axes. The example passes `gyro.getRotation3d()`, not [`drive.getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro): with the gyro mounted on its side (a [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis) other than `YAW`, see [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)), the drive's attitude is turned into the robot's axes while the accelerations stay in the gyro's, and gravity would be subtracted along the wrong axes.
+* **`LinearAccelGs` isn't near 0 after you swap in your own gyro.** Give `update(...)` the attitude and the accelerations from the same IMU, in the same axes.
+  * The example passes `gyro.getRotation3d()`, not [`drive.getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro).
+  * Why: with the gyro on its side (a [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis) other than `YAW`, see [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)), the drive's attitude is turned into the robot's axes, but the accelerations stay in the gyro's. Gravity would then be subtracted along the wrong axes.
 * **Driving over a bump or a field element counts as a hit.** Going over a bump is a real up and down jerk. If you only want hits from walls and robots, compute the jerk from only the X and Y parts of the linear acceleration in `update(...)`.
 * **The count never goes up in simulation.** That is expected: the simulated gyro does not feel the robot's acceleration. See [Run it first](#run-it-first).
 * **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).

@@ -36,12 +36,10 @@ static GearBox FromTeeth(std::initializer_list<int> teeth)  // alternating drive
 
 ## Methods
 
-| Method                                     | Returns    | Description                                                                                                           |
-| ------------------------------------------ | ---------- | --------------------------------------------------------------------------------------------------------------------- |
-| `GetInputToOutputConversionFactor() const` | `double`   | Mechanism rotations per motor rotation (less than 1 for a reduction)                                                  |
-| `GetOutputToInputConversionFactor() const` | `double`   | Motor rotations per mechanism rotation (the reduction ratio itself)                                                   |
-| `Times(double x)`                          | `GearBox&` | Multiplies the input-to-output conversion factor by `x` (divides the reduction by `x`). Returns `*this` for chaining. |
-| `Div(double x)`                            | `GearBox&` | Divides the input-to-output conversion factor by `x` (multiplies the reduction by `x`). Returns `*this` for chaining. |
+* **`GetInputToOutputConversionFactor() const`** (returns `double`): Mechanism rotations per motor rotation (less than 1 for a reduction)
+* **`GetOutputToInputConversionFactor() const`** (returns `double`): Motor rotations per mechanism rotation (the reduction ratio itself)
+* **`Times(double x)`** (returns `GearBox&`): Multiplies the input-to-output conversion factor by `x` (divides the reduction by `x`). Returns `*this` for chaining.
+* **`Div(double x)`** (returns `GearBox&`): Divides the input-to-output conversion factor by `x` (multiplies the reduction by `x`). Returns `*this` for chaining.
 
 ***
 

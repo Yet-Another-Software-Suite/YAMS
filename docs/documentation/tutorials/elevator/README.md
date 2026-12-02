@@ -48,15 +48,13 @@ This [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mec
 
 Every step has a tab for **Java with Commands v2**, **Java with Commands v3** and **C++**.
 
-| Step                                                | What you do                                                                                   |
-| --------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| [Before you start](../project-setup/)               | Create a WPILib project and install YAMS and REVLib. Skip this if you already have a project. |
-| [Step 1: The motor controller](motor-controller.md) | Configure the `SparkMax` and wrap it in a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller).                             |
-| [Step 2: The elevator](mechanism.md)                | Describe the elevator with an [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config) and create the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator).                     |
-| [Step 3: Commands and buttons](commands.md)         | Turn the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) into commands and bind them to controller buttons.                        |
-| [Step 4: Simulate it](simulate.md)                  | Run the code on your computer and drive the elevator with a controller.                       |
-| [Step 5: Tune it](tune.md)                          | Find `kG`, `kP` and the profile while the simulation runs, and copy them into your code.      |
-| [Step 6: Run it on the robot](../arm/robot.md)      | The arm's robot step, with the elevator differences listed at the end of step 5.              |
+* **[Before you start](../project-setup/)**: Create a WPILib project and install YAMS and REVLib. Skip this if you already have a project.
+* **[Step 1: The motor controller](motor-controller.md)**: Configure the `SparkMax` and wrap it in a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller).
+* **[Step 2: The elevator](mechanism.md)**: Describe the elevator with an [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config) and create the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator).
+* **[Step 3: Commands and buttons](commands.md)**: Turn the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) into commands and bind them to controller buttons.
+* **[Step 4: Simulate it](simulate.md)**: Run the code on your computer and drive the elevator with a controller.
+* **[Step 5: Tune it](tune.md)**: Find `kG`, `kP` and the profile while the simulation runs, and copy them into your code.
+* **[Step 6: Run it on the robot](../arm/robot.md)**: The arm's robot step, with the elevator differences listed at the end of step 5.
 
 ## Complete Example
 

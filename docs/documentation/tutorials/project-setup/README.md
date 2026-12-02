@@ -157,7 +157,7 @@ Forget the first and the mechanism publishes no telemetry and ignores live tunin
 {% hint style="success" %}
 Run each mechanism's simulation in its own `Notifier`, as above, instead of calling it from `Robot.simulationPeriodic()`. The simulation then runs on its own thread, so it does not add to the time each robot loop takes, and every mechanism keeps stepping at a steady rate even when a loop runs long.
 
-This needs a YAMS release newer than 2026.10.19, which makes the shared battery simulation safe to use from several threads. With an older release, call each mechanism's `simulationPeriodic()` from `Robot.simulationPeriodic()` instead.
+The shared battery simulation is safe to use from several threads, so each mechanism can have its own `Notifier`.
 
 With AdvantageKit, keep calling it from `Robot.simulationPeriodic()`, so that the simulation stays in step with the log.
 {% endhint %}

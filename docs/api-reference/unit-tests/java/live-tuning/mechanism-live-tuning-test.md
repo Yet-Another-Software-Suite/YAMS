@@ -12,9 +12,7 @@ A mechanism with a telemetry name sets up its motor's telemetry itself. This cla
 
 ## Tests
 
-| Test                                    | What it checks                                                                                                                                                                                                                         |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mechanismTelemetryRegistersLiveTuning` | After the mechanism is created, the "Live Tuning" command exists for the motor's subsystem only when the motor's telemetry is `HIGH`. Runs on Arm, Elevator, Pivot and FlyWheel, each with `HIGH` and `LOW` motor telemetry (8 cases). |
+* **`mechanismTelemetryRegistersLiveTuning`**: After the mechanism is created, the "Live Tuning" command exists for the motor's subsystem only when the motor's telemetry is `HIGH`. Runs on Arm, Elevator, Pivot and FlyWheel, each with `HIGH` and `LOW` motor telemetry (8 cases).
 
 ## Run it
 

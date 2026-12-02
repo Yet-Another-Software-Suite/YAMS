@@ -158,7 +158,7 @@ import static org.wpilib.units.Units.Seconds;
 {% endcode %}
 
 {% hint style="warning" %}
-The Thrifty Nova has a single ramp rate for open and closed loop control. [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) throws a `SmartMotorControllerConfigurationException` if the two ramp rates differ, so set only one of them, or both to the same value.
+The Thrifty Nova has one ramp rate for both open and closed loop control. [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) throws a `SmartMotorControllerConfigurationException` if the two ramp rates differ. So set only one of them, or both to the same value.
 {% endhint %}
 
 {% hint style="warning" %}

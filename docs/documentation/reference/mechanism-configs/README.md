@@ -49,7 +49,12 @@ The swerve and mecanum configs are different enough to have their own pages and 
 ## What simulation needs
 
 {% hint style="warning" %}
-Most mechanism config options describe the mechanism to the simulator and do nothing on the real robot. Some of them are **required** in simulation: if one is missing, the mechanism throws an exception when it is created in simulation, and the robot code stops. A missing option on the mechanism config throws that mechanism's own exception, such as an `ArmConfigurationException` or a `PivotConfigurationException`. A missing option on the motor config, such as an elevator's starting height, throws a `SmartMotorControllerConfigurationException`. Each option page says where the option is used.
+Most mechanism config options describe the mechanism to the simulator, and do nothing on the real robot. Some are **required** in simulation. If one is missing, the mechanism throws an exception when it's created in simulation, and the robot code stops:
+
+* A missing option on the mechanism config throws that mechanism's own exception, such as an `ArmConfigurationException` or a `PivotConfigurationException`.
+* A missing option on the motor config, such as an elevator's starting height, throws a `SmartMotorControllerConfigurationException`.
+
+Each option page says where the option is used.
 {% endhint %}
 
 | Mechanism  | Must be set for simulation to start                                                                                                                                                                                                                                                                                                                             |

@@ -22,7 +22,13 @@ There is no `DCMotor` parameter: every A301 has the same motor, so the wrapper u
 | ---------- | ----------------------------------------------------------- |
 | FIRST A301 | [`YMotors.getA301(n)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/YMotors.html#getA301%28int%29), `n` being this A301 and its followers |
 
-WPILib has no `DCMotor` of the A301, so YAMS has one in [`yams.core.motorcontrollers.YMotors`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/YMotors.html): [`YMotors.getA301(int numMotors)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/YMotors.html#getA301%28int%29) is the motor inside the A301, before its gearbox, at 12 V. It has a 13,500 RPM free speed and a 0.078 Nm stall torque (twice the 5.27 Nm at peak power of FIRST's 135:1 gearbox, divided by 135), from [FIRST's announcement](https://www.firstinspires.org/community-blog/introducing-the-first-a301). FIRST does not publish its currents, so it uses the NEO 550's for now: 100 A stalled and 1.4 A free. It will be removed once WPILib has one.
+WPILib has no `DCMotor` for the A301, so YAMS has one in [`yams.core.motorcontrollers.YMotors`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/YMotors.html). [`YMotors.getA301(int numMotors)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/YMotors.html#getA301%28int%29) is the motor inside the A301, before its gearbox, at 12 V, from [FIRST's announcement](https://www.firstinspires.org/community-blog/introducing-the-first-a301):
+
+* a 13,500 RPM free speed
+* a 0.078 Nm stall torque (twice the 5.27 Nm at peak power of FIRST's 135:1 gearbox, divided by 135)
+* the NEO 550's currents for now (100 A stalled, 1.4 A free), since FIRST doesn't publish its currents
+
+It will be removed once WPILib has one.
 
 The A301's peak power is about 28 W, much less than a NEO, so an arm needs a large reduction. The example below uses the 64:1 gearbox and a 3:1 chain (192:1) for an 18 in, 2 lb arm.
 
@@ -87,7 +93,10 @@ private final SmartMotorController motor = new A301Wrapper(
 
 ## A301-specific notes
 
-**Closed loop always runs on the SystemCore.** The A301 has no closed loop gains, so in `ControlMode.CLOSED_LOOP` YAMS always runs the PID, motion profile, feedforward or [LQR controller](../math/lqr-controller.md) on the SystemCore and commands the A301 with voltage. Gains are per mechanism rotation, as for any loop on the SystemCore. YAMS raises the `closed loop controller is running on the SystemCore` alert whenever the A301 is in closed loop mode.
+**Closed loop always runs on the SystemCore.** The A301 has no closed loop gains. So in `ControlMode.CLOSED_LOOP`, YAMS always runs the PID, motion profile, feedforward or [LQR controller](../math/lqr-controller.md) on the SystemCore, and commands the A301 with voltage.
+
+* Gains are per mechanism rotation, as for any loop on the SystemCore.
+* YAMS raises the `closed loop controller is running on the SystemCore` alert whenever the A301 is in closed loop mode.
 
 **Rejected options.** The A301 has none of the following, so `applyConfig` rejects them:
 

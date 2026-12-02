@@ -37,13 +37,11 @@ A fragment of a flywheel motor config, with the line in place:
 <strong>      .withTelemetry("LowerFlyWheel", TelemetryVerbosity.HIGH);
 </strong></code></pre>
 
-| How the motor's telemetry is set up                                                                               | Live Tuning command                                       |
-| ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| [`withTelemetry(name, TelemetryVerbosity.HIGH)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry)                                                                    | Registered for you                                        |
-| [`withTelemetry(name, telemetryConfig)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) with a [`SmartMotorControllerTelemetryConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config.md)                               | Registered for you                                        |
-| A mechanism, such as an [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md), [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md), [`Pivot`](../../../api-reference/java-reference/mechanisms/pivot.md) or [`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md), with [`withTelemetry(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) on its own config too | Registered for you, for the mechanism's motor controllers |
-| You call [`setupTelemetry(NetworkTable, NetworkTable)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry) yourself (Java)                                             | Call [`setupLiveTuning()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) afterwards, see below            |
-| C++ with `TelemetryVerbosity::HIGH` and a subsystem on the config                                                 | Registered for you when `SetupTelemetry()` runs           |
+* **[`withTelemetry(name, TelemetryVerbosity.HIGH)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry)**: Registered for you.
+* **[`withTelemetry(name, telemetryConfig)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) with a [`SmartMotorControllerTelemetryConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config.md)**: Registered for you.
+* **A mechanism, such as an [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md), [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md), [`Pivot`](../../../api-reference/java-reference/mechanisms/pivot.md) or [`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md), with [`withTelemetry(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) on its own config too**: Registered for you, for the mechanism's motor controllers.
+* **You call [`setupTelemetry(NetworkTable, NetworkTable)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry) yourself (Java)**: Call [`setupLiveTuning()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) afterwards, see below.
+* **C++ with `TelemetryVerbosity::HIGH` and a subsystem on the config**: Registered for you when `SetupTelemetry()` runs.
 
 YAMS registers **one** `Live Tuning` command per subsystem (Commands v2) or mechanism (Commands v3). Every motor controller in that subsystem or mechanism joins the same command.
 
@@ -200,7 +198,10 @@ Try it: type `10` into `NT:/Tuning/Arm/ArmMotor/closedloop/setpoint/position`.
 {% step %}
 ### Tune, then copy the values into your code
 
-Follow the [Tuning order](./#tuning-order) for your mechanism. Values typed on the dashboard are lost when the robot code restarts, so the last step is always to copy them into your config: in simulation into the `withSim...` lines, on the robot into [`withClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control).
+Follow the [Tuning order](./#tuning-order) for your mechanism. Values typed on the dashboard are lost when the robot code restarts. So the last step is always to copy them into your config:
+
+* in simulation, into the `withSim...` lines
+* on the robot, into [`withClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control)
 
 **Check it:** after restarting the robot code, the values under `NT:/Tuning` start at the ones you found.
 {% endstep %}
@@ -232,7 +233,7 @@ Tune the feedforward first, then the feedback, then the motion profile last, one
 Use the same order on the robot, and start again from the tutorial's placeholder gains rather than trusting the simulation's: the simulation does not know about friction, cables, springs or a slightly wrong mass.
 
 * **kS is real.** The simulation has almost no friction, so kS there is near 0. On the robot, find the voltage that just starts the mechanism moving with [Drive a motor at a voltage](./#drive-a-motor-at-a-voltage).
-* **Friction and binding make kG and kS harder to read.** Holding an arm or elevator with kP and reading the voltage lands anywhere between the voltage that moves it up and the one that lets it move down. Find both with a voltage: `kG = (up + down) / 2` and `kS = (up - down) / 2`.
+* **Friction and binding make kG and kS harder to read.** Holding an arm or elevator with kP and reading the voltage lands anywhere between the voltage that moves it up and the one that lets it move down. Find both with a voltage, then use `kG = (up + down) / 2` and `kS = (up - down) / 2`.
 * **Springs change kG.** A constant force spring on an elevator does part of the motor's job: see [Elevators with a constant force spring](./#elevators-with-a-constant-force-spring).
 * **The robot gains go in different lines.** Copy what you find on the robot into [`withClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control), not the `withSim...` lines.
 
@@ -242,12 +243,20 @@ Use the same order on the robot, and start again from the tutorial's placeholder
 
 ## Drive a motor at a voltage
 
-Sometimes you want no closed loop at all, just a voltage: to find the voltage that just starts a mechanism moving, to check that a positive voltage moves it the way you expect, or to see how fast it goes at 3 V. Every motor controller with `TelemetryVerbosity.HIGH` has two keys for this under `NT:/Tuning/<Mechanism>/<Motor>/`:
+Sometimes you want no closed loop at all, just a voltage. For example, to:
 
-| You type           | Units   | What it is                                                                                                                                                                                                                                                                                                                        |
-| ------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `voltage/enabled`  | Boolean | Drive the motor at `voltage/setpoint` while `true`.                                                                                                                                                                                                                                                                               |
-| `voltage/setpoint` | Volts   | The voltage. Set back to `0` when `voltage/enabled` turns on, and sent to the motor and its [loosely coupled followers](../../reference/editor/config/followers.md#withlooselycoupledfollowers) every loop while `voltage/enabled` is `true`, even when it has not changed. It is not applied while `voltage/enabled` is `false`. |
+* find the voltage that just starts a mechanism moving
+* check that a positive voltage moves it the way you expect
+* see how fast it goes at 3 V
+
+Every motor controller with `TelemetryVerbosity.HIGH` has two keys for this under `NT:/Tuning/<Mechanism>/<Motor>/`:
+
+* **`voltage/enabled`**
+  * Units: Boolean.
+  * What it is: Drive the motor at `voltage/setpoint` while `true`.
+* **`voltage/setpoint`**
+  * Units: Volts.
+  * What it is: The voltage. Set back to `0` when `voltage/enabled` turns on, and sent to the motor and its [loosely coupled followers](../../reference/editor/config/followers.md#withlooselycoupledfollowers) every loop while `voltage/enabled` is `true`, even when it has not changed. It is not applied while `voltage/enabled` is `false`.
 
 <figure><img src="../../.gitbook/assets/live-tuning-voltage.png" alt="Three steps. Closed loop: the leader and its loosely coupled follower hold the setpoint. Voltage on: both closed loops stop and the leader and the follower are driven at voltage/setpoint. Voltage off, or the Live Tuning command ends: the voltage goes to 0, both closed loops start again and the setpoint is sent again"><figcaption><p>The closed loop hands over to the voltage, and back again.</p></figcaption></figure>
 
@@ -263,7 +272,9 @@ As in [Use it](./#use-it), for example from `NT:/Tuning/ArmSubsystem/Live Tuning
 {% step %}
 ### Turn it on, then type a voltage
 
-Set `voltage/enabled` to `true`. YAMS stops the closed loop and starts the motor at 0 V, with `voltage/setpoint` set back to `0`, so nothing moves until you type a voltage. A closed loop that runs on the SystemCore (with an [LQR](../../understanding/lqr-controllers.md) or an [exponential profile](../../understanding/exponential-profiles/README.md), or a velocity trapezoidal profile or another loop a Thrifty Nova can't run, and every closed loop on an A301), would replace the voltage on its next loop, which is why it is stopped.
+Set `voltage/enabled` to `true`. YAMS stops the closed loop and starts the motor at 0 V, with `voltage/setpoint` set back to `0`, so nothing moves until you type a voltage.
+
+Why the closed loop stops: a closed loop that runs on the SystemCore would replace the voltage on its next loop. That's one with an [LQR](../../understanding/lqr-controllers.md) or an [exponential profile](../../understanding/exponential-profiles/README.md), a velocity trapezoidal profile or another loop a Thrifty Nova can't run, or any closed loop on an A301.
 
 Now type a small voltage, such as `1`, into `voltage/setpoint`, for example `NT:/Tuning/Arm/ArmMotor/voltage/setpoint`. It is sent every loop, so the motor keeps outputting it until you change it.
 
@@ -307,7 +318,9 @@ A constant force spring pulls the carriage up with about the same force at every
 
 <figure><img src="../../.gitbook/assets/live-tuning-spring.png" alt="Three elevators. With no spring the motor holds all of the weight and kG is large and positive. With a spring that matches the carriage weight, kG is close to zero. With a stronger spring the motor has to hold the carriage down and kG is negative"><figcaption><p>kG is what is left for the motor to do after the spring.</p></figcaption></figure>
 
-Do not copy kG from a calculation or from the robot before the springs went on. Measure it. With a spring, holding the carriage with kP and reading the voltage (as the [Elevator tutorial's Tune it step](../../tutorials/elevator/tune.md) does) can land anywhere between the up and down voltages, so use the two voltages below instead. The steps below type the voltages into `closedloop/feedforward/kG`; you can type them into [`voltage/setpoint`](./#drive-a-motor-at-a-voltage) with `voltage/enabled` on instead, which takes the closed loop out of the way without zeroing any gains:
+Don't copy kG from a calculation, or from the robot before the springs went on. Measure it.
+
+With a spring, holding the carriage with kP and reading the voltage (as the [Elevator tutorial's Tune it step](../../tutorials/elevator/tune.md) does) can land anywhere between the up and down voltages. So use the two voltages below instead. The steps below type the voltages into `closedloop/feedforward/kG`. You can type them into [`voltage/setpoint`](./#drive-a-motor-at-a-voltage) with `voltage/enabled` on instead, which takes the closed loop out of the way without zeroing any gains:
 
 <figure><img src="../../.gitbook/assets/live-tuning-spring-test.png" alt="A bar chart of two voltages: plus 1.1 volts just makes the carriage creep up and minus 0.5 volts just makes it creep down. kG is halfway between them, 0.3 volts. kS is half the gap between them, 0.8 volts"><figcaption><p>Two voltages give kG and kS. Example values.</p></figcaption></figure>
 
@@ -353,12 +366,10 @@ Follow the [Elevator tutorial's Tune it step](../../tutorials/elevator/tune.md),
 {% endstep %}
 {% endstepper %}
 
-| With a spring, expect         | Why                                                                                                                               |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| kG near zero, or negative     | The spring carries the weight. If it is stronger than the carriage, the motor has to pull down.                                   |
-| A larger kS                   | The spring and its spool add friction.                                                                                            |
-| Different effort up and down  | Check `motor/outputVoltage` in both directions. Size the motion profile's `maxAcceleration` for the direction that needs more.    |
-| A drift when the load changes | A spring sized for the empty carriage is too weak with a game piece, and the other way round. Tune for the load you hold longest. |
+* **kG near zero, or negative**: The spring carries the weight. If it is stronger than the carriage, the motor has to pull down.
+* **A larger kS**: The spring and its spool add friction.
+* **Different effort up and down**: Check `motor/outputVoltage` in both directions. Size the motion profile's `maxAcceleration` for the direction that needs more.
+* **A drift when the load changes**: A spring sized for the empty carriage is too weak with a game piece, and the other way round. Tune for the load you hold longest.
 
 {% hint style="warning" %}
 The simulation does not know about the spring: it models the full carriage weight from [`ElevatorConfig.withCarriageWeight(...)`](../../../api-reference/java-reference/config/elevator-config.md#builder-methods). Keep a separate kG for simulation with [`withSimFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides), so a sprung robot's small kG does not make the simulated elevator sag.
@@ -370,14 +381,26 @@ For problems outside live tuning, such as a mechanism that does not move at all 
 
 ### Live tuning does nothing
 
-| What you see                                                 | Likely cause                                                                                                                                          | Fix                                                                                                             |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Typing a value changes nothing                               | The `Live Tuning` command is not running, or something interrupted it                                                                                 | Start it again. A button binding or default command for the same subsystem interrupts it.                       |
-| Typing a value in AdvantageScope changes nothing             | Tuning mode is off                                                                                                                                    | Click the sliders icon at the top of the sidebar.                                                               |
-| Typing the same setpoint again does nothing                  | Values are applied only when they change                                                                                                              | Type a different value, then the one you want.                                                                  |
-| There is no `NT:/Tuning/.../Live Tuning`                     | The motor is not at `TelemetryVerbosity.HIGH`, you set up telemetry yourself, or the config has no subsystem (Commands v2) or mechanism (Commands v3) | See [Turn it on](./#turn-it-on).                                                                                |
-| Live tuning throws "Live tuning does not work in OPEN\_LOOP" | The config is open loop                                                                                                                               | Add `.withControlMode(ControlMode.CLOSED_LOOP)`.                                                                |
-| The gains reset when the code restarts                       | Dashboard values are not saved                                                                                                                        | Copy them into your config, the last step of each tutorial's Tune it step: see [Tuning order](./#tuning-order). |
-| The gains you found in simulation do nothing on the robot    | Simulation uses the `withSim...` gains                                                                                                                | Copy them into [`withClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) too, then tune again on the robot.    |
+* **Typing a value changes nothing**
+  * Likely cause: The `Live Tuning` command is not running, or something interrupted it.
+  * Fix: Start it again. A button binding or default command for the same subsystem interrupts it.
+* **Typing a value in AdvantageScope changes nothing**
+  * Likely cause: Tuning mode is off.
+  * Fix: Click the sliders icon at the top of the sidebar.
+* **Typing the same setpoint again does nothing**
+  * Likely cause: Values are applied only when they change.
+  * Fix: Type a different value, then the one you want.
+* **There is no `NT:/Tuning/.../Live Tuning`**
+  * Likely cause: The motor is not at `TelemetryVerbosity.HIGH`, you set up telemetry yourself, or the config has no subsystem (Commands v2) or mechanism (Commands v3)
+  * Fix: See [Turn it on](./#turn-it-on).
+* **Live tuning throws "Live tuning does not work in OPEN\_LOOP"**
+  * Likely cause: The config is open loop.
+  * Fix: Add `.withControlMode(ControlMode.CLOSED_LOOP)`.
+* **The gains reset when the code restarts**
+  * Likely cause: Dashboard values are not saved.
+  * Fix: Copy them into your config, the last step of each tutorial's Tune it step: see [Tuning order](./#tuning-order).
+* **The gains you found in simulation do nothing on the robot**
+  * Likely cause: Simulation uses the `withSim...` gains.
+  * Fix: Copy them into [`withClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) too, then tune again on the robot.
 
 When the gains are right but the mechanism still cannot reach its setpoint, see [When tuning does not help](../../tutorials/troubleshooting.md#when-tuning-does-not-help).

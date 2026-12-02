@@ -13,11 +13,13 @@ Checks a CANdi as the external feedback encoder of a [`TalonFXWrapper`](https://
 
 ## Tests
 
-| Test                            | What it checks                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `configuresTheTalonAndTheCANdi` | The Talon's feedback source is `FusedCANdiPWM1` or `FusedCANdiPWM2` (matching the PWM input), with the CANdi's ID, a rotor to sensor ratio of 12, and a sensor to mechanism ratio of 1. The CANdi's PWM input has a discontinuity point of 0.5 and the expected zero offset. This holds after construction and after applying the config again. Applying wrapping over 0 to 1 rotation then changes the discontinuity point to 1. Runs on all 8 cases. |
-| `closesTheLoopOnTheCANdi`       | In simulation, after 2 seconds of driving to 100°, both the mechanism position and the CANdi reading are within 5° of 100°. Runs on all 8 cases.                                                                                                                                                                                                                                                                                                       |
-| `requiresAPwmInput`             | A CANdi used for feedback without a vendor config choosing a PWM input throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html). Runs on TalonFX and TalonFXS.                                                                                                                                                                                                                                                                                              |
+* **`configuresTheTalonAndTheCANdi`**: runs on all 8 cases.
+  * The Talon's feedback source is `FusedCANdiPWM1` or `FusedCANdiPWM2` (matching the PWM input), with the CANdi's ID, a rotor-to-sensor ratio of 12, and a sensor-to-mechanism ratio of 1.
+  * The CANdi's PWM input has a discontinuity point of 0.5, and the expected zero offset.
+  * This holds after construction, and after applying the config again.
+  * Applying wrapping over 0 to 1 rotation then changes the discontinuity point to 1.
+* **`closesTheLoopOnTheCANdi`**: In simulation, after 2 seconds of driving to 100°, both the mechanism position and the CANdi reading are within 5° of 100°. Runs on all 8 cases.
+* **`requiresAPwmInput`**: A CANdi used for feedback without a vendor config choosing a PWM input throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html). Runs on TalonFX and TalonFXS.
 
 ## Run it
 

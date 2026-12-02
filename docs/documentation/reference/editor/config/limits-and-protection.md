@@ -25,7 +25,10 @@ The lower limit must be below the upper limit. Soft limits cannot be combined wi
 
 Soft limits rely on the encoder being right. If the mechanism does not start where the encoder thinks it does, the limits are in the wrong place: see [starting position](encoders.md#withstartingposition).
 
-**Only in closed loop mode.** Soft limits are only enforced with [`withControlMode(ControlMode.CLOSED_LOOP)`](motor-basics.md#withcontrolmode), the default. They are set on the motor controller and stop any output that would go past them, including a voltage or duty cycle. A Thrifty Nova has one enable for both limits, so it needs both an upper and a lower limit: setting only one throws a `SmartMotorControllerConfigurationException`. An A301 has no soft limits of its own, so its loop on the SystemCore enforces them: a position setpoint past a limit is moved to the limit, but a voltage or duty cycle is not stopped.
+**Only in closed loop mode.** Soft limits are only enforced with [`withControlMode(ControlMode.CLOSED_LOOP)`](motor-basics.md#withcontrolmode), the default. They're set on the motor controller, and stop any output that would go past them, including a voltage or duty cycle.
+
+* **Thrifty Nova:** it has one enable for both limits, so it needs both an upper and a lower limit. Setting only one throws a `SmartMotorControllerConfigurationException`.
+* **A301:** it has no soft limits of its own, so its loop on the SystemCore enforces them. A position setpoint past a limit is moved to the limit, but a voltage or duty cycle isn't stopped.
 
 | TalonFX                     | TalonFXS                    | SPARK MAX / Flex            | Thrifty Nova                                      | A301                                                     |
 | --------------------------- | --------------------------- | --------------------------- | ------------------------------------------------- | -------------------------------------------------------- |
@@ -100,7 +103,7 @@ Stops the closed loop controller driving the motor once it reaches a temperature
 While the motor is at or above the cutoff, the closed loop output is zero, so a mechanism that was being held up will drop. Treat it as a last resort and fix the cause with [current limits](../../../how-to-motor-controllers-and-sensors/limiting-power-consumption.md) or gearing.
 
 {% hint style="danger" %}
-On a SPARK MAX, SPARK Flex or Thrifty Nova with a **trapezoidal** position profile, or a PID alone, the cutoff is rejected: the loop runs on the motor controller, and the cutoff is only checked by the loop on the SystemCore. Use an exponential profile if you rely on the cutoff.
+On a SPARK MAX, SPARK Flex or Thrifty Nova with a **trapezoidal** position profile, or a PID alone, the cutoff is rejected. The loop runs on the motor controller, but only the loop on the SystemCore checks the cutoff. Use an exponential profile if you rely on the cutoff.
 {% endhint %}
 
 **Not supported everywhere.** The cutoff is enforced by the closed loop running on the SystemCore, so it only works where the loop runs there. An [LQR controller](../../../understanding/lqr-controllers.md) always runs there, so the cutoff works with LQR on every motor controller. An A301's loop always runs there, so on an A301 it works in closed loop mode.

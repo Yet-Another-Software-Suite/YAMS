@@ -24,7 +24,7 @@ A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-refe
 
 1. **The vendor's motor controller object**, here a `SparkMax`.
 2. **The motor** that is plugged into it, here one NEO.
-3. **A [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)** that says what the motor controller should do: its control mode, its PID and feedforward gains, its motion profile, the gearing between the motor and the sprocket, how far the carriage moves for each turn of the sprocket, where the carriage starts, and how far the closed loop may take it.
+3. **A [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)** that says what the motor controller should do: its control mode, PID and feedforward gains, motion profile, the gearing between the motor and the sprocket, how far the carriage moves for each turn of the sprocket, where the carriage starts, and how far the closed loop may take it.
 
 YAMS applies the config to the `SparkMax` for you, and uses the same config to build the simulation.
 
@@ -233,7 +233,7 @@ The PID gains correct the difference between where the elevator is and where you
 
 These gains are **placeholders**. `kP` of 4 is 4 volts for each meter of error, and every feedforward gain is 0.
 
-**What to expect with them:** the elevator moves, but with `kG` at 0 only `kP` holds the carriage up. `kP` only pushes when the carriage is below its setpoint, so the carriage sags: in simulation it settles roughly 15 cm below each setpoint. That is expected. You find `kG` in [Step 5: Tune it](tune.md), and the sag goes away.
+**What to expect with them:** the elevator moves, but with `kG` at 0, only `kP` holds the carriage up. `kP` only pushes when the carriage is below its setpoint, so the carriage sags: in simulation it settles roughly 15 cm below each setpoint. That's expected. You find `kG` in [Step 5: Tune it](tune.md), and the sag goes away.
 
 **For your robot:** Leave these numbers for now, and tune them in step 5.
 

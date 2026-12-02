@@ -80,7 +80,11 @@ private final SmartMotorController motor = new SparkWrapper(spark, minion, smcCo
 {% endcode %}
 
 {% hint style="warning" %}
-`TalonFXSWrapper` uses the `DCMotor` to choose the TalonFXS motor arrangement, so it only accepts the motors it knows (Minion, NEO, NEO 550, NEO Vortex and Thrifty Pulsar), compared value for value. Any other `DCMotor` throws an `IllegalArgumentException` ("Unknown motor for TalonFXS"). That includes a Pulsar you build yourself: the comparison is exact, so different datasheet numbers or a different unit conversion fail it. With a TalonFXS, use the factory, such as `DCMotor.getMinion(1)` or `YMotors.getThriftyPulsar(1)`.
+`TalonFXSWrapper` uses the `DCMotor` to choose the TalonFXS motor arrangement. So it only accepts the motors it knows (Minion, NEO, NEO 550, NEO Vortex and Thrifty Pulsar), compared value for value.
+
+* Any other `DCMotor` throws an `IllegalArgumentException` ("Unknown motor for TalonFXS").
+* That includes a Pulsar you build yourself: the comparison is exact, so different datasheet numbers or a different unit conversion fail it.
+* With a TalonFXS, use the factory, such as `DCMotor.getMinion(1)` or `YMotors.getThriftyPulsar(1)`.
 {% endhint %}
 
 **Check it:** the robot code starts in simulation without an exception.
@@ -94,7 +98,7 @@ private final SmartMotorController motor = new SparkWrapper(spark, minion, smcCo
 
 ## If it did not work
 
-* **The simulated motor is far too fast or too slow.** A value is in the wrong unit: free speed must be in radians per second (convert RPM with `RPM.of(x).in(RadiansPerSecond)`), and torque in newton meters, not inch pounds.
+* **The simulated motor is far too fast or too slow.** A value is in the wrong unit. Free speed must be in radians per second (convert RPM with `RPM.of(x).in(RadiansPerSecond)`), and torque in newton meters, not inch pounds.
 * **`IllegalArgumentException: Unknown motor for TalonFXS`.** Use a factory: see the warning in [Give it to the wrapper](how-do-i-use-a-dcmotor-that-isnt-in-wpilib.md#give-it-to-the-wrapper).
 
 ## Read more

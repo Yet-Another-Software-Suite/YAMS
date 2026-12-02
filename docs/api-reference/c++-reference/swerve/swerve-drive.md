@@ -24,17 +24,24 @@ explicit SwerveDrive(SwerveDriveConfig* config)
 
 ## Driving
 
-| Method                                   | Signature                                                                                                                                                | Description                                                                                                                                                                                                         |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Drive`                                  | `wpi::cmd::CommandPtr Drive(std::function<wpi::math::ChassisVelocities()> robotRelativeSpeeds)`                                                          | Continuously sets robot-relative speeds from a supplier. Runs indefinitely.                                                                                                                                         |
-| `DriveToPose`                            | `wpi::cmd::CommandPtr DriveToPose(wpi::math::Pose2d pose)`                                                                                               | Drives to a field-relative pose using the configured translation and rotation PID controllers.                                                                                                                      |
-| `SetRobotRelativeChassisSpeeds`          | `void SetRobotRelativeChassisSpeeds(wpi::math::ChassisVelocities robotRelativeSpeeds)`                                                                   | Sets speeds directly (call from periodic, not a command).                                                                                                                                                           |
-| `SetFieldRelativeChassisSpeeds`          | `void SetFieldRelativeChassisSpeeds(wpi::math::ChassisVelocities fieldRelativeSpeeds)`                                                                   | Sets field-relative speeds, rotated by `GetRotation()`, the odometry rotation.                                                                                                                                      |
-| `SetSwerveModuleStates`                  | `void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states)`                                                       | Commands module states directly.                                                                                                                                                                                    |
-| `SetSwerveModuleStates` | `void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states, bool force)` | Same, optionally forcing the states: forced, they are sent exactly as given, without optimization, the velocity deadband or cosine compensation, so even a slow speed such as 0.1 m/s is driven. Drive live tuning forces its setpoint. |
-| `LockPose`                               | `void LockPose()`                                                                                                                                        | Commands every module to zero speed with its wheel pointed along its location vector (the X pattern) and clears the desired chassis speeds. Call it every loop (for example from a `Run` command) to hold the lock. |
-| `SetAzimuthAngles`                       | `void SetAzimuthAngles(wpi::math::Rotation2d angle)`                                                                                                     | Turns every module to `angle` with zero drive speed, skipping the velocity deadband that would hold the wheels where they are, and clears the desired chassis speeds. Used by the azimuth live tuning.              |
-| `GetStateFromRobotRelativeChassisSpeeds` | `wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> GetStateFromRobotRelativeChassisSpeeds(wpi::math::ChassisVelocities robotRelativeSpeeds)` | Converts robot-relative speeds into module states, applying `SwerveDriveConfig::OptimizeRobotRelativeChassisSpeeds(...)` and the configured center of rotation.                                                     |
+* **`Drive`**: Continuously sets robot-relative speeds from a supplier. Runs indefinitely.
+  * Signature: `wpi::cmd::CommandPtr Drive(std::function<wpi::math::ChassisVelocities()> robotRelativeSpeeds)`
+* **`DriveToPose`**: Drives to a field-relative pose using the configured translation and rotation PID controllers.
+  * Signature: `wpi::cmd::CommandPtr DriveToPose(wpi::math::Pose2d pose)`
+* **`SetRobotRelativeChassisSpeeds`**: Sets speeds directly (call from periodic, not a command).
+  * Signature: `void SetRobotRelativeChassisSpeeds(wpi::math::ChassisVelocities robotRelativeSpeeds)`
+* **`SetFieldRelativeChassisSpeeds`**: Sets field-relative speeds, rotated by `GetRotation()`, the odometry rotation.
+  * Signature: `void SetFieldRelativeChassisSpeeds(wpi::math::ChassisVelocities fieldRelativeSpeeds)`
+* **`SetSwerveModuleStates`**: Commands module states directly.
+  * Signature: `void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states)`
+* **`SetSwerveModuleStates`**: Same, optionally forcing the states: forced, they are sent exactly as given, without optimization, the velocity deadband or cosine compensation, so even a slow speed such as 0.1 m/s is driven. Drive live tuning forces its setpoint.
+  * Signature: `void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states, bool force)`
+* **`LockPose`**: Commands every module to zero speed with its wheel pointed along its location vector (the X pattern) and clears the desired chassis speeds. Call it every loop (for example from a `Run` command) to hold the lock.
+  * Signature: `void LockPose()`
+* **`SetAzimuthAngles`**: Turns every module to `angle` with zero drive speed, skipping the velocity deadband that would hold the wheels where they are, and clears the desired chassis speeds. Used by the azimuth live tuning.
+  * Signature: `void SetAzimuthAngles(wpi::math::Rotation2d angle)`
+* **`GetStateFromRobotRelativeChassisSpeeds`**: Converts robot-relative speeds into module states, applying `SwerveDriveConfig::OptimizeRobotRelativeChassisSpeeds(...)` and the configured center of rotation.
+  * Signature: `wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> GetStateFromRobotRelativeChassisSpeeds(wpi::math::ChassisVelocities robotRelativeSpeeds)`
 
 ***
 
@@ -54,49 +61,77 @@ explicit SwerveDrive(SwerveDriveConfig* config)
 
 ## State queries
 
-| Method                                   | Signature                                                                                                                                   | Description                                                                                                                                   |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GetRobotRelativeSpeed`                  | `wpi::math::ChassisVelocities GetRobotRelativeSpeed()`                                                                                      | Current robot-relative chassis speeds.                                                                                                        |
-| `GetFieldRelativeSpeed`                  | `wpi::math::ChassisVelocities GetFieldRelativeSpeed()`                                                                                      | Current field-relative chassis speeds.                                                                                                        |
-| `GetModulePositions`                     | `wpi::util::array<wpi::math::SwerveModulePosition, NumModules> GetModulePositions()`                                                        | Integrated positions of all modules.                                                                                                          |
-| `GetModuleStates`                        | `wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> GetModuleStates()`                                                           | Current state of all modules.                                                                                                                 |
-| `GetRotation`                            | `wpi::math::Rotation2d GetRotation()`                                                                                                       | The robot's rotation from odometry, the heading of `GetPose()`, which vision corrects. Used to turn field-relative speeds into module states. |
-| `GetGyroAngle`                           | `wpi::units::degree_t GetGyroAngle()`                                                                                                       | Current gyro heading (the simulated heading in simulation).                                                                                   |
-| `GetDistanceFromPose`                    | `wpi::units::meter_t GetDistanceFromPose(wpi::math::Pose2d pose)`                                                                           | Translational distance from current pose to `pose`.                                                                                           |
-| `GetAngleDifferenceFromPose`             | `wpi::units::degree_t GetAngleDifferenceFromPose(wpi::math::Pose2d pose)`                                                                   | Heading difference to face `pose`.                                                                                                            |
-| `GetModule`                              | `std::optional<SwerveModule*> GetModule(const std::string& name)`                                                                           | Returns a specific module by name, or empty if not found.                                                                                     |
-| `GetDesiredChassisSpeeds`                | `wpi::math::ChassisVelocities GetDesiredChassisSpeeds()`                                                                                    | Last-commanded robot-relative setpoint (not a measurement).                                                                                   |
-| `GetDesiredModuleStates`                 | `wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> GetDesiredModuleStates()`                                                    | Last-commanded module states (not a measurement).                                                                                             |
-| `GetRobotRelativeChassisSpeedsFromState` | `wpi::math::ChassisVelocities GetRobotRelativeChassisSpeedsFromState(const wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules>&)` | Converts an arbitrary set of module states back into robot-relative chassis speeds.                                                           |
-| `GetSimPose`                             | `wpi::math::Pose2d GetSimPose()`                                                                                                            | Returns the simulated ground-truth pose. See below.                                                                                           |
-| `GetField2d`                             | `wpi::Field2d& GetField2d()`                                                                                                                | Returns the `Field2d` the drive already publishes at `Mechanisms/<name>/field`. Use it instead of creating your own `Field2d`.                |
+* **`GetRobotRelativeSpeed`**: Current robot-relative chassis speeds.
+  * Signature: `wpi::math::ChassisVelocities GetRobotRelativeSpeed()`
+* **`GetFieldRelativeSpeed`**: Current field-relative chassis speeds.
+  * Signature: `wpi::math::ChassisVelocities GetFieldRelativeSpeed()`
+* **`GetModulePositions`**: Integrated positions of all modules.
+  * Signature: `wpi::util::array<wpi::math::SwerveModulePosition, NumModules> GetModulePositions()`
+* **`GetModuleStates`**: Current state of all modules.
+  * Signature: `wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> GetModuleStates()`
+* **`GetRotation`**: The robot's rotation from odometry, the heading of `GetPose()`, which vision corrects. Used to turn field-relative speeds into module states.
+  * Signature: `wpi::math::Rotation2d GetRotation()`
+* **`GetGyroAngle`**: Current gyro heading (the simulated heading in simulation).
+  * Signature: `wpi::units::degree_t GetGyroAngle()`
+* **`GetDistanceFromPose`**: Translational distance from current pose to `pose`.
+  * Signature: `wpi::units::meter_t GetDistanceFromPose(wpi::math::Pose2d pose)`
+* **`GetAngleDifferenceFromPose`**: Heading difference to face `pose`.
+  * Signature: `wpi::units::degree_t GetAngleDifferenceFromPose(wpi::math::Pose2d pose)`
+* **`GetModule`**: Returns a specific module by name, or empty if not found.
+  * Signature: `std::optional<SwerveModule*> GetModule(const std::string& name)`
+* **`GetDesiredChassisSpeeds`**: Last-commanded robot-relative setpoint (not a measurement).
+  * Signature: `wpi::math::ChassisVelocities GetDesiredChassisSpeeds()`
+* **`GetDesiredModuleStates`**: Last-commanded module states (not a measurement).
+  * Signature: `wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> GetDesiredModuleStates()`
+* **`GetRobotRelativeChassisSpeedsFromState`**: Converts an arbitrary set of module states back into robot-relative chassis speeds.
+  * Signature: `wpi::math::ChassisVelocities GetRobotRelativeChassisSpeedsFromState(const wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules>&)`
+* **`GetSimPose`**: Returns the simulated ground-truth pose. See below.
+  * Signature: `wpi::math::Pose2d GetSimPose()`
+* **`GetField2d`**: Returns the `Field2d` the drive already publishes at `Mechanisms/<name>/field`. Use it instead of creating your own `Field2d`.
+  * Signature: `wpi::Field2d& GetField2d()`
 
 {% hint style="warning" %}
 `GetDesiredChassisSpeeds()` returns a **setpoint**, not the robot's actual measured motion: it is whatever was last passed to `SetRobotRelativeChassisSpeeds(...)` (directly, or via `SetFieldRelativeChassisSpeeds(...)`/`Drive(...)`), cached and republished every `UpdateTelemetry()` call. If nothing has commanded the drive yet, it returns a zeroed `wpi::math::ChassisVelocities`. For the drive's actual measured speed, use `GetRobotRelativeSpeed()` / `GetFieldRelativeSpeed()` instead.
 {% endhint %}
 
 {% hint style="info" %}
-There is no direct accessor for the underlying `wpi::math::SwerveDrivePoseEstimator`. `SwerveDrive` owns it exclusively to avoid callers accidentally calling `Update(...)`/`ResetPosition(...)`/`ResetPose(...)` on it directly (which would corrupt the pose estimate by feeding it duplicate or out-of-order samples, or desyncing it from the drive's gyro offset). Use `GetPose()`, `ResetOdometry(wpi::math::Pose2d)`, and `AddVisionMeasurement(...)` instead; they cover the estimator interactions `SwerveDrive` supports.
+There's no way to get the underlying `wpi::math::SwerveDrivePoseEstimator` directly. `SwerveDrive` keeps it to itself, so callers can't accidentally call `Update(...)`, `ResetPosition(...)` or `ResetPose(...)` on it. Those would corrupt the pose estimate, by feeding it duplicate or out-of-order samples, or by losing the drive's gyro offset.
+
+Use `GetPose()`, `ResetOdometry(wpi::math::Pose2d)` and `AddVisionMeasurement(...)` instead. They cover everything `SwerveDrive` supports.
 {% endhint %}
 
 {% hint style="info" %}
-`GetSimPose()` returns a separate, ground-truth `wpi::math::Pose2d`, where the simulated robot is; it is **not** the same as `GetPose()` (the noisy, gyro/odometry-fused estimate). It's updated in simulation by `SimIterate()`, by integrating a `wpi::math::Twist2d` built from the modules' measured states (their simulated wheel speeds and angles, so a module still turning or speeding up moves the robot as it really would), and is also snapped to the given pose by `ResetOdometry(wpi::math::Pose2d)` so it stays in sync with the fused estimate. On real hardware it stays at the configured starting pose. This makes it a convenient "known truth" pose to feed into a simulated vision system (e.g. to generate synthetic AprilTag detections) so you can test vision code end-to-end without a physical camera.
+`GetSimPose()` returns a separate, ground-truth `wpi::math::Pose2d`: where the simulated robot really is. It's **not** the same as `GetPose()`, the noisy estimate fused from the gyro and odometry.
+
+* In simulation, `SimIterate()` updates it from a `wpi::math::Twist2d` built from the modules' measured states (their simulated wheel speeds and angles). So a module still turning or speeding up moves the robot as it really would.
+* `ResetOdometry(wpi::math::Pose2d)` also snaps it to the given pose, so it stays in sync with the estimate.
+* On real hardware, it stays at the configured starting pose.
+
+That makes it a handy "known truth" pose for a simulated vision system (for example, to make fake AprilTag detections), so you can test vision code without a camera.
 {% endhint %}
 
 ***
 
 ## Auto-align (drive to pose) & PID control
 
-| Method                | Signature                                                                        | Description                                                                                                                                                                                                                                               |
-| --------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DriveToPoseSetpoint` | `wpi::math::ChassisVelocities DriveToPoseSetpoint(wpi::math::Pose2d targetPose)` | Computes one loop's robot-relative `ChassisVelocities` toward `targetPose` using the configured PID controllers. Lower-level building block behind `DriveToPose(...)`; call `ResetTranslationPID()`/`ResetRotationPID()` yourself before looping on this. |
-| `SetTranslationPID`   | `void SetTranslationPID(wpi::math::PIDController controller)`                    | Replaces the translation controller used by `DriveToPose(...)`. Only resets the controller (clearing its integrator) if P, I, or D actually changed, so live-tuning doesn't wipe accumulated state every loop.                                            |
-| `SetRotationPID`      | `void SetRotationPID(wpi::math::PIDController controller)`                       | Replaces the rotation controller used by `DriveToPose(...)`, with the same change-detection guard as `SetTranslationPID`.                                                                                                                                 |
-| `ResetRotationPID`    | `void ResetRotationPID()`                                                        | Resets the rotation PID controller state.                                                                                                                                                                                                                 |
-| `ResetTranslationPID` | `void ResetTranslationPID()`                                                     | Resets the translation PID controller state.                                                                                                                                                                                                              |
+* **`DriveToPoseSetpoint`**: Computes one loop's robot-relative `ChassisVelocities` toward `targetPose` using the configured PID controllers. Lower-level building block behind `DriveToPose(...)`; call `ResetTranslationPID()`/`ResetRotationPID()` yourself before looping on this.
+  * Signature: `wpi::math::ChassisVelocities DriveToPoseSetpoint(wpi::math::Pose2d targetPose)`
+* **`SetTranslationPID`**: Replaces the translation controller used by `DriveToPose(...)`. Only resets the controller (clearing its integrator) if P, I, or D actually changed, so live-tuning doesn't wipe accumulated state every loop.
+  * Signature: `void SetTranslationPID(wpi::math::PIDController controller)`
+* **`SetRotationPID`**: Replaces the rotation controller used by `DriveToPose(...)`, with the same change-detection guard as `SetTranslationPID`.
+  * Signature: `void SetRotationPID(wpi::math::PIDController controller)`
+* **`ResetRotationPID`**: Resets the rotation PID controller state.
+  * Signature: `void ResetRotationPID()`
+* **`ResetTranslationPID`**: Resets the translation PID controller state.
+  * Signature: `void ResetTranslationPID()`
 
 {% hint style="info" %}
-When both a translation and a rotation controller are configured, `SwerveDrive` also publishes a live-tuning command through WPILib tunables at `Mechanisms/<name>/tuning` (see [Telemetry & DataLog](swerve-drive.md#telemetry-and-datalog) below). Running it resets both PID controllers, then every loop checks a tunable `AutoAlignEnabled` boolean and, while `true`, calls `DriveToPoseSetpoint(...)` against a tunable target pose (`autoalign/setpoint/x`/`autoalign/setpoint/y`/`autoalign/setpoint/rot`, published under `Tuning/<name>/` in NetworkTables), useful for tuning `WithTranslationController`/`WithRotationController` gains (or driving to an arbitrary pose) without redeploying code. The same command also drives the shared module drive/azimuth PID tuning fields (`modules/drive/*`, `modules/azimuth/*`); see [Telemetry & DataLog](swerve-drive.md#telemetry-and-datalog) below.
+When both a translation and a rotation controller are set, `SwerveDrive` also publishes a live tuning command through WPILib tunables, at `Mechanisms/<name>/tuning` (see [Telemetry & DataLog](swerve-drive.md#telemetry-and-datalog) below).
+
+* Running it resets both PID controllers.
+* Then, every loop, while a tunable `AutoAlignEnabled` boolean is `true`, it calls `DriveToPoseSetpoint(...)` toward a tunable target pose: `autoalign/setpoint/x`, `autoalign/setpoint/y` and `autoalign/setpoint/rot`, under `Tuning/<name>/` in NetworkTables.
+* Use it to tune the `WithTranslationController` and `WithRotationController` gains (or drive to any pose) without redeploying.
+* The same command also runs the shared module drive and azimuth tuning fields (`modules/drive/*`, `modules/azimuth/*`). See [Telemetry & DataLog](swerve-drive.md#telemetry-and-datalog) below.
 
 `ApplyTuningValues()` applies the tuning values once, as the command does every loop, for running them from your own loop.
 {% endhint %}
@@ -119,12 +154,28 @@ The drive is thread safe: every method that reads or changes its state holds the
 
 ## Telemetry & DataLog
 
-`UpdateTelemetry()` publishes the pose, the robot's rotation from odometry (`rotation`, a `Rotation2d`), the gyro's rotation (`gyro`, a `Rotation2d`), chassis speeds and module states to NetworkTables under `Mechanisms/<name>` (tunable fields go under `Tuning/<name>`) at the verbosity configured via `SwerveDriveConfig::WithTelemetry(const std::string& name, TelemetryVerbosity)`. It also calls `SwerveModule::UpdateTelemetry()` for each module in the drive.
+`UpdateTelemetry()` publishes the pose, the robot's rotation from odometry (`rotation`, a `Rotation2d`), the gyro's rotation (`gyro`, a `Rotation2d`), chassis speeds and module states to NetworkTables under `Mechanisms/<name>`. Tunable fields go under `Tuning/<name>`. It uses the verbosity set with `SwerveDriveConfig::WithTelemetry(const std::string& name, TelemetryVerbosity)`, and also calls `SwerveModule::UpdateTelemetry()` for each module.
 
-For full control over exactly which fields are published (including the auto-align PID gains `TranslationP/I/D`, `RotationP/I/D`, the tunable target pose fields `AutoAlignPoseX`/`AutoAlignPoseY`/`AutoAlignPoseRotation` (`autoalign/setpoint/x`, `autoalign/setpoint/y`, `autoalign/setpoint/rot`), the `AutoAlignEnabled` boolean, and the shared module tuning fields `ModulesDriveP/I/D`/`ModulesDriveKs/Kv/Ka`/`ModulesDriveVelocity`/`ModulesDriveTuningEnabled`/`ModulesDriveInPlace`/`ModulesDriveVoltage`/`ModulesDriveVoltageEnabled` (`modules/drive/feedback/p,i,d`, `modules/drive/feedforward/s,v,a`, `modules/drive/velocity`, `modules/drive/enabled`, `modules/drive/inplace`, `modules/drive/voltage/setpoint`, `modules/drive/voltage/enabled`) and `ModulesAzimuthP/I/D`/`ModulesAzimuthKs/Kv/Ka`/`ModulesAzimuthAngle`/`ModulesAzimuthTuningEnabled`/`ModulesAzimuthVoltage`/`ModulesAzimuthVoltageEnabled` (`modules/azimuth/feedback/p,i,d`, `modules/azimuth/feedforward/s,v,a`, `modules/azimuth/angle`, `modules/azimuth/enabled`, `modules/azimuth/voltage/setpoint`, `modules/azimuth/voltage/enabled`), all used by the live-tuning dashboard command at `Mechanisms/<name>/tuning`), pass a `telemetry::SwerveDriveTelemetryConfig` to `SwerveDriveConfig::WithTelemetry(name, SwerveDriveTelemetryConfig)`. The module tuning fields apply to every module on the drive at once, not to a single module, and the feedback/feedforward gains are pre-seeded from the first module's configured PID controller and `wpi::math::SimpleMotorFeedforward`, not `0`. To additionally record fields to a WPILib DataLog (for offline review in AdvantageScope), call `.WithDataLogName(const std::string&)` on that `SwerveDriveTelemetryConfig`; see [SwerveDriveConfig](swerve-drive-config.md#datalog-telemetry).
+For full control over which fields are published, pass a `telemetry::SwerveDriveTelemetryConfig` to `SwerveDriveConfig::WithTelemetry(name, SwerveDriveTelemetryConfig)`. That covers the fields the live tuning command at `Mechanisms/<name>/tuning` uses:
+
+* the auto-align PID gains `TranslationP/I/D` and `RotationP/I/D`
+* the tunable target pose `AutoAlignPoseX`/`AutoAlignPoseY`/`AutoAlignPoseRotation` (`autoalign/setpoint/x`, `/y`, `/rot`), and the `AutoAlignEnabled` boolean
+* the shared drive tuning fields `ModulesDriveP/I/D`, `ModulesDriveKs/Kv/Ka`, `ModulesDriveVelocity`, `ModulesDriveTuningEnabled`, `ModulesDriveInPlace`, `ModulesDriveVoltage` and `ModulesDriveVoltageEnabled` (`modules/drive/feedback/p,i,d`, `modules/drive/feedforward/s,v,a`, `modules/drive/velocity`, `modules/drive/enabled`, `modules/drive/inplace`, `modules/drive/voltage/setpoint`, `modules/drive/voltage/enabled`)
+* the shared azimuth tuning fields `ModulesAzimuthP/I/D`, `ModulesAzimuthKs/Kv/Ka`, `ModulesAzimuthAngle`, `ModulesAzimuthTuningEnabled`, `ModulesAzimuthVoltage` and `ModulesAzimuthVoltageEnabled` (`modules/azimuth/feedback/p,i,d`, `modules/azimuth/feedforward/s,v,a`, `modules/azimuth/angle`, `modules/azimuth/enabled`, `modules/azimuth/voltage/setpoint`, `modules/azimuth/voltage/enabled`)
+
+The module tuning fields apply to every module on the drive at once, not to one module. Their gains start from the first module's PID controller and `wpi::math::SimpleMotorFeedforward`, not `0`. To also record fields to a WPILib DataLog (to review later in AdvantageScope), call `.WithDataLogName(const std::string&)` on that `SwerveDriveTelemetryConfig`. See [SwerveDriveConfig](swerve-drive-config.md#datalog-telemetry).
 
 {% hint style="warning" %}
-`AutoAlignEnabled`, `ModulesDriveTuningEnabled`, and `ModulesAzimuthTuningEnabled` are mutually exclusive. ApplyTuningValues(...) reads which tuning modes are on, and a mode that is on turns the ones it outranks back off (priority: auto-align, then drive tuning, then azimuth tuning), forcing their NetworkTables value back to `false`. Auto-align drives to its target pose every loop. When the modes change, the new modes' setpoints are sent: drive tuning commands every module through `SwerveDrive::SetSwerveModuleStates(states, true)`, forced so the velocity deadband doesn't hold a slow setpoint such as 0.1 m/s at zero, at `0°` or, with `ModulesDriveInPlace`, tangent to its position around the robot center (its location angle plus `90°`) so a positive `ModulesDriveVelocity` spins the robot counter-clockwise; azimuth tuning turns every module to the tuned angle with `0` drive velocity; and with no mode on, every wheel is held where it is. After that, only values that changed are applied. `ModulesDriveVoltageEnabled` and `ModulesAzimuthVoltageEnabled`, while their tuning mode is on, drive the drive or azimuth motors at `ModulesDriveVoltage` or `ModulesAzimuthVoltage` volts instead, without their closed loops, as for characterizing them: the drive wheels point as for drive tuning and are not optimized, and the drive motors are held at the coupling velocity while the azimuth turns. A closed loop that runs on the SystemCore is stopped while its voltage is on and started again when it turns off. When the tuning command ends, `SwerveDriveTelemetry::StopTuning(drive)` turns every mode off and applies it once more, so a voltage stops and the wheels are held.
+`AutoAlignEnabled`, `ModulesDriveTuningEnabled` and `ModulesAzimuthTuningEnabled` can't be on together. `ApplyTuningValues(...)` reads which modes are on, and a mode that's on turns off the ones it outranks (auto-align, then drive tuning, then azimuth tuning), setting their NetworkTables value back to `false`.
+
+* **Auto-align** drives to its target pose every loop.
+* **When the modes change**, the new modes' setpoints are sent:
+  * **Drive tuning** commands every module through `SwerveDrive::SetSwerveModuleStates(states, true)`. It's forced, so the velocity deadband doesn't hold a slow setpoint such as 0.1 m/s at zero. The modules point at `0°`, or with `ModulesDriveInPlace`, tangent to their position around the robot's center (their location angle plus `90°`), so a positive `ModulesDriveVelocity` spins the robot counterclockwise.
+  * **Azimuth tuning** turns every module to the tuned angle, with `0` drive velocity.
+  * **No mode on:** every wheel is held where it is.
+* After that, only values that changed are applied.
+* **Voltage:** `ModulesDriveVoltageEnabled` and `ModulesAzimuthVoltageEnabled`, while their tuning mode is on, drive the drive or azimuth motors at `ModulesDriveVoltage` or `ModulesAzimuthVoltage` volts instead, without their closed loops, as for characterizing them. The drive wheels point as for drive tuning and aren't optimized. The drive motors are held at the coupling velocity while the azimuth turns. A closed loop that runs on the SystemCore is stopped while its voltage is on, and started again when it turns off.
+* **When the tuning command ends**, `SwerveDriveTelemetry::StopTuning(drive)` turns every mode off and applies it once more. So a voltage stops, and the wheels are held.
 {% endhint %}
 
 ***

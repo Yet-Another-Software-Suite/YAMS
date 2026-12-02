@@ -75,19 +75,28 @@ C++ keeps the `IsNear(...)` name for this trigger factory. The Java API renamed 
 
 ## Other public methods
 
-| Method                 | Signature                                                     | Description                                                                                                                                                                           |
-| ---------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SetVelocity`          | `void SetVelocity(wpi::units::degrees_per_second_t velocity)` | Direct setpoint without command wrapper                                                                                                                                               |
-| `SetSurfaceSpeed`      | `void SetSurfaceSpeed(wpi::units::meters_per_second_t speed)` | Surface speed setpoint; requires `WithRollerDiameter()` in config                                                                                                                     |
-| `GetPose3d`            | `wpi::math::Pose3d GetPose3d() const`                         | The flywheel's axle, turned by the wheel's position, relative to the robot, from its [`MechanismPositionConfig`](../config/mechanism-position-config.md)                              |
-| `GetConfig`            | `const config::FlyWheelConfig& GetConfig() const`             | Returns the configuration this flywheel was constructed with                                                                                                                          |
-| `GetMotor`             | `motorcontrollers::SmartMotorController* GetMotor()`          | Returns the underlying motor controller pointer                                                                                                                                       |
-| `SimIterate`           | `void SimIterate() override`                                  | Advances flywheel physics simulation one loop iteration                                                                                                                               |
-| `UpdateTelemetry`      | `void UpdateTelemetry() override`                             | Publishes current state to NetworkTables                                                                                                                                              |
-| `VisualizationUpdate`  | `void VisualizationUpdate() override`                         | Syncs Mechanism2d with the current state, and publishes the Mechanism2d window again (protected `SmartMechanism::PublishMechanismWindow()`) so it moves in the Sim GUI and dashboards |
-| `GetMechanismLigament` | `wpi::MechanismLigament2d* GetMechanismLigament()`            | The Mechanism2d visualization ligament                                                                                                                                                |
-| `GetMechanismRoot`     | `wpi::MechanismRoot2d* GetMechanismRoot()`                    | The Mechanism2d visualization root                                                                                                                                                    |
-| `GetName`              | `std::string GetName() const override`                        | Returns the mechanism name                                                                                                                                                            |
+* **`SetVelocity`**: Direct setpoint without command wrapper.
+  * Signature: `void SetVelocity(wpi::units::degrees_per_second_t velocity)`
+* **`SetSurfaceSpeed`**: Surface speed setpoint; requires `WithRollerDiameter()` in config.
+  * Signature: `void SetSurfaceSpeed(wpi::units::meters_per_second_t speed)`
+* **`GetPose3d`**: The flywheel's axle, turned by the wheel's position, relative to the robot, from its [`MechanismPositionConfig`](../config/mechanism-position-config.md)
+  * Signature: `wpi::math::Pose3d GetPose3d() const`
+* **`GetConfig`**: Returns the configuration this flywheel was constructed with.
+  * Signature: `const config::FlyWheelConfig& GetConfig() const`
+* **`GetMotor`**: Returns the underlying motor controller pointer.
+  * Signature: `motorcontrollers::SmartMotorController* GetMotor()`
+* **`SimIterate`**: Advances flywheel physics simulation one loop iteration.
+  * Signature: `void SimIterate() override`
+* **`UpdateTelemetry`**: Publishes current state to NetworkTables.
+  * Signature: `void UpdateTelemetry() override`
+* **`VisualizationUpdate`**: Syncs Mechanism2d with the current state, and publishes the Mechanism2d window again (protected `SmartMechanism::PublishMechanismWindow()`) so it moves in the Sim GUI and dashboards.
+  * Signature: `void VisualizationUpdate() override`
+* **`GetMechanismLigament`**: The Mechanism2d visualization ligament.
+  * Signature: `wpi::MechanismLigament2d* GetMechanismLigament()`
+* **`GetMechanismRoot`**: The Mechanism2d visualization root.
+  * Signature: `wpi::MechanismRoot2d* GetMechanismRoot()`
+* **`GetName`**: Returns the mechanism name.
+  * Signature: `std::string GetName() const override`
 
 `SimIterate()` and `UpdateTelemetry()` hold the flywheel's mutex, so `SimIterate()` can run from its own thread, such as a `Notifier` stepping the simulation every millisecond, while the robot loop runs `UpdateTelemetry()`. The motor controllers are not thread safe: setpoints and getters go straight to them, without the mutex.
 

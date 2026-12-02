@@ -52,7 +52,9 @@ A slide with no gravity needs no `kG`, so it will want [different simulation gai
 
 ## `withStages`
 
-How far each moving stage travels relative to the stage below it, from the stage nearest the fixed stage to the carriage, which is the last. Give one height for each stage that moves: the number of heights is the number of stages. [`Elevator.getCascadePose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation) and [`getContinuousPose3d(carriageFirst)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation) use them to give each stage's pose, to show the stages on an AdvantageScope robot model: see [How do I show an elevator's stages on a 3D robot model?](../../how-to-simulation-and-logging/how-do-i-show-my-mechanisms-on-a-3d-robot-model/how-do-i-show-an-elevators-stages-on-a-3d-robot-model.md).
+How far each moving stage travels relative to the stage below it, from the stage nearest the fixed stage to the carriage (the last one). Give one height for each stage that moves: the number of heights is the number of stages.
+
+[`Elevator.getCascadePose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation) and [`getContinuousPose3d(carriageFirst)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation) use them to give each stage's pose, to show the stages on an AdvantageScope robot model. See [How do I show an elevator's stages on a 3D robot model?](../../how-to-simulation-and-logging/how-do-i-show-my-mechanisms-on-a-3d-robot-model/how-do-i-show-an-elevators-stages-on-a-3d-robot-model.md).
 
 ```java
 new ElevatorConfig()

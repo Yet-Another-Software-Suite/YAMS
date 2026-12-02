@@ -10,7 +10,10 @@ A shooter is a [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-ref
 
 <figure><img src="../../.gitbook/assets/mech-flywheel-how.png" alt="A graph of flywheel speed against time. It spins up to the speed you asked for, sits inside a tolerance band where it is ready to shoot, drops when a game piece goes through, and recovers back into the band."><figcaption><p>A flywheel holds a speed.</p></figcaption></figure>
 
-Where an arm or an elevator goes to a position, a flywheel goes to a speed. Most of the voltage comes from the `kV` term of [`SimpleMotorFeedforward`](../../reference/editor/config/feedforward.md#withfeedforward), which is the voltage that speed needs, and a small `kP` corrects what is left and brings the wheel back after a game piece slows it.
+An arm or an elevator goes to a position. A flywheel goes to a speed.
+
+* Most of the voltage comes from the `kV` term of [`SimpleMotorFeedforward`](../../reference/editor/config/feedforward.md#withfeedforward): the voltage that speed needs.
+* A small `kP` corrects what's left, and brings the wheel back after a game piece slows it.
 
 A roller that only ever needs a voltage is still a [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel): put its motor in [`ControlMode.OPEN_LOOP`](../../reference/editor/config/motor-basics.md#withcontrolmode) and drive it with [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle) or [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#setvoltage-voltage-volts), as in [Intakes, rollers and feeders](intakes-rollers-feeders.md).
 
@@ -170,7 +173,10 @@ shooter.setDefaultCommand(shooter.stop());
 {% endtab %}
 {% endtabs %}
 
-Make [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle) the default command, not [`run(RPM.of(0))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity). A speed of zero is a closed loop target, so the motor would brake the wheel to a stop against its momentum, drawing current to do it. [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle) turns the closed loop off and lets the wheel coast down, with `MotorMode.COAST`.
+Make [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle) the default command, not [`run(RPM.of(0))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity).
+
+* A speed of zero is a closed loop target. So the motor would brake the wheel to a stop against its momentum, drawing current to do it.
+* `set(0)` turns the closed loop off and lets the wheel coast down, with `MotorMode.COAST`.
 
 ## Shooting
 

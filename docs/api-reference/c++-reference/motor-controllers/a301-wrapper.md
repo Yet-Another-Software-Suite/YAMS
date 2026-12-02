@@ -36,9 +36,15 @@ WPILib has no `DCMotor` of the A301, so YAMS has one in `#include <yams/motorcon
 static constexpr wpi::math::DCMotor yams::motorcontrollers::YMotors::A301(int numMotors = 1);
 ```
 
-It is the motor inside the A301, before its gearbox, at 12 V: a 13,500 RPM free speed and a 0.078 Nm stall torque (twice the 5.27 Nm at peak power of FIRST's 135:1 gearbox, divided by 135), from [FIRST's announcement](https://www.firstinspires.org/community-blog/introducing-the-first-a301). FIRST does not publish its currents, so it uses the NEO 550's for now: 100 A stalled and 1.4 A free. `YMotors` will be removed once WPILib has a model of the A301.
+It's the motor inside the A301, before its gearbox, at 12 V, from [FIRST's announcement](https://www.firstinspires.org/community-blog/introducing-the-first-a301):
 
-The A301's peak power is about 28 W, much less than a NEO, so an arm needs a large reduction, such as the 64:1 gearbox and a 3:1 chain (192:1) for an 18 in, 2 lb arm.
+* a 13,500 RPM free speed
+* a 0.078 Nm stall torque (twice the 5.27 Nm at peak power of FIRST's 135:1 gearbox, divided by 135)
+* the NEO 550's currents for now (100 A stalled, 1.4 A free), since FIRST doesn't publish its currents
+
+`YMotors` will be removed once WPILib has a model of the A301.
+
+The A301's peak power is about 28 W, much less than a NEO. So an arm needs a large reduction: for example, the 64:1 gearbox and a 3:1 chain (192:1) for an 18 in, 2 lb arm.
 
 ***
 
@@ -58,13 +64,11 @@ The gearing given to `WithMotorGearing` is from the A301's rotor to the mechanis
 
 ### Encoder reads
 
-| Method                                                                            | A301 behavior                                                                                                                                                        |
-| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GetMechanismPosition()`                                                          | The absolute encoder when `WithUseExternalFeedbackEncoder(true)` is set, otherwise the relative encoder.                                                             |
-| `GetMechanismVelocity()`                                                          | The relative encoder's velocity at the mechanism. The A301 does not report its absolute encoder's velocity.                                                          |
-| `GetRelativeMechanismPosition()` / `GetRelativeMechanismVelocity()`               | Always the A301's relative encoder, with the motor gearing applied.                                                                                                  |
-| `GetExternalEncoderMechanismPosition()` / `GetExternalEncoderMechanismVelocity()` | The absolute encoder's position with the external encoder gearing applied, and the relative encoder's velocity at the mechanism. Empty without the absolute encoder. |
-| `GetSupplyCurrent()`                                                              | The sim supplier's value in simulation, empty on the robot. The A301 does not report it.                                                                             |
+* **`GetMechanismPosition()`**: The absolute encoder when `WithUseExternalFeedbackEncoder(true)` is set, otherwise the relative encoder.
+* **`GetMechanismVelocity()`**: The relative encoder's velocity at the mechanism. The A301 does not report its absolute encoder's velocity.
+* **`GetRelativeMechanismPosition()` / `GetRelativeMechanismVelocity()`**: Always the A301's relative encoder, with the motor gearing applied.
+* **`GetExternalEncoderMechanismPosition()` / `GetExternalEncoderMechanismVelocity()`**: The absolute encoder's position with the external encoder gearing applied, and the relative encoder's velocity at the mechanism. Empty without the absolute encoder.
+* **`GetSupplyCurrent()`**: The sim supplier's value in simulation, empty on the robot. The A301 does not report it.
 
 ### Restrictions
 
@@ -123,7 +127,11 @@ m_leftMotor.emplace(&m_leftA301, &m_leftConfig);
 
 ## Simulation
 
-REVLib does not simulate the A301, so the wrapper creates a DC motor simulation of the A301's motor from `YMotors::A301(n)`, this A301 and its followers, the configured MOI and the motor gearing, and reports its current draw to [`BatterySim`](../sensor/battery-sim.md) every loop. A mechanism's own sim, such as an `Arm`'s, replaces it as usual. In simulation the absolute encoder follows the simulated mechanism. Set a realistic moment of inertia with `SmartMotorControllerConfig::WithMOI(...)` for realistic current draw.
+REVLib doesn't simulate the A301. So the wrapper builds a DC motor simulation of the A301's motor, from `YMotors::A301(n)` (this A301 and its followers), the configured MOI and the motor gearing. It reports its current draw to [`BatterySim`](../sensor/battery-sim.md) every loop.
+
+* A mechanism's own sim, such as an `Arm`'s, replaces it as usual.
+* In simulation, the absolute encoder follows the simulated mechanism.
+* Set a realistic moment of inertia with `SmartMotorControllerConfig::WithMOI(...)` for realistic current draw.
 
 ***
 

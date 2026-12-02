@@ -23,13 +23,21 @@ All methods return `PivotConfig&` for chaining.
 
 > **Required for simulation:** `WithMinAngle()` and `WithMaxAngle()` must be set, or the `Pivot` constructor throws a `PivotConfigurationException` in simulation. A pivot does not use arm length in its physics model. The `SmartMotorControllerConfig` must also set a starting position (`WithStartingPosition`) and an MOI (`WithMOI`); in 2027 both live on `SmartMotorControllerConfig`.
 
-| Method                                                               | Required                    | Description                                                                                                                                                   |
-| -------------------------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WithTelemetryName(const std::string& name)`                         | Optional                    | Name used for SmartDashboard and log entries                                                                                                                  |
-| `WithMinAngle(wpi::units::degree_t angle)`                           | **Required for simulation** | Minimum allowable mechanism angle; also applied as the motor controller lower limit                                                                           |
-| `WithMaxAngle(wpi::units::degree_t angle)`                           | **Required for simulation** | Maximum allowable mechanism angle; also applied as the motor controller upper limit                                                                           |
-| `WithSimColor(const wpi::util::Color8Bit& color)`                    | Optional                    | Color of the simulated pivot ligament. Defaults to green if not set.                                                                                          |
-| `WithMechanismPositionConfig(const MechanismPositionConfig& config)` | Optional                    | Where the mechanism is on the robot, for `GetPose3d()`, and the plane it moves in, XY unless set. See [MechanismPositionConfig](mechanism-position-config.md) |
+* **`WithTelemetryName(const std::string& name)`**
+  * Required: Optional.
+  * Description: Name used for SmartDashboard and log entries.
+* **`WithMinAngle(wpi::units::degree_t angle)`**
+  * Required: **Required for simulation**
+  * Description: Minimum allowable mechanism angle; also applied as the motor controller lower limit.
+* **`WithMaxAngle(wpi::units::degree_t angle)`**
+  * Required: **Required for simulation**
+  * Description: Maximum allowable mechanism angle; also applied as the motor controller upper limit.
+* **`WithSimColor(const wpi::util::Color8Bit& color)`**
+  * Required: Optional.
+  * Description: Color of the simulated pivot ligament. Defaults to green if not set.
+* **`WithMechanismPositionConfig(const MechanismPositionConfig& config)`**
+  * Required: Optional.
+  * Description: Where the mechanism is on the robot, for `GetPose3d()`, and the plane it moves in, XY unless set. See [MechanismPositionConfig](mechanism-position-config.md)
 
 ***
 
@@ -49,9 +57,7 @@ Getters for optional fields return `std::nullopt` if the corresponding setter wa
 
 ## Exceptions
 
-| Exception                                 | Thrown When                                                                                                               |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `exceptions::PivotConfigurationException` | Required fields (on `PivotConfig` or the motor controller config) are missing when a `Pivot` is constructed in simulation |
+* **`exceptions::PivotConfigurationException`**: Required fields (on `PivotConfig` or the motor controller config) are missing when a `Pivot` is constructed in simulation.
 
 ***
 

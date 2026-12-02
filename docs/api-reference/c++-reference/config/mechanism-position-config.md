@@ -27,12 +27,10 @@ A part that slides, such as an elevator's carriage, moves along its angle in the
 
 ## Builder methods
 
-| Method                                                                   | Description                                                                                                                                                |
-| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WithRelativePosition(const wpi::math::Translation3d& robotToMechanism)` | Where the mechanism is mounted, from the robot, or from its parent: an arm's or pivot's axis, an elevator's carriage at zero height, or a flywheel's axle. |
-| `WithRelativePosition(const wpi::math::Transform3d& robotToMechanism)`   | Also sets how the mechanism is turned where it is mounted.                                                                                                 |
-| `WithParent(std::function<wpi::math::Pose3d()> parentPose)`              | Mounts the mechanism on another, such as an arm on an elevator's carriage, so it moves with it. Its relative position is then from the parent's pose.      |
-| `WithMovementPlane(Plane plane)`                                         | The plane the mechanism moves in. Default `Plane::XZ`.                                                                                                     |
+* **`WithRelativePosition(const wpi::math::Translation3d& robotToMechanism)`**: Where the mechanism is mounted, from the robot, or from its parent: an arm's or pivot's axis, an elevator's carriage at zero height, or a flywheel's axle.
+* **`WithRelativePosition(const wpi::math::Transform3d& robotToMechanism)`**: Also sets how the mechanism is turned where it is mounted.
+* **`WithParent(std::function<wpi::math::Pose3d()> parentPose)`**: Mounts the mechanism on another, such as an arm on an elevator's carriage, so it moves with it. Its relative position is then from the parent's pose.
+* **`WithMovementPlane(Plane plane)`**: The plane the mechanism moves in. Default `Plane::XZ`.
 
 ***
 
@@ -45,7 +43,9 @@ wpi::math::Pose3d GetTranslatedPose(wpi::units::meter_t distance, wpi::units::ra
 wpi::math::Rotation3d RotationInPlane(wpi::units::radian_t angle) const;
 ```
 
-`GetMountPose()` is the parent's pose, or the robot's origin, moved and turned by the relative position. `GetRotatedPose(...)` turns it about the axis normal to the movement plane, and `GetTranslatedPose(...)` moves it along an angle in the movement plane without turning it.
+* `GetMountPose()` is the parent's pose (or the robot's origin), moved and turned by the relative position.
+* `GetRotatedPose(...)` turns it around the axis at right angles to the movement plane.
+* `GetTranslatedPose(...)` moves it along an angle in the movement plane, without turning it.
 
 ## Getters
 

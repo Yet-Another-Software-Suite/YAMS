@@ -103,14 +103,17 @@ Exponential profiles in YAMS follow the same idea as CTRE's Motion Magic Expo, o
 
 ### What you set
 
-An exponential profile is defined by a kV and a kA, and those are what you tune, exactly as CTRE's documentation describes. What YAMS adds is a way to get **starting values** for them without measuring anything: you give the **maximum voltage** and one of two descriptions of the mechanism, and YAMS works out a kV and a kA to start from:
+An exponential profile is defined by a kV and a kA, and those are what you tune, exactly as CTRE's documentation describes. YAMS adds a way to get **starting values** for them without measuring anything. You give the **maximum voltage** and one of two descriptions of the mechanism, and YAMS works out a kV and a kA to start from:
 
-| You give                                                                                        | YAMS works out the starting kV and kA from                                                  |
-| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Maximum voltage, the motor, and the mechanism's moment of inertia (or its mass and drum radius) | The motor and the load it has to move                                                       |
-| Maximum voltage, a maximum velocity and a maximum acceleration                                  | `kV = maximum voltage / maximum velocity` and `kA = maximum voltage / maximum acceleration` |
+* **Maximum voltage, the motor, and the mechanism's moment of inertia (or its mass and drum radius)**: The motor and the load it has to move.
+* **Maximum voltage, a maximum velocity and a maximum acceleration**: `kV = maximum voltage / maximum velocity` and `kA = maximum voltage / maximum acceleration`
 
-The second row is the same relationship [CTRE's Motion Magic Expo documentation](https://v6.docs.ctr-electronics.com/en/latest/docs/api-reference/device-specific/talonfx/motion-magic.html#motion-magic-expo) gives: dividing the voltage by kV gives the maximum velocity of the profile, and dividing it by kA gives its maximum acceleration from a standstill. CTRE's page is the best description of exponential profiles there is, and this page is meant to agree with it. If the two ever differ, CTRE's is right.
+The second row is the same relationship [CTRE's Motion Magic Expo documentation](https://v6.docs.ctr-electronics.com/en/latest/docs/api-reference/device-specific/talonfx/motion-magic.html#motion-magic-expo) gives:
+
+* the voltage divided by kV is the profile's top velocity
+* the voltage divided by kA is its top acceleration from a standstill
+
+CTRE's page is the best description of exponential profiles there is, and this page is meant to agree with it. If the two ever differ, CTRE's is right.
 
 From there you adjust kV and kA directly, either [live](tune.md#refine-the-profile-live) or by passing your own with `ExponentialProfile.Constraints.fromCharacteristics(maxVoltage, kV, kA)`.
 
@@ -211,10 +214,8 @@ When exponential profiles run on the SystemCore, there's slightly more latency c
 
 ## More on exponential profiles
 
-| Page | What it covers |
-| --- | --- |
-| [Tune an exponential profile](tune.md) | Setting the maximum voltage, the feedforward and starting values, measuring kV and kA, refining the profile live, and tuning the PID, with what to try if it does not work. |
-| [Example: an elevator](example.md) | A complete Commands v2 elevator subsystem with an exponential profile. |
+* **[Tune an exponential profile](tune.md)**: Setting the maximum voltage, the feedforward and starting values, measuring kV and kA, refining the profile live, and tuning the PID, with what to try if it does not work.
+* **[Example: an elevator](example.md)**: A complete Commands v2 elevator subsystem with an exponential profile.
 
 ## Further reading
 

@@ -7,7 +7,13 @@ icon: sliders
 
 # How do I write my own mechanism command?
 
-The built-in commands, [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control), cover most needs. When they do not, for example when the target needs extra logic every loop, when an AdvantageKit IO class sets it, or when a state machine decides it, set the target yourself with the mechanism's **setpoint functions**. This page shows each case.
+The built-in commands, [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control), cover most needs. When they don't, set the target yourself with the mechanism's **setpoint functions**. For example, when:
+
+* the target needs extra logic every loop
+* an AdvantageKit IO class sets it
+* a state machine decides it
+
+This page shows each case.
 
 [Controlling a mechanism](../reference/controlling-a-mechanism.md#setpoint-functions) lists every setpoint function for each mechanism.
 

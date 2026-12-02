@@ -110,19 +110,17 @@ See [SmartMotorControllerTelemetryConfig](smart-motor-controller-telemetry-confi
 
 ## Control behavior methods
 
-| Method                                                                   | Description                                                                                                                                          |
-| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WithZeroPower(MotorMode mode)`                                          | Coast or Brake                                                                                                                                       |
-| `WithClosedLoopMode()`                                                   | Select closed loop control                                                                                                                           |
-| `WithOpenLoopMode()`                                                     | Select open loop control                                                                                                                             |
-| `WithClosedLoopControlPeriod(wpi::units::second_t period)`               | Period of the SystemCore closed loop thread                                                                                                          |
-| `WithResetPreviousConfig(bool reset)`                                    | Reset the controller's previous configuration first (default true)                                                                                   |
-| `WithOpenLoopRampRate(wpi::units::second_t rampRate)`                    | Output ramp time for open loop                                                                                                                       |
-| `WithClosedLoopRampRate(wpi::units::second_t rampRate)`                  | Output ramp time for closed loop                                                                                                                     |
-| `WithMotorInverted(bool inverted)`                                       | Invert motor direction                                                                                                                               |
-| `WithEncoderInverted(bool inverted)`                                     | Invert encoder direction                                                                                                                             |
-| `WithWrapping(wpi::units::turn_t min, wpi::units::turn_t max)`           | Wrapping range an absolute external encoder reads, one rotation such as `-0.5_tr` to `0.5_tr`; the closed loop does not wrap. Works with soft limits |
-| `WithContinuousWrapping(wpi::units::turn_t min, wpi::units::turn_t max)` | The same wrapping range, and the closed loop takes the shortest path. Cannot be combined with soft limits                                            |
+* **`WithZeroPower(MotorMode mode)`**: Coast or Brake.
+* **`WithClosedLoopMode()`**: Select closed loop control.
+* **`WithOpenLoopMode()`**: Select open loop control.
+* **`WithClosedLoopControlPeriod(wpi::units::second_t period)`**: Period of the SystemCore closed loop thread.
+* **`WithResetPreviousConfig(bool reset)`**: Reset the controller's previous configuration first (default true)
+* **`WithOpenLoopRampRate(wpi::units::second_t rampRate)`**: Output ramp time for open loop.
+* **`WithClosedLoopRampRate(wpi::units::second_t rampRate)`**: Output ramp time for closed loop.
+* **`WithMotorInverted(bool inverted)`**: Invert motor direction.
+* **`WithEncoderInverted(bool inverted)`**: Invert encoder direction.
+* **`WithWrapping(wpi::units::turn_t min, wpi::units::turn_t max)`**: Wrapping range an absolute external encoder reads, one rotation such as `-0.5_tr` to `0.5_tr`; the closed loop does not wrap. Works with soft limits.
+* **`WithContinuousWrapping(wpi::units::turn_t min, wpi::units::turn_t max)`**: The same wrapping range, and the closed loop takes the shortest path. Cannot be combined with soft limits.
 
 ***
 
@@ -152,13 +150,21 @@ Accepted external encoder types per wrapper:
 
 The range an absolute external encoder reads is set by `WithWrapping(min, max)` or `WithContinuousWrapping(min, max)` (listed above). Each vendor limits it, and any other range throws `SmartMotorControllerConfigurationException`:
 
-| Encoder                    | Accepted wrapping range                                                                                                                                                                    | Without wrapping        |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- |
-| CANcoder, CANdi PWM        | A maximum from 0 to 1 rotation, sent as the encoder's `AbsoluteSensorDiscontinuityPoint`                                                                                                   | The encoder's own range |
-| `SparkAbsoluteEncoder`     | One rotation from \[-1, 0) to \[0, 1); REVLib's range offset is the middle, `(min + max) / 2`                                                                                              | \[0, 1)                 |
-| `DetachedEncoder`          | \[-0.5, 0.5) (zero centered) or \[0, 1)                                                                                                                                                    | \[0, 1)                 |
-| Nova `ABS` or `CanEncoder` | Any range; for the absolute encoder closing the loop, \[0, 1), or any range with continuous wrapping and 1:1 external encoder gearing, runs on the Nova, any other range on the SystemCore | \[0, 1)                 |
-| A301 absolute encoder      | Any range, applied by the wrapper                                                                                                                                                          | \[0, 1)                 |
+* **CANcoder, CANdi PWM**
+  * Accepted wrapping range: A maximum from 0 to 1 rotation, sent as the encoder's `AbsoluteSensorDiscontinuityPoint`
+  * Without wrapping: The encoder's own range.
+* **`SparkAbsoluteEncoder`**
+  * Accepted wrapping range: One rotation from \[-1, 0) to \[0, 1); REVLib's range offset is the middle, `(min + max) / 2`
+  * Without wrapping: \[0, 1)
+* **`DetachedEncoder`**
+  * Accepted wrapping range: \[-0.5, 0.5) (zero centered) or \[0, 1)
+  * Without wrapping: \[0, 1)
+* **Nova `ABS` or `CanEncoder`**
+  * Accepted wrapping range: any range. For the absolute encoder closing the loop, \[0, 1) (or any range with continuous wrapping and 1:1 external encoder gearing) runs on the Nova. Any other range runs on the SystemCore.
+  * Without wrapping: \[0, 1)
+* **A301 absolute encoder**
+  * Accepted wrapping range: Any range, applied by the wrapper.
+  * Without wrapping: \[0, 1)
 
 Only continuous wrapping makes the closed loop wrap: PID continuous input, Talon `ClosedLoopGeneral.ContinuousWrap`, SPARK position wrapping or Nova `AbsWrapping`. `WithExternalEncoderDiscontinuityPoint` is removed; use `WithWrapping(-0.5_tr, 0.5_tr)` in place of `0.5_tr`, and `WithWrapping(0_tr, 1_tr)` in place of `1_tr`.
 
@@ -189,11 +195,9 @@ Only continuous wrapping makes the closed loop wrap: PID continuous input, Talon
 
 ## Telemetry methods
 
-| Method                                                                                                   | Description                                                                                                                        |
-| -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `WithTelemetry(const std::string& name, TelemetryVerbosity verbosity = TelemetryVerbosity::HIGH)`        | Configure NetworkTables telemetry                                                                                                  |
-| `WithTelemetry(TelemetryVerbosity verbosity)`                                                            | Same, under the name `motor`                                                                                                       |
-| `WithTelemetry(const std::string& name, telemetry::SmartMotorControllerTelemetryConfig telemetryConfig)` | Field-level telemetry; sets the verbosity to HIGH so live tuning is available. Give each motor controller its own telemetry config |
+* **`WithTelemetry(const std::string& name, TelemetryVerbosity verbosity = TelemetryVerbosity::HIGH)`**: Configure NetworkTables telemetry.
+* **`WithTelemetry(TelemetryVerbosity verbosity)`**: Same, under the name `motor`
+* **`WithTelemetry(const std::string& name, telemetry::SmartMotorControllerTelemetryConfig telemetryConfig)`**: Field-level telemetry; sets the verbosity to HIGH so live tuning is available. Give each motor controller its own telemetry config.
 
 Live tuning is registered automatically at `TelemetryVerbosity::HIGH` when a subsystem is set with `WithSubsystem(...)`. There is no separate opt-in call in C++.
 
@@ -201,15 +205,17 @@ Live tuning is registered automatically at `TelemetryVerbosity::HIGH` when a sub
 
 ## Other methods
 
-| Method                                                                      | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `WithSubsystem(wpi::cmd::SubsystemBase* subsystem)`                         | Associate with a Commands v2 subsystem (throws a `SmartMotorControllerConfigurationException` if already set)                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `WithFollowers(std::vector<std::pair<std::any, bool>> followers)`           | Tightly coupled vendor followers: (hardware pointer, oppose master) pairs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `WithLooselyCoupledFollowers(std::vector<SmartMotorController*> followers)` | Followers on separate shafts, each with its own config and closed loop. They are sent the leader's position and velocity setpoints and live tuning changes. Stopping the leader's closed loop stops theirs and sets them to a duty cycle of 0, and starting it starts theirs. Call `UpdateTelemetry()` on each follower yourself. In a mechanism class, such as an `Arm`, they are simulated with the leader, from its `GetMechanismDCMotor()` with each motor controller's own output, and the mechanism iterates them; without one, call `SimIterate()` on each follower too |
-| `WithVendorConfig(std::any cfg)`                                            | Vendor config applied first; YAMS options override it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `WithVendorControlRequest(std::any req)`                                    | Phoenix 6 position or velocity control request to use (TalonFX/TalonFXS)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `ClearFollowers()`                                                          | Remove the tightly coupled followers                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `Clone() const`                                                             | Returns a deep copy of this config                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+* **`WithSubsystem(wpi::cmd::SubsystemBase* subsystem)`**: Associate with a Commands v2 subsystem (throws a `SmartMotorControllerConfigurationException` if already set)
+* **`WithFollowers(std::vector<std::pair<std::any, bool>> followers)`**: Tightly coupled vendor followers: (hardware pointer, oppose master) pairs.
+* **`WithLooselyCoupledFollowers(std::vector<SmartMotorController*> followers)`**: followers on separate shafts, each with its own config and closed loop.
+  * They're sent the leader's position and velocity setpoints, and live tuning changes.
+  * Stopping the leader's closed loop stops theirs and sets them to a duty cycle of 0. Starting it starts theirs.
+  * Call `UpdateTelemetry()` on each follower yourself.
+  * In a mechanism class, such as an `Arm`, they're simulated with the leader (from its `GetMechanismDCMotor()`, with each motor controller's own output), and the mechanism iterates them. Without one, call `SimIterate()` on each follower too.
+* **`WithVendorConfig(std::any cfg)`**: Vendor config applied first; YAMS options override it.
+* **`WithVendorControlRequest(std::any req)`**: Phoenix 6 position or velocity control request to use (TalonFX/TalonFXS)
+* **`ClearFollowers()`**: Remove the tightly coupled followers.
+* **`Clone() const`**: Returns a deep copy of this config.
 
 Vendor config types: `ctre::phoenix6::configs::TalonFXConfiguration` (TalonFX), `ctre::phoenix6::configs::TalonFXSConfiguration` (TalonFXS), `rev::spark::SparkMaxConfig` / `rev::spark::SparkFlexConfig` (SPARK), `thrifty::NovaConfigBatch` (Nova). The A301 has no vendor config.
 
@@ -219,7 +225,11 @@ Follower types: `ctre::phoenix6::hardware::TalonFX*` or `TalonFXS*` (CTRE wrappe
 
 ## Getters
 
-Every option has a getter, for example `GetKp(slot)`, `GetSlotGains(slot)`, `GetMotorGearing()`, `GetMechanismCircumference()`, `GetMechanismLowerLimit()`, `GetStartingPosition()`, `GetExternalEncoderZeroOffset()`, `GetWrappingMax()`, `GetWrappingMin()`, `GetTelemetryName()`, `GetVerbosity()`, `GetSubsystem()` and `GetMOI()`. Unset options return an empty `std::optional`. `IsWrappingContinuous()` is whether the closed loop wraps, and throws `SmartMotorControllerConfigurationException` if continuous wrapping and soft limits are both set; `GetContinuousWrappingSetpoint(...)` returns the setpoint unchanged unless the wrapping is continuous. The unit helpers `ConvertFromMechanism(...)`, `ConvertToMechanism(...)`, `ConvertToVoltage(motor, force)` and `ConvertToCurrent(motor, force)` convert between mechanism rotations, distances and feedforward forces.
+Every option has a getter, for example `GetKp(slot)`, `GetSlotGains(slot)`, `GetMotorGearing()`, `GetMechanismCircumference()`, `GetMechanismLowerLimit()`, `GetStartingPosition()`, `GetExternalEncoderZeroOffset()`, `GetWrappingMax()`, `GetWrappingMin()`, `GetTelemetryName()`, `GetVerbosity()`, `GetSubsystem()` and `GetMOI()`. Unset options return an empty `std::optional`.
+
+* `IsWrappingContinuous()` is whether the closed loop wraps. It throws `SmartMotorControllerConfigurationException` if continuous wrapping and soft limits are both set.
+* `GetContinuousWrappingSetpoint(...)` returns the setpoint unchanged, unless the wrapping is continuous.
+* The unit helpers `ConvertFromMechanism(...)`, `ConvertToMechanism(...)`, `ConvertToVoltage(motor, force)` and `ConvertToCurrent(motor, force)` convert between mechanism rotations, distances and feedforward forces.
 
 ***
 

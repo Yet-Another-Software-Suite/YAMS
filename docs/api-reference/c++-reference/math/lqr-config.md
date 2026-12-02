@@ -64,7 +64,12 @@ All builder methods return `LQRConfig&` for chaining.
 | `WithMaxVoltage(wpi::units::volt_t maxVoltage)`                                                                            | Saturate output at this voltage                    |
 | `WithPeriod(wpi::units::second_t period)`                                                                                  | Control loop period (default: 20 ms)               |
 
-The `std::vector` overloads are the ones live tuning uses. They check the values: each throws `std::invalid_argument` if the number of values does not match the mechanism type (one per modeled state for `WithQElems` and `WithStateStdDevs`, one for `WithRElems` and `WithMeasurementStdDevs`) or a value is not above 0. Set the type and system first.
+The `std::vector` versions are the ones live tuning uses. They check the values, and throw `std::invalid_argument` if:
+
+* the number of values doesn't match the mechanism type (one per modeled state for `WithQElems` and `WithStateStdDevs`, one for `WithRElems` and `WithMeasurementStdDevs`), or
+* a value isn't above 0.
+
+Set the type and system first.
 
 ***
 

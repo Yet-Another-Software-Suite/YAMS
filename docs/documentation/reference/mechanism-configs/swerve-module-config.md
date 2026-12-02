@@ -22,12 +22,18 @@ The drive motor's config needs the wheel size, with [`withWheelRadius` or `withW
 
 Every direction on a swerve module follows WPILib's convention: angles are counter-clockwise positive, seen from above, and a positive wheel speed drives the robot forward when the wheel points forward. There is no inversion option on [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config) itself: each direction is set where its sensor or motor is configured.
 
-| What             | Must be                                                               | Set it with                                                                                                                                                                                     |
-| ---------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Azimuth motor    | A positive command turns the wheel counter-clockwise, seen from above | [`withMotorInverted(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) on the azimuth motor's [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)                                                                                                                    |
-| Drive motor      | A positive speed rolls the wheel forward when it points forward       | [`withMotorInverted(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) on the drive motor's [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)                                                                                                                      |
-| Absolute encoder | Its reading goes up as the wheel turns counter-clockwise              | The encoder's own direction setting, such as a `CANcoder`'s sensor direction in Phoenix Tuner X, or [`withExternalEncoderInverted(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) for an encoder passed with [`withAbsoluteEncoder(Object)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) |
-| Gyro             | The heading goes up as the robot turns counter-clockwise              | [`withGyroInverted`](swerve-drive-config.md#the-gyro) on the [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config)                                                                                                                |
+* **Azimuth motor**
+  * Must be: A positive command turns the wheel counter-clockwise, seen from above.
+  * Set it with: [`withMotorInverted(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) on the azimuth motor's [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)
+* **Drive motor**
+  * Must be: A positive speed rolls the wheel forward when it points forward.
+  * Set it with: [`withMotorInverted(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) on the drive motor's [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)
+* **Absolute encoder**
+  * Must be: Its reading goes up as the wheel turns counter-clockwise.
+  * Set it with: The encoder's own direction setting, such as a `CANcoder`'s sensor direction in Phoenix Tuner X, or [`withExternalEncoderInverted(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) for an encoder passed with [`withAbsoluteEncoder(Object)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods)
+* **Gyro**
+  * Must be: The heading goes up as the robot turns counter-clockwise.
+  * Set it with: [`withGyroInverted`](swerve-drive-config.md#the-gyro) on the [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config)
 
 A wheel that points the right way but rolls backward is usually not inverted: its absolute encoder offset is 180 degrees off. [Step 5: On the real robot](../../tutorials/swerve-drive/real-robot.md#check-the-directions) checks each direction in turn.
 
@@ -82,7 +88,13 @@ The absolute encoder's reading when the wheel points straight forward with its b
 config.withAbsoluteEncoderOffset(Degrees.of(64));
 ```
 
-**The rule:** the offset is the raw reading itself, with the same sign. Point the wheel forward, bevel gear left, read `NT:/Mechanisms/<drive name>/modules/<module name>/encoder` (the raw reading in degrees, with no offset applied), and pass that number. Every module has its own. If a module then drives backward while the others drive forward, its bevel gear faced right when you read it: add 180 degrees. [Step 5: On the real robot](../../tutorials/swerve-drive/real-robot.md#set-the-absolute-encoder-offsets) walks through it.
+**The rule:** the offset is the raw reading itself, with the same sign.
+
+1. Point the wheel forward, with the bevel gear on the left.
+2. Read `NT:/Mechanisms/<drive name>/modules/<module name>/encoder`: the raw reading in degrees, with no offset applied.
+3. Pass that number. Every module has its own.
+
+If a module then drives backward while the others drive forward, its bevel gear faced right when you read it: add 180 degrees. [Step 5: On the real robot](../../tutorials/swerve-drive/real-robot.md#set-the-absolute-encoder-offsets) walks through it.
 
 ### `withAbsoluteEncoderGearing`
 

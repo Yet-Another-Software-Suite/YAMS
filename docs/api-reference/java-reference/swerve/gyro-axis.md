@@ -14,17 +14,22 @@ config.withGyro(pigeon::getRotation3d)
 
 ## Values
 
-| Value           | Gyro axis pointing up | The robot turning is the gyro's | Mounting                                                                              |
-| --------------- | --------------------- | ------------------------------- | ------------------------------------------------------------------------------------- |
-| `YAW` (default) | Z                     | Yaw                             | Flat.                                                                                 |
-| `ROLL`          | X                     | Roll                            | On its side. The gyro's Y axis is taken to point to the robot's left, as in WPILib's robot frame. |
-| `PITCH`         | Y                     | Pitch                           | On its side. The gyro's X axis is taken to point to the robot's front, as in WPILib's robot frame. |
+* **`YAW` (default)**
+  * Gyro axis pointing up: Z.
+  * The robot turning is the gyro's: Yaw.
+  * Mounting: Flat.
+* **`ROLL`**
+  * Gyro axis pointing up: X.
+  * The robot turning is the gyro's: Roll.
+  * Mounting: On its side. The gyro's Y axis is taken to point to the robot's left, as in WPILib's robot frame.
+* **`PITCH`**
+  * Gyro axis pointing up: Y.
+  * The robot turning is the gyro's: Pitch.
+  * Mounting: On its side. The gyro's X axis is taken to point to the robot's front, as in WPILib's robot frame.
 
 ## Methods
 
-| Method                                        | Returns      | Description                                                                                                                                                                                                                          |
-| --------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`toRobotAttitude(Rotation3d gyroAttitude)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/enums/GyroAxis.html#toRobotAttitude%28org.wpilib.math.geometry.Rotation3d%29)    | `Rotation3d` | Rotates the gyro's attitude into the robot's frame, so its yaw is the robot's heading and its roll and pitch are the robot's tilt, whichever way the gyro is mounted. Reading the heading as the robot frame's yaw keeps its full half rotation each way, which a `Rotation3d`'s pitch does not have. `YAW` returns the attitude unchanged. |
+* **[`toRobotAttitude(Rotation3d gyroAttitude)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/enums/GyroAxis.html#toRobotAttitude%28org.wpilib.math.geometry.Rotation3d%29)** (returns `Rotation3d`): Rotates the gyro's attitude into the robot's frame, so its yaw is the robot's heading and its roll and pitch are the robot's tilt, whichever way the gyro is mounted. Reading the heading as the robot frame's yaw keeps its full half rotation each way, which a `Rotation3d`'s pitch does not have. `YAW` returns the attitude unchanged.
 
 The drive applies it for you: [`SwerveDriveConfig.getGyroRotation3d()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html#getGyroRotation3d%28%29) and [`SwerveDrive.getGyroRotation3d()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#getGyroRotation3d%28%29) return the robot's attitude after the heading axis and [`withGyroInverted(...)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html#withGyroInverted%28boolean%29) are applied.
 

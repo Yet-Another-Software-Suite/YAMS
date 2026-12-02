@@ -7,7 +7,12 @@ icon: code
 
 # The power health monitoring example
 
-The [`power_health_monitoring` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/power_health_monitoring) in the YAMS repository is a swerve robot that watches its battery. Every loop, it gives the battery voltage and the total current of the swerve drive's eight motors to a `PowerHealthMonitor`, and multiplies the driver's stick speeds by the monitor's throttle scale, so the robot slows down smoothly as the battery sags.
+The [`power_health_monitoring` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/power_health_monitoring) is a swerve robot that watches its battery. Every loop:
+
+1. It gives the battery voltage, and the total current of the swerve drive's eight motors, to a `PowerHealthMonitor`.
+2. It multiplies the driver's stick speeds by the monitor's throttle scale.
+
+So the robot slows down smoothly as the battery sags.
 
 [Power health monitoring](./) explains the idea and the words this page uses. This page connects it to the code: how to run it, what each file does, and where each part of the idea lives.
 
@@ -57,15 +62,27 @@ The simulation shows the monitor following the simulated battery. `PowerHealthMo
 
 The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `SwerveMechanism`, and what `RobotContainer` does is split between `Robot` and `opmodes/teleop/PowerHealthTeleop`.
 
-| Idea | Read about it in | In the example |
-| --- | --- | --- |
-| Skipping bad readings, hysteresis, debounce and the throttle scale | [How the monitor works](./#how-the-monitor-works) | `update(Time, Voltage, Current)` in `PowerHealthMonitor` |
-| Every voltage, time and battery number | [Tune it for your robot](#tune-it-for-your-robot), below | `PowerHealthConstants` in `Constants`, gathered into `MONITOR_CONFIG` |
-| A simulated battery that runs down | [How do I enable battery discharge simulation?](../../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md) | [`BatterySim.enableDischarge(...)`](../../../api-reference/java-reference/sensor/battery-sim.md#discharge-simulation) in the `Robot` constructor |
-| Adding up the motors' current | [How the monitor works](./#how-the-monitor-works) | `getTotalMotorCurrent()` in `SwerveSubsystem` |
-| Updating the monitor every loop, and publishing what it sees | This page, [Run it first](#run-it-first) | `periodic()` in `SwerveSubsystem` |
-| Slowing the drive | [How the monitor works](./#how-the-monitor-works) | `driveFieldRelative(...)` in `SwerveSubsystem` |
-| Tests for each problem a simple check has | [Why a simple voltage check is not enough](./#why-a-simple-voltage-check-is-not-enough) | `PowerHealthMonitorTest`, with a fuzz test that feeds random voltages and currents from a fixed seed. `PowerHealthMonitoringTest` runs the whole robot in simulation. |
+* **Skipping bad readings, hysteresis, debounce and the throttle scale**
+  * Read about it in: [How the monitor works](./#how-the-monitor-works)
+  * In the example: `update(Time, Voltage, Current)` in `PowerHealthMonitor`
+* **Every voltage, time and battery number**
+  * Read about it in: [Tune it for your robot](#tune-it-for-your-robot), below.
+  * In the example: `PowerHealthConstants` in `Constants`, gathered into `MONITOR_CONFIG`
+* **A simulated battery that runs down**
+  * Read about it in: [How do I enable battery discharge simulation?](../../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md)
+  * In the example: [`BatterySim.enableDischarge(...)`](../../../api-reference/java-reference/sensor/battery-sim.md#discharge-simulation) in the `Robot` constructor.
+* **Adding up the motors' current**
+  * Read about it in: [How the monitor works](./#how-the-monitor-works)
+  * In the example: `getTotalMotorCurrent()` in `SwerveSubsystem`
+* **Updating the monitor every loop, and publishing what it sees**
+  * Read about it in: This page, [Run it first](#run-it-first)
+  * In the example: `periodic()` in `SwerveSubsystem`
+* **Slowing the drive**
+  * Read about it in: [How the monitor works](./#how-the-monitor-works)
+  * In the example: `driveFieldRelative(...)` in `SwerveSubsystem`
+* **Tests for each problem a simple check has**
+  * Read about it in: [Why a simple voltage check is not enough](./#why-a-simple-voltage-check-is-not-enough)
+  * In the example: `PowerHealthMonitorTest`, with a fuzz test that feeds random voltages and currents from a fixed seed. `PowerHealthMonitoringTest` runs the whole robot in simulation.
 
 ## The monitor's update
 
@@ -241,6 +258,6 @@ With a freshly charged battery, drive as hard as you would in a match for a minu
 ## If it does not work
 
 * **The voltage never drops in simulation.** Check that [`BatterySim.enableDischarge(...)`](../../../api-reference/java-reference/sensor/battery-sim.md#discharge-simulation) runs in the `Robot` constructor, and that the drive's simulation runs: [`drive.simIterate()`](../../../api-reference/java-reference/swerve/swerve-drive.md#lifecycle) in `simulationPeriodic()` (in Commands v3, the `Notifier` that `simulationInit()` starts).
-* **The state of charge falls faster than the battery really drains, on SPARK MAX or SPARK Flex.** The SPARK motor controllers do not report supply current ([`getSupplyCurrent()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#electrical) is empty), so the example uses the stator current, which is higher than the battery's current at low speed. For a true count on a real robot, give the monitor the power distribution board's total instead: `Amps.of(powerDistribution.getTotalCurrent())`.
+* **The state of charge falls faster than the battery really drains, on SPARK MAX or SPARK Flex.** SPARKs don't report supply current ([`getSupplyCurrent()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#electrical) is empty). So the example uses the stator current, which is higher than the battery's current at low speed. For a true count on a real robot, give the monitor the power distribution board's total instead: `Amps.of(powerDistribution.getTotalCurrent())`.
 * **The robot feels slow on a fresh battery.** The throttle starts dropping below `THROTTLE_START_VOLTAGE` (11.0 V). If your battery sags below that during normal hard driving, lower it as in [Record a hard run on a fresh battery](#record-a-hard-run-on-a-fresh-battery).
 * **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).

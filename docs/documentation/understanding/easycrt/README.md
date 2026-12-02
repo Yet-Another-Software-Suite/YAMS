@@ -33,7 +33,7 @@ Team 4967 wrote a white paper describing how the Chinese Remainder Theorem works
 
 * Solve for the absolute angle **once** at startup, then seed the motor controller with the result. Do not use [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) as closed loop feedback.
 * CRT is sensitive to any delay between the two encoder reads, so it is unreliable while the mechanism moves. Read both encoders while the mechanism is still.
-* Backlash between the two encoders, and loose pinions or magnets, cause failures. `solve` returns an empty result instead of a guess when the two readings do not agree, so your code has to handle an empty result.
+* Backlash between the two encoders, and loose pinions or magnets, cause failures. When the two readings don't agree, `solve` returns an empty result instead of a guess, so your code has to handle an empty result.
 * [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) has no offset or inversion settings. Both encoders must read zero with the mechanism at zero, and both must count up when the mechanism moves in its positive direction.
 
 ### Alternatives
@@ -58,8 +58,6 @@ CRT is not the only way to find the absolute angle of your turret. Choose whatev
 
 ## More on EasyCRT
 
-| Page | What it covers |
-| --- | --- |
-| [Set up EasyCRT](setup.md) | Choosing tooth counts, zeroing the encoders, solving once at startup and seeding the motor, and checking the margin. |
-| [Gear layouts](layouts.md) | The four places to put the pinions, layout 4's conversion, and travel that is not centered on zero. |
-| [Troubleshooting EasyCRT](troubleshooting.md) | Why `solve` comes back empty or wrong, and a checklist. |
+* **[Set up EasyCRT](setup.md)**: Choosing tooth counts, zeroing the encoders, solving once at startup and seeding the motor, and checking the margin.
+* **[Gear layouts](layouts.md)**: The four places to put the pinions, layout 4's conversion, and travel that is not centered on zero.
+* **[Troubleshooting EasyCRT](troubleshooting.md)**: Why `solve` comes back empty or wrong, and a checklist.

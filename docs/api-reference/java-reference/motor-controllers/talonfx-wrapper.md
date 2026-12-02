@@ -102,11 +102,20 @@ Without a vendor config that explicitly sets the sensor source, YAMS has no way 
 
 **Control requests.** TalonFX uses Phoenix 6 control request objects. YAMS selects the appropriate request type (duty cycle, voltage, position, velocity, torque-current FOC) based on the configuration. Advanced users can inject a custom control request via [`withVendorControlRequest(ControlRequest)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withVendorControlRequest%28java.lang.Object%29) in the config.
 
-**FOC.** The `DCMotor` decides whether the Talon FX drives with FOC. The FOC version of the Kraken X60, Kraken X44 or Falcon 500, such as `DCMotor.getKrakenX60Foc(1)`, drives with FOC, and the non-FOC version, such as `DCMotor.getKrakenX60(1)`, drives without. Any other motor drives with FOC, Phoenix's default. [`enableFOC()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html#enableFOC%28%29) and [`disableFOC()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html#disableFOC%28%29) change it and switch the `DCMotor` to the matching version, so `getDCMotor()` and the simulation always model the motor as the Talon FX drives it. Unlicensed devices ignore FOC (CTRE requires a Phoenix Pro license for it).
+**FOC.** The `DCMotor` decides whether the Talon FX drives with FOC:
+
+* The FOC version of the Kraken X60, Kraken X44 or Falcon 500, such as `DCMotor.getKrakenX60Foc(1)`, drives with FOC.
+* The non-FOC version, such as `DCMotor.getKrakenX60(1)`, drives without.
+* Any other motor drives with FOC, Phoenix's default.
+
+[`enableFOC()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html#enableFOC%28%29) and [`disableFOC()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html#disableFOC%28%29) change it, and switch the `DCMotor` to the matching version. So `getDCMotor()` and the simulation always model the motor the way the Talon FX drives it. Unlicensed devices ignore FOC (CTRE requires a Phoenix Pro license for it).
 
 **Configuration.** `TalonFXConfiguration` is built from [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) and applied via `TalonFXConfigurator`. YAMS retries configuration on failure.
 
-**Starting position and zero offset.** `withStartingPosition` is not applied when an external encoder is used for feedback; YAMS raises an alert and the external encoder position is used instead. `withExternalEncoderZeroOffset` is applied to the CANcoder/CANdi, not as a rotor offset; without an external encoder YAMS raises an alert.
+**Starting position and zero offset.**
+
+* `withStartingPosition` isn't applied when an external encoder is used for feedback. YAMS raises an alert, and uses the external encoder's position instead.
+* `withExternalEncoderZeroOffset` is applied to the CANcoder or CANdi, not as a rotor offset. Without an external encoder, YAMS raises an alert.
 
 **Simulation.** Uses `DCMotorSim` with the configured moment of inertia. The simulated TalonFX models a Kraken X44 when the `DCMotor` you pass is `DCMotor.getKrakenX44(n)` or `DCMotor.getKrakenX44Foc(n)`, for one to four motors, and a Kraken X60 otherwise.
 

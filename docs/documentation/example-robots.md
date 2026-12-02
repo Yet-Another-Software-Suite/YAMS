@@ -10,31 +10,91 @@ YAMS's repository has complete robot projects under [`examples/`](https://github
 
 Real robots' code, moved to WPILib 2027 and YAMS. Most have a README saying where the original came from and what changed.
 
-| Example | Robot | YAMS mechanisms | Frameworks | Download |
-| --- | --- | --- | --- | --- |
-| [`2025_UQ`](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/2025_UQ) | Unqualified Quokkas' 2025 Ri3D robot, Wooper | Arm, FlyWheel | Commands v2 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-2025_UQ.zip) |
-| `2026_Camber` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/2026_Camber), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/2026_Camber)) | Team 9658 Camber Robotics' 2026 swerve shooter, with a distance-based shot table, Limelight pose estimation and PathPlanner autos | SwerveDrive, FlyWheels | Commands v2 and v3 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-2026_Camber.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-2026_Camber.zip) |
-| `BroncBotz_2025` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/BroncBotz_2025), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/BroncBotz_2025)) | BroncBotz 3481's 2025 Reefscape robot | SwerveDrive, Elevator, Arms, Pivot, FlyWheels | Commands v2 and v3 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-BroncBotz_2025.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-BroncBotz_2025.zip) |
-| `BroncBotz_2026` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/BroncBotz_2026), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/BroncBotz_2026)) | BroncBotz 3481's 2026 robot, with a shot map, vision and PathPlanner autos, plus a turret the original doesn't have | SwerveDrive, Turret, Pivot, Arm, FlyWheels | Commands v2 and v3 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-BroncBotz_2026.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-BroncBotz_2026.zip) |
-| `Everybot_2026` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/Everybot_2026), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/Everybot_2026)) | The Robonauts Everybot 2026 | DifferentialDrive, FlyWheels | Commands v2 and v3 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-Everybot_2026.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-Everybot_2026.zip) |
-| `Kitbot_2026` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/Kitbot_2026), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/Kitbot_2026)) | The FIRST 2026 KitBot | DifferentialDrive, FlyWheels | Commands v2 and v3 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-Kitbot_2026.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-Kitbot_2026.zip) |
-| `REVCC_2026` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/REVCC_2026), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/REVCC_2026)) | The REV ION 2026 StarterBot | SwerveDrive, FlyWheels | Commands v2 and v3 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-REVCC_2026.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-REVCC_2026.zip) |
-| `WCPCC_2026` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/WCPCC_2026), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/WCPCC_2026)) | The West Coast Products 2026 Competitive Concept, with Choreo autos | SwerveDrive, Elevator, Arm, FlyWheels | Commands v2 and v3 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-WCPCC_2026.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-WCPCC_2026.zip) |
+* **[`2025_UQ`](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/2025_UQ)**
+  * Robot: Unqualified Quokkas' 2025 Ri3D robot, Wooper.
+  * YAMS mechanisms: Arm, FlyWheel.
+  * Frameworks: Commands v2.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-2025_UQ.zip)
+* **`2026_Camber` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/2026_Camber), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/2026_Camber))**
+  * Robot: Team 9658 Camber Robotics' 2026 swerve shooter, with a distance-based shot table, Limelight pose estimation and PathPlanner autos.
+  * YAMS mechanisms: SwerveDrive, FlyWheels.
+  * Frameworks: Commands v2 and v3.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-2026_Camber.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-2026_Camber.zip)
+* **`BroncBotz_2025` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/BroncBotz_2025), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/BroncBotz_2025))**
+  * Robot: BroncBotz 3481's 2025 Reefscape robot.
+  * YAMS mechanisms: SwerveDrive, Elevator, Arms, Pivot, FlyWheels.
+  * Frameworks: Commands v2 and v3.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-BroncBotz_2025.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-BroncBotz_2025.zip)
+* **`BroncBotz_2026` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/BroncBotz_2026), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/BroncBotz_2026))**
+  * Robot: BroncBotz 3481's 2026 robot, with a shot map, vision and PathPlanner autos, plus a turret the original doesn't have.
+  * YAMS mechanisms: SwerveDrive, Turret, Pivot, Arm, FlyWheels.
+  * Frameworks: Commands v2 and v3.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-BroncBotz_2026.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-BroncBotz_2026.zip)
+* **`Everybot_2026` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/Everybot_2026), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/Everybot_2026))**
+  * Robot: The Robonauts Everybot 2026.
+  * YAMS mechanisms: DifferentialDrive, FlyWheels.
+  * Frameworks: Commands v2 and v3.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-Everybot_2026.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-Everybot_2026.zip)
+* **`Kitbot_2026` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/Kitbot_2026), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/Kitbot_2026))**
+  * Robot: The FIRST 2026 KitBot.
+  * YAMS mechanisms: DifferentialDrive, FlyWheels.
+  * Frameworks: Commands v2 and v3.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-Kitbot_2026.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-Kitbot_2026.zip)
+* **`REVCC_2026` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/REVCC_2026), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/REVCC_2026))**
+  * Robot: The REV ION 2026 StarterBot.
+  * YAMS mechanisms: SwerveDrive, FlyWheels.
+  * Frameworks: Commands v2 and v3.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-REVCC_2026.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-REVCC_2026.zip)
+* **`WCPCC_2026` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/WCPCC_2026), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/WCPCC_2026))**
+  * Robot: The West Coast Products 2026 Competitive Concept, with Choreo autos.
+  * YAMS mechanisms: SwerveDrive, Elevator, Arm, FlyWheels.
+  * Frameworks: Commands v2 and v3.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-WCPCC_2026.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-WCPCC_2026.zip)
 
 ## Feature examples
 
 Small robots built to show one feature each.
 
-| Example | What it shows | YAMS mechanisms | Frameworks | Download |
-| --- | --- | --- | --- | --- |
-| `a301_arm` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/a301_arm), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/a301_arm)) | An arm on a FIRST A301, which has no closed loop of its own, so YAMS runs the position loop and profile on the SystemCore | Arm | Commands v2 and v3 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-a301_arm.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-a301_arm.zip) |
-| `nova_arm` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/nova_arm), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/nova_arm)) | An arm on a Thrifty Nova, which runs the position loop and profile itself | Arm | Commands v2 and v3 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-nova_arm.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-nova_arm.zip) |
-| `double_flywheel` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/double_flywheel), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/double_flywheel)) | Two flywheels in one subsystem, run at different speeds to put spin on the game piece | FlyWheels | Commands v2 and v3 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-double_flywheel.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-double_flywheel.zip) |
-| `lqr_mechanisms` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/lqr_mechanisms), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/lqr_mechanisms)) | An arm and a flywheel run by LQRs instead of PID | Arm, FlyWheel | Commands v2 and v3 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-lqr_mechanisms.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-lqr_mechanisms.zip) |
-| `adrc_mechanisms` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/adrc_mechanisms), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/adrc_mechanisms)) | An arm, an elevator and a shooter run by ADRCs instead of PID | Arm, Elevator, FlyWheel | Commands v2 and v3 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-adrc_mechanisms.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-adrc_mechanisms.zip) |
-| `advantage_kit` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/advantage_kit), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/advantage_kit)) | A robot logged with AdvantageKit | SwerveDrive, Elevator, Arm, FlyWheels | Commands v2 and v3 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-advantage_kit.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-advantage_kit.zip) |
-| `shoot_on_the_move` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/shoot_on_the_move), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/shoot_on_the_move)) | A swerve robot that aims, spins up and feeds while it keeps driving | SwerveDrive, FlyWheels | Commands v2 and v3 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-shoot_on_the_move.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-shoot_on_the_move.zip) |
-| `collision_jerk_detection` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/collision_jerk_detection), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/collision_jerk_detection)) | A swerve robot that notices when it is hit, from its gyro | SwerveDrive | Commands v2 and v3 | [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-collision_jerk_detection.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-collision_jerk_detection.zip) |
+* **`a301_arm` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/a301_arm), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/a301_arm))**
+  * What it shows: An arm on a FIRST A301, which has no closed loop of its own, so YAMS runs the position loop and profile on the SystemCore.
+  * YAMS mechanisms: Arm.
+  * Frameworks: Commands v2 and v3.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-a301_arm.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-a301_arm.zip)
+* **`nova_arm` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/nova_arm), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/nova_arm))**
+  * What it shows: An arm on a Thrifty Nova, which runs the position loop and profile itself.
+  * YAMS mechanisms: Arm.
+  * Frameworks: Commands v2 and v3.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-nova_arm.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-nova_arm.zip)
+* **`double_flywheel` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/double_flywheel), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/double_flywheel))**
+  * What it shows: Two flywheels in one subsystem, run at different speeds to put spin on the game piece.
+  * YAMS mechanisms: FlyWheels.
+  * Frameworks: Commands v2 and v3.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-double_flywheel.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-double_flywheel.zip)
+* **`lqr_mechanisms` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/lqr_mechanisms), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/lqr_mechanisms))**
+  * What it shows: An arm and a flywheel run by LQRs instead of PID.
+  * YAMS mechanisms: Arm, FlyWheel.
+  * Frameworks: Commands v2 and v3.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-lqr_mechanisms.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-lqr_mechanisms.zip)
+* **`adrc_mechanisms` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/adrc_mechanisms), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/adrc_mechanisms))**
+  * What it shows: An arm, an elevator and a shooter run by ADRCs instead of PID.
+  * YAMS mechanisms: Arm, Elevator, FlyWheel.
+  * Frameworks: Commands v2 and v3.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-adrc_mechanisms.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-adrc_mechanisms.zip)
+* **`advantage_kit` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/advantage_kit), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/advantage_kit))**
+  * What it shows: A robot logged with AdvantageKit.
+  * YAMS mechanisms: SwerveDrive, Elevator, Arm, FlyWheels.
+  * Frameworks: Commands v2 and v3.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-advantage_kit.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-advantage_kit.zip)
+* **`shoot_on_the_move` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/shoot_on_the_move), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/shoot_on_the_move))**
+  * What it shows: A swerve robot that aims, spins up and feeds while it keeps driving.
+  * YAMS mechanisms: SwerveDrive, FlyWheels.
+  * Frameworks: Commands v2 and v3.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-shoot_on_the_move.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-shoot_on_the_move.zip)
+* **`collision_jerk_detection` ([v2](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/collision_jerk_detection), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/collision_jerk_detection))**
+  * What it shows: A swerve robot that notices when it is hit, from its gyro.
+  * YAMS mechanisms: SwerveDrive.
+  * Frameworks: Commands v2 and v3.
+  * Download: [v2](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-collision_jerk_detection.zip), [v3](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest/download/example-commands3-collision_jerk_detection.zip)
 
 ## What each one shows
 
@@ -56,7 +116,7 @@ Most examples have tests that run the robot in simulation, and CI builds and tes
 
 {% tabs %}
 {% tab title="Download a release" %}
-1. In the **Download** column of the tables above, click **v2** for Commands v2 or **v3** for Commands v3.
+1. In an example's **Download** line above, click **v2** for Commands v2 or **v3** for Commands v3.
 2. Extract the zip.
 3. Open the extracted folder in WPILib VS Code.
 
@@ -99,7 +159,7 @@ The example's README lists its controls. If it has no README, look in `RobotCont
 
 ## Start your own robot from one
 
-1. Download the example for your command framework from the Download column in the tables above, or from the [latest release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest): `example-<name>.zip` for Commands v2, `example-commands3-<name>.zip` for Commands v3. It is ready to use.
+1. Download the example for your command framework from its **Download** line above, or from the [latest release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest): `example-<name>.zip` for Commands v2, `example-commands3-<name>.zip` for Commands v3. It is ready to use.
 2. Set your team number (**WPILib: Set Team Number**).
 3. Change the CAN IDs, gearing and constants to match your robot.
 

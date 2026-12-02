@@ -174,19 +174,34 @@ Run the simulation, command a setpoint far from where the mechanism is, then com
 {% step %}
 ### Find the encoder and model trust
 
-The trust values tell the [Kalman filter](../../understanding/lqr-controllers.md#the-kalman-filter-an-estimate-better-than-the-encoder) how far to believe each source, as standard deviations: the **encoder trust** is how noisy the encoder is, and the **model trust** is how far the real mechanism strays from what the model predicts. A larger value trusts that source less.
+The trust values tell the [Kalman filter](../../understanding/lqr-controllers.md#the-kalman-filter-an-estimate-better-than-the-encoder) how much to believe each source, as standard deviations. A larger value trusts that source less.
+
+* **Encoder trust:** how noisy the encoder is.
+* **Model trust:** how far the real mechanism strays from what the model predicts.
 
 #### Only the ratio matters
 
-The filter weighs the two against each other, so multiplying both by the same number changes nothing. Measured on the LQR arm from [LQR controllers](../../understanding/lqr-controllers.md), multiplying both by 10 gave the same estimate and the same output to three decimal places, and raising the model trust 10 times did exactly what lowering the encoder trust 10 times did. So measure the encoder trust, then set the model trust relative to it.
+The filter weighs the two against each other, so multiplying both by the same number changes nothing. We measured this on the LQR arm from [LQR controllers](../../understanding/lqr-controllers.md):
+
+* Multiplying both by 10 gave the same estimate and the same output, to three decimal places.
+* Raising the model trust 10 times did exactly what lowering the encoder trust 10 times did.
+
+So measure the encoder trust, then set the model trust relative to it.
 
 <figure><img src="../../.gitbook/assets/lqr-trust-noise.gif" alt="Animation of three LQR arms holding still at 45 degrees with the same noisy encoder, whose readings are gray dots scattered about half a degree either side. With the model trust at the starting values, the blue estimate is a flat line at 45 degrees and the voltage stays within a hundredth of a volt. At 10 times the model trust, the orange estimate wobbles with the readings and the voltage swings by about a tenth of a volt. At 100 times, the red estimate follows nearly every reading and the voltage swings by up to 0.4 volts either way."><figcaption><p>The more the filter trusts the encoder over the model, the more of the encoder's noise reaches the motor. Made with YAMS's LQRConfig on a simulated Kraken 100:1 arm, with 0.57° of encoder noise.</p></figcaption></figure>
 
 #### Measure the encoder trust
 
-The encoder trust is the encoder's noise: the standard deviation of its reading while the mechanism holds still. Log the mechanism holding still for a few seconds (a flywheel spinning at a steady voltage), and read the standard deviation in AdvantageScope's Statistics view. [How do I measure my encoder's noise?](how-do-i-measure-my-encoders-noise.md) shows each click, and how to convert the result: an arm's noise is read from its motor's `rotor/position`, because YAMS logs positions in rotations and the Statistics view rounds an arm's to 0.000.
+The encoder trust is the encoder's noise: the standard deviation of its reading while the mechanism holds still.
 
-If even the motor's reading does not change, the noise is smaller than one count of the encoder: use one count divided by 3.5 (√12). A NEO's built-in encoder on a 60:1 arm counts 2,520 times a turn, so one count is 0.14° and its trust about 0.04°. Use the measured value when you can: on a robot, vibration and backlash add noise that a still mechanism on the bench does not show.
+1. Log the mechanism holding still for a few seconds (a flywheel spinning at a steady voltage).
+2. Read the standard deviation in AdvantageScope's Statistics view.
+
+[How do I measure my encoder's noise?](how-do-i-measure-my-encoders-noise.md) shows each click, and how to convert the result. Read an arm's noise from its motor's `rotor/position`, because YAMS logs positions in rotations, and the Statistics view rounds an arm's to 0.000.
+
+If even the motor's reading doesn't change, the noise is smaller than one count of the encoder. Use one count divided by 3.5 (√12). For example, a NEO's built-in encoder on a 60:1 arm counts 2,520 times a turn, so one count is 0.14°, and its trust about 0.04°.
+
+Use the measured value when you can: on a robot, vibration and backlash add noise that a still mechanism on the bench doesn't show.
 
 #### Set the model trust against it
 
@@ -254,5 +269,5 @@ The example arm, for Commands v2. The [`lqr_mechanisms` example](../../../../exa
 * **It holds short of the setpoint.** The feedforward's kG is too small or missing. Check it first; then lower `qelms/position`, so a small error costs more.
 * **It oscillates around the setpoint.** Lower the control effort (`relms`), or lower `qelms/velocity`. Check the mechanism for backlash.
 * **It is slow.** Raise the control effort up to 12 V, or lower `qelms/position`. With a motion profile, raise the profile's limits: the LQR follows the profile, so a slow profile gives a slow move.
-* **It works in simulation but not on the robot.** The model is wrong: re-measure the mass and moment of inertia, check the gear ratio, and compare the model with the real mechanism's kV and kA, as in [Measuring kV and kA](../../understanding/exponential-profiles/tune.md#measure-kv-and-ka).
+* **It works in simulation but not on the robot.** The model is wrong. Re-measure the mass and moment of inertia, check the gear ratio, and compare the model with the real mechanism's kV and kA, as in [Measuring kV and kA](../../understanding/exponential-profiles/tune.md#measure-kv-and-ka).
 * **"IllegalArgumentException" at startup with [`withClosedLoopTolerance`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).** An LQR does not support a closed loop tolerance; remove it.

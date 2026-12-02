@@ -75,7 +75,11 @@ Runs a second observer, fed the first one's estimate of the measurement, and can
 
 Whether a second order position loop's observer models the motor's back-EMF. Default on.
 
-A motor's back-EMF brakes it in proportion to its speed. Modeled, the observer's disturbance only holds what the model misses, such as gravity and friction, and a mechanism following a motion profile stops on its goal instead of running past it: [ADRC and motion profiles](../../understanding/adrc-controllers/adrc-motion-profiles.md) has the measurements. It applies to an `ARM`, `PIVOT`, `POSITION` or `ELEVATOR` loop that chose second order; a first order position loop already includes the back-EMF in its `b0`, and a `FLYWHEEL` still lumps it. Turn it off if a mechanism slowly oscillates while holding.
+A motor's back-EMF brakes it in proportion to its speed. With it modeled, the observer's disturbance only holds what the model misses, such as gravity and friction. A mechanism following a motion profile then stops on its goal instead of running past it. [ADRC and motion profiles](../../understanding/adrc-controllers/adrc-motion-profiles.md) has the measurements.
+
+* It applies to an `ARM`, `PIVOT`, `POSITION` or `ELEVATOR` loop that chose second order.
+* A first order position loop already includes the back-EMF in its `b0`, and a `FLYWHEEL` still lumps it.
+* Turn it off if a mechanism slowly oscillates while holding.
 
 ## `withTrackingDifferentiator`
 
@@ -89,17 +93,15 @@ Leave out the parameters for the method's defaults. They are checked when the co
 
 ## Reading the config
 
-| Method                                 | Returns                                                                                                  |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| [`getSystemOrder()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)                     | The system order, if set.                                                                                |
-| [`getSettlingTime()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters), `getInputDelay()` | The time, if set.                                                                                        |
-| [`getBandwidthScale()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters), [`getB0()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)       | The value, if set.                                                                                       |
-| `isCascaded()`                         | Whether the cascaded observer is on.                                                                     |
-| `isBackEmfModeled()`                   | Whether the back-EMF may be modeled: true unless turned off.                                             |
-| `getModeledBackEmfTimeConstant()`      | The back-EMF time constant the built controller models, or empty when it is lumped.                      |
-| `getTdMethod()`, `getTdParams()`       | The tracking differentiator method and parameters, if set.                                               |
-| `resolveB0(motor, motorConfig)`        | The `b0` the controller will use: the one set, or the worked out one. Throws if it cannot be worked out. |
-| `clone()`                              | A deep copy, settings and gains included. Give each motor controller its own config.                     |
+* **[`getSystemOrder()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)**: The system order, if set.
+* **[`getSettlingTime()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters), `getInputDelay()`**: The time, if set.
+* **[`getBandwidthScale()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters), [`getB0()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)**: The value, if set.
+* **`isCascaded()`**: Whether the cascaded observer is on.
+* **`isBackEmfModeled()`**: Whether the back-EMF may be modeled: true unless turned off.
+* **`getModeledBackEmfTimeConstant()`**: The back-EMF time constant the built controller models, or empty when it is lumped.
+* **`getTdMethod()`, `getTdParams()`**: The tracking differentiator method and parameters, if set.
+* **`resolveB0(motor, motorConfig)`**: The `b0` the controller will use: the one set, or the worked out one. Throws if it cannot be worked out.
+* **`clone()`**: A deep copy, settings and gains included. Give each motor controller its own config.
 
 ## `ADRCController` on its own
 
@@ -118,17 +120,15 @@ double volts = MathUtil.clamp(adrc.calculate(measurement, setpoint, appliedVolta
 
 It does not limit or ramp its output: clamp it, and use a WPILib `SlewRateLimiter` if it needs a ramp. Passing the voltage it really applied keeps the observer from mistaking a clamp for a disturbance.
 
-| Method                                             | What it does                                                                                                                                                                                                                                                                                                           |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`initialize(b0, period)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#setup)                           | Gives the config the `b0` and control period it needs, works out the gains, and starts at zero. Call it first.                                                                                                                                                                                                         |
-| [`calculate(measurement, setpoint)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step)                 | One control step. Returns the output.                                                                                                                                                                                                                                                                                  |
-| [`calculate(measurement, setpoint, appliedOutput)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step)  | One step, telling the observer what the actuator applied since the last one.                                                                                                                                                                                                                                           |
-| [`calculate(measurement, now, next, appliedOutput)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step) | One step on a moving setpoint, such as a motion profile's: [`ADRCController.Reference(value, rate)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller) for the setpoint now and one period ahead. `Reference.still(value)` is a setpoint standing still. See [ADRC and motion profiles](../../understanding/adrc-controllers/adrc-motion-profiles.md#feeding-the-profile). |
-| [`reset(measurement)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#resetting)                               | Starts the observer at a measurement.                                                                                                                                                                                                                                                                                  |
-| [`getEstimatedDisturbance()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)                        | The estimated total disturbance. Divide by `b0` to see it in volts.                                                                                                                                                                                                                                                    |
-| [`getEstimatedStates()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)                             | The observer's estimates: the measurement, its derivatives, then the disturbance.                                                                                                                                                                                                                                      |
-| [`getBandwidth()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters), [`getObserverBandwidth()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)         | The bandwidths the settling time gives, radians per second.                                                                                                                                                                                                                                                            |
-| [`getSystemOrder()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)                                 | The plant order, including the one a position loop chose.                                                                                                                                                                                                                                                              |
+* **[`initialize(b0, period)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#setup)**: Gives the config the `b0` and control period it needs, works out the gains, and starts at zero. Call it first.
+* **[`calculate(measurement, setpoint)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step)**: One control step. Returns the output.
+* **[`calculate(measurement, setpoint, appliedOutput)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step)**: One step, telling the observer what the actuator applied since the last one.
+* **[`calculate(measurement, now, next, appliedOutput)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step)**: One step on a moving setpoint, such as a motion profile's: [`ADRCController.Reference(value, rate)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller) for the setpoint now and one period ahead. `Reference.still(value)` is a setpoint standing still. See [ADRC and motion profiles](../../understanding/adrc-controllers/adrc-motion-profiles.md#feeding-the-profile).
+* **[`reset(measurement)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#resetting)**: Starts the observer at a measurement.
+* **[`getEstimatedDisturbance()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)**: The estimated total disturbance. Divide by `b0` to see it in volts.
+* **[`getEstimatedStates()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)**: The observer's estimates: the measurement, its derivatives, then the disturbance.
+* **[`getBandwidth()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters), [`getObserverBandwidth()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)**: The bandwidths the settling time gives, radians per second.
+* **[`getSystemOrder()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)**: The plant order, including the one a position loop chose.
 
 ## `TrackingDifferentiator` on its own
 

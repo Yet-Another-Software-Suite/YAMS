@@ -19,7 +19,10 @@ While the code runs, YAMS publishes to NetworkTables, which dashboards such as A
 | `NT:/Tuning`     | Values you can edit                     | `NT:/Tuning/<Mechanism>/<Motor>/<key>`     |
 | `NT:/Tuning`     | The `Live Tuning` command               | `NT:/Tuning/<Subsystem>/Live Tuning`       |
 
-`<Mechanism>` and `<Motor>` are the telemetry names given to [`withTelemetry(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) on the mechanism config and on the [`SmartMotorControllerConfig`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md). `<Subsystem>` is the subsystem's [`getName()`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry) in Commands v2 (its class name by default), or the Commands v3 `Mechanism`'s name. For the `ArmSubsystem` in the [Arm tutorial](../tutorials/arm/), that is `NT:/Mechanisms/Arm/ArmMotor/...`, `NT:/Tuning/Arm/ArmMotor/...` and `NT:/Tuning/ArmSubsystem/Live Tuning`. See [Live tuning](../how-to-tuning/live-tuning/) for how to use the tunable side.
+* `<Mechanism>` and `<Motor>` are the telemetry names given to [`withTelemetry(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry), on the mechanism config and on the [`SmartMotorControllerConfig`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md).
+* `<Subsystem>` is the subsystem's [`getName()`](../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry) in Commands v2 (its class name by default), or the Commands v3 `Mechanism`'s name.
+
+For the `ArmSubsystem` in the [Arm tutorial](../tutorials/arm/), that's `NT:/Mechanisms/Arm/ArmMotor/...`, `NT:/Tuning/Arm/ArmMotor/...` and `NT:/Tuning/ArmSubsystem/Live Tuning`. See [Live tuning](../how-to-tuning/live-tuning/) for how to use the tunable side.
 
 ## The Mechanism2d window
 
@@ -51,11 +54,15 @@ There are two ways to choose: pick a verbosity level, or pick the fields yoursel
 
 <figure><img src="../.gitbook/assets/telemetry-verbosity.png" alt="Three nested boxes. The outer box is HIGH, which contains MID, which contains LOW. LOW publishes positions and velocities. MID is everything in LOW plus the output voltage and the stator and supply currents. HIGH is everything in MID plus everything tunable: gains, limits and ramp rates, the motor temperature, status booleans and the Live Tuning command"><figcaption><p>HIGH includes MID, and MID includes LOW.</p></figcaption></figure>
 
-| Level  | Adds                                                                                                                                                                                                        | Good for                                              |
-| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| `LOW`  | Positions, velocities and accelerations (`mechanism/*`, `measurement/*`, `rotor/*`, and `externalencoder/*` when there is an external encoder), the setpoints (`closedloop/setpoint/*`) and the active slot | Competition, where you only need to see what happened |
-| `MID`  | `motor/outputVoltage`, `current/stator`, `current/supply`                                                                                                                                                   | Checking power draw                                   |
-| `HIGH` | Every tunable value, `motor/temperature`, `closedloop/period`, the status booleans, and the `Live Tuning` command                                                                                           | Tuning and development                                |
+* **`LOW`**
+  * Adds: Positions, velocities and accelerations (`mechanism/*`, `measurement/*`, `rotor/*`, and `externalencoder/*` when there is an external encoder), the setpoints (`closedloop/setpoint/*`) and the active slot.
+  * Good for: Competition, where you only need to see what happened.
+* **`MID`**
+  * Adds: `motor/outputVoltage`, `current/stator`, `current/supply`
+  * Good for: Checking power draw.
+* **`HIGH`**
+  * Adds: Every tunable value, `motor/temperature`, `closedloop/period`, the status booleans, and the `Live Tuning` command.
+  * Good for: Tuning and development.
 
 ### Choosing fields yourself
 
@@ -164,15 +171,27 @@ A mecanum drive publishes the same kind of structs as a swerve drive: its pose, 
 
 The drive publishes under `NT:/Mechanisms/<name>`:
 
-| Key                                                   | Verbosity | What it is                                                            |
-| ----------------------------------------------------- | --------- | --------------------------------------------------------------------- |
-| `pose`, `rotation`, `gyro`                            | `LOW`     | The pose estimate, its rotation and the gyro's heading. `gyro` is left out on a robot with no gyro, whose three odometry pods measure the heading. |
-| `chassis/desired`, `chassis/current`                  | `LOW`     | The robot relative speed asked for and the measured one.              |
-| `wheels/desired`, `wheels/current`                    | `LOW`     | Every wheel's velocity asked for and measured, as a `MecanumDriveWheelVelocities`. |
-| `maxWheelVelocity`                                    | `LOW`     | The maximum wheel speed, if set.                                      |
-| `chassis/field`, `wheels/positions`                   | `MID`     | The field relative speed and the distance each wheel has driven.      |
-| `field`                                               | any       | A `Field2d` with the robot.                            |
-| `motors/<motor>/...`                                  | the motor's own | Each wheel motor's telemetry, by the name given to its [`withTelemetry(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry). |
+* **`pose`, `rotation`, `gyro`**
+  * Verbosity: `LOW`
+  * What it is: The pose estimate, its rotation and the gyro's heading. `gyro` is left out on a robot with no gyro, whose three odometry pods measure the heading.
+* **`chassis/desired`, `chassis/current`**
+  * Verbosity: `LOW`
+  * What it is: The robot relative speed asked for and the measured one.
+* **`wheels/desired`, `wheels/current`**
+  * Verbosity: `LOW`
+  * What it is: Every wheel's velocity asked for and measured, as a `MecanumDriveWheelVelocities`.
+* **`maxWheelVelocity`**
+  * Verbosity: `LOW`
+  * What it is: The maximum wheel speed, if set.
+* **`chassis/field`, `wheels/positions`**
+  * Verbosity: `MID`
+  * What it is: The field relative speed and the distance each wheel has driven.
+* **`field`**
+  * Verbosity: any.
+  * What it is: A `Field2d` with the robot.
+* **`motors/<motor>/...`**
+  * Verbosity: the motor's own.
+  * What it is: Each wheel motor's telemetry, by the name given to its [`withTelemetry(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry).
 
 At `HIGH` verbosity the drive also publishes the live tuning keys: see [Tune a mecanum drive](../how-to-tuning/live-tuning/mecanum-drive.md). For a robot driven open loop, `wheels/desired` is the duty cycles times the maximum wheel speed, or 0 without one.
 

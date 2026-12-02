@@ -30,10 +30,8 @@ double Derivative(double current, wpi::units::second_t dt)
 double Derivative(double current)
 ```
 
-| Overload                  | Description                                                                                                                                                                                                        |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Derivative(current, dt)` | Computes derivative using an explicit time step `dt`.                                                                                                                                                              |
-| `Derivative(current)`     | Computes derivative using the robot timestamp (`wpi::RobotController::GetTime()`); `dt` is measured since the last update. Only recomputes once the debounce period has elapsed, otherwise returns the last value. |
+* **`Derivative(current, dt)`**: Computes derivative using an explicit time step `dt`.
+* **`Derivative(current)`**: Computes derivative using the robot timestamp (`wpi::RobotController::GetTime()`); `dt` is measured since the last update. Only recomputes once the debounce period has elapsed, otherwise returns the last value.
 
 Returns the filtered derivative value.
 

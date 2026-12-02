@@ -6,7 +6,13 @@ icon: gamepad
 
 [`SwerveInputStream`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) bridges raw joystick axes (each in the range `[-1, 1]`) and the field-relative `ChassisVelocities` (WPILib 2027's name for `ChassisSpeeds`) that [`SwerveDrive.setFieldRelativeChassisSpeeds(...)`](../../understanding/swerve-drive/) expects. It implements `Supplier<ChassisVelocities>`, so once built it is read with [`get()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#output-methods) every loop by the command that drives the robot.
 
-Import it from the package that matches your vendordep: `yams.commands2.swerve.SwerveInputStream` (Commands v2) or `yams.commands3.swerve.SwerveInputStream` (Commands v3). The API is the same in both. In C++ it is `yams::mechanisms::swerve::utility::SwerveInputStream<NumModules>` from `yams/mechanisms/swerve/utility/SwerveInputStream.hpp`, with the same methods in PascalCase (`Of`, `WithDeadband`, `Get`, ...). In the examples on this page, `driverController` is the `CommandGamepad` from the [Swerve Drive tutorial](../../tutorials/swerve-drive/). Its buttons, such as `driverController.rightBumper()`, are `Trigger`s, which can be passed wherever a `BooleanSupplier` is expected.
+Import it from the package that matches your vendordep. The API is the same in both:
+
+* **Commands v2:** `yams.commands2.swerve.SwerveInputStream`
+* **Commands v3:** `yams.commands3.swerve.SwerveInputStream`
+* **C++:** `yams::mechanisms::swerve::utility::SwerveInputStream<NumModules>` from `yams/mechanisms/swerve/utility/SwerveInputStream.hpp`, with the same methods in PascalCase (`Of`, `WithDeadband`, `Get`, ...)
+
+In the examples on this page, `driverController` is the `CommandGamepad` from the [Swerve Drive tutorial](../../tutorials/swerve-drive/). Its buttons, such as `driverController.rightBumper()`, are `Trigger`s, which work anywhere a `BooleanSupplier` is expected.
 
 <figure><img src="../../.gitbook/assets/swerve-input-stream-sticks.gif" alt="Animation of two controller sticks, the ChassisVelocities they produce, and a robot on a field. Left stick forward gives positive vx and the robot moves away from the driver station. Left stick left gives positive vy and the robot moves left. A diagonal push gives both. Right stick left gives a positive omega and the robot turns counter-clockwise"><figcaption><p>How each stick movement becomes a field relative velocity.</p></figcaption></figure>
 
@@ -142,7 +148,9 @@ The single-line examples on the rest of this page call a method on `input`, a st
 
 <figure><img src="../../.gitbook/assets/sis-mutations.gif" alt="Animation of a robot aiming at a speaker target. When the left bumper is pressed the stream&#x27;s aim target is changed to the amp, and the robot turns to face the amp without the drive command being touched"><figcaption><p>Changing the aim target from a button. The drive command keeps running.</p></figcaption></figure>
 
-Every `with*()` method mutates the stream in place and returns `this`; none of them return a new copy. That matters because a [`SwerveInputStream`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) is usually stored once and read by a long-lived drive command. Calling a mutator on that same reference later, from anywhere else in your code, changes what the already-running default command does on its very next loop; you never need to rebuild the stream or call `setDefaultCommand(...)` again.
+Every `with*()` method changes the stream in place and returns `this`. None of them return a new copy.
+
+That matters because a [`SwerveInputStream`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) is usually stored once and read by a long-running drive command. Calling a `with*()` method on that same stream later, from anywhere in your code, changes what the running default command does on its very next loop. You never need to rebuild the stream or call `setDefaultCommand(...)` again.
 
 For example, auto-aim can be retargeted on the fly from a completely separate button binding, without touching the drive command at all:
 
@@ -324,7 +332,9 @@ input.withAllianceRelativeControl();
 ```
 
 {% hint style="warning" %}
-Alliance-relative control assumes the robot's pose is a real field pose, where a heading of 0 degrees faces the red alliance wall. On red, a robot facing away from its own driver station has a heading of 180 degrees. If the robot starts at a pose of 0 degrees on red (the default starting pose, or after [`zeroOdometryHeading()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro)) the flip sends it toward its own driver station. Set the real pose first, from your autonomous routine, vision, or [`resetOdometry(...)`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose).
+Alliance-relative control assumes the robot's pose is a real field pose, where a heading of 0 degrees faces the red alliance wall. On red, a robot facing away from its own driver station has a heading of 180 degrees.
+
+If the robot starts at a pose of 0 degrees on red (the default starting pose, or after [`zeroOdometryHeading()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro)), the flip sends it toward its own driver station. Set the real pose first, from your autonomous routine, vision, or [`resetOdometry(...)`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose).
 {% endhint %}
 
 {% hint style="info" %}
@@ -333,7 +343,7 @@ Alliance-relative control assumes the robot's pose is a real field pose, where a
 
 ## Translation heading offset
 
-[`withTranslationHeadingOffset(Rotation2d)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) rotates the translation direction by a fixed angle before it's output, useful when a secondary driver's "forward" should map to something other than the robot's own forward. [`withTranslationHeadingOffset(Rotation2d, BooleanSupplier)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) only applies it while the supplier is true.
+[`withTranslationHeadingOffset(Rotation2d)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) turns the translation direction by a fixed angle before it's output. It's useful when a second driver's "forward" should be something other than the robot's own forward. [`withTranslationHeadingOffset(Rotation2d, BooleanSupplier)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) only applies it while the supplier is true.
 
 <figure><img src="../../.gitbook/assets/sis-heading-offset.gif" alt="Animation of two robots with the stick pushed forward. With no offset the robot moves forward. With a 90 degree offset it moves to the left"><figcaption><p>A 90° offset turns forward into left.</p></figcaption></figure>
 

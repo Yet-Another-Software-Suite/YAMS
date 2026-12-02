@@ -141,15 +141,27 @@ Copy the gains into the azimuth motor's [`withClosedLoopController(...)`](https:
 
 <figure><img src="../../.gitbook/assets/live-tuning-swerve-drive.gif" alt="Animation: with feedforward/v too low the wheel speed settles well below the 2 meters per second setpoint, raising it brings the speed up to the setpoint, and adding feedback/p makes it arrive sooner and hold"><figcaption><p>What each drive gain change looks like.</p></figcaption></figure>
 
-| You type (`NT:/Tuning/<name>/`)         | Units             | What it is                                                                                                                                            |
-| --------------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `modules/drive/enabled`                 | Boolean           | Run the drive motors while `true`.                                                                                                                    |
-| `modules/drive/velocity`                | Meters per second | Wheel speed for every module.                                                                                                                         |
-| `modules/drive/inplace`                 | Boolean           | `false`: every module points at 0° and the robot drives straight. `true`: the modules point tangent to the robot center and the robot spins in place. |
-| `modules/drive/feedback/p`, `i`, `d`    | PID gains         | Drive motor feedback gains.                                                                                                                           |
-| `modules/drive/feedforward/s`, `v`, `a` | Feedforward gains | Drive motor kS, kV, kA.                                                                                                                               |
-| `modules/drive/voltage/enabled`         | Boolean           | Drive the drive motors at `voltage/setpoint` instead of the velocity. See [Characterize the modules](swerve-drive.md#characterize-the-modules).       |
-| `modules/drive/voltage/setpoint`        | Volts             | Voltage for every drive motor.                                                                                                                        |
+* **`modules/drive/enabled`**
+  * Units: Boolean.
+  * What it is: Run the drive motors while `true`.
+* **`modules/drive/velocity`**
+  * Units: Meters per second.
+  * What it is: Wheel speed for every module.
+* **`modules/drive/inplace`**
+  * Units: Boolean.
+  * What it is: `false`: every module points at 0° and the robot drives straight. `true`: the modules point tangent to the robot center and the robot spins in place.
+* **`modules/drive/feedback/p`, `i`, `d`**
+  * Units: PID gains.
+  * What it is: Drive motor feedback gains.
+* **`modules/drive/feedforward/s`, `v`, `a`**
+  * Units: Feedforward gains.
+  * What it is: Drive motor kS, kV, kA.
+* **`modules/drive/voltage/enabled`**
+  * Units: Boolean.
+  * What it is: Drive the drive motors at `voltage/setpoint` instead of the velocity. See [Characterize the modules](swerve-drive.md#characterize-the-modules).
+* **`modules/drive/voltage/setpoint`**
+  * Units: Volts.
+  * What it is: Voltage for every drive motor.
 
 Watch one drive motor's `measurement/velocity` against its `closedloop/setpoint/velocity`. The gains start at the first module's configured values.
 
@@ -222,10 +234,19 @@ Instead of tuning by hand, the modules can be driven at a voltage and the gains 
 * **Drive:** every drive motor runs at the voltage, without its closed loop. The wheels point forward, or around the robot with `modules/drive/inplace`, and are not optimized, so they always drive the same way.
 * **Azimuth:** every azimuth motor turns at the voltage, without its closed loop, and the drive motors are held still.
 
-A closed loop that runs on the SystemCore (with an [LQR](../../understanding/lqr-controllers.md) or an [exponential profile](../../understanding/exponential-profiles/README.md), or a velocity trapezoidal profile or another loop a Thrifty Nova can't run), would replace the voltage on its next loop, so YAMS stops it while the voltage is on and starts it again when the voltage turns off. The setpoint you typed is sent again then, or the wheels are held where they are if no mode is on.
+A closed loop that runs on the SystemCore would replace the voltage on its next loop. That's one with an [LQR](../../understanding/lqr-controllers.md) or an [exponential profile](../../understanding/exponential-profiles/README.md), or a velocity trapezoidal profile or another loop a Thrifty Nova can't run.
+
+So YAMS stops it while the voltage is on, and starts it again when the voltage turns off. Then the setpoint you typed is sent again, or the wheels are held where they are if no mode is on.
 
 {% hint style="info" %}
-The YAGSL config generator's [Quick Start Guide](https://config.yagsl.com/guide) uses these keys in its Live mode: **Auto**, next to the gain fields, runs a slow ramp and a quick step each way, fits the feedforward, works out the feedback with an LQR, and fills in all six gains. The feedback depends on how often the closed loop runs, which each motor controller publishes as `closedloop/period` at `TelemetryVerbosity.HIGH`.
+The YAGSL config generator's [Quick Start Guide](https://config.yagsl.com/guide) uses these keys in its Live mode. **Auto**, next to the gain fields:
+
+1. runs a slow ramp and a quick step each way
+2. fits the feedforward
+3. works out the feedback with an LQR
+4. fills in all six gains
+
+The feedback depends on how often the closed loop runs. Each motor controller publishes that as `closedloop/period` at `TelemetryVerbosity.HIGH`.
 {% endhint %}
 
 {% hint style="warning" %}

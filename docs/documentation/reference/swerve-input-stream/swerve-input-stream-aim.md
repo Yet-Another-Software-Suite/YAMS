@@ -10,7 +10,11 @@ In the examples, `input` is your stream and `driverController` is the `CommandGa
 
 ## Modes are chosen automatically
 
-A stream is always in exactly one of four internal modes: `ANGULAR_VELOCITY` (the default), `TRANSLATION_ONLY`, `HEADING`, or `AIM`. You never select a mode directly. [`get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) re-derives it on every call from which optional pieces are configured and whether the relevant `BooleanSupplier` trigger currently reports true, then transitions cleanly (resetting the relevant PID controllers) if the mode changed since the last call. Mode priority, highest to lowest: `TRANSLATION_ONLY` > `AIM` > `HEADING` > `ANGULAR_VELOCITY`. [`getCurrentModeName()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) returns the mode the last [`get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) used.
+A stream is always in exactly one of four modes: `ANGULAR_VELOCITY` (the default), `TRANSLATION_ONLY`, `HEADING`, or `AIM`.
+
+* You never pick a mode directly. Every call to [`get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) works it out again, from which optional pieces are set up and whether their `BooleanSupplier` triggers are true. If the mode changed since the last call, it switches cleanly, resetting the PID controllers involved.
+* Priority, highest first: `TRANSLATION_ONLY` > `AIM` > `HEADING` > `ANGULAR_VELOCITY`.
+* [`getCurrentModeName()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) returns the mode the last `get()` used.
 
 `HEADING`, `AIM` and `TRANSLATION_ONLY` turn the robot with the rotation controller from [`SwerveDriveConfig.withRotationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), so configure one before using them.
 
@@ -85,7 +89,11 @@ The lookahead assumes the robot keeps its current velocity, so it works best whi
 input.withAimFeedforward(new SimpleMotorFeedforward(0, 0.1));
 ```
 
-**How to use it:** hold the aim button and drive sideways past the target while you watch the heading, or [`aimLock`](swerve-input-stream-aim.md#aim-lock). With telemetry at `MID` or above, graph the [rotation controller's measurement against its setpoint](swerve-input-stream-telemetry.md#rotation-controller-inputs) to see the lag. If the robot trails the target, start with a small `kV` and raise it until it keeps up. Too much makes the heading overshoot and wobble. `kS` and `kA` can usually stay at 0.
+**How to use it:** hold the aim button and drive sideways past the target, while you watch the heading or [`aimLock`](swerve-input-stream-aim.md#aim-lock).
+
+* With telemetry at `MID` or above, graph the [rotation controller's measurement against its setpoint](swerve-input-stream-telemetry.md#rotation-controller-inputs) to see the lag.
+* If the robot trails the target, start with a small `kV` and raise it until it keeps up. Too much makes the heading overshoot and wobble.
+* `kS` and `kA` can usually stay at 0.
 
 The feedforward does not remove the lag completely, and it is no substitute for a rotation controller that is tuned well. Tune the controller in [`SwerveDriveConfig`](../mechanism-configs/swerve-drive-config.md) first.
 
@@ -118,10 +126,8 @@ The lock only updates while the stream is being read, and it is false whenever a
 
 Two methods expose the pieces the aim mode is made of:
 
-| Method                            | Returns                                                                                                       |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [`getTargetVector(Pose2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes)         | The field relative vector from the robot to a target, from the looked ahead position if a lookahead is set.   |
-| [`calculateAngularVelocity(Angle)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes) | The angular velocity that turns the robot to a heading, from the rotation controller and the aim feedforward. |
+* **[`getTargetVector(Pose2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes)**: The field relative vector from the robot to a target, from the looked ahead position if a lookahead is set.
+* **[`calculateAngularVelocity(Angle)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes)**: The angular velocity that turns the robot to a heading, from the rotation controller and the aim feedforward.
 
 ## Translation only
 

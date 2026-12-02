@@ -20,10 +20,8 @@ Call [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-referenc
 
 `HEADING`, `AIM` and `TRANSLATION_ONLY` turn the robot with the drive's rotation controller. At `MID` and above, the stream publishes what it gives that controller on every read, under `SwerveInputStream/<name>/rotationController`:
 
-| Key           | Value                                                                                 |
-| ------------- | ------------------------------------------------------------------------------------- |
-| `measurement` | The robot's heading, in radians in the gyro's frame                                   |
-| `setpoint`    | The heading being turned to, in radians in the gyro's frame: the aim heading in `AIM` |
+* **`measurement`**: The robot's heading, in radians in the gyro's frame.
+* **`setpoint`**: The heading being turned to, in radians in the gyro's frame: the aim heading in `AIM`
 
 Both are `NaN` on reads in `ANGULAR_VELOCITY`, which doesn't use the controller, so a graph shows a gap rather than a stale value.
 
@@ -87,7 +85,10 @@ Neither framework's `Live Tuning` command requires a subsystem or mechanism, so 
 
 ## Live tuning
 
-At `HIGH`, values edited on the dashboard are applied to the stream every loop while the `Live Tuning` command runs. Start and stop it from the dashboard, or bind [`getTelemetry().get().getLiveTuningCommand()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning) to a button. Tunable values stay in sync both ways while it runs: a change made in code, such as a slow mode binding calling [`withScaleTranslation`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#axis-configuration), or a `BooleanSupplier` passed to [`withAllianceRelativeControl`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#field-orientation) changing, is published to the dashboard and is not overridden. Dashboard values outside the allowed range are replaced with the stream's current value.
+At `HIGH`, values edited on the dashboard are applied to the stream every loop while the `Live Tuning` command runs. Start and stop it from the dashboard, or bind [`getTelemetry().get().getLiveTuningCommand()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning) to a button.
+
+* Tunable values stay in sync both ways while it runs. A change made in code is published to the dashboard and isn't overridden. For example, a slow mode binding calling [`withScaleTranslation`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#axis-configuration), or a `BooleanSupplier` passed to [`withAllianceRelativeControl`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#field-orientation) changing.
+* Dashboard values outside the allowed range are replaced with the stream's current value.
 
 ## NetworkTables topics
 

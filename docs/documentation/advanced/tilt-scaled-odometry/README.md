@@ -8,9 +8,12 @@ icon: gauge-high
 
 # Tilt-scaled odometry
 
-**The idea:** when the robot drives over a field bump, a cable protector or up a ramp, its wheels count more distance than the robot really covers across the field, and a camera's position estimate can jump. The gyro knows how far the robot is tilted, so use that to shrink the wheel distances and to ignore the camera while the robot is tilted.
+**The idea:** when the robot drives over a field bump, a cable protector, or up a ramp, its wheels count more distance than the robot really covers. A camera's position estimate can jump too. The gyro knows how far the robot is tilted. Use that to shrink the wheel distances, and to ignore the camera while the robot is tilted.
 
-Odometry is the robot working out where it is on the field by adding up how far each wheel has turned. It treats the field as flat. On a 15 degree ramp, a wheel that rolls 1 m along the ramp only moves the robot about 0.97 m across the field, so the position estimate runs ahead. A wheel that spins in the air while the robot bounces over a bump moves the robot nowhere at all.
+Odometry is the robot working out where it is by adding up how far each wheel has turned. It treats the field as flat.
+
+* On a 15 degree ramp, a wheel that rolls 1 m along the ramp only moves the robot about 0.97 m across the field. So the position estimate runs ahead.
+* A wheel spinning in the air while the robot bounces over a bump moves the robot nowhere at all.
 
 This page is a reference: the two ways the example shrinks the wheel distances, and which YAMS call gives it each input. The [`tilt_scaled_odometry` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/tilt_scaled_odometry) in the YAMS repository puts it together, in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/tilt_scaled_odometry). [The tilt-scaled odometry example](the-example.md) shows which file does what.
 
@@ -26,11 +29,9 @@ None of this is part of YAMS itself: the scaling is plain robot code that reads 
 
 ## Read these first
 
-| Source | Read it for |
-| --- | --- |
-| WPILib [Pose Estimators](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html) | How `SwerveDrivePoseEstimator` adds up wheel distances, and how it blends in vision measurements. |
-| WPILib [Translation, Rotation, and Pose](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html) | The `Rotation3d` class the gyro's attitude comes in: roll, pitch and yaw. |
-| [Spectrum 3847's `TiltState`](https://github.com/Spectrum3847/2026-FM-SystemCore/blob/main/src/main/java/frc/robot/subsystems/swerve/TiltState.java) | A 2026 robot that tracks when it is crossing a field bump, to hold off vision and shots until it is level again. |
+* **WPILib [Pose Estimators](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html)**: How `SwerveDrivePoseEstimator` adds up wheel distances, and how it blends in vision measurements.
+* **WPILib [Translation, Rotation, and Pose](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html)**: The `Rotation3d` class the gyro's attitude comes in: roll, pitch and yaw.
+* **[Spectrum 3847's `TiltState`](https://github.com/Spectrum3847/2026-FM-SystemCore/blob/main/src/main/java/frc/robot/subsystems/swerve/TiltState.java)**: A 2026 robot that tracks when it is crossing a field bump, to hold off vision and shots until it is level again.
 
 ## How tilted is the robot?
 
@@ -47,7 +48,7 @@ With no roll, that is just the pitch. Both ways of shrinking the wheel distances
 Each loop, the example multiplies how far each wheel moved since the last loop by a scale between 0 and 1. The two modes pick that scale differently:
 
 * **`COSINE_PROJECTION`** uses `cos(tilt)`: 0.985 at 10 degrees, 0.966 at 15 degrees. This is the geometry of a wheel rolling up a slope with all four wheels on the ground: it gives the distance the robot really covers across the field. Use it for ramps and other smooth slopes. It is the example's default.
-* **`LINEAR_TRUST_RAMP`** falls in a straight line from 1 at `FULL_TRUST_TILT` (2 degrees in the example) to 0 at `ZERO_TRUST_TILT` (25 degrees): 0.65 at 10 degrees, 0.43 at 15 degrees. It is not geometry. It assumes that a robot tilted that far over a sharp bump probably has a wheel in the air, and trusts the wheels less the more it tilts, so the pose does not drift before a camera corrects it.
+* **`LINEAR_TRUST_RAMP`** falls in a straight line from 1 at `FULL_TRUST_TILT` (2 degrees in the example) to 0 at `ZERO_TRUST_TILT` (25 degrees). That's 0.65 at 10 degrees and 0.43 at 15 degrees. It isn't geometry. It assumes a robot tilted that far over a sharp bump probably has a wheel in the air. It trusts the wheels less the more the robot tilts, so the pose doesn't drift before a camera corrects it.
 
 `cos(tilt)` is exact when the robot drives straight up or down a slope. Driving across a slope, sideways to the way it falls, the wheels lose no distance, but the robot is still tilted, so the scale still shrinks them. For short ramps and bumps the error is small.
 
@@ -65,12 +66,18 @@ The check uses the robot's tilt now, not when the camera took the picture. Most 
 
 The example adds a second pose estimate beside the one YAMS keeps, so it needs no changes to YAMS. It reads everything it needs from the drive:
 
-| Concept | Read about it in | In YAMS |
-| --- | --- | --- |
-| The robot's roll and pitch | [Translation, Rotation, and Pose](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html) | [`drive.getGyroRotation3d()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) (see [The gyro](../../understanding/swerve-drive/gyro.md)), the gyro's full attitude. In simulation it has no tilt. |
-| How far each wheel has rolled | [Pose Estimators](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html) | [`drive.getModulePositions()`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose) |
-| The robot's heading | [Reading the heading](../../understanding/swerve-drive/gyro.md#reading-the-heading) | [`drive.getGyroRotation3d().toRotation2d()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro), the gyro's own heading. Not [`drive.getRotation()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro): that is YAMS's estimated heading, which vision and [`zeroOdometryHeading()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) change. |
-| A pose estimate from the scaled wheel distances | [The tilt-scaled odometry example](the-example.md) | The example's `TiltOdometryScaler` and its own `SwerveDrivePoseEstimator` |
+* **The robot's roll and pitch**
+  * Read about it in: [Translation, Rotation, and Pose](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html)
+  * In YAMS: [`drive.getGyroRotation3d()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) (see [The gyro](../../understanding/swerve-drive/gyro.md)), the gyro's full attitude. In simulation it has no tilt.
+* **How far each wheel has rolled**
+  * Read about it in: [Pose Estimators](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html)
+  * In YAMS: [`drive.getModulePositions()`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose)
+* **The robot's heading**
+  * Read about it in: [Reading the heading](../../understanding/swerve-drive/gyro.md#reading-the-heading)
+  * In YAMS: [`drive.getGyroRotation3d().toRotation2d()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro), the gyro's own heading. Not [`drive.getRotation()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro): that is YAMS's estimated heading, which vision and [`zeroOdometryHeading()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) change.
+* **A pose estimate from the scaled wheel distances**
+  * Read about it in: [The tilt-scaled odometry example](the-example.md)
+  * In YAMS: The example's `TiltOdometryScaler` and its own `SwerveDrivePoseEstimator`
 
 ## Tuning the YAMS side
 

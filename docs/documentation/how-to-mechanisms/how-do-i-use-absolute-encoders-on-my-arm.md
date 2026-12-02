@@ -72,7 +72,12 @@ An absolute encoder reads one rotation, and wraps at the ends of its range: its 
 [`withWrapping`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) only sets what the encoder reads: the arm's closed loop never goes the other way round to a setpoint, so it works with soft limits. Do not use [`withContinuousWrapping`](../reference/editor/config/closed-loop-control.md#withcontinuouswrapping) on an arm: it makes the closed loop take the shortest path, which could be through the arm's hard stops.
 
 {% hint style="info" %}
-Without [`withWrapping`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), a SPARK, Thrifty Nova or A301 absolute encoder reads **\[0, 1)**, and a `CANcoder` or `CANdi` keeps the range it has. Each motor controller accepts only the ranges its encoder can read: see [`withWrapping`](../reference/editor/config/encoders.md#withwrapping). A Thrifty Nova closing its loop on the encoder runs the loop itself only over **\[0, 1)**; with any other range the loop runs on the SystemCore. The range is one rotation of the **encoder**, so with `.withExternalEncoderGearing(...)` it is not one rotation of the arm.
+Without [`withWrapping`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement):
+
+* a SPARK, Thrifty Nova or A301 absolute encoder reads **\[0, 1)**
+* a `CANcoder` or `CANdi` keeps the range it has
+
+Each motor controller only accepts the ranges its encoder can read: see [`withWrapping`](../reference/editor/config/encoders.md#withwrapping). A Thrifty Nova closing its loop on the encoder only runs the loop itself over **\[0, 1)**. With any other range, the loop runs on the SystemCore. The range is one rotation of the **encoder**, so with `.withExternalEncoderGearing(...)` it isn't one rotation of the arm.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -221,7 +226,11 @@ The CTRE types come from Phoenix 6: `com.ctre.phoenix6.configs.TalonFXSConfigura
 
 ### Thrifty Nova + absolute encoder on the data port
 
-Pass `FeedbackSensorType.ABS` as the external encoder and tell the Nova which encoder is wired to its data port through the vendor config. The Nova runs this arm's PID, profile and feedforward itself, closing its loop on the encoder, which it reads over \[0, 1): set the zero offset so the wrap point, at the arm's zero, is outside the travel. For an arm that crosses it, set another range with [`withWrapping`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), and the loop runs on the SystemCore instead. A Thrifty `CanEncoder` on the same CAN bus works too: pass the `CanEncoder` object to `.withExternalEncoder(...)` instead.
+Pass `FeedbackSensorType.ABS` as the external encoder, and tell the Nova which encoder is wired to its data port through the vendor config.
+
+* The Nova runs this arm's PID, profile and feedforward itself, closing its loop on the encoder, which it reads over \[0, 1). Set the zero offset so the wrap point, at the arm's zero, is outside the travel.
+* For an arm that crosses it, set another range with [`withWrapping`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement). Then the loop runs on the SystemCore instead.
+* A Thrifty `CanEncoder` on the same CAN bus works too: pass the `CanEncoder` object to `.withExternalEncoder(...)` instead.
 
 ```java
 private final Nova armMotor = new Nova(0, 1, MotorType.NEO);
@@ -253,7 +262,9 @@ The Nova types come from ThriftyLib: `com.thrifty.nova.Nova`, `com.thrifty.nova.
 
 The A301 has an absolute encoder on its output shaft, after its gearbox. Pass the `A301` itself as the external encoder. YAMS applies the zero offset, inversion and wrapping range to its reading, and runs the arm's PID, profile and feedforward on the SystemCore. The A301 has no current limits, so leave out [`withStatorCurrentLimit`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings).
 
-Here the A301's 135:1 gearbox drives the arm's shaft directly, so the encoder turns once per arm turn and needs no [`withExternalEncoderGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-external-encoder). With a chain or gears after the A301, the encoder gearing is that ratio, such as `.withExternalEncoderGearing(3)` for a 3:1 chain, and the arm's travel times that ratio must stay under one rotation: see [Check your gear ratio and mount](how-do-i-use-absolute-encoders-on-my-arm.md#check-your-gear-ratio-and-mount).
+Here the A301's 135:1 gearbox drives the arm's shaft directly. So the encoder turns once per arm turn, and needs no [`withExternalEncoderGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-external-encoder).
+
+With a chain or gears after the A301, the encoder gearing is that ratio, such as `.withExternalEncoderGearing(3)` for a 3:1 chain. The arm's travel times that ratio must stay under one rotation: see [Check your gear ratio and mount](how-do-i-use-absolute-encoders-on-my-arm.md#check-your-gear-ratio-and-mount).
 
 ```java
 private final A301 armMotor = new A301(CANPorts.fromBusId(1), 1);

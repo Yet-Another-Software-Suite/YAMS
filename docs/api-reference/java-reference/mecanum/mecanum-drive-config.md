@@ -35,22 +35,18 @@ Each wheel is one [`SmartMotorController`](https://javadocs.yassrobotics.com/yam
 
 ## Wheels and speeds
 
-| Method                                                                          | Description                                                                                                                         |
-| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `withWheelDiameter(Distance diameter)` / `withWheelRadius(Distance radius)`     | Sets every wheel motor's mechanism circumference, so its position and velocity are wheel distance and speed.                       |
-| `withMaximumWheelSpeed(LinearVelocity speed)`                                   | The fastest a wheel may be asked to go. Wheel velocities are scaled down together to stay under it, keeping the direction of travel. |
-| `withMaximumChassisSpeed(LinearVelocity speed, AngularVelocity angularVelocity)` | The chassis' maximum speeds, used with the maximum wheel speed to desaturate, and by [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html) for full stick.            |
-| `withCenterOfRotation(Translation2d center)` / `withCenterOfRotation(Distance forward, Distance left)` | Rotate about a point other than the robot's center.                                         |
-| `withStartingPose(Pose2d pose)`                                                 | The pose odometry starts at.                                                                                                        |
+* **`withWheelDiameter(Distance diameter)` / `withWheelRadius(Distance radius)`**: Sets every wheel motor's mechanism circumference, so its position and velocity are wheel distance and speed.
+* **`withMaximumWheelSpeed(LinearVelocity speed)`**: The fastest a wheel may be asked to go. Wheel velocities are scaled down together to stay under it, keeping the direction of travel.
+* **`withMaximumChassisSpeed(LinearVelocity speed, AngularVelocity angularVelocity)`**: The chassis' maximum speeds, used with the maximum wheel speed to desaturate, and by [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html) for full stick.
+* **`withCenterOfRotation(Translation2d center)` / `withCenterOfRotation(Distance forward, Distance left)`**: Rotate about a point other than the robot's center.
+* **`withStartingPose(Pose2d pose)`**: The pose odometry starts at.
 
 ## Gyro
 
-| Method                                                    | Description                                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `withGyro(Supplier<Rotation3d> gyro)` / `withRotation(...)` | The robot's attitude, such as `pigeon::getRotation3d`. Required on a real robot.                                  |
-| `withGyroVelocity(Supplier<AngularVelocity> velocity)`    | The gyro's yaw rate, for the angular velocity skew correction. Derived from the heading when not set.               |
-| `withGyroHeadingAxis(GyroAxis axis)`                      | Which gyro axis points up through the robot, for a gyro mounted on its side.                                         |
-| `withGyroInverted(boolean inverted)`                      | Invert the heading.                                                                                                 |
+* **`withGyro(Supplier<Rotation3d> gyro)` / `withRotation(...)`**: The robot's attitude, such as `pigeon::getRotation3d`. Required on a real robot.
+* **`withGyroVelocity(Supplier<AngularVelocity> velocity)`**: The gyro's yaw rate, for the angular velocity skew correction. Derived from the heading when not set.
+* **`withGyroHeadingAxis(GyroAxis axis)`**: Which gyro axis points up through the robot, for a gyro mounted on its side.
+* **`withGyroInverted(boolean inverted)`**: Invert the heading.
 
 {% hint style="warning" %}
 The [`MecanumDrive`](mecanum-drive.md) calls the gyro supplier, and reads the odometry pods' encoders, while holding its lock. Keep them fast, and never let them wait on another thread. If one waits for a lock, or a result, from a thread that is itself waiting to use the drive, such as a vision thread calling `addVisionMeasurement(...)`, the two lock up. Read the gyro's latest value instead, as `pigeon::getRotation3d` does.
@@ -58,10 +54,8 @@ The [`MecanumDrive`](mecanum-drive.md) calls the gyro supplier, and reads the od
 
 ## Odometry pods
 
-| Method                                    | Description                                                                                                                                                       |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `withOdometryPods(OdometryPods pods)`     | Track the pose with [odometry pods](odometry-pods.md) instead of the wheels. With `twoPods` the heading comes from the gyro; with `threePods` the pods measure it. In simulation the drive simulates the pods. |
-| `getOdometryPods()`                       | The pods, as an `Optional<OdometryPods>`.                                                                                                                          |
+* **`withOdometryPods(OdometryPods pods)`**: Track the pose with [odometry pods](odometry-pods.md) instead of the wheels. With `twoPods` the heading comes from the gyro; with `threePods` the pods measure it. In simulation the drive simulates the pods.
+* **`getOdometryPods()`**: The pods, as an `Optional<OdometryPods>`.
 
 ## Chassis speed corrections
 

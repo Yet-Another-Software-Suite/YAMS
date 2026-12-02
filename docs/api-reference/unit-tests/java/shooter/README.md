@@ -4,9 +4,7 @@ A flywheel shooter and its motor controller on every motor controller, with each
 
 ## Test classes
 
-| Test class                     | Tests | What it checks                                                                                                                                                 |
-| ------------------------------ | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [ShooterTest](shooter-test.md) | 4     | Checks that a flywheel shooter and its motor controller respond to duty cycle and velocity commands on all six motor controllers with four closed loop setups. |
+* **[ShooterTest](shooter-test.md)** (4 tests): Checks that a flywheel shooter and its motor controller respond to duty cycle and velocity commands on all six motor controllers with four closed loop setups.
 
 ## Run the group
 

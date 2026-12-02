@@ -4,9 +4,7 @@ The four module swerve drive, and the SwerveInputStream aiming and telemetry tha
 
 ## Test files
 
-| Test file                               | Tests | What it checks                                                                                                                    |
-| --------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------- |
-| [SwerveDriveTest](swerve-drive-test.md) | 66    | Checks a simulated four module TalonFX swerve drive, plus SwerveInputStream telemetry, live tuning and aim options on that drive. |
+* **[SwerveDriveTest](swerve-drive-test.md)** (66 tests): Checks a simulated four module TalonFX swerve drive, plus SwerveInputStream telemetry, live tuning and aim options on that drive.
 
 ## Run the group
 

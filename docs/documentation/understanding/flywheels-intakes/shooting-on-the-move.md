@@ -4,7 +4,12 @@ icon: person-running
 
 # Shooting on the move
 
-A shooter on a moving robot needs a lead: [Shoot on the move](../../advanced/shoot-on-the-move/) lists where to learn the math and which YAMS call does each part, and [the shoot on the move example](../../advanced/shoot-on-the-move/the-example.md) walks through a complete robot in the YAMS repository. This page explains the idea, and what the Swerve Input Stream does for you.
+A shooter on a moving robot needs a lead.
+
+* [Shoot on the move](../../advanced/shoot-on-the-move/) lists where to learn the math, and which YAMS call does each part.
+* [The shoot on the move example](../../advanced/shoot-on-the-move/the-example.md) walks through a complete robot in the YAMS repository.
+
+This page explains the idea, and what the Swerve Input Stream does for you.
 
 ## The idea in one picture
 
@@ -31,7 +36,7 @@ Two things follow from this, and every firing strategy has to deal with both. Th
 
 ## What `SwerveInputStream` does, and what it leaves to you
 
-The stream's aim mode uses the simplest method there is, **point at the pose**. [`withAim`](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target) takes a target pose, works out the direction from the robot to it, and lets the drive's rotation PID controller turn the front of the robot that way while the left stick keeps translating.
+The stream's aim mode uses the simplest method there is: **point at the pose**. [`withAim`](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target) takes a target pose and works out the direction from the robot to it. The drive's rotation PID controller turns the front of the robot that way, while the left stick keeps driving.
 
 <figure><img src="../../.gitbook/assets/sis-aim.gif" alt="Animation of a robot driven left and right by the left stick while it stays facing a target on the field"><figcaption><p><code>withAim</code>: the left stick drives, and the robot keeps facing the target it is given.</p></figcaption></figure>
 

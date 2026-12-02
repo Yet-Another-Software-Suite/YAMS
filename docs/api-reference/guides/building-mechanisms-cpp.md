@@ -373,7 +373,10 @@ void SimulationPeriodic() override { pivot_->SimIterate(); }
 {% endhint %}
 
 {% hint style="warning" %}
-When running in simulation, the mechanism constructors throw their own configuration exception ([`ArmConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ArmConfigurationException.html), [`PivotConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/PivotConfigurationException.html) or [`ElevatorConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ElevatorConfigurationException.html)) if a value the physics model needs is missing: hard limits, starting position, and MOI for [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) and [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) (plus arm length for [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html)); carriage mass, height limits, starting position, and mechanism circumference for [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html).
+In simulation, the mechanism constructors throw their own configuration exception ([`ArmConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ArmConfigurationException.html), [`PivotConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/PivotConfigurationException.html) or [`ElevatorConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ElevatorConfigurationException.html)) if a value the physics model needs is missing:
+
+* **[`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) and [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html):** hard limits, starting position and MOI, plus arm length for an `Arm`.
+* **[`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html):** carriage mass, height limits, starting position and mechanism circumference.
 {% endhint %}
 
 ## If it did not work

@@ -45,9 +45,7 @@ The `SimSensorConfig` overload is the preferred way to create sensors; see [SimS
 
 ## Simulation methods
 
-| Method                                                                                    | Description                                                                                                                                                                                    |
-| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AddSimTrigger(const std::string& field, HAL_Value value, std::function<bool()> trigger)` | Registers a conditional override: whenever `trigger` returns `true`, the named field is set to `value` and Glass is updated. Use `SensorData::Convert()` to wrap a primitive in a `HAL_Value`. |
+* **`AddSimTrigger(const std::string& field, HAL_Value value, std::function<bool()> trigger)`**: Registers a conditional override: whenever `trigger` returns `true`, the named field is set to `value` and Glass is updated. Use `SensorData::Convert()` to wrap a primitive in a `HAL_Value`.
 
 ## SensorData
 

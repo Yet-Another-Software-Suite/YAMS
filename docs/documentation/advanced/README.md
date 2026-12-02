@@ -9,7 +9,7 @@ icon: flask
 
 Most robots never need anything on these pages. A robot that scores reliably from a few known spots will win more matches than one that tries something clever and misses, so build that robot first.
 
-These pages are for when you are curious anyway: you saw a team shoot while driving across the field and want to know how they did it, or you have a working robot and some time before the next event. Each one covers something that does not belong in YAMS itself, because every robot does it differently. Instead of a new YAMS feature, you get two things:
+These pages are for when you're curious. Maybe you saw a team shoot while driving across the field, or you have a working robot and some time before the next event. Each page covers something that doesn't belong in YAMS itself, because every robot does it differently. Instead of a new YAMS feature, you get two things:
 
 * **The idea**, in plain words, with links to the people who explain it best: blog posts, Chief Delphi threads, WPILib pages and other teams' code.
 * **A complete example robot** in the YAMS repository, in Java with Commands v2 and Commands v3, that you can run in simulation, read, and take apart. Each page tells you which file and which method does each part of the idea.
@@ -29,10 +29,8 @@ The examples live in [`examples/`](https://github.com/Yet-Another-Software-Suite
 
 ## In this section
 
-| Page | What the robot does |
-| --- | --- |
-| [Shoot on the move](shoot-on-the-move/) | Aims, sets its shooter speed and feeds only when the shot is ready, while it keeps driving. |
-| [Collision and jerk detection](collision-jerk-detection/) | Notices when it hits a wall or another robot, without mistaking hard driving for a hit. |
-| [Power health monitoring](power-health-monitoring/) | Watches the battery voltage and slows the drive smoothly as it sags, before the robot browns out. |
-| [Swerve skid detection](swerve-skid-detection/) | Spots a swerve wheel slipping on the carpet, using the gyro's turn rate, and counts it as rolling only as far as the gripping wheels did, so its position estimate stays right. |
-| [Tilt-scaled odometry](tilt-scaled-odometry/) | Uses the gyro's tilt to correct how far it thinks it has driven on ramps and bumps, and ignores the camera while tilted. |
+* **[Shoot on the move](shoot-on-the-move/)**: Aims, sets its shooter speed and feeds only when the shot is ready, while it keeps driving.
+* **[Collision and jerk detection](collision-jerk-detection/)**: Notices when it hits a wall or another robot, without mistaking hard driving for a hit.
+* **[Power health monitoring](power-health-monitoring/)**: Watches the battery voltage and slows the drive smoothly as it sags, before the robot browns out.
+* **[Swerve skid detection](swerve-skid-detection/)**: spots a swerve wheel slipping on the carpet, using the gyro's turn rate. It counts the slipping wheel as rolling only as far as the gripping wheels did, so the position estimate stays right.
+* **[Tilt-scaled odometry](tilt-scaled-odometry/)**: Uses the gyro's tilt to correct how far it thinks it has driven on ramps and bumps, and ignores the camera while tilted.

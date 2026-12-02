@@ -4,7 +4,13 @@
 **Header:** `#include <yams/motorcontrollers/simulation/BatterySim.hpp>`\
 **Doxygen:** [`BatterySim`](https://doxygen.yassrobotics.com/yams/classyams_1_1motorcontrollers_1_1simulation_1_1BatterySim.html)
 
-`BatterySim` models a single, shared robot battery in simulation. Every simulated `SmartMotorController` (via its `ArmSimSupplier`, `ElevatorSimSupplier`, or `DCMotorSimSupplier`, or directly from `SparkWrapper`/`NovaWrapper`/`A301Wrapper`/`TalonFXWrapper`/`TalonFXSWrapper`) registers its own supply current draw here every loop. `BatterySim` combines the currently-registered draw of every mechanism into one loaded-voltage calculation (using `wpi::sim::BatterySim::Calculate`), which the sim suppliers write to the simulated input voltage (`wpi::sim::RoboRioSim::SetVInVoltage(...)`), so voltage sag reflects the whole robot's load, not just one mechanism in isolation.
+`BatterySim` simulates one shared robot battery.
+
+1. Every simulated `SmartMotorController` registers its own supply current draw here every loop. That's through its `ArmSimSupplier`, `ElevatorSimSupplier` or `DCMotorSimSupplier`, or straight from `SparkWrapper`/`NovaWrapper`/`A301Wrapper`/`TalonFXWrapper`/`TalonFXSWrapper`.
+2. `BatterySim` combines every mechanism's current draw into one loaded voltage, with `wpi::sim::BatterySim::Calculate`.
+3. The sim suppliers write it to the simulated input voltage (`wpi::sim::RoboRioSim::SetVInVoltage(...)`).
+
+So the voltage sag reflects the whole robot's load, not just one mechanism alone.
 
 {% hint style="info" %}
 This class is entirely static and requires no setup for basic voltage sag under combined load: every built-in sim supplier and hardware wrapper registers with it automatically.
@@ -27,7 +33,7 @@ The current draw registered here comes directly out of each mechanism's physics 
 static wpi::units::volt_t CalculateVoltage(const void* id, wpi::units::ampere_t current);
 ```
 
-Registers `current` under `id` and returns the resulting loaded battery voltage across every registered id. `id` should be a stable identity for the calling mechanism; YAMS's built-in sim suppliers and hardware wrappers pass the address of the owning `SmartMotorController`, so each motor controller counts once.
+Registers `current` under `id`, and returns the resulting loaded battery voltage across every registered id. `id` should be a stable identity for the calling mechanism. YAMS's built-in sim suppliers and hardware wrappers pass the address of the owning `SmartMotorController`, so each motor controller counts once.
 
 ## Managing registered draws
 
@@ -45,7 +51,13 @@ static bool HasCurrent(const void* id);
 
 ## Discharge simulation
 
-By default, `BatterySim` holds a constant nominal voltage and resistance, enough to model sag under instantaneous combined load, but not a battery weakening over a match. Enable discharge modeling to layer state-of-charge tracking on top: current draw is integrated into amp-hours consumed over time (using `wpi::Timer::GetTimestamp()`, derated by discharge rate; see [Capacity Derating](battery-sim.md#capacity-derating) below), and the open-circuit voltage droops along a fixed discharge curve (flat through most of the charge, sagging quickly near depletion) while internal resistance rises as the battery empties.
+By default, `BatterySim` holds a constant voltage and resistance. That models sag under combined load, but not a battery weakening over a match.
+
+Turn on discharge modeling to add state-of-charge tracking on top:
+
+* Current draw is added up into amp-hours used over time (with `wpi::Timer::GetTimestamp()`), derated by discharge rate. See [Capacity Derating](battery-sim.md#capacity-derating) below.
+* The resting voltage droops along a fixed discharge curve: flat through most of the charge, sagging quickly near empty.
+* The internal resistance rises as the battery empties.
 
 ```cpp
 static void EnableDischarge(double batteryCapacityAmpHours, wpi::units::volt_t nominalVoltage,
@@ -101,7 +113,10 @@ Keys and values should span the full `[0, 1]` state-of-charge range. Querying ou
 
 ## Capacity derating
 
-Sealed lead-acid batteries deliver noticeably fewer amp-hours the faster they're discharged (the Peukert effect), unlike lithium chemistries, which stay close to their rated capacity across a wide range of discharge currents. A battery rated for 18 Ah at a light 0.9 A draw might only deliver \~11 Ah at a sustained 54 A draw, which is well within normal FRC match currents. `EnableDischarge(...)` derates the amp-hours consumed by a discharge-current → capacity-fraction table so the modeled state of charge drops faster under heavy sustained load, matching this behavior instead of assuming the full rated capacity is available at any current.
+Sealed lead-acid batteries deliver fewer amp-hours the faster they're drained (the Peukert effect). Lithium batteries stay close to their rated capacity across a wide range of currents.
+
+* A battery rated for 18 Ah at a light 0.9 A might only deliver \~11 Ah at a sustained 54 A, well within normal FRC match currents.
+* `EnableDischarge(...)` derates the amp-hours used with a table from discharge current to capacity fraction. So the modeled charge drops faster under heavy, sustained load, instead of assuming the full rated capacity at any current.
 
 ```cpp
 static void ReplaceCapacityDerating(const std::map<double, double>& currentToCapacityFraction);

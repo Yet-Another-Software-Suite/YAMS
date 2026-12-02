@@ -20,11 +20,9 @@ SwerveDriveTelemetryConfig(TelemetryVerbosity verbosity)   // same as new Swerve
 
 [`withTelemetryVerbosity(TelemetryVerbosity verbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29) turns on every field of a level and the levels below it.
 
-| Level  | Fields turned on                                                                                                                                                                                                                         |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `LOW`  | Pose, rotation from odometry, gyro rotation, current and desired module states, maximum module velocity, current and desired robot relative chassis speeds. Everything a dashboard's swerve drive widget needs.                         |
-| `MID`  | Everything in `LOW`, plus the field relative chassis speeds.                                                                                                                                                                             |
-| `HIGH` | Everything in `MID`, plus the tunable keys: the auto-align translation and rotation gains, target pose and enable, and the shared drive and azimuth motor gains, setpoints, voltages and enables used by live tuning.                    |
+* **`LOW`**: Pose, rotation from odometry, gyro rotation, current and desired module states, maximum module velocity, current and desired robot relative chassis speeds. Everything a dashboard's swerve drive widget needs.
+* **`MID`**: Everything in `LOW`, plus the field relative chassis speeds.
+* **`HIGH`**: Everything in `MID`, plus the tunable keys: the auto-align translation and rotation gains, target pose and enable, and the shared drive and azimuth motor gains, setpoints, voltages and enables used by live tuning.
 
 The auto-align gains are only published for a controller the drive has, and the target pose and enable only when it has both. The maximum module velocity is only published when the drive has one. The tunable keys start at the drive's configured values, not `0`.
 
@@ -39,28 +37,42 @@ The auto-align gains are only published for a controller the drive has, and the 
 
 ## Builder methods: fields
 
-| Method                                      | Key               | What it publishes                                                                                              |
-| ------------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------- |
-| [`withPose()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withPose%28%29)                                | `pose`            | The estimated pose, a `Pose2d`.                                                                                |
-| [`withRotation()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withRotation%28%29)                            | `rotation`        | The robot's rotation from odometry, which turns field relative speeds into module states, a `Rotation2d`.      |
-| [`withGyro()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withGyro%28%29)                                | `gyro`            | The gyro's rotation, a `Rotation2d`.                                                                           |
-| [`withMaximumModuleVelocity()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withMaximumModuleVelocity%28%29)               | `maxModuleVelocity` | The maximum module speed in meters per second, so a dashboard can scale its arrows. Only when the drive has one. |
-| [`withCurrentRobotRelativeChassisSpeeds()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withCurrentRobotRelativeChassisSpeeds%28%29)   | `chassis/current` | The measured robot relative speeds, a `ChassisVelocities`.                                                     |
-| [`withDesiredRobotRelativeChassisSpeeds()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withDesiredRobotRelativeChassisSpeeds%28%29)   | `chassis/desired` | The robot relative speeds last asked for.                                                                      |
-| [`withFieldRelativeChassisSpeeds()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withFieldRelativeChassisSpeeds%28%29)          | `chassis/field`   | The measured field relative speeds.                                                                            |
-| [`withCurrentModuleStates()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withCurrentModuleStates%28%29)                 | `states/current`  | Every module's measured speed and angle, a `SwerveModuleVelocity[]`.                                           |
-| [`withDesiredModuleStates()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withDesiredModuleStates%28%29)                 | `states/desired`  | Every module's speed and angle last asked for.                                                                 |
+* **[`withPose()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withPose%28%29)**
+  * Key: `pose`
+  * What it publishes: The estimated pose, a `Pose2d`.
+* **[`withRotation()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withRotation%28%29)**
+  * Key: `rotation`
+  * What it publishes: The robot's rotation from odometry, which turns field relative speeds into module states, a `Rotation2d`.
+* **[`withGyro()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withGyro%28%29)**
+  * Key: `gyro`
+  * What it publishes: The gyro's rotation, a `Rotation2d`.
+* **[`withMaximumModuleVelocity()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withMaximumModuleVelocity%28%29)**
+  * Key: `maxModuleVelocity`
+  * What it publishes: The maximum module speed in meters per second, so a dashboard can scale its arrows. Only when the drive has one.
+* **[`withCurrentRobotRelativeChassisSpeeds()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withCurrentRobotRelativeChassisSpeeds%28%29)**
+  * Key: `chassis/current`
+  * What it publishes: The measured robot relative speeds, a `ChassisVelocities`.
+* **[`withDesiredRobotRelativeChassisSpeeds()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withDesiredRobotRelativeChassisSpeeds%28%29)**
+  * Key: `chassis/desired`
+  * What it publishes: The robot relative speeds last asked for.
+* **[`withFieldRelativeChassisSpeeds()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withFieldRelativeChassisSpeeds%28%29)**
+  * Key: `chassis/field`
+  * What it publishes: The measured field relative speeds.
+* **[`withCurrentModuleStates()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withCurrentModuleStates%28%29)**
+  * Key: `states/current`
+  * What it publishes: Every module's measured speed and angle, a `SwerveModuleVelocity[]`.
+* **[`withDesiredModuleStates()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withDesiredModuleStates%28%29)**
+  * Key: `states/desired`
+  * What it publishes: Every module's speed and angle last asked for.
 
 ## Builder methods: custom fields
 
 [`withCustom(field, boolean value)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withCustom%28yams.core.telemetry.SwerveDriveTelemetry.BooleanTelemetryField,boolean%29) turns any field on (`true`) or off (`false`), including the tunable keys, which have no method of their own. It takes one field or an array of them, of any of the [`SwerveDriveTelemetry`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetry.html) field enums:
 
-| Enum                                         | Fields                                                                                                                                                                                                                                                                                                                                                              |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SwerveDriveTelemetry.StructTelemetryField`      | `Pose`, `Rotation`, `Gyro`, `CurrentRobotRelativeChassisSpeeds`, `DesiredRobotRelativeChassisSpeeds`, `FieldRelativeChassisSpeeds`, `TargetPose`                                                                                                                                                                                                                  |
-| `SwerveDriveTelemetry.StructArrayTelemetryField` | `CurrentModuleStates`, `DesiredModuleStates`                                                                                                                                                                                                                                                                                                                      |
-| `SwerveDriveTelemetry.DoubleTelemetryField`      | `MaximumModuleVelocity`, `TranslationP`, `TranslationI`, `TranslationD`, `RotationP`, `RotationI`, `RotationD`, `AutoAlignPoseX`, `AutoAlignPoseY`, `AutoAlignPoseRotation`, `ModulesDriveP`, `ModulesDriveI`, `ModulesDriveD`, `ModulesDriveKs`, `ModulesDriveKv`, `ModulesDriveKa`, `ModulesDriveVelocity`, `ModulesDriveVoltage`, `ModulesAzimuthP`, `ModulesAzimuthI`, `ModulesAzimuthD`, `ModulesAzimuthKs`, `ModulesAzimuthKv`, `ModulesAzimuthKa`, `ModulesAzimuthAngle`, `ModulesAzimuthVoltage` |
-| `SwerveDriveTelemetry.BooleanTelemetryField`     | `AutoAlignEnabled`, `ModulesDriveTuningEnabled`, `ModulesDriveInPlace`, `ModulesDriveVoltageEnabled`, `ModulesAzimuthTuningEnabled`, `ModulesAzimuthVoltageEnabled`                                                                                                                                                                                              |
+* **`SwerveDriveTelemetry.StructTelemetryField`**: `Pose`, `Rotation`, `Gyro`, `CurrentRobotRelativeChassisSpeeds`, `DesiredRobotRelativeChassisSpeeds`, `FieldRelativeChassisSpeeds`, `TargetPose`
+* **`SwerveDriveTelemetry.StructArrayTelemetryField`**: `CurrentModuleStates`, `DesiredModuleStates`
+* **`SwerveDriveTelemetry.DoubleTelemetryField`**: `MaximumModuleVelocity`, `TranslationP`, `TranslationI`, `TranslationD`, `RotationP`, `RotationI`, `RotationD`, `AutoAlignPoseX`, `AutoAlignPoseY`, `AutoAlignPoseRotation`, `ModulesDriveP`, `ModulesDriveI`, `ModulesDriveD`, `ModulesDriveKs`, `ModulesDriveKv`, `ModulesDriveKa`, `ModulesDriveVelocity`, `ModulesDriveVoltage`, `ModulesAzimuthP`, `ModulesAzimuthI`, `ModulesAzimuthD`, `ModulesAzimuthKs`, `ModulesAzimuthKv`, `ModulesAzimuthKa`, `ModulesAzimuthAngle`, `ModulesAzimuthVoltage`
+* **`SwerveDriveTelemetry.BooleanTelemetryField`**: `AutoAlignEnabled`, `ModulesDriveTuningEnabled`, `ModulesDriveInPlace`, `ModulesDriveVoltageEnabled`, `ModulesAzimuthTuningEnabled`, `ModulesAzimuthVoltageEnabled`
 
 ## Getters
 

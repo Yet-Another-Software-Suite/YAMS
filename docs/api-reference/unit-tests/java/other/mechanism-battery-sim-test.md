@@ -12,9 +12,7 @@ Checks that a mechanism's `simIterate()` leaves the shared [`BatterySim`](https:
 
 ## Tests
 
-| Test                                     | What it checks                                                                                                                                                                                                               |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `simIterateKeepsTheSharedBatteryVoltage` | A 100 A load from "the rest of the robot" sags the battery by more than 1 V, and the idle mechanism's next `simIterate()` leaves the voltage within 0.5 V of that sag. Runs on an [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html), [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html), [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) and [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html). |
+* **`simIterateKeepsTheSharedBatteryVoltage`**: A 100 A load from "the rest of the robot" sags the battery by more than 1 V, and the idle mechanism's next `simIterate()` leaves the voltage within 0.5 V of that sag. Runs on an [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html), [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html), [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) and [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html).
 
 ## Run it
 

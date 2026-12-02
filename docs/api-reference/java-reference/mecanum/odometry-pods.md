@@ -19,23 +19,20 @@ config.withOdometryPods(OdometryPods.twoPods(
 
 ## Factories
 
-| Factory                                                                                                                            | Description                                                                                                  |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `static twoPods(Encoder xPod, Translation2d xLocation, Encoder yPod, Translation2d yLocation)`                                     | One pod reading forward and one reading left, with the heading from the gyro. The usual FTC layout.         |
-| `static threePods(Encoder leftXPod, Translation2d leftXLocation, Encoder rightXPod, Translation2d rightXLocation, Encoder yPod, Translation2d yLocation)` | Two pods reading forward on either side of the center and one reading left. The pods measure the heading. |
+* **`static twoPods(Encoder xPod, Translation2d xLocation, Encoder yPod, Translation2d yLocation)`**: One pod reading forward and one reading left, with the heading from the gyro. The usual FTC layout.
+* **`static threePods(Encoder leftXPod, Translation2d leftXLocation, Encoder rightXPod, Translation2d rightXLocation, Encoder yPod, Translation2d yLocation)`**: Two pods reading forward on either side of the center and one reading left. The pods measure the heading.
 
-Each forward (X) pod's encoder must count up when the robot moves forward, and the left (Y) pod's when it moves left. `threePods` throws an `IllegalArgumentException` if the forward pods are the same distance from the center sideways, since then they can't see the robot turn.
+* Each forward (X) pod's encoder must count up when the robot moves forward, and the left (Y) pod's when it moves left.
+* `threePods` throws an `IllegalArgumentException` if the forward pods are the same distance sideways from the center, since then they can't see the robot turn.
 
 ## Methods
 
-| Method                                                   | Returns               | Description                                                                                                         |
-| -------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `getDistances()`                                         | `Distance[]`          | How far each pod has rolled, from its encoder's `getDistance()` in meters.                                          |
-| `getEncoders()`                                          | `List<Encoder>`       | Each pod's encoder, in the order they were given.                                                                   |
-| `getLocations()`                                         | `List<Translation2d>` | Where each pod touches the floor, in the order they were given.                                                     |
-| `measuresHeading()`                                      | `boolean`             | True for `threePods`, which measure the heading; false for `twoPods`, which take it from the gyro.                  |
-| `toTwist(Distance[] podDeltas, Rotation2d headingDelta)` | `Twist2d`             | How the robot moved, in its own frame, from how far each pod rolled. `headingDelta` is the gyro's turn, ignored when the pods measure the heading. Pods off the robot's center roll when it turns; this takes that out. |
-| `toPodDeltas(Twist2d twist)`                             | `Distance[]`          | How far each pod rolls when the robot moves by `twist`.                                                             |
+* **`getDistances()`** (returns `Distance[]`): How far each pod has rolled, from its encoder's `getDistance()` in meters.
+* **`getEncoders()`** (returns `List<Encoder>`): Each pod's encoder, in the order they were given.
+* **`getLocations()`** (returns `List<Translation2d>`): Where each pod touches the floor, in the order they were given.
+* **`measuresHeading()`** (returns `boolean`): True for `threePods`, which measure the heading; false for `twoPods`, which take it from the gyro.
+* **`toTwist(Distance[] podDeltas, Rotation2d headingDelta)`** (returns `Twist2d`): How the robot moved, in its own frame, from how far each pod rolled. `headingDelta` is the gyro's turn, ignored when the pods measure the heading. Pods off the robot's center roll when it turns; this takes that out.
+* **`toPodDeltas(Twist2d twist)`** (returns `Distance[]`): How far each pod rolls when the robot moves by `twist`.
 
 ## Simulation
 

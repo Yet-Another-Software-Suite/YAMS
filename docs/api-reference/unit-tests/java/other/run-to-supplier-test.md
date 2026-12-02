@@ -12,10 +12,8 @@ Checks the Commands v2 `runTo(Supplier, tolerance)` command. It must follow the 
 
 ## Tests
 
-| Test                                   | What it checks                                                                                                                                      |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `followsATargetThatChangesWhileItRuns` | The target changes from 30° to 60° right after the command starts. Within 4 s the command ends with the pivot within 3° of 60°, not stopped at 30°. |
-| `keepsRunningUntilItReachesTheTarget`  | With a 45° target, the command is still running after 0.04 s, before the pivot gets near it.                                                        |
+* **`followsATargetThatChangesWhileItRuns`**: The target changes from 30° to 60° right after the command starts. Within 4 s the command ends with the pivot within 3° of 60°, not stopped at 30°.
+* **`keepsRunningUntilItReachesTheTarget`**: With a 45° target, the command is still running after 0.04 s, before the pivot gets near it.
 
 ## Run it
 

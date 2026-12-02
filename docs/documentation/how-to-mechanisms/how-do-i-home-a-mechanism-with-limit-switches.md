@@ -100,7 +100,10 @@ The trigger runs its command once each time the switch goes from released to pre
 
 ## Home on demand: drive onto the switch
 
-The trigger above homes the arm whenever it happens to press the switch. To home it on purpose (at the start of autonomous, or from a button in the pits), drive it slowly toward the switch until it is pressed, then set the encoder. A low voltage is enough to move it without slamming the hard stop; start around 1 to 2 volts and raise it only if the arm does not move. Negative voltage here moves the arm down toward the lower switch; flip the sign if yours is the other way.
+The trigger above homes the arm whenever it happens to press the switch. To home it on purpose (at the start of autonomous, or from a button in the pits), drive it slowly toward the switch until it's pressed, then set the encoder.
+
+* A low voltage moves it without slamming the hard stop. Start around 1 to 2 volts, and raise it only if the arm doesn't move.
+* Negative voltage here moves the arm down toward the lower switch. Flip the sign if yours is the other way.
 
 {% tabs %}
 {% tab title="Commands v2" %}
@@ -154,7 +157,13 @@ public Command home() {
 
 ### The switch is wired or read like an older controller's
 
-A SystemCore Smart IO port is the opposite of the DIO ports on older FRC controllers. It has a pull-down resistor, not a pull-up, and runs at 3.3 V. Wire a switch between the port's **signal** and **power** pins: the input reads low (`false`) while the switch is open, and high (`true`) while it is closed. A normally open switch therefore reads `true` while it is pressed, so its field is [`input.get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods). A normally closed switch reads `false` while it is pressed, so its field is `!input.get()`. See [Digital Inputs - Hardware](https://docs.wpilib.org/en/latest/docs/hardware/sensors/digital-inputs-hardware.html).
+A SystemCore Smart IO port is the opposite of the DIO ports on older FRC controllers. It has a pull-down resistor, not a pull-up, and runs at 3.3 V.
+
+* Wire a switch between the port's **signal** and **power** pins. The input reads low (`false`) while the switch is open, and high (`true`) while it's closed.
+* A **normally open** switch reads `true` while pressed, so its field is [`input.get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods).
+* A **normally closed** switch reads `false` while pressed, so its field is `!input.get()`.
+
+See [Digital Inputs - Hardware](https://docs.wpilib.org/en/latest/docs/hardware/sensors/digital-inputs-hardware.html).
 
 Code ported from an older robot often reads `!input.get()`, because the older controllers' pull-up made a pressed switch read `false`. On a SystemCore that reads backwards, and the mechanism homes whenever the switch is _not_ pressed.
 
@@ -166,11 +175,16 @@ Check the switch before trusting it: press it by hand and watch the field on you
 
 ### Soft limits keep the mechanism off the switch
 
-Put the soft limit at the hard stop, where the switch is pressed. A soft limit inside the hard stop stops the mechanism before it reaches the switch, so the switch only homes it when it is already resting there, such as when the robot turns on. A homing command does not get around this: on a TalonFX or TalonFXS in `CLOSED_LOOP` mode, YAMS sets the soft limits on the Talon itself, and the Talon stops every request at them, including the voltage of `home()`.
+Put the soft limit at the hard stop, where the switch is pressed. A soft limit inside the hard stop stops the mechanism before it reaches the switch. Then the switch only homes it when it's already resting there, such as when the robot turns on.
+
+A homing command doesn't get around this. On a TalonFX or TalonFXS in `CLOSED_LOOP` mode, YAMS sets the soft limits on the Talon itself, and the Talon stops every request at them, including the voltage of `home()`.
 
 ### The encoder is set every loop
 
-Home with `onTrue`, which sets the encoder once, as the switch is pressed. `whileTrue`, or an `if` in `periodic()`, sets it every loop while the switch is held. A mechanism often rests on its lower switch for most of a match, so that's a write to the motor controller every 20 ms, and a Talon waits for each one to be acknowledged. It also holds the encoder at the hard stop while the switch is pressed, so the encoder doesn't follow the mechanism through the last bit of the switch's travel. Home on the rising edge (`onTrue`, the moment the switch is pressed). `onFalse` is the falling edge: it homes as the mechanism leaves the switch, and where that happens depends on which way the mechanism moves and on the switch's hysteresis.
+Home with `onTrue`. It sets the encoder once, the moment the switch is pressed (the rising edge).
+
+* **Not `whileTrue`, or an `if` in `periodic()`:** those set it every loop while the switch is held. A mechanism often rests on its lower switch for most of a match, so that's a write to the motor controller every 20 ms, and a Talon waits for each one to be acknowledged. It also holds the encoder at the hard stop while the switch is pressed, so the encoder doesn't follow the mechanism through the last bit of the switch's travel.
+* **Not `onFalse`:** that's the falling edge. It homes as the mechanism leaves the switch, and where that happens depends on which way the mechanism moves and on the switch's hysteresis.
 
 ### The switch is not where the hard stop is
 
@@ -178,7 +192,9 @@ Homing sets the encoder to where the mechanism is when the switch is pressed. A 
 
 ### The switch bends or moves
 
-The mechanism hits its switches at the hard stops, which can bend them, shift their mounts or wear their levers. A switch that moves presses at a different position, so homing sets the wrong position, and the mechanism is off by that much until it homes again. Check the switches regularly, such as in pit checks: that they are tight and straight, and that the mechanism reads the hard stop when it presses each one.
+The mechanism hits its switches at the hard stops, which can bend them, shift their mounts or wear their levers. A switch that moves presses at a different position. Then homing sets the wrong position, and the mechanism is off by that much until it homes again.
+
+Check the switches regularly, such as in pit checks: that they're tight and straight, and that the mechanism reads the hard stop when it presses each one.
 
 ### The `Sensor` is declared before the mechanism
 

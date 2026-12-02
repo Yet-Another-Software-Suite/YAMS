@@ -122,14 +122,24 @@ Stored, but not used yet: they change nothing. Use the qelms and the control eff
 
 Every value is a starting point. Change one at a time, as in [Tune it live](../../how-to-tuning/how-do-i-use-lqr/#tune-it-live).
 
-| Parameter                      | Start at                                                                         | Change it when                                                                   |
-| ------------------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Position qelms (arm, elevator) | `Radians.of(0.1)` (about 6°), `Meters.of(0.05)`                                  | Lower it if the mechanism is slow to reach the setpoint.                         |
-| Velocity qelms                 | `RadiansPerSecond.of(1.0)`, `MetersPerSecond.of(0.5)`                            | Lower it if an arm or elevator overshoots, or a flywheel is slow to reach speed. |
-| Model trust                    | `Radians.of(0.01)`, `RadiansPerSecond.of(0.1)`, or the same in meters            | Raise it if the estimate lags behind the real mechanism.                         |
-| Encoder trust                  | `Radians.of(0.01)`, `RadiansPerSecond.of(0.1)` on a flywheel, `Meters.of(0.001)` | Raise it if the output is noisy.                                                 |
-| [`withControlEffort`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods)            | `Volts.of(12)`                                                                   | Lower it for a gentler response.                                                 |
-| [`withMaxVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods)               | `Volts.of(12)`                                                                   | Lower it to cap the output.                                                      |
+* **Position qelms (arm, elevator)**
+  * Start at: `Radians.of(0.1)` (about 6°), `Meters.of(0.05)`
+  * Change it when: Lower it if the mechanism is slow to reach the setpoint.
+* **Velocity qelms**
+  * Start at: `RadiansPerSecond.of(1.0)`, `MetersPerSecond.of(0.5)`
+  * Change it when: Lower it if an arm or elevator overshoots, or a flywheel is slow to reach speed.
+* **Model trust**
+  * Start at: `Radians.of(0.01)`, `RadiansPerSecond.of(0.1)`, or the same in meters.
+  * Change it when: Raise it if the estimate lags behind the real mechanism.
+* **Encoder trust**
+  * Start at: `Radians.of(0.01)`, `RadiansPerSecond.of(0.1)` on a flywheel, `Meters.of(0.001)`
+  * Change it when: Raise it if the output is noisy.
+* **[`withControlEffort`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods)**
+  * Start at: `Volts.of(12)`
+  * Change it when: Lower it for a gentler response.
+* **[`withMaxVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods)**
+  * Start at: `Volts.of(12)`
+  * Change it when: Lower it to cap the output.
 
 The qelms and trusts have no defaults: [`withFlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods), [`withArm`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods) or [`withElevator`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods) sets them.
 

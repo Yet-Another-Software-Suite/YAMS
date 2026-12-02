@@ -4,7 +4,9 @@ icon: compass
 
 # How do I use a gyro mounted on its side?
 
-A swerve drive needs the robot's heading, which is rotation about the axis pointing up through the robot. A gyro mounted flat reports that as its yaw. If packaging forces you to mount the gyro on its side (for example vertically on a superstructure plate), the robot turning shows up as the gyro's roll or pitch instead, and a [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) reading yaw will see almost no heading change. [`SwerveDriveConfig.withGyroHeadingAxis(GyroAxis)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) tells YAMS which gyro axis points up, so the heading and tilt are read correctly without any math in your robot code.
+A swerve drive needs the robot's heading: its rotation around the axis pointing up through the robot. A gyro mounted flat reports that as its yaw.
+
+If you have to mount the gyro on its side (for example upright on a superstructure plate), the robot turning shows up as the gyro's roll or pitch instead. A [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) reading yaw would see almost no heading change. [`SwerveDriveConfig.withGyroHeadingAxis(GyroAxis)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) tells YAMS which gyro axis points up, so the heading and tilt are read correctly, with no math in your robot code.
 
 ## Give the drive the gyro's full attitude
 
@@ -16,11 +18,15 @@ A swerve drive needs the robot's heading, which is rotation about the axis point
 
 <figure><img src="../.gitbook/assets/gyro-axes.png" alt="Three drawings of a gyro on a robot chassis with its X, Y and Z axes. Mounted flat, Z points up, X to the front and Y to the left: GyroAxis.YAW. Standing on its side with X pointing up, Y to the robot&#x27;s left and Z to the back: GyroAxis.ROLL. Standing on its side with Y pointing up, X to the robot&#x27;s front and Z to the right: GyroAxis.PITCH"><figcaption><p>Find the gyro axis that points up, and pick the matching <code>GyroAxis</code>.</p></figcaption></figure>
 
-| [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis)      | Gyro mounting                                                                                      | Robot turning shows up as |
-| --------------- | -------------------------------------------------------------------------------------------------- | ------------------------- |
-| `YAW` (default) | Flat, the gyro's Z axis points up                                                                  | The gyro's yaw            |
-| `ROLL`          | On its side, the gyro's X axis points up. The gyro's Y axis is taken to point to the robot's left  | The gyro's roll           |
-| `PITCH`         | On its side, the gyro's Y axis points up. The gyro's X axis is taken to point to the robot's front | The gyro's pitch          |
+* **`YAW` (default)**
+  * Gyro mounting: Flat, the gyro's Z axis points up.
+  * Robot turning shows up as: The gyro's yaw.
+* **`ROLL`**
+  * Gyro mounting: On its side, the gyro's X axis points up. The gyro's Y axis is taken to point to the robot's left.
+  * Robot turning shows up as: The gyro's roll.
+* **`PITCH`**
+  * Gyro mounting: On its side, the gyro's Y axis points up. The gyro's X axis is taken to point to the robot's front.
+  * Robot turning shows up as: The gyro's pitch.
 
 {% tabs %}
 {% tab title="Java" %}

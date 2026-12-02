@@ -12,10 +12,8 @@ Checks which settings a TalonFX or TalonFXS keeps when the config uses `withRese
 
 ## Tests
 
-| Test                                        | What it checks                                                                                                                                     |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `keepsTheSavedSettingsWithoutAVendorConfig` | Without a vendor config, the device's deadband is still 0.05 after construction and after applying the config again. Runs on TalonFX and TalonFXS. |
-| `vendorConfigWinsOverTheSavedSettings`      | With a vendor config, the device's deadband is 0.1 after construction and after applying the config again. Runs on TalonFX and TalonFXS.           |
+* **`keepsTheSavedSettingsWithoutAVendorConfig`**: Without a vendor config, the device's deadband is still 0.05 after construction and after applying the config again. Runs on TalonFX and TalonFXS.
+* **`vendorConfigWinsOverTheSavedSettings`**: With a vendor config, the device's deadband is 0.1 after construction and after applying the config again. Runs on TalonFX and TalonFXS.
 
 ## Run it
 

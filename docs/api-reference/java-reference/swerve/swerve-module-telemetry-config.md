@@ -23,15 +23,22 @@ SwerveModuleTelemetryConfig(TelemetryVerbosity verbosity)   // same as new Swerv
 
 ## Builder methods
 
-| Method                                                 | Key       | Description                                                                                         |
-| ------------------------------------------------------ | --------- | --------------------------------------------------------------------------------------------------- |
-| [`withAbsoluteEncoder()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withAbsoluteEncoder%28%29)                                | `encoder` | The absolute encoder's angle in degrees, raw, with no offset: with the wheel forward, it is the offset. |
-| [`withState()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withState%28%29)                                          | `state`   | The module's measured speed and angle, a `SwerveModuleVelocity`.                                     |
-| [`withDataLogName(String dataLogName)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withDataLogName%28java.lang.String%29)                  |           | Records the module's telemetry to a DataLog entry with this name.                                   |
-| [`withNetworkTables(boolean NT4Telemetry)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withNetworkTables%28boolean%29)              |           | Turns NetworkTables publishing on or off. On by default.                                            |
-| [`withoutNetworkTables()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withoutNetworkTables%28%29)                               |           | Turns NetworkTables publishing off.                                                                 |
-| [`withTelemetryVerbosity(TelemetryVerbosity verbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29) |           | Turns on a verbosity level's fields, as above.                                                      |
-| [`withCustom(field, boolean value)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withCustom%28yams.core.telemetry.SwerveModuleTelemetry.DoubleTelemetryField,boolean%29)                     |           | Turns a `SwerveModuleTelemetry.DoubleTelemetryField` (`AbsoluteEncoder`) or `SwerveModuleTelemetry.StructTelemetryField` (`State`), or an array of either, on or off. |
+* **[`withAbsoluteEncoder()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withAbsoluteEncoder%28%29)**
+  * Key: `encoder`
+  * Description: The absolute encoder's angle in degrees, raw, with no offset: with the wheel forward, it is the offset.
+* **[`withState()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withState%28%29)**
+  * Key: `state`
+  * Description: The module's measured speed and angle, a `SwerveModuleVelocity`.
+* **[`withDataLogName(String dataLogName)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withDataLogName%28java.lang.String%29)**
+  * Description: Records the module's telemetry to a DataLog entry with this name.
+* **[`withNetworkTables(boolean NT4Telemetry)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withNetworkTables%28boolean%29)**
+  * Description: Turns NetworkTables publishing on or off. On by default.
+* **[`withoutNetworkTables()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withoutNetworkTables%28%29)**
+  * Description: Turns NetworkTables publishing off.
+* **[`withTelemetryVerbosity(TelemetryVerbosity verbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29)**
+  * Description: Turns on a verbosity level's fields, as above.
+* **[`withCustom(field, boolean value)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withCustom%28yams.core.telemetry.SwerveModuleTelemetry.DoubleTelemetryField,boolean%29)**
+  * Description: Turns a `SwerveModuleTelemetry.DoubleTelemetryField` (`AbsoluteEncoder`) or `SwerveModuleTelemetry.StructTelemetryField` (`State`), or an array of either, on or off.
 
 ## Getters
 

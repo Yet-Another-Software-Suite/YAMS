@@ -46,9 +46,7 @@ The [`SensorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms
 
 ## Simulation methods
 
-| Method                                                                 | Description                                                                                                                                                                                       |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `addSimTrigger(String field, HALValue value, BooleanSupplier trigger)` | Registers a conditional override: whenever `trigger` returns `true`, the named field is set to `value` and Glass is updated. Use [`SensorData.convert()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29) to produce a `HALValue` from a primitive. |
+* **`addSimTrigger(String field, HALValue value, BooleanSupplier trigger)`**: Registers a conditional override: whenever `trigger` returns `true`, the named field is set to `value` and Glass is updated. Use [`SensorData.convert()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/SensorData.html#convert%28boolean%29) to produce a `HALValue` from a primitive.
 
 ## SensorData
 

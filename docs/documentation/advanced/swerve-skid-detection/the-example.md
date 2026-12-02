@@ -7,7 +7,12 @@ icon: code
 
 # The swerve skid detection example
 
-The [`swerve_skid_detection` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/swerve_skid_detection) in the YAMS repository is a swerve robot that keeps a second, skid-filtered estimate of where it is on the field. A `SkidDetector` checks the wheels every loop, and a separate `SwerveDrivePoseEstimator` adds up how far each wheel rolled. While all four wheels grip, every wheel counts. When the skid ratio goes above `1.35`, each slipping wheel is counted as rolling as far as the gripping wheels say it did, so the estimate keeps moving at the robot's real speed. It comes in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/swerve_skid_detection).
+The [`swerve_skid_detection` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/swerve_skid_detection) is a swerve robot that keeps a second, skid-filtered estimate of where it is on the field. It comes in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/swerve_skid_detection).
+
+* A `SkidDetector` checks the wheels every loop.
+* A separate `SwerveDrivePoseEstimator` adds up how far each wheel rolled.
+* While all four wheels grip, every wheel counts.
+* When the skid ratio goes above `1.35`, each slipping wheel counts as rolling as far as the gripping wheels say. The estimate keeps moving at the robot's real speed.
 
 [Swerve skid detection](./) is the reference for the ideas, and explains why the gyro's turn rate is needed. This page connects them to the code: what each file does, and where each idea lives in it.
 
@@ -59,7 +64,10 @@ Add `NT:/Mechanisms/swerve/field` to a 2D field. It shows the robot and the `Fil
 {% endstep %}
 {% endstepper %}
 
-**What you should see:** simulated wheels never slip, so `Ratio` stays at about `1.0`, `IsSkidding` stays `false`, `SlippingModuleCount` stays at `0`, and `Filtered Pose` sits on top of the robot as it drives. The simulation shows the wiring works, not that a skid is caught. `SkidDetectorTest` checks the detecting itself: it feeds the detector two slipping left wheels, one slipping wheel, crawling speeds and random driving with no slip, and checks that a slipping wheel gets the gripping wheels' travel. To see a skid, try it on the robot: drive slowly into a wall, or have someone push the robot sideways while it drives, and watch `Ratio` jump above `1.35`.
+**What you should see:** simulated wheels never slip. So `Ratio` stays at about `1.0`, `IsSkidding` stays `false`, `SlippingModuleCount` stays at `0`, and `Filtered Pose` sits on top of the robot as it drives. The simulation shows the wiring works, not that a skid is caught.
+
+* `SkidDetectorTest` checks the detecting itself. It feeds the detector two slipping left wheels, one slipping wheel, crawling speeds and random driving with no slip. It checks that a slipping wheel gets the gripping wheels' travel.
+* To see a skid, try it on the robot: drive slowly into a wall, or have someone push the robot sideways while it drives. Watch `Ratio` jump above `1.35`.
 
 In simulation, the example uses the drive's own turn rate ([`drive.getFieldRelativeSpeed().omega`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose)) in place of the gyro's, because the simulated Pigeon 2 does not report one. That is the wheel-fit turn rate the reference page warns about, and it is only safe because simulated wheels cannot slip. On the robot, `getGyroYawRate()` reads the Pigeon 2.
 
@@ -79,9 +87,19 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `m
 
 ## Detecting skids with the gyro's turn rate
 
-`detect(...)` works out each wheel's translational speed, skips the check while the slowest wheel is under the deadband, and then decides which wheels slip. A wheel slips when its speed is more than the threshold away from the median wheel speed. When two wheels slip together (both left wheels, say), the median lands between the two pairs and no wheel is far enough from it, so it flags the wheels that are more than the threshold faster than the slowest one instead.
+`detect(...)` works out each wheel's translational speed. It skips the check while the slowest wheel is under the deadband. Then it decides which wheels slip:
 
-`updateFilteredOdometry()` runs every loop from `periodic()`. It calls `detect(...)`, then `correctSlippingDeltas(...)`, which replaces each slipping wheel's new distance with the distance the gripping wheels say it rolled. It averages the gripping wheels' travel, after taking out the turn the gyro measured, then works out how far the slipping wheel moved along the way it points. Just skipping a slipping wheel would not work: the pose estimator would read it as stopped, and count about a quarter less travel with four wheels. The filtered estimator gets the gyro's own angle, [`drive.getGyroRotation3d().toRotation2d()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro), because [`drive.getRotation()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) is YAMS's estimated heading, which vision and [`zeroOdometryHeading()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) change.
+* A wheel slips when its speed is more than the threshold away from the median wheel speed.
+* When two wheels slip together (both left wheels, say), the median lands between the two pairs, and no wheel is far enough from it. So instead it flags the wheels that are more than the threshold faster than the slowest one.
+
+`updateFilteredOdometry()` runs every loop from `periodic()`:
+
+1. It calls `detect(...)`.
+2. Then `correctSlippingDeltas(...)` replaces each slipping wheel's new distance with the distance the gripping wheels say it rolled. It averages the gripping wheels' travel, takes out the turn the gyro measured, and works out how far the slipping wheel moved along the way it points.
+
+Just skipping a slipping wheel wouldn't work: the pose estimator would read it as stopped, and count about a quarter less travel with four wheels.
+
+The filtered estimator gets the gyro's own angle, [`drive.getGyroRotation3d().toRotation2d()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro). It doesn't use [`drive.getRotation()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro), because that's YAMS's estimated heading, which vision and [`zeroOdometryHeading()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) change.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}

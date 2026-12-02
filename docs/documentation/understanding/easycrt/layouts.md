@@ -42,7 +42,12 @@ The code is in [Solve once at startup and seed the motor](setup.md#solve-once-at
 
 <figure><img src="../../.gitbook/assets/easycrt-compound.png" alt="A 60 tooth shared gear and a 40 tooth drive gear on the same shaft, with the drive gear meshing with the turret gear, so the tooth counts do not cancel"><figcaption><p>Two different gears on one shaft change the ratio.</p></figcaption></figure>
 
-Both pinions mesh with a second gear fixed to the same shaft as the motor's drive gear. Two different gears on one shaft do not cancel, so the shortcut does not work. Give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) the 60 tooth gear, which makes `solve` return the shaft angle, and multiply by the shaft to turret [`MechanismGearing`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/mechanism-gearing). The same applies whenever the shared gear sits behind a gearbox stage. The pinions turn the same way as the turret.
+Both pinions mesh with a second gear, fixed to the same shaft as the motor's drive gear. Two different gears on one shaft don't cancel, so the shortcut doesn't work.
+
+* Give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) the 60 tooth gear. Then `solve` returns the shaft angle.
+* Multiply by the shaft-to-turret [`MechanismGearing`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/mechanism-gearing).
+
+The same applies whenever the shared gear sits behind a gearbox stage. The pinions turn the same way as the turret.
 
 {% tabs %}
 {% tab title="Java" %}

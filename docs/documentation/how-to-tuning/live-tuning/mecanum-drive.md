@@ -49,15 +49,27 @@ Tune the wheel motors before drive to pose: drive to pose can only be as good as
 
 The wheel keys are shared. One value is applied to all four motors, which is what you want when the wheels are built the same.
 
-| You type (`NT:/Tuning/<name>/`)        | Units             | What it is                                                                                                                         |
-| -------------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `wheels/drive/enabled`                 | Boolean           | Run the wheel motors while `true`.                                                                                                 |
-| `wheels/drive/velocity`                | Meters per second | Wheel speed for every wheel.                                                                                                       |
-| `wheels/drive/inplace`                 | Boolean           | `false`: every wheel drives forward and the robot drives straight. `true`: each wheel turns the way it does to spin the robot, and the robot spins in place. |
-| `wheels/drive/feedback/p`, `i`, `d`    | PID gains         | Wheel motor feedback gains.                                                                                                        |
-| `wheels/drive/feedforward/s`, `v`, `a` | Feedforward gains | Wheel motor kS, kV, kA.                                                                                                            |
-| `wheels/drive/voltage/enabled`         | Boolean           | Drive the wheel motors at `voltage/setpoint` instead of the velocity. See [Characterize the wheels](mecanum-drive.md#characterize-the-wheels). |
-| `wheels/drive/voltage/setpoint`        | Volts             | Voltage for every wheel motor.                                                                                                     |
+* **`wheels/drive/enabled`**
+  * Units: Boolean.
+  * What it is: Run the wheel motors while `true`.
+* **`wheels/drive/velocity`**
+  * Units: Meters per second.
+  * What it is: Wheel speed for every wheel.
+* **`wheels/drive/inplace`**
+  * Units: Boolean.
+  * What it is: `false`: every wheel drives forward and the robot drives straight. `true`: each wheel turns the way it does to spin the robot, and the robot spins in place.
+* **`wheels/drive/feedback/p`, `i`, `d`**
+  * Units: PID gains.
+  * What it is: Wheel motor feedback gains.
+* **`wheels/drive/feedforward/s`, `v`, `a`**
+  * Units: Feedforward gains.
+  * What it is: Wheel motor kS, kV, kA.
+* **`wheels/drive/voltage/enabled`**
+  * Units: Boolean.
+  * What it is: Drive the wheel motors at `voltage/setpoint` instead of the velocity. See [Characterize the wheels](mecanum-drive.md#characterize-the-wheels).
+* **`wheels/drive/voltage/setpoint`**
+  * Units: Volts.
+  * What it is: Voltage for every wheel motor.
 
 The gains start at the front left motor's configured values. [Gains from simulation](../../understanding/mecanum-drive.md#gains-from-simulation) has starting values for an FTC robot with A301 or NEO 550 wheel motors.
 
@@ -171,7 +183,7 @@ With voltages V1 and V2, speeds v1 and v2 in meters per second, and the wheel's 
 * `feedforward/v` = (V2 - V1) × C / (v2 - v1), in volts per wheel rotation per second.
 * `feedforward/s` = V1 - `feedforward/v` × v1 / C.
 
-For example, an A301 drive with 104 mm wheels (C = 0.327 m) that reads 0.62 m/s at 3 V and 1.30 m/s at 6 V gives `feedforward/v` = 3 × 0.327 / 0.68 = 1.44 and `feedforward/s` = 3 - 1.44 × 1.90 = 0.26.
+For example, take an A301 drive with 104 mm wheels (C = 0.327 m) that reads 0.62 m/s at 3 V and 1.30 m/s at 6 V. That gives `feedforward/v` = 3 × 0.327 / 0.68 = 1.44, and `feedforward/s` = 3 - 1.44 × 1.90 = 0.26.
 
 **Check it:** set `wheels/drive/voltage/enabled` back to `false`, type the gains into `wheels/drive/feedforward/s` and `v`, and type `1.5` into `wheels/drive/velocity`. With `feedback/p` at 0, `measurement/velocity` settles close to 1.5.
 {% endstep %}
