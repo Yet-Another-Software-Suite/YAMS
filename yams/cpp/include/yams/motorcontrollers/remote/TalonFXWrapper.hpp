@@ -173,8 +173,8 @@ class TalonFXWrapper : public SmartMotorController {
    * Phoenix 6 filters velocity with a Kalman filter tuned for the least latency, about 1 ms, as
    * WPILib's SysId takes it for its CTRE Phoenix 6 preset. A closed loop run on the SystemCore reads
    * the velocity from its status signal instead, which on average is half the signal's update period
-   * older. Phoenix 6 simulates the Talon in its own thread with the same filtering, so the delay is
-   * the same in simulation.
+   * older. In simulation, YAMS moves the simulated motor and its sensors once a simulation period, so
+   * a measurement can be a whole period old: the delay is the simulation period when that is longer.
    */
   std::optional<wpi::units::second_t> GetVelocityMeasurementDelay() const override;
 

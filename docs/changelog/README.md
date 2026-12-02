@@ -29,8 +29,17 @@ layout:
 
 Not released yet. These changes are on `master` and will be in the next release.
 
+### Fixed
+
+* Simulated TalonFX and TalonFXS motors reported a 1 ms velocity measurement delay, Phoenix 6's filtering, even though YAMS moves the simulated motor and its sensors only once a simulation period, 20 ms by default. Gains worked out from that delay, such as by the YAGSL config generator's **Auto**, were too high for the simulation and made the wheels oscillate. In simulation, `getVelocityMeasurementDelay()` (C++ `GetVelocityMeasurementDelay()`) is now the simulation period when that is longer, as it already was for every other motor controller. On a robot nothing changes.
+
+## 2026.12.01
+
+Released December 1, 2026 ([release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/tag/v2026.12.01)). Download the example robot projects from the release.
+
 ### Added
 
+* `MecanumDrive` (Java), with everything `SwerveDrive` has and open loop driving: odometry, vision, drive to pose, odometry pods, telemetry and live tuning. See [MecanumDrive](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive).
 * Thread safety, so `simIterate()` can run from a `Notifier` stepping the simulation every millisecond. A `SwerveDrive`'s `simIterate()`, `updateTelemetry()`, `addVisionMeasurement(...)`, `setVisionMeasurementStdDevs(...)` and `resetOdometry(...)` hold the drive's lock, in Java and C++, so the robot loop can update telemetry and a vision thread can add measurements at the same time. Every mechanism's `simIterate()` and `updateTelemetry()` hold the mechanism's lock: arm, elevator, pivot, flywheel, double jointed arm, differential mechanism and swerve module. Motor controllers are not thread safe. The gyro supplier runs while the drive's lock is held, so it must never wait on another thread. See [`withGyro`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#gyro).
 
 ### Changed

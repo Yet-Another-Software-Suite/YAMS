@@ -932,15 +932,13 @@ public class SwerveDriveTest {
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("layouts")
-  void velocityMeasurementDelayIsSimulatedForTalons(Layout layout) {
+  void velocityMeasurementDelayIsTheSimulationPeriod(Layout layout) {
     build(layout);
     for (int i = 0; i < modules.length; i++) {
-      // A Talon runs these closed loops itself, and Phoenix 6 simulates its filtering in its own
-      // thread; every other simulated sensor is updated once a simulation period.
-      double expected = layout.drives()[i] == TFX || layout.drives()[i] == TFXS ? 0.001 : 0.02;
-      assertEquals(expected, modules[i].getDriveMotorController().getVelocityMeasurementDelay().orElseThrow().in(Seconds), 1e-9, modules[i].getName() + " drive delay");
-      expected = layout.azimuths()[i] == TFX || layout.azimuths()[i] == TFXS ? 0.001 : 0.02;
-      assertEquals(expected, modules[i].getAzimuthMotorController().getVelocityMeasurementDelay().orElseThrow().in(Seconds), 1e-9, modules[i].getName() + " azimuth delay");
+      // Every simulated motor and sensor, a Talon's too, moves once a simulation period, 20 ms here,
+      // so a measurement can be that old even where the motor controller filters it faster.
+      assertEquals(0.02, modules[i].getDriveMotorController().getVelocityMeasurementDelay().orElseThrow().in(Seconds), 1e-9, modules[i].getName() + " drive delay");
+      assertEquals(0.02, modules[i].getAzimuthMotorController().getVelocityMeasurementDelay().orElseThrow().in(Seconds), 1e-9, modules[i].getName() + " azimuth delay");
     }
   }
 
