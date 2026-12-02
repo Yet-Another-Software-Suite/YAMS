@@ -1,7 +1,5 @@
 var NAVTREEINDEX14 =
 {
-"classyams_1_1telemetry_1_1StructTelemetry.html#a427d7138e56baef4e0e9cf389afb5dd7":[2,0,0,5,8,9],
-"classyams_1_1telemetry_1_1StructTelemetry.html#a427d7138e56baef4e0e9cf389afb5dd7":[3,0,0,5,8,9],
 "classyams_1_1telemetry_1_1StructTelemetry.html#a77f4da0805666ea9f08bcea11f1c2101":[2,0,0,5,8,2],
 "classyams_1_1telemetry_1_1StructTelemetry.html#a77f4da0805666ea9f08bcea11f1c2101":[3,0,0,5,8,2],
 "classyams_1_1telemetry_1_1StructTelemetry.html#a89a4154c0206b6e0b4e5f853aec4c9eb":[2,0,0,5,8,4],
@@ -249,5 +247,7 @@ var NAVTREEINDEX14 =
 "classyams_1_1telemetry_1_1SwerveModuleTelemetryConfig.html#a820db2c3645d789e2403b7a6ec85f793":[2,0,0,5,12,0],
 "classyams_1_1telemetry_1_1SwerveModuleTelemetryConfig.html#a820db2c3645d789e2403b7a6ec85f793":[3,0,0,5,12,0],
 "classyams_1_1telemetry_1_1SwerveModuleTelemetryConfig.html#a8527fffbee049f62657f55bafa484c6a":[2,0,0,5,12,11],
-"classyams_1_1telemetry_1_1SwerveModuleTelemetryConfig.html#a8527fffbee049f62657f55bafa484c6a":[3,0,0,5,12,11]
+"classyams_1_1telemetry_1_1SwerveModuleTelemetryConfig.html#a8527fffbee049f62657f55bafa484c6a":[3,0,0,5,12,11],
+"classyams_1_1telemetry_1_1SwerveModuleTelemetryConfig.html#a91e8d8542724135dbdf3309059065706":[2,0,0,5,12,13],
+"classyams_1_1telemetry_1_1SwerveModuleTelemetryConfig.html#a91e8d8542724135dbdf3309059065706":[3,0,0,5,12,13]
 };

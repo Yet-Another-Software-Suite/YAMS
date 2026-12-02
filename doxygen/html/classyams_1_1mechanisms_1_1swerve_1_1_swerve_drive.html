@@ -121,8 +121,6 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a0fa9276a0160aa02cf3a0fb11463f6a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a85932ea4a331c7be3bee633e0558f673" id="r_a85932ea4a331c7be3bee633e0558f673"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85932ea4a331c7be3bee633e0558f673">LockPose</a> ()</td></tr>
 <tr class="separator:a85932ea4a331c7be3bee633e0558f673"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4268e9f46e5717cd2169283cd84bc466" id="r_a4268e9f46e5717cd2169283cd84bc466"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4268e9f46e5717cd2169283cd84bc466">SetAzimuthAngles</a> (wpi::math::Rotation2d angle)</td></tr>
-<tr class="separator:a4268e9f46e5717cd2169283cd84bc466"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6b770775ec0e65495c4488ff98b190e8" id="r_a6b770775ec0e65495c4488ff98b190e8"><td class="memItemLeft" align="right" valign="top">wpi::math::Pose2d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b770775ec0e65495c4488ff98b190e8">GetPose</a> ()</td></tr>
 <tr class="separator:a6b770775ec0e65495c4488ff98b190e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:add8a7c812a34fb4b15f488f3ebf2e493" id="r_add8a7c812a34fb4b15f488f3ebf2e493"><td class="memItemLeft" align="right" valign="top">wpi::math::Rotation2d&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add8a7c812a34fb4b15f488f3ebf2e493">GetRotation</a> ()</td></tr>
@@ -1415,40 +1413,6 @@ template&lt;size_t NumModules = 4&gt; </div>
 </table>
 </div><div class="memdoc">
 <p>Reset the auto-align translation PID controller, if one is configured. </p>
-
-</div>
-</div>
-<a id="a4268e9f46e5717cd2169283cd84bc466" name="a4268e9f46e5717cd2169283cd84bc466"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4268e9f46e5717cd2169283cd84bc466">&#9670;&#160;</a></span>SetAzimuthAngles()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;size_t NumModules = 4&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="classyams_1_1mechanisms_1_1swerve_1_1_swerve_drive.html">yams::mechanisms::swerve::SwerveDrive</a>&lt; NumModules &gt;::SetAzimuthAngles </td>
-          <td>(</td>
-          <td class="paramtype">wpi::math::Rotation2d</td>          <td class="paramname"><span class="paramname"><em>angle</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Turn every module to the given angle without driving, as for tuning the azimuth motors. The velocity deadband does not hold the wheels where they are (see <a class="el" href="classyams_1_1mechanisms_1_1swerve_1_1_swerve_module.html#a687f39e4184906ca8f08f89e4017c850">SwerveModule::SetAzimuthAngle()</a>).</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">angle</td><td>Angle to turn every module to. </td></tr>
-  </table>
-  </dd>
-</dl>
 
 </div>
 </div>

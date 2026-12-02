@@ -34,7 +34,6 @@ var classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive =
     [ "ResetOdometry", "classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#a3a2b783e08566331a80f535b034ff0c7", null ],
     [ "ResetRotationPID", "classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#afa336151a4e9dc990bc2e7246ed1cdfe", null ],
     [ "ResetTranslationPID", "classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#ad17a824f912e251ddc79895c8ba9a333", null ],
-    [ "SetAzimuthAngles", "classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#a4268e9f46e5717cd2169283cd84bc466", null ],
     [ "SetFieldRelativeChassisSpeeds", "classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#a0fa9276a0160aa02cf3a0fb11463f6a6", null ],
     [ "SetRobotRelativeChassisSpeeds", "classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#ae9e093f8e001fc9c0194c43bdeb57fc0", null ],
     [ "SetRobotRelativeChassisSpeeds", "classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#aecbfd0cb10801ef026e397c588f9e5f7", null ],

@@ -1,7 +1,5 @@
 var NAVTREEINDEX6 =
 {
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a18475605501a4dfc2e8c992b91e87648":[2,0,0,2,4,10],
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a18475605501a4dfc2e8c992b91e87648":[3,0,0,2,4,10],
 "classyams_1_1motorcontrollers_1_1SmartMotorController.html#a1b9711f019905a08fad877ad0433f91a":[2,0,0,2,4,56],
 "classyams_1_1motorcontrollers_1_1SmartMotorController.html#a1b9711f019905a08fad877ad0433f91a":[3,0,0,2,4,56],
 "classyams_1_1motorcontrollers_1_1SmartMotorController.html#a1eef408cc3fa1dd1a8d52b4b705f2519":[2,0,0,2,4,102],
@@ -249,5 +247,7 @@ var NAVTREEINDEX6 =
 "classyams_1_1motorcontrollers_1_1SmartMotorController.html#ae824dc1fc0224f846e6cafa545504b83":[2,0,0,2,4,133],
 "classyams_1_1motorcontrollers_1_1SmartMotorController.html#ae824dc1fc0224f846e6cafa545504b83":[3,0,0,2,4,133],
 "classyams_1_1motorcontrollers_1_1SmartMotorController.html#ae99f5da7b181b51e013ceaae6d915caa":[2,0,0,2,4,104],
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#ae99f5da7b181b51e013ceaae6d915caa":[3,0,0,2,4,104]
+"classyams_1_1motorcontrollers_1_1SmartMotorController.html#ae99f5da7b181b51e013ceaae6d915caa":[3,0,0,2,4,104],
+"classyams_1_1motorcontrollers_1_1SmartMotorController.html#aeb6a0fcc71e7ebc64d6d48efbaf0c600":[2,0,0,2,4,26],
+"classyams_1_1motorcontrollers_1_1SmartMotorController.html#aeb6a0fcc71e7ebc64d6d48efbaf0c600":[3,0,0,2,4,26]
 };

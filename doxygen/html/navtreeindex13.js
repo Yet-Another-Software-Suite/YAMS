@@ -1,7 +1,5 @@
 var NAVTREEINDEX13 =
 {
-"classyams_1_1motorcontrollers_1_1simulation_1_1SensorData.html#accae2d55f0fa929db30bd0dc10234049":[2,0,0,2,0,7,18],
-"classyams_1_1motorcontrollers_1_1simulation_1_1SensorData.html#accae2d55f0fa929db30bd0dc10234049":[3,0,0,2,0,7,18],
 "classyams_1_1motorcontrollers_1_1simulation_1_1SensorData.html#ad4e4f80d3a365fdf82c721348c9b1014":[2,0,0,2,0,7,14],
 "classyams_1_1motorcontrollers_1_1simulation_1_1SensorData.html#ad4e4f80d3a365fdf82c721348c9b1014":[3,0,0,2,0,7,14],
 "classyams_1_1motorcontrollers_1_1simulation_1_1SensorData.html#ae2ff6f390e34747ca865e7e68545d3cf":[2,0,0,2,0,7,17],
@@ -249,5 +247,7 @@ var NAVTREEINDEX13 =
 "classyams_1_1telemetry_1_1StructArrayTelemetry.html#ad79f22010dce42034975a4ce40f4ceaa":[2,0,0,5,7,13],
 "classyams_1_1telemetry_1_1StructArrayTelemetry.html#ad79f22010dce42034975a4ce40f4ceaa":[3,0,0,5,7,13],
 "classyams_1_1telemetry_1_1StructTelemetry.html":[2,0,0,5,8],
-"classyams_1_1telemetry_1_1StructTelemetry.html":[3,0,0,5,8]
+"classyams_1_1telemetry_1_1StructTelemetry.html":[3,0,0,5,8],
+"classyams_1_1telemetry_1_1StructTelemetry.html#a427d7138e56baef4e0e9cf389afb5dd7":[2,0,0,5,8,9],
+"classyams_1_1telemetry_1_1StructTelemetry.html#a427d7138e56baef4e0e9cf389afb5dd7":[3,0,0,5,8,9]
 };
