@@ -140,13 +140,13 @@ public class DoubleTelemetry<F> {
     }
     if (tuningTable != null && tunable) {
       topic = tuningTable.getDoubleTopic(key);
-      subPublisher = !unit.equals("none") ? topic.publishEx("double", "{\"units\": \"" + unit + "\"}") : topic.publish();
+      subPublisher = !unit.equals("none") ? topic.publishEx("double", "{\"unit\": \"" + unit + "\"}") : topic.publish();
       subscriber = Optional.of(topic.subscribe(defaultValue));
       subPublisher.setDefault(defaultValue);
     } else {
       assert dataTable != null;
       topic = dataTable.getDoubleTopic(key);
-      publisher = Optional.of(!unit.equals("none") ? topic.publishEx("double", "{\"units\": \"" + unit + "\"}") : topic.publish());
+      publisher = Optional.of(!unit.equals("none") ? topic.publishEx("double", "{\"unit\": \"" + unit + "\"}") : topic.publish());
       publisher.get().setDefault(defaultValue);
     }
   }
@@ -162,7 +162,8 @@ public class DoubleTelemetry<F> {
         prefix += "/";
       }
       prefix += unit + "/";
-      dataLogEntry = Optional.of(new DoubleLogEntry(DataLogManager.getLog(), prefix + key));
+      dataLogEntry = Optional.of(new DoubleLogEntry(DataLogManager.getLog(), prefix + key,
+                                                    unit.equals("none") ? "" : "{\"unit\": \"" + unit + "\"}"));
     }
   }
 

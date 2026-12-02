@@ -183,7 +183,7 @@ class DoubleTelemetry {
     if (tuningTable && m_tunable) {
       auto topic = tuningTable->GetDoubleTopic(m_key);
       if (m_unit != "none") {
-        topic.SetProperties(wpi::util::json{{"units", m_unit}});
+        topic.SetProperties(wpi::util::json::object("unit", std::string{m_unit}));
       }
       m_subPublisher = topic.Publish();
       m_subPublisher->SetDefault(m_defaultValue);
@@ -191,7 +191,7 @@ class DoubleTelemetry {
     } else if (dataTable) {
       auto topic = dataTable->GetDoubleTopic(m_key);
       if (m_unit != "none") {
-        topic.SetProperties(wpi::util::json{{"units", m_unit}});
+        topic.SetProperties(wpi::util::json::object("unit", std::string{m_unit}));
       }
       m_publisher = topic.Publish();
       m_publisher->SetDefault(m_defaultValue);
@@ -217,7 +217,9 @@ class DoubleTelemetry {
     std::string path = prefix;
     if (!path.empty() && path.back() != '/') path += '/';
     path += m_unit + '/' + m_key;
-    m_dataLogEntry = wpi::log::DoubleLogEntry{wpi::DataLogManager::GetLog(), path};
+    m_dataLogEntry = wpi::log::DoubleLogEntry{
+        wpi::DataLogManager::GetLog(), path,
+        m_unit != "none" ? "{\"unit\": \"" + m_unit + "\"}" : std::string{}};
   }
 
   /**

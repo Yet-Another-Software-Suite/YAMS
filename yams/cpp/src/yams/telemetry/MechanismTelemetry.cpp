@@ -52,14 +52,17 @@ void MechanismTelemetry::AddMotorController(
 std::function<void(double)> MechanismTelemetry::PublishDouble(const std::string& key,
                                                               const std::string& unit) {
   auto topic = m_networkTable->GetDoubleTopic(key);
+  std::string metadata;
   if (!unit.empty()) {
-    topic.SetProperties(wpi::util::json{{"units", unit}});
+    auto properties = wpi::util::json::object("unit", std::string{unit});
+    topic.SetProperties(properties);
+    metadata = properties.to_string();
   }
   auto publisher = std::make_shared<wpi::nt::DoublePublisher>(topic.Publish());
   std::shared_ptr<wpi::log::DoubleLogEntry> logEntry;
   if (m_dataLogName) {
     logEntry = std::make_shared<wpi::log::DoubleLogEntry>(wpi::DataLogManager::GetLog(),
-                                                          *m_dataLogName + "/" + key);
+                                                          *m_dataLogName + "/" + key, metadata);
   }
   return [publisher, logEntry](double value) {
     publisher->Set(value);
