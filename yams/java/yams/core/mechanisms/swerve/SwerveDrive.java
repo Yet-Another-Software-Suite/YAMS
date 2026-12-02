@@ -234,9 +234,11 @@ public class SwerveDrive {
   }
 
   /**
-   * Turn every module to the given angle without driving, as for tuning the azimuth motors. The
-   * velocity deadband does not hold the wheels where they are (see
-   * {@link SwerveModule#setAzimuthAngle(Rotation2d)}).
+   * Turn every module to the given angle without driving, such as to point every wheel one way
+   * before a match. The velocity deadband does not hold the wheels where they are. With
+   * optimization on, each wheel turns to whichever of the angle and its opposite is nearer (see
+   * {@link SwerveModule#setAzimuthAngle(Rotation2d)}). Azimuth live tuning instead turns the wheels
+   * to exactly the tuned angle.
    *
    * @param angle Angle to turn every module to.
    */

@@ -817,6 +817,34 @@ public class SwerveDriveTest {
     runFor(1.0);
   }
 
+  /**
+   * Azimuth tuning turns every wheel to exactly the typed angle. From 100 degrees, -100 is 160
+   * degrees away and its opposite, 80, only 20: optimization would turn the wheel to 80 and reverse
+   * the drive, but a tuning step has to go where it was told.
+   */
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("layouts")
+  void azimuthTuningTurnsToExactlyTheTypedAngle(Layout layout) {
+    NetworkTable tuning = buildForTuning(layout);
+    tuning.getEntry("modules/azimuth/enabled").setBoolean(true);
+    for (double angle : new double[] {100, -100}) {
+      tuning.getEntry("modules/azimuth/angle").setDouble(angle);
+      tuneFor(1.2);
+      for (SwerveModule module : modules) {
+        double actual = module.getState().angle.getDegrees();
+        assertEquals(0, Math.IEEEremainder(actual - angle, 360), 5, module.getName() + " at " + actual + " should be at " + angle);
+        assertEquals(0, module.getState().velocity, 0.05, module.getName() + " should not drive");
+      }
+    }
+    tuning.getEntry("modules/azimuth/enabled").setBoolean(false);
+    tuneFor(0.1);
+    // Leave every wheel pointing forward for the next test on this hardware.
+    for (SwerveModule module : modules) {
+      module.getAzimuthMotorController().setPosition(Degrees.of(0));
+    }
+    runFor(1.0);
+  }
+
   @ParameterizedTest(name = "{0}")
   @MethodSource("layouts")
   void azimuthVoltageTuningTurnsTheWheelsWithoutTheirClosedLoop(Layout layout) {

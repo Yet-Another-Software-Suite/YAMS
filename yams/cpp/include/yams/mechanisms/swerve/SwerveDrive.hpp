@@ -461,9 +461,11 @@ class SwerveDrive {
   }
 
   /**
-   * Turn every module to the given angle without driving, as for tuning the azimuth motors. The
-   * velocity deadband does not hold the wheels where they are (see
-   * SwerveModule::SetAzimuthAngle()).
+   * Turn every module to the given angle without driving, such as to point every wheel one way
+   * before a match. The velocity deadband does not hold the wheels where they are. With
+   * optimization on, each wheel turns to whichever of the angle and its opposite is nearer (see
+   * SwerveModule::SetAzimuthAngle()). Azimuth live tuning instead turns the wheels to exactly the
+   * tuned angle.
    *
    * @param angle Angle to turn every module to.
    */
@@ -1273,10 +1275,15 @@ void SwerveDriveTelemetry::ApplyTuningValues(mechanisms::swerve::SwerveDrive<Num
           break;
         case TuningMode::Azimuth:
           if (!modes.contains(TuningMode::AzimuthVoltage)) {
-            // Zero speed states would be held where the wheels are by the velocity deadband, so turn
-            // the wheels without driving them.
-            drive->SetAzimuthAngles(wpi::math::Rotation2d{wpi::units::degree_t{
-                doubleFields.at(DoubleTelemetryField::ModulesAzimuthAngle).Get()}});
+            // Forced: optimization would turn a wheel to the opposite angle when that is nearer
+            // (from 100 degrees, -100 becomes 80), and the velocity deadband would hold a zero
+            // speed wheel where it is. A tuning step goes to exactly the angle that was typed.
+            const wpi::math::Rotation2d angle{wpi::units::degree_t{
+                doubleFields.at(DoubleTelemetryField::ModulesAzimuthAngle).Get()}};
+            for (size_t i = 0; i < NumModules; ++i) {
+              states[i] = wpi::math::SwerveModuleVelocity{wpi::units::meters_per_second_t{0}, angle};
+            }
+            drive->SetSwerveModuleStates(states, true);
           }
           break;
         case TuningMode::AzimuthVoltage:
@@ -1425,9 +1432,14 @@ void SwerveDriveTelemetry::ApplyTuningValues(mechanisms::swerve::SwerveDrive<Num
         break;
       case DoubleTelemetryField::ModulesAzimuthAngle:
         if (modes.contains(TuningMode::Azimuth) && !modes.contains(TuningMode::AzimuthVoltage)) {
-          // Zero speed states would be held where the wheels are by the velocity deadband, so turn
-          // the wheels without driving them.
-          drive->SetAzimuthAngles(wpi::math::Rotation2d{wpi::units::degree_t{dt.Get()}});
+          // Forced, to exactly the typed angle, as when azimuth tuning turns on.
+          const wpi::math::Rotation2d angle{wpi::units::degree_t{dt.Get()}};
+          wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states{
+              wpi::util::empty_array};
+          for (size_t i = 0; i < NumModules; ++i) {
+            states[i] = wpi::math::SwerveModuleVelocity{wpi::units::meters_per_second_t{0}, angle};
+          }
+          drive->SetSwerveModuleStates(states, true);
         }
         break;
       case DoubleTelemetryField::ModulesAzimuthVoltage:
