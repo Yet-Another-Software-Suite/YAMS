@@ -256,14 +256,7 @@ public class SwerveDrive {
    * @implNote Not compatible with AdvantageKit if MapleSim is defined.
    */
   public void setSwerveModuleStates(SwerveModuleVelocity[] states) {
-    for (int i = 0; i < states.length; i++) {
-      // if MapleSim is configured, run the swerve states through it.
-      //      if (RobotBase.isSimulation() && m_config.getMapleDriveSim().isPresent())
-      //      {
-      //        m_config.getMapleDriveSim().get().runSwerveStates(states);
-      //      }
-      m_desiredModuleStates[i] = m_modules[i].setSwerveModuleState(states[i]);
-    }
+    setSwerveModuleStates(states, false);
   }
 
   /**
@@ -273,11 +266,15 @@ public class SwerveDrive {
    * live tuning forces its setpoint.
    *
    * @param states {@link SwerveModuleVelocity}s to use, FL, FR, BL, BR.
-   * @param force  Skip the velocity deadband and cosine compensation. False is the same as
-   *               {@link #setSwerveModuleStates(SwerveModuleVelocity[])}.
+   * @param force  Skip the velocity deadband and cosine compensation.
    */
   public void setSwerveModuleStates(SwerveModuleVelocity[] states, boolean force) {
     for (int i = 0; i < states.length; i++) {
+      // if MapleSim is configured, run the swerve states through it.
+      //      if (RobotBase.isSimulation() && m_config.getMapleDriveSim().isPresent())
+      //      {
+      //        m_config.getMapleDriveSim().get().runSwerveStates(states);
+      //      }
       m_desiredModuleStates[i] = m_modules[i].setSwerveModuleState(states[i], force);
     }
   }

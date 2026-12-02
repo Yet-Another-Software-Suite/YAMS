@@ -278,35 +278,28 @@ wpi::math::SwerveModuleVelocity SwerveModuleConfig::GetOptimizedState(
 wpi::math::SwerveModuleVelocity SwerveModuleConfig::GetOptimizedState(
     wpi::math::SwerveModuleVelocity state,
     const swerve::SwerveModuleVelocityWithAzimuth& measured) const {
+  return GetOptimizedState(state, measured, false);
+}
+
+wpi::math::SwerveModuleVelocity SwerveModuleConfig::GetOptimizedState(
+    wpi::math::SwerveModuleVelocity state,
+    const swerve::SwerveModuleVelocityWithAzimuth& measured, bool force) const {
   wpi::math::Rotation2d currentAngle = measured.angle;
-  if (m_velocityDeadband && wpi::units::math::abs(state.velocity) <= *m_velocityDeadband) {
-    // Too slow to steer by: hold the wheel where it is.
+  // Too slow to steer by, or, forced, asked for no speed at all: hold the wheel where it is.
+  const bool hold = force ? state.velocity == 0_mps
+                          : m_velocityDeadband &&
+                                wpi::units::math::abs(state.velocity) <= *m_velocityDeadband;
+  if (hold) {
     state = wpi::math::SwerveModuleVelocity{wpi::units::meters_per_second_t{0}, currentAngle};
     m_lastCommandedAngle = currentAngle;
   } else if (m_stateOptimization) {
     state = swerve::SwerveModuleVelocityWithAzimuth::Optimize(state, measured, m_lastCommandedAngle);
     m_lastCommandedAngle = state.angle;
   }
-  if (m_cosineCompensation) {
+  if (m_cosineCompensation && !force) {
     state.velocity =
         wpi::units::meters_per_second_t{GetCosineCompensatedVelocity(state, currentAngle)};
   }
-  return state;
-}
-
-wpi::math::SwerveModuleVelocity SwerveModuleConfig::GetOptimizedState(
-    wpi::math::SwerveModuleVelocity state,
-    const swerve::SwerveModuleVelocityWithAzimuth& measured, bool force) const {
-  if (!force) return GetOptimizedState(state, measured);
-  // A wheel asked for no speed at all has nothing to steer for: hold its angle, as the deadband would.
-  if (state.velocity == 0_mps) {
-    m_lastCommandedAngle = measured.angle;
-    return wpi::math::SwerveModuleVelocity{0_mps, measured.angle};
-  }
-  if (m_stateOptimization) {
-    state = swerve::SwerveModuleVelocityWithAzimuth::Optimize(state, measured, m_lastCommandedAngle);
-  }
-  m_lastCommandedAngle = state.angle;
   return state;
 }
 

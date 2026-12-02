@@ -325,10 +325,7 @@ class SwerveDrive {
    * @param states Array of states (one per module, clockwise from front-left).
    */
   void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states) {
-    std::scoped_lock lock{m_mutex};
-    for (size_t i = 0; i < NumModules; ++i) {
-      m_desiredModuleStates[i] = m_config->GetModules()[i]->SetSwerveModuleState(states[i]);
-    }
+    SetSwerveModuleStates(states, false);
   }
 
   /**
@@ -337,8 +334,7 @@ class SwerveDrive {
    * points the right way, even a slow one such as 0.1 m/s. Drive live tuning forces its setpoint.
    *
    * @param states Array of states (one per module, clockwise from front-left).
-   * @param force Skip the velocity deadband and cosine compensation. False is the same as
-   *              SetSwerveModuleStates(states).
+   * @param force Skip the velocity deadband and cosine compensation.
    */
   void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states,
                              bool force) {

@@ -294,8 +294,7 @@ class SwerveModuleConfig {
    *
    * @param state Input state.
    * @param measured The module's measured state.
-   * @param force Skip the velocity deadband and cosine compensation. False is the same as
-   *              GetOptimizedState(state, measured).
+   * @param force Skip the velocity deadband and cosine compensation.
    * @return Optimized state.
    */
   wpi::math::SwerveModuleVelocity GetOptimizedState(

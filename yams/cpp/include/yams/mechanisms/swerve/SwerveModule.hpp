@@ -129,8 +129,7 @@ class SwerveModule {
    * even a slow one such as 0.1 m/s, as drive tuning needs. Optimization applies.
    *
    * @param state Target module state.
-   * @param force Skip the velocity deadband and cosine compensation. False is the same as
-   *              SetSwerveModuleState(state).
+   * @param force Skip the velocity deadband and cosine compensation.
    * @return The state the module was sent, after optimization.
    */
   wpi::math::SwerveModuleVelocity SetSwerveModuleState(wpi::math::SwerveModuleVelocity state,

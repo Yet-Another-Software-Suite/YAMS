@@ -635,18 +635,7 @@ public class SwerveModuleConfig {
    * @return {@link SwerveModuleVelocity} optimized.
    */
   public SwerveModuleVelocity getOptimizedState(SwerveModuleVelocity state, SwerveModuleVelocityWithAzimuth measured) {
-    if (velocityDeadband.isPresent() && MetersPerSecond.of(Math.abs(state.velocity)).lte(velocityDeadband.get())) {
-      // Too slow to steer by: hold the wheel where it is.
-      state = new SwerveModuleVelocity(0, measured.angle);
-      lastCommandedAngle = measured.angle;
-    } else if (swerveModuleStateOptimization) {
-      state = SwerveModuleVelocityWithAzimuth.optimize(state, measured, lastCommandedAngle);
-      lastCommandedAngle = state.angle;
-    }
-    if (cosineCompensation) {
-      state.velocity = getCosineCompensatedVelocity(state, measured.angle);
-    }
-    return state;
+    return getOptimizedState(state, measured, false);
   }
 
   /**
@@ -659,22 +648,24 @@ public class SwerveModuleConfig {
    *
    * @param state    {@link SwerveModuleVelocity} to optimize.
    * @param measured The wheel's measured state: its angle and how fast it is turning.
-   * @param force    Skip the velocity deadband and cosine compensation. False is the same as
-   *                 {@link #getOptimizedState(SwerveModuleVelocity, SwerveModuleVelocityWithAzimuth)}.
+   * @param force    Skip the velocity deadband and cosine compensation.
    * @return {@link SwerveModuleVelocity} optimized.
    */
   public SwerveModuleVelocity getOptimizedState(SwerveModuleVelocity state, SwerveModuleVelocityWithAzimuth measured, boolean force) {
-    if (!force) {
-      return getOptimizedState(state, measured);
-    }
-    if (state.velocity == 0) {
+    // Too slow to steer by, or, forced, asked for no speed at all: hold the wheel where it is.
+    final boolean hold = force
+        ? state.velocity == 0
+        : velocityDeadband.isPresent() && MetersPerSecond.of(Math.abs(state.velocity)).lte(velocityDeadband.get());
+    if (hold) {
+      state = new SwerveModuleVelocity(0, measured.angle);
       lastCommandedAngle = measured.angle;
-      return new SwerveModuleVelocity(0, measured.angle);
-    }
-    if (swerveModuleStateOptimization) {
+    } else if (swerveModuleStateOptimization) {
       state = SwerveModuleVelocityWithAzimuth.optimize(state, measured, lastCommandedAngle);
+      lastCommandedAngle = state.angle;
     }
-    lastCommandedAngle = state.angle;
+    if (cosineCompensation && !force) {
+      state.velocity = getCosineCompensatedVelocity(state, measured.angle);
+    }
     return state;
   }
 

@@ -204,8 +204,7 @@ public class SwerveModule {
    * {@link SwerveModuleConfig#getOptimizedState(SwerveModuleVelocity, SwerveModuleVelocityWithAzimuth, boolean)}).
    *
    * @param state State to set.
-   * @param force Skip the velocity deadband and cosine compensation. False is the same as
-   *              {@link #setSwerveModuleState(SwerveModuleVelocity)}.
+   * @param force Skip the velocity deadband and cosine compensation.
    * @return The optimized {@link SwerveModuleVelocity}.
    * @throws SmartMotorControllerConfigurationException if the drive motor has no mechanism
    *                                                    circumference configured (e.g. via
@@ -228,10 +227,7 @@ public class SwerveModule {
    *                                                    {@link SwerveModuleConfig#withWheelRadius(org.wpilib.units.measure.Distance)}).
    */
   public SwerveModuleVelocity setSwerveModuleState(SwerveModuleVelocity state) {
-    state = m_config.getOptimizedState(state, getState());
-    m_driveMotorController.setVelocity(MetersPerSecond.of(state.velocity).plus(getCouplingVelocity()));
-    m_azimuthMotorController.setPosition(state.angle.getMeasure());
-    return state;
+    return setSwerveModuleState(state, false);
   }
 
   /**
