@@ -41,15 +41,13 @@ This [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanis
 
 Every step has a tab for **Java with Commands v2**, **Java with Commands v3** and **C++**.
 
-| Step                                                | What you do                                                                                   |
-| --------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| [Before you start](../project-setup/)               | Create a WPILib project and install YAMS and REVLib. Skip this if you already have a project. |
-| [Step 1: The motor controller](motor-controller.md) | Configure the `SparkMax` and wrap it in a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller).                             |
-| [Step 2: The arm](mechanism.md)                     | Describe the arm with an [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config) and create the [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm).                                    |
-| [Step 3: Commands and buttons](commands.md)         | Turn the [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) into commands and bind them to controller buttons.                             |
-| [Step 4: Simulate it](simulate.md)                  | Run the code on your computer and drive the arm with a controller.                            |
-| [Step 5: Tune it](tune.md)                          | Tune the gains while the simulation runs, and copy them into your code.                       |
-| [Step 6: Run it on the robot](robot.md)             | Check the arm safely on the robot, then tune it there.                                        |
+* **[Before you start](../project-setup/)**: Create a WPILib project and install YAMS and REVLib. Skip this if you already have a project.
+* **[Step 1: The motor controller](motor-controller.md)**: Configure the `SparkMax` and wrap it in a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller).
+* **[Step 2: The arm](mechanism.md)**: Describe the arm with an [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config) and create the [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm).
+* **[Step 3: Commands and buttons](commands.md)**: Turn the [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) into commands and bind them to controller buttons.
+* **[Step 4: Simulate it](simulate.md)**: Run the code on your computer and drive the arm with a controller.
+* **[Step 5: Tune it](tune.md)**: Tune the gains while the simulation runs, and copy them into your code.
+* **[Step 6: Run it on the robot](robot.md)**: Check the arm safely on the robot, then tune it there.
 
 ## More than one motor
 

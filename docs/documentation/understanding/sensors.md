@@ -11,7 +11,10 @@ YAMS simulates your mechanisms well, but most sensors have no simulation of thei
 
 ## What is a `Sensor`?
 
-A `Sensor` wraps a real sensor on your robot, such as a beam break, a limit switch, a `CANrange`, a `LaserCAN` or a `CanandColor`. It has one or more named **fields**, and each field reads a value from the real sensor. In simulation you can also say what each field should read, and when: while the match time (the time left in the period, counting down) is in a window, or while a condition is true, such as the arm being at the angle where it breaks the beam.
+A `Sensor` wraps a real sensor on your robot, such as a beam break, a limit switch, a `CANrange`, a `LaserCAN` or a `CanandColor`.
+
+* It has one or more named **fields**. Each field reads a value from the real sensor.
+* In simulation, you can also say what each field should read, and when: while the match time (time left in the period, counting down) is in a window, or while a condition is true, such as the arm being at the angle where it breaks the beam.
 
 Fields hold `boolean`, `int`, `long` or `double` values.
 

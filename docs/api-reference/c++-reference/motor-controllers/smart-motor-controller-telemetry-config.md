@@ -25,12 +25,16 @@ SmartMotorControllerTelemetryConfig()
 
 `WithTelemetryVerbosity(TelemetryVerbosity)` enables a cumulative set of fields. Each higher level includes everything from the levels below it.
 
-| Level    | Fields enabled                                                                                                                                                                                                                                                                                                             |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NONE`   | Nothing                                                                                                                                                                                                                                                                                                                    |
-| `LOW`    | Setpoint position/velocity, measurement position/velocity/acceleration, mechanism position/velocity/acceleration, rotor position/velocity, external encoder position/velocity, active closed loop slot                                                                                                                     |
-| `MEDIUM` | Everything in LOW, plus: output voltage, stator current, supply current                                                                                                                                                                                                                                                    |
-| `HIGH`   | Everything in MEDIUM, plus: all boolean status flags (including motor and encoder inversion), tunable setpoints and closed loop slot, PID gains (kP/kI/kD), or the LQR's values with an LQR, feedforward gains (kS/kV/kG/kA), current limits, ramp rates, soft limit values, motor temperature, setpoint feedforward force |
+* **`NONE`**: Nothing.
+* **`LOW`**: Setpoint position/velocity, measurement position/velocity/acceleration, mechanism position/velocity/acceleration, rotor position/velocity, external encoder position/velocity, active closed loop slot.
+* **`MEDIUM`**: Everything in LOW, plus: output voltage, stator current, supply current.
+* **`HIGH`**: everything in MEDIUM, plus:
+  * all boolean status flags, including motor and encoder inversion
+  * tunable setpoints and the closed loop slot
+  * PID gains (kP/kI/kD), or the LQR's values with an LQR
+  * feedforward gains (kS/kV/kG/kA)
+  * current limits, ramp rates and soft limit values
+  * motor temperature and the setpoint feedforward force
 
 {% hint style="info" %}
 `HIGH` also publishes the tunable values that drive live tuning. When the motor controller's config has a subsystem (`WithSubsystem(this)`), a `Live Tuning` command is registered automatically at `HIGH`; see [SmartMotorController](smart-motor-controller.md#telemetry-and-live-tuning).
@@ -81,21 +85,19 @@ Each method enables a single boolean status flag. Flags are automatically suppre
 
 ## Builder methods: Numeric fields
 
-| Method                      | What it logs                                                                                                                                                            |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WithSetpointPosition()`    | Current position setpoint in mechanism units.                                                                                                                           |
-| `WithSetpointVelocity()`    | Current velocity setpoint in mechanism units.                                                                                                                           |
-| `WithSetpointForce()`       | Feedforward force applied with the velocity setpoint (N).                                                                                                               |
-| `WithClosedLoopPeriod()`    | How often the closed loop runs, `closedloop/period`, in seconds: 1 ms on the motor controller, or the closed loop control period on the SystemCore. Included at `HIGH`. |
-| `WithOutputVoltage()`       | Motor output voltage (V).                                                                                                                                               |
-| `WithStatorCurrent()`       | Stator (output) current (A).                                                                                                                                            |
-| `WithTemperature()`         | Motor temperature.                                                                                                                                                      |
-| `WithMeasurementPosition()` | Linear position via mechanism circumference (m). Requires `WithMechanismCircumference`.                                                                                 |
-| `WithMeasurementVelocity()` | Linear velocity in m/s. Requires `WithMechanismCircumference`.                                                                                                          |
-| `WithMechanismPosition()`   | Mechanism angular position (rotations).                                                                                                                                 |
-| `WithMechanismVelocity()`   | Mechanism angular velocity (rotations/s).                                                                                                                               |
-| `WithRotorPosition()`       | Raw rotor position (rotations).                                                                                                                                         |
-| `WithRotorVelocity()`       | Raw rotor velocity (rotations/s).                                                                                                                                       |
+* **`WithSetpointPosition()`**: Current position setpoint in mechanism units.
+* **`WithSetpointVelocity()`**: Current velocity setpoint in mechanism units.
+* **`WithSetpointForce()`**: Feedforward force applied with the velocity setpoint (N).
+* **`WithClosedLoopPeriod()`**: How often the closed loop runs, `closedloop/period`, in seconds: 1 ms on the motor controller, or the closed loop control period on the SystemCore. Included at `HIGH`.
+* **`WithOutputVoltage()`**: Motor output voltage (V).
+* **`WithStatorCurrent()`**: Stator (output) current (A).
+* **`WithTemperature()`**: Motor temperature.
+* **`WithMeasurementPosition()`**: Linear position via mechanism circumference (m). Requires `WithMechanismCircumference`.
+* **`WithMeasurementVelocity()`**: Linear velocity in m/s. Requires `WithMechanismCircumference`.
+* **`WithMechanismPosition()`**: Mechanism angular position (rotations).
+* **`WithMechanismVelocity()`**: Mechanism angular velocity (rotations/s).
+* **`WithRotorPosition()`**: Raw rotor position (rotations).
+* **`WithRotorVelocity()`**: Raw rotor velocity (rotations/s).
 
 ## Builder methods: Custom fields
 

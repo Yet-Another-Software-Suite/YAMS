@@ -21,12 +21,14 @@ explicit LQRController(LQRConfig config)
 
 ### Configuration
 
-| Method         | Signature                                           | Description                                                                                                                                                                                                                                                 |
-| -------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `UpdateConfig` | `void UpdateConfig(LQRConfig config)`               | Replace the internal system loop at runtime                                                                                                                                                                                                                 |
-| `Retune`       | `void Retune(LQRConfig config)`                     | Rebuild the loop from a config whose values changed, keeping the state estimate, so the output does not jump. Safe to call while the closed loop controller's thread runs `Calculate`. Throws `std::invalid_argument` for a config of a different `LQRType` |
-| `GetType`      | `LQRConfig::LQRType GetType() const`                | Returns the configured mechanism type                                                                                                                                                                                                                       |
-| `GetConfig`    | `const std::optional<LQRConfig>& GetConfig() const` | Returns the config if constructed from `LQRConfig`, otherwise empty                                                                                                                                                                                         |
+* **`UpdateConfig`**: Replace the internal system loop at runtime.
+  * Signature: `void UpdateConfig(LQRConfig config)`
+* **`Retune`**: Rebuild the loop from a config whose values changed, keeping the state estimate, so the output does not jump. Safe to call while the closed loop controller's thread runs `Calculate`. Throws `std::invalid_argument` for a config of a different `LQRType`
+  * Signature: `void Retune(LQRConfig config)`
+* **`GetType`**: Returns the configured mechanism type.
+  * Signature: `LQRConfig::LQRType GetType() const`
+* **`GetConfig`**: Returns the config if constructed from `LQRConfig`, otherwise empty.
+  * Signature: `const std::optional<LQRConfig>& GetConfig() const`
 
 ### Reset
 

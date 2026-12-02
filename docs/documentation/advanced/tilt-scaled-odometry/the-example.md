@@ -8,7 +8,13 @@ icon: code
 
 # The tilt-scaled odometry example
 
-The [`tilt_scaled_odometry` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/tilt_scaled_odometry) in the YAMS repository is a swerve robot that keeps a second pose estimate beside the one YAMS keeps. Every loop, it reads the robot's tilt from the gyro, shrinks how far each wheel moved by a scale from `COSINE_PROJECTION` or `LINEAR_TRUST_RAMP`, and adds that to its own `SwerveDrivePoseEstimator`. It only accepts vision measurements while the robot leans less than 10 degrees. It comes in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/tilt_scaled_odometry).
+The [`tilt_scaled_odometry` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/tilt_scaled_odometry) is a swerve robot that keeps a second pose estimate next to YAMS's. It comes in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/tilt_scaled_odometry). Every loop it:
+
+1. reads the robot's tilt from the gyro
+2. shrinks how far each wheel moved, by a scale from `COSINE_PROJECTION` or `LINEAR_TRUST_RAMP`
+3. adds that to its own `SwerveDrivePoseEstimator`
+
+It only accepts vision measurements while the robot leans less than 10 degrees.
 
 [Tilt-scaled odometry](./) explains the two modes and the vision check. This page connects them to the code: what each file does, and where each idea lives in it.
 
@@ -30,7 +36,9 @@ Open AdvantageScope and add `NT:/Mechanisms/swerve/field` to a 2D field. It show
 * `NT:/TiltOdometry/Scale`: the scale the wheel distances were multiplied by, from 0 to 1.
 * `NT:/TiltOdometry/VisionAllowed`: false while the tilt is over 10 degrees.
 
-**What you should see:** in simulation the robot is always flat, because YAMS's simulated gyro has no roll or pitch. `TiltDeg` stays at 0, `Scale` at 1, `VisionAllowed` stays true, and the `Tilt-Scaled Pose` sits on top of the robot wherever you drive. That shows the wiring works. To see the scaling itself, run the example's tests: `TiltOdometryScalerTest` feeds the scaler a tilted gyro and checks, for example, that 2 m of wheel travel at 60 degrees of tilt adds 1 m to the pose.
+**What you should see:** in simulation the robot is always flat, because YAMS's simulated gyro has no roll or pitch. `TiltDeg` stays at 0, `Scale` at 1, `VisionAllowed` stays true, and the `Tilt-Scaled Pose` sits on top of the robot wherever you drive. That shows the wiring works.
+
+To see the scaling itself, run the example's tests. `TiltOdometryScalerTest` feeds the scaler a tilted gyro and checks, for example, that 2 m of wheel travel at 60 degrees of tilt adds 1 m to the pose.
 
 ## Where each idea is in the code
 
@@ -212,7 +220,7 @@ Graph `TiltOdometry/TiltDeg` with the robot sitting on flat carpet. If your gyro
 
 Keep `COSINE_PROJECTION` in `Constants.TiltConstants` for ramps. Switch to `LINEAR_TRUST_RAMP` if your wheels often leave the ground over sharp bumps.
 
-**Check it:** drive slowly up a ramp or over a bump. `TiltDeg` rises, and `Scale` drops below 1 while the robot is tilted: to about 0.97 at 15 degrees with `COSINE_PROJECTION`, or about 0.43 with `LINEAR_TRUST_RAMP`.
+**Check it:** drive slowly up a ramp or over a bump. `TiltDeg` rises, and `Scale` drops below 1 while the robot is tilted: about 0.97 at 15 degrees with `COSINE_PROJECTION`, or about 0.43 with `LINEAR_TRUST_RAMP`.
 {% endstep %}
 
 {% step %}

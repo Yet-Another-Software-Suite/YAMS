@@ -27,7 +27,7 @@ Without it, wherever the mechanism happens to be at startup is called zero. [`wi
 
 ### Why it matters for an arm with `kG`
 
-A wrong angle is more than a wrong number on the dashboard. An [`ArmFeedforward`](feedforward.md) multiplies `kG` by the cosine of the arm's angle, so it gives the most voltage when the arm is level and none when it is straight up. It uses the angle YAMS thinks the arm is at. If the arm does not start at 0° and you do not say so, that angle is wrong, and a `kG` you tuned carefully is applied in the wrong places.
+A wrong angle is more than a wrong number on the dashboard. An [`ArmFeedforward`](feedforward.md) multiplies `kG` by the cosine of the arm's angle: the most voltage when the arm is level, none when it's straight up. It uses the angle YAMS *thinks* the arm is at. If the arm doesn't start at 0° and you don't say so, that angle is wrong, and a `kG` you tuned carefully is applied in the wrong places.
 
 <figure><img src="../../../.gitbook/assets/smc-starting-position-kg.gif" alt="Animation of the same arm with the same tuned kG of 0.60 volts, moving from straight up at 90 degrees down past level and back. The arm is straight up when the robot turns on. With no starting position YAMS thinks the arm is 90 degrees below where it really is, so kG gives its full voltage when the arm is straight up and needs none, gives almost none when the arm is level and needs the most, and pushes the arm down once it is below level. With withStartingPosition of 90 degrees, the voltage kG gives matches the voltage needed to hold the arm at every angle."><figcaption><p>The same tuned <code>kG</code>. Without the starting position it is applied at the wrong angles.</p></figcaption></figure>
 
@@ -117,7 +117,7 @@ Leave it out when the encoder is mounted 1:1 on the mechanism's output, which is
 On an A301 it is the gearing from the A301's output shaft, where its absolute encoder is, to the mechanism: for example, 3 for a 3:1 chain after the A301's gearbox.
 
 {% hint style="warning" %}
-A number above 1 makes the encoder turn further than the mechanism, so it reaches its wrap point sooner. YAMS prints a warning for it, which is safe to ignore **only** if the travel between the hard stops, multiplied by the gearing, is less than one turn: see [Only gear an absolute encoder if it cannot wrap](encoders.md#only-gear-an-absolute-encoder-if-it-cannot-wrap).
+A number above 1 makes the encoder turn further than the mechanism, so it reaches its wrap point sooner. YAMS prints a warning for it. It's safe to ignore **only** if the travel between the hard stops, times the gearing, is less than one turn: see [Only gear an absolute encoder if it cannot wrap](encoders.md#only-gear-an-absolute-encoder-if-it-cannot-wrap).
 {% endhint %}
 
 **Supported on:** every supported motor controller.
@@ -151,7 +151,10 @@ Chooses the range an absolute encoder reads, and so where its reading wraps. The
 .withWrapping(Rotations.of(0), Rotations.of(1))      // reads 0° to 360°
 ```
 
-The range is one rotation. A mechanism that can turn all the way round, such as a turret or a swerve module, uses [`withContinuousWrapping`](closed-loop-control.md#withcontinuouswrapping) instead: it sets the same range, and the closed loop also takes the shortest way to a setpoint. Without either, a SPARK, Thrifty Nova or A301 absolute encoder reads 0° to 360°, and a `CANcoder` or `CANdi` keeps the range it has.
+The range is one rotation.
+
+* A mechanism that can turn all the way round, such as a turret or a swerve module, uses [`withContinuousWrapping`](closed-loop-control.md#withcontinuouswrapping) instead. It sets the same range, and the closed loop also takes the shortest way to a setpoint.
+* Without either, a SPARK, Thrifty Nova or A301 absolute encoder reads 0° to 360°, and a `CANcoder` or `CANdi` keeps the range it has.
 
 **Not the same everywhere.** Each motor controller accepts only the ranges its encoder can read, and throws a `SmartMotorControllerConfigurationException` for any other. Without an absolute encoder, the range has no effect.
 
@@ -202,7 +205,14 @@ The rule under [`withExternalEncoder`](encoders.md#withexternalencoder) is all y
 
 This applies to **every absolute encoder, whether it is geared or mounted 1:1**.
 
-An absolute encoder only knows where it is within one turn of its own shaft. The place where its reading wraps is its **wrap point**. It is clearly marked on an absolute encoder, usually as a white line on the casing and another on the bearing: when the two lines line up, the encoder reads zero. With [`withWrapping`](encoders.md#withwrapping) over \[0, 1) and no zero offset, that is also where it wraps. Wrapping over \[-0.5, 0.5) moves the wrap point to 180° from the line on the casing. The line itself does not move. A zero offset moves the wrap point too: see [Zero offsets and wrapping](encoders.md#zero-offsets-and-wrapping). If the encoder passes its wrap point anywhere inside the mechanism's travel, two different mechanism positions give the same reading and YAMS cannot tell them apart.
+An absolute encoder only knows where it is within one turn of its own shaft. The place where its reading wraps is its **wrap point**.
+
+* It's clearly marked on the encoder, usually a white line on the casing and another on the bearing. When the two lines line up, the encoder reads zero.
+* With [`withWrapping`](encoders.md#withwrapping) over \[0, 1) and no zero offset, that's also where it wraps.
+* Wrapping over \[-0.5, 0.5) moves the wrap point to 180° from the line on the casing. The line itself doesn't move.
+* A zero offset moves the wrap point too: see [Zero offsets and wrapping](encoders.md#zero-offsets-and-wrapping).
+
+If the encoder passes its wrap point anywhere inside the mechanism's travel, two different positions give the same reading, and YAMS can't tell them apart.
 
 <figure><img src="../../../.gitbook/assets/smc-encoder-hard-stops.gif" alt="Animation of a disabled arm being pushed by hand. Its 1:1 absolute encoder is drawn with a white line on its casing and one on its bearing. It reads minus 180 to 180 degrees, so its wrap point is 180 degrees from the line on the casing. With a hard stop at 150 degrees the arm stops there and YAMS keeps reporting the right angle. With only a soft limit at 150 degrees the arm is pushed past it and past the wrap point, where the reading jumps by 360 degrees to minus 155."><figcaption><p>A hard stop keeps the encoder away from its wrap point. A soft limit does not, because it does nothing while the robot is disabled.</p></figcaption></figure>
 
@@ -213,7 +223,12 @@ An absolute encoder should only be used when careful installation guarantees tha
 * **The wrap point outside the travel.** On a 1:1 encoder, [`withWrapping(Rotations.of(-0.5), Rotations.of(0.5))`](encoders.md#withwrapping) should be sufficient. On a geared encoder, also install it so that the encoder never reaches its wrap point anywhere between the hard stops, with some margin at both ends. Move the mechanism from one hard stop to the other by hand and watch the white lines to check.
 
 {% hint style="success" %}
-**Without gearing, wrapping over \[-0.5, 0.5) should be sufficient.** With [`withWrapping(Rotations.of(0), Rotations.of(1))`](encoders.md#withwrapping) the reading goes from 0 to 360° and wraps at the line on the casing. With [`withWrapping(Rotations.of(-0.5), Rotations.of(0.5))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) it goes from -180° to 180° and wraps 180° from the line. The line on the casing does not move, only the wrap point does. With a [zero offset](encoders.md#zero-offsets-and-wrapping) set at the mechanism's zero, the wrap point is 180° from the mechanism's zero, so a 1:1 mechanism that stays within 180° of its zero never reaches it.
+**Without gearing, wrapping over \[-0.5, 0.5) should be enough.**
+
+* With [`withWrapping(Rotations.of(0), Rotations.of(1))`](encoders.md#withwrapping), the reading goes from 0 to 360°, and wraps at the line on the casing.
+* With [`withWrapping(Rotations.of(-0.5), Rotations.of(0.5))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), it goes from -180° to 180°, and wraps 180° from the line. The line doesn't move, only the wrap point does.
+
+With a [zero offset](encoders.md#zero-offsets-and-wrapping) set at the mechanism's zero, the wrap point is 180° from the mechanism's zero. So a 1:1 mechanism that stays within 180° of its zero never reaches it.
 {% endhint %}
 
 <figure><img src="../../../.gitbook/assets/smc-encoder-wrapping-range.gif" alt="Animation of a 1:1 arm moving between hard stops at minus 40 and 110 degrees, with the two wrapping ranges. The absolute encoder is drawn with a white line on its casing and one on its bearing, which line up at the arm&#x27;s zero in both panels. Wrapping over 0 to 1 rotation, the wrap point is at the line on the casing, inside the travel, so the reading jumps by 360 degrees when the arm goes below zero. Wrapping over minus 0.5 to 0.5 rotations, the wrap point is 180 degrees from the line, where the arm never goes, and the reading follows the arm the whole way."><figcaption><p>Wrapping over [0, 1), the wrap point is at the line on the casing. Over [-0.5, 0.5) it is 180° from it, and the line has not moved.</p></figcaption></figure>
@@ -226,7 +241,7 @@ Gearing an absolute encoder up gives finer resolution, but it also uses up the e
 
 <figure><img src="../../../.gitbook/assets/smc-encoder-gearing-wrap.gif" alt="Animation of the same arm moving between hard stops 120 degrees apart, read through two encoder gearings. Each absolute encoder is drawn with a white line on its casing and a white line on its bearing, which line up at the wrap point. With a gearing of 2 the encoder turns 240 degrees, the lines never meet, and YAMS always reports the right angle. With a gearing of 4 the encoder needs 480 degrees, the lines meet partway through the travel, and YAMS then reports an angle 90 degrees too low."><figcaption><p>The same arm and hard stops. Both read [0, 1), so they wrap at the line on the casing. With a gearing of 2 the white lines never meet. With a gearing of 4 they do, and the reported angle is wrong.</p></figcaption></figure>
 
-Encoder gearing can and should be used on an absolute encoder **only** when careful installation guarantees that it never wraps anywhere in the range of motion. The [three conditions for every absolute encoder](encoders.md#keep-the-wrap-point-outside-the-travel) still apply, and the second one gets stricter: the travel between the hard stops, **multiplied by the gearing**, must be less than one rotation. In the animation, 120° x 2 = 240° fits and 120° x 4 = 480° does not.
+Use encoder gearing on an absolute encoder **only** when careful installation guarantees it never wraps anywhere in the range of motion. The [three conditions for every absolute encoder](encoders.md#keep-the-wrap-point-outside-the-travel) still apply, and the second one gets stricter: the travel between the hard stops, **times the gearing**, must be less than one rotation. In the animation, 120° x 2 = 240° fits, and 120° x 4 = 480° doesn't.
 
 If you cannot guarantee that, mount the encoder 1:1 on the mechanism's output, where wrapping over \[-0.5, 0.5) should be sufficient.
 
@@ -263,7 +278,7 @@ The wrap point only moves with the zero offset because the offset is applied fir
 {% endhint %}
 
 {% hint style="info" %}
-An offset you apply yourself is different. If you leave the encoder's zero offset unset and subtract an angle from the reading in your own code, the encoder's range has already been applied, so the wrap point stays where it was and only the numbers shift.
+An offset you apply yourself is different. Say you leave the encoder's zero offset unset, and subtract an angle from the reading in your own code. The encoder's range was already applied, so the wrap point stays where it was, and only the numbers shift.
 {% endhint %}
 
 ## Code reference

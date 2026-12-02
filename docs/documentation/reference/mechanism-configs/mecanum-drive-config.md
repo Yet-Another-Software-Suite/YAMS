@@ -54,13 +54,11 @@ Without it, or a [circumference](../editor/config/gearing-and-units.md#withmecha
 
 ## The gyro
 
-| Option                                        | What it does                                                                                                                                                                                 |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`withGyro(Supplier<Rotation3d>)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro)              | Supplies the robot's rotation from the gyro, as its attitude. Its yaw is the heading. Required on the real robot, unless three [odometry pods](#odometry-pods) measure the heading: the drive throws an `IllegalStateException` without it. |
-| [`withRotation(Supplier<Rotation3d>)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro)          | Same as [`withGyro`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro).                                                                                                                                                                          |
-| [`withGyroInverted(boolean)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro)                   | Flips the heading, for a gyro that reads clockwise as positive.                                                                                                                              |
-| [`withGyroHeadingAxis(GyroAxis)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro)               | Chooses which axis is the heading, for a gyro mounted on its side.                                                                                                                           |
-| [`withGyroVelocity(Supplier<AngularVelocity>)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro) | Supplies the turn rate, used by [`withGyroAngularVelocityScaleFactor`](mecanum-drive-config.md#withgyroangularvelocityscalefactor). Without it the turn rate is estimated from the heading. |
+* **[`withGyro(Supplier<Rotation3d>)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro)**: Supplies the robot's rotation from the gyro, as its attitude. Its yaw is the heading. Required on the real robot, unless three [odometry pods](#odometry-pods) measure the heading: the drive throws an `IllegalStateException` without it.
+* **[`withRotation(Supplier<Rotation3d>)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro)**: Same as [`withGyro`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro).
+* **[`withGyroInverted(boolean)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro)**: Flips the heading, for a gyro that reads clockwise as positive.
+* **[`withGyroHeadingAxis(GyroAxis)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro)**: Chooses which axis is the heading, for a gyro mounted on its side.
+* **[`withGyroVelocity(Supplier<AngularVelocity>)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro)**: Supplies the turn rate, used by [`withGyroAngularVelocityScaleFactor`](mecanum-drive-config.md#withgyroangularvelocityscalefactor). Without it the turn rate is estimated from the heading.
 
 ```java
 // The SystemCore's built in IMU, mounted flat.
@@ -102,10 +100,8 @@ config.withMaximumWheelSpeed(MetersPerSecond.of(2.5))
       .withMaximumChassisSpeed(MetersPerSecond.of(2.5), DegreesPerSecond.of(360));
 ```
 
-| Option                    | What it does                                                                                                        |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| [`withMaximumWheelSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds)   | The fastest a wheel can go. When a move needs more, every wheel is slowed by the same factor.                       |
-| [`withMaximumChassisSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds) | The fastest the robot should drive and turn. With both set, the slowdown also keeps the mix of driving and turning. |
+* **[`withMaximumWheelSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds)**: The fastest a wheel can go. When a move needs more, every wheel is slowed by the same factor.
+* **[`withMaximumChassisSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds)**: The fastest the robot should drive and turn. With both set, the slowdown also keeps the mix of driving and turning.
 
 Without [`withMaximumWheelSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds) nothing is limited, and wheels asked to go too fast each fall short by a different amount, which bends the robot's path. A wheel's top speed is its motor's free speed divided by the gear ratio, times the wheel's circumference: an A301 through its 27:1 gearbox on a 104 mm wheel tops out at about 2.7 m/s.
 

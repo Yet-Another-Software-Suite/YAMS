@@ -281,7 +281,8 @@ shooter.readyToShoot().whileTrue(indexer.feedCommand());
 ## Notes
 
 {% hint style="info" %}
-`runTo(velocity, tolerance)` ends once the wheel reaches the target. Use it in command sequences where the next step should not begin until the wheel is up to speed. `near(velocity, tolerance)` (exposed as a `Trigger`, formerly `isNear`) stays true as long as the wheel remains within tolerance; use it for continuously gated logic like a conveyor that feeds whenever the shooter is ready.
+* `runTo(velocity, tolerance)` ends once the wheel reaches the target. Use it in command sequences where the next step shouldn't start until the wheel is up to speed.
+* `near(velocity, tolerance)` (a `Trigger`, formerly `isNear`) stays true as long as the wheel stays within tolerance. Use it for logic that's gated all the time, like a conveyor that feeds whenever the shooter is ready.
 {% endhint %}
 
 ***

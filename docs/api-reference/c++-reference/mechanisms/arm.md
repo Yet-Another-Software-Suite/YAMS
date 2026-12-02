@@ -63,18 +63,26 @@ C++ keeps the `IsNear(...)` name for this trigger factory. The Java API renamed 
 
 ## Other public methods
 
-| Method                 | Signature                                            | Description                                                                                                                                                                                 |
-| ---------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SetAngle`             | `void SetAngle(wpi::units::degree_t angle)`          | Directly commands the setpoint without a command wrapper                                                                                                                                    |
-| `GetPose3d`            | `wpi::math::Pose3d GetPose3d() const`                | The arm's axis, turned to its angle, relative to the robot, from its [`MechanismPositionConfig`](../config/mechanism-position-config.md)                                                    |
-| `GetConfig`            | `const config::ArmConfig& GetConfig() const`         | Returns the configuration this arm was constructed with                                                                                                                                     |
-| `GetMotor`             | `motorcontrollers::SmartMotorController* GetMotor()` | Returns the underlying motor controller pointer                                                                                                                                             |
-| `GetMechanismLigament` | `wpi::MechanismLigament2d* GetMechanismLigament()`   | The Mechanism2d visualization ligament                                                                                                                                                      |
-| `GetMechanismRoot`     | `wpi::MechanismRoot2d* GetMechanismRoot()`           | The Mechanism2d visualization root                                                                                                                                                          |
-| `SimIterate`           | `void SimIterate() override`                         | Advances arm physics simulation one loop iteration                                                                                                                                          |
-| `UpdateTelemetry`      | `void UpdateTelemetry() override`                    | Publishes current state to NetworkTables                                                                                                                                                    |
-| `VisualizationUpdate`  | `void VisualizationUpdate() override`                | Syncs Mechanism2d with current encoder reading, and publishes the Mechanism2d window again (protected `SmartMechanism::PublishMechanismWindow()`) so it moves in the Sim GUI and dashboards |
-| `GetName`              | `std::string GetName() const override`               | Returns the mechanism name                                                                                                                                                                  |
+* **`SetAngle`**: Directly commands the setpoint without a command wrapper.
+  * Signature: `void SetAngle(wpi::units::degree_t angle)`
+* **`GetPose3d`**: The arm's axis, turned to its angle, relative to the robot, from its [`MechanismPositionConfig`](../config/mechanism-position-config.md)
+  * Signature: `wpi::math::Pose3d GetPose3d() const`
+* **`GetConfig`**: Returns the configuration this arm was constructed with.
+  * Signature: `const config::ArmConfig& GetConfig() const`
+* **`GetMotor`**: Returns the underlying motor controller pointer.
+  * Signature: `motorcontrollers::SmartMotorController* GetMotor()`
+* **`GetMechanismLigament`**: The Mechanism2d visualization ligament.
+  * Signature: `wpi::MechanismLigament2d* GetMechanismLigament()`
+* **`GetMechanismRoot`**: The Mechanism2d visualization root.
+  * Signature: `wpi::MechanismRoot2d* GetMechanismRoot()`
+* **`SimIterate`**: Advances arm physics simulation one loop iteration.
+  * Signature: `void SimIterate() override`
+* **`UpdateTelemetry`**: Publishes current state to NetworkTables.
+  * Signature: `void UpdateTelemetry() override`
+* **`VisualizationUpdate`**: Syncs Mechanism2d with current encoder reading, and publishes the Mechanism2d window again (protected `SmartMechanism::PublishMechanismWindow()`) so it moves in the Sim GUI and dashboards.
+  * Signature: `void VisualizationUpdate() override`
+* **`GetName`**: Returns the mechanism name.
+  * Signature: `std::string GetName() const override`
 
 `SimIterate()` and `UpdateTelemetry()` hold the arm's mutex, so `SimIterate()` can run from its own thread, such as a `Notifier` stepping the simulation every millisecond, while the robot loop runs `UpdateTelemetry()`. The motor controllers are not thread safe: setpoints and getters go straight to them, without the mutex.
 

@@ -68,7 +68,10 @@ virtualTarget = TARGET.minus(new Translation2d(fieldVelocity.vx * timeOfFlight, 
 
 To try another strategy, change the one line in `shot()`: `ShotCalculator.newton(...)` with the same arguments, or `ShotCalculator.standing(drive.getPose())` to see what happens without a lead. Drive sideways past the target with `standing` and watch the aim point stay on the target: a real shot would land beside it.
 
-`ShotCalculatorTest` checks the strategies against each other: standing still they all aim at the real target, and moving, the aim point's distance from the target is the robot's velocity times the time of flight to the aim point.
+`ShotCalculatorTest` checks the strategies against each other:
+
+* Standing still, they all aim at the real target.
+* Moving, the aim point's distance from the target is the robot's velocity times the time of flight to the aim point.
 
 ## When it shoots: the ready trigger
 
@@ -85,14 +88,14 @@ ready.whileTrue(feeder.feed());
 ```
 {% endcode %}
 
-| Check | Why |
-| --- | --- |
-| [`aimLock`](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-lock): the robot is aiming and within 2 degrees of the aim heading | A shot fired while the robot is still turning goes wide. It is also false whenever the bumper is not held, so nothing feeds by accident. |
-| `atSpeed(...)`: the flywheel is within 100 RPM of the shot's speed | A flywheel that is still spinning up, or still recovering from the last shot, throws short. [`FlyWheel.near(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#near-angularvelocity-speed-angularvelocity-within) takes a fixed speed, so `atSpeed` compares against the shot's speed as it changes. |
-| `ShotCalculator.inRange(...)`: the robot is at a distance the tables cover | Outside the tables, a lookup only repeats its last entry, and the shot misses. |
-| `debounce`: all three hold for a tenth of a second | One loop where everything happens to line up is not a ready shot. |
+* **[`aimLock`](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-lock): the robot is aiming and within 2 degrees of the aim heading**: A shot fired while the robot is still turning goes wide. It is also false whenever the bumper is not held, so nothing feeds by accident.
+* **`atSpeed(...)`: the flywheel is within 100 RPM of the shot's speed**: a flywheel that's still spinning up, or still recovering from the last shot, throws short. [`FlyWheel.near(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#near-angularvelocity-speed-angularvelocity-within) takes a fixed speed, so `atSpeed` compares against the shot's speed as it changes.
+* **`ShotCalculator.inRange(...)`: the robot is at a distance the tables cover**: Outside the tables, a lookup only repeats its last entry, and the shot misses.
+* **`debounce`: all three hold for a tenth of a second**: One loop where everything happens to line up is not a ready shot.
 
-The tolerances, the debounce and the lookahead are all in `Constants`. Tighter is more accurate, and slower to fire. `ShootOnTheMoveTest` runs the whole robot in simulation and checks this: the feeder waits until the robot faces the target and the flywheel is at speed, then runs, and stops when the bumper is let go.
+The tolerances, the debounce and the lookahead are all in `Constants`. Tighter is more accurate, but slower to fire.
+
+`ShootOnTheMoveTest` runs the whole robot in simulation and checks that the feeder waits until the robot faces the target and the flywheel is at speed, then runs, and stops when the bumper is let go.
 
 ## Why the heading controller's kP is 5
 
@@ -100,7 +103,10 @@ The Swerve Drive tutorial's rotation controller has a kP of 1. This example uses
 
 A swerve module holds still when its wheel would turn slower than its velocity deadband, 0.1 m/s by default ([`SwerveModuleConfig.withVelocityDeadband`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods)). That stops the wheels from twitching when the sticks are barely off center, but it also means the robot cannot turn very slowly. On the example's drive, with modules about 0.86 m from the center, 0.1 m/s at the wheels is about 0.12 radians per second of turning.
 
-A proportional heading controller asks for less and less turning as the robot gets close to the aim heading. With a kP of 1, it asks for less than 0.12 radians per second once the robot is within about 0.12 radians, or 6.6 degrees, of the aim heading, so the robot stops there. That is outside the 2 degree `aimLock`, so `ready` never turns true. With a kP of 5, the robot gets within about 1.3 degrees before it stops.
+A proportional heading controller asks for less and less turning as the robot gets close to the aim heading.
+
+* With a kP of 1, it asks for less than 0.12 radians per second once the robot is within about 0.12 radians (6.6 degrees). The robot stops there. That's outside the 2 degree `aimLock`, so `ready` never turns true.
+* With a kP of 5, the robot gets within about 1.3 degrees before it stops.
 
 On your robot, raise the kP until the robot settles inside your aim tolerance without overshooting back and forth. [`withAimFeedforward`](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-feedforward) helps the heading keep up while driving past the target.
 
@@ -117,7 +123,11 @@ If your shooter does not point out of the front of the robot, add [`withAimHeadi
 
 ## If it does not work
 
-* **The robot does not turn to face the target.** The aim is not running: check that the drive's default command uses the stream with [`withAim`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes), and that the rotation controller in [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) has a kP. See [Aim at a target](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target).
+* **The robot doesn't turn to face the target.** The aim isn't running. Check that:
+  * the drive's default command uses the stream with [`withAim`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes)
+  * the rotation controller in [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) has a kP
+
+  See [Aim at a target](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target).
 * **The robot turns, but stops a few degrees short, and the feeder never runs.** The rotation controller's kP is too low for the velocity deadband: see [Why the heading controller's kP is 5](#why-the-heading-controllers-kp-is-5).
 * **The feeder never runs, and the robot faces the target.** The robot is out of range, or the flywheel never gets within its tolerance: tune it with [How do I shoot with a shooter?](../../how-to-mechanisms/how-to-shoot-with-a-shooter.md)
 * **The flywheel's speed stays below its setpoint.** A table asks for more than the shooter can reach: keep the speeds well below its top speed, or change its gearing.

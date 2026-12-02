@@ -104,7 +104,7 @@ This is every option against every motor controller. What each option does, with
 {% endhint %}
 
 {% hint style="warning" %}
-**Closed Loop Max Voltage on Sparks and Novas**: [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) and [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) only support [`withClosedLoopControllerMaximumVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) when the closed loop controller runs on the SystemCore (an Exponential Profile or [LQR controller](../../understanding/lqr-controllers.md), or on a Nova a velocity trapezoidal profile or another loop the Nova can't run); otherwise they throw a `SmartMotorControllerConfigurationException`.
+**Closed Loop Max Voltage on Sparks and Novas**: [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) and [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) only support [`withClosedLoopControllerMaximumVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) when the closed loop runs on the SystemCore. Otherwise they throw a `SmartMotorControllerConfigurationException`. The loop runs on the SystemCore with an Exponential Profile or [LQR controller](../../understanding/lqr-controllers.md), or on a Nova with a velocity trapezoidal profile or another loop the Nova can't run.
 {% endhint %}
 
 ### Ramp rates
@@ -115,7 +115,7 @@ This is every option against every motor controller. What each option does, with
 | Closed Loop Ramp Rate | ✅       | ✅        | ✅             | ⚠️ (one ramp rate) | ❌    |
 
 {% hint style="warning" %}
-**Nova Ramp Rate**: The Thrifty Nova has one ramp rate for both open and closed loop control. [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) throws a `SmartMotorControllerConfigurationException` if [`withOpenLoopRampRate`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) and [`withClosedLoopRampRate`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) are given different values; set one of them, or both to the same value.
+**Nova Ramp Rate**: the Thrifty Nova has one ramp rate for both open and closed loop control. [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) throws a `SmartMotorControllerConfigurationException` if [`withOpenLoopRampRate`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) and [`withClosedLoopRampRate`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) get different values. Set one of them, or both to the same value.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -145,11 +145,19 @@ This is every option against every motor controller. What each option does, with
 | Closed Loop Slots                                        | ⚠️ (`SLOT_0` to `SLOT_2`) | ⚠️ (`SLOT_0` to `SLOT_2`) | ✅                                                                                                | ⚠️ (`SLOT_0` and `SLOT_1` when the Nova runs the loop)                                   | ✅                                                           |
 
 {% hint style="warning" %}
-**LQR Controller Execution**: LQR is **not natively supported** by any motor controller hardware. When configured, the closed loop control runs on the **SystemCore**: the wrapper starts a `Notifier` that calls [`SmartMotorController.iterateClosedLoopController()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) every closed loop control period (20 ms unless you set [`withClosedLoopControlPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)), so there is nothing to call yourself. See [LQR Controllers](../../understanding/lqr-controllers.md) for details.
+**LQR Controller Execution**: no motor controller runs LQR itself. When you configure one, the closed loop runs on the **SystemCore**. The wrapper starts a `Notifier` that calls [`SmartMotorController.iterateClosedLoopController()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) every closed loop control period (20 ms unless you set [`withClosedLoopControlPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)), so there's nothing to call yourself. See [LQR Controllers](../../understanding/lqr-controllers.md).
 {% endhint %}
 
 {% hint style="info" %}
-**Nova Closed Loop Execution**: [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) runs a PID, and a trapezoidal position profile with its feedforward, on the Nova, in its two slots. An [LQR](../../understanding/lqr-controllers.md), an exponential profile or a velocity trapezoidal profile runs on the SystemCore, which commands the Nova with voltage, and a YAMS alert reports it. The Nova only applies its motion profile slot's kS, kV, kA and kG in a motion profile, so a feedforward without a trapezoidal profile runs on the SystemCore with its PID, and a YAMS alert says why. An absolute encoder closing the loop over a range other than \[0, 1) without continuous wrapping, and continuous wrapping of an absolute encoder geared to the mechanism, run on the SystemCore. Continuous wrapping over any range of a 1:1 absolute encoder, the motor's encoder or a quadrature encoder runs on the Nova. ThriftyLib's simulation ignores the Nova's onboard PID gains, so in simulation YAMS runs the Nova's closed loop itself, with the gains, profile and limits the Nova was sent. There, as on the Nova, the motion profile slot's feedforward only applies in a motion profile.
+**Nova Closed Loop Execution**: [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) runs a PID, and a trapezoidal position profile with its feedforward, on the Nova, in its two slots.
+
+* **On the SystemCore** (it commands the Nova with voltage, and a YAMS alert reports it):
+  * an [LQR](../../understanding/lqr-controllers.md), an exponential profile, or a velocity trapezoidal profile
+  * a feedforward without a trapezoidal profile, with its PID. The Nova only applies its motion profile slot's kS, kV, kA and kG in a motion profile.
+  * an absolute encoder closing the loop over a range other than \[0, 1), without continuous wrapping
+  * continuous wrapping of an absolute encoder geared to the mechanism
+* **On the Nova:** continuous wrapping over any range of a 1:1 absolute encoder, the motor's encoder, or a quadrature encoder.
+* **In simulation:** ThriftyLib's simulation ignores the Nova's onboard PID gains. So YAMS runs the Nova's closed loop itself, with the gains, profile and limits the Nova was sent. As on the Nova, the motion profile slot's feedforward only applies in a motion profile.
 {% endhint %}
 
 {% hint style="info" %}
@@ -190,29 +198,61 @@ This is every option against every motor controller. What each option does, with
 | Continuous Wrapping  | ✅                          | ✅                          | ✅                          | ✅ (on the Nova; an absolute encoder geared to the mechanism on the SystemCore) | ✅                               |
 
 {% hint style="warning" %}
-**Soft limits** are only enforced in `ControlMode.CLOSED_LOOP`. They are set on the motor controller and stop any output past them, voltage and duty cycle included. A Thrifty Nova needs both an upper and a lower limit. On an A301, whose loop runs on the SystemCore, a position setpoint past a limit is moved to the limit, but a voltage or duty cycle is not stopped. Soft limits cannot be combined with continuous wrapping. See [`withSoftLimits`](config/limits-and-protection.md#withsoftlimits).
+**Soft limits** are only enforced in `ControlMode.CLOSED_LOOP`. They're set on the motor controller, and stop any output past them, voltage and duty cycle included.
+
+* A Thrifty Nova needs both an upper and a lower limit.
+* On an A301, whose loop runs on the SystemCore, a position setpoint past a limit is moved to the limit, but a voltage or duty cycle isn't stopped.
+* Soft limits can't be combined with continuous wrapping.
+
+See [`withSoftLimits`](config/limits-and-protection.md#withsoftlimits).
 {% endhint %}
 
 ### External encoders
 
-| Feature                      | TalonFX                                   | TalonFXS                                  | SparkMax/Flex                                                                                    | Nova                                                                                                                           | A301                               |
-| ---------------------------- | ----------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
-| External Encoder Support     | ✅                                         | ✅                                         | ✅                                                                                                | ✅                                                                                                                              | ⚠️ (its own absolute encoder only) |
-| External Encoder Inversion   | ✅                                         | ✅                                         | ✅                                                                                                | ✅                                                                                                                              | ✅                                  |
-| External Encoder Zero Offset | ✅                                         | ✅                                         | ⚠️ (absolute encoders only)                                                                      | ⚠️ (absolute and CAN encoders only)                                                                                            | ✅                                  |
-| Wrapping Range               | ✅ (from \[-1, 0) to \[0, 1))              | ✅ (from \[-1, 0) to \[0, 1))              | ⚠️ (absolute encoder from \[-1, 0) to \[0, 1); `DetachedEncoder` \[-0.5, 0.5) or \[0, 1))        | ✅ (any range; for the encoder closing the loop, \[0, 1) or continuous wrapping on the Nova, any other range on the SystemCore) | ✅ (from \[-1, 0) to \[0, 1))       |
-| Use External for Feedback    | ⚠️ (`false` ignores the external encoder) | ⚠️ (`false` ignores the external encoder) | ✅                                                                                                | ✅                                                                                                                              | ✅                                  |
-| Feedback Synchronization     | ❌                                         | ❌                                         | ⚠️ (requires an exponential profile or [LQR controller](../../understanding/lqr-controllers.md)) | ⚠️ (exponential, velocity profile or [LQR](../../understanding/lqr-controllers.md) only)                                       | ⚠️ (requires closed loop mode)     |
+* **External Encoder Support**
+  * TalonFX: ✅.
+  * TalonFXS: ✅.
+  * SparkMax/Flex: ✅.
+  * Nova: ✅.
+  * A301: ⚠️ (its own absolute encoder only)
+* **External Encoder Inversion**
+  * TalonFX: ✅.
+  * TalonFXS: ✅.
+  * SparkMax/Flex: ✅.
+  * Nova: ✅.
+  * A301: ✅.
+* **External Encoder Zero Offset**
+  * TalonFX: ✅.
+  * TalonFXS: ✅.
+  * SparkMax/Flex: ⚠️ (absolute encoders only)
+  * Nova: ⚠️ (absolute and CAN encoders only)
+  * A301: ✅.
+* **Wrapping Range**
+  * TalonFX: ✅ (from \[-1, 0) to \[0, 1))
+  * TalonFXS: ✅ (from \[-1, 0) to \[0, 1))
+  * SparkMax/Flex: ⚠️ (absolute encoder from \[-1, 0) to \[0, 1); `DetachedEncoder` \[-0.5, 0.5) or \[0, 1))
+  * Nova: ✅ (any range; for the encoder closing the loop, \[0, 1) or continuous wrapping on the Nova, any other range on the SystemCore)
+  * A301: ✅ (from \[-1, 0) to \[0, 1))
+* **Use External for Feedback**
+  * TalonFX: ⚠️ (`false` ignores the external encoder)
+  * TalonFXS: ⚠️ (`false` ignores the external encoder)
+  * SparkMax/Flex: ✅.
+  * Nova: ✅.
+  * A301: ✅.
+* **Feedback Synchronization**
+  * TalonFX: ❌.
+  * TalonFXS: ❌.
+  * SparkMax/Flex: ⚠️ (requires an exponential profile or [LQR controller](../../understanding/lqr-controllers.md))
+  * Nova: ⚠️ (exponential, velocity profile or [LQR](../../understanding/lqr-controllers.md) only)
+  * A301: ⚠️ (requires closed loop mode)
 
 **Supported External Encoder Types:**
 
-| Wrapper       | Supported Encoders                                                                                                                                                                                                                        |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TalonFX       | `CANcoder`, `CANdi` (PWM1/PWM2)                                                                                                                                                                                                           |
-| TalonFXS      | `CANcoder`, `CANdi` (PWM1/PWM2)                                                                                                                                                                                                           |
-| SparkMax/Flex | `SparkAbsoluteEncoder` (an absolute encoder on the SPARK, such as a Through Bore), `SparkMaxAlternateEncoder` or `SparkFlexExternalEncoder` (a quadrature encoder on the SPARK), `DetachedEncoder` (a REV absolute encoder read over CAN) |
-| Nova          | `FeedbackSensorType.ABS` (absolute encoder on the data port), `FeedbackSensorType.QUAD` (quadrature encoder on the data port), `CanEncoder` (Thrifty CAN Encoder)                                                                         |
-| A301          | The `A301` itself (its own absolute encoder, on its output shaft)                                                                                                                                                                         |
+* **TalonFX**: `CANcoder`, `CANdi` (PWM1/PWM2)
+* **TalonFXS**: `CANcoder`, `CANdi` (PWM1/PWM2)
+* **SparkMax/Flex**: `SparkAbsoluteEncoder` (an absolute encoder on the SPARK, such as a Through Bore), `SparkMaxAlternateEncoder` or `SparkFlexExternalEncoder` (a quadrature encoder on the SPARK), `DetachedEncoder` (a REV absolute encoder read over CAN)
+* **Nova**: `FeedbackSensorType.ABS` (absolute encoder on the data port), `FeedbackSensorType.QUAD` (quadrature encoder on the data port), `CanEncoder` (Thrifty CAN Encoder)
+* **A301**: The `A301` itself (its own absolute encoder, on its output shaft)
 
 {% hint style="info" %}
 **Nova external encoders**: pass `FeedbackSensorType.ABS` or `FeedbackSensorType.QUAD` (from `com.thrifty.core.Motor`) to [`withExternalEncoder`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-external-encoder). The encoder's type comes from the vendor config, for example `NovaConfig.absoluteEncoderType(Motor.AbsoluteEncoderType.REV_ENCODER)` or `NovaConfig.quadratureEncoderType(Motor.QuadratureEncoderType.custom(2048))`. Zero offset and the [wrapping range](config/encoders.md#withwrapping) only apply to absolute and CAN encoders.
@@ -231,7 +271,11 @@ This is every option against every motor controller. What each option does, with
 | Loosely Coupled Followers | ✅       | ✅        | ✅             | ✅    | ✅    |
 
 {% hint style="warning" %}
-**Follower Compatibility**: Followers must be the same brand as the leader motor controller. You cannot mix vendors for hardware followers. Within a vendor the models can be mixed: a TalonFX can follow a TalonFXS and a TalonFXS can follow a TalonFX, and a SPARK MAX and a SPARK Flex can follow each other. Loosely coupled followers are different: each one runs its own closed loop, so you can mix brands freely, such as a SPARK leading a TalonFX. An A301 cannot have hardware followers: [`withFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) throws a `SmartMotorControllerConfigurationException`, so use loosely coupled followers.
+**Follower Compatibility**:
+
+* **Hardware followers** must be the same brand as the leader. Within a brand you can mix models: a TalonFX and a TalonFXS can follow each other, and so can a SPARK MAX and a SPARK Flex.
+* **Loosely coupled followers** each run their own closed loop, so you can mix brands freely, such as a SPARK leading a TalonFX.
+* **An A301** can't have hardware followers: [`withFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) throws a `SmartMotorControllerConfigurationException`. Use loosely coupled followers.
 {% endhint %}
 
 ### Telemetry
@@ -264,7 +308,14 @@ This is every option against every motor controller. What each option does, with
 | Temperature Cutoff | ⚠️ (requires an [LQR controller](../../understanding/lqr-controllers.md)) | ⚠️ (requires an [LQR controller](../../understanding/lqr-controllers.md)) | ⚠️ (requires an exponential profile or [LQR controller](../../understanding/lqr-controllers.md)) | ⚠️ (exponential, velocity profile or [LQR](../../understanding/lqr-controllers.md) only) | ⚠️ (requires closed loop mode) |
 
 {% hint style="warning" %}
-**Temperature Cutoff**: the cutoff is checked by the closed loop running on the SystemCore, so it only works where the loop runs there. That is an [LQR controller](../../understanding/lqr-controllers.md) on any motor controller, an Exponential Profile on a [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) or [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper), a velocity trapezoidal profile or another loop the Nova can't run on a [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper), and always on an [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper). With PID or a profile that runs on the motor controller, it does not work.
+**Temperature Cutoff**: the closed loop running on the SystemCore checks the cutoff, so it only works where the loop runs there. That's:
+
+* an [LQR controller](../../understanding/lqr-controllers.md) on any motor controller
+* an Exponential Profile on a [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) or [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper)
+* a velocity trapezoidal profile, or another loop the Nova can't run, on a [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper)
+* always, on an [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper)
+
+With PID or a profile that runs on the motor controller, it doesn't work.
 {% endhint %}
 
 ***

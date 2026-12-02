@@ -5,7 +5,10 @@
 **Header:** `#include <yams/motorcontrollers/remote/TalonFXWrapper.hpp>`\
 **Doxygen:** [`TalonFXWrapper`](https://doxygen.yassrobotics.com/yams/classyams_1_1motorcontrollers_1_1remote_1_1TalonFXWrapper.html), [`TalonFXSWrapper`](https://doxygen.yassrobotics.com/yams/classyams_1_1motorcontrollers_1_1remote_1_1TalonFXSWrapper.html)
 
-`SmartMotorController` implementations for CTRE TalonFX and TalonFXS motor controllers using Phoenix 6. `TalonFXWrapper` targets the TalonFX (Kraken X60, Kraken X44, Falcon 500). `TalonFXSWrapper` targets the TalonFXS, which supports third-party brushed and brushless motors such as REV NEO and Minion.
+`SmartMotorController` implementations for CTRE TalonFX and TalonFXS motor controllers, using Phoenix 6.
+
+* `TalonFXWrapper` is for the TalonFX (Kraken X60, Kraken X44, Falcon 500).
+* `TalonFXSWrapper` is for the TalonFXS, which supports third-party brushed and brushless motors, such as the REV NEO and Minion.
 
 **Java equivalent:** [Java TalonFXWrapper / TalonFXSWrapper](../../java-reference/motor-controllers/talonfx-wrapper.md)
 
@@ -29,7 +32,7 @@ TalonFXWrapper(ctre::phoenix6::hardware::TalonFX* talon,
 
 ### Key methods
 
-The `TalonFXWrapper` implements the full [`SmartMotorController`](smart-motor-controller.md) interface. The table below lists the methods most commonly used directly.
+The `TalonFXWrapper` implements the full [`SmartMotorController`](smart-motor-controller.md) interface. The methods most commonly used directly are below.
 
 #### Open loop outputs
 
@@ -99,14 +102,18 @@ These methods apply changes immediately without requiring a full `ApplyConfig` c
 
 #### CTRE-specific methods
 
-| Method               | Signature                                                | Description                                                                                                                                                                                                                                                 |
-| -------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `EnableFOC`          | `TalonFXWrapper& EnableFOC()`                            | Enable FOC for the position and velocity control requests, and switch the `DCMotor` to its FOC version. Ignored by unlicensed devices. Throws `SmartMotorControllerConfigurationException` if a request is a TorqueCurrentFOC request (set through `WithVendorControlRequest`), which cannot toggle FOC. |
-| `DisableFOC`         | `TalonFXWrapper& DisableFOC()`                           | Disable FOC for the position and velocity control requests, and switch the `DCMotor` to its non-FOC version. Same exception as `EnableFOC`.                                                                                                                                                                  |
-| `UseCANdiPWM1`       | `bool UseCANdiPWM1() const`                              | Whether CANdi PWM1 is the feedback sensor of the configuration being applied. Throws `std::invalid_argument` if it is but no CANdi is configured as the external encoder.                                                                                   |
-| `UseCANdiPWM2`       | `bool UseCANdiPWM2() const`                              | Same for CANdi PWM2.                                                                                                                                                                                                                                        |
-| `SetUpdateFrequency` | `void SetUpdateFrequency(wpi::units::hertz_t frequency)` | Set the update frequency of the status signals this controller reads.                                                                                                                                                                                       |
-| `ForceConfigApply`   | `ctre::phoenix::StatusCode ForceConfigApply()`           | Apply the whole configuration, retrying every 10 ms up to 10 times. Returns the status of the last attempt.                                                                                                                                                 |
+* **`EnableFOC`**: Enable FOC for the position and velocity control requests, and switch the `DCMotor` to its FOC version. Ignored by unlicensed devices. Throws `SmartMotorControllerConfigurationException` if a request is a TorqueCurrentFOC request (set through `WithVendorControlRequest`), which cannot toggle FOC.
+  * Signature: `TalonFXWrapper& EnableFOC()`
+* **`DisableFOC`**: Disable FOC for the position and velocity control requests, and switch the `DCMotor` to its non-FOC version. Same exception as `EnableFOC`.
+  * Signature: `TalonFXWrapper& DisableFOC()`
+* **`UseCANdiPWM1`**: Whether CANdi PWM1 is the feedback sensor of the configuration being applied. Throws `std::invalid_argument` if it is but no CANdi is configured as the external encoder.
+  * Signature: `bool UseCANdiPWM1() const`
+* **`UseCANdiPWM2`**: Same for CANdi PWM2.
+  * Signature: `bool UseCANdiPWM2() const`
+* **`SetUpdateFrequency`**: Set the update frequency of the status signals this controller reads.
+  * Signature: `void SetUpdateFrequency(wpi::units::hertz_t frequency)`
+* **`ForceConfigApply`**: Apply the whole configuration, retrying every 10 ms up to 10 times. Returns the status of the last attempt.
+  * Signature: `ctre::phoenix::StatusCode ForceConfigApply()`
 
 `TalonFXSWrapper` has the same methods (returning `TalonFXSWrapper&` where applicable).
 
@@ -158,12 +165,10 @@ TalonFXSWrapper(ctre::phoenix6::hardware::TalonFXS* talon,
                 SmartMotorControllerConfig* config)
 ```
 
-| Parameter     | Type                                  | Description                                                                                              |
-| ------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `talon`       | `ctre::phoenix6::hardware::TalonFXS*` | TalonFXS hardware object. Must outlive this wrapper.                                                     |
-| `dcMotor`     | `wpi::math::DCMotor`                  | DC motor model used for simulation.                                                                      |
-| `arrangement` | `TalonFXSWrapper::MotorArrangement`   | The motor type connected to the TalonFXS. The three-argument overload picks it from the `dcMotor` model. |
-| `config`      | `SmartMotorControllerConfig*`         | Initial configuration to apply. Must outlive this wrapper.                                               |
+* **`talon`** (`ctre::phoenix6::hardware::TalonFXS*`): TalonFXS hardware object. Must outlive this wrapper.
+* **`dcMotor`** (`wpi::math::DCMotor`): DC motor model used for simulation.
+* **`arrangement`** (`TalonFXSWrapper::MotorArrangement`): The motor type connected to the TalonFXS. The three-argument overload picks it from the `dcMotor` model.
+* **`config`** (`SmartMotorControllerConfig*`): Initial configuration to apply. Must outlive this wrapper.
 
 ### Key methods
 
@@ -203,7 +208,11 @@ void* GetMotorControllerConfig();
 
 ### CANcoder
 
-Pass a pointer to the `CANcoder` via `WithExternalEncoder(&cancoder)` in the `SmartMotorControllerConfig`. YAMS configures the TalonFX to fuse the CANcoder as the remote feedback source automatically. A wrapping range is optional; when set with `WithWrapping` or `WithContinuousWrapping`, its maximum, from 0 to 1 rotation, becomes the CANcoder's `AbsoluteSensorDiscontinuityPoint` (the same for a CANdi PWM input), and any other maximum throws `SmartMotorControllerConfigurationException`. Without one, the encoder keeps its own range. Only `WithContinuousWrapping` turns on `ClosedLoopGeneral.ContinuousWrap`.
+Pass a pointer to the `CANcoder` with `WithExternalEncoder(&cancoder)` in the `SmartMotorControllerConfig`. YAMS sets up the TalonFX to fuse the CANcoder as its remote feedback source automatically.
+
+* A wrapping range is optional. When set with `WithWrapping` or `WithContinuousWrapping`, its maximum (from 0 to 1 rotation) becomes the CANcoder's `AbsoluteSensorDiscontinuityPoint` (the same for a CANdi PWM input). Any other maximum throws `SmartMotorControllerConfigurationException`.
+* Without one, the encoder keeps its own range.
+* Only `WithContinuousWrapping` turns on `ClosedLoopGeneral.ContinuousWrap`.
 
 ```cpp
 ctre::phoenix6::hardware::CANcoder cancoder{9};
@@ -339,7 +348,10 @@ On a `TalonFXWrapper`, the `DCMotor` decides FOC. The FOC version of the Kraken 
 
 **Gain slots.** Both wrappers support three closed loop gain slots (`SLOT_0` through `SLOT_2`). Attempting to activate `SLOT_3` throws `std::invalid_argument`.
 
-**Simulation.** Both wrappers use `wpi::sim::DCMotorSim` with the configured moment of inertia (`SmartMotorControllerConfig::WithMOI(...)`) and report their current draw to [`BatterySim`](../sensor/battery-sim.md). The constructor calls `SetupSimulation()` for you, and the YAMS mechanisms call `SimIterate()` from their simulation loop. Call `SimIterate()` yourself only when using the wrapper without a mechanism. The simulated TalonFX models a Kraken X44 when the `DCMotor` you pass is `wpi::math::DCMotor::KrakenX44(n)` or `wpi::math::DCMotor::KrakenX44FOC(n)`, for one to four motors, and a Kraken X60 otherwise.
+**Simulation.** Both wrappers use `wpi::sim::DCMotorSim` with the configured moment of inertia (`SmartMotorControllerConfig::WithMOI(...)`), and report their current draw to [`BatterySim`](../sensor/battery-sim.md).
+
+* The constructor calls `SetupSimulation()` for you, and the YAMS mechanisms call `SimIterate()` from their simulation loop. Only call `SimIterate()` yourself when using the wrapper without a mechanism.
+* The simulated TalonFX models a Kraken X44 when the `DCMotor` you pass is `wpi::math::DCMotor::KrakenX44(n)` or `wpi::math::DCMotor::KrakenX44FOC(n)`, for one to four motors, and a Kraken X60 otherwise.
 
 **Telemetry and live tuning.** Both wrappers support every telemetry field. `TelemetryVerbosity::HIGH` together with `WithSubsystem(this)` registers the `Live Tuning` command automatically; see [SmartMotorController](smart-motor-controller.md#telemetry-and-live-tuning).
 

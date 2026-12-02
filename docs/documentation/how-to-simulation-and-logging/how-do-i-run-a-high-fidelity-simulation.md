@@ -33,7 +33,7 @@ This only changes simulation. Nothing on this page has any effect on the real ro
 
 * **TalonFX and TalonFXS.** PID and motion profiles run on the motor controller. Phoenix simulates the motor controller's own loop, and YAMS gives it the rotor position and velocity on every [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation). YAMS also raises the update rate of the motor's status signals to match the simulation period, in simulation only, so the values you read keep up with the physics.
 * **SPARK MAX and SPARK Flex.** PID and trapezoidal profiles run on the motor controller. YAMS already runs the SPARK's simulated loop once per millisecond inside every step, but the mechanism's velocity is frozen for the whole step. At 1 ms every run of the loop gets a fresh one.
-* **Exponential profiles or** [**LQR**](../understanding/lqr-controllers.md) **on any motor controller, velocity trapezoidal profiles and other loops a Thrifty Nova can't run, and every loop on an A301.** The loop runs on the SystemCore, every closed loop control period. Those loops gain nothing from a faster simulation period apart from smoother physics.
+* **Loops that run on the SystemCore:** exponential profiles or [**LQR**](../understanding/lqr-controllers.md) on any motor controller, velocity trapezoidal profiles and other loops a Thrifty Nova can't run, and every loop on an A301. They run every closed loop control period. A faster simulation period only gives them smoother physics.
 
 ## Set it up
 
@@ -196,7 +196,10 @@ Nothing else needs to change:
 ## Things to know
 
 * **The `Notifier` runs on its own thread**, at the same time as your periodic methods and commands. YAMS runs its own SystemCore closed loops the same way. Call [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) for a mechanism from one place only.
-* **It costs CPU.** Every mechanism now runs its physics 1000 times a second. If your computer cannot keep up, the `Notifier` runs late, and since each call still adds exactly 1 ms, the simulation runs slower than real time. With many mechanisms, one `Notifier` that calls every [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) is lighter than one per mechanism. A period of 2 ms or 5 ms is a good compromise: it is still 10 or 4 times finer than the default.
+* **It costs CPU.** Every mechanism now runs its physics 1000 times a second.
+  * If your computer can't keep up, the `Notifier` runs late. Each call still adds exactly 1 ms, so the simulation runs slower than real time.
+  * With many mechanisms, one `Notifier` that calls every [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) is lighter than one per mechanism.
+  * A period of 2 ms or 5 ms is a good compromise: still 10 or 4 times finer than the default.
 * **Keep unit tests on the default period.** Stepping every millisecond makes tests much slower, especially on CI.
 
 ## Check it

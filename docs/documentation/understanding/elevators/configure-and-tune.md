@@ -91,7 +91,7 @@ A rack and pinion that lifts vertically is tuned like any other elevator, with k
 Everything is measured at the carriage, which moves several times further than the stage the motor pulls:
 
 * **Check the stage count first.** The distance check in the configuration steps is what catches a wrong [`withCascadingElevatorStages`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).
-* **Expect a larger kG.** The motor lifts the carriage through a mechanical disadvantage, and lifts the moving stages as well, so it needs more voltage to hold than a single stage with the same carriage.
+* **Expect a larger kG.** The motor lifts the carriage through a mechanical disadvantage, and lifts the moving stages too. So it needs more voltage to hold than a single stage with the same carriage.
 * **Profile limits are the carriage's.** A maximum velocity of 1.5 m/s is the carriage moving at 1.5 m/s. The first stage moves at a fraction of that.
 * **Watch the current.** Because of the disadvantage, a cascading elevator draws more current for the same load. If it cannot reach the top, see [when tuning does not help](../../tutorials/troubleshooting.md#when-tuning-does-not-help).
 {% endtab %}

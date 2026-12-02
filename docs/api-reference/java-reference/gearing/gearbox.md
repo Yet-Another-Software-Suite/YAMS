@@ -20,11 +20,9 @@ GearBox(String[] reductionStage)   // "IN:OUT" format per stage
 
 ## Factory methods
 
-| Method                                                          | Description                                                                                                               |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| [`static GearBox fromReductionStages(double... reductionStages)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html#fromReductionStages%28double...%29) | Creates a [`GearBox`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html) from one or more numeric ratios. Each ratio is motor-rotations per mechanism-rotation for that stage. |
-| [`static GearBox fromStages(String... stages)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html#fromStages%28java.lang.String...%29)                   | Creates from stage strings in `"IN:OUT"` format, where `IN` is the driving gear tooth count and `OUT` is the driven.      |
-| [`static GearBox fromTeeth(int... teeth)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html#fromTeeth%28int...%29)                        | Creates from alternating tooth counts: `driver1, driven1, driver2, driven2, ...`. Each pair is one stage.                 |
+* **[`static GearBox fromReductionStages(double... reductionStages)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html#fromReductionStages%28double...%29)**: Creates a [`GearBox`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html) from one or more numeric ratios. Each ratio is motor-rotations per mechanism-rotation for that stage.
+* **[`static GearBox fromStages(String... stages)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html#fromStages%28java.lang.String...%29)**: Creates from stage strings in `"IN:OUT"` format, where `IN` is the driving gear tooth count and `OUT` is the driven.
+* **[`static GearBox fromTeeth(int... teeth)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html#fromTeeth%28int...%29)**: Creates from alternating tooth counts: `driver1, driven1, driver2, driven2, ...`. Each pair is one stage.
 
 ***
 

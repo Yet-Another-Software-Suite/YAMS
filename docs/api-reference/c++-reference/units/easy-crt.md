@@ -17,11 +17,9 @@ There is no config struct. The whole API is one constructor and three methods, t
 EasyCRT(int sharedGearTeeth, int encoderATeeth, int encoderBTeeth)
 ```
 
-| Parameter         | Description                                                                                   |
-| ----------------- | --------------------------------------------------------------------------------------------- |
-| `sharedGearTeeth` | Teeth on the gear both encoder pinions mesh with. The solved angle is the angle of this gear. |
-| `encoderATeeth`   | Teeth on the pinion of encoder A.                                                             |
-| `encoderBTeeth`   | Teeth on the pinion of encoder B.                                                             |
+* **`sharedGearTeeth`**: Teeth on the gear both encoder pinions mesh with. The solved angle is the angle of this gear.
+* **`encoderATeeth`**: Teeth on the pinion of encoder A.
+* **`encoderBTeeth`**: Teeth on the pinion of encoder B.
 
 Throws `std::invalid_argument` if any tooth count is zero or negative.
 
@@ -40,11 +38,12 @@ std::optional<wpi::units::turn_t> Solve(wpi::units::turn_t encoderA, wpi::units:
 wpi::units::turn_t GetUniqueRange() const;
 ```
 
-| Method                                                | Returns                             | Description                                                                                                                                                                                                                                                                                                                                             |
-| ----------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Solve(encoderA, encoderB) const`                     | `std::optional<wpi::units::turn_t>` | Solves for the angle of the shared gear, assuming its travel is centered on zero. The result is within half of `GetUniqueRange()` either side of zero. `std::nullopt` if the two readings do not agree on one angle.                                                                                                                                    |
-| `Solve(encoderA, encoderB, minAngle, maxAngle) const` | `std::optional<wpi::units::turn_t>` | Solves for the angle of the shared gear when its travel is not centered on zero. `minAngle` and `maxAngle` are the lowest and highest angle the shared gear can be at. `std::nullopt` if the two readings do not agree on one angle. Throws `std::invalid_argument` if the travel is longer than `GetUniqueRange()`, or `maxAngle` is below `minAngle`. |
-| `GetUniqueRange() const`                              | `wpi::units::turn_t`                | How far the shared gear can turn before the pair of encoder readings repeats.                                                                                                                                                                                                                                                                           |
+* **`Solve(encoderA, encoderB) const`** (returns `std::optional<wpi::units::turn_t>`): Solves for the angle of the shared gear, assuming its travel is centered on zero. The result is within half of `GetUniqueRange()` either side of zero. `std::nullopt` if the two readings do not agree on one angle.
+* **`Solve(encoderA, encoderB, minAngle, maxAngle) const`** (returns `std::optional<wpi::units::turn_t>`): solves for the shared gear's angle when its travel isn't centered on zero.
+  * `minAngle` and `maxAngle` are the lowest and highest angle the shared gear can be at.
+  * Returns `std::nullopt` if the two readings don't agree on one angle.
+  * Throws `std::invalid_argument` if the travel is longer than `GetUniqueRange()`, or `maxAngle` is below `minAngle`.
+* **`GetUniqueRange() const`** (returns `wpi::units::turn_t`): How far the shared gear can turn before the pair of encoder readings repeats.
 
 ***
 
@@ -52,7 +51,7 @@ wpi::units::turn_t GetUniqueRange() const;
 
 * **Readings are used as they are.** `EasyCRT` has no offset or inversion settings. Both encoders must be zeroed with the mechanism at zero, and both must read increasing angles when the mechanism moves in its positive direction. Set the offset and inversion on the encoders themselves, or adjust the readings before passing them in.
 * **The result is the angle of the shared gear.** If the mechanism is geared to that gear, convert the result yourself.
-* **Not a textbook Chinese Remainder Theorem solve.** Every angle consistent with encoder A is tried, and the one whose predicted encoder B reading is closest to the real one wins, which stays stable with backlash and sensor noise.
+* **Not a textbook Chinese Remainder Theorem solve.** It tries every angle consistent with encoder A, and picks the one whose predicted encoder B reading is closest to the real one. That stays stable with backlash and sensor noise.
 * **The tolerance comes from the gears.** Neighboring candidates predict encoder B readings `gcd(encoderATeeth, encoderBTeeth) / encoderBTeeth` of a rotation apart. A match is accepted when encoder B is within a quarter of that gap of its prediction.
 * **`std::nullopt` instead of a guess.** `Solve` returns `std::nullopt` when the two readings do not agree on one angle.
 * **No state.** `EasyCRT` holds no suppliers and keeps nothing between calls. There are no status, error or iteration getters, and the `Crt...` helper functions are gone.

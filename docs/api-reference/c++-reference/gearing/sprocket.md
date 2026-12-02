@@ -34,12 +34,10 @@ static Sprocket FromStages(std::initializer_list<std::string_view> stages)  // "
 
 ## Methods
 
-| Method                                     | Returns     | Description                                                                                                           |
-| ------------------------------------------ | ----------- | --------------------------------------------------------------------------------------------------------------------- |
-| `GetInputToOutputConversionFactor() const` | `double`    | Mechanism rotations per motor rotation (less than 1 for a reduction)                                                  |
-| `GetOutputToInputConversionFactor() const` | `double`    | Motor rotations per mechanism rotation (the reduction ratio itself)                                                   |
-| `Times(double x)`                          | `Sprocket&` | Multiplies the input-to-output conversion factor by `x` (divides the reduction by `x`). Returns `*this` for chaining. |
-| `Div(double x)`                            | `Sprocket&` | Divides the input-to-output conversion factor by `x` (multiplies the reduction by `x`). Returns `*this` for chaining. |
+* **`GetInputToOutputConversionFactor() const`** (returns `double`): Mechanism rotations per motor rotation (less than 1 for a reduction)
+* **`GetOutputToInputConversionFactor() const`** (returns `double`): Motor rotations per mechanism rotation (the reduction ratio itself)
+* **`Times(double x)`** (returns `Sprocket&`): Multiplies the input-to-output conversion factor by `x` (divides the reduction by `x`). Returns `*this` for chaining.
+* **`Div(double x)`** (returns `Sprocket&`): Divides the input-to-output conversion factor by `x` (multiplies the reduction by `x`). Returns `*this` for chaining.
 
 ***
 

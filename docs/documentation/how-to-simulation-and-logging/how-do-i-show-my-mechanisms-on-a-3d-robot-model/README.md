@@ -31,14 +31,26 @@ Configuring Custom Robot Models for AdvantageScope
 
 Give each mechanism a [`MechanismPositionConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config): where it is mounted on the robot, and the plane it moves in. Positions are in meters from the robot's origin, which AdvantageScope puts at the center of the robot, **on the floor**: +X forward, +Y left and +Z up.
 
-| Mechanism          | Where it is mounted         | Its pose                                                                                                                                                                                                                        |
-| ------------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot)     | The axis it turns about     | The axis, turned to its angle                                                                                                                                                                                                   |
-| [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator)         | The carriage at zero height | The carriage, moved by its height along the elevator's angle. For each stage of a multi-stage elevator, see [How do I show an elevator's stages on a 3D robot model?](how-do-i-show-an-elevators-stages-on-a-3d-robot-model.md) |
-| [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel)         | Its axle                    | The axle, turned by the wheel's position                                                                                                                                                                                        |
-| [`DoubleJointedArm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/double-jointed-arm) | The lower arm's axis        | [`getPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#visualization-and-simulation) for the lower arm, [`getUpperPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/double-jointed-arm#visualization-and-simulation) for the upper arm at the elbow                                                                                                                                              |
+* **[`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot)**
+  * Where it is mounted: The axis it turns about.
+  * Its pose: The axis, turned to its angle.
+* **[`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator)**
+  * Where it is mounted: The carriage at zero height.
+  * Its pose: The carriage, moved by its height along the elevator's angle. For each stage of a multi-stage elevator, see [How do I show an elevator's stages on a 3D robot model?](how-do-i-show-an-elevators-stages-on-a-3d-robot-model.md)
+* **[`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel)**
+  * Where it is mounted: Its axle.
+  * Its pose: The axle, turned by the wheel's position.
+* **[`DoubleJointedArm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/double-jointed-arm)**
+  * Where it is mounted: The lower arm's axis.
+  * Its pose: [`getPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#visualization-and-simulation) for the lower arm, [`getUpperPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/double-jointed-arm#visualization-and-simulation) for the upper arm at the elbow.
 
-A part turns in its movement plane: **XZ** by default (it points forward at 0° and a positive angle turns it up, like an arm over the front), **YZ** for an arm over the side (it points left at 0°), or **XY** for a turret (it points forward at 0° and a positive angle turns it left). A [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) is in the XY plane unless you give it a [`MechanismPositionConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config).
+A part turns in its movement plane:
+
+* **XZ** (the default): it points forward at 0°, and a positive angle turns it up, like an arm over the front.
+* **YZ**: for an arm over the side. It points left at 0°.
+* **XY**: for a turret. It points forward at 0°, and a positive angle turns it left.
+
+A [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) is in the XY plane unless you give it a [`MechanismPositionConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config).
 
 {% tabs %}
 {% tab title="Java" %}
@@ -188,7 +200,7 @@ With AdvantageKit, record the same array with `Logger.recordOutput("Robot/Compon
 
 Export the robot from CAD without the moving parts as `model.glb`, and each moving part as its own file: `model_0.glb`, `model_1.glb`, and so on, in the order you publish their poses. Export every part where it is when the robot is at its starting position. [Converting Onshape & STEP Files to glTF](https://docs.advantagescope.org/more-features/custom-assets/gltf-convert) explains how.
 
-Put them in a folder named `Robot_<name>`, such as `Robot_Dozer`, with a `config.json`, in AdvantageScope's assets folder (`App`/`AdvantageScope` > `Show Assets Folder`). `App`/`AdvantageScope` > `Use Custom Assets Folder` can load them from your robot project instead, so they are kept with your code.
+Put them in a folder named `Robot_<name>`, such as `Robot_Dozer`, with a `config.json`, in AdvantageScope's assets folder (`App`/`AdvantageScope` > `Show Assets Folder`). Or use `App`/`AdvantageScope` > `Use Custom Assets Folder` to load them from your robot project, so they're kept with your code.
 
 ```json
 {

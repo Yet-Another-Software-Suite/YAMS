@@ -27,12 +27,10 @@ These static methods produce `ExponentialProfile.Constraints` suited to specific
 
 ## Control methods
 
-| Method                                                                                    | Returns  | Description                                                                                                                |
-| ----------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------- |
-| [`calculate(double measurementPosition, double setpointPosition)`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#calculate%28double,double%29)                          | `double` | Advances the profile by one timestep and returns PID output. The timestep is measured with a WPILib `Timer` between calls. |
-| [`calculate(double measurementPosition, double setpointVelocity, double setpointPosition)`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#calculate%28double,double,double%29) | `double` | Same, but also provides an explicit velocity setpoint for feedforward.                                                     |
-| [`reset(State measurement)`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#reset%28org.wpilib.math.trajectory.ExponentialProfile.State%29)                                                                | `void`   | Resets the profile and PID to the given state. Call on enable.                                                             |
-| [`reset(double position, double velocity)`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#reset%28double,double%29)                                                 | `void`   | Resets with position and velocity scalars.                                                                                 |
+* **[`calculate(double measurementPosition, double setpointPosition)`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#calculate%28double,double%29)** (returns `double`): Advances the profile by one timestep and returns PID output. The timestep is measured with a WPILib `Timer` between calls.
+* **[`calculate(double measurementPosition, double setpointVelocity, double setpointPosition)`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#calculate%28double,double,double%29)** (returns `double`): Same, but also provides an explicit velocity setpoint for feedforward.
+* **[`reset(State measurement)`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#reset%28org.wpilib.math.trajectory.ExponentialProfile.State%29)**: Resets the profile and PID to the given state. Call on enable.
+* **[`reset(double position, double velocity)`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#reset%28double,double%29)**: Resets with position and velocity scalars.
 
 ## State query methods
 

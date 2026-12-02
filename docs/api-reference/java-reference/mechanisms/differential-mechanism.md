@@ -30,7 +30,11 @@ DifferentialMechanism(DifferentialMechanismConfig diffConfig)
 | ------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `diffConfig` | [`DifferentialMechanismConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/DifferentialMechanismConfig.html) | Configuration containing both motor controllers, gearing, and starting positions for the tilt and twist axes |
 
-Throws [`DifferentialMechanismConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/DifferentialMechanismConfigurationException.html) if the starting tilt or twist angle or the length is not set, if the two motor controller configs were built with different `Subsystem`s (Commands v2) or `Mechanism`s (Commands v3), or, in simulation, if the moment of inertia is missing.
+Throws [`DifferentialMechanismConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/DifferentialMechanismConfigurationException.html) if:
+
+* the starting tilt or twist angle, or the length, isn't set
+* the two motor controller configs were built with different `Subsystem`s (Commands v2) or `Mechanism`s (Commands v3)
+* in simulation, the moment of inertia is missing
 
 ***
 
@@ -119,14 +123,12 @@ Both packages have the same method names and parameters. Commands v2 returns `or
 
 ## Visualization & simulation
 
-| Method                  | Returns       | Description                                                                                                                                                          |
-| ----------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`simIterate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#simIterate%28%29)          | `void`        | Advances mechanism physics simulation one loop and updates the visualization; call in `simulationPeriodic()`                                                         |
-| [`updateTelemetry()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#updateTelemetry%28%29)     | `void`        | Publishes current state to NetworkTables; call in `periodic()`                                                                                                       |
-| [`visualizationUpdate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#visualizationUpdate%28%29) | `void`        | Updates the Mechanism2d visualization (called by [`simIterate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#simIterate%28%29)), and logs the Mechanism2d again so it moves in the Sim GUI and dashboards                           |
-| [`getMechanismWindow()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/SmartMechanism.html#getMechanismWindow%28%29)  | `Mechanism2d` | The Mechanism2d window (simulation only)                                                                                                                             |
-| [`getPose3d()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#getPose3d%28%29)           | `Pose3d`      | The mechanism's axis, tilted, then twisted about its own length, relative to the robot, from its [`MechanismPositionConfig`](../config/mechanism-position-config.md) |
-| [`getName()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#getName%28%29)             | `String`      | The mechanism telemetry name                                                                                                                                         |
+* **[`simIterate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#simIterate%28%29)**: Advances mechanism physics simulation one loop and updates the visualization; call in `simulationPeriodic()`
+* **[`updateTelemetry()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#updateTelemetry%28%29)**: Publishes current state to NetworkTables; call in `periodic()`
+* **[`visualizationUpdate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#visualizationUpdate%28%29)**: Updates the Mechanism2d visualization (called by [`simIterate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#simIterate%28%29)), and logs the Mechanism2d again so it moves in the Sim GUI and dashboards.
+* **[`getMechanismWindow()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/SmartMechanism.html#getMechanismWindow%28%29)** (returns `Mechanism2d`): The Mechanism2d window (simulation only)
+* **[`getPose3d()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#getPose3d%28%29)** (returns `Pose3d`): The mechanism's axis, tilted, then twisted about its own length, relative to the robot, from its [`MechanismPositionConfig`](../config/mechanism-position-config.md)
+* **[`getName()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#getName%28%29)** (returns `String`): The mechanism telemetry name.
 
 `simIterate()` and `updateTelemetry()` hold the differential mechanism's lock, so `simIterate()` can run from its own thread, such as a `Notifier` stepping the simulation every millisecond, while the robot loop runs `updateTelemetry()`. The motor controllers are not thread safe: setpoints and getters go straight to them, without the lock.
 

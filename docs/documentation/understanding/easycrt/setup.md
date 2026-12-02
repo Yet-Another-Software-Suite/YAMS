@@ -33,7 +33,7 @@ Pick pinions with no common factor (coprime), so the lcm is their product. Shari
 | 25       | 27       | 675           | 6.75 turns                | 3.375 turns               |
 | 30       | 31       | 930           | 9.30 turns                | 4.65 turns                |
 
-The range has to be at least your full travel, including how far the mechanism can coast past its soft limits. [`getUniqueRange()`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) returns it, and [`solve(a, b, min, max)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) throws an `IllegalArgumentException` if the travel you pass is longer.
+The range has to be at least your full travel, including how far the mechanism can coast past its soft limits. [`getUniqueRange()`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) returns it. [`solve(a, b, min, max)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) throws an `IllegalArgumentException` if the travel you pass is longer.
 
 To check a pair before you build it:
 
@@ -77,7 +77,7 @@ Set each offset and inversion in one place only: on the encoder, or in your code
 {% step %}
 ### Solve once at startup and seed the motor
 
-Where the pinions mesh decides which tooth count to give EasyCRT. This is the code for layouts 1, 2 and 3, where the pinions mesh with the turret gear or with a gear that only meshes with it: give EasyCRT the turret gear's tooth count, and `solve` returns the turret angle. For layout 4, or travel that is not centered on zero, see [Gear layouts](layouts.md).
+Where the pinions mesh decides which tooth count to give EasyCRT. This is the code for layouts 1, 2 and 3, where the pinions mesh with the turret gear, or with a gear that only meshes with it. Give EasyCRT the turret gear's tooth count, and `solve` returns the turret angle. For layout 4, or travel that isn't centered on zero, see [Gear layouts](layouts.md).
 
 Two gearings are involved, and they are not the same thing:
 

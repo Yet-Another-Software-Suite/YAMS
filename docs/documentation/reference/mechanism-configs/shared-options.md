@@ -66,11 +66,9 @@ Places the mechanism on a drawing of the robot, so several mechanisms line up wh
     .withMovementPlane(MechanismPositionConfig.Plane.XZ))
 ```
 
-| Option                                     | What it sets                                                                            |
-| ------------------------------------------ | --------------------------------------------------------------------------------------- |
-| [`withRelativePosition`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods)                     | Where the mechanism's root is on the robot.                                             |
-| [`withMaxRobotLength`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods), [`withMaxRobotHeight`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods) | The size of the window. Without them it is twice the mechanism's length.                |
-| [`withMovementPlane`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods)                        | The plane the mechanism moves in: `XZ` (seen from the side, the default), `YZ` or `XY`. |
+* **[`withRelativePosition`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods)**: Where the mechanism's root is on the robot.
+* **[`withMaxRobotLength`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods), [`withMaxRobotHeight`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods)**: The size of the window. Without them it is twice the mechanism's length.
+* **[`withMovementPlane`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config#builder-methods)**: The plane the mechanism moves in: `XZ` (seen from the side, the default), `YZ` or `XY`.
 
 **Used in:** simulation only. It changes the drawing and the mechanism's reported 3D position, never how the mechanism moves.
 

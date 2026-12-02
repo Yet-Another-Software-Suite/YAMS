@@ -13,9 +13,10 @@ Checks live tuning on every motor controller wrapper and every tunable closed lo
 
 ## Tests
 
-| Test                         | What it checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tuningUsesTheConfigsValues` | The tuning table shows the config's PID and feedforward gains, plus the profile's values: max velocity and acceleration in RPM and RPM per second (or m/s and m/s²) for a trapezoidal profile, or kV, kA and max input for an exponential profile. After new values are entered and `applyTuningValues()` runs, the config holds exactly the new gains and profile values. The device's kP is the entered kP in its own units: divided by 12 x the gear ratio on a SPARK, as given on a Talon (converted from per meter to per rotation when linear), and as given on the Nova and A301, whose loop runs on the SystemCore. |
+* **`tuningUsesTheConfigsValues`**:
+  * The tuning table shows the config's PID and feedforward gains, plus the profile's values: max velocity and acceleration in RPM and RPM per second (or m/s and m/s²) for a trapezoidal profile, or kV, kA and max input for an exponential profile.
+  * After new values are entered and `applyTuningValues()` runs, the config holds exactly the new gains and profile values.
+  * The device's kP is the entered kP in its own units: divided by 12 x the gear ratio on a SPARK; as given on a Talon (converted from per meter to per rotation when linear); and as given on the Nova and A301, whose loop runs on the SystemCore.
 
 ## Run it
 

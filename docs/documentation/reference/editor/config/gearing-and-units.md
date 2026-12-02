@@ -21,7 +21,7 @@ The reduction between the rotor and the mechanism.
 
 A reduction is a number greater than 1: a "3:1" gearbox is `3`, and a "1:2" overdrive is `0.5`. [`GearBox.fromReductionStages`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/gearbox#factory-methods) and [`Sprocket.fromStages`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/sprocket#factory-methods) let you write the stages as they are on the robot.
 
-On an A301 the rotor is inside the A301, so the gearing includes the gearbox on it (135:1, 64:1, 36:1, 27:1, 13.5:1 or 3:1) as well as anything after it: a 64:1 gearbox and a 3:1 chain is [`GearBox.fromReductionStages(64, 3)`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/gearbox#factory-methods). YAMS does not detect which gearbox is fitted.
+On an A301 the rotor is inside the A301. So the gearing includes the gearbox on it (135:1, 64:1, 36:1, 27:1, 13.5:1 or 3:1), plus anything after it. For example, a 64:1 gearbox and a 3:1 chain is [`GearBox.fromReductionStages(64, 3)`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/gearbox#factory-methods). YAMS doesn't detect which gearbox is fitted.
 
 **Supported on:** every supported motor controller.
 

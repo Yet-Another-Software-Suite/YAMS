@@ -112,7 +112,10 @@ YAMS publishes a `Mechanism2d` for each mechanism at `Mechanisms/<name>/mechanis
 
 ## Shared battery simulation
 
-Every YAMS motor controller reports its simulated supply current to one shared, static [`BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html) ([`yams.core.motorcontrollers.simulation.BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html) in Java, `yams::motorcontrollers::simulation::BatterySim` in C++). The loaded battery voltage is computed from the sum of all of those currents, so a drivetrain pulling hard sags the voltage seen by your arm, elevator, and shooter, just like on a real robot. There is nothing to set up: it works as soon as more than one YAMS mechanism is simulated.
+Every YAMS motor controller reports its simulated supply current to one shared [`BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html) ([`yams.core.motorcontrollers.simulation.BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html) in Java, `yams::motorcontrollers::simulation::BatterySim` in C++).
+
+* The loaded battery voltage comes from the sum of all those currents. So a drivetrain pulling hard sags the voltage your arm, elevator and shooter see, just like on a real robot.
+* There's nothing to set up: it works as soon as more than one YAMS mechanism is simulated.
 
 By default the battery is an ideal 12 V source behind a fixed 20 milliohm internal resistance. To also model the battery draining over a match, enable discharge simulation once at startup:
 
@@ -148,13 +151,16 @@ With discharge enabled, the open circuit voltage falls and the internal resistan
 
 While the robot is disabled, the [`ArmSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/ArmSimSupplier.html), [`DCMotorSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/DCMotorSimSupplier.html) and [`ElevatorSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/ElevatorSimSupplier.html) apply 0 V to the simulated motor on every simulation step, as a real disabled robot does. An arm falls and a flywheel coasts down, instead of holding the last voltage it was given.
 
-A closed loop that YAMS runs on the SystemCore (an [LQR](../java-reference/math/lqr-controller.md), an exponential profile, a velocity trapezoidal profile, or any closed loop on an [A301](../java-reference/motor-controllers/a301-wrapper.md)) sends no voltage while the robot is disabled. It follows the mechanism instead, resetting its PID, motion profile and LQR to where the mechanism is, so when the robot is enabled it starts from there rather than jumping back to where the mechanism was. Without a setpoint, the motion profile also follows the mechanism, so the first setpoint after enabling is profiled from where the mechanism is.
+A closed loop that YAMS runs on the SystemCore sends no voltage while the robot is disabled. That's an [LQR](../java-reference/math/lqr-controller.md), an exponential profile, a velocity trapezoidal profile, or any closed loop on an [A301](../java-reference/motor-controllers/a301-wrapper.md).
+
+* It follows the mechanism instead, resetting its PID, motion profile and LQR to where the mechanism is. So when the robot is enabled, it starts from there, instead of jumping back to where the mechanism was.
+* Without a setpoint, the motion profile also follows the mechanism. So the first setpoint after enabling is profiled from where the mechanism is.
 
 **Check it:** command an arm up, then disable the robot, and the arm falls in the Mechanism2d. Enable it and command it again, and it moves from where it fell, without first jumping back. Commands end when the robot is disabled, so a button still held must be pressed again.
 
 ## SPARK closed loop runs at 1 kHz in simulation
 
-A real SPARK MAX or SPARK FLEX closes its loop onboard every millisecond. [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/SparkWrapper.html) simulates that: inside each `simIterate()` call it steps the simulated SPARK's closed loop once per millisecond across the simulation period (20 steps for the default 20 ms period), instead of once per period. Gains tuned in simulation therefore behave much closer to the real controller. No configuration is needed.
+A real SPARK MAX or SPARK FLEX closes its loop onboard every millisecond. [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/SparkWrapper.html) simulates that: each `simIterate()` steps the simulated SPARK's closed loop once per millisecond across the simulation period (20 steps for the default 20 ms), instead of once per period. So gains tuned in simulation behave much closer to the real controller. No setup is needed.
 
 ## If it did not work
 
@@ -174,7 +180,12 @@ The three sim suppliers YAMS provides internally are [`ArmSimSupplier`](https://
 {% endhint %}
 
 {% hint style="warning" %}
-In simulation, the [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) constructor throws an [`ArmConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ArmConfigurationException.html) if the arm length, hard limits, or starting position are missing, and the [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html) constructor throws an [`ElevatorConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ElevatorConfigurationException.html) if the carriage weight or hard limits are missing, or, in Java, a [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html) if the starting position is (C++ throws an [`ElevatorConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ElevatorConfigurationException.html) for that too). The starting position must also lie inside the hard limits.
+In simulation, the constructors throw if a value is missing:
+
+* **[`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html):** an [`ArmConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ArmConfigurationException.html) if the arm length, hard limits or starting position are missing.
+* **[`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html):** an [`ElevatorConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ElevatorConfigurationException.html) if the carriage weight or hard limits are missing. A missing starting position throws a [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html) in Java, and an `ElevatorConfigurationException` in C++.
+
+The starting position must also be inside the hard limits.
 {% endhint %}
 
 ***

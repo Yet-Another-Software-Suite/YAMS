@@ -30,13 +30,11 @@ drive.getConfig().withModuleStateOptimization(false);
 
 <figure><img src="../../.gitbook/assets/mech-swerve-gyro.png" alt="Three panels showing a robot turned 30 degrees counter-clockwise. With withGyro alone the heading reads plus 30 degrees. With withGyroInverted the same turn reads minus 30 degrees. After zeroOdometryHeading, the odometry heading that field relative driving uses reads 0 degrees while the gyro still reads plus 30 degrees."><figcaption><p>The gyro options change how the same turn is read.</p></figcaption></figure>
 
-| Option                                        | What it does                                                                                                                                                                               |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`withRotation(Supplier<Rotation3d>)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)          | Supplies the robot's rotation from the gyro, as its attitude. Its yaw is the heading.                                                                                                      |
-| [`withGyro(Supplier<Rotation3d>)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)              | Same as [`withRotation`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods).                                                                                                                                                                    |
-| [`withGyroInverted(boolean)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)                   | Flips the heading, for a gyro that reads clockwise as positive.                                                                                                                            |
-| [`withGyroHeadingAxis(GyroAxis)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)               | Chooses which axis is the heading, for a gyro mounted on its side.                                                                                                                         |
-| [`withGyroVelocity(Supplier<AngularVelocity>)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) | Supplies the turn rate, used by [`withGyroAngularVelocityScaleFactor`](swerve-drive-config.md#withgyroangularvelocityscalefactor). Without it the turn rate is estimated from the heading. |
+* **[`withRotation(Supplier<Rotation3d>)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)**: Supplies the robot's rotation from the gyro, as its attitude. Its yaw is the heading.
+* **[`withGyro(Supplier<Rotation3d>)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)**: Same as [`withRotation`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods).
+* **[`withGyroInverted(boolean)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)**: Flips the heading, for a gyro that reads clockwise as positive.
+* **[`withGyroHeadingAxis(GyroAxis)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)**: Chooses which axis is the heading, for a gyro mounted on its side.
+* **[`withGyroVelocity(Supplier<AngularVelocity>)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)**: Supplies the turn rate, used by [`withGyroAngularVelocityScaleFactor`](swerve-drive-config.md#withgyroangularvelocityscalefactor). Without it the turn rate is estimated from the heading.
 
 ```java
 config.withGyro(pigeon::getRotation3d)
@@ -58,10 +56,8 @@ config.withMaximumModuleSpeed(MetersPerSecond.of(4.5))
       .withMaximumChassisSpeed(MetersPerSecond.of(4.5), DegreesPerSecond.of(540));
 ```
 
-| Option                    | What it does                                                                                                        |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| [`withMaximumModuleSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)  | The fastest a wheel can go. When a move needs more, every wheel is slowed by the same factor.                       |
-| [`withMaximumChassisSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) | The fastest the robot should drive and turn. With both set, the slowdown also keeps the mix of driving and turning. |
+* **[`withMaximumModuleSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)**: The fastest a wheel can go. When a move needs more, every wheel is slowed by the same factor.
+* **[`withMaximumChassisSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)**: The fastest the robot should drive and turn. With both set, the slowdown also keeps the mix of driving and turning.
 
 Without [`withMaximumModuleSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) nothing is limited, and wheels asked to go too fast each fall short by a different amount, which bends the robot's path.
 

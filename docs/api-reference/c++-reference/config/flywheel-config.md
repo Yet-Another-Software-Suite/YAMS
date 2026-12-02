@@ -25,12 +25,10 @@ FlyWheelConfig() = default;
 
 All methods return `FlyWheelConfig&` for chaining.
 
-| Method                                                               | Description                                                                                                                                    |
-| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WithTelemetryName(const std::string& name)`                         | Name used for SmartDashboard and log entries                                                                                                   |
-| `WithRollerDiameter(wpi::units::meter_t diameter)`                   | Roller/flywheel outer diameter, used for surface speed calculations                                                                            |
-| `WithSimColor(const wpi::util::Color8Bit& color)`                    | Color of the simulated flywheel (default: orange)                                                                                              |
-| `WithMechanismPositionConfig(const MechanismPositionConfig& config)` | Where the mechanism is on the robot, for `GetPose3d()`, and the plane it moves in. See [MechanismPositionConfig](mechanism-position-config.md) |
+* **`WithTelemetryName(const std::string& name)`**: Name used for SmartDashboard and log entries.
+* **`WithRollerDiameter(wpi::units::meter_t diameter)`**: Roller/flywheel outer diameter, used for surface speed calculations.
+* **`WithSimColor(const wpi::util::Color8Bit& color)`**: Color of the simulated flywheel (default: orange)
+* **`WithMechanismPositionConfig(const MechanismPositionConfig& config)`**: Where the mechanism is on the robot, for `GetPose3d()`, and the plane it moves in. See [MechanismPositionConfig](mechanism-position-config.md)
 
 ***
 

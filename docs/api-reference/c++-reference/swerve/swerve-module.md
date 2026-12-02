@@ -31,14 +31,18 @@ explicit SwerveModule(config::SwerveModuleConfig* config)
 
 ## Control
 
-| Method                 | Signature                                                                      | Description                                                                                                                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `SetSwerveModuleState` | `void SetSwerveModuleState(wpi::math::SwerveModuleVelocity state)`             | Commands drive speed and azimuth angle.                                                                                                                                                          |
-| `SetSwerveModuleState` | `wpi::math::SwerveModuleVelocity SetSwerveModuleState(wpi::math::SwerveModuleVelocity state, bool force)` | Same, optionally forcing the state: forced, it is sent exactly as given, without optimization, the velocity deadband or cosine compensation. |
-| `SetAzimuthAngle`      | `wpi::math::SwerveModuleVelocity SetAzimuthAngle(wpi::math::Rotation2d angle)` | Turns the wheel to `angle` with zero drive speed, skipping the velocity deadband, and returns the commanded state. Used by `LockPose()` and `SetAzimuthAngles(...)`.                             |
-| `GetCouplingVelocity`  | `wpi::units::meters_per_second_t GetCouplingVelocity() const`                  | The wheel velocity the drive encoder reads because the azimuth is turning, which a drive held still must be commanded to.                                                                        |
-| `SetupTelemetry`       | `void SetupTelemetry(const std::string& mechName)`                             | Wires up telemetry under `Mechanisms/<mechName>/modules/<moduleName>`. Called by `SwerveDrive<N>`; see below.                                                                                    |
-| `SeedAzimuthEncoder`   | `void SeedAzimuthEncoder()`                                                    | Reads the absolute encoder and seeds the azimuth motor's relative encoder (skipped in simulation and when the azimuth uses an external feedback encoder). The constructor already calls it once. |
+* **`SetSwerveModuleState`**: Commands drive speed and azimuth angle.
+  * Signature: `void SetSwerveModuleState(wpi::math::SwerveModuleVelocity state)`
+* **`SetSwerveModuleState`**: Same, optionally forcing the state: forced, it is sent exactly as given, without optimization, the velocity deadband or cosine compensation.
+  * Signature: `wpi::math::SwerveModuleVelocity SetSwerveModuleState(wpi::math::SwerveModuleVelocity state, bool force)`
+* **`SetAzimuthAngle`**: Turns the wheel to `angle` with zero drive speed, skipping the velocity deadband, and returns the commanded state. Used by `LockPose()` and `SetAzimuthAngles(...)`.
+  * Signature: `wpi::math::SwerveModuleVelocity SetAzimuthAngle(wpi::math::Rotation2d angle)`
+* **`GetCouplingVelocity`**: The wheel velocity the drive encoder reads because the azimuth is turning, which a drive held still must be commanded to.
+  * Signature: `wpi::units::meters_per_second_t GetCouplingVelocity() const`
+* **`SetupTelemetry`**: Wires up telemetry under `Mechanisms/<mechName>/modules/<moduleName>`. Called by `SwerveDrive<N>`; see below.
+  * Signature: `void SetupTelemetry(const std::string& mechName)`
+* **`SeedAzimuthEncoder`**: Reads the absolute encoder and seeds the azimuth motor's relative encoder (skipped in simulation and when the azimuth uses an external feedback encoder). The constructor already calls it once.
+  * Signature: `void SeedAzimuthEncoder()`
 
 ***
 
@@ -64,7 +68,9 @@ explicit SwerveModule(config::SwerveModuleConfig* config)
 
 ## Telemetry & DataLog
 
-`SetupTelemetry(const std::string& mechName)` wires up this module's telemetry under `Mechanisms/<mechName>/modules/<moduleName>`; `SwerveDrive<N>` calls it automatically for every module during its own construction, so you don't normally call it yourself. `UpdateTelemetry()` then publishes this module's `SwerveModuleVelocity` and absolute encoder angle to NetworkTables at the verbosity from `SwerveModuleConfig::GetTelemetryVerbosity()`, or from an explicit `telemetry::SwerveModuleTelemetryConfig` passed via `SwerveModuleConfig::WithTelemetry(name, SwerveModuleTelemetryConfig)`; see [SwerveModuleConfig](swerve-module-config.md#datalog-telemetry) for how to additionally record fields to a WPILib DataLog. For field-level control (or a DataLog name) on the drive/azimuth motors themselves, configure each motor's own `SmartMotorControllerConfig::WithTelemetry(name, SmartMotorControllerTelemetryConfig)`.
+* `SetupTelemetry(const std::string& mechName)` sets up this module's telemetry under `Mechanisms/<mechName>/modules/<moduleName>`. `SwerveDrive<N>` calls it for every module when it's built, so you don't normally call it.
+* `UpdateTelemetry()` then publishes this module's `SwerveModuleVelocity` and absolute encoder angle to NetworkTables. It uses the verbosity from `SwerveModuleConfig::GetTelemetryVerbosity()`, or a `telemetry::SwerveModuleTelemetryConfig` passed with `SwerveModuleConfig::WithTelemetry(name, SwerveModuleTelemetryConfig)`. See [SwerveModuleConfig](swerve-module-config.md#datalog-telemetry) to also record fields to a WPILib DataLog.
+* For field-level control (or a DataLog name) on the drive and azimuth motors themselves, set each motor's own `SmartMotorControllerConfig::WithTelemetry(name, SmartMotorControllerTelemetryConfig)`.
 
 {% hint style="warning" %}
 `SwerveModuleConfig` has no `WithDataLogName(const std::string&)` method: `SetupTelemetry(...)` only consults the `SwerveModuleTelemetryConfig`'s own, separate DataLog name. Use `SwerveModuleConfig::WithTelemetry(name, telemetry::SwerveModuleTelemetryConfig{}.WithDataLogName(...))` instead; see [SwerveModuleConfig](swerve-module-config.md#datalog-telemetry).

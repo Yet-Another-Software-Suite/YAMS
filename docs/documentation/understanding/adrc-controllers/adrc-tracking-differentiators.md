@@ -54,13 +54,21 @@ The TD works in the loop's units: mechanism rotations for an arm or pivot, meter
 
 Parameters are passed in order, and any you leave off take their default. The defaults are slow for most mechanisms, so set them.
 
-| Method               | Parameters (default)                                                                                            | How it moves to a new setpoint                                                                                                                                                       |
-| -------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `LD`, linear         | `lambda` (1): a time constant in seconds, more than half the control period                                     | Glides there with no overshoot. Reaches 98% in about 5.8 × `lambda`, at a peak speed of about step ÷ (2.7 × `lambda`).                                                               |
-| `INTD`, saturating   | `alpha` (0.5): 0 to below 1. `beta` (1) and `gamma` (1): loop units. `r` (1): per second                        | Far from the setpoint it cruises at `r × beta ÷ (1 - alpha)`. Near it, it lands like `LD`, with a natural frequency of `r × √(beta ÷ gamma)` and damping of `0.5 × √(gamma ÷ beta)`. |
-| `EULER`, exponential | `alpha` (0.9): 0 to 1, per loop                                                                                 | A first order lag, with a time constant of about one period ÷ (1 - `alpha`). Its `yd` jumps on a step, to (1 - `alpha`) × step ÷ period.                                             |
-| `TOD`, time optimal  | `r` (1): an acceleration, loop units per second squared                                                         | Full acceleration toward the setpoint, then full braking.                                                                                                                            |
-| `RED`, nonlinear     | `lambda1` (1): how hard the error pulls. `lambda2` (1): how fast `yd` may change, loop units per second squared | A super-twisting filter.                                                                                                                                                             |
+* **`LD`, linear**
+  * Parameters (default): `lambda` (1): a time constant in seconds, more than half the control period.
+  * How it moves to a new setpoint: Glides there with no overshoot. Reaches 98% in about 5.8 × `lambda`, at a peak speed of about step ÷ (2.7 × `lambda`).
+* **`INTD`, saturating**
+  * Parameters (default): `alpha` (0.5): 0 to below 1. `beta` (1) and `gamma` (1): loop units. `r` (1): per second.
+  * How it moves to a new setpoint: Far from the setpoint it cruises at `r × beta ÷ (1 - alpha)`. Near it, it lands like `LD`, with a natural frequency of `r × √(beta ÷ gamma)` and damping of `0.5 × √(gamma ÷ beta)`.
+* **`EULER`, exponential**
+  * Parameters (default): `alpha` (0.9): 0 to 1, per loop.
+  * How it moves to a new setpoint: A first order lag, with a time constant of about one period ÷ (1 - `alpha`). Its `yd` jumps on a step, to (1 - `alpha`) × step ÷ period.
+* **`TOD`, time optimal**
+  * Parameters (default): `r` (1): an acceleration, loop units per second squared.
+  * How it moves to a new setpoint: Full acceleration toward the setpoint, then full braking.
+* **`RED`, nonlinear**
+  * Parameters (default): `lambda1` (1): how hard the error pulls. `lambda2` (1): how fast `yd` may change, loop units per second squared.
+  * How it moves to a new setpoint: A super-twisting filter.
 
 ## How they compare
 
@@ -80,8 +88,15 @@ Measured on the TD alone at the 20 ms default period, stepping an arm 90° (a qu
 
 ## Choosing and tuning one
 
-* **Start with `LD`.** It has one parameter, in seconds, that means the same thing on every mechanism, and it never overshoots. Pick `lambda` so 5.8 × `lambda` is about how long a move should take. Then check the mechanism can reach the peak speed, step ÷ (2.7 × `lambda`). A `lambda` of 0.08 s moves an arm 90° in about 0.46 s at up to 1.15 rotations per second, which a NEO on 60:1 (about 1.5 at most) can follow. Lengthen `lambda` if the motor voltage sits at its limit during a move; shorten it if the mechanism waits on the TD.
-* **Use `INTD` when step sizes vary a lot,** so big moves cruise at a speed the mechanism can hold while small ones still land quickly. Leave `alpha` at 0.5. Choose `beta` and `r` so the cruise speed, `r × beta ÷ (1 - alpha)`, is a little under the mechanism's top speed, and set `gamma` to 4 × `beta`, which lands without overshoot. Raise `r` to land faster. A smaller `gamma` lands faster but overshoots: at `gamma` = `beta`, by about 16%.
+* **Start with `LD`.** It has one parameter, in seconds, that means the same thing on every mechanism, and it never overshoots.
+  * Pick `lambda` so 5.8 × `lambda` is about how long a move should take.
+  * Check the mechanism can reach the peak speed: step ÷ (2.7 × `lambda`). A `lambda` of 0.08 s moves an arm 90° in about 0.46 s, at up to 1.15 rotations per second. A NEO on 60:1 (about 1.5 at most) can follow that.
+  * Lengthen `lambda` if the motor voltage sits at its limit during a move. Shorten it if the mechanism waits on the TD.
+* **Use `INTD` when step sizes vary a lot,** so big moves cruise at a speed the mechanism can hold, while small ones still land quickly.
+  * Leave `alpha` at 0.5.
+  * Choose `beta` and `r` so the cruise speed, `r × beta ÷ (1 - alpha)`, is a little under the mechanism's top speed.
+  * Set `gamma` to 4 × `beta`, which lands without overshoot. A smaller `gamma` lands faster but overshoots: at `gamma` = `beta`, by about 16%.
+  * Raise `r` to land faster.
 * **Avoid `EULER` on a position loop.** It smooths `y`, but its `yd` still jumps on every step, which is what a TD is meant to prevent.
 * **Avoid `TOD` and `RED` at the default period.** They switch direction every loop near the setpoint, so their `yd` chatters at rest and the ADRC passes the chatter to the motor. A large `TOD` `r` never settles.
 

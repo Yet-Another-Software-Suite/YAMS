@@ -100,7 +100,7 @@ The azimuth motor takes a `yams::telemetry::SmartMotorControllerTelemetryConfig`
 Starting each name with `Swerve/` puts everything in one `Swerve` group in AdvantageScope. The drive motors are left out here; give them a DataLog name the same way if you want them.
 
 {% hint style="info" %}
-**At competition**, keep the DataLog but stop sending to NetworkTables, so the dashboard link stays light. [`withNetworkTables(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config#builder-methods-output-channels) is read once, when the code starts, so drive it from a constant you set to `true` before you deploy for matches:
+**At competition**, keep the DataLog but stop sending to NetworkTables, so the dashboard link stays light. [`withNetworkTables(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config#builder-methods-output-channels) is only read once, when the code starts. So drive it from a constant you set to `true` before you deploy for matches:
 
 ```java
 // Constants.COMPETITION is a boolean you add to Constants.java.

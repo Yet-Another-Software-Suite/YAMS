@@ -89,7 +89,14 @@ For the whole subsystem with its imports, see [the complete arm file](https://ya
 {% column %}
 ### Built from years of FRC experience
 
-The best FRC teams have spent years building their own mechanism code: motion profiles that plan for what a motor can really do, simulations that include the battery drain under load, gains they can tune while the robot runs, absolute encoders that know where a turret is the moment the robot turns on. That code usually stays on one team's robot, while every other team tries to reinvent the robotic wheel every year.&#x20;
+The best FRC teams have spent years building their own mechanism code:
+
+* motion profiles that plan for what a motor can really do
+* simulations that include the battery draining under load
+* gains they can tune while the robot runs
+* absolute encoders that know where a turret is the moment the robot turns on
+
+That code usually stays on one team's robot, while every other team reinvents the robotic wheel each year.&#x20;
 
 YAMS brings those ideas together in one open-source library. Now any team can use these features from its very first mechanism. Built by Yet Another Software Suite, the team behind YAGSL, whose main developers have been doing FRC for over 10 years.&#x20;
 
@@ -114,7 +121,7 @@ YAMS brings those ideas together in one open-source library. Now any team can us
 * [**Telemetry**](https://yams.yassrobotics.com/documentation/understanding/telemetry) of the motor and the mechanism, at the verbosity you choose.
 * **Control** beyond PID: trapezoidal and [exponential profiles](https://yams.yassrobotics.com/documentation/how-to-motor-controllers-and-sensors/how-do-i-use-exponential-profiles), and [LQR](https://yams.yassrobotics.com/documentation/understanding/lqr-controllers).
 * [**Absolute encoders**](https://yams.yassrobotics.com/documentation/how-to-mechanisms/how-do-i-use-absolute-encoders-on-my-arm) that know where the mechanism is from power up, plus [EasyCRT](https://yams.yassrobotics.com/documentation/understanding/easycrt) to find a turret's angle from two of them.
-* **Sensors** that simulate themselves: wrap a limit switch, a beam break, or any other [sensor](https://yams.yassrobotics.com/documentation/understanding/sensors), and the simulation triggers it just like the real one, such as a [homing switch](https://yams.yassrobotics.com/documentation/how-to-mechanisms/how-do-i-home-a-mechanism-with-limit-switches) that presses when the mechanism reaches its hard stop.
+* **Sensors** that simulate themselves: wrap a limit switch, a beam break, or any other [sensor](https://yams.yassrobotics.com/documentation/understanding/sensors), and the simulation triggers it just like the real one. For example, a [homing switch](https://yams.yassrobotics.com/documentation/how-to-mechanisms/how-do-i-home-a-mechanism-with-limit-switches) presses when the mechanism reaches its hard stop.
 * **Every common mechanism**: arms, elevators, pivots, turrets, flywheels, double-jointed arms, differential mechanisms, and swerve drives.
 * **Your hardware**: TalonFX, TalonFXS, SPARK MAX, SPARK Flex, and Thrifty Nova are all supported in Java and C++, using WPILib Commands v2 or v3.
 {% endcolumn %}

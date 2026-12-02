@@ -4,7 +4,14 @@ icon: layer-group
 
 # Elevator and shooter
 
-An elevator and a shooter follow the same steps as the arm: an IO interface, one IO class for the real robot and simulation, an empty replay IO class, and a subsystem that only reads the logged inputs. This page has the code for each. Work through the arm first: the steps and checks are the same. Tune the placeholder gains as in the [Elevator](../elevator/) and [Shooter/FlyWheels](../shooter-flywheels/) tutorials.
+An elevator and a shooter follow the same steps as the arm:
+
+* an IO interface
+* one IO class for the real robot and simulation
+* an empty replay IO class
+* a subsystem that only reads the logged inputs
+
+This page has the code for each. Work through the arm first: the steps and checks are the same. Tune the placeholder gains as in the [Elevator](../elevator/) and [Shooter/FlyWheels](../shooter-flywheels/) tutorials.
 
 The differences from the arm:
 

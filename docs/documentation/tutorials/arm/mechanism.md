@@ -128,7 +128,10 @@ In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it. 
 
 Every mechanism you add to the robot gets one line in each of the two.
 
-Two smaller changes tidy up the template while you are here. Keep `Scheduler.getDefault()` in a `scheduler` attribute instead of asking for it every loop, and publish the scheduler with `Telemetry.log(...)` after it runs, so that a dashboard shows which commands are running and which mechanisms they hold.
+Two small changes tidy up the template while you're here:
+
+* Keep `Scheduler.getDefault()` in a `scheduler` attribute, instead of asking for it every loop.
+* Publish the scheduler with `Telemetry.log(...)` after it runs, so a dashboard shows which commands are running and which mechanisms they hold.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}

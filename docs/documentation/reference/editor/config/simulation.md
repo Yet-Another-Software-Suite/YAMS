@@ -43,7 +43,13 @@ How hard the simulated load is to spin up. An [`Arm`](https://yams.yassrobotics.
 .withWheelMomentOfInertia(Inches.of(4), Pounds.of(1))       // a wheel or roller: a solid disk of this diameter and mass
 ```
 
-Set it once, with one of these. Setting it a second time throws a `SmartMotorControllerConfigurationException`, because a simulation reads it once, when it is built, and would never use the second value. The arm or flywheel version of [`withExponentialProfile`](motion-profiles.md#withexponentialprofile), which takes a moment of inertia, sets it too, so don't set it again. A copy made with `clone()` can set its own once. While the moment of inertia is the default, each motor controller raises an alert in simulation saying so. For a wheel, `withWheelMomentOfInertia` gives about a third of what the arm version gives for the same numbers, so don't use the arm version for wheels.
+Set it once, with one of these.
+
+* Setting it a second time throws a `SmartMotorControllerConfigurationException`. A simulation only reads it once, when it's built, and would never use the second value.
+* The arm or flywheel version of [`withExponentialProfile`](motion-profiles.md#withexponentialprofile), which takes a moment of inertia, sets it too. So don't set it again.
+* A copy made with `clone()` can set its own once.
+* While the moment of inertia is the default, each motor controller raises an alert in simulation saying so.
+* For a wheel, `withWheelMomentOfInertia` gives about a third of what the arm version gives for the same numbers. Don't use the arm version for wheels.
 
 ## `withSimulationPeriod`
 
@@ -79,7 +85,7 @@ In Commands v3, call them from the methods `Robot.java` runs, as in [Where the t
 
 A disabled robot's motors get no power, and the simulation does the same: every simulated motor gets 0 V while the robot is disabled, whatever it was last sent. An arm or an elevator falls onto its lower hard limit, and a flywheel coasts to a stop.
 
-A closed loop that runs on the SystemCore sends nothing while the robot is disabled. It follows the mechanism instead, so when you enable, its PID, motion profile and LQR start from where the mechanism is, not from where it was when the robot was disabled, and the mechanism does not jump.
+A closed loop that runs on the SystemCore sends nothing while the robot is disabled. It follows the mechanism instead. So when you enable, its PID, motion profile and LQR start from where the mechanism is, not where it was when the robot was disabled, and the mechanism doesn't jump.
 
 ## Code reference
 

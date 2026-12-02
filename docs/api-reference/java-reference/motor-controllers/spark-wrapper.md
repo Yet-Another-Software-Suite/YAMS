@@ -51,7 +51,12 @@ Any other range throws [`SmartMotorControllerConfigurationException`](https://ja
 Set the wrapping range when the mechanism must read across the point where `[0, 1)` wraps, such as an arm that works on both sides of zero. Without it, the encoder jumps from 1 to 0 rotations there.
 {% endhint %}
 
-**Supported external encoders.** The SPARK's absolute encoder (`SparkAbsoluteEncoder`), the SPARK MAX alternate encoder, the SPARK Flex external encoder (quadrature, counts per revolution from the vendor config), or an encoder the SPARK reads over CAN (a REVLib `DetachedEncoder`).
+**Supported external encoders:**
+
+* the SPARK's absolute encoder (`SparkAbsoluteEncoder`)
+* the SPARK MAX alternate encoder
+* the SPARK Flex external encoder (quadrature, with counts per revolution from the vendor config)
+* an encoder the SPARK reads over CAN (a REVLib `DetachedEncoder`)
 
 **Configuration persistence.** YAMS applies the SPARK configuration on construction using `SparkBase.configure()`. Safe parameters are reset first when [`withResetPreviousConfig(true)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withResetPreviousConfig%28boolean%29) (the default). Settings are burned to flash with `PersistMode.kPersistParameters` only while the robot is disabled; configuration changes made while enabled are not persisted.
 

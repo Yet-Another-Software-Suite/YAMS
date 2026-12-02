@@ -11,10 +11,14 @@ Checks that [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core
 
 ## Tests
 
-| Test                               | What it checks                                                                                                                                                                                                                                                                                                            |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `commutatesEachMotor`              | The TalonFXS's `MotorArrangement` and `AdvancedHallSupport` match the motor: Minion gets `Minion_JST` with advanced hall support enabled; NEO, one Thrifty Pulsar and two Thrifty Pulsars get `NEO_JST`; NEO 550 gets `NEO550_JST`; NEO Vortex gets `VORTEX_JST`. All but the Minion have advanced hall support disabled. |
-| `recognizesThePulsarYamgGenerates` | For 1 to 4 motors, a Thrifty Pulsar `DCMotor` built the way YAMG builds it has exactly the same constants as `YMotors.getThriftyPulsar`, so the wrapper recognizes it.                                                                                                                                                    |
+* **`commutatesEachMotor`**: the TalonFXS's `MotorArrangement` and `AdvancedHallSupport` match the motor:
+  * Minion gets `Minion_JST`, with advanced hall support on
+  * NEO, one Thrifty Pulsar, and two Thrifty Pulsars get `NEO_JST`
+  * NEO 550 gets `NEO550_JST`
+  * NEO Vortex gets `VORTEX_JST`
+
+  All but the Minion have advanced hall support off.
+* **`recognizesThePulsarYamgGenerates`**: For 1 to 4 motors, a Thrifty Pulsar `DCMotor` built the way YAMG builds it has exactly the same constants as `YMotors.getThriftyPulsar`, so the wrapper recognizes it.
 
 ## Run it
 

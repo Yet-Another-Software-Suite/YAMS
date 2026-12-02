@@ -128,7 +128,11 @@ An elevator also needs [`withLinearClosedLoopController(true)`](https://yams.yas
 {% step %}
 ### Limit the output
 
-[`withClosedLoopControllerMaximumVoltage(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) caps the voltage the ADRC can ask for, as it does for a PID. Always set it: the ADRC has no limit of its own, and a short settling time drives the output to the limit at the start of every move, so without one it applies whatever the battery has.
+[`withClosedLoopControllerMaximumVoltage(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) caps the voltage the ADRC can ask for, as it does for a PID. Always set it:
+
+* The ADRC has no limit of its own.
+* A short settling time drives the output to the limit at the start of every move.
+* Without a cap, it applies whatever the battery has.
 
 * **12 V for normal use,** as in the examples. A move then comes out the same on a fresh battery and a tired one.
 * **About 6 V the first time on the robot,** so a wrong setting can't slam the mechanism. Raise it once the mechanism behaves.

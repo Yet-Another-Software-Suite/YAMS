@@ -231,6 +231,6 @@ public class Robot extends LoggedOpModeRobot {
 ## If it did not work
 
 * **`org.littletonrobotics.junction` cannot be found:** the vendor library is not installed. Repeat [Install the vendor library](setup.md#install-the-vendor-library), then build again.
-* **The build fails inside AdvantageKit, or the robot code crashes as it starts:** `vendordeps/AdvantageKit.json` is not a `27.0.0` version, often because it was installed from a link in AdvantageKit's own docs, which gives the 2026 release. Delete it, and install AdvantageKit from the vendor library list as in [Install the vendor library](setup.md#install-the-vendor-library).
+* **The build fails inside AdvantageKit, or the robot code crashes as it starts:** `vendordeps/AdvantageKit.json` isn't a `27.0.0` version. This often happens when it was installed from a link in AdvantageKit's own docs, which gives the 2026 release. Delete it, and install AdvantageKit from the vendor library list as in [Install the vendor library](setup.md#install-the-vendor-library).
 * **`ArmIOInputsAutoLogged` cannot be found later:** the annotation processor line is missing or wrong. Check [Add the AutoLog code generator](setup.md#add-the-autolog-code-generator), clean the project with `gradlew clean` (Windows) or `./gradlew clean` (Linux/macOS) and build again.
 * **`getAutonomousCommand()` or `exampleMechanism` cannot be found:** your `Robot` is missing something the rest of the template uses. Use the whole file from the tab for your template.

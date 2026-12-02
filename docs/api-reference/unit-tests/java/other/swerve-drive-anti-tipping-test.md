@@ -12,16 +12,14 @@ Checks `SwerveDriveConfig.withAntiTipping`. Once the robot's pitch or roll is pa
 
 ## Tests
 
-| Test                                            | What it checks                                                                                                                               |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `doesNotCorrectBelowTheThreshold`               | At 5° roll and -8° pitch, the correction is zero.                                                                                            |
-| `drivesForwardUnderAForwardTip`                 | At 15° pitch, the correction drives forward at `kP` times sin(15°).                                                                          |
-| `drivesRightUnderARightwardTip`                 | At 15° roll, the correction drives right (negative vy) at `kP` times sin(15°).                                                               |
-| `correctsRelativeToTheRobotWhateverItsHeading`  | Tipping forward while facing 90° still gives a forward, robot relative correction.                                                           |
-| `correctsNoFasterThanTheMaximumCorrectionSpeed` | At -40° pitch, the backward correction is capped at 1.5 m/s.                                                                                 |
-| `addsTheCorrectionToRobotRelativeChassisSpeeds` | `optimizeRobotRelativeChassisSpeeds` adds the correction to the commanded vx and leaves vy and omega unchanged.                              |
-| `withoutAntiTippingChassisSpeedsAreUnchanged`   | Without anti-tipping, a 40° tip leaves the chassis speeds unchanged and the correction is zero.                                              |
-| `rejectsSettingsThatCannotCorrect`              | A `kP` of 0, a threshold of 0° or 90°, or a maximum speed of 0 throws `IllegalArgumentException`, and the rejected settings are not applied. |
+* **`doesNotCorrectBelowTheThreshold`**: At 5° roll and -8° pitch, the correction is zero.
+* **`drivesForwardUnderAForwardTip`**: At 15° pitch, the correction drives forward at `kP` times sin(15°).
+* **`drivesRightUnderARightwardTip`**: At 15° roll, the correction drives right (negative vy) at `kP` times sin(15°).
+* **`correctsRelativeToTheRobotWhateverItsHeading`**: Tipping forward while facing 90° still gives a forward, robot relative correction.
+* **`correctsNoFasterThanTheMaximumCorrectionSpeed`**: At -40° pitch, the backward correction is capped at 1.5 m/s.
+* **`addsTheCorrectionToRobotRelativeChassisSpeeds`**: `optimizeRobotRelativeChassisSpeeds` adds the correction to the commanded vx and leaves vy and omega unchanged.
+* **`withoutAntiTippingChassisSpeedsAreUnchanged`**: Without anti-tipping, a 40° tip leaves the chassis speeds unchanged and the correction is zero.
+* **`rejectsSettingsThatCannotCorrect`**: A `kP` of 0, a threshold of 0° or 90°, or a maximum speed of 0 throws `IllegalArgumentException`, and the rejected settings are not applied.
 
 ## Run it
 

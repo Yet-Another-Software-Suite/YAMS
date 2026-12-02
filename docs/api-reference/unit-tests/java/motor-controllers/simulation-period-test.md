@@ -13,9 +13,7 @@ Checks that closed loop control still works when the simulation period set with 
 
 ## Tests
 
-| Test                                              | What it checks                                                                                                                                                                                              |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `testSimIterateAccurateWithSlowerTelemetryPeriod` | After 3 seconds aiming for 80 degrees, `simIterate()` has run more often than the 20 ms loop, and the mechanism is within 5 degrees of 80. Runs on SPARK MAX, SPARK Flex, TalonFXS, TalonFX, Nova and A301. |
+* **`testSimIterateAccurateWithSlowerTelemetryPeriod`**: After 3 seconds aiming for 80 degrees, `simIterate()` has run more often than the 20 ms loop, and the mechanism is within 5 degrees of 80. Runs on SPARK MAX, SPARK Flex, TalonFXS, TalonFX, Nova and A301.
 
 ## Run it
 

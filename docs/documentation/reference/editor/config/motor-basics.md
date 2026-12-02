@@ -73,7 +73,7 @@ An arm or an elevator can stay up in brake mode, but only when it was built to:
 Both are mechanical, decided when the mechanism is designed, and nothing in your code makes them happen. Treat it as something to strive for when you design a mechanism, not something to expect from one.
 
 {% hint style="info" %}
-**Brake mode is an option, not a requirement, and it is not how a mechanism holds its position.** An arm or an elevator does not need brake mode to hold: the closed loop controller and [`kG`](feedforward.md) hold it, in either mode, for as long as it is powered. Brake mode only changes what happens when it is not, such as when the robot is disabled.
+**Brake mode is an option, not a requirement, and it isn't how a mechanism holds its position.** An arm or elevator doesn't need brake mode to hold. The closed loop controller and [`kG`](feedforward.md) hold it, in either mode, as long as it's powered. Brake mode only changes what happens when it isn't, such as when the robot is disabled.
 {% endhint %}
 
 **Supported on:** every supported motor controller.

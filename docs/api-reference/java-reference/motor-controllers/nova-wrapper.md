@@ -54,12 +54,19 @@ SmartMotorController motor = new NovaWrapper(
 **Closed loop runs on the Nova.** In `ControlMode.CLOSED_LOOP` a PID, with or without a trapezoidal position profile, runs on the Nova (ThriftyLib 2027.0.0-alpha-6):
 
 * `SLOT_0` and `SLOT_1` are the Nova's `Pid0` and `Pid1` slots, and its `Mp0` and `Mp1` motion profile slots, which take the feedforward's kS, kV, kA and kG (cosine gravity for an `ArmFeedforward`).
-* A feedforward also works without a motion profile. YAMS sends kS, kV, kA and kG to the slot's motion profile either way, and the Nova applies them, with the gravity type (cosine for an arm), with or without a motion profile, in plain position and velocity control too. A velocity request only carries a feedforward force from [`setVelocity(velocity, force)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/NovaWrapper.html#setVelocity%28org.wpilib.units.measure.AngularVelocity,org.wpilib.units.measure.Force%29). So a swerve drive motor or flywheel keeps its kS and kV on the Nova, and an arm without a profile keeps its kG. In simulation, kS (by the sign of the velocity target, or of the position error) and kG apply in position and velocity control too, and kV times the velocity target in velocity control, but not kA, since a plain velocity request has no acceleration target.
+* A feedforward also works without a motion profile.
+  * YAMS sends kS, kV, kA and kG to the slot's motion profile either way. The Nova applies them with the gravity type (cosine for an arm), with or without a motion profile, in plain position and velocity control too.
+  * A velocity request only carries a feedforward force from [`setVelocity(velocity, force)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/NovaWrapper.html#setVelocity%28org.wpilib.units.measure.AngularVelocity,org.wpilib.units.measure.Force%29).
+  * So a swerve drive motor or flywheel keeps its kS and kV on the Nova, and an arm without a profile keeps its kG.
+  * In simulation, kS (by the sign of the velocity target, or of the position error) and kG apply in position and velocity control too. kV times the velocity target applies in velocity control. kA doesn't, since a plain velocity request has no acceleration target.
 * YAMS sends the Nova a sensor-to-mechanism ratio, so targets, gains and soft limits are in mechanism rotations. kI and kD are sent as configured (per second).
 * The closed loop tolerance is the slot's allowable error.
 * The mechanism limits become the Nova's soft limits.
 * Live setters (gains, profile, tolerance, limits) update the Nova.
-* Continuous wrapping runs on the Nova over any one rotation range, such as `[-0.5, 0.5)` or `[0, 1)`. For an absolute encoder (`ABS` or a `CanEncoder`) closing the loop with 1:1 external encoder gearing, the Nova wraps it itself (`absWrapping`), and YAMS sends each position target folded into `[0, 1)`. Positions are still reported in the configured range. For the motor's own encoder or a quadrature encoder, YAMS sends each target as the equivalent nearest the mechanism (at 3.2 rotations, a target of 0.25 is sent as 3.25), so the Nova's position loop takes the short way. A swerve azimuth seeded from a CANcoder runs entirely on the Nova, like a SPARK MAX with one.
+* Continuous wrapping runs on the Nova over any one rotation range, such as `[-0.5, 0.5)` or `[0, 1)`.
+  * For an absolute encoder (`ABS` or a `CanEncoder`) closing the loop with 1:1 external encoder gearing, the Nova wraps it itself (`absWrapping`). YAMS sends each position target folded into `[0, 1)`. Positions are still reported in the configured range.
+  * For the motor's own encoder or a quadrature encoder, YAMS sends each target as the equivalent nearest the mechanism (at 3.2 rotations, a target of 0.25 is sent as 3.25), so the Nova's position loop takes the short way.
+  * A swerve azimuth seeded from a CANcoder runs entirely on the Nova, like a SPARK MAX with one.
 
 The closed loop runs on the SystemCore instead, which commands the Nova with voltage, for:
 
@@ -83,7 +90,12 @@ When the Nova runs the closed loop, `applyConfig` throws [`SmartMotorControllerC
 * `FeedbackSensorType.QUAD`: a quadrature encoder wired to the Nova's data port. Its type comes from the vendor config, such as `NovaConfig.quadratureEncoderType(Motor.QuadratureEncoderType.custom(2048))`.
 * A `CanEncoder` (`com.thrifty.canEncoder.CanEncoder`): a Thrifty CAN Encoder on the same CAN bus.
 
-Any other encoder throws `IllegalArgumentException`. `withExternalEncoderZeroOffset` is only available for absolute encoders (`ABS` or a `CanEncoder`). An absolute encoder reads `[0, 1)` by default. Set another range with [`withWrapping(min, max)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withWrapping%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29), such as [`withWrapping(Rotations.of(-0.5), Rotations.of(0.5))`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withWrapping%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29); any range works. The Nova closes its loop on the encoder over `[0, 1)`, or over any range with `withContinuousWrapping` and 1:1 external encoder gearing; with any other range the closed loop runs on the SystemCore. Only `withContinuousWrapping` turns on the Nova's `absWrapping` (see [Wrapping](smart-motor-controller-config.md#wrapping)).
+Any other encoder throws `IllegalArgumentException`.
+
+* `withExternalEncoderZeroOffset` is only for absolute encoders (`ABS` or a `CanEncoder`).
+* An absolute encoder reads `[0, 1)` by default. Set another range with [`withWrapping(min, max)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withWrapping%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29), such as `withWrapping(Rotations.of(-0.5), Rotations.of(0.5))`. Any range works.
+* The Nova closes its loop on the encoder over `[0, 1)`, or over any range with `withContinuousWrapping` and 1:1 external encoder gearing. With any other range, the closed loop runs on the SystemCore.
+* Only `withContinuousWrapping` turns on the Nova's `absWrapping` (see [Wrapping](smart-motor-controller-config.md#wrapping)).
 
 **Limitations.**
 
@@ -95,7 +107,11 @@ Any other encoder throws `IllegalArgumentException`. `withExternalEncoderZeroOff
 
 **Configuration.** All settings are sent to the Nova together as one `NovaConfigBatch`: a factory reset first when [`withResetPreviousConfig(true)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withResetPreviousConfig%28boolean%29) (the default), then the vendor config, then the YAMS config.
 
-**Simulation.** Uses `DCMotorSim` with the configured moment of inertia. ThriftyLib's simulation ignores the Nova's PID, so a [`NovaSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/NovaSimSupplier.html) runs the Nova's closed loop in simulation. `setSimSupplier` also makes a ThriftyLib `MotorSim` from the sim supplier, which drives a `CanEncoder` (through `CanEncoderConfig.simMotor`) and the Nova's data port encoders in simulation. The simulated current draw is reported to [BatterySim](../sensor/battery-sim.md).
+**Simulation.** Uses `DCMotorSim` with the configured moment of inertia.
+
+* ThriftyLib's simulation ignores the Nova's PID, so a [`NovaSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/NovaSimSupplier.html) runs the Nova's closed loop in simulation.
+* `setSimSupplier` also makes a ThriftyLib `MotorSim` from the sim supplier. It drives a `CanEncoder` (through `CanEncoderConfig.simMotor`) and the Nova's data port encoders in simulation.
+* The simulated current draw is reported to [BatterySim](../sensor/battery-sim.md).
 
 **Telemetry.** Every [`SmartMotorControllerTelemetry`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetry.html) field is supported.
 

@@ -117,7 +117,12 @@ The A301 has no vendor config. [`A301Wrapper`](https://yams.yassrobotics.com/api
 
 ## Factory reset: `withResetPreviousConfig`
 
-Motor controllers keep their settings in flash, across power cycles and code deploys. With [`withResetPreviousConfig(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings), the default, YAMS clears them before applying your config, so settings left over from last season, or from someone clicking around in the vendor's tool, cannot sneak in: a TalonFX or TalonFXS gets a complete config (your vendor config, or the defaults) with the YAMS options on top, a SPARK resets its parameters first (`ResetMode.kResetSafeParameters`), and a Nova is sent a factory reset first. [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) ignores the option.
+Motor controllers keep their settings in flash, across power cycles and code deploys. With [`withResetPreviousConfig(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings), the default, YAMS clears them before applying your config. So settings left over from last season, or from someone clicking around in the vendor's tool, can't sneak in:
+
+* A TalonFX or TalonFXS gets a complete config (your vendor config, or the defaults) with the YAMS options on top.
+* A SPARK resets its parameters first (`ResetMode.kResetSafeParameters`).
+* A Nova is sent a factory reset first.
+* [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) ignores the option.
 
 ```java
 // Keep what is already saved on the controller, and only change what this config sets.
@@ -126,7 +131,10 @@ Motor controllers keep their settings in flash, across power cycles and code dep
 
 Turn the reset off only when you configured something on purpose in the vendor's tool (Phoenix Tuner X or REV Hardware Client) and want to keep it. With the reset off, any old setting you did not set yourself stays, which is a common cause of a motor that behaves differently from its twin.
 
-A vendor config passed to [`withVendorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) is applied either way, and its settings win over the ones saved on the controller. On a SPARK or a Nova, only the settings the vendor config sets change. A `TalonFXConfiguration` or `TalonFXSConfiguration` holds every setting, so on a TalonFX or TalonFXS a vendor config replaces all the saved settings, even with the reset off: to keep a setting saved on a Talon, leave out the vendor config, or set that setting in it too.
+A vendor config passed to [`withVendorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) is applied either way, and its settings win over the ones saved on the controller.
+
+* On a SPARK or a Nova, only the settings the vendor config sets change.
+* A `TalonFXConfiguration` or `TalonFXSConfiguration` holds every setting. So on a TalonFX or TalonFXS, a vendor config replaces all the saved settings, even with the reset off. To keep a setting saved on a Talon, leave out the vendor config, or set that setting in it too.
 
 <figure><img src="../.gitbook/assets/smc-config-layers.png" alt="Two stacks of layers applied top to bottom. With the reset on, the default, the controller starts from factory defaults, then your vendor config if you gave one, then your SmartMotorControllerConfig options. With the reset off it starts from whatever is already saved on the controller, so old settings you did not set stay."><figcaption><p>What the controller ends up with, with and without the reset.</p></figcaption></figure>
 
@@ -136,11 +144,18 @@ Always verify the final applied configuration on your hardware. Use your vendor'
 
 ## Check it
 
-Open the controller in Phoenix Tuner X or REV Hardware Client after the robot code has started, and check that the vendor setting you added is there (for example, the TalonFX no longer beeps on boot), and that the settings from your [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) (gear ratio, current limit, brake mode) are there too.
+Open the controller in Phoenix Tuner X or REV Hardware Client after the robot code has started. Check that:
+
+* the vendor setting you added is there (for example, the TalonFX no longer beeps on boot)
+* the settings from your [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) (gear ratio, current limit, brake mode) are there too
 
 ## If it did not work
 
-* **`SmartMotorControllerConfigurationException` about the vendor config.** The object is the wrong type for the wrapper: a TalonFX needs a `TalonFXConfiguration`, a TalonFXS a `TalonFXSConfiguration`, a SPARK MAX a `SparkMaxConfig`, a SPARK Flex a `SparkFlexConfig`, and a Nova a `NovaConfig.Config` such as a `NovaConfigBatch`. An A301 takes none: remove the vendor config.
+* **`SmartMotorControllerConfigurationException` about the vendor config.** The object is the wrong type for the wrapper:
+  * a TalonFX needs a `TalonFXConfiguration`, and a TalonFXS a `TalonFXSConfiguration`
+  * a SPARK MAX needs a `SparkMaxConfig`, and a SPARK Flex a `SparkFlexConfig`
+  * a Nova needs a `NovaConfig.Config`, such as a `NovaConfigBatch`
+  * an A301 takes none: remove the vendor config
 * **Your vendor setting is gone.** [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) sets the same option, and it wins. Set it there instead.
 * **Something else.** See [Troubleshooting](../tutorials/troubleshooting.md).
 

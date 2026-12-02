@@ -12,12 +12,10 @@ Checks that a [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/
 
 ## Tests
 
-| Test                                                    | What it checks                                                                                                                                                                               |
-| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `testRangeOffset0WithWrappingCenteredOnZero`            | Continuous wrapping over -0.5 to 0.5 rotations builds without throwing and sets the range offset to 0.                                                                                       |
-| `testRangeOffset0_5WithWrappingFromZero`                | Continuous wrapping over 0 to 1 rotation builds without throwing and sets the range offset to 0.5.                                                                                           |
-| `testWrappingSetsTheRangeOffsetWithoutPositionWrapping` | Plain wrapping (`withWrapping`) over -0.5 to 0.5 rotations sets the range offset to 0 and the SPARK's position wrapping input range to -0.5 to 0.5, but leaves position wrapping turned off. |
-| `testExceptionWhenWrappingARangeTheEncoderCannotRead`   | Continuous wrapping over 0.5 to 1.5 rotations throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html), since the encoder can only read from -1 to 0 up to 0 to 1 rotation.                       |
+* **`testRangeOffset0WithWrappingCenteredOnZero`**: Continuous wrapping over -0.5 to 0.5 rotations builds without throwing and sets the range offset to 0.
+* **`testRangeOffset0_5WithWrappingFromZero`**: Continuous wrapping over 0 to 1 rotation builds without throwing and sets the range offset to 0.5.
+* **`testWrappingSetsTheRangeOffsetWithoutPositionWrapping`**: Plain wrapping (`withWrapping`) over -0.5 to 0.5 rotations sets the range offset to 0 and the SPARK's position wrapping input range to -0.5 to 0.5, but leaves position wrapping turned off.
+* **`testExceptionWhenWrappingARangeTheEncoderCannotRead`**: Continuous wrapping over 0.5 to 1.5 rotations throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html), since the encoder can only read from -1 to 0 up to 0 to 1 rotation.
 
 ## Run it
 

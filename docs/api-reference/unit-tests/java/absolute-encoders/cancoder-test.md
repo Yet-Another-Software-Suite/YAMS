@@ -12,14 +12,12 @@ Checks that a [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/cor
 
 ## Tests
 
-| Test                                       | What it checks                                                                                                                                                        |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `testWrappingCenteredOnZeroApplied`        | Continuous wrapping over -0.5 to 0.5 rotations builds without throwing and sets the CANcoder's `AbsoluteSensorDiscontinuityPoint` to 0.5.                             |
-| `testWrappingAppliedWithoutContinuousWrap` | Plain wrapping (`withWrapping`) over -0.5 to 0.5 rotations sets the CANcoder's `AbsoluteSensorDiscontinuityPoint` to 0.5, and the Talon's `ContinuousWrap` stays off. |
-| `testWrappingFromZeroApplied`              | Continuous wrapping over 0 to 1 rotation builds without throwing and sets the `AbsoluteSensorDiscontinuityPoint` to 1.                                                |
-| `testWrappingTheCANcoderCannotReadThrows`  | Continuous wrapping over 0.5 to 1.5 rotations throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html), since a CANcoder reads at most 0 to 1 rotation.                    |
-| `testZeroOffsetApplied`                    | A 45° external encoder zero offset builds without throwing. It does not read the offset back from the CANcoder.                                                       |
-| `testCANcoderConfiguredWithoutWrapping`    | A CANcoder with no wrapping at all builds without throwing.                                                                                                           |
+* **`testWrappingCenteredOnZeroApplied`**: Continuous wrapping over -0.5 to 0.5 rotations builds without throwing and sets the CANcoder's `AbsoluteSensorDiscontinuityPoint` to 0.5.
+* **`testWrappingAppliedWithoutContinuousWrap`**: Plain wrapping (`withWrapping`) over -0.5 to 0.5 rotations sets the CANcoder's `AbsoluteSensorDiscontinuityPoint` to 0.5, and the Talon's `ContinuousWrap` stays off.
+* **`testWrappingFromZeroApplied`**: Continuous wrapping over 0 to 1 rotation builds without throwing and sets the `AbsoluteSensorDiscontinuityPoint` to 1.
+* **`testWrappingTheCANcoderCannotReadThrows`**: Continuous wrapping over 0.5 to 1.5 rotations throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html), since a CANcoder reads at most 0 to 1 rotation.
+* **`testZeroOffsetApplied`**: A 45° external encoder zero offset builds without throwing. It does not read the offset back from the CANcoder.
+* **`testCANcoderConfiguredWithoutWrapping`**: A CANcoder with no wrapping at all builds without throwing.
 
 ## Run it
 

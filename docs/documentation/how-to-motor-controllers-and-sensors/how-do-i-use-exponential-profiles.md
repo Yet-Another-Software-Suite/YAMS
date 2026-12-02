@@ -55,7 +55,7 @@ Start the simulation, command a new height, and graph the motor's `closedloop/se
 
 ## If it did not work
 
-* **The setpoint jumps straight to the target, or the elevator does not move.** The profile is missing or empty: check that [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) comes before [`withExponentialProfile`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), and that the drum radius and carriage weight are right.
+* **The setpoint jumps straight to the target, or the elevator doesn't move.** The profile is missing or empty. Check that [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) comes before [`withExponentialProfile`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), and that the drum radius and carriage weight are right.
 * **The elevator falls behind the setpoint and then overshoots.** The feedforward is missing or `kG` is 0. See [Feedforward](../reference/editor/config/feedforward.md).
 
 ## Code reference

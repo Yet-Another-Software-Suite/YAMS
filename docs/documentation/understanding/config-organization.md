@@ -337,7 +337,13 @@ first/robot/
 ```
 
 {% hint style="info" %}
-**Important**: When using this pattern, you **must** call `.withSubsystem()` (`.withMechanism()` in Commands v3) before passing the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) to a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller). It can only be called once per config and throws a `SmartMotorControllerConfigurationException` if a subsystem is already set, so call `.clone()` on the shared constant first and bind the copy. Never pass the same config instance to more than one [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller). `clone()` copies the settings but shares the gain objects (the PID controllers and feedforwards) with the original, so do not clone one constant for two motors that run their own closed loop. Give each mechanism its own constant. Pass the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) directly as the second argument to the mechanism constructor (e.g., `new Arm(armConfig, smc)`).
+**Important** when you use this pattern:
+
+* You **must** call `.withSubsystem()` (`.withMechanism()` in Commands v3) before passing the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) to a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller).
+* It can only be called once per config, and throws a `SmartMotorControllerConfigurationException` if a subsystem is already set. So call `.clone()` on the shared constant first, and bind the copy.
+* Never pass the same config to more than one [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller).
+* `clone()` copies the settings, but shares the gain objects (the PID controllers and feedforwards) with the original. So don't clone one constant for two motors that run their own closed loop. Give each mechanism its own constant.
+* Pass the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) straight to the mechanism constructor as the second argument (for example, `new Arm(armConfig, smc)`).
 {% endhint %}
 
 ## When not to use this pattern

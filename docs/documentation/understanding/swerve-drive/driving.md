@@ -4,7 +4,14 @@ icon: steering-wheel
 
 # Driving
 
-This page covers how to drive a [`SwerveDrive`](./): its commands, the functions they are built on, field and robot relative speeds, driving from a controller, locking the wheels, and what the drive can tell you about itself. `config` in the examples is the [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) from [Basic swerve config](./#basic-swerve-config).
+This page covers how to drive a [`SwerveDrive`](./):
+
+* its commands, and the functions they're built on
+* field and robot relative speeds
+* driving from a controller, and locking the wheels
+* what the drive can tell you about itself
+
+`config` in the examples is the [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) from [Basic swerve config](./#basic-swerve-config).
 
 ## Commands
 
@@ -86,19 +93,21 @@ public class SwerveMechanism implements Mechanism
 
 These set what the drive does and return at once. They are what the commands above are built on.
 
-| Function                                           | What it does                                                                                                       |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| [`setFieldRelativeChassisSpeeds(ChassisVelocities)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) | Drive with speeds measured against the field. This is what a [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) gives you.                        |
-| [`setRobotRelativeChassisSpeeds(ChassisVelocities)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) | Drive with speeds measured against the robot. An overload adds a feedforward force per module, for path followers. |
-| [`setSwerveModuleStates(SwerveModuleVelocity[])`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving)    | Set every module directly, skipping the kinematics.                                                                |
-| [`lockPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving)                                       | Turn the wheels into an X so the robot is hard to push.                                                            |
-| [`resetOdometry(Pose2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)                            | Tell the drive where it is. The gyro keeps its reading.                                                            |
-| [`zeroOdometryHeading()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro)           | Make the direction the robot faces now the new zero heading.                                                       |
-| [`addVisionMeasurement(Pose2d, double)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)             | Correct the pose estimate with a vision measurement.                                                               |
+* **[`setFieldRelativeChassisSpeeds(ChassisVelocities)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving)**: Drive with speeds measured against the field. This is what a [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) gives you.
+* **[`setRobotRelativeChassisSpeeds(ChassisVelocities)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving)**: Drive with speeds measured against the robot. An overload adds a feedforward force per module, for path followers.
+* **[`setSwerveModuleStates(SwerveModuleVelocity[])`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving)**: Set every module directly, skipping the kinematics.
+* **[`lockPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving)**: Turn the wheels into an X so the robot is hard to push.
+* **[`resetOdometry(Pose2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)**: Tell the drive where it is. The gyro keeps its reading.
+* **[`zeroOdometryHeading()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro)**: Make the direction the robot faces now the new zero heading.
+* **[`addVisionMeasurement(Pose2d, double)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)**: Correct the pose estimate with a vision measurement.
 
 ## Field relative and robot relative speeds
 
-Internally, [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) always drives the modules with robot-relative speeds. [`setFieldRelativeChassisSpeeds`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) rotates the requested speeds into the robot frame with [`getRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro), the robot's rotation from odometry (the heading of [`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), then hands them to the same code path robot-relative callers use. [`getFieldRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), driving to a pose and [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream)'s heading control use the same rotation, so a vision correction to the pose's heading also corrects which way "forward" is. Without vision, it's the gyro's heading. [`resetOdometry(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose) and [`zeroOdometryHeading()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) reset that rotation and leave the gyro alone: the pose estimator keeps the offset between the two.
+Inside, [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) always drives the modules with robot-relative speeds.
+
+* [`setFieldRelativeChassisSpeeds`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) turns the requested speeds into the robot's frame with [`getRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro): the robot's rotation from odometry (the heading of [`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)). Then it uses the same code as robot-relative callers.
+* [`getFieldRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), driving to a pose, and [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream)'s heading control use the same rotation. So a vision correction to the pose's heading also corrects which way "forward" is. Without vision, it's the gyro's heading.
+* [`resetOdometry(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose) and [`zeroOdometryHeading()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) reset that rotation and leave the gyro alone. The pose estimator keeps the offset between the two.
 
 ```java
 drive.setFieldRelativeChassisSpeeds(new ChassisVelocities(1.0, 0, 0));
@@ -145,7 +154,13 @@ public Command lock() {
 {% endtab %}
 {% endtabs %}
 
-In Java each module is locked through [`SwerveModule.setAzimuthAngle(Rotation2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control), which uses [`SwerveModuleConfig.getLockedState(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#state-helpers). Unlike a normal zero-speed module state, the lock skips the module's [velocity deadband](swerve-module.md#velocity-deadband), which would otherwise hold the wheels where they are, so the wheels actually turn into the X. With optimization enabled each wheel turns to whichever of the lock angle and its opposite is nearer, since both hold the robot the same way. C++ `LockPose()` does the same through `SwerveModule::SetAzimuthAngle(...)`. To turn every module to one angle without driving, as the azimuth live tuning does, use [`setAzimuthAngles(Rotation2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) (C++ `SetAzimuthAngles(...)`).
+In Java, each module is locked through [`SwerveModule.setAzimuthAngle(Rotation2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control), which uses [`SwerveModuleConfig.getLockedState(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#state-helpers).
+
+* Unlike a normal zero-speed state, the lock skips the module's [velocity deadband](swerve-module.md#velocity-deadband), which would otherwise hold the wheels where they are. So the wheels actually turn into the X.
+* With optimization on, each wheel turns to whichever is nearer, the lock angle or its opposite, since both hold the robot the same way.
+* C++ `LockPose()` does the same through `SwerveModule::SetAzimuthAngle(...)`.
+
+To turn every module to one angle without driving, as the azimuth live tuning does, use [`setAzimuthAngles(Rotation2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) (C++ `SetAzimuthAngles(...)`).
 
 {% hint style="info" %}
 [`lockPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) is not compatible with AdvantageKit, like the other [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) methods that command the modules directly.
@@ -153,12 +168,10 @@ In Java each module is locked through [`SwerveModule.setAzimuthAngle(Rotation2d)
 
 ## Asking where it is
 
-| Function                                                            | Returns                                                                                 |
-| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| [`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)                                                         | The estimated position and heading on the field.                                        |
-| [`getRobotRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), [`getFieldRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)                | How the robot is moving now.                                                            |
-| [`getModuleStates()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), [`getModulePositions()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)                         | Each wheel's speed and angle, and how far it has rolled.                                |
-| [`getRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro)                                                     | The robot's rotation from odometry, the heading of [`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose).                         |
-| [`getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro)                                               | The robot's attitude from the gyro.                                                     |
-| [`getDistanceFromPose(Pose2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#auto-align-drive-to-pose), [`getAngleDifferenceFromPose(Pose2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#auto-align-drive-to-pose) | How far the robot is from a pose.                                                       |
-| [`getField2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)                                                      | The `Field2d` the drive publishes its pose to. Use this one instead of making your own. |
+* **[`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)**: The estimated position and heading on the field.
+* **[`getRobotRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), [`getFieldRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)**: How the robot is moving now.
+* **[`getModuleStates()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), [`getModulePositions()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)**: Each wheel's speed and angle, and how far it has rolled.
+* **[`getRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro)**: The robot's rotation from odometry, the heading of [`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose).
+* **[`getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro)**: The robot's attitude from the gyro.
+* **[`getDistanceFromPose(Pose2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#auto-align-drive-to-pose), [`getAngleDifferenceFromPose(Pose2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#auto-align-drive-to-pose)**: How far the robot is from a pose.
+* **[`getField2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)**: The `Field2d` the drive publishes its pose to. Use this one instead of making your own.

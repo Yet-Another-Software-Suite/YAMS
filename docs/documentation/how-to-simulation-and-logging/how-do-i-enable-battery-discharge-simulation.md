@@ -6,7 +6,13 @@ icon: car-battery
 
 **Goal:** make the simulated battery run down over a match, so the voltage sags harder near the end than at the start, as a real battery does.
 
-By default the simulated battery sags while your mechanisms draw current, but it never runs down: every moment of the run starts from a full 12 V battery. Discharge simulation adds the battery's **state of charge**, how full it is from 1 (full) to 0 (empty). As your mechanisms draw current, the charge goes down. A battery that is less full rests at a lower voltage, and its **internal resistance**, which makes the voltage sag under load, goes up. So late in a long simulated run, the same load sags the voltage further.
+By default the simulated battery sags while your mechanisms draw current, but it never runs down. Every moment of the run starts from a full 12 V battery.
+
+Discharge simulation adds the battery's **state of charge**: how full it is, from 1 (full) to 0 (empty).
+
+* As your mechanisms draw current, the charge goes down.
+* A less full battery rests at a lower voltage, and its **internal resistance** (which makes the voltage sag under load) goes up.
+* So late in a long simulated run, the same load sags the voltage further.
 
 For why YAMS models one shared battery at all, see [Battery Simulation](../understanding/battery-simulation.md).
 
@@ -60,7 +66,10 @@ The simulated battery only runs down as fast as the current your mechanisms draw
 
 ## Reset between runs (optional)
 
-The simulated battery keeps its charge from one simulated match to the next, as a real battery does. To start every simulated match or unit test from a full battery, call [`resetDischarge()`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) at the start of it: in the setup of your unit tests, or wherever you reset robot state between simulated matches. [`disableDischarge()`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) turns discharge modeling back off.
+The simulated battery keeps its charge from one simulated match to the next, like a real battery.
+
+* To start every simulated match or unit test from a full battery, call [`resetDischarge()`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) at the start of it: in your unit tests' setup, or wherever you reset robot state between simulated matches.
+* [`disableDischarge()`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) turns discharge modeling back off.
 
 {% tabs %}
 {% tab title="Java" %}
@@ -193,7 +202,9 @@ Cover the whole range of charge, from `0` to `1`. Outside the points you give, t
 
 ## Replace the capacity derating curve (optional)
 
-A lead-acid battery gives fewer amp-hours the faster it is drained (the Peukert effect). [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) accounts for this with a curve of sustained current to the fraction of the capacity you get, averaged from real FRC battery testing. If you measured your own battery, call [`replaceCapacityDerating(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#capacity-derating) with your curve, **before** [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation).
+A lead-acid battery gives fewer amp-hours the faster it's drained (the Peukert effect). [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) accounts for this with a curve from real FRC battery testing: sustained current to the fraction of the capacity you get.
+
+If you measured your own battery, call [`replaceCapacityDerating(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#capacity-derating) with your curve, **before** `enableDischarge(...)`.
 
 {% tabs %}
 {% tab title="Java" %}
@@ -245,7 +256,7 @@ See [Capacity derating](../understanding/battery-simulation.md#capacity-derating
 
 1. Publish the state of charge and the battery voltage as in [Read the state of charge for telemetry](how-do-i-enable-battery-discharge-simulation.md#read-the-state-of-charge-for-telemetry-optional), start the simulation, and graph `Battery/StateOfCharge` and `Battery/Voltage` in AdvantageScope.
 2. Run your mechanisms hard for a minute or two: spin up a shooter, drive the swerve back and forth.
-3. `Battery/StateOfCharge` should start at 1 and fall steadily while mechanisms run, and stay put while they are idle. `Battery/Voltage` should sag more under the same load late in the run than at the start, and its resting value should creep down.
+3. `Battery/StateOfCharge` should start at 1, fall steadily while mechanisms run, and stay put while they're idle. `Battery/Voltage` should sag more under the same load late in the run than at the start, and its resting value should creep down.
 
 If the state of charge never moves, [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) was not called. If it barely moves, check the moments of inertia: see [Make sure your mechanisms report accurate current draw](how-do-i-enable-battery-discharge-simulation.md#make-sure-your-mechanisms-report-accurate-current-draw).
 

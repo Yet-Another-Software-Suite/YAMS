@@ -4,9 +4,7 @@ An arm and its motor controller on every motor controller, with and without moti
 
 ## Test classes
 
-| Test class             | Tests | What it checks                                                                                                                                                                               |
-| ---------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [ArmTest](arm-test.md) | 5     | Checks that an arm and its motor controller move under duty cycle and position commands on all six motor controllers with three profile setups, and that an arm has no measurement setpoint. |
+* **[ArmTest](arm-test.md)** (5 tests): an arm and its motor controller move under duty cycle and position commands, on all six motor controllers with three profile setups. An arm has no measurement setpoint.
 
 ## Run the group
 

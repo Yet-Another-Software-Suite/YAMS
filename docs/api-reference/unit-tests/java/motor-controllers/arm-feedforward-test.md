@@ -13,9 +13,7 @@ Checks that an `ArmFeedforward` adds to the YAMS closed loop output when no moti
 
 ## Tests
 
-| Test                                       | What it checks                                                                                                                                                                                                                                                                |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `armFeedforwardContributesWithoutAProfile` | Holding a horizontal arm at its 0 degree setpoint, one `iterateClosedLoopController()` call commands about kG (between 0.75 and 1.25 times 3 V). The LQR has no error, so this voltage comes from the feedforward alone. Runs on SPARK MAX, TalonFX, TalonFXS, Nova and A301. |
+* **`armFeedforwardContributesWithoutAProfile`**: Holding a horizontal arm at its 0 degree setpoint, one `iterateClosedLoopController()` call commands about kG (between 0.75 and 1.25 times 3 V). The LQR has no error, so this voltage comes from the feedforward alone. Runs on SPARK MAX, TalonFX, TalonFXS, Nova and A301.
 
 ## Run it
 

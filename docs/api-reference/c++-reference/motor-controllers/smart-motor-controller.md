@@ -99,11 +99,9 @@ virtual std::optional<wpi::units::turn_t> GetExternalEncoderMechanismPosition() 
 virtual std::optional<wpi::units::turns_per_second_t> GetExternalEncoderMechanismVelocity() = 0;
 ```
 
-| Methods                                                                       | Reads from                                                                                                                                                  |
-| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GetMechanismPosition` / `GetMechanismVelocity`                               | The external (absolute) encoder when `WithUseExternalFeedbackEncoder(true)` is configured, otherwise the relative encoder in the motor. Gearing is applied. |
-| `GetRelativeMechanismPosition` / `GetRelativeMechanismVelocity`               | Always the relative encoder in the motor, never the external encoder. Gearing is applied.                                                                   |
-| `GetExternalEncoderMechanismPosition` / `GetExternalEncoderMechanismVelocity` | The external encoder with the external encoder gearing applied, whether or not it is used for feedback. Empty when no external encoder is attached.         |
+* **`GetMechanismPosition` / `GetMechanismVelocity`**: The external (absolute) encoder when `WithUseExternalFeedbackEncoder(true)` is configured, otherwise the relative encoder in the motor. Gearing is applied.
+* **`GetRelativeMechanismPosition` / `GetRelativeMechanismVelocity`**: Always the relative encoder in the motor, never the external encoder. Gearing is applied.
+* **`GetExternalEncoderMechanismPosition` / `GetExternalEncoderMechanismVelocity`**: The external encoder with the external encoder gearing applied, whether or not it is used for feedback. Empty when no external encoder is attached.
 
 {% hint style="info" %}
 `GetExternalEncoderPosition()` / `GetExternalEncoderVelocity()` (which returned `degree_t` / `degrees_per_second_t`) no longer exist. Use `GetExternalEncoderMechanismPosition()` / `GetExternalEncoderMechanismVelocity()`, which return mechanism turns and turns per second.
@@ -170,7 +168,11 @@ double GetMechanismDutyCycle(double dutyCycle);
 
 `GetMechanismDCMotor()` is the `DCMotor` of every motor on the mechanism: `GetDCMotor()` and each loosely coupled follower's, with a follower's torque given at this motor's rotor. The mechanism classes simulate it, and attach their simulation with `SetMechanismSimSupplier`, which each loosely coupled follower then reads; its current is not counted again by `BatterySim`.
 
-`GetMechanismDutyCycle(dutyCycle)` is the duty cycle a mechanism's simulation applies: each motor controller's own duty cycle, as its vendor simulation limits it, weighted by its share of the torque. The leader's `SimIterate()`, which the mechanism calls right after it steps, iterates its followers, and a follower's own `SimIterate()` does nothing while it reads a mechanism's simulation. Without a mechanism class, each follower simulates its own motor and load, and you call its `SimIterate()`.
+`GetMechanismDutyCycle(dutyCycle)` is the duty cycle a mechanism's simulation applies: each motor controller's own duty cycle (as its vendor simulation limits it), weighted by its share of the torque.
+
+* The leader's `SimIterate()`, which the mechanism calls right after it steps, iterates its followers.
+* A follower's own `SimIterate()` does nothing while it reads a mechanism's simulation.
+* Without a mechanism class, each follower simulates its own motor and load, and you call its `SimIterate()`.
 
 ### Closed loop controller thread
 
@@ -189,7 +191,8 @@ math::LQRController* GetLQRController();
 
 While the robot is disabled, `IterateClosedLoopController()` sends no voltage. It follows the mechanism instead, resetting its PID, motion profile and LQR to where the mechanism is, so enabling starts from there rather than from where the mechanism was. Without a setpoint, the motion profile also follows the mechanism, so the next setpoint is profiled from where it is.
 
-`IsClosedLoopControllerStopped()` is whether a closed loop run on the SystemCore was stopped, and is `false` when the closed loop runs on the motor controller. `GetLQRController()` returns the [LQR](../math/lqr-controller.md) this motor controller runs, which live tuning retunes, or `nullptr` without one.
+* `IsClosedLoopControllerStopped()` is whether a closed loop run on the SystemCore was stopped. It's `false` when the closed loop runs on the motor controller.
+* `GetLQRController()` returns the [LQR](../math/lqr-controller.md) this motor controller runs (which live tuning retunes), or `nullptr` without one.
 
 `GetClosedLoopControllerPeriod()` is how often the closed loop runs: `WithClosedLoopControlPeriod(...)`, 20 ms by default, when it runs on the SystemCore, or 1 ms when it runs on the motor controller. It is published as `closedloop/period`.
 
@@ -259,7 +262,7 @@ The wrappers raise WPILib alerts (`wpi::util::Alert`, group `YAMS`) for configur
 
 While the robot is disabled, these three apply 0 V to the simulated motor on every step, so a mechanism falls or coasts as an unpowered one would, instead of holding its last voltage.
 
-Each wrapper (`SparkWrapper`, `NovaWrapper`, `A301Wrapper`, `TalonFXWrapper`, `TalonFXSWrapper`) reports its simulated current draw into [`BatterySim`](../sensor/battery-sim.md) every loop, using its own instance address as a stable identity. `BatterySim` combines the draw of every registered mechanism into one shared, loaded battery voltage, which the mechanisms write with `wpi::sim::RoboRioSim::SetVInVoltage(...)`.
+Each wrapper (`SparkWrapper`, `NovaWrapper`, `A301Wrapper`, `TalonFXWrapper`, `TalonFXSWrapper`) reports its simulated current draw to [`BatterySim`](../sensor/battery-sim.md) every loop, using its own address as a stable ID. `BatterySim` combines every registered mechanism's draw into one shared, loaded battery voltage. The mechanisms write it with `wpi::sim::RoboRioSim::SetVInVoltage(...)`.
 
 ***
 

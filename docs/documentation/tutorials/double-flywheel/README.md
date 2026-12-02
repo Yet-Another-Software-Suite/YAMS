@@ -48,13 +48,11 @@ This double flywheel uses the following hardware and controls:
 
 Every step has a tab for **Java with Commands v2**, **Java with Commands v3** and **C++**.
 
-| Step                                                          | What you do                                                                                               |
-| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| [Before you start](../project-setup/)                         | Create a WPILib project and install YAMS and Phoenix 6. Skip this if you already have a project.          |
-| [Step 1: Two motor controllers](motor-controllers.md)         | One config and one [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) for each flywheel.                                              |
-| [Step 2: Commands and buttons](commands.md)                   | One command that sets both speeds, presets for each kind of shot, the buttons, and a check in simulation. |
-| [Step 3: Spin ratio and shared shafts](spin-and-followers.md) | A spin ratio between the wheels, and what to change when two motors drive one wheel.                      |
-| [Step 4: Tune it](tune.md)                                    | Tune one wheel with the YAMS Live Tuner, copy its gains to the other, then put it on the robot.           |
+* **[Before you start](../project-setup/)**: Create a WPILib project and install YAMS and Phoenix 6. Skip this if you already have a project.
+* **[Step 1: Two motor controllers](motor-controllers.md)**: One config and one [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) for each flywheel.
+* **[Step 2: Commands and buttons](commands.md)**: One command that sets both speeds, presets for each kind of shot, the buttons, and a check in simulation.
+* **[Step 3: Spin ratio and shared shafts](spin-and-followers.md)**: A spin ratio between the wheels, and what to change when two motors drive one wheel.
+* **[Step 4: Tune it](tune.md)**: Tune one wheel with the YAMS Live Tuner, copy its gains to the other, then put it on the robot.
 
 {% hint style="info" %}
 A subsystem should hold at most one YAMS mechanism class, so that live tuning keeps working. Both flywheels here are driven together by one subsystem, so this tutorial controls the two [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s directly instead of creating two [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) mechanisms. This is the same approach as the `DoubleFlyWheelSubsystem` in the YAMS examples.

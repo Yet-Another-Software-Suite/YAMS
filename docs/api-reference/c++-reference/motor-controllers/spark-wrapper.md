@@ -42,32 +42,26 @@ The SPARK runs in the raw units of its feedback sensor (rotations and RPM of the
 
 ### Closed loop control
 
-| Configuration                                           | Where the loop runs                                                                                                                                 |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PID, with or without a feedforward                      | On the SPARK.                                                                                                                                       |
-| Trapezoidal profile                                     | On the SPARK, using MAXMotion position or velocity control.                                                                                         |
-| Exponential profile or [LQR](../math/lqr-controller.md) | On the SystemCore. YAMS runs the loop in a notifier and sends voltages to the SPARK. An alert reports this (see [Alerts](spark-wrapper.md#alerts)). |
+* **PID, with or without a feedforward**: On the SPARK.
+* **Trapezoidal profile**: On the SPARK, using MAXMotion position or velocity control.
+* **Exponential profile or [LQR](../math/lqr-controller.md)**: On the SystemCore. YAMS runs the loop in a notifier and sends voltages to the SPARK. An alert reports this (see [Alerts](spark-wrapper.md#alerts)).
 
 `WithClosedLoopControlPeriod`, `WithClosedLoopMaxVoltage` and `WithFeedbackSynchronizationThreshold` are only valid when the loop runs on the SystemCore (exponential profile or [LQR](../math/lqr-controller.md)); otherwise `ApplyConfig` throws `SmartMotorControllerConfigurationException`.
 
 ### Encoder reads
 
-| Method                                                                            | SPARK behavior                                                                                               |
-| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `GetMechanismPosition()` / `GetMechanismVelocity()`                               | External encoder when `WithUseExternalFeedbackEncoder(true)` is set, otherwise the SPARK's relative encoder. |
-| `GetRelativeMechanismPosition()` / `GetRelativeMechanismVelocity()`               | Always the SPARK's relative encoder, with the motor gearing applied.                                         |
-| `GetExternalEncoderMechanismPosition()` / `GetExternalEncoderMechanismVelocity()` | The external encoder with the external encoder gearing applied. Empty when no external encoder is attached.  |
-| `GetRotorPosition()` / `GetRotorVelocity()`                                       | Raw rotor position and velocity (before gearing).                                                            |
+* **`GetMechanismPosition()` / `GetMechanismVelocity()`**: External encoder when `WithUseExternalFeedbackEncoder(true)` is set, otherwise the SPARK's relative encoder.
+* **`GetRelativeMechanismPosition()` / `GetRelativeMechanismVelocity()`**: Always the SPARK's relative encoder, with the motor gearing applied.
+* **`GetExternalEncoderMechanismPosition()` / `GetExternalEncoderMechanismVelocity()`**: The external encoder with the external encoder gearing applied. Empty when no external encoder is attached.
+* **`GetRotorPosition()` / `GetRotorVelocity()`**: Raw rotor position and velocity (before gearing).
 
 ### Unsupported options
 
-| Option                                             | Behavior                                                                                                                                                                                                    |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WithSupplyCurrentLimit` / `SetSupplyCurrentLimit` | SPARKs have no supply current limit. `ApplyConfig` throws a `SmartMotorControllerConfigurationException` for `WithSupplyCurrentLimit` (use `WithStatorCurrentLimit`); `SetSupplyCurrentLimit` does nothing. |
-| `GetSupplyCurrent()`                               | Always returns `std::nullopt`. The supply current telemetry fields are not published.                                                                                                                       |
-| `WithEncoderInverted(true)`                        | The SPARK's relative encoder cannot be inverted. Throws `std::invalid_argument`.                                                                                                                            |
-| `WithVendorControlRequest`                         | Not supported on SPARKs. Throws `SmartMotorControllerConfigurationException`.                                                                                                                               |
-| `SetEncoderVelocity` (on a real robot)             | Throws `std::runtime_error`; REV SPARKs cannot have their encoder velocity set.                                                                                                                             |
+* **`WithSupplyCurrentLimit` / `SetSupplyCurrentLimit`**: SPARKs have no supply current limit. `ApplyConfig` throws a `SmartMotorControllerConfigurationException` for `WithSupplyCurrentLimit` (use `WithStatorCurrentLimit`); `SetSupplyCurrentLimit` does nothing.
+* **`GetSupplyCurrent()`**: Always returns `std::nullopt`. The supply current telemetry fields are not published.
+* **`WithEncoderInverted(true)`**: The SPARK's relative encoder cannot be inverted. Throws `std::invalid_argument`.
+* **`WithVendorControlRequest`**: Not supported on SPARKs. Throws `SmartMotorControllerConfigurationException`.
+* **`SetEncoderVelocity` (on a real robot)**: Throws `std::runtime_error`; REV SPARKs cannot have their encoder velocity set.
 
 ***
 
@@ -81,7 +75,12 @@ Pass a pointer to the encoder with `WithExternalEncoder(...)`:
 | `rev::spark::SparkMaxAlternateEncoder*` / `rev::spark::SparkFlexExternalEncoder*` | Quadrature encoder. Zero offset is not available and throws a `SmartMotorControllerConfigurationException`. |
 | `rev::detached::DetachedEncoder*` / `rev::detached::SplineEncoder*`               | Encoder read over CAN.                                                                                      |
 
-An absolute or detached encoder reads `[0, 1)` unless a wrapping range is set with `WithWrapping(min, max)` or `WithContinuousWrapping(min, max)`. The SPARK absolute encoder accepts any one rotation from `[-1, 0)` to `[0, 1)`, sent as REVLib's range offset, the middle of the range `(min + max) / 2`. A detached encoder accepts `[-0.5, 0.5)` (zero centered) or `[0, 1)`. Any other range throws `SmartMotorControllerConfigurationException`. Whenever wrapping is set, the SPARK's `positionWrappingInputRange` is the wrapping range; `positionWrappingEnabled` is only turned on by `WithContinuousWrapping`.
+An absolute or detached encoder reads `[0, 1)` unless a wrapping range is set with `WithWrapping(min, max)` or `WithContinuousWrapping(min, max)`.
+
+* The SPARK absolute encoder accepts any one rotation from `[-1, 0)` to `[0, 1)`. It's sent as REVLib's range offset: the middle of the range, `(min + max) / 2`.
+* A detached encoder accepts `[-0.5, 0.5)` (zero centered) or `[0, 1)`.
+* Any other range throws `SmartMotorControllerConfigurationException`.
+* Whenever wrapping is set, the SPARK's `positionWrappingInputRange` is the wrapping range. Only `WithContinuousWrapping` turns on `positionWrappingEnabled`.
 
 `WithExternalEncoderZeroOffset`, `WithExternalEncoderInverted` and `WithExternalEncoderGearing` all require `WithExternalEncoder(...)`; setting them without one throws `SmartMotorControllerConfigurationException`.
 
@@ -95,7 +94,11 @@ An absolute or detached encoder reads `[0, 1)` unless a wrapping range is set wi
 
 ## Simulation
 
-In simulation the wrapper drives a `rev::spark::SparkSim` together with a YAMS sim supplier, and reports its current draw to [`BatterySim`](../sensor/battery-sim.md) every loop. The simulated SPARK closed loop is stepped at 1 kHz within each simulation period, matching the 1 ms loop of the real controller. REVLib's MAXMotion simulation does not follow the profile, so for a position trapezoidal profile YAMS runs the profile in `SimIterate()` and holds each point with position control. Set a realistic moment of inertia with `SmartMotorControllerConfig::WithMOI(...)` for realistic current draw.
+In simulation, the wrapper drives a `rev::spark::SparkSim` together with a YAMS sim supplier, and reports its current draw to [`BatterySim`](../sensor/battery-sim.md) every loop.
+
+* The simulated SPARK closed loop is stepped at 1 kHz within each simulation period, like the real controller's 1 ms loop.
+* REVLib's MAXMotion simulation doesn't follow the profile. So for a position trapezoidal profile, YAMS runs the profile in `SimIterate()` and holds each point with position control.
+* Set a realistic moment of inertia with `SmartMotorControllerConfig::WithMOI(...)` for realistic current draw.
 
 ***
 

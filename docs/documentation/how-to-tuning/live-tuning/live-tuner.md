@@ -4,7 +4,11 @@ icon: sliders
 
 # YAMS Live Tuner
 
-The [YAMS Live Tuner](https://tuning.yassrobotics.com/) is a web page that tunes an elevator, arm, pivot or flywheel through [live tuning](./). It connects to the robot or simulation over NetworkTables, finds every YAMS motor controller with live tuning, and walks you through checking it before anything moves: a safety checklist, the motor inversion, and the range of motion. Then you send setpoints, drive with voltage and change gains while watching a graph.
+The [YAMS Live Tuner](https://tuning.yassrobotics.com/) is a web page that tunes an elevator, arm, pivot or flywheel through [live tuning](./).
+
+1. It connects to the robot or simulation over NetworkTables, and finds every YAMS motor controller with live tuning.
+2. Before anything moves, it walks you through a safety checklist, the motor inversion, and the range of motion.
+3. Then you send setpoints, drive with voltage, and change gains while watching a graph.
 
 It writes the same `NT:/Tuning` keys you would edit in AdvantageScope or Elastic, so everything on the [Live tuning](./) page still applies.
 
@@ -90,7 +94,7 @@ Tick every item, then press **Continue**. **Current trip (A)** stops Live Tuning
 {% step %}
 ### Check the inversions
 
-This step drives the motor at a small voltage, with no closed loop, to check that a positive voltage moves the mechanism in its positive direction, or spins a flywheel forward, and that the reading goes the same way.
+This step drives the motor at a small voltage, with no closed loop. It checks that a positive voltage moves the mechanism in its positive direction (or spins a flywheel forward), and that the reading goes the same way.
 
 Read the warning, tick the confirmation, and press **Start voltage control**. If the inversions were already checked on this robot, **Skip (already checked)** goes straight to the next step.
 
@@ -135,7 +139,11 @@ To find the ends by driving, choose how to hold the mechanism between drives fir
 
 Press **Start verification**, then hold **Hold: drive up** or **Hold: drive down**. They drive at the ends of the **Voltage** slider, ±1 V to start with, and the slider drives at any voltage in between. Voltage is only applied while you hold a button or the slider. **When the voltage is let go** sets whether it cuts to 0 V, the default, or ramps down.
 
-Press **Mark upper end here** and **Mark lower end here** at each end. A hard stop, the current trip, or a soft limit on the way marks that end for you. While it drives, the bar at the top of the window reads **VERIFYING RANGE**, and Space stops it. Once both ends are marked, press **Finish verification**. **Skip verification** goes on without a range, so only the robot's soft limits, if it has any, bound the travel.
+Press **Mark upper end here** and **Mark lower end here** at each end. A hard stop, the current trip, or a soft limit on the way marks that end for you.
+
+* While it drives, the bar at the top of the window reads **VERIFYING RANGE**, and Space stops it.
+* Once both ends are marked, press **Finish verification**.
+* **Skip verification** goes on without a range, so only the robot's soft limits, if it has any, limit the travel.
 
 {% tabs %}
 {% tab title="Elevator" %}
@@ -206,7 +214,9 @@ Values sent from the Live Tuner are lost when the robot code restarts, so copy t
 | kS, kV, kA, and kG on an arm or elevator | [`withFeedforward(new SimpleMotorFeedforward(kS, kV, kA))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) for a flywheel or pivot, `new ArmFeedforward(kS, kG, kV, kA)` for an arm, `new ElevatorFeedforward(kS, kG, kV, kA)` for an elevator |
 | Max velocity, max acceleration           | [`withTrapezoidalProfile(maxVelocity, maxAcceleration)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)                                                                                                                                        |
 
-In simulation you tuned the simulation's gains: when the config has [`withSimClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) and [`withSimFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides), the simulation uses those, so copy the values into those lines instead, and tune again on the real robot for the others. Each tutorial shows the lines before and after: Copy the numbers into your code for the [Arm](../../tutorials/arm/tune.md#copy-the-numbers-into-your-code), the [Elevator](../../tutorials/elevator/tune.md#copy-the-numbers-into-your-code), the [Shooter](../../tutorials/shooter-flywheels/tune.md#copy-the-numbers-into-your-code) and the [Double FlyWheel](../../tutorials/double-flywheel/tune.md#copy-the-numbers-into-your-code).
+In simulation, you tuned the simulation's gains. If the config has [`withSimClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) and [`withSimFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides), the simulation uses those. So copy the values into those lines instead, and tune again on the real robot for the others.
+
+Each tutorial shows the lines before and after, in Copy the numbers into your code: the [Arm](../../tutorials/arm/tune.md#copy-the-numbers-into-your-code), the [Elevator](../../tutorials/elevator/tune.md#copy-the-numbers-into-your-code), the [Shooter](../../tutorials/shooter-flywheels/tune.md#copy-the-numbers-into-your-code) and the [Double FlyWheel](../../tutorials/double-flywheel/tune.md#copy-the-numbers-into-your-code).
 
 ## Double flywheels
 
@@ -228,20 +238,26 @@ A double flywheel is two YAMS flywheels in one subsystem, sharing its `Live Tuni
 
 The **Settings** card sits under the Live tune card. A line under its tabs says whether that tab's values live on the robot or only in this tuner.
 
-| Tab         | Where it lives                   | What is on it                                                                                                                            |
-| ----------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| **Gains**   | On the robot, under `NT:/Tuning` | Feedback, feedforward and motion profile                                                                                                 |
-| **Limits**  | On the robot, under `NT:/Tuning` | Current limits, soft limits and the closed-loop ramp rate                                                                                |
-| **Tuner**   | Only in this tuner               | The current trip, and the range of motion                                                                                                |
-| **Voltage** | Only in this tuner               | What happens when you let go of the voltage, and the gravity hold voltage. Only shown while the Live tune card is on its **Voltage** tab |
+* **Gains**
+  * Where it lives: On the robot, under `NT:/Tuning`
+  * What is on it: Feedback, feedforward and motion profile.
+* **Limits**
+  * Where it lives: On the robot, under `NT:/Tuning`
+  * What is on it: Current limits, soft limits and the closed-loop ramp rate.
+* **Tuner**
+  * Where it lives: Only in this tuner.
+  * What is on it: The current trip, and the range of motion.
+* **Voltage**
+  * Where it lives: Only in this tuner.
+  * What is on it: What happens when you let go of the voltage, and the gravity hold voltage. Only shown while the Live tune card is on its **Voltage** tab.
 
 Type a new value: it is applied when you press **Enter** or click away. **Esc** puts the old value back. [What to tune and what to watch](../../reference/keys-and-units.md#what-to-tune-and-what-to-watch) lists what each gain does.
 
 * **was …:** under a setting you changed, **was** shows its value before the change. Press it to put that value back, and press it again to go one change further back. When more than one value is saved, the count is shown, as in **was 160 (2)**.
 * **Number fields:** a field only takes what fits it. Gains take up to 4 significant digits, and only kG can be negative. Current limits and the current trip are whole amps. A comma is read as a decimal point.
 * **Values read from the robot** are shown as the robot sends them, so they can have more than 4 significant digits, such as kP 33.966.
-* **±:** on a touch screen, a field that takes negative numbers, such as kG or a soft limit, shows a **±** button to its left while the field is focused, since a phone's number keypad has no minus key.
-* **LQR mechanisms:** a mechanism with an [LQR](../../understanding/lqr-controllers.md) shows the LQR's values on the **Gains** tab in place of kP, kI and kD: its tolerances, voltage effort, how far to trust the model and the encoder, and its maximum voltage. Each change rebuilds the LQR on the robot.
+* **±:** a phone's number keypad has no minus key. So on a touch screen, a field that takes negative numbers (such as kG or a soft limit) shows a **±** button to its left while you're typing in it.
+* **LQR mechanisms:** a mechanism with an [LQR](../../understanding/lqr-controllers.md) shows the LQR's values on the **Gains** tab, in place of kP, kI and kD: its tolerances, voltage effort, how much to trust the model and the encoder, and its maximum voltage. Each change rebuilds the LQR on the robot.
 
 <figure><img src="../../.gitbook/assets/live-tuner-settings-limits.png" alt="The Limits tab: On the robot. A stator limit of 40 A, soft limits of 0 m and 0 m, and a closed-loop ramp of 0 s"><figcaption><p>The <strong>Limits</strong> tab, for the elevator.</p></figcaption></figure>
 
@@ -260,13 +276,21 @@ Hold **Hold: drive up** or **Hold: drive down**, or drag the **Voltage** slider.
 
 <figure><img src="../../.gitbook/assets/live-tuner-elevator-voltage.png" alt="The Voltage tab during Live Tuning on the elevator: Hold: drive down (−2.00 V) and Hold: drive up (+2.00 V), the voltage slider at 0 V, Stay in voltage control on, In voltage control. The closed loop is off, and Stopped at the upper end of the verified range (0.165 m)"><figcaption><p>Driven up to the end of the range, where the drive stopped. The closed loop is off until you go back to <strong>Setpoints</strong>.</p></figcaption></figure>
 
-The Settings card's **Voltage** tab sets **When the voltage is let go**, **Cut to 0 V** or **Ramp to 0 V**, and the **Gravity hold voltage**. On an elevator or arm, the gravity hold voltage is added to every drive, and an arm's is scaled by the cosine of its angle, like kG. **Use robot kG** copies kG into it, and **Set kG to this** sends it to the robot as kG.
+The Settings card's **Voltage** tab sets:
+
+* **When the voltage is let go:** **Cut to 0 V** or **Ramp to 0 V**.
+* **Gravity hold voltage:** on an elevator or arm, it's added to every drive. An arm's is scaled by the cosine of its angle, like kG. **Use robot kG** copies kG into it, and **Set kG to this** sends it to the robot as kG.
 
 <figure><img src="../../.gitbook/assets/live-tuner-settings-voltage.png" alt="The Settings card&#x27;s Voltage tab: When the voltage is let go, Cut to 0 V or Ramp to 0 V; the gravity hold voltage at 0 V with Use robot kG (0.24 V), Set kG to this and Set to 0 V"><figcaption><p>The <strong>Voltage</strong> tab, for the elevator.</p></figcaption></figure>
 
 ## If the mechanism is outside the range
 
-If the mechanism is outside its range of motion, for example an arm that sagged below its lower end while disabled, the Live tune card says so before you start. Start Live Tuning anyway, then send a setpoint inside the range, or drive it back on the **Voltage** tab. Until it is back inside, the bar at the top of the window shows an **Out of range** warning, and moving further out stops Live Tuning.
+If the mechanism is outside its range of motion (for example, an arm that sagged below its lower end while disabled), the Live tune card says so before you start.
+
+1. Start Live Tuning anyway.
+2. Send a setpoint inside the range, or drive it back on the **Voltage** tab.
+
+Until it's back inside, the bar at the top of the window shows an **Out of range** warning, and moving further out stops Live Tuning.
 
 ## Stop
 

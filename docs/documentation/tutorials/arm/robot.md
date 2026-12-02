@@ -5,7 +5,11 @@ icon: robot
 
 # Step 6: Run it on the robot
 
-The same code runs on the robot. Before you enable it, check a few things that simulation cannot tell you: that the code talks to the right motor, that it measures the arm the right way round, and that the arm starts where the code thinks it does.
+The same code runs on the robot. Before you enable it, check a few things simulation can't tell you:
+
+* the code talks to the right motor
+* it measures the arm the right way round
+* the arm starts where the code thinks it does
 
 {% hint style="danger" %}
 **Be ready to stop the arm.** Keep everyone clear of the arm, and keep a hand on the Driver Station: **Enter** disables the robot and **Space** stops it until it is rebooted. Do every enable in this step with the arm free to move and nothing in its way.

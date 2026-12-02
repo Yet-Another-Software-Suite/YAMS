@@ -12,11 +12,15 @@ YAMS drives the arm to a target with **closed loop** control: you give it an ang
 
 An arm's target is an `Angle` (`org.wpilib.units.measure.Angle`), for example `Degrees.of(25)`. YAMS gives you three ways to set it:
 
-| Use                                       | When                                                                    | Ends?                                                                         |
-| ----------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| [`arm.run(angle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)                          | Hold an angle for as long as a button is held, or as a default command. | No. It runs until something interrupts it.                                    |
-| [`arm.runTo(angle, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)             | A step in a sequence or autonomous routine: go there, then move on.     | Yes, once the arm has stayed within `tolerance` of the angle for 0.1 seconds. |
-| `arm.setMechanismPositionSetpoint(angle)` | Your own code, inside a command you already wrote.                      | It is a method, not a command. It sets the target once.                       |
+* **[`arm.run(angle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)**
+  * When: Hold an angle for as long as a button is held, or as a default command.
+  * Ends?: No. It runs until something interrupts it.
+* **[`arm.runTo(angle, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)**
+  * When: A step in a sequence or autonomous routine: go there, then move on.
+  * Ends?: Yes, once the arm has stayed within `tolerance` of the angle for 0.1 seconds.
+* **`arm.setMechanismPositionSetpoint(angle)`**
+  * When: Your own code, inside a command you already wrote.
+  * Ends?: It is a method, not a command. It sets the target once.
 
 All three start the closed loop controller again if an open loop command stopped it. [When mechanism commands end](../understanding/run-vs-runto.md) explains [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) with the default command.
 
@@ -157,7 +161,7 @@ driverController.FaceLeft().OnTrue(arm.RunTo(25_deg, 2_deg));
 
 In Commands v3 a `Mechanism` already has a [`run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) method that takes a coroutine, so the wrappers are called [`setAngle`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), `moveTo` and `hold`, as in the tutorial.
 
-If the target comes from a `Supplier<Angle>` (for example an aiming calculation), [`run(supplier)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`runTo(supplier, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) follow the supplier every loop. [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) ends once the arm has been within the tolerance of the supplier's current value for 0.1 seconds.
+If the target comes from a `Supplier<Angle>` (for example an aiming calculation), [`run(supplier)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`runTo(supplier, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) follow the supplier every loop. `runTo` ends once the arm has been within the tolerance of the supplier's current value for 0.1 seconds.
 
 ## Check it
 

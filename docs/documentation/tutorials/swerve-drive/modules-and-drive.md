@@ -270,7 +270,9 @@ SetupModule(m_backRight, "backright", wpi::math::Translation2d{-24_in, -24_in}, 
 {% step %}
 ### Configure and create the drive
 
-[`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) takes the four modules, the gyro's attitude, where on the field the robot starts, and the two PID controllers that [`driveToPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands) uses in step 3. [`withTelemetry("swerve", TelemetryVerbosity.HIGH)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) names the drive: everything it publishes is under `NT:/Mechanisms/swerve`, and `HIGH` also publishes the keys that [live tuning](../../how-to-tuning/live-tuning/swerve-drive.md) uses in Step 4. `swerve` is also the default name, but setting it here makes it easy to find.
+[`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) takes the four modules, the gyro's attitude, where on the field the robot starts, and the two PID controllers that [`driveToPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands) uses in step 3.
+
+[`withTelemetry("swerve", TelemetryVerbosity.HIGH)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) names the drive. Everything it publishes is under `NT:/Mechanisms/swerve`, and `HIGH` also publishes the keys that [live tuning](../../how-to-tuning/live-tuning/swerve-drive.md) uses in Step 4. `swerve` is also the default name, but setting it here makes it easy to find.
 
 The starting pose of `0` degrees means the robot thinks it faces away from the blue driver station when the code starts. For now, always turn the robot on facing away from you: [Step 3](driving.md#what-forward-means) explains why.
 
@@ -345,7 +347,9 @@ Want the details? [SwerveDriveConfig](../../reference/mechanism-configs/swerve-d
 {% step %}
 ### Update it every loop
 
-[`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#lifecycle) must run every loop: it updates the pose estimate as well as the telemetry. [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#lifecycle) runs the physics simulation. In simulation the drive takes its heading from the simulated robot, not from the `Pigeon2`, so the line after it is optional: it copies the simulated heading into the `Pigeon2`, for any other code that reads the `Pigeon2` directly.
+* [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#lifecycle) must run every loop. It updates the pose estimate as well as the telemetry.
+* [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#lifecycle) runs the physics simulation.
+* In simulation, the drive takes its heading from the simulated robot, not the `Pigeon2`. So the line after it is optional: it copies the simulated heading into the `Pigeon2`, for any other code that reads the `Pigeon2` directly.
 
 In Commands v2 and C++ the scheduler calls a subsystem's periodic methods for you, so there is nothing more to do.
 
@@ -356,7 +360,10 @@ In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it. 
 
 Every mechanism you add to the robot gets one line in each of the two.
 
-Two smaller changes tidy up the template while you are here. Keep `Scheduler.getDefault()` in a `scheduler` attribute instead of asking for it every loop, and publish the scheduler with `Telemetry.log(...)` after it runs, so that a dashboard shows which commands are running and which mechanisms they hold.
+Two small changes tidy up the template while you're here:
+
+* Keep `Scheduler.getDefault()` in a `scheduler` attribute, instead of asking for it every loop.
+* Publish the scheduler with `Telemetry.log(...)` after it runs, so a dashboard shows which commands are running and which mechanisms they hold.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -835,7 +842,7 @@ public class Robot extends OpModeRobot {
 {% tab title="C++" %}
 The highlighted lines are new in this step.
 
-In C++ everything a module is made of has to outlive the module, so a small `Module` struct holds the two `SparkMax`, the `CANcoder`, the two configs, the two [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s and the [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) itself. `SetupModule` fills one in. The [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) is a template on the number of modules: `SwerveDrive<4>`.
+In C++, everything a module is made of has to outlive the module. So a small `Module` struct holds the two `SparkMax`, the `CANcoder`, the two configs, the two [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s, and the [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) itself. `SetupModule` fills one in. The [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) is a template on the number of modules: `SwerveDrive<4>`.
 
 <pre class="language-cpp" data-title="include/subsystems/SwerveSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 

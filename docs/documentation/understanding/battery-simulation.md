@@ -4,10 +4,14 @@ icon: car-battery
 
 # Battery simulation
 
-YAMS models a single, shared robot battery in simulation instead of letting each mechanism compute its own voltage sag in isolation. Every simulated [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller), whether driven by an `ArmSimSupplier`, `ElevatorSimSupplier`, `DCMotorSimSupplier`, or a hardware wrapper ([`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper), `TalonFXWrapper`, `TalonFXSWrapper`, [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper), [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper)), reports its current draw into [`BatterySim`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim), which combines every mechanism's draw into one realistic loaded-voltage calculation and sets the simulated battery voltage that every motor then runs from.
+YAMS simulates one shared robot battery, instead of letting each mechanism work out its own voltage sag alone.
+
+1. Every simulated [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) reports its current draw to [`BatterySim`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim). That includes ones driven by an `ArmSimSupplier`, `ElevatorSimSupplier` or `DCMotorSimSupplier`, and every hardware wrapper ([`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper), `TalonFXWrapper`, `TalonFXSWrapper`, [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper), [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper)).
+2. `BatterySim` adds up every mechanism's draw into one realistic loaded voltage.
+3. It sets the simulated battery voltage that every motor then runs from.
 
 {% hint style="info" %}
-This is automatic. You do not need to call anything for basic voltage sag under combined load, it happens as soon as a mechanism has a sim supplier attached and [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation)/`SimIterate()` is called each loop, same as [Simulation without a mechanism](../reference/editor/#simulation-without-a-mechanism).
+This is automatic. You don't need to call anything for voltage sag under combined load. It happens as soon as a mechanism has a sim supplier and [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) / `SimIterate()` is called each loop, as in [Simulation without a mechanism](../reference/editor/#simulation-without-a-mechanism).
 {% endhint %}
 
 {% hint style="info" %}
@@ -18,7 +22,9 @@ FIRST does not publish the A301's currents, so its motor model, `YMotors.getA301
 
 ## Why this matters
 
-Before, if two mechanisms each set the simulated battery voltage from only their own current draw, whichever mechanism updated last would overwrite the other's contribution, so the simulated battery would never actually see the _combined_ draw of the whole robot. With a shared [`BatterySim`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim), a flywheel spinning up while an elevator is climbing will sag the simulated bus voltage the same way a real battery would under both loads at once, which is exactly the scenario that trips brownouts on a real robot. See [Limiting Power Consumption](../how-to-motor-controllers-and-sensors/limiting-power-consumption.md) for how to guard against that on top of realistic simulation.
+Why it matters: if two mechanisms each set the battery voltage from only their own current draw, whichever updated last would overwrite the other. The simulated battery would never see the whole robot's _combined_ draw.
+
+With a shared [`BatterySim`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim), a flywheel spinning up while an elevator climbs sags the simulated voltage the way a real battery would under both loads at once. That's exactly what trips brownouts on a real robot. See [Limiting Power Consumption](../how-to-motor-controllers-and-sensors/limiting-power-consumption.md) for how to guard against that.
 
 {% hint style="warning" %}
 **Power consumption is not the only thing that causes brownouts.** The battery simulation only models the current your mechanisms draw. Electrical issues can also cause brownouts and excessive power draw on a real robot, and the simulation cannot see any of them. They include, and are not limited to:
@@ -80,7 +86,11 @@ To keep the peaks from lining up, set stator and supply current limits on the bi
 
 ## Accurate current draw starts with an accurate MOI
 
-[`BatterySim`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim) can only sag voltage as realistically as the current draw it's fed, and that current draw comes straight out of each mechanism's physics simulation (`SingleJointedArmSim`/`DCMotorSim`/`ElevatorSim`). Those models derive current from the torque needed to produce a given acceleration, so if the moment of inertia doesn't match your real mechanism, the simulated current, and therefore the simulated voltage sag, won't either. A default/guessed MOI tends to make mechanisms look artificially light, understating both acceleration current spikes and how much they actually sag the bus.
+[`BatterySim`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim) can only sag the voltage as realistically as the current draw it's given. That current comes straight from each mechanism's physics simulation (`SingleJointedArmSim`, `DCMotorSim`, `ElevatorSim`).
+
+* Those models work out current from the torque needed for a given acceleration.
+* So if the moment of inertia doesn't match your real mechanism, the simulated current, and the voltage sag, won't either.
+* A default or guessed MOI tends to make mechanisms look too light, understating both current spikes and how much they sag the voltage.
 
 Set a real MOI on the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) with `.withMomentOfInertia(Distance, Mass)` (estimated from a simple rod/arm model) or `.withMomentOfInertia(MomentOfInertia)` (a known/measured value), see [MOI](turrets-wrists/README.md#moment-of-inertia) for the full explanation and an example.
 
@@ -90,7 +100,12 @@ This is the same MOI used for PID/feedforward tuning in simulation, so getting i
 
 ## Realistic discharge over a match
 
-By default the simulated battery holds a constant nominal voltage and resistance (12V / 20 mΩ), enough to model voltage sag under instantaneous load, but not a battery getting weaker over the course of a match. Call [`BatterySim.enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) to layer state-of-charge modeling on top: as amp-hours are drawn from the battery, its open-circuit voltage droops along a discharge curve and its internal resistance rises, both becoming more pronounced as the battery empties, the same way a real lead-acid FRC battery behaves late in a match. The amp-hours drawn are also derated by discharge rate, so heavy sustained current drains the modeled capacity faster than the same amp-hours drawn slowly, see [Capacity derating](battery-simulation.md#capacity-derating) below.
+By default, the simulated battery holds a constant voltage and resistance (12 V and 20 mΩ). That models voltage sag under load, but not a battery getting weaker over a match.
+
+Call [`BatterySim.enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) to add state-of-charge modeling on top:
+
+* As amp-hours are drawn, its resting voltage droops along a discharge curve, and its internal resistance rises. Both get stronger as the battery empties, like a real lead-acid FRC battery late in a match.
+* Heavy, sustained current drains the modeled capacity faster than the same amp-hours drawn slowly. See [Capacity derating](battery-simulation.md#capacity-derating) below.
 
 <figure><img src="../.gitbook/assets/battery-sim-discharge.png" alt="Two graphs of the default discharge model. Resting voltage against state of charge falls slowly from 12.9 volts at full to 12.0 volts at 20 percent, then steeply to 9 volts when empty. Usable capacity against sustained current falls from 100 percent at 0.9 amps to 60 percent at 54 amps. Internal resistance rises from 20 milliohms when full to 60 milliohms when empty"><figcaption><p>The default discharge curves.</p></figcaption></figure>
 
@@ -117,9 +132,14 @@ Keys and values should span the full `[0, 1]` state-of-charge range. Querying ou
 
 ## Capacity derating
 
-Sealed lead-acid batteries are far less [coulombically efficient](https://en.wikipedia.org/wiki/Coulombic_efficiency) than lithium chemistries at high discharge rates. Coulombic efficiency is how much of the charge stored in a battery you actually get back out of it. This is known as the [Peukert effect](https://en.wikipedia.org/wiki/Peukert's_law): the faster you discharge a lead-acid battery, the fewer total amp-hours it actually delivers before it's empty. A battery rated for 18 Ah at a light 0.9A discharge (the 20-hour rate its label is based on) might only deliver \~11 Ah at a sustained 54A draw, well within normal FRC match currents.
+Sealed lead-acid batteries are much less [coulombically efficient](https://en.wikipedia.org/wiki/Coulombic_efficiency) than lithium batteries at high discharge rates. Coulombic efficiency is how much of the stored charge you actually get back out.
 
-[`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) accounts for this by derating the amp-hours consumed against a discharge-current → capacity-fraction curve, so a match spent at high sustained current drains the modeled state of charge faster than the same amp-hours drawn gently would. The default curve is averaged from discharge testing across five FRC battery manufacturers, see [Detailed FRC Battery Comparison for 2026](https://www.chiefdelphi.com/t/detailed-frc-battery-comparison-for-2026/508077). Call [`BatterySim.replaceCapacityDerating(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#capacity-derating) **before** [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) if you have measured discharge-rate-vs-capacity data for your own battery.
+This is the [Peukert effect](https://en.wikipedia.org/wiki/Peukert's_law): the faster you drain a lead-acid battery, the fewer total amp-hours it delivers before it's empty. A battery rated for 18 Ah at a light 0.9 A (the 20-hour rate on its label) might only deliver \~11 Ah at a sustained 54 A, well within normal FRC match currents.
+
+[`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) accounts for this with a curve from discharge current to the fraction of capacity you get. So a match spent at high, sustained current drains the modeled charge faster than the same amp-hours drawn gently.
+
+* The default curve is averaged from discharge testing of five FRC battery makers. See [Detailed FRC Battery Comparison for 2026](https://www.chiefdelphi.com/t/detailed-frc-battery-comparison-for-2026/508077).
+* If you measured your own battery, call [`BatterySim.replaceCapacityDerating(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#capacity-derating) with your data, **before** `enableDischarge(...)`.
 
 The code is in [How do I enable battery discharge simulation?](../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md#replace-the-capacity-derating-curve-optional).
 

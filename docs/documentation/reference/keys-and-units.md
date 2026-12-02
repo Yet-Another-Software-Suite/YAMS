@@ -39,7 +39,7 @@ Which keys hold the position and velocity depends on the mechanism.
 | Rotational: arms, pivots, turrets, flywheels                   | `mechanism/position`   | `mechanism/velocity`   | Rotations, rot/s |
 | Linear: elevators, and anything with a mechanism circumference | `measurement/position` | `measurement/velocity` | Meters, m/s      |
 
-The tables below write `mechanism/position` and `mechanism/velocity`. On a linear mechanism, read them as `measurement/position` and `measurement/velocity`.
+The keys below are written as `mechanism/position` and `mechanism/velocity`. On a linear mechanism, read them as `measurement/position` and `measurement/velocity`.
 
 ## Units: what you type and what you read
 
@@ -83,11 +83,15 @@ Every tunable field has a read-only field that tells you whether your change wor
 
 {% tabs %}
 {% tab title="PID" %}
-| You type (`NT:/Tuning`)  | Watch (`NT:/Mechanisms`)                                         | Why                                                                                                                                                          |
-| ------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `closedloop/feedback/kP` | `mechanism/position` vs `closedloop/setpoint/position`           | Error should shrink faster as kP rises. Oscillation means kP is too high.                                                                                    |
-| `closedloop/feedback/kI` | `mechanism/position` vs `closedloop/setpoint/position` over time | Removes a steady error that never closes. Watch for windup: the error adds up while the mechanism cannot move, then pushes it past the setpoint once it can. |
-| `closedloop/feedback/kD` | `mechanism/velocity`, `motor/outputVoltage`                      | Dampens oscillation. If voltage spikes on direction changes, kD is too high.                                                                                 |
+* **`closedloop/feedback/kP`**
+  * Watch (`NT:/Mechanisms`): `mechanism/position` vs `closedloop/setpoint/position`
+  * Why: Error should shrink faster as kP rises. Oscillation means kP is too high.
+* **`closedloop/feedback/kI`**
+  * Watch (`NT:/Mechanisms`): `mechanism/position` vs `closedloop/setpoint/position` over time.
+  * Why: Removes a steady error that never closes. Watch for windup: the error adds up while the mechanism cannot move, then pushes it past the setpoint once it can.
+* **`closedloop/feedback/kD`**
+  * Watch (`NT:/Mechanisms`): `mechanism/velocity`, `motor/outputVoltage`
+  * Why: Dampens oscillation. If voltage spikes on direction changes, kD is too high.
 
 For a velocity mechanism such as a flywheel, compare `mechanism/velocity` with `closedloop/setpoint/velocity` instead.
 
@@ -97,16 +101,49 @@ Gains are in volts per rotation of error (per meter for linear mechanisms). See 
 {% tab title="LQR" %}
 An [LQR](../understanding/lqr-controllers.md) (linear quadratic regulator) is a controller that works out its own feedback gains from a model of the mechanism and the errors you will accept. A motor controller configured with one has no kP, kI or kD fields. It publishes the LQR's own values in their place, under `closedloop/lqr/`. They only appear when the config has an LQR, and only the ones its type uses.
 
-| You type (`NT:/Tuning`)           | Flywheel | Arm     | Elevator | Watch (`NT:/Mechanisms`)                               | Why                                                                                                  |
-| --------------------------------- | -------- | ------- | -------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| `closedloop/lqr/qelms/position`   |          | Degrees | Meters   | `mechanism/position` vs `closedloop/setpoint/position` | The position error you tolerate. Lower it to close position error harder.                            |
-| `closedloop/lqr/qelms/velocity`   | RPM      | RPM     | m/s      | `mechanism/velocity` vs `closedloop/setpoint/velocity` | The velocity error you tolerate. Lower it to damp overshoot, or on a flywheel to reach speed faster. |
-| `closedloop/lqr/relms`            | Volts    | Volts   | Volts    | `motor/outputVoltage`                                  | The voltage the LQR treats as acceptable. Lower it for a gentler response.                           |
-| `closedloop/lqr/model/position`   |          | Degrees | Meters   | `mechanism/position`                                   | How far you trust the model's position.                                                              |
-| `closedloop/lqr/model/velocity`   | RPM      | RPM     | m/s      | `mechanism/velocity`                                   | How far you trust the model's velocity.                                                              |
-| `closedloop/lqr/encoder/position` |          | Degrees | Meters   | `mechanism/position`                                   | How noisy the encoder's position is.                                                                 |
-| `closedloop/lqr/encoder/velocity` | RPM      |         |          | `mechanism/velocity`                                   | How noisy the encoder's velocity is.                                                                 |
-| `closedloop/lqr/maxVoltage`       | Volts    | Volts   | Volts    | `motor/outputVoltage`                                  | The most voltage the LQR outputs.                                                                    |
+* **`closedloop/lqr/qelms/position`**
+  * Arm: Degrees.
+  * Elevator: Meters.
+  * Watch (`NT:/Mechanisms`): `mechanism/position` vs `closedloop/setpoint/position`
+  * Why: The position error you tolerate. Lower it to close position error harder.
+* **`closedloop/lqr/qelms/velocity`**
+  * Flywheel: RPM.
+  * Arm: RPM.
+  * Elevator: m/s.
+  * Watch (`NT:/Mechanisms`): `mechanism/velocity` vs `closedloop/setpoint/velocity`
+  * Why: The velocity error you tolerate. Lower it to damp overshoot, or on a flywheel to reach speed faster.
+* **`closedloop/lqr/relms`**
+  * Flywheel: Volts.
+  * Arm: Volts.
+  * Elevator: Volts.
+  * Watch (`NT:/Mechanisms`): `motor/outputVoltage`
+  * Why: The voltage the LQR treats as acceptable. Lower it for a gentler response.
+* **`closedloop/lqr/model/position`**
+  * Arm: Degrees.
+  * Elevator: Meters.
+  * Watch (`NT:/Mechanisms`): `mechanism/position`
+  * Why: How far you trust the model's position.
+* **`closedloop/lqr/model/velocity`**
+  * Flywheel: RPM.
+  * Arm: RPM.
+  * Elevator: m/s.
+  * Watch (`NT:/Mechanisms`): `mechanism/velocity`
+  * Why: How far you trust the model's velocity.
+* **`closedloop/lqr/encoder/position`**
+  * Arm: Degrees.
+  * Elevator: Meters.
+  * Watch (`NT:/Mechanisms`): `mechanism/position`
+  * Why: How noisy the encoder's position is.
+* **`closedloop/lqr/encoder/velocity`**
+  * Flywheel: RPM.
+  * Watch (`NT:/Mechanisms`): `mechanism/velocity`
+  * Why: How noisy the encoder's velocity is.
+* **`closedloop/lqr/maxVoltage`**
+  * Flywheel: Volts.
+  * Arm: Volts.
+  * Elevator: Volts.
+  * Watch (`NT:/Mechanisms`): `motor/outputVoltage`
+  * Why: The most voltage the LQR outputs.
 
 * **Units:** the same as the tunable setpoints, so an arm's tolerance of `5` is 5 degrees. The fields start at the values in your [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config).
 * **Retuning:** a change rebuilds the LQR from every field. The new LQR starts from the old one's state estimate, so the output doesn't jump, and it keeps holding the setpoint.
@@ -117,12 +154,18 @@ See [Tune it live](../how-to-tuning/how-do-i-use-lqr/#tune-it-live) for the orde
 {% endtab %}
 
 {% tab title="Feedforward" %}
-| You type (`NT:/Tuning`)                       | Watch (`NT:/Mechanisms`)                                                      | Why                                                                                                                                                                                                                             |
-| --------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `closedloop/feedforward/kS`                   | `motor/outputVoltage` at rest                                                 | Voltage to overcome static friction. Raise until the mechanism just starts to move.                                                                                                                                             |
-| `closedloop/feedforward/kV`                   | `mechanism/velocity` vs `closedloop/setpoint/velocity`, `motor/outputVoltage` | With kP = 0, adjust until measured velocity matches the setpoint at steady state.                                                                                                                                               |
-| `closedloop/feedforward/kA`                   | `mechanism/velocity` during the acceleration ramp                             | Improves tracking while a motion profile accelerates.                                                                                                                                                                           |
-| `closedloop/feedforward/kG` (arms, elevators) | `mechanism/position`, `motor/outputVoltage`                                   | The voltage that holds the mechanism against gravity. Hold an arm level (an elevator mid travel) with kP and read the steady `motor/outputVoltage`: that is kG. See [Tuning order](../how-to-tuning/live-tuning/#tuning-order). |
+* **`closedloop/feedforward/kS`**
+  * Watch (`NT:/Mechanisms`): `motor/outputVoltage` at rest.
+  * Why: Voltage to overcome static friction. Raise until the mechanism just starts to move.
+* **`closedloop/feedforward/kV`**
+  * Watch (`NT:/Mechanisms`): `mechanism/velocity` vs `closedloop/setpoint/velocity`, `motor/outputVoltage`
+  * Why: With kP = 0, adjust until measured velocity matches the setpoint at steady state.
+* **`closedloop/feedforward/kA`**
+  * Watch (`NT:/Mechanisms`): `mechanism/velocity` during the acceleration ramp.
+  * Why: Improves tracking while a motion profile accelerates.
+* **`closedloop/feedforward/kG` (arms, elevators)**
+  * Watch (`NT:/Mechanisms`): `mechanism/position`, `motor/outputVoltage`
+  * Why: The voltage that holds the mechanism against gravity. Hold an arm level (an elevator mid travel) with kP and read the steady `motor/outputVoltage`: that is kG. See [Tuning order](../how-to-tuning/live-tuning/#tuning-order).
 
 {% hint style="info" %}
 For arms, `kG * cos(angle)` is applied: full kG when level (0°), none when vertical (±90°). YAMS handles the cosine for you.
@@ -132,33 +175,66 @@ For arms, `kG * cos(angle)` is applied: full kG when level (0°), none when vert
 {% tab title="Motion profile" %}
 All of these keys start with `closedloop/motionprofile/`.
 
-| You type (`NT:/Tuning`) | Units                                | Watch (`NT:/Mechanisms`)                    | Why                                                                                                                                                                                                                             |
-| ----------------------- | ------------------------------------ | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `maxVelocity`           | RPM (or m/s)                         | `mechanism/velocity` while cruising         | The plateau speed. Raise to move faster; lower if the motor stalls while cruising.                                                                                                                                              |
-| `maxAcceleration`       | RPM/s (or m/s²)                      | `current/stator`, `mechanism/velocity` ramp | How quickly speed builds. High acceleration means a current spike at the start.                                                                                                                                                 |
-| `maxJerk`               | RPM/s²                               | Shape of `mechanism/velocity`               | Smooths the ramp when sudden acceleration causes mechanical shock.                                                                                                                                                              |
-| `kV`, `kA`              | Same units as the feedforward kV, kA | `mechanism/velocity`                        | The system constants an [exponential profile](../understanding/exponential-profiles/README.md) plans with. An exponential profile plans each move from what the motor can actually do, instead of fixed speed and acceleration limits. |
-| `maxInput`              | Volts                                | `motor/outputVoltage`                       | The most voltage the exponential profile will ask for.                                                                                                                                                                          |
+* **`maxVelocity`**
+  * Units: RPM (or m/s)
+  * Watch (`NT:/Mechanisms`): `mechanism/velocity` while cruising.
+  * Why: The plateau speed. Raise to move faster; lower if the motor stalls while cruising.
+* **`maxAcceleration`**
+  * Units: RPM/s (or m/s²)
+  * Watch (`NT:/Mechanisms`): `current/stator`, `mechanism/velocity` ramp.
+  * Why: How quickly speed builds. High acceleration means a current spike at the start.
+* **`maxJerk`**
+  * Units: RPM/s².
+  * Watch (`NT:/Mechanisms`): Shape of `mechanism/velocity`
+  * Why: Smooths the ramp when sudden acceleration causes mechanical shock.
+* **`kV`, `kA`**
+  * Units: Same units as the feedforward kV, kA.
+  * Watch (`NT:/Mechanisms`): `mechanism/velocity`
+  * Why: The system constants an [exponential profile](../understanding/exponential-profiles/README.md) plans with. An exponential profile plans each move from what the motor can actually do, instead of fixed speed and acceleration limits.
+* **`maxInput`**
+  * Units: Volts.
+  * Watch (`NT:/Mechanisms`): `motor/outputVoltage`
+  * Why: The most voltage the exponential profile will ask for.
 {% endtab %}
 
 {% tab title="Setpoints" %}
-| You type (`NT:/Tuning`)        | Units          | Watch (`NT:/Mechanisms`)                               | Why                                                                                                                                                            |
-| ------------------------------ | -------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `closedloop/setpoint/position` | Degrees (or m) | `mechanism/position` vs `closedloop/setpoint/position` | Send the mechanism to a position without a button binding.                                                                                                     |
-| `closedloop/setpoint/velocity` | RPM (or m/s)   | `mechanism/velocity`, `motor/outputVoltage`            | Command a speed, for example to find kV without a full profile.                                                                                                |
-| `closedloop/slot`              | Slot number    | `closedloop/slot`                                      | Switch which gain slot the controller uses. A [slot](editor/config/closed-loop-control.md#slots) is one of several sets of gains a motor controller can store. |
+* **`closedloop/setpoint/position`**
+  * Units: Degrees (or m)
+  * Watch (`NT:/Mechanisms`): `mechanism/position` vs `closedloop/setpoint/position`
+  * Why: Send the mechanism to a position without a button binding.
+* **`closedloop/setpoint/velocity`**
+  * Units: RPM (or m/s)
+  * Watch (`NT:/Mechanisms`): `mechanism/velocity`, `motor/outputVoltage`
+  * Why: Command a speed, for example to find kV without a full profile.
+* **`closedloop/slot`**
+  * Units: Slot number.
+  * Watch (`NT:/Mechanisms`): `closedloop/slot`
+  * Why: Switch which gain slot the controller uses. A [slot](editor/config/closed-loop-control.md#slots) is one of several sets of gains a motor controller can store.
 
 A value is applied when it changes. Typing the number that is already there does nothing, so to send the same setpoint again, type a different one first.
 {% endtab %}
 
 {% tab title="Limits" %}
-| You type (`NT:/Tuning`)                              | Units   | Watch (`NT:/Mechanisms`)                                 | Why                                                                                                                                                |
-| ---------------------------------------------------- | ------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mechanism/limit/lower`                              | Degrees | `mechanism/position`, `limits/mechanism/lower` (boolean) | The boolean turns true at the lower soft limit. Move the limit to change where it stops.                                                           |
-| `mechanism/limit/upper`                              | Degrees | `mechanism/position`, `limits/mechanism/upper` (boolean) | The same for the upper soft limit.                                                                                                                 |
-| `measurement/limit/lower`, `measurement/limit/upper` | Meters  | `measurement/position`                                   | Soft limits for linear mechanisms.                                                                                                                 |
-| `current/limit/stator`                               | Amps    | `current/stator`, `mechanism/velocity`                   | Caps torque. Stator current is the current through the motor's windings, which sets its torque. Watch for speed sagging when the limit is too low. |
-| `current/limit/supply`                               | Amps    | `current/supply`, `motor/outputVoltage`                  | Supply current is what the motor draws from the battery. Lower it if supply current spikes dip the voltage.                                        |
+* **`mechanism/limit/lower`**
+  * Units: Degrees.
+  * Watch (`NT:/Mechanisms`): `mechanism/position`, `limits/mechanism/lower` (boolean)
+  * Why: The boolean turns true at the lower soft limit. Move the limit to change where it stops.
+* **`mechanism/limit/upper`**
+  * Units: Degrees.
+  * Watch (`NT:/Mechanisms`): `mechanism/position`, `limits/mechanism/upper` (boolean)
+  * Why: The same for the upper soft limit.
+* **`measurement/limit/lower`, `measurement/limit/upper`**
+  * Units: Meters.
+  * Watch (`NT:/Mechanisms`): `measurement/position`
+  * Why: Soft limits for linear mechanisms.
+* **`current/limit/stator`**
+  * Units: Amps.
+  * Watch (`NT:/Mechanisms`): `current/stator`, `mechanism/velocity`
+  * Why: Caps torque. Stator current is the current through the motor's windings, which sets its torque. Watch for speed sagging when the limit is too low.
+* **`current/limit/supply`**
+  * Units: Amps.
+  * Watch (`NT:/Mechanisms`): `current/supply`, `motor/outputVoltage`
+  * Why: Supply current is what the motor draws from the battery. Lower it if supply current spikes dip the voltage.
 
 See [Limits and protection](editor/config/limits-and-protection.md) for what each limit does.
 {% endtab %}
@@ -173,10 +249,14 @@ See [Limits and protection](editor/config/limits-and-protection.md) for what eac
 {% endtab %}
 
 {% tab title="Voltage" %}
-| You type (`NT:/Tuning`) | Units   | Watch (`NT:/Mechanisms`)               | Why                                                                                                                                                           |
-| ----------------------- | ------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `voltage/enabled`       | Boolean | `motor/outputVoltage`                  | Drive the motor at `voltage/setpoint` instead of the closed loop. See [Drive a motor at a voltage](../how-to-tuning/live-tuning/#drive-a-motor-at-a-voltage). |
-| `voltage/setpoint`      | Volts   | `mechanism/velocity`, `current/stator` | The voltage for the motor and its [loosely coupled followers](editor/config/followers.md#withlooselycoupledfollowers).                                        |
+* **`voltage/enabled`**
+  * Units: Boolean.
+  * Watch (`NT:/Mechanisms`): `motor/outputVoltage`
+  * Why: Drive the motor at `voltage/setpoint` instead of the closed loop. See [Drive a motor at a voltage](../how-to-tuning/live-tuning/#drive-a-motor-at-a-voltage).
+* **`voltage/setpoint`**
+  * Units: Volts.
+  * Watch (`NT:/Mechanisms`): `mechanism/velocity`, `current/stator`
+  * Why: The voltage for the motor and its [loosely coupled followers](editor/config/followers.md#withlooselycoupledfollowers).
 {% endtab %}
 {% endtabs %}
 
@@ -259,24 +339,64 @@ Next: go back to [Live tuning](../how-to-tuning/live-tuning/) and follow the [Tu
 
 ### Read-only and tunable keys
 
-Read-only keys are under `NT:/Mechanisms`. Keys marked **tunable** also have an editable copy under `NT:/Tuning`, typed in different units, shown in the last column.
+Read-only keys are under `NT:/Mechanisms`. Keys marked **tunable** also have an editable copy under `NT:/Tuning`, typed in different units, shown under "Tunable copy".
 
-| NetworkTables key                                   | Unit (read)                                    | Description                                                                                                                                        | Tunable copy under `NT:/Tuning`           |
-| --------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `mechanism/position`                                | Rotations (rot)                                | Position of the mechanism output shaft                                                                                                             | No                                        |
-| `mechanism/velocity`                                | Rotations per second (rot/s)                   | Velocity of the mechanism output shaft                                                                                                             | No                                        |
-| `rotor/position`                                    | Rotations (rot)                                | Position of the motor rotor, before gearing                                                                                                        | No                                        |
-| `rotor/velocity`                                    | Rotations per second (rot/s)                   | Velocity of the motor rotor                                                                                                                        | No                                        |
-| `rotor/gearRatio`                                   | None                                           | Rotor rotations per mechanism rotation, the gear ratio YAMS converts with: 60 for a 60:1 arm. Divide a `rotor/` value by it to get the mechanism's | No                                        |
-| `closedloop/setpoint/position`                      | Rotations, or meters for linear mechanisms     | Closed loop position target                                                                                                                        | **Tunable**, typed in degrees (or meters) |
-| `closedloop/setpoint/velocity`                      | rot/s, or m/s                                  | Closed loop velocity target                                                                                                                        | **Tunable**, typed in RPM (or m/s)        |
-| `mechanism/limit/lower`, `mechanism/limit/upper`    | Not published                                  | Soft limits                                                                                                                                        | **Tunable only**, typed in degrees        |
-| `closedloop/feedback/*`, `closedloop/feedforward/*` | See [Gain units](keys-and-units.md#gain-units) | Gains                                                                                                                                              | **Tunable only**                          |
-| `motor/outputVoltage`                               | Volts (V)                                      | Voltage being applied to the motor                                                                                                                 | No                                        |
-| `closedloop/period`                                 | Seconds (s)                                    | How often the closed loop runs: 1 ms on the motor controller, or the closed loop control period on the SystemCore                                  | No                                        |
-| `current/supply`                                    | Amps (A)                                       | Current drawn from the battery                                                                                                                     | No (`current/limit/supply` is tunable)    |
-| `current/stator`                                    | Amps (A)                                       | Current through the motor windings, which sets its torque                                                                                          | No (`current/limit/stator` is tunable)    |
-| `motor/temperature`                                 | Fahrenheit (°F)                                | Motor temperature                                                                                                                                  | No                                        |
+* **`mechanism/position`**
+  * Unit (read): Rotations (rot)
+  * Description: Position of the mechanism output shaft.
+  * Tunable copy under `NT:/Tuning`: No.
+* **`mechanism/velocity`**
+  * Unit (read): Rotations per second (rot/s)
+  * Description: Velocity of the mechanism output shaft.
+  * Tunable copy under `NT:/Tuning`: No.
+* **`rotor/position`**
+  * Unit (read): Rotations (rot)
+  * Description: Position of the motor rotor, before gearing.
+  * Tunable copy under `NT:/Tuning`: No.
+* **`rotor/velocity`**
+  * Unit (read): Rotations per second (rot/s)
+  * Description: Velocity of the motor rotor.
+  * Tunable copy under `NT:/Tuning`: No.
+* **`rotor/gearRatio`**
+  * Unit (read): None.
+  * Description: Rotor rotations per mechanism rotation, the gear ratio YAMS converts with: 60 for a 60:1 arm. Divide a `rotor/` value by it to get the mechanism's.
+  * Tunable copy under `NT:/Tuning`: No.
+* **`closedloop/setpoint/position`**
+  * Unit (read): Rotations, or meters for linear mechanisms.
+  * Description: Closed loop position target.
+  * Tunable copy under `NT:/Tuning`: **Tunable**, typed in degrees (or meters)
+* **`closedloop/setpoint/velocity`**
+  * Unit (read): rot/s, or m/s.
+  * Description: Closed loop velocity target.
+  * Tunable copy under `NT:/Tuning`: **Tunable**, typed in RPM (or m/s)
+* **`mechanism/limit/lower`, `mechanism/limit/upper`**
+  * Unit (read): Not published.
+  * Description: Soft limits.
+  * Tunable copy under `NT:/Tuning`: **Tunable only**, typed in degrees.
+* **`closedloop/feedback/*`, `closedloop/feedforward/*`**
+  * Unit (read): See [Gain units](keys-and-units.md#gain-units)
+  * Description: Gains.
+  * Tunable copy under `NT:/Tuning`: **Tunable only**
+* **`motor/outputVoltage`**
+  * Unit (read): Volts (V)
+  * Description: Voltage being applied to the motor.
+  * Tunable copy under `NT:/Tuning`: No.
+* **`closedloop/period`**
+  * Unit (read): Seconds (s)
+  * Description: How often the closed loop runs: 1 ms on the motor controller, or the closed loop control period on the SystemCore.
+  * Tunable copy under `NT:/Tuning`: No.
+* **`current/supply`**
+  * Unit (read): Amps (A)
+  * Description: Current drawn from the battery.
+  * Tunable copy under `NT:/Tuning`: No (`current/limit/supply` is tunable)
+* **`current/stator`**
+  * Unit (read): Amps (A)
+  * Description: Current through the motor windings, which sets its torque.
+  * Tunable copy under `NT:/Tuning`: No (`current/limit/stator` is tunable)
+* **`motor/temperature`**
+  * Unit (read): Fahrenheit (°F)
+  * Description: Motor temperature.
+  * Tunable copy under `NT:/Tuning`: No.
 
 ### LQR keys
 

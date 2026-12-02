@@ -148,13 +148,11 @@ When that happens, do not retune for the hard case. Look at `motor/outputVoltage
 
 ### How to recognize an underpowered mechanism
 
-| Watch (`NT:/Mechanisms`)                       | What you see                                                                        |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `motor/outputVoltage`                          | Pinned at the maximum for most of the move, not just at the start.                  |
-| `current/stator`                               | Sitting on the stator current limit.                                                |
-| `mechanism/position` or `measurement/position` | The same slow curve whatever you set kP to, and it may stop short of the setpoint.  |
-| `mechanism/velocity` or `measurement/velocity` | Far below the profile's `closedloop/setpoint/velocity`, however the profile is set. |
-| `motor/temperature`                            | Climbing quickly while the mechanism holds a position.                              |
+* **`motor/outputVoltage`**: Pinned at the maximum for most of the move, not just at the start.
+* **`current/stator`**: Sitting on the stator current limit.
+* **`mechanism/position` or `measurement/position`**: The same slow curve whatever you set kP to, and it may stop short of the setpoint.
+* **`mechanism/velocity` or `measurement/velocity`**: Far below the profile's `closedloop/setpoint/velocity`, however the profile is set.
+* **`motor/temperature`**: Climbing quickly while the mechanism holds a position.
 
 ### What to do about it
 

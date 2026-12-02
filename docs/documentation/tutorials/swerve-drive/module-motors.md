@@ -52,7 +52,12 @@ YAMS keeps a pointer to each config, so in C++ a config cannot be a temporary. T
 
 The drive motor turns the wheel and is **velocity** controlled. It needs the wheel diameter to turn rotations into distance, a PID controller, and a feedforward whose `kV` does most of the work of holding a speed.
 
-The gains are placeholders. `kV` is the voltage for each wheel rotation per second: a NEO turns a 6.75:1 wheel about 14 times a second at 12 volts, so `12 / 14`, about `0.85`, is close. With it the robot drives at roughly the speed you ask for. If it drives noticeably slower than the stick asks, `kV` is too low; if it lurches past the speed, it is too high. [Step 5](real-robot.md) tunes it properly.
+The gains are placeholders.
+
+* `kV` is the voltage for each wheel rotation per second. A NEO turns a 6.75:1 wheel about 14 times a second at 12 volts, so `12 / 14`, about `0.85`, is close. With it, the robot drives at roughly the speed you ask for.
+* If it drives noticeably slower than the stick asks, `kV` is too low. If it lurches past the speed, it's too high.
+
+[Step 5](real-robot.md) tunes it properly.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}

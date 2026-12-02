@@ -13,11 +13,9 @@ Checks that every motor controller runs the gains of the selected closed loop sl
 
 ## Tests
 
-| Test                                | What it checks                                                                                                                                                                                                                           |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `proportionalGainOfTheSelectedSlot` | After `setClosedLoopSlot`, a 0.1 rotation position error gives that slot's kP x 0.1. Runs on every slot of every motor controller.                                                                                                       |
-| `velocityGainOfTheSelectedSlot`     | After `setClosedLoopSlot`, velocity control at 1 rotation per second gives that slot's kV. Runs on every slot of every motor controller, but skips SPARK slots other than 0, because REVLib's simulated SPARK only applies kV in slot 0. |
-| `gainsReachTheMatchingSparkSlot`    | On a SPARK MAX, each YAMS slot's gains reach the SPARK slot with the same number, in SPARK units: kP / (12 x 12), kS in volts, and kV per motor RPM. Runs on each of the four slots.                                                     |
+* **`proportionalGainOfTheSelectedSlot`**: After `setClosedLoopSlot`, a 0.1 rotation position error gives that slot's kP x 0.1. Runs on every slot of every motor controller.
+* **`velocityGainOfTheSelectedSlot`**: After `setClosedLoopSlot`, velocity control at 1 rotation per second gives that slot's kV. Runs on every slot of every motor controller, but skips SPARK slots other than 0, because REVLib's simulated SPARK only applies kV in slot 0.
+* **`gainsReachTheMatchingSparkSlot`**: On a SPARK MAX, each YAMS slot's gains reach the SPARK slot with the same number, in SPARK units: kP / (12 x 12), kS in volts, and kV per motor RPM. Runs on each of the four slots.
 
 ## Run it
 

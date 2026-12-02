@@ -4,9 +4,7 @@ How followers are simulated: A301s following an A301, and a mechanism simulating
 
 ## Test classes
 
-| Test class                                            | Tests | What it checks                                                                                                                                                                               |
-| ----------------------------------------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [FollowerSimulationTest](follower-simulation-test.md) | 10    | Checks that A301 followers and loosely coupled followers are simulated inside their leader's mechanism with the right combined motor, and that the battery counts each motor's current once. |
+* **[FollowerSimulationTest](follower-simulation-test.md)** (10 tests): Checks that A301 followers and loosely coupled followers are simulated inside their leader's mechanism with the right combined motor, and that the battery counts each motor's current once.
 
 ## Run the group
 

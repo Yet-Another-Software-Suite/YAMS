@@ -12,16 +12,12 @@ DerivativeTimeFilter(double initial, Time debouncerPeriod)
 DerivativeTimeFilter(Time debouncerPeriod)   // Initial value = 0
 ```
 
-| Parameter         | Description                                                                                               |
-| ----------------- | --------------------------------------------------------------------------------------------------------- |
-| `debouncerPeriod` | Minimum period over which a derivative is considered valid. Changes faster than this rate are suppressed. |
+* **`debouncerPeriod`**: Minimum period over which a derivative is considered valid. Changes faster than this rate are suppressed.
 
 ## Methods
 
-| Method                                | Returns  | Description                                                                                                                |
-| ------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------- |
-| [`derivative(double current, Time dt)`](https://javadocs.yassrobotics.com/yams/yams/core/math/DerivativeTimeFilter.html#derivative%28double,org.wpilib.units.measure.Time%29) | `double` | Computes the derivative (per microsecond) given explicit elapsed time `dt`. Call it periodically at that `dt`.             |
-| [`derivative(double current)`](https://javadocs.yassrobotics.com/yams/yams/core/math/DerivativeTimeFilter.html#derivative%28double%29)          | `double` | Computes the derivative (per microsecond) using the robot clock (`RobotController.getTime()`) elapsed since the last call. |
+* **[`derivative(double current, Time dt)`](https://javadocs.yassrobotics.com/yams/yams/core/math/DerivativeTimeFilter.html#derivative%28double,org.wpilib.units.measure.Time%29)** (returns `double`): Computes the derivative (per microsecond) given explicit elapsed time `dt`. Call it periodically at that `dt`.
+* **[`derivative(double current)`](https://javadocs.yassrobotics.com/yams/yams/core/math/DerivativeTimeFilter.html#derivative%28double%29)** (returns `double`): Computes the derivative (per microsecond) using the robot clock (`RobotController.getTime()`) elapsed since the last call.
 
 ## Example
 

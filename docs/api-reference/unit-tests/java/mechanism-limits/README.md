@@ -4,9 +4,7 @@ The min and max triggers of pivots, arms and elevators, and the starting positio
 
 ## Test classes
 
-| Test class                                    | Tests | What it checks                                                                                                                                          |
-| --------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [MechanismLimitTest](mechanism-limit-test.md) | 13    | Checks pivot, arm and elevator min and max triggers, that the starting position seeds the simulation, and that starting outside the hard limits throws. |
+* **[MechanismLimitTest](mechanism-limit-test.md)** (13 tests): Checks pivot, arm and elevator min and max triggers, that the starting position seeds the simulation, and that starting outside the hard limits throws.
 
 ## Run the group
 

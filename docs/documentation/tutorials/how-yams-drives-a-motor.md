@@ -55,13 +55,22 @@ in the above documentation, the shaft is incorrectly called a rotor...
 <figure><img src="../.gitbook/assets/smc-control-mode.png" alt="Two panels. In OPEN_LOOP your code sends volts or duty cycle straight to the motor and no PID, feedforward or profile runs. In CLOSED_LOOP, the default, your code sends a setpoint to the PID, feedforward and profile, which drive the motor using the encoder position and velocity."><figcaption><p>Open loop sends an output straight to the motor. Closed loop drives to a setpoint.</p></figcaption></figure>
 
 * **Open loop** sends a voltage or a duty cycle (a fraction of full output, from -1 to 1) straight to the motor. Nothing checks where the mechanism ends up. Commands such as [`arm.set(0.2)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`arm.setVoltage(Volts.of(2))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) are open loop.
-* **Closed loop** takes a **setpoint**, the position or speed you want, and keeps adjusting the voltage until the encoder says the mechanism is there. It adds three parts: a **feedforward** that predicts the voltage the move needs, a **PID** controller that corrects the error left over, and an optional **motion profile** that slides the setpoint there smoothly. [`arm.run(Degrees.of(45))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) is closed loop.
+* **Closed loop** takes a **setpoint** (the position or speed you want), and keeps adjusting the voltage until the encoder says the mechanism is there. [`arm.run(Degrees.of(45))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) is closed loop. It adds three parts:
+  * a **feedforward** that predicts the voltage the move needs
+  * a **PID** controller that corrects the error left over
+  * an optional **motion profile** that slides the setpoint there smoothly
 
 [`withControlMode`](../reference/editor/config/motor-basics.md#withcontrolmode) chooses between them. `ControlMode.CLOSED_LOOP` is the default, and it still lets you send voltages.
 
 ## Where the loop runs
 
-The closed loop runs either on the motor controller itself, every millisecond, or on the SystemCore, every 20 ms by default. Which one depends on the motor controller and the options you pick: a TalonFX or Thrifty Nova runs PID and trapezoidal profiles itself, while an LQR runs on the SystemCore on every motor controller, and an A301, which has no closed loop of its own, runs everything on the SystemCore. You do not call anything either way. It matters for a few options, and for tuning: gains found with the loop in one place do not carry over to the other. [Where the loop runs](../reference/editor/config/closed-loop-control.md#where-the-loop-runs) has the full table of options.
+The closed loop runs either on the motor controller itself, every millisecond, or on the SystemCore, every 20 ms by default. Which one depends on the motor controller and your options:
+
+* a TalonFX or Thrifty Nova runs PID and trapezoidal profiles itself
+* an LQR runs on the SystemCore, on every motor controller
+* an A301 has no closed loop of its own, so it runs everything on the SystemCore
+
+You don't call anything either way. It matters for a few options, and for tuning: gains found with the loop in one place don't carry over to the other. [Where the loop runs](../reference/editor/config/closed-loop-control.md#where-the-loop-runs) has the full table.
 
 ## Units of your gains
 

@@ -135,10 +135,8 @@ YAMS moves each pod's encoder with WPILib's `EncoderSim`, by how far its spot on
 
 ## If it did not work
 
-| What you see                                          | Likely cause                                                                                     |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| The pose doesn't move when the robot does             | The wrong DIO ports, or no distance per pulse, so `getDistance()` stays at 0.                    |
-| The pose moves the wrong way along one axis           | That pod counts the wrong way: see [Check each pod's direction](#check-each-pods-direction).     |
-| The pose is too far or too short                      | The distance per pulse: check the wheel diameter, and whether the datasheet gave counts or pulses. |
-| The pose moves in a circle while the robot spins      | A pod's location: see [Check the locations](#check-the-locations).                              |
-| `threePods` throws an `IllegalArgumentException`      | Both forward pods are the same distance from the center sideways, so they can't see the robot turn. |
+* **The pose doesn't move when the robot does**: The wrong DIO ports, or no distance per pulse, so `getDistance()` stays at 0.
+* **The pose moves the wrong way along one axis**: That pod counts the wrong way: see [Check each pod's direction](#check-each-pods-direction).
+* **The pose is too far or too short**: The distance per pulse: check the wheel diameter, and whether the datasheet gave counts or pulses.
+* **The pose moves in a circle while the robot spins**: A pod's location: see [Check the locations](#check-the-locations).
+* **`threePods` throws an `IllegalArgumentException`**: Both forward pods are the same distance from the center sideways, so they can't see the robot turn.

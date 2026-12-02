@@ -16,9 +16,7 @@ Wheels are always in front left, front right, back left, back right (FL, FR, BL,
 MecanumDrive(MecanumDriveConfig config)
 ```
 
-| Parameter | Type                 | Description                                                                                                                                                    |
-| --------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `config`  | `MecanumDriveConfig` | The four wheel motors and locations, gyro and drive settings. Use `yams.commands2.config.MecanumDriveConfig` with the v2 drive and `yams.commands3.config.MecanumDriveConfig` with the v3 drive. |
+* **`config`** (`MecanumDriveConfig`): The four wheel motors and locations, gyro and drive settings. Use `yams.commands2.config.MecanumDriveConfig` with the v2 drive and `yams.commands3.config.MecanumDriveConfig` with the v3 drive.
 
 The constructor throws `IllegalArgumentException` unless the config has four wheel motors and four wheel locations. On a real robot (not in simulation) it throws `IllegalStateException` if no gyro was set with `MecanumDriveConfig.withGyro(...)`.
 
@@ -30,27 +28,23 @@ The constructor throws `IllegalArgumentException` unless the config has four whe
 
 {% tabs %}
 {% tab title="Commands v2" %}
-| Method                                                                             | Returns     | Description                                                                                                                          |
-| ---------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `drive(Supplier<ChassisVelocities> robotRelativeChassisSpeeds)`                    | `Command`   | Closed loop: sets robot relative chassis velocities from a supplier, such as a [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html), every loop until interrupted.    |
-| `drive(DoubleSupplier x, DoubleSupplier y, DoubleSupplier rotation)`               | `Command`   | Open loop: calls `driveCartesian(x, y, rotation)` every loop until interrupted. Each axis is in [-1, 1].                              |
-| `driveFieldRelative(Supplier<ChassisVelocities> fieldRelativeChassisSpeeds)`       | `Command`   | Closed loop: sets field relative chassis velocities every loop until interrupted.                                                    |
-| `driveFieldRelative(DoubleSupplier x, DoubleSupplier y, DoubleSupplier rotation)`  | `Command`   | Open loop: calls `driveCartesian(x, y, rotation, getRotation())`, so `x` and `y` are along the field.                                 |
-| `driveToPose(Pose2d pose)`                                                         | `Command`   | Resets the PID controllers, then drives toward the field relative `pose` until interrupted. Stops the drive when interrupted.         |
-| `driveToPose(Pose2d pose, Distance translationTolerance, Angle rotationTolerance)` | `Command`   | Same, but ends once the robot is within both tolerances, then stops the drive.                                                       |
-| `getSubsystem()`                                                                   | `Subsystem` | The `Subsystem` set on the `MecanumDriveConfig`.                                                                                     |
+* **`drive(Supplier<ChassisVelocities> robotRelativeChassisSpeeds)`** (returns `Command`): Closed loop: sets robot relative chassis velocities from a supplier, such as a [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html), every loop until interrupted.
+* **`drive(DoubleSupplier x, DoubleSupplier y, DoubleSupplier rotation)`** (returns `Command`): Open loop: calls `driveCartesian(x, y, rotation)` every loop until interrupted. Each axis is in [-1, 1].
+* **`driveFieldRelative(Supplier<ChassisVelocities> fieldRelativeChassisSpeeds)`** (returns `Command`): Closed loop: sets field relative chassis velocities every loop until interrupted.
+* **`driveFieldRelative(DoubleSupplier x, DoubleSupplier y, DoubleSupplier rotation)`** (returns `Command`): Open loop: calls `driveCartesian(x, y, rotation, getRotation())`, so `x` and `y` are along the field.
+* **`driveToPose(Pose2d pose)`** (returns `Command`): Resets the PID controllers, then drives toward the field relative `pose` until interrupted. Stops the drive when interrupted.
+* **`driveToPose(Pose2d pose, Distance translationTolerance, Angle rotationTolerance)`** (returns `Command`): Same, but ends once the robot is within both tolerances, then stops the drive.
+* **`getSubsystem()`** (returns `Subsystem`): The `Subsystem` set on the `MecanumDriveConfig`.
 {% endtab %}
 
 {% tab title="Commands v3" %}
-| Method                                                                             | Returns     | Description                                                                                                                 |
-| ---------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `drive(Supplier<ChassisVelocities> robotRelativeChassisSpeeds)`                    | `Command`   | Closed loop: sets robot relative chassis velocities from a supplier every loop. Requires the drive's `Mechanism`.           |
-| `drive(DoubleSupplier x, DoubleSupplier y, DoubleSupplier rotation)`               | `Command`   | Open loop: calls `driveCartesian(x, y, rotation)` every loop. Each axis is in [-1, 1].                                      |
-| `driveFieldRelative(Supplier<ChassisVelocities> fieldRelativeChassisSpeeds)`       | `Command`   | Closed loop: sets field relative chassis velocities every loop.                                                             |
-| `driveFieldRelative(DoubleSupplier x, DoubleSupplier y, DoubleSupplier rotation)`  | `Command`   | Open loop: calls `driveCartesian(x, y, rotation, getRotation())`.                                                           |
-| `driveToPose(Pose2d pose)`                                                         | `Command`   | Resets the PID controllers, then drives toward the field relative `pose` until canceled. Stops the drive when canceled.     |
-| `driveToPose(Pose2d pose, Distance translationTolerance, Angle rotationTolerance)` | `Command`   | Same, but ends once the robot is within both tolerances, then stops the drive.                                              |
-| `getMechanism()`                                                                   | `Mechanism` | The `Mechanism` set on the `MecanumDriveConfig`.                                                                            |
+* **`drive(Supplier<ChassisVelocities> robotRelativeChassisSpeeds)`** (returns `Command`): Closed loop: sets robot relative chassis velocities from a supplier every loop. Requires the drive's `Mechanism`.
+* **`drive(DoubleSupplier x, DoubleSupplier y, DoubleSupplier rotation)`** (returns `Command`): Open loop: calls `driveCartesian(x, y, rotation)` every loop. Each axis is in [-1, 1].
+* **`driveFieldRelative(Supplier<ChassisVelocities> fieldRelativeChassisSpeeds)`** (returns `Command`): Closed loop: sets field relative chassis velocities every loop.
+* **`driveFieldRelative(DoubleSupplier x, DoubleSupplier y, DoubleSupplier rotation)`** (returns `Command`): Open loop: calls `driveCartesian(x, y, rotation, getRotation())`.
+* **`driveToPose(Pose2d pose)`** (returns `Command`): Resets the PID controllers, then drives toward the field relative `pose` until canceled. Stops the drive when canceled.
+* **`driveToPose(Pose2d pose, Distance translationTolerance, Angle rotationTolerance)`** (returns `Command`): Same, but ends once the robot is within both tolerances, then stops the drive.
+* **`getMechanism()`** (returns `Mechanism`): The `Mechanism` set on the `MecanumDriveConfig`.
 {% endtab %}
 {% endtabs %}
 
@@ -58,16 +52,14 @@ The constructor throws `IllegalArgumentException` unless the config has four whe
 
 ## Driving closed loop
 
-| Method                                                                                        | Returns                       | Description                                                                                                                                                                                                                      |
-| --------------------------------------------------------------------------------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `setRobotRelativeChassisSpeeds(ChassisVelocities speeds)`                                     | `void`                        | Sets robot relative velocities. Call from `periodic()` or a command.                                                                                                                                                             |
-| `setRobotRelativeChassisSpeeds(ChassisVelocities speeds, Force[] feedforwardForces)`          | `void`                        | Same, plus a drive wheel feedforward `Force` per wheel, FL/FR/BL/BR order. Pass an empty array for no feedforward; any other length but four throws `IllegalArgumentException`.                                                 |
-| `setFieldRelativeChassisSpeeds(ChassisVelocities speeds)`                                     | `void`                        | Sets field relative velocities, rotating them by `getRotation()`, the robot's rotation from odometry.                                                                                                                            |
-| `setWheelVelocities(MecanumDriveWheelVelocities velocities)`                                  | `void`                        | Drives each wheel at a velocity with its closed loop controller, bypassing the kinematics.                                                                                                                                       |
-| `setWheelVelocities(MecanumDriveWheelVelocities velocities, Force[] feedforwardForces)`       | `void`                        | Same, plus a feedforward `Force` per wheel.                                                                                                                                                                                      |
-| `getWheelVelocitiesFromRobotRelativeChassisSpeeds(ChassisVelocities speeds)`                  | `MecanumDriveWheelVelocities` | Converts robot relative velocities to wheel velocities, about the center of rotation if one is set, desaturated by `withMaximumWheelSpeed(...)` (and `withMaximumChassisSpeed(...)` if set) so the direction of travel is kept. |
-| `getRobotRelativeChassisSpeedsFromWheelVelocities(MecanumDriveWheelVelocities velocities)`    | `ChassisVelocities`           | Forward kinematics.                                                                                                                                                                                                              |
-| `stop()`                                                                                      | `void`                        | Commands zero chassis velocities, holding the wheels still with their closed loop controllers.                                                                                                                                  |
+* **`setRobotRelativeChassisSpeeds(ChassisVelocities speeds)`**: Sets robot relative velocities. Call from `periodic()` or a command.
+* **`setRobotRelativeChassisSpeeds(ChassisVelocities speeds, Force[] feedforwardForces)`**: Same, plus a drive wheel feedforward `Force` per wheel, FL/FR/BL/BR order. Pass an empty array for no feedforward; any other length but four throws `IllegalArgumentException`.
+* **`setFieldRelativeChassisSpeeds(ChassisVelocities speeds)`**: Sets field relative velocities, rotating them by `getRotation()`, the robot's rotation from odometry.
+* **`setWheelVelocities(MecanumDriveWheelVelocities velocities)`**: Drives each wheel at a velocity with its closed loop controller, bypassing the kinematics.
+* **`setWheelVelocities(MecanumDriveWheelVelocities velocities, Force[] feedforwardForces)`**: Same, plus a feedforward `Force` per wheel.
+* **`getWheelVelocitiesFromRobotRelativeChassisSpeeds(ChassisVelocities speeds)`** (returns `MecanumDriveWheelVelocities`): Converts robot relative velocities to wheel velocities, about the center of rotation if one is set, desaturated by `withMaximumWheelSpeed(...)` (and `withMaximumChassisSpeed(...)` if set) so the direction of travel is kept.
+* **`getRobotRelativeChassisSpeedsFromWheelVelocities(MecanumDriveWheelVelocities velocities)`** (returns `ChassisVelocities`): Forward kinematics.
+* **`stop()`**: Commands zero chassis velocities, holding the wheels still with their closed loop controllers.
 
 Every closed loop command starts a wheel's closed loop controller again if open loop driving stopped it.
 
@@ -96,26 +88,22 @@ A closed loop controller run on the SystemCore, such as a Nova's or an A301's, w
 
 ## Gyro
 
-| Method                  | Returns      | Description                                                                                                                                                                      |
-| ----------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `getGyroRotation3d()`   | `Rotation3d` | The robot's attitude from the gyro. Its yaw is the robot heading; its roll and pitch are the robot's tilt. In simulation, the simulated heading with no tilt.                    |
-| `getRotation()`         | `Rotation2d` | The robot's rotation from odometry, the heading of `getPose()`, which vision measurements correct. Field relative driving, driving to a pose and [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html) use it.      |
-| `zeroOdometryHeading()` | `void`       | Resets the odometry to the same position facing 0 (toward the red alliance). The gyro is not changed.                                                                            |
-| `zeroGyro()`            | `void`       | Same as `zeroOdometryHeading()`.                                                                                                                                                 |
+* **`getGyroRotation3d()`** (returns `Rotation3d`): The robot's attitude from the gyro. Its yaw is the robot heading; its roll and pitch are the robot's tilt. In simulation, the simulated heading with no tilt.
+* **`getRotation()`** (returns `Rotation2d`): The robot's rotation from odometry, the heading of `getPose()`, which vision measurements correct. Field relative driving, driving to a pose and [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html) use it.
+* **`zeroOdometryHeading()`**: Resets the odometry to the same position facing 0 (toward the red alliance). The gyro is not changed.
+* **`zeroGyro()`**: Same as `zeroOdometryHeading()`.
 
 ***
 
 ## Auto-align (drive to pose)
 
-| Method                                                                           | Returns             | Description                                                                                                                                                          |
-| -------------------------------------------------------------------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `driveToPoseSetpoint(Pose2d targetPose)`                                         | `ChassisVelocities` | One loop's robot relative velocities toward `targetPose` from the configured PID controllers. Throws `MecanumDriveConfigurationException` if either is not configured. |
-| `driveToPoseSetpoint(Pose2d targetPose, Pose2d currentPose, Rotation2d heading)` | `ChassisVelocities` | Same, from a given pose and heading (e.g. replayed from a log).                                                                                                      |
-| `isNear(Pose2d pose, Distance translationTolerance, Angle rotationTolerance)`    | `boolean`           | Whether the robot is within both tolerances of `pose`.                                                                                                               |
-| `getDistanceFromPose(Pose2d pose)`                                               | `Distance`          | Distance from `pose` to the robot.                                                                                                                                   |
-| `getAngleDifferenceFromPose(Pose2d pose)`                                        | `Angle`             | Heading difference between the robot and `pose`.                                                                                                                     |
-| `setTranslationPID(PIDController controller)` / `setRotationPID(PIDController controller)` | `void`    | Replace a drive to pose controller, resetting it only if its gains changed.                                                                                          |
-| `resetTranslationPID()` / `resetRotationPID()`                                   | `void`              | Reset a controller's internal state.                                                                                                                                 |
+* **`driveToPoseSetpoint(Pose2d targetPose)`** (returns `ChassisVelocities`): One loop's robot relative velocities toward `targetPose` from the configured PID controllers. Throws `MecanumDriveConfigurationException` if either is not configured.
+* **`driveToPoseSetpoint(Pose2d targetPose, Pose2d currentPose, Rotation2d heading)`** (returns `ChassisVelocities`): Same, from a given pose and heading (e.g. replayed from a log).
+* **`isNear(Pose2d pose, Distance translationTolerance, Angle rotationTolerance)`** (returns `boolean`): Whether the robot is within both tolerances of `pose`.
+* **`getDistanceFromPose(Pose2d pose)`** (returns `Distance`): Distance from `pose` to the robot.
+* **`getAngleDifferenceFromPose(Pose2d pose)`** (returns `Angle`): Heading difference between the robot and `pose`.
+* **`setTranslationPID(PIDController controller)` / `setRotationPID(PIDController controller)`**: Replace a drive to pose controller, resetting it only if its gains changed.
+* **`resetTranslationPID()` / `resetRotationPID()`**: Reset a controller's internal state.
 
 ***
 
@@ -141,7 +129,11 @@ A closed loop controller run on the SystemCore, such as a Nova's or an A301's, w
 
 Call `updateTelemetry()` every loop, from `periodic()`, and `simIterate()` from `simulationPeriodic()`. `updateTelemetry()` also updates the pose estimator.
 
-`simIterate()`, `updateTelemetry()`, `addVisionMeasurement(...)`, `setVisionMeasurementStdDevs(...)` and `resetOdometry(...)`, which change the pose estimator and the simulation, hold the drive's lock. So `simIterate()` can run from its own thread, such as a `Notifier` stepping the simulation every millisecond, while the robot loop updates telemetry and a vision thread adds measurements. Getters read the latest value without the lock. The gyro supplier and the odometry pods' encoders are read while the lock is held, so they must never wait on another thread: see [Gyro](mecanum-drive-config.md#gyro).
+`simIterate()`, `updateTelemetry()`, `addVisionMeasurement(...)`, `setVisionMeasurementStdDevs(...)` and `resetOdometry(...)` change the pose estimator and the simulation, so they hold the drive's lock.
+
+* So `simIterate()` can run from its own thread, such as a `Notifier` stepping the simulation every millisecond, while the robot loop updates telemetry and a vision thread adds measurements.
+* Getters read the latest value without the lock.
+* The gyro supplier and the odometry pods' encoders are read while the lock is held, so they must never wait on another thread. See [Gyro](mecanum-drive-config.md#gyro).
 
 ```java
 // Every motor's config: new SmartMotorControllerConfig(...).withSimulationPeriod(Milliseconds.of(1))
@@ -151,7 +143,14 @@ simulation.startPeriodic(0.001);
 
 The drive publishes under `Mechanisms/<name>` with `.type` `MecanumDrive`: `pose`, `rotation`, `gyro`, `chassis/desired`, `chassis/current`, `chassis/field`, `wheels/desired`, `wheels/current`, `wheels/positions` and `maxWheelVelocity`, chosen by `MecanumDriveTelemetryConfig` or the telemetry verbosity. Each wheel motor publishes its own telemetry under `Mechanisms/<name>/motors/<motor>`, by the motor's telemetry name. The `Field2d` at `Mechanisms/<name>/field` shows the robot; `getField2d()` returns it.
 
-With both drive to pose controllers configured, a `Live Tuning` command is published under `Tuning/<name>`. It tunes the drive to pose gains and drives to a target pose (`autoalign/...`), and tunes every wheel's drive gains, drives every wheel at a velocity (`wheels/drive/velocity`) or voltage (`wheels/drive/voltage/...`), and can spin the robot in place (`wheels/drive/inplace`). Auto-align turns wheel drive tuning off.
+With both drive to pose controllers set, a `Live Tuning` command is published under `Tuning/<name>`. It can:
+
+* tune the drive to pose gains, and drive to a target pose (`autoalign/...`)
+* tune every wheel's drive gains
+* drive every wheel at a velocity (`wheels/drive/velocity`) or voltage (`wheels/drive/voltage/...`)
+* spin the robot in place (`wheels/drive/inplace`)
+
+Auto-align turns wheel drive tuning off.
 
 | Method                                 | Returns                 | Description                                                 |
 | -------------------------------------- | ----------------------- | ----------------------------------------------------------- |

@@ -4,9 +4,7 @@ Every motor controller following a trapezoidal profile from each closed loop slo
 
 ## Test classes
 
-| Test class                                            | Tests | What it checks                                                                                                      |
-| ----------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------- |
-| [FeedforwardProfileTest](feedforward-profile-test.md) | 3     | Every motor controller follows a trapezoidal profile from each slot for a rotary mechanism, an arm and an elevator. |
+* **[FeedforwardProfileTest](feedforward-profile-test.md)** (3 tests): Every motor controller follows a trapezoidal profile from each slot for a rotary mechanism, an arm and an elevator.
 
 ## Run the group
 

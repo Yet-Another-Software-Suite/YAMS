@@ -17,11 +17,15 @@ SmartMotorControllerTelemetryConfig()
 
 [`withTelemetryVerbosity(TelemetryVerbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29) enables a cumulative set of fields. Each higher level includes everything from the levels below it.
 
-| Level  | Fields enabled                                                                                                                                                                                                                                        |
-| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `LOW`  | Setpoint position/velocity, measurement position/velocity/acceleration, mechanism position/velocity/acceleration, rotor position/velocity, external encoder position/velocity, active closed loop slot                                                |
-| `MID`  | Everything in LOW, plus: output voltage, stator current, supply current                                                                                                                                                                               |
-| `HIGH` | Everything in MID, plus: all boolean status flags, tunable setpoints, PID gains (kP/kI/kD), or the LQR's values with an LQR, feedforward gains (kS/kV/kG/kA), setpoint feedforward force, current limits, ramp rates, limit values, motor temperature |
+* **`LOW`**: Setpoint position/velocity, measurement position/velocity/acceleration, mechanism position/velocity/acceleration, rotor position/velocity, external encoder position/velocity, active closed loop slot.
+* **`MID`**: Everything in LOW, plus: output voltage, stator current, supply current.
+* **`HIGH`**: everything in MID, plus:
+  * all boolean status flags
+  * tunable setpoints
+  * PID gains (kP/kI/kD), or the LQR's values with an LQR
+  * feedforward gains (kS/kV/kG/kA), and the setpoint feedforward force
+  * current limits, ramp rates and limit values
+  * motor temperature
 
 ### LQR fields
 
@@ -68,21 +72,19 @@ Each method enables a single boolean status flag. The flag is automatically supp
 
 Each method enables a single numeric (double) field.
 
-| Method                      | What it logs                                                                                                                                                            |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`withSetpointPosition()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withSetpointPosition%28%29)    | Current position setpoint in mechanism units (read-only; non-tunable).                                                                                                  |
-| [`withSetpointVelocity()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withSetpointVelocity%28%29)    | Current velocity setpoint in mechanism units.                                                                                                                           |
-| [`withSetpointForce()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withSetpointForce%28%29)       | Feedforward force last supplied to [`setVelocity(velocity, Force)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html#setVelocity%28org.wpilib.units.measure.AngularVelocity,org.wpilib.units.measure.Force%29), in newtons (read-only; non-tunable; `0` when unset).                                                 |
-| [`withClosedLoopPeriod()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withClosedLoopPeriod%28%29)    | How often the closed loop runs, `closedloop/period`, in seconds: 1 ms on the motor controller, or the closed loop control period on the SystemCore. Included at `HIGH`. |
-| [`withOutputVoltage()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withOutputVoltage%28%29)       | Motor output voltage (V).                                                                                                                                               |
-| [`withStatorCurrent()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withStatorCurrent%28%29)       | Stator (output) current (A).                                                                                                                                            |
-| [`withTemperature()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withTemperature%28%29)         | Motor winding temperature (°C).                                                                                                                                         |
-| [`withMeasurementPosition()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withMeasurementPosition%28%29) | Linear position from mechanism circumference conversion (m). Only available when `withMechanismCircumference` is set.                                                   |
-| [`withMeasurementVelocity()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withMeasurementVelocity%28%29) | Linear velocity in m/s. Only available when `withMechanismCircumference` is set.                                                                                        |
-| [`withMechanismPosition()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withMechanismPosition%28%29)   | Mechanism angular position (degrees).                                                                                                                                   |
-| [`withMechanismVelocity()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withMechanismVelocity%28%29)   | Mechanism angular velocity (degrees/s).                                                                                                                                 |
-| [`withRotorPosition()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withRotorPosition%28%29)       | Raw rotor position (rotations).                                                                                                                                         |
-| [`withRotorVelocity()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withRotorVelocity%28%29)       | Raw rotor velocity (rotations/s).                                                                                                                                       |
+* **[`withSetpointPosition()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withSetpointPosition%28%29)**: Current position setpoint in mechanism units (read-only; non-tunable).
+* **[`withSetpointVelocity()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withSetpointVelocity%28%29)**: Current velocity setpoint in mechanism units.
+* **[`withSetpointForce()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withSetpointForce%28%29)**: Feedforward force last supplied to [`setVelocity(velocity, Force)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html#setVelocity%28org.wpilib.units.measure.AngularVelocity,org.wpilib.units.measure.Force%29), in newtons (read-only; non-tunable; `0` when unset).
+* **[`withClosedLoopPeriod()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withClosedLoopPeriod%28%29)**: How often the closed loop runs, `closedloop/period`, in seconds: 1 ms on the motor controller, or the closed loop control period on the SystemCore. Included at `HIGH`.
+* **[`withOutputVoltage()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withOutputVoltage%28%29)**: Motor output voltage (V).
+* **[`withStatorCurrent()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withStatorCurrent%28%29)**: Stator (output) current (A).
+* **[`withTemperature()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withTemperature%28%29)**: Motor winding temperature (°C).
+* **[`withMeasurementPosition()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withMeasurementPosition%28%29)**: Linear position from mechanism circumference conversion (m). Only available when `withMechanismCircumference` is set.
+* **[`withMeasurementVelocity()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withMeasurementVelocity%28%29)**: Linear velocity in m/s. Only available when `withMechanismCircumference` is set.
+* **[`withMechanismPosition()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withMechanismPosition%28%29)**: Mechanism angular position (degrees).
+* **[`withMechanismVelocity()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withMechanismVelocity%28%29)**: Mechanism angular velocity (degrees/s).
+* **[`withRotorPosition()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withRotorPosition%28%29)**: Raw rotor position (rotations).
+* **[`withRotorVelocity()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withRotorVelocity%28%29)**: Raw rotor velocity (rotations/s).
 
 ## Builder methods: Custom / escape hatch
 

@@ -4,7 +4,9 @@ icon: chart-line
 
 # LQR controllers
 
-**A linear quadratic regulator (LQR)** is a closed loop controller that works out its own gains from a model of your mechanism. Instead of tuning kP and kD by trial and error, you say how much error you will accept and how much voltage you are willing to use, and LQR computes the gains that best balance the two. This page explains how it works. To set one up, see [How do I use LQR instead of PID?](../how-to-tuning/how-do-i-use-lqr/); every option is in [LQRConfig](../reference/editor/lqr-config.md).
+**A linear quadratic regulator (LQR)** is a closed loop controller that works out its own gains from a model of your mechanism. Instead of tuning kP and kD by trial and error, you say how much error you'll accept and how much voltage you're willing to use. LQR computes the gains that best balance the two.
+
+This page explains how it works. To set one up, see [How do I use LQR instead of PID?](../how-to-tuning/how-do-i-use-lqr/). Every option is in [LQRConfig](../reference/editor/lqr-config.md).
 
 {% hint style="info" %}
 **The difference from PID:** with PID you choose the gains. With LQR you choose your priorities, and the gains follow from them and from the model.
@@ -33,13 +35,25 @@ LQR then finds the gains that minimize the total cost. Tightening the position t
 
 ### The Kalman filter: an estimate better than the encoder
 
-An encoder only measures position, and every reading is a little off. Differencing two readings to get the speed amplifies that noise. The Kalman filter instead predicts each loop where the model says the mechanism should be, then corrects the prediction toward the reading, by how much you trust each: the model trust and the encoder trust, as standard deviations. The result is a smooth estimate of the position and the speed, and the speed is never measured at all. Only the ratio of the two trusts matters; [Find the encoder and model trust](../how-to-tuning/how-do-i-use-lqr/#find-the-encoder-and-model-trust) shows how to set them.
+An encoder only measures position, and every reading is a little off. Subtracting two readings to get the speed makes that noise worse.
+
+The Kalman filter does this instead, every loop:
+
+1. It predicts where the model says the mechanism should be.
+2. It corrects that prediction toward the reading, based on how much you trust each one (the model trust and the encoder trust, as standard deviations).
+
+The result is a smooth estimate of both position and speed, without ever measuring the speed. Only the ratio of the two trusts matters. [Find the encoder and model trust](../how-to-tuning/how-do-i-use-lqr/#find-the-encoder-and-model-trust) shows how to set them.
 
 <figure><img src="../.gitbook/assets/lqr-kalman.gif" alt="Animation of an LQR arm moving from 0 to 90 degrees with a noisy encoder. On the left, a gray arm jitters with the encoder readings, with the noise exaggerated five times, while a blue arm, the filter&#x27;s estimate, moves smoothly. Top right, gray dots of noisy readings scatter around a smooth blue estimate of the angle. Bottom right, the speed worked out from the change in reading every 20 milliseconds is a jagged gray line jumping by up to 2 radians per second, while the filter&#x27;s estimate is a smooth blue line on top of the true speed."><figcaption><p>The encoder's readings, and what the Kalman filter makes of them. In this simulation the model is exact, so the estimate is within 0.03° of the truth; on a robot, model errors make it less clean.</p></figcaption></figure>
 
 ### What the model leaves out: gravity
 
-YAMS's LQR model has no gravity in it. On an arm or elevator, LQR alone settles short of the setpoint: its kP has to hold the weight up, and that takes an error. Worse, its Kalman filter, trusting a model that knows nothing of gravity, believes the arm is closer to the setpoint than it is, so the regulator sees an even smaller error and pushes even less. Add a feedforward with a kG, which supplies the voltage gravity needs, and the LQR only has to handle the rest.
+YAMS's LQR model has no gravity in it. So on an arm or elevator, LQR alone settles short of the setpoint:
+
+* Its kP has to hold the weight up, and that takes an error.
+* Worse, its Kalman filter trusts a model that knows nothing of gravity. So it believes the arm is closer to the setpoint than it is, and the regulator pushes even less.
+
+Add a feedforward with a kG, which supplies the voltage gravity needs. Then the LQR only has to handle the rest.
 
 <figure><img src="../.gitbook/assets/lqr-gravity.gif" alt="Animation of two LQR arms under gravity, both commanded from 0 to 45 degrees. The orange arm, LQR alone, rises to about 39 degrees and then slowly sags to about 36, ending 9.3 degrees short, while a faint orange arm and a dotted line show where its Kalman filter thinks it is: 44 degrees, almost at the setpoint. The green arm, LQR plus a kG feedforward, reaches 45 degrees and holds there. Both use the full 12 volts to start the move, then the green one holds with the 0.4 volts gravity needs."><figcaption><p>LQR alone ends 9.3° short, and its filter thinks it is almost there. A kG of 0.4 V fixes it. Made with YAMS's LQRConfig on the same simulated arm, with a 6 kg load 0.4 m out.</p></figcaption></figure>
 

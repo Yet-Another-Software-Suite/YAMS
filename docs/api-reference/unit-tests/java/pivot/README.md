@@ -4,9 +4,7 @@ A pivot and its motor controller on every motor controller, with and without mot
 
 ## Test classes
 
-| Test class                 | Tests | What it checks                                                                                                                                   |
-| -------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [PivotTest](pivot-test.md) | 4     | Checks that a pivot and its motor controller move under duty cycle and position commands on all six motor controllers with three profile setups. |
+* **[PivotTest](pivot-test.md)** (4 tests): Checks that a pivot and its motor controller move under duty cycle and position commands on all six motor controllers with three profile setups.
 
 ## Run the group
 

@@ -47,7 +47,10 @@ YAMS keeps a pointer to the config and to the `SparkMax`, so in C++ both are mem
 {% step %}
 ### Start the config
 
-Everything the motor controller should do goes into one [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). Start it, and put it in closed loop mode so that it can hold a speed. A flywheel holds a speed and has no position to protect, so this config has no motion profile, no starting position and no soft limits. It coasts at zero power, so that the wheel is not braked to a stop every time a command ends.
+Everything the motor controller should do goes into one [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). Start it, and put it in closed loop mode so it can hold a speed.
+
+* A flywheel holds a speed and has no position to protect. So this config has no motion profile, no starting position and no soft limits.
+* It coasts at zero power, so the wheel isn't braked to a stop every time a command ends.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -95,7 +98,10 @@ Want the details? [Motor basics](../../reference/editor/config/motor-basics.md)
 {% step %}
 ### PID and feedforward
 
-An arm or an elevator uses **position control**: you ask for an angle or a height, and the motor stops once it gets there. A flywheel uses **velocity control**: you ask for a speed, and the motor has to keep pushing the whole time to hold it. Most of that push is predictable, because a motor's speed is close to proportional to its voltage. So the feedforward gain `kV` (volts for each rotation per second) does most of the work, and the PID gain `kP` only fixes the small error left over, such as the drop when a game piece goes through. There is no motion profile: the wheel can spin up as fast as the motor allows.
+* An arm or an elevator uses **position control**: you ask for an angle or a height, and the motor stops once it gets there.
+* A flywheel uses **velocity control**: you ask for a speed, and the motor keeps pushing the whole time to hold it.
+
+Most of that push is predictable, because a motor's speed is close to proportional to its voltage. So the feedforward gain `kV` (volts for each rotation per second) does most of the work. The PID gain `kP` only fixes the small error left over, such as the drop when a game piece goes through. There's no motion profile: the wheel can spin up as fast as the motor allows.
 
 The `Sim` options are used only in simulation, so the simulation can be tuned without touching the real robot's gains.
 
@@ -143,9 +149,13 @@ The `Sim` options are used only in simulation, so the simulation can be tuned wi
 {% endtab %}
 {% endtabs %}
 
-These gains are **placeholders**, worked out from the motor rather than tuned. A NEO turns at most about 5676 RPM on 12 volts. Through the 1.5:1 gearing below, that is about 3784 RPM, or 63 rotations per second, at the wheel. 12 volts divided by 63 rotations per second is about `0.19` volts for each rotation per second, which is the `kV` here. `kP` of `0.2` adds 0.2 volts for each rotation per second (60 RPM) the wheel is too slow.
+These gains are **placeholders**, worked out from the motor rather than tuned:
 
-**What to expect with them:** in simulation the wheel reaches a 3000 RPM setpoint in well under a second and holds it within a few tens of RPM, inside the 50 RPM band you use in step 3. A real wheel has friction, so it settles a little below the setpoint until you tune it in [Step 5: Tune it](tune.md).
+* A NEO turns at most about 5676 RPM on 12 volts. Through the 1.5:1 gearing below, that's about 3784 RPM, or 63 rotations per second, at the wheel.
+* 12 volts divided by 63 rotations per second is about `0.19` volts for each rotation per second. That's the `kV` here.
+* `kP` of `0.2` adds 0.2 volts for each rotation per second (60 RPM) the wheel is too slow.
+
+**What to expect with them:** in simulation, the wheel reaches a 3000 RPM setpoint in well under a second, and holds it within a few tens of RPM, inside the 50 RPM band you use in step 3. A real wheel has friction, so it settles a little below the setpoint until you tune it in [Step 5: Tune it](tune.md).
 
 **For your robot:** Work out your own starting `kV` the same way: 12 divided by your wheel's top speed in rotations per second. Then tune both gains in step 5.
 
@@ -159,7 +169,10 @@ The gearing tells YAMS how many turns of the motor make one turn of the flywheel
 
 **Top speed = motor free speed / reduction.** A NEO's free speed is about 5676 RPM, so 1.5:1 gives about 3784 RPM at the wheel. Keep your setpoints below that, with some room spare: this tutorial uses 2000 and 3000 RPM. A 12:1 gearbox would cap the same wheel at about 470 RPM.
 
-The moment of inertia says how hard the wheel is to spin up, and only the simulation uses it. For a solid wheel it is 0.5 x mass x radius squared, in kilograms and meters. With it, the simulated wheel spins up in well under a second, like a real one. Leave it out and YAMS uses 0.02 kg m², more than twenty times this wheel, so the simulated wheel takes several seconds to reach speed.
+The moment of inertia says how hard the wheel is to spin up. Only the simulation uses it.
+
+* For a solid wheel, it's 0.5 x mass x radius squared, in kilograms and meters. With it, the simulated wheel spins up in well under a second, like a real one.
+* Leave it out, and YAMS uses 0.02 kg m², more than twenty times this wheel. Then the simulated wheel takes several seconds to reach speed.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}

@@ -28,18 +28,31 @@ How much changes depends on the mechanism: how heavy the game piece is next to t
 
 ## How much it changes, by mechanism
 
-| Mechanism          | `kG` with the game piece                                                                                                                    | Example                                                                                |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Elevator           | `kG` empty × (carriage weight + game piece weight) / carriage weight                                                                        | A 1 kg game piece on a 4 kg carriage: 25% more                                         |
-| Arm                | `kG` empty × (arm weight × arm's center of mass distance + game piece weight × its distance) / (arm weight × arm's center of mass distance) | A 1 kg game piece 0.6 m out, on a 3 kg arm with its center of mass 0.3 m out: 67% more |
-| Arm on an elevator | The elevator's `kG` goes up with the arm and game piece, whatever the arm's angle                                                           |                                                                                        |
-| Shooter flywheel   | No `kG`, and `kV` does not change: the game piece passes through. See [How do I shoot with a shooter?](how-to-shoot-with-a-shooter.md)      |                                                                                        |
+* **Elevator**
+  * `kG` with the game piece: `kG` empty × (carriage weight + game piece weight) / carriage weight.
+  * Example: A 1 kg game piece on a 4 kg carriage: 25% more.
+* **Arm**
+  * `kG` with the game piece: `kG` empty × (arm weight × arm's center of mass distance + game piece weight × its distance) / (arm weight × arm's center of mass distance)
+  * Example: A 1 kg game piece 0.6 m out, on a 3 kg arm with its center of mass 0.3 m out: 67% more.
+* **Arm on an elevator**
+  * `kG` with the game piece: The elevator's `kG` goes up with the arm and game piece, whatever the arm's angle.
+* **Shooter flywheel**
+  * `kG` with the game piece: No `kG`, and `kV` does not change: the game piece passes through. See [How do I shoot with a shooter?](how-to-shoot-with-a-shooter.md)
 
-These give a starting point, and tell you whether a game piece changes the gains enough to matter: a change of a few percent may not be worth a second set of gains. A spring or counterweight takes a fixed amount off an elevator's `kG`. A cascading or continuous elevator's `kG` steps up as each stage is picked up, and a telescoping arm's or an arm with a wrist changes as it moves: see [A mechanism whose gains change as it moves](how-do-i-control-a-mechanism-that-carries-a-game-piece.md#a-mechanism-whose-gains-change-as-it-moves). A game piece held off to one side of an arm moves the angle where gravity pulls hardest, which `ArmFeedforward` does not model, so the arm holds well at some angles and sags at others.
+These give a starting point, and tell you whether a game piece changes the gains enough to matter. A change of a few percent may not be worth a second set of gains.
+
+* A spring or counterweight takes a fixed amount off an elevator's `kG`.
+* A cascading or continuous elevator's `kG` steps up as each stage is picked up. A telescoping arm's, or an arm with a wrist's, changes as it moves. See [A mechanism whose gains change as it moves](how-do-i-control-a-mechanism-that-carries-a-game-piece.md#a-mechanism-whose-gains-change-as-it-moves).
+* A game piece held off to one side of an arm moves the angle where gravity pulls hardest. `ArmFeedforward` doesn't model that, so the arm holds well at some angles and sags at others.
 
 ## Measure the gains with the game piece
 
-Measure the loaded gains on the robot, by driving the motor at a voltage with live tuning: on the [YAMS Live Tuner](../how-to-tuning/live-tuning/live-tuner.md)'s **Voltage** tab, or by setting the motor's `voltage/enabled` to `true` and typing into `voltage/setpoint` under `NT:/Tuning/<Mechanism>/<Motor>/`. [Drive a motor at a voltage](../how-to-tuning/live-tuning/#drive-a-motor-at-a-voltage) shows how.
+Measure the loaded gains on the robot, by driving the motor at a voltage with live tuning. Either:
+
+* use the **Voltage** tab of the [YAMS Live Tuner](../how-to-tuning/live-tuning/live-tuner.md), or
+* set the motor's `voltage/enabled` to `true`, and type into `voltage/setpoint` under `NT:/Tuning/<Mechanism>/<Motor>/`.
+
+[Drive a motor at a voltage](../how-to-tuning/live-tuning/#drive-a-motor-at-a-voltage) shows how.
 
 {% stepper %}
 {% step %}

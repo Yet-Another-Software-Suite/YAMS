@@ -34,14 +34,24 @@ The ADRC always runs on the SystemCore, on every motor controller, every closed 
 
 ## The settings
 
-| Setting            | What it does                                     | Where it comes from                                                          |
-| ------------------ | ------------------------------------------------ | ---------------------------------------------------------------------------- |
-| System order       | What kind of mechanism it is                     | You, with `withSystemOrder(...)`                                             |
-| Settling time      | How quickly it reaches a setpoint                | You, with `withSettlingTime(...)`. The main thing to tune                    |
-| `b0`               | How strongly a volt moves the mechanism          | Worked out from the motor, gearing and moment of inertia, or `withB0(...)`   |
-| Bandwidth          | How hard the feedback pushes                     | Worked out from the settling time: 2 × (order + 1) ÷ settling time, in rad/s |
-| Observer bandwidth | How quickly the observer follows the disturbance | 4 × the bandwidth                                                            |
-| Bandwidth scale    | Scales both bandwidths together                  | 1 by default. The settling time does the same job                            |
+* **System order**
+  * What it does: What kind of mechanism it is.
+  * Where it comes from: You, with `withSystemOrder(...)`
+* **Settling time**
+  * What it does: How quickly it reaches a setpoint.
+  * Where it comes from: You, with `withSettlingTime(...)`. The main thing to tune.
+* **`b0`**
+  * What it does: How strongly a volt moves the mechanism.
+  * Where it comes from: Worked out from the motor, gearing and moment of inertia, or `withB0(...)`
+* **Bandwidth**
+  * What it does: How hard the feedback pushes.
+  * Where it comes from: Worked out from the settling time: 2 × (order + 1) ÷ settling time, in rad/s.
+* **Observer bandwidth**
+  * What it does: How quickly the observer follows the disturbance.
+  * Where it comes from: 4 × the bandwidth.
+* **Bandwidth scale**
+  * What it does: Scales both bandwidths together.
+  * Where it comes from: 1 by default. The settling time does the same job.
 
 A shorter settling time makes both the feedback and the observer faster. Too short, and the mechanism overshoots, or the voltage chatters as the observer amplifies sensor noise.
 
@@ -81,7 +91,9 @@ The observer absorbs a `b0` that is off by up to a factor of two: whatever the m
 
 ## Following a motion profile
 
-With a [motion profile](../exponential-profiles/README.md) on the motor config, YAMS gives the ADRC the profile's state now and its state one loop ahead, and a second order position loop's observer models the motor's back-EMF. Together they let a mechanism follow the profile closely and stop on its goal: a 12:1 pivot stayed within 1.5° of its profile and overshot by at most 1.1°, where fed only the profile's position it trailed by up to 32°. [ADRC and motion profiles](adrc-motion-profiles.md) explains why both are needed.
+With a [motion profile](../exponential-profiles/README.md) on the motor config, YAMS gives the ADRC the profile's state now, and its state one loop ahead. A second order position loop's observer also models the motor's back-EMF.
+
+Together, they let a mechanism follow the profile closely and stop on its goal. A 12:1 pivot stayed within 1.5° of its profile and overshot by at most 1.1°. Fed only the profile's position, it trailed by up to 32°. [ADRC and motion profiles](adrc-motion-profiles.md) explains why both are needed.
 
 ## Smoothing the setpoint without a profile
 
@@ -115,4 +127,10 @@ At `HIGH` verbosity, the ADRC publishes under the motor's `closedloop/adrc/` ent
 
 ## Using it without a mechanism
 
-[`ADRCController`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller) also runs on its own, like a WPILib `PIDController`: call [`calculate(measurement, setpoint)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step) each loop and apply its voltage. It does not limit its output, so clamp it, and wrap it in a WPILib `SlewRateLimiter` if it needs a ramp. Then tell it what it really applied with [`calculate(measurement, setpoint, appliedVoltage)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step), so it does not mistake the clamp for a disturbance. [ADRCConfig](../../reference/editor/adrc-config.md) lists every setting and method, including the input delay and the cascaded observer.
+[`ADRCController`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller) also runs on its own, like a WPILib `PIDController`:
+
+1. Call [`calculate(measurement, setpoint)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step) each loop, and apply its voltage.
+2. It doesn't limit its output, so clamp it. Wrap it in a WPILib `SlewRateLimiter` if it needs a ramp.
+3. Then tell it what it really applied with [`calculate(measurement, setpoint, appliedVoltage)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step), so it doesn't mistake the clamp for a disturbance.
+
+[ADRCConfig](../../reference/editor/adrc-config.md) lists every setting and method, including the input delay and the cascaded observer.

@@ -228,7 +228,10 @@ drive.setDefaultCommand(drive.setFieldRelativeChassisSpeeds(
 ```
 
 {% hint style="warning" %}
-[`SwerveDrive.lockPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) turns every module to its corner (the X pattern) with zero drive speed, but it is marked as not compatible with AdvantageKit. The YAMS AdvantageKit example builds the same X pattern itself in `lock()`, turning each module with [`SwerveModule.setAzimuthAngle(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control) so the [velocity deadband](../../understanding/swerve-drive/swerve-module.md#velocity-deadband) doesn't hold the wheels where they are, and the desired states are recorded with `Logger.recordOutput()` like every other drive command.
+[`SwerveDrive.lockPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) turns every module to its corner (the X pattern) with zero drive speed, but it's marked as not compatible with AdvantageKit. So the YAMS AdvantageKit example builds the same X pattern itself in `lock()`:
+
+* It turns each module with [`SwerveModule.setAzimuthAngle(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control), so the [velocity deadband](../../understanding/swerve-drive/swerve-module.md#velocity-deadband) doesn't hold the wheels where they are.
+* It records the desired states with `Logger.recordOutput()`, like every other drive command.
 {% endhint %}
 
 **Check:** run the code in simulation and drive with the left stick. In AdvantageScope, `AdvantageKit/Swerve/EstimatedPose` on a 2D field moves with the robot, and `AdvantageKit/RealOutputs/Swerve/DesiredStates` changes as you drive.

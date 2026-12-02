@@ -30,7 +30,9 @@ This only works if the whole team follows the rule: **the mechanism must be at t
 
 ## A "zero here" button
 
-When the encoder is wrong, a human can push the mechanism to its hard stop and press a button that says "you are here". [`SmartMotorController.setEncoderPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder) sets the encoder to the position you give it. `motor` is the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) your mechanism was built with; these methods go in the same class.
+When the encoder is wrong, a person can push the mechanism to its hard stop and press a button that says "you are here". [`SmartMotorController.setEncoderPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder) sets the encoder to the position you give it.
+
+`motor` is the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) your mechanism was built with. These methods go in the same class.
 
 {% tabs %}
 {% tab title="Commands v2" %}
@@ -69,7 +71,12 @@ Disable the robot, push the carriage down onto the stop by hand, and press the b
 
 The robot can find the hard stop itself: drive the mechanism slowly toward it, and when it stops moving and the current rises, it has arrived. This is current, or stall, homing.
 
-Use the `home()` command from [Home on demand: drive onto the switch](how-do-i-home-a-mechanism-with-limit-switches.md#home-on-demand-drive-onto-the-switch), with two changes: it stops on `isStalled()` below instead of `isLowerSwitchPressed()`, and it sets the encoder to your hard stop, `Meters.of(0)` here, with `elevator.setMeasurementPositionSetpoint(Meters.of(0))` to hold it. The stall check is the only new part, and is the same for Commands v2 and v3:
+Use the `home()` command from [Home on demand: drive onto the switch](how-do-i-home-a-mechanism-with-limit-switches.md#home-on-demand-drive-onto-the-switch), with two changes:
+
+* it stops on `isStalled()` below, instead of `isLowerSwitchPressed()`
+* it sets the encoder to your hard stop, `Meters.of(0)` here, with `elevator.setMeasurementPositionSetpoint(Meters.of(0))` to hold it
+
+The stall check is the only new part, and it's the same for Commands v2 and v3:
 
 {% code title="ElevatorSubsystem.java (fragment)" %}
 ```java
@@ -106,7 +113,7 @@ Put the soft limit at the hard stop. A soft limit inside it stops the mechanism 
 
 ## If it did not work
 
-* **The position is off by the same amount every time.** The mechanism was not at the starting position when the code started, or the zero position in your code is not where the hard stop really is.
+* **The position is off by the same amount every time.** Either the mechanism wasn't at the starting position when the code started, or the zero position in your code isn't where the hard stop really is.
 * **Stall homing ends too early.** The threshold is too low, or the start up spike is longer than the debounce. Raise the threshold or the debounce time.
 * **Stall homing never ends.** The threshold is at or above the current limit, or the soft limit is inside the hard stop. Move the soft limit to the hard stop.
 * **Something else.** See [Troubleshooting](../tutorials/troubleshooting.md).

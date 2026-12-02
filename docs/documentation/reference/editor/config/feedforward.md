@@ -20,12 +20,18 @@ Takes one of WPILib's three feedforward classes.
 .withFeedforward(new ElevatorFeedforward(0.1, 0.4, 3.5, 0.1))   // kS, kG, kV, kA
 ```
 
-| Gain | What it is for                                        | How to find it                                                                                                                                                                         |
-| ---- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `kS` | The voltage that just overcomes friction.             | Raise the voltage in steps of about 0.05 V until the mechanism starts to move. [Drive a motor at a voltage](../../../how-to-tuning/live-tuning/#drive-a-motor-at-a-voltage) shows how. |
-| `kG` | The voltage that holds the mechanism against gravity. | The voltage at which it neither rises nor falls. For an arm, measure it with the arm level.                                                                                            |
-| `kV` | The voltage per unit of speed.                        | Volts above `kS` divided by the steady speed it gives.                                                                                                                                 |
-| `kA` | The voltage per unit of acceleration.                 | Usually small. Raise it if the mechanism lags at the start of a move.                                                                                                                  |
+* **`kS`**
+  * What it is for: The voltage that just overcomes friction.
+  * How to find it: Raise the voltage in steps of about 0.05 V until the mechanism starts to move. [Drive a motor at a voltage](../../../how-to-tuning/live-tuning/#drive-a-motor-at-a-voltage) shows how.
+* **`kG`**
+  * What it is for: The voltage that holds the mechanism against gravity.
+  * How to find it: The voltage at which it neither rises nor falls. For an arm, measure it with the arm level.
+* **`kV`**
+  * What it is for: The voltage per unit of speed.
+  * How to find it: Volts above `kS` divided by the steady speed it gives.
+* **`kA`**
+  * What it is for: The voltage per unit of acceleration.
+  * How to find it: Usually small. Raise it if the mechanism lags at the start of a move.
 
 The units:
 
@@ -43,12 +49,18 @@ Giving an `ElevatorFeedforward` makes the controller [distance based](closed-loo
 
 These are only places to start, so you can see which way to go. Tune `kS` and `kG` first, with the PID gains at 0.
 
-| Gain | Start at                                   | Change it                                                                                |
-| ---- | ------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| `kG` | `0`                                        | Raise in 0.05 V steps until the arm (held level) or the elevator stays where it is.      |
-| `kS` | `0`                                        | Raise in 0.05 V steps until the mechanism is just about to move, then back off a little. |
-| `kV` | 12 V divided by the mechanism's free speed | Raise if the speed settles below the setpoint, lower if it settles above.                |
-| `kA` | `0`                                        | Raise only if the mechanism lags while it speeds up.                                     |
+* **`kG`**
+  * Start at: `0`
+  * Change it: Raise in 0.05 V steps until the arm (held level) or the elevator stays where it is.
+* **`kS`**
+  * Start at: `0`
+  * Change it: Raise in 0.05 V steps until the mechanism is just about to move, then back off a little.
+* **`kV`**
+  * Start at: 12 V divided by the mechanism's free speed.
+  * Change it: Raise if the speed settles below the setpoint, lower if it settles above.
+* **`kA`**
+  * Start at: `0`
+  * Change it: Raise only if the mechanism lags while it speeds up.
 
 The mechanism's free speed is the motor's free speed divided by your gearing. A NEO (about 95 rotations per second) through 12:1 gives about 7.9 rotations per second, so `kV` starts near 12 / 7.9 = 1.5. A Kraken X60 (about 100 rotations per second) driving a flywheel 1:1 starts near 0.12. For an elevator, multiply the mechanism's free speed by the [circumference](gearing-and-units.md#withmechanismcircumference) to get meters per second first.
 
