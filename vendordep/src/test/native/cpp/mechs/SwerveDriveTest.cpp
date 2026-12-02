@@ -809,35 +809,34 @@ TEST_CASE_METHOD(SwerveDriveTestFixture,
   }
 }
 
-// SetSwerveModuleStates(states, true) forces a speed at or below the velocity deadband through, as
-// drive live tuning does, where SetSwerveModuleStates(states) holds the wheel at zero. Java's
-// driveTuningDrivesSpeedsInsideTheVelocityDeadband checks the wheels then reach it.
+// SetSwerveModuleStates(states, true) sends the states exactly as given, as drive live tuning does,
+// so a speed at or below the velocity deadband is driven, where SetSwerveModuleStates(states) holds
+// the wheel at zero. Java's driveTuningDrivesSpeedsInsideTheVelocityDeadband checks the wheels then
+// reach it.
 TEST_CASE_METHOD(SwerveDriveTestFixture,
-                 "SwerveDriveTest.ForcedStatesSendSpeedsInsideTheVelocityDeadband",
+                 "SwerveDriveTest.ForcedStatesAreSentAsGiven",
                  "[SwerveDriveTest]") {
   for (auto* cfg : {&m_flCfg, &m_frCfg, &m_blCfg, &m_brCfg}) {
     cfg->WithVelocityDeadband(0.1_mps);
   }
-  wpi::util::array<wpi::math::SwerveModuleVelocity, 4> slow{wpi::util::empty_array};
-  for (auto& state : slow) state = wpi::math::SwerveModuleVelocity{0.1_mps, wpi::math::Rotation2d{}};
+  auto states = [](wpi::units::meters_per_second_t speed, wpi::units::degree_t angle) {
+    wpi::util::array<wpi::math::SwerveModuleVelocity, 4> s{wpi::util::empty_array};
+    for (auto& state : s) state = wpi::math::SwerveModuleVelocity{speed, wpi::math::Rotation2d{angle}};
+    return s;
+  };
 
-  m_drive->SetSwerveModuleStates(slow, true);
-  for (const auto& state : m_drive->GetDesiredModuleStates()) {
-    // Optimization may turn the wheel around and reverse it.
-    CHECK(wpi::units::math::abs(state.velocity).value() == Catch::Approx(0.1).margin(1e-9));
+  for (auto [speed, angle] : {std::pair{0.1_mps, 0_deg}, std::pair{0.1_mps, 135_deg},
+                              std::pair{0_mps, 90_deg}}) {
+    m_drive->SetSwerveModuleStates(states(speed, angle), true);
+    for (const auto& state : m_drive->GetDesiredModuleStates()) {
+      INFO(speed.value() << " m/s at " << angle.value() << " degrees");
+      CHECK(state.velocity.value() == Catch::Approx(speed.value()).margin(1e-9));
+      CHECK(state.angle.Degrees().value() == Catch::Approx(angle.value()).margin(1e-9));
+    }
   }
-  m_drive->SetSwerveModuleStates(slow);
+  m_drive->SetSwerveModuleStates(states(0.1_mps, 0_deg));
   for (const auto& state : m_drive->GetDesiredModuleStates()) {
     CHECK(state.velocity.value() == Catch::Approx(0.0).margin(1e-9));
-  }
-  // A wheel asked for no speed at all holds its angle, as the deadband would.
-  for (auto& state : slow) state = wpi::math::SwerveModuleVelocity{0_mps, wpi::math::Rotation2d{90_deg}};
-  m_drive->SetSwerveModuleStates(slow, true);
-  auto modules = m_drive->GetConfig().GetModules();
-  auto desired = m_drive->GetDesiredModuleStates();
-  for (size_t i = 0; i < 4; ++i) {
-    CHECK(desired[i].angle.Degrees().value() ==
-          Catch::Approx(modules[i]->GetState().angle.Degrees().value()).margin(1e-6));
   }
 }
 

@@ -124,13 +124,13 @@ class SwerveModule {
   wpi::math::SwerveModuleVelocity SetSwerveModuleState(wpi::math::SwerveModuleVelocity state);
 
   /**
-   * Set the swerve module state, optionally forcing the speed through: forced, the velocity deadband
-   * and cosine compensation are skipped, so the wheel drives the speed once it points the right way,
-   * even a slow one such as 0.1 m/s, as drive tuning needs. Optimization applies.
+   * Set the swerve module state, optionally forcing it: a forced state is sent exactly as given,
+   * without optimization, the velocity deadband or cosine compensation, so even a slow speed such as
+   * 0.1 m/s is driven, as drive tuning needs.
    *
    * @param state Target module state.
-   * @param force Skip the velocity deadband and cosine compensation.
-   * @return The state the module was sent, after optimization.
+   * @param force Send the state exactly as given. Otherwise it is optimized with GetOptimizedState().
+   * @return The state the module was sent.
    */
   wpi::math::SwerveModuleVelocity SetSwerveModuleState(wpi::math::SwerveModuleVelocity state,
                                                        bool force);

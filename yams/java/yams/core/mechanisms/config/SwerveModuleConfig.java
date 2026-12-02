@@ -635,35 +635,15 @@ public class SwerveModuleConfig {
    * @return {@link SwerveModuleVelocity} optimized.
    */
   public SwerveModuleVelocity getOptimizedState(SwerveModuleVelocity state, SwerveModuleVelocityWithAzimuth measured) {
-    return getOptimizedState(state, measured, false);
-  }
-
-  /**
-   * Get the optimized {@link SwerveModuleVelocity}, optionally forcing the speed through. Forced, the
-   * state is still optimized, but the velocity deadband doesn't hold a slow speed such as 0.1 m/s at
-   * zero, and cosine compensation doesn't scale it, as drive tuning needs: tuning sends a state once,
-   * so compensation worked out while the wheel is still turning would leave it slower than the
-   * setpoint for good. A wheel asked for no speed at all has nothing to steer for, so it holds its
-   * angle, as the deadband would hold it.
-   *
-   * @param state    {@link SwerveModuleVelocity} to optimize.
-   * @param measured The wheel's measured state: its angle and how fast it is turning.
-   * @param force    Skip the velocity deadband and cosine compensation.
-   * @return {@link SwerveModuleVelocity} optimized.
-   */
-  public SwerveModuleVelocity getOptimizedState(SwerveModuleVelocity state, SwerveModuleVelocityWithAzimuth measured, boolean force) {
-    // Too slow to steer by, or, forced, asked for no speed at all: hold the wheel where it is.
-    final boolean hold = force
-        ? state.velocity == 0
-        : velocityDeadband.isPresent() && MetersPerSecond.of(Math.abs(state.velocity)).lte(velocityDeadband.get());
-    if (hold) {
+    if (velocityDeadband.isPresent() && MetersPerSecond.of(Math.abs(state.velocity)).lte(velocityDeadband.get())) {
+      // Too slow to steer by: hold the wheel where it is.
       state = new SwerveModuleVelocity(0, measured.angle);
       lastCommandedAngle = measured.angle;
     } else if (swerveModuleStateOptimization) {
       state = SwerveModuleVelocityWithAzimuth.optimize(state, measured, lastCommandedAngle);
       lastCommandedAngle = state.angle;
     }
-    if (cosineCompensation && !force) {
+    if (cosineCompensation) {
       state.velocity = getCosineCompensatedVelocity(state, measured.angle);
     }
     return state;

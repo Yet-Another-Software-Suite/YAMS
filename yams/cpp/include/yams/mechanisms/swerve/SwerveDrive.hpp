@@ -329,12 +329,12 @@ class SwerveDrive {
   }
 
   /**
-   * Directly command the swerve modules, optionally forcing the speeds through: forced, the modules'
-   * velocity deadband and cosine compensation are skipped, so every wheel drives its speed once it
-   * points the right way, even a slow one such as 0.1 m/s. Drive live tuning forces its setpoint.
+   * Directly command the swerve modules, optionally forcing the states: forced states are sent
+   * exactly as given, without optimization, the velocity deadband or cosine compensation, so even a
+   * slow speed such as 0.1 m/s is driven. Drive live tuning forces its setpoint.
    *
    * @param states Array of states (one per module, clockwise from front-left).
-   * @param force Skip the velocity deadband and cosine compensation.
+   * @param force Send the states exactly as given.
    */
   void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states,
                              bool force) {
@@ -1253,8 +1253,8 @@ void SwerveDriveTelemetry::ApplyTuningValues(mechanisms::swerve::SwerveDrive<Num
                       doubleFields.at(DoubleTelemetryField::ModulesDriveVelocity).Get()},
                   driveAngles[i]};
             }
-            // Without the velocity deadband or cosine compensation, so a slow speed such as 0.1 m/s
-            // is driven, and the speed isn't scaled for good by an angle the wheel is turning from.
+            // Forced: sent as given, so the velocity deadband doesn't hold a slow speed such as
+            // 0.1 m/s at zero, and cosine compensation doesn't scale it for good.
             drive->SetSwerveModuleStates(states, true);
           }
           break;

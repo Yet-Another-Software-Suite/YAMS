@@ -83,7 +83,7 @@ wpi::math::SwerveModuleVelocity SwerveModule::SetSwerveModuleState(
 
 wpi::math::SwerveModuleVelocity SwerveModule::SetSwerveModuleState(
     wpi::math::SwerveModuleVelocity state, bool force) {
-  state = m_config->GetOptimizedState(state, GetState(), force);
+  if (!force) state = m_config->GetOptimizedState(state, GetState());
   m_driveMotorController->SetVelocity(state.velocity + GetCouplingVelocity());
   m_azimuthMotorController->SetPosition(wpi::units::degree_t{state.angle.Degrees()});
   return state;
