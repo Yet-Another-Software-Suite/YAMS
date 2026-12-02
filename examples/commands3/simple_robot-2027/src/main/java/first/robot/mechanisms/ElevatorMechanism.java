@@ -12,9 +12,9 @@ import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.Volts;
 
 import com.ctre.phoenix6.hardware.TalonFX;
-import com.revrobotics.util.CANPorts;
 import com.revrobotics.spark.SparkLowLevel;
 import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.controller.ElevatorFeedforward;
 import org.wpilib.math.geometry.Translation3d;
 import org.wpilib.math.system.DCMotor;
@@ -51,7 +51,7 @@ public class ElevatorMechanism implements Mechanism
   private final Mass     weight = Pounds.of(16);
   private final DCMotor  motors = DCMotor.getNEO(1);
   private final MechanismGearing gearing = new MechanismGearing(GearBox.fromReductionStages(3, 4));
-  private final SparkMax                    elevatorMotor      = new SparkMax(CANPorts.fromBusId(1), 15, SparkLowLevel.MotorType.kBrushless);
+  private final SparkMax                    elevatorMotor      = new SparkMax(CANPort.CAN_S0, 15, SparkLowLevel.MotorType.kBrushless);
   //  private final SmartMotorControllerTelemetryConfig motorTelemetryConfig = new SmartMotorControllerTelemetryConfig()
 //          .withMechanismPosition()
 //          .withRotorPosition()

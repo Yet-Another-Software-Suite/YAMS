@@ -15,7 +15,7 @@ A port of the REV Robotics 2026 ION FRC StarterBot to WPILib 2027 and YAMS.
 - It was migrated to the WPILib 2027 APIs (`org.wpilib.*`):
   - `CommandXboxController` became `CommandNiDsXboxController`.
   - `testInit/testPeriodic` became `utilityInit/utilityPeriodic`.
-  - The SPARKs are built with `CANPorts.fromBusId(1)`.
+  - The SPARKs are built on `CANPort.CAN_S0`, the SystemCore's first CAN port.
 - The original `2026-Starter-Bot-SmartDashboard.xml` layout is not included. The dashboard entries are now YAMS telemetry and `Tunables`.
 
 ### Files

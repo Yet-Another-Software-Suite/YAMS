@@ -73,6 +73,7 @@
 * [How do I tune my elevator in rotations instead of meters?](how-to-motor-controllers-and-sensors/how-to-disable-linear-closed-loop-control.md)
 * [How do I detect a game piece from motor current?](how-to-motor-controllers-and-sensors/how-do-i-sense-activity-based-off-of-the-current.md)
 * [How do I use a gyro mounted on its side?](how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)
+* [How do I set up odometry pods?](how-to-motor-controllers-and-sensors/how-do-i-set-up-odometry-pods.md)
 * [How do I limit power consumption?](how-to-motor-controllers-and-sensors/limiting-power-consumption.md)
 
 ## How-to: Simulation and logging
@@ -87,6 +88,7 @@
 
 * [Live tuning](how-to-tuning/live-tuning/README.md)
   * [Tune a swerve drive](how-to-tuning/live-tuning/swerve-drive.md)
+  * [Tune a mecanum drive](how-to-tuning/live-tuning/mecanum-drive.md)
   * [YAMS Live Tuner](how-to-tuning/live-tuning/live-tuner.md)
   * [TunerX in simulation](how-to-tuning/live-tuning/tunerx-in-simulation.md)
 * [How do I use LQR instead of PID?](how-to-tuning/how-do-i-use-lqr/README.md)
@@ -115,6 +117,7 @@
   * [Auto-align and paths](understanding/swerve-drive/auto-align-and-paths.md)
   * [Telemetry and tuning](understanding/swerve-drive/telemetry-and-tuning.md)
   * [Swerve Module](understanding/swerve-drive/swerve-module.md)
+* [Mecanum Drive](understanding/mecanum-drive.md)
 * [When mechanism commands end](understanding/run-vs-runto.md)
 * [Sensors](understanding/sensors.md)
 * [Simulation-only PID + feedforward](understanding/simulation-only-pid-+-feedforward.md)
@@ -172,6 +175,7 @@
   * [FlyWheelConfig](reference/mechanism-configs/flywheel-config.md)
   * [SwerveDriveConfig](reference/mechanism-configs/swerve-drive-config.md)
   * [SwerveModuleConfig](reference/mechanism-configs/swerve-module-config.md)
+  * [MecanumDriveConfig](reference/mechanism-configs/mecanum-drive-config.md)
 * [Swerve Input Stream](reference/swerve-input-stream/README.md)
   * [Heading and aim modes](reference/swerve-input-stream/swerve-input-stream-aim.md)
   * [Input stream telemetry and live tuning](reference/swerve-input-stream/swerve-input-stream-telemetry.md)

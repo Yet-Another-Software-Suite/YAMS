@@ -11,9 +11,9 @@ import static org.wpilib.units.Units.RPM;
 import static org.wpilib.units.Units.Second;
 import static org.wpilib.units.Units.Volts;
 
-import com.revrobotics.util.CANPorts;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.controller.SimpleMotorFeedforward;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.units.measure.AngularVelocity;
@@ -70,7 +70,7 @@ public class ShooterSubsystem extends SubsystemBase {
 
   private final ShooterInputsAutoLogged shooterInputs = new ShooterInputsAutoLogged();
 
-  private final SparkMax armMotor = new SparkMax(CANPorts.fromBusId(1), 20, MotorType.kBrushless);
+  private final SparkMax armMotor = new SparkMax(CANPort.CAN_S0, 20, MotorType.kBrushless);
 
   private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
       // kP=1 is a starting point; a flywheel typically needs little P because

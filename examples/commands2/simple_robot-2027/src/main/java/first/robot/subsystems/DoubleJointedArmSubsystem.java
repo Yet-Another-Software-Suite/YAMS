@@ -3,9 +3,9 @@
 
 package first.robot.subsystems;
 
-import com.revrobotics.util.CANPorts;
 import com.revrobotics.spark.SparkLowLevel;
 import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.controller.ArmFeedforward;
 import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.system.DCMotor;
@@ -30,7 +30,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 
 public class DoubleJointedArmSubsystem extends SubsystemBase
 {
-  private final SparkMax                   lowerMotor  = new SparkMax(CANPorts.fromBusId(1), 1, SparkLowLevel.MotorType.kBrushless);
+  private final SparkMax                   lowerMotor  = new SparkMax(CANPort.CAN_S0, 1, SparkLowLevel.MotorType.kBrushless);
   private final SmartMotorControllerConfig lowerConfig = new SmartMotorControllerConfig(this)
           .withClosedLoopController(16, 0, 0)
     .withTrapezoidalProfile(DegreesPerSecond.of(180), DegreesPerSecondPerSecond.of(90))
@@ -54,7 +54,7 @@ public class DoubleJointedArmSubsystem extends SubsystemBase
           .withLength(Feet.of(2))
           .withHardLimits(Degrees.of(-720), Degrees.of(720))
           .withTelemetry("LowerArm", TelemetryVerbosity.HIGH);
-  private final SparkMax                   upperMotor  = new SparkMax(CANPorts.fromBusId(1), 2, SparkLowLevel.MotorType.kBrushless);
+  private final SparkMax                   upperMotor  = new SparkMax(CANPort.CAN_S0, 2, SparkLowLevel.MotorType.kBrushless);
   private final SmartMotorControllerConfig upperConfig = new SmartMotorControllerConfig(this)
           .withClosedLoopController(16, 0, 0)
     .withTrapezoidalProfile(DegreesPerSecond.of(180), DegreesPerSecondPerSecond.of(90))

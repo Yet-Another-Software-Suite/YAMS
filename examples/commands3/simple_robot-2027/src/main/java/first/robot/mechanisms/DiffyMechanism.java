@@ -5,9 +5,9 @@ package first.robot.mechanisms;
 
 import static org.wpilib.units.Units.*;
 
-import com.revrobotics.util.CANPorts;
 import com.revrobotics.spark.SparkLowLevel;
 import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.controller.ArmFeedforward;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.units.measure.Angle;
@@ -26,7 +26,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 
 public class DiffyMechanism implements Mechanism
 {
-  private final SparkMax                   leftMotor  = new SparkMax(CANPorts.fromBusId(1), 1, SparkLowLevel.MotorType.kBrushless);
+  private final SparkMax                   leftMotor  = new SparkMax(CANPort.CAN_S0, 1, SparkLowLevel.MotorType.kBrushless);
   private final SmartMotorControllerConfig leftConfig = new SmartMotorControllerConfig(this)
           .withClosedLoopController(16, 0, 0)
           .withTrapezoidalProfile(DegreesPerSecond.of(180), DegreesPerSecondPerSecond.of(90))
@@ -44,7 +44,7 @@ public class DiffyMechanism implements Mechanism
   private final SmartMotorController       leftSMC    = new SparkWrapper(leftMotor,
           DCMotor.getNEO(1),
           leftConfig);
-  private final SparkMax                   rightMotor  = new SparkMax(CANPorts.fromBusId(1), 2, SparkLowLevel.MotorType.kBrushless);
+  private final SparkMax                   rightMotor  = new SparkMax(CANPort.CAN_S0, 2, SparkLowLevel.MotorType.kBrushless);
   private final SmartMotorControllerConfig rightConfig = new SmartMotorControllerConfig(this)
           .withClosedLoopController(16, 0, 0)
           .withTrapezoidalProfile(DegreesPerSecond.of(180), DegreesPerSecondPerSecond.of(90))

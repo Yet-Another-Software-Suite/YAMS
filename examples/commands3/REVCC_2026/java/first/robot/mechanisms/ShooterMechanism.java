@@ -13,13 +13,13 @@ import static org.wpilib.units.Units.Seconds;
 
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.util.CANPorts;
 import first.robot.Constants.NeoMotorConstants;
 import first.robot.Constants.ShooterSubsystemConstants;
 import first.robot.Constants.ShooterSubsystemConstants.FlywheelSetpoints;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.command3.Trigger;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.controller.SimpleMotorFeedforward;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.units.measure.AngularVelocity;
@@ -52,10 +52,10 @@ public class ShooterMechanism implements Mechanism
 {
   // Initialize flywheel SPARKs. The leader is wrapped by YAMS; the follower is handed to the
   // leader's config and mirrored by the SPARK itself.
-  private final SparkFlex flywheelMotor         = new SparkFlex(CANPorts.fromBusId(1),
+  private final SparkFlex flywheelMotor         = new SparkFlex(CANPort.CAN_S0,
                                                                 ShooterSubsystemConstants.kFlywheelMotorCanId,
                                                                 MotorType.kBrushless);
-  private final SparkFlex flywheelFollowerMotor = new SparkFlex(CANPorts.fromBusId(1),
+  private final SparkFlex flywheelFollowerMotor = new SparkFlex(CANPort.CAN_S0,
                                                                 ShooterSubsystemConstants.kFlywheelFollowerMotorCanId,
                                                                 MotorType.kBrushless);
 

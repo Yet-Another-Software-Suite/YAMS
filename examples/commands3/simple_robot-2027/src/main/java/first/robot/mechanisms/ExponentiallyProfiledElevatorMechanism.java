@@ -6,9 +6,9 @@ package first.robot.mechanisms;
 
 import static org.wpilib.units.Units.*;
 
-import com.revrobotics.util.CANPorts;
 import com.revrobotics.spark.SparkLowLevel;
 import com.revrobotics.spark.SparkMax;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.controller.ElevatorFeedforward;
 import org.wpilib.math.filter.Debouncer;
 import org.wpilib.math.system.DCMotor;
@@ -37,7 +37,7 @@ public class ExponentiallyProfiledElevatorMechanism implements Mechanism
 {
   private final String           motorTelemetryName = "ExponentiallyProfiledElevatorMotor";
   private final String           mechTelemetryName  = "ExponentiallyProfiledElevator";
-  private final SparkMax         elevatorMotor      = new SparkMax(CANPorts.fromBusId(1), 2, SparkLowLevel.MotorType.kBrushless);
+  private final SparkMax         elevatorMotor      = new SparkMax(CANPort.CAN_S0, 2, SparkLowLevel.MotorType.kBrushless);
   ///  Configuration Options
   private final DCMotor          dcMotor            = DCMotor.getNEO(1);
   private final Distance         chainPitch         = Inches.of(0.25);

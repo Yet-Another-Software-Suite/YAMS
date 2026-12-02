@@ -8,7 +8,7 @@ changed file is classified by the first rule it matches:
 
 - A test file runs the groups it belongs to: a Java test class by the --tests filters below, a C++
   test file by the Catch2 tags in it.
-- A mechanism or swerve source file runs the mechanism or swerve groups.
+- A mechanism, swerve or mecanum source file runs the mechanism, swerve or mecanum groups.
 - Any other file under yams/java, yams/cpp or vendordep runs every group of its language, or of
   both. This includes the motor controllers, which every test uses, test helpers and build files.
   A file nothing else matches can affect anything, so it runs everything.
@@ -62,6 +62,10 @@ JAVA_GROUPS = [
                     ' --tests "yams.commands2.telemetry.SwerveInputStreamTelemetryTest"'
                     ' --tests "yams.commands3.swerve.SwerveInputStreamAimTest"'
                     ' --tests "yams.commands3.telemetry.SwerveInputStreamTelemetryTest"'},
+    # Four wheel mecanum drives on SPARK MAX, TalonFX and Nova drive motors, closed loop and open loop,
+    # and a SwerveInputStream driving one. Phoenix runs the Talons in real time, and a Nova runs its
+    # closed loop on the SystemCore, which open loop driving stops and closed loop driving starts.
+    {"group": "mecanum-drive", "test-filter": '--tests "yams.mechs.MecanumDriveTest"'},
     # Every motor controller, closed loop controller, and attached encoder crossing the continuous
     # wrapping point: many simulated Talons, which Phoenix runs in real time.
     {"group": "continuous-wrapping",
@@ -173,9 +177,11 @@ CPP_GROUPS = [
 
 JAVA_MECHANISM_GROUPS = {"arm", "elevator", "pivot", "shooter", "mechanism-limits", "hard-stops",
                          "loose-followers", "follower-simulation", "vendor-simulation",
-                         "live-tuning", "swerve-drive", "adrc-mechanisms",
+                         "live-tuning", "swerve-drive", "mecanum-drive", "adrc-mechanisms",
                          "other"}
-JAVA_SWERVE_GROUPS = {"swerve-drive", "other"}
+# SwerveInputStream drives a mecanum drive too.
+JAVA_SWERVE_GROUPS = {"swerve-drive", "mecanum-drive", "other"}
+JAVA_MECANUM_GROUPS = {"mecanum-drive", "other"}
 CPP_MECHANISM_GROUPS = {"arm", "elevator", "pivot", "shooter", "follower-simulation",
                         "swerve-drive", "adrc-closed-loop", "other"}
 
@@ -191,9 +197,11 @@ CI = [".github/workflows/ci.yml", ".github/scripts/select_test_groups.py",
 # Changed files that affect no unit test.
 NO_TESTS = ["*.md", "docs/*", "examples/*", "vendordep/README.md"]
 
-# Source that only the mechanism tests, or only the swerve tests, use.
+# Source that only the mechanism tests, or only the swerve or mecanum tests, use.
 JAVA_SWERVE = ["yams/java/yams/core/mechanisms/swerve/*", "yams/java/yams/commands2/swerve/*",
                "yams/java/yams/commands3/swerve/*"]
+JAVA_MECANUM = ["yams/java/yams/core/mechanisms/mecanum/*", "yams/java/yams/commands2/mecanum/*",
+                "yams/java/yams/commands3/mecanum/*"]
 JAVA_MECHANISMS = ["yams/java/yams/core/mechanisms/*", "yams/java/yams/commands2/mechanisms/*",
                    "yams/java/yams/commands3/mechanisms/*"]
 CPP_SWERVE = ["yams/cpp/*/mechanisms/swerve/*"]
@@ -247,6 +255,8 @@ def select(path):
         return set(), cpp_test_groups(path) or names(CPP_GROUPS)
     if matches(path, JAVA_SWERVE):
         return set(JAVA_SWERVE_GROUPS), set()
+    if matches(path, JAVA_MECANUM):
+        return set(JAVA_MECANUM_GROUPS), set()
     if matches(path, JAVA_MECHANISMS):
         return set(JAVA_MECHANISM_GROUPS), set()
     if matches(path, CPP_SWERVE):

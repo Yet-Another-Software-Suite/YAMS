@@ -9,11 +9,11 @@ import static org.wpilib.units.Units.Pounds;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.util.CANPorts;
 import first.robot.Constants.DoubleFlyWheelConstants;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.command3.Trigger;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.controller.SimpleMotorFeedforward;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.units.measure.AngularVelocity;
@@ -39,7 +39,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  */
 public class DoubleFlyWheelMechanism implements Mechanism {
   private final SmartMotorController lowerMotor = new SparkWrapper(
-      new SparkMax(CANPorts.fromBusId(1), DoubleFlyWheelConstants.LOWER_MOTOR_ID, MotorType.kBrushless),
+      new SparkMax(CANPort.CAN_S0, DoubleFlyWheelConstants.LOWER_MOTOR_ID, MotorType.kBrushless),
       DCMotor.getNEO(1),
       motorConfig("LowerMotor", false));
   private final FlyWheel lowerFlyWheel = new FlyWheel(new FlyWheelConfig()
@@ -48,7 +48,7 @@ public class DoubleFlyWheelMechanism implements Mechanism {
       lowerMotor);
 
   private final SmartMotorController upperMotor = new SparkWrapper(
-      new SparkMax(CANPorts.fromBusId(1), DoubleFlyWheelConstants.UPPER_MOTOR_ID, MotorType.kBrushless),
+      new SparkMax(CANPort.CAN_S0, DoubleFlyWheelConstants.UPPER_MOTOR_ID, MotorType.kBrushless),
       DCMotor.getNEO(1),
       // The upper wheel faces the lower one, so it spins the other way to push the game piece out.
       motorConfig("UpperMotor", true));

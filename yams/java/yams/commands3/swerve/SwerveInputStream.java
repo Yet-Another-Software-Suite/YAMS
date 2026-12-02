@@ -32,8 +32,10 @@ import org.wpilib.math.controller.PIDController;
 import org.wpilib.math.controller.SimpleMotorFeedforward;
 import org.wpilib.command3.Trigger;
 import yams.commands3.telemetry.SwerveInputStreamTelemetry;
+import yams.core.exceptions.MecanumDriveConfigurationException;
 import yams.core.exceptions.SwerveDriveConfigurationException;
 import yams.core.mechanisms.config.SwerveDriveConfig;
+import yams.core.mechanisms.mecanum.MecanumDrive;
 import yams.core.mechanisms.swerve.SwerveDrive;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 
@@ -44,6 +46,8 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
   private final DoubleSupplier controllerTranslationX;
   private final DoubleSupplier controllerTranslationY;
   private final SwerveDrive swerveDrive;
+  /** {@link MecanumDrive} object for transformations, when the stream drives one instead. */
+  private final MecanumDrive mecanumDrive;
   private Optional<DoubleSupplier> controllerOmega = Optional.empty();
   private Optional<DoubleSupplier> controllerHeadingX = Optional.empty();
   private Optional<DoubleSupplier> controllerHeadingY = Optional.empty();
@@ -82,12 +86,27 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
   private Optional<SwerveInputStreamTelemetry> telemetry = Optional.empty();
 
   private SwerveInputStream(SwerveDrive drive, DoubleSupplier x, DoubleSupplier y) {
+    this(drive, null, x, y, drive.getConfig().getMaximumChassisLinearVelocity(), drive.getConfig().getMaximumChassisAngularVelocity());
+  }
+
+  private SwerveInputStream(MecanumDrive drive, DoubleSupplier x, DoubleSupplier y) {
+    this(null, drive, x, y, drive.getConfig().getMaximumChassisLinearVelocity(), drive.getConfig().getMaximumChassisAngularVelocity());
+  }
+
+  private SwerveInputStream(
+      SwerveDrive swerve,
+      MecanumDrive mecanum,
+      DoubleSupplier x,
+      DoubleSupplier y,
+      Optional<LinearVelocity> maximumLinearVelocity,
+      Optional<AngularVelocity> maximumAngularVelocity) {
     controllerTranslationX = x;
     controllerTranslationY = y;
-    swerveDrive = drive;
+    swerveDrive = swerve;
+    mecanumDrive = mecanum;
     // Start from the drive's maximum chassis speeds; withMaximum*Velocity and live tuning override them.
-    drive.getConfig().getMaximumChassisLinearVelocity().ifPresent(velocity -> maximumChassisLinearVelocity = velocity);
-    drive.getConfig().getMaximumChassisAngularVelocity().ifPresent(velocity -> maximumChassisAngularVelocity = velocity);
+    maximumLinearVelocity.ifPresent(velocity -> maximumChassisLinearVelocity = velocity);
+    maximumAngularVelocity.ifPresent(velocity -> maximumChassisAngularVelocity = velocity);
   }
 
   /**
@@ -150,8 +169,70 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
     return new SwerveInputStream(drive, x, y, rot);
   }
 
+  /**
+   * Create a {@link SwerveInputStream} for a {@link MecanumDrive} that rotates the robot with an
+   * angular velocity axis.
+   *
+   * @param drive {@link MecanumDrive} the stream drives.
+   * @param x     Field relative X (forward) translation axis, in [-1, 1].
+   * @param y     Field relative Y (left) translation axis, in [-1, 1].
+   * @param rot   Angular velocity axis, counter-clockwise positive, in [-1, 1].
+   */
+  public SwerveInputStream(MecanumDrive drive, DoubleSupplier x, DoubleSupplier y, DoubleSupplier rot) {
+    this(drive, x, y);
+    controllerOmega = Optional.of(rot);
+  }
+
+  /**
+   * Create a {@link SwerveInputStream} for a {@link MecanumDrive} that turns the robot to face the
+   * direction a controller stick points. Heading control is only used while
+   * {@link #withHeadingControl(BooleanSupplier)} is true.
+   *
+   * @param drive    {@link MecanumDrive} the stream drives.
+   * @param x        Field relative X (forward) translation axis, in [-1, 1].
+   * @param y        Field relative Y (left) translation axis, in [-1, 1].
+   * @param headingX Heading stick X axis, in [-1, 1].
+   * @param headingY Heading stick Y axis, in [-1, 1].
+   */
+  public SwerveInputStream(
+      MecanumDrive drive,
+      DoubleSupplier x,
+      DoubleSupplier y,
+      DoubleSupplier headingX,
+      DoubleSupplier headingY) {
+    this(drive, x, y);
+    withControllerHeadingAxis(headingX, headingY);
+  }
+
+  /**
+   * Create a {@link SwerveInputStream} for a {@link MecanumDrive} with only translation axes.
+   *
+   * @param drive {@link MecanumDrive} the stream drives.
+   * @param x     Field relative X (forward) translation axis, in [-1, 1].
+   * @param y     Field relative Y (left) translation axis, in [-1, 1].
+   * @return A new {@link SwerveInputStream}.
+   */
+  public static SwerveInputStream of(MecanumDrive drive, DoubleSupplier x, DoubleSupplier y) {
+    return new SwerveInputStream(drive, x, y);
+  }
+
+  /**
+   * Create a {@link SwerveInputStream} for a {@link MecanumDrive} that rotates the robot with an
+   * angular velocity axis.
+   *
+   * @param drive {@link MecanumDrive} the stream drives.
+   * @param x     Field relative X (forward) translation axis, in [-1, 1].
+   * @param y     Field relative Y (left) translation axis, in [-1, 1].
+   * @param rot   Angular velocity axis, counter-clockwise positive, in [-1, 1].
+   * @return A new {@link SwerveInputStream}.
+   */
+  public static SwerveInputStream of(MecanumDrive drive, DoubleSupplier x, DoubleSupplier y, DoubleSupplier rot) {
+    return new SwerveInputStream(drive, x, y, rot);
+  }
+
   private SwerveInputStream(SwerveInputStream cfg) {
     swerveDrive = cfg.swerveDrive;
+    mecanumDrive = cfg.mecanumDrive;
     controllerTranslationX = cfg.controllerTranslationX;
     controllerTranslationY = cfg.controllerTranslationY;
     controllerOmega = cfg.controllerOmega;
@@ -704,7 +785,7 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
     return aimEnabled.isPresent()
         && aimEnabled.get().getAsBoolean()
         && aimGoalHeading.isPresent()
-        && Math.abs(aimGoalHeading.get().minus(swerveDrive.getRotation()).getRadians())
+        && Math.abs(aimGoalHeading.get().minus(driveRotation()).getRadians())
             <= tolerance.in(Radians);
   }
 
@@ -726,9 +807,9 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
    * @return Field relative {@link Translation2d} from the robot to the target.
    */
   public Translation2d getTargetVector(Pose2d target) {
-    Translation2d robot = swerveDrive.getPose().getTranslation();
+    Translation2d robot = drivePose().getTranslation();
     if (aimLookahead.isPresent()) {
-      ChassisVelocities fieldVelocity = swerveDrive.getFieldRelativeSpeed();
+      ChassisVelocities fieldVelocity = driveFieldRelativeSpeed();
       double seconds = aimLookahead.get().in(Seconds);
       robot = robot.plus(new Translation2d(fieldVelocity.vx * seconds, fieldVelocity.vy * seconds));
     }
@@ -744,10 +825,10 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
    */
   public AngularVelocity calculateAngularVelocity(Angle target) {
     double omegaRadiansPerSecond =
-        calculateRotation(swerveDrive.getRotation().getRadians(), target.in(Radians));
+        calculateRotation(driveRotation().getRadians(), target.in(Radians));
     if (aimFeedforward.isPresent()) {
       omegaRadiansPerSecond += aimFeedforward.get()
-          .calculate(swerveDrive.getRobotRelativeSpeed().omega, omegaRadiansPerSecond);
+          .calculate(driveRobotRelativeSpeed().omega, omegaRadiansPerSecond);
     }
     return RadiansPerSecond.of(omegaRadiansPerSecond);
   }
@@ -808,22 +889,22 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
         break;
       }
       case HEADING, AIM -> {
-        swerveDrive.resetRotationPID();
+        resetDriveRotationPID();
         break;
       }
     }
 
     switch (newMode) {
       case TRANSLATION_ONLY -> {
-        lockedHeading = Optional.of(swerveDrive.getRotation());
-        swerveDrive.resetRotationPID();
+        lockedHeading = Optional.of(driveRotation());
+        resetDriveRotationPID();
         break;
       }
       case ANGULAR_VELOCITY -> {
         break;
       }
       case HEADING, AIM -> {
-        swerveDrive.resetRotationPID();
+        resetDriveRotationPID();
         break;
       }
     }
@@ -859,7 +940,7 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
 
   private ChassisVelocities applyRobotRelativeTranslation(ChassisVelocities fieldRelativeSpeeds) {
     if (robotRelative.isPresent() && robotRelative.get().getAsBoolean()) {
-      return fieldRelativeSpeeds.toFieldRelative(swerveDrive.getRotation());
+      return fieldRelativeSpeeds.toFieldRelative(driveRotation());
     }
     return fieldRelativeSpeeds;
   }
@@ -887,12 +968,48 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
     return speeds;
   }
 
-  private static PIDController requireRotationPID(SwerveDriveConfig<?> config) {
-    return config.getRotationPID()
+  private PIDController requireRotationPID() {
+    if (mecanumDrive != null) {
+      return mecanumDrive.getConfig().getRotationPID()
+          .orElseThrow(() -> new MecanumDriveConfigurationException(
+              "No rotation PID controller configured",
+              "Heading, aim, and translation only control are unavailable",
+              "withRotationController(PIDController)"));
+    }
+    return swerveDrive.getConfig().getRotationPID()
         .orElseThrow(() -> new SwerveDriveConfigurationException(
             "No rotation PID controller configured",
             "Heading, aim, and translation only control are unavailable",
             "Use SwerveDriveConfig.withRotationController to configure a rotation PID controller"));
+  }
+
+  /** @return The pose of the drive the stream drives. */
+  private Pose2d drivePose() {
+    return swerveDrive != null ? swerveDrive.getPose() : mecanumDrive.getPose();
+  }
+
+  /** @return The odometry rotation of the drive the stream drives. */
+  private Rotation2d driveRotation() {
+    return swerveDrive != null ? swerveDrive.getRotation() : mecanumDrive.getRotation();
+  }
+
+  /** @return The measured field relative speed of the drive the stream drives. */
+  private ChassisVelocities driveFieldRelativeSpeed() {
+    return swerveDrive != null ? swerveDrive.getFieldRelativeSpeed() : mecanumDrive.getFieldRelativeSpeed();
+  }
+
+  /** @return The measured robot relative speed of the drive the stream drives. */
+  private ChassisVelocities driveRobotRelativeSpeed() {
+    return swerveDrive != null ? swerveDrive.getRobotRelativeSpeed() : mecanumDrive.getRobotRelativeSpeed();
+  }
+
+  /** Reset the rotation PID controller of the drive the stream drives. */
+  private void resetDriveRotationPID() {
+    if (swerveDrive != null) {
+      swerveDrive.resetRotationPID();
+    } else {
+      mecanumDrive.resetRotationPID();
+    }
   }
 
   /**
@@ -905,7 +1022,7 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
   private double calculateRotation(double measurementRadians, double setpointRadians) {
     rotationControllerMeasurement = Optional.of(Radians.of(measurementRadians));
     rotationControllerSetpoint = Optional.of(Radians.of(setpointRadians));
-    return requireRotationPID(swerveDrive.getConfig()).calculate(measurementRadians, setpointRadians);
+    return requireRotationPID().calculate(measurementRadians, setpointRadians);
   }
 
   @Override
@@ -931,7 +1048,7 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
     switch (newMode) {
       case TRANSLATION_ONLY -> {
         omegaRadiansPerSecond =
-            calculateRotation(swerveDrive.getRotation().getRadians(), lockedHeading.orElseThrow().getRadians());
+            calculateRotation(driveRotation().getRadians(), lockedHeading.orElseThrow().getRadians());
         speeds = new ChassisVelocities(vxMetersPerSecond, vyMetersPerSecond, omegaRadiansPerSecond);
         break;
       }
@@ -944,7 +1061,7 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
       }
       case HEADING -> {
         omegaRadiansPerSecond = calculateRotation(
-            swerveDrive.getRotation().getRadians(), headingSupplier.orElseThrow().get().in(Radians));
+            driveRotation().getRadians(), headingSupplier.orElseThrow().get().in(Radians));
 
         if (controllerHeadingX.isPresent()
             && controllerHeadingY.isPresent()

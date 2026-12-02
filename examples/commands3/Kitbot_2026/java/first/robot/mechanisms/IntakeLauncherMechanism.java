@@ -9,9 +9,9 @@ import static org.wpilib.units.Units.Pounds;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.util.CANPorts;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.units.measure.Voltage;
 import yams.commands3.config.SmartMotorControllerConfig;
@@ -30,7 +30,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  * {@link first.robot.commands.FuelCommands} combines them with the feeder's commands.
  */
 public class IntakeLauncherMechanism implements Mechanism {
-  private final SparkMax intakeLauncherMotor = new SparkMax(CANPorts.fromBusId(1), INTAKE_LAUNCHER_MOTOR_ID, MotorType.kBrushed);
+  private final SparkMax intakeLauncherMotor = new SparkMax(CANPort.CAN_S0, INTAKE_LAUNCHER_MOTOR_ID, MotorType.kBrushed);
 
   // create the configuration for the launcher roller, set a current limit, and set the motor to
   // inverted so that positive values are used for both intaking and launching

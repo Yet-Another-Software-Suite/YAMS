@@ -10,9 +10,9 @@ import static org.wpilib.units.Units.Pounds;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.util.CANPorts;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.SubsystemBase;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.util.Pair;
 import yams.commands2.config.SmartMotorControllerConfig;
@@ -27,8 +27,8 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 
 /** Intake rollers driven by two brushed motors, open loop, as a YAMS {@link FlyWheel}. */
 public class Intake extends SubsystemBase {
-  private final SparkMax intakeLeader = new SparkMax(CANPorts.fromBusId(1), kLeaderId, MotorType.kBrushed);
-  private final SparkMax intakeFollower = new SparkMax(CANPorts.fromBusId(1), kFollowerId, MotorType.kBrushed);
+  private final SparkMax intakeLeader = new SparkMax(CANPort.CAN_S0, kLeaderId, MotorType.kBrushed);
+  private final SparkMax intakeFollower = new SparkMax(CANPort.CAN_S0, kFollowerId, MotorType.kBrushed);
 
   private final SmartMotorControllerConfig intakeConfig = new SmartMotorControllerConfig(this)
       .withControlMode(ControlMode.OPEN_LOOP)

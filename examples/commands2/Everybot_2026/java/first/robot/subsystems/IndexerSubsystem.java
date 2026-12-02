@@ -9,8 +9,8 @@ import static org.wpilib.units.Units.Pounds;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.util.CANPorts;
 import org.wpilib.command2.SubsystemBase;
+import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.system.DCMotor;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.FlyWheel;
@@ -28,7 +28,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  * commands require both.
  */
 public class IndexerSubsystem extends SubsystemBase {
-  private final SparkMax indexerMotor = new SparkMax(CANPorts.fromBusId(1), INDEXER_MOTOR_ID, MotorType.kBrushed);
+  private final SparkMax indexerMotor = new SparkMax(CANPort.CAN_S0, INDEXER_MOTOR_ID, MotorType.kBrushed);
 
   // create the configuration for the feeder roller and set a current limit
   private final SmartMotorControllerConfig indexerConfig = new SmartMotorControllerConfig(this)
