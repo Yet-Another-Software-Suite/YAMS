@@ -742,7 +742,9 @@ public class SwerveDriveTest {
     tuning.getEntry("modules/drive/enabled").setBoolean(true);
     tuning.getEntry("modules/drive/voltage/setpoint").setDouble(4);
     tuning.getEntry("modules/drive/voltage/enabled").setBoolean(true);
-    tuneFor(0.6);
+    // The wheels start wherever the last test on this hardware left them, and point forward without
+    // optimization, so give them time to turn as far as half a turn.
+    tuneFor(1.2);
     // A closed loop run on the SystemCore, as on a Nova, is stopped so it does not replace the
     // voltage.
     for (SwerveModule module : modules) {
@@ -766,6 +768,53 @@ public class SwerveDriveTest {
     tuning.getEntry("modules/drive/velocity").setDouble(0);
     tuneFor(0.5);
     tuning.getEntry("modules/drive/enabled").setBoolean(false);
+  }
+
+  /**
+   * Drive tuning drives a speed at or below the modules' 0.1 m/s velocity deadband, such as the
+   * generator's 0.1 m/s preset, instead of holding the wheels at zero, from rest and from 1 m/s, and
+   * at the full speed once each wheel points forward, not one cosine compensation scaled down while
+   * it was still turning. Driving the chassis still stops a wheel asked for less than the deadband.
+   */
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("layouts")
+  void driveTuningDrivesSpeedsInsideTheVelocityDeadband(Layout layout) {
+    NetworkTable tuning = buildForTuning(layout);
+    tuning.getEntry("modules/drive/enabled").setBoolean(true);
+    tuning.getEntry("modules/drive/velocity").setDouble(0.1);
+    tuneFor(1.0);
+    for (SwerveModule module : modules) {
+      // Along the robot's forward axis, so a wheel optimization turned around counts the same.
+      assertEquals(0.1, module.getState().velocity * module.getState().angle.getCos(), 0.02, module.getName() + " drives 0.1 m/s from rest");
+    }
+    tuning.getEntry("modules/drive/velocity").setDouble(1);
+    tuneFor(1.0);
+    tuning.getEntry("modules/drive/velocity").setDouble(0.1);
+    tuneFor(1.0);
+    for (SwerveModule module : modules) {
+      assertEquals(0.1, module.getState().velocity * module.getState().angle.getCos(), 0.02, module.getName() + " drives 0.1 m/s from 1 m/s");
+    }
+    tuning.getEntry("modules/drive/velocity").setDouble(0);
+    tuneFor(0.5);
+    tuning.getEntry("modules/drive/enabled").setBoolean(false);
+    tuneFor(0.1);
+
+    // Outside tuning, the deadband still holds a wheel asked for less than 0.1 m/s.
+    var slow = new SwerveModuleVelocity[modules.length];
+    for (int i = 0; i < modules.length; i++) {
+      slow[i] = new SwerveModuleVelocity(0.05, Rotation2d.ZERO);
+    }
+    drive.setSwerveModuleStates(slow);
+    for (SwerveModuleVelocity state : drive.getDesiredModuleStates()) {
+      assertEquals(0, state.velocity, 1e-9, "the deadband holds a wheel asked for 0.05 m/s");
+    }
+
+    // Optimization may have turned a wheel around: leave every wheel pointing forward for the next
+    // test on this hardware.
+    for (SwerveModule module : modules) {
+      module.getAzimuthMotorController().setPosition(Degrees.of(0));
+    }
+    runFor(1.0);
   }
 
   @ParameterizedTest(name = "{0}")

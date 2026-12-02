@@ -285,6 +285,21 @@ class SwerveModuleConfig {
       const swerve::SwerveModuleVelocityWithAzimuth& measured) const;
 
   /**
+   * The state drive tuning sends: optimized as GetOptimizedState() does, but without the velocity
+   * deadband, so a slow speed such as 0.1 m/s is driven instead of held at zero, and without cosine
+   * compensation. Tuning sends a state once, so compensation worked out while the wheel is still
+   * turning would leave it slower than the setpoint for good. A wheel asked for no speed at all
+   * holds its angle, as the deadband would hold it.
+   *
+   * @param state Input state.
+   * @param measured The module's measured state.
+   * @return Optimized state.
+   */
+  wpi::math::SwerveModuleVelocity GetTuningState(
+      wpi::math::SwerveModuleVelocity state,
+      const swerve::SwerveModuleVelocityWithAzimuth& measured) const;
+
+  /**
    * The scale cosine compensation applies to a wheel aimed at the desired angle: the cosine of the
    * azimuth error, and never below zero. It is 1 when cosine compensation is off.
    *

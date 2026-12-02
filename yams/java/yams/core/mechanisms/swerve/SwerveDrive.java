@@ -267,6 +267,19 @@ public class SwerveDrive {
   }
 
   /**
+   * Set the {@link SwerveModuleVelocity}s of the swerve drive for drive tuning: without the modules'
+   * velocity deadband or cosine compensation, so every wheel drives the setpoint once it points the
+   * right way, even a slow one such as 0.1 m/s.
+   *
+   * @param states {@link SwerveModuleVelocity}s to use, FL, FR, BL, BR.
+   */
+  public void setSwerveModuleStatesForTuning(SwerveModuleVelocity[] states) {
+    for (int i = 0; i < states.length; i++) {
+      m_desiredModuleStates[i] = m_modules[i].setSwerveModuleStateForTuning(states[i]);
+    }
+  }
+
+  /**
    * Set the {@link SwerveModuleVelocity}s of the swerve drive directly, with an additional drive
    * wheel feedforward {@link Force} applied per module, e.g. from a PathPlanner set-point
    * generator.

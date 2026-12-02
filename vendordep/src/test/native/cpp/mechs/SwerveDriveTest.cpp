@@ -809,6 +809,38 @@ TEST_CASE_METHOD(SwerveDriveTestFixture,
   }
 }
 
+// SetSwerveModuleStatesForTuning sends a speed at or below the velocity deadband, as drive live
+// tuning does, where SetSwerveModuleStates holds the wheel at zero. Java's
+// driveTuningDrivesSpeedsInsideTheVelocityDeadband checks the wheels then reach it.
+TEST_CASE_METHOD(SwerveDriveTestFixture,
+                 "SwerveDriveTest.ForTuningSendsSpeedsInsideTheVelocityDeadband",
+                 "[SwerveDriveTest]") {
+  for (auto* cfg : {&m_flCfg, &m_frCfg, &m_blCfg, &m_brCfg}) {
+    cfg->WithVelocityDeadband(0.1_mps);
+  }
+  wpi::util::array<wpi::math::SwerveModuleVelocity, 4> slow{wpi::util::empty_array};
+  for (auto& state : slow) state = wpi::math::SwerveModuleVelocity{0.1_mps, wpi::math::Rotation2d{}};
+
+  m_drive->SetSwerveModuleStatesForTuning(slow);
+  for (const auto& state : m_drive->GetDesiredModuleStates()) {
+    // Optimization may turn the wheel around and reverse it.
+    CHECK(wpi::units::math::abs(state.velocity).value() == Catch::Approx(0.1).margin(1e-9));
+  }
+  m_drive->SetSwerveModuleStates(slow);
+  for (const auto& state : m_drive->GetDesiredModuleStates()) {
+    CHECK(state.velocity.value() == Catch::Approx(0.0).margin(1e-9));
+  }
+  // A wheel asked for no speed at all holds its angle, as the deadband would.
+  for (auto& state : slow) state = wpi::math::SwerveModuleVelocity{0_mps, wpi::math::Rotation2d{90_deg}};
+  m_drive->SetSwerveModuleStatesForTuning(slow);
+  auto modules = m_drive->GetConfig().GetModules();
+  auto desired = m_drive->GetDesiredModuleStates();
+  for (size_t i = 0; i < 4; ++i) {
+    CHECK(desired[i].angle.Degrees().value() ==
+          Catch::Approx(modules[i]->GetState().angle.Degrees().value()).margin(1e-6));
+  }
+}
+
 // Optimization reverses the wheel when that is the shorter turn, and then keeps the orientation the
 // wheel was sent to instead of reversing it back for a target that moved a little.
 TEST_CASE_METHOD(SwerveDriveTestFixture,

@@ -84,6 +84,14 @@ wpi::math::SwerveModuleVelocity SwerveModule::SetSwerveModuleState(
   return state;
 }
 
+wpi::math::SwerveModuleVelocity SwerveModule::SetSwerveModuleStateForTuning(
+    wpi::math::SwerveModuleVelocity state) {
+  state = m_config->GetTuningState(state, GetState());
+  m_driveMotorController->SetVelocity(state.velocity + GetCouplingVelocity());
+  m_azimuthMotorController->SetPosition(wpi::units::degree_t{state.angle.Degrees()});
+  return state;
+}
+
 wpi::math::SwerveModuleVelocity SwerveModule::SetSwerveModuleState(
     wpi::math::SwerveModuleVelocity state, wpi::units::newton_t feedforwardForce) {
   const wpi::math::Rotation2d requestedAngle = state.angle;

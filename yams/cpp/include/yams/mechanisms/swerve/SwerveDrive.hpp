@@ -332,6 +332,22 @@ class SwerveDrive {
   }
 
   /**
+   * Command the swerve modules for drive tuning: without their velocity deadband or cosine
+   * compensation, so every wheel drives the setpoint once it points the right way, even a slow one
+   * such as 0.1 m/s.
+   *
+   * @param states Array of states (one per module, clockwise from front-left).
+   */
+  void SetSwerveModuleStatesForTuning(
+      wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states) {
+    std::scoped_lock lock{m_mutex};
+    for (size_t i = 0; i < NumModules; ++i) {
+      m_desiredModuleStates[i] =
+          m_config->GetModules()[i]->SetSwerveModuleStateForTuning(states[i]);
+    }
+  }
+
+  /**
    * Set the swerve module states with a feedforward force on each drive wheel.
    *
    * @param states Module states, in the order the modules were given.
@@ -1240,7 +1256,9 @@ void SwerveDriveTelemetry::ApplyTuningValues(mechanisms::swerve::SwerveDrive<Num
                       doubleFields.at(DoubleTelemetryField::ModulesDriveVelocity).Get()},
                   driveAngles[i]};
             }
-            drive->SetSwerveModuleStates(states);
+            // Without the velocity deadband or cosine compensation, so a slow speed such as 0.1 m/s
+            // is driven, and the speed isn't scaled for good by an angle the wheel is turning from.
+            drive->SetSwerveModuleStatesForTuning(states);
           }
           break;
         case TuningMode::DriveVoltage:
@@ -1395,7 +1413,7 @@ void SwerveDriveTelemetry::ApplyTuningValues(mechanisms::swerve::SwerveDrive<Num
             states[i] = wpi::math::SwerveModuleVelocity{wpi::units::meters_per_second_t{dt.Get()},
                                                         driveAngles[i]};
           }
-          drive->SetSwerveModuleStates(states);
+          drive->SetSwerveModuleStatesForTuning(states);
         }
         break;
       case DoubleTelemetryField::ModulesDriveVoltage:
