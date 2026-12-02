@@ -71,12 +71,15 @@ jobs:
             WARM_TASKS=${{ matrix.warm-tasks }}
             WARM_CHECK=${{ matrix.warm-check }}
           push: ${{ github.event_name != 'pull_request' }}
+          # One package version per image, so the cleanup below counts images. With provenance on,
+          # buildx adds an untagged attestation version with each push.
+          provenance: false
           tags: |
             ${{ env.IMAGE }}:${{ matrix.tag }}
             ${{ env.IMAGE }}:${{ matrix.tag }}-${{ github.sha }}
 
-  # Each push leaves the previous images under their commit tags. Keep the newest few, to roll back
-  # to, and delete the rest so the package doesn't keep growing.
+  # Each push leaves the previous images under their commit tags. Keep the newest 3 of each image
+  # (trixie and aarch64-trixie, so 6 versions), to roll back to, and delete the rest.
   cleanup:
     name: Delete old CI images
     needs: [image]
@@ -89,4 +92,4 @@ jobs:
         with:
           package-name: yams-ci
           package-type: container
-          min-versions-to-keep: 10
+          min-versions-to-keep: 6
