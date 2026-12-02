@@ -42,8 +42,10 @@ jobs:
           - tag: trixie
             base-image: wpilib/systemcore-cross-debian:trixie
             apt-packages: doxygen graphviz python3
-            warm-tasks: compileTestJava installYAMSTestLinuxx86-64DebugGoogleTestExe
-            warm-check: build/install
+            # One small Java test, so the natives the tests load at runtime are in it too, then the
+            # Linux and SystemCore publishes. Each -Ponly... flag needs its own Gradle run.
+            warm-tasks: test --tests yams.core.motorcontrollers.MomentOfInertiaTest installYAMSTestLinuxx86-64DebugGoogleTestExe; publish -Ponlylinuxx64; publish -Ponlylinuxsystemcore
+            warm-check: build/install build/maven
           # Build - Arm64. It publishes without the C++ docs, so no doxygen.
           - tag: aarch64-trixie
             base-image: wpilib/aarch64-cross-debian:trixie
