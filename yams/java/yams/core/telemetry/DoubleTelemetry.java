@@ -140,13 +140,13 @@ public class DoubleTelemetry<F> {
     }
     if (tuningTable != null && tunable) {
       topic = tuningTable.getDoubleTopic(key);
-      subPublisher = !unit.equals("none") ? topic.publishEx("double", unitMetadata(unit)) : topic.publish();
+      subPublisher = !unit.equals("none") ? topic.publishEx("double", "{\"unit\": \"" + unit + "\"}") : topic.publish();
       subscriber = Optional.of(topic.subscribe(defaultValue));
       subPublisher.setDefault(defaultValue);
     } else {
       assert dataTable != null;
       topic = dataTable.getDoubleTopic(key);
-      publisher = Optional.of(!unit.equals("none") ? topic.publishEx("double", unitMetadata(unit)) : topic.publish());
+      publisher = Optional.of(!unit.equals("none") ? topic.publishEx("double", "{\"unit\": \"" + unit + "\"}") : topic.publish());
       publisher.get().setDefault(defaultValue);
     }
   }
@@ -163,20 +163,8 @@ public class DoubleTelemetry<F> {
       }
       prefix += unit + "/";
       dataLogEntry = Optional.of(new DoubleLogEntry(DataLogManager.getLog(), prefix + key,
-                                                    unit.equals("none") ? "" : unitMetadata(unit)));
+                                                    unit.equals("none") ? "" : "{\"unit\": \"" + unit + "\"}"));
     }
-  }
-
-  /**
-   * The NetworkTables and DataLog metadata for a unit, which AdvantageScope and Elastic read to label
-   * and convert the field. Both look for a {@code "unit"} key, the name WPILib's {@code Telemetry}
-   * uses.
-   *
-   * @param unit Unit name, like {@code "meters"} or {@code "rotations_per_second"}.
-   * @return The metadata JSON.
-   */
-  static String unitMetadata(String unit) {
-    return "{\"unit\": \"" + unit + "\"}";
   }
 
   /**

@@ -217,10 +217,9 @@ class DoubleTelemetry {
     std::string path = prefix;
     if (!path.empty() && path.back() != '/') path += '/';
     path += m_unit + '/' + m_key;
-    // The unit metadata AdvantageScope reads from the log, as it does from the NT topic.
-    std::string metadata =
-        m_unit != "none" ? wpi::util::json::object("unit", std::string{m_unit}).to_string() : "";
-    m_dataLogEntry = wpi::log::DoubleLogEntry{wpi::DataLogManager::GetLog(), path, metadata};
+    m_dataLogEntry = wpi::log::DoubleLogEntry{
+        wpi::DataLogManager::GetLog(), path,
+        m_unit != "none" ? "{\"unit\": \"" + m_unit + "\"}" : std::string{}};
   }
 
   /**

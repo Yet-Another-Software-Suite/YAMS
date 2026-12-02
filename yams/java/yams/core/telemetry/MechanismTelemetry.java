@@ -89,7 +89,7 @@ public class MechanismTelemetry {
    */
   public void setupLoopTime() {
     var loopTimePublisherTopic = networkTable.getDoubleTopic("loopTime");
-    loopTimePublisher = Optional.of(loopTimePublisherTopic.publishEx("double", DoubleTelemetry.unitMetadata("second")));
+    loopTimePublisher = Optional.of(loopTimePublisherTopic.publishEx("double", "{\"unit\": \"second\"}"));
   }
 
   /**
@@ -167,7 +167,7 @@ public class MechanismTelemetry {
    */
   public DoubleConsumer publishDouble(String key, String unit) {
     var topic = networkTable.getDoubleTopic(key);
-    String metadata = unit != null ? DoubleTelemetry.unitMetadata(unit) : "";
+    String metadata = unit != null ? "{\"unit\": \"" + unit + "\"}" : "";
     DoublePublisher publisher = unit != null ? topic.publishEx("double", metadata) : topic.publish();
     Optional<DoubleLogEntry> logEntry = dataLogName.map(prefix -> new DoubleLogEntry(DataLogManager.getLog(), prefix + "/" + key, metadata));
     return value -> {
