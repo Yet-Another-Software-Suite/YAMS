@@ -122,9 +122,40 @@ jobs:
             python3 .github/scripts/select_test_groups.py --all | tee -a "$GITHUB_OUTPUT"
           fi
 
+  # Compiles the C++ unit tests once. Each test group below downloads the result and runs only its
+  # own tags, instead of every group compiling YAMS and its tests (about 3.5 minutes) on its own.
+  build-cpp-tests:
+    name: Build - C++ unit tests
+    needs: [validation, select-tests]
+    if: needs.select-tests.outputs.cpp != '[]'
+    runs-on: ubuntu-latest
+    container: wpilib/systemcore-cross-debian:trixie
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: vendordep
+    steps:
+      - uses: actions/checkout@v7
+      - name: Configure git safe directory
+        run: git config --global --add safe.directory /__w/${{ github.event.repository.name }}/${{ github.event.repository.name }}
+      - run: chmod +x gradlew
+      - name: Install toolchain
+        run: ./gradlew installSystemCoreToolchain
+      - name: Compile the C++ unit tests
+        run: ./gradlew installYAMSTestLinuxx86-64DebugGoogleTestExe
+      # A tarball keeps the executable bits, which upload-artifact drops.
+      - name: Pack the C++ unit tests
+        run: tar -czf ../cpp-tests.tar.gz -C build/install .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cpp-tests
+          path: cpp-tests.tar.gz
+          retention-days: 1
+
   test-cpp:
     name: C++ unit tests - ${{ matrix.group }}
-    needs: [build-linux, select-tests]
+    needs: [build-cpp-tests, select-tests]
     if: needs.select-tests.outputs.cpp != '[]'
     runs-on: ubuntu-latest
     container: wpilib/systemcore-cross-debian:trixie
@@ -140,15 +171,21 @@ jobs:
         include: ${{ fromJson(needs.select-tests.outputs.cpp) }}
     steps:
       - uses: actions/checkout@v7
-      - run: chmod +x gradlew
-      - name: Install toolchain
-        run: ./gradlew installSystemCoreToolchain
       - uses: actions/download-artifact@v7
         with:
-          name: maven-linux
-          path: vendordep/build/maven/
+          name: cpp-tests
+      - name: Unpack the C++ unit tests
+        run: mkdir -p build/install && tar -xzf ../cpp-tests.tar.gz -C build/install
       - name: C++ unit tests - ${{ matrix.group }}
-        run: ./gradlew catchTests "-PcatchFilter=${{ matrix.catch-filter }}"
+        env:
+          CATCH_FILTER: ${{ matrix.catch-filter }}
+        run: |
+          # The install script next to lib/ sets the library path and starts the test executable.
+          exe=$(find build/install -type f -perm -u+x ! -path '*/lib/*' | grep -i 'linuxx86-64' | head -1)
+          if [ -z "$exe" ]; then find build/install; echo "No C++ test executable found"; exit 1; fi
+          mkdir -p build/test-results/catch2
+          "$exe" "$CATCH_FILTER" --reporter console \
+            --reporter "JUnit::out=$PWD/build/test-results/catch2/YAMSTest.xml"
       - name: Test summary
         if: always()
         run: |
@@ -222,10 +259,9 @@ jobs:
         if: runner.os != 'Windows'
         run: chmod +x gradlew
       - uses: gradle/actions/setup-gradle@v6
-      - name: Install toolchain
-        run: ${{matrix.gradlew}} installSystemCoreToolchain
-      - name: Build java and C++
-        run: ${{matrix.gradlew}} build
+      # Publish builds Java and this platform's C++ library. A plain build would also cross compile
+      # for the SystemCore, which Build - SystemCore already does, and rerun the Java unit tests,
+      # which the Java unit test groups already run.
       - name: Publish
         run: ${{ matrix.gradlew }} publish ${{ matrix.build-options }}
       - uses: actions/upload-artifact@v7

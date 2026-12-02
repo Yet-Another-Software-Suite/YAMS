@@ -1,0 +1,7 @@
+# Only the YAMS sources and the vendordep build go into the image build.
+*
+!yams
+!vendordep
+vendordep/build
+vendordep/.gradle
+vendordep/.idea
