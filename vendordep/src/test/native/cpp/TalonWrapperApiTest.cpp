@@ -71,6 +71,31 @@ TEST_CASE_METHOD(TalonApiFixture, "TalonApi.FOC", "[TalonApi]") {
   }
 }
 
+TEST_CASE_METHOD(TalonApiFixture, "TalonApi.FOCFromDCMotor", "[TalonApi]") {
+  {
+    // The non-FOC Kraken X60 drives without FOC, and EnableFOC() switches to the FOC Kraken X60.
+    auto cfg = ApiConfig();
+    TalonFXWrapper smc{&hw.fx, wpi::math::DCMotor::KrakenX60(1), &cfg};
+    smc.SetPosition(0.5_tr);
+    CHECK(AppliedControlField(hw.fx, "EnableFOC") == "0");
+    smc.EnableFOC();
+    smc.SetPosition(0.25_tr);
+    CHECK(AppliedControlField(hw.fx, "EnableFOC") == "1");
+    CHECK(smc.GetDCMotor().freeSpeed == wpi::math::DCMotor::KrakenX60FOC(1).freeSpeed);
+  }
+  {
+    // The FOC Kraken X60 drives with FOC, and DisableFOC() switches to the non-FOC Kraken X60.
+    auto cfg = ApiConfig();
+    TalonFXWrapper smc{&hw.fx, wpi::math::DCMotor::KrakenX60FOC(1), &cfg};
+    smc.SetPosition(0.5_tr);
+    CHECK(AppliedControlField(hw.fx, "EnableFOC") == "1");
+    smc.DisableFOC();
+    smc.SetPosition(0.25_tr);
+    CHECK(AppliedControlField(hw.fx, "EnableFOC") == "0");
+    CHECK(smc.GetDCMotor().freeSpeed == wpi::math::DCMotor::KrakenX60(1).freeSpeed);
+  }
+}
+
 TEST_CASE_METHOD(TalonApiFixture, "TalonApi.CANdiPWMSelection", "[TalonApi]") {
   configs::TalonFXConfiguration vendor;
   vendor.Feedback.FeedbackSensorSource = signals::FeedbackSensorSourceValue::SyncCANdiPWM1;

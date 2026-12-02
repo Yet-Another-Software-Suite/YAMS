@@ -104,25 +104,33 @@ import yams.core.telemetry.SmartMotorControllerTelemetry.DoubleTelemetryField;
  * the wrapping maximum, from 0 to 1 rotation. Without continuous wrapping, the encoder keeps its
  * own range.
  *
+ * <p><b>FOC:</b> the {@link DCMotor} decides whether the Talon FX drives with FOC: the FOC version of the Kraken
+ * X60, Kraken X44 or Falcon 500, such as {@code DCMotor.getKrakenX60Foc(1)}, drives with FOC, and the non-FOC
+ * version without. Another motor drives with FOC, Phoenix's default. {@link #enableFOC()} and
+ * {@link #disableFOC()} change it, and switch the {@link DCMotor} to the matching version, so the simulation
+ * models the motor as the Talon FX drives it. FOC needs a Phoenix Pro license on the robot.
+ *
  * <h2>Example</h2>
  *
  * <pre>{@code
- * // Configure and create a Kraken X60 TalonFX on CAN ID 5
+ * // Configure and create a Kraken X60 TalonFX on CAN ID 5, driven with FOC
  * SmartMotorControllerConfig config = new SmartMotorControllerConfig()
  *     .withMotorInverted(false)
  *     .withStatorCurrentLimit(Amps.of(60))
  *     .withSupplyCurrentLimit(Amps.of(80))
  *     .withClosedLoopController(0.3, 0.1, 0.12);
  * SmartMotorController motor = new TalonFXWrapper(
- *     new TalonFX(5), DCMotor.getKrakenX60(1), config);
+ *     new TalonFX(5), DCMotor.getKrakenX60Foc(1), config);
  * Elevator elevator = new Elevator(new ElevatorConfig(motor).withDrumRadius(Inches.of(1)));
  * }</pre>
  */
 public class TalonFXWrapper extends SmartMotorController {
   /** {@link TalonFX} motor controller */
   private final TalonFX m_talonfx;
-  /** {@link DCMotor} controlled by {@link TalonFX} */
-  private final DCMotor m_dcmotor;
+  /**
+   * {@link DCMotor} controlled by {@link TalonFX}: its FOC or non-FOC version, as the requests use FOC or not.
+   */
+  private DCMotor m_dcmotor;
   /** Configurator */
   private final TalonFXConfigurator m_configurator;
   /** Control request slot. */
@@ -171,6 +179,8 @@ public class TalonFXWrapper extends SmartMotorController {
   private boolean expEnabled = false;
   /** {@link DCMotorSim} for the {@link TalonFX}. */
   private Optional<DCMotorSim> m_dcmotorSim = Optional.empty();
+  /** Whether the position and velocity requests use FOC, from the {@link DCMotor} the Talon FX drives. */
+  private boolean m_foc = true;
   /** Alert shown when the starting position is not applied because an external encoder is used. */
   private Alert m_startingPositionExternalEncoderAlert;
   /** Alert shown when a zero offset is set without an external encoder present. */
@@ -204,6 +214,65 @@ public class TalonFXWrapper extends SmartMotorController {
   }
 
   /**
+   * The non-FOC and FOC versions of the motors a Talon FX drives, for 1 to 4 motors: the Kraken X60, the Kraken X44
+   * and the Falcon 500.
+   */
+  private static final DCMotor[][] kFOCVariants = focVariants();
+
+  private static DCMotor[][] focVariants() {
+    DCMotor[][] variants = new DCMotor[12][];
+    for (int i = 1; i <= 4; i++) {
+      variants[3 * (i - 1)] = new DCMotor[]{DCMotor.getKrakenX60(i), DCMotor.getKrakenX60Foc(i)};
+      variants[3 * (i - 1) + 1] = new DCMotor[]{DCMotor.getKrakenX44(i), DCMotor.getKrakenX44Foc(i)};
+      variants[3 * (i - 1) + 2] = new DCMotor[]{DCMotor.getFalcon500(i), DCMotor.getFalcon500Foc(i)};
+    }
+    return variants;
+  }
+
+  private static boolean sameMotor(DCMotor a, DCMotor b) {
+    return a.stallTorque == b.stallTorque && a.stallCurrent == b.stallCurrent && a.freeCurrent == b.freeCurrent && a.freeSpeed == b.freeSpeed && a.nominalVoltage == b.nominalVoltage;
+  }
+
+  /**
+   * Whether a {@link DCMotor} is the FOC version of its motor, such as {@link DCMotor#getKrakenX60Foc(int)}.
+   *
+   * @param motor {@link DCMotor} the Talon FX drives.
+   * @return True for an FOC version, false for a non-FOC version, and empty for another motor.
+   */
+  static Optional<Boolean> isFOCMotor(DCMotor motor) {
+    for (DCMotor[] variant : kFOCVariants) {
+      if (sameMotor(motor, variant[1])) {
+        return Optional.of(true);
+      }
+      if (sameMotor(motor, variant[0])) {
+        return Optional.of(false);
+      }
+    }
+    return Optional.empty();
+  }
+
+  /**
+   * The FOC or non-FOC version of a {@link DCMotor}.
+   *
+   * @param motor {@link DCMotor} the Talon FX drives.
+   * @param foc   Whether to get the FOC version.
+   * @return The version of the Kraken X60, Kraken X44 or Falcon 500, or the given motor for another motor.
+   */
+  static DCMotor withFOC(DCMotor motor, boolean foc) {
+    for (DCMotor[] variant : kFOCVariants) {
+      if (sameMotor(motor, variant[0]) || sameMotor(motor, variant[1])) {
+        return foc ? variant[1] : variant[0];
+      }
+    }
+    return motor;
+  }
+
+  /** Create the {@link DCMotorSim} for {@link #m_dcmotor}. */
+  private DCMotorSim createDCMotorSim() {
+    return new DCMotorSim(Models.singleJointedArmFromPhysicalConstants(m_dcmotor, m_config.getMOI(), m_config.getGearing().getMechanismToRotorRatio()), m_dcmotor);
+  }
+
+  /**
    * Create the {@link TalonFX} wrapper
    *
    * @param controller  {@link TalonFX}
@@ -225,6 +294,10 @@ public class TalonFXWrapper extends SmartMotorController {
     this.m_talonfx = controller;
     this.m_dcmotor = motor;
     this.m_config = smartConfig;
+    // The FOC version of a motor, such as DCMotor.getKrakenX60Foc(1), drives it with FOC, and the non-FOC version
+    // without. Another motor keeps Phoenix's default, FOC.
+    m_foc = isFOCMotor(motor).orElse(true);
+    setBuiltInRequestsFOC(m_foc);
     m_systemCoreClosedLoopAlert = Optional.of(new Alert("YAMS", buildAlertId("TalonFX", m_talonfx.getDeviceID(), "ClosedLoop"), getName() + " closed loop controller is running on the SystemCore.", Alert.Level.MEDIUM));
     m_startingPositionExternalEncoderAlert = new Alert("YAMS", buildAlertId("TalonFX", m_talonfx.getDeviceID(), "StartingPosition"), getName() + " starting position is not applied because an external encoder is used!", Alert.Level.HIGH);
     m_zeroOffsetNoExternalEncoderAlert = new Alert("YAMS", buildAlertId("TalonFX", m_talonfx.getDeviceID(), "ZeroOffset"), getName() + " zero offset is not supported without an external encoder.", Alert.Level.HIGH);
@@ -275,7 +348,21 @@ public class TalonFXWrapper extends SmartMotorController {
   }
 
   /**
-   * Configure FOC for the current position and velocity control requests.
+   * Set FOC on every position and velocity request YAMS chooses from, so the request the config picks uses it.
+   *
+   * @param foc FOC state.
+   */
+  private void setBuiltInRequestsFOC(boolean foc) {
+    m_simplePositionReq.withEnableFOC(foc);
+    m_simpleVelocityReq.withEnableFOC(foc);
+    m_trapPositionReq.withEnableFOC(foc);
+    m_trapVelocityReq.withEnableFOC(foc);
+    m_expoPositionReq.withEnableFOC(foc);
+  }
+
+  /**
+   * Configure FOC for the position and velocity control requests, and drive the FOC or non-FOC version of the
+   * {@link DCMotor} to match, which the simulation and {@link #getDCMotor()} use.
    *
    * @param foc FOC state.
    * @throws SmartMotorControllerConfigurationException if the position or velocity control request
@@ -322,10 +409,24 @@ public class TalonFXWrapper extends SmartMotorController {
       default:
         throw new SmartMotorControllerConfigurationException("TalonFX(" + m_talonfx.getDeviceID() + ") does not support the '" + m_velocityReq.getName() + "' control request!", "Cannot use given control request", "withVendorControlRequest()");
     }
+    setBuiltInRequestsFOC(foc);
+    m_foc = foc;
+    DCMotor motor = withFOC(m_dcmotor, foc);
+    boolean changed = motor != m_dcmotor && !sameMotor(motor, m_dcmotor);
+    m_dcmotor = motor;
+    // Simulate the motor the requests now drive, from where the mechanism is.
+    if (changed && m_dcmotorSim.isPresent() && m_simSupplier.isPresent() && m_simSupplier.get() instanceof DCMotorSimSupplier) {
+      DCMotorSim previous = m_dcmotorSim.get();
+      DCMotorSim sim = createDCMotorSim();
+      sim.setState(previous.getAngularPosition(), previous.getAngularVelocity());
+      m_dcmotorSim = Optional.of(sim);
+      setSimSupplier(new DCMotorSimSupplier(sim, this));
+    }
   }
 
   /**
-   * Enable FOC control, ignored if the device isn't PRO licensed.
+   * Enable FOC control, ignored if the device isn't PRO licensed, and drive the FOC version of the
+   * {@link DCMotor}, such as {@code DCMotor.getKrakenX60Foc(1)} for a Kraken X60.
    *
    * @return {@link TalonFXWrapper} for ease of use.
    * @throws SmartMotorControllerConfigurationException if the position or velocity control request
@@ -339,7 +440,8 @@ public class TalonFXWrapper extends SmartMotorController {
   }
 
   /**
-   * Disable FOC control, ignored if the device isn't PRO licensed.
+   * Disable FOC control, ignored if the device isn't PRO licensed, and drive the non-FOC version of
+   * the {@link DCMotor}, such as {@code DCMotor.getKrakenX60(1)} for a Kraken X60.
    *
    * @return {@link TalonFXWrapper} for ease of use.
    * @throws SmartMotorControllerConfigurationException if the position or velocity control request
@@ -357,7 +459,7 @@ public class TalonFXWrapper extends SmartMotorController {
     if (RobotBase.isSimulation()) {
       var setupRan = m_dcmotorSim.isPresent();
       if (!setupRan) {
-        m_dcmotorSim = Optional.of(new DCMotorSim(Models.singleJointedArmFromPhysicalConstants(m_dcmotor, m_config.getMOI(), m_config.getGearing().getMechanismToRotorRatio()), m_dcmotor));
+        m_dcmotorSim = Optional.of(createDCMotorSim());
         setSimSupplier(new DCMotorSimSupplier(m_dcmotorSim.get(), this));
         m_defaultMomentOfInertiaAlert.set(!m_config.isMomentOfInertiaConfigured());
       }
