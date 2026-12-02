@@ -172,32 +172,38 @@ lower-joint or upper-joint <a href="../mechanisms/config/ArmConfig.html" title="
 <div class="block">Thrown by <a href="../gearing/GearBox.html" title="class in yams.core.gearing"><code>GearBox</code></a> and <a href="../gearing/Sprocket.html" title="class in yams.core.gearing"><code>Sprocket</code></a> when a gear
 stage string is not in the required <code>"IN:OUT"</code> format.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab5"><a href="MotorNotPresentException.html" title="class in yams.core.exceptions">MotorNotPresentException</a></div>
+<div class="col-first even-row-color class-summary class-summary-tab5"><a href="MecanumDriveConfigurationException.html" title="class in yams.core.exceptions">MecanumDriveConfigurationException</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab5">
+<div class="block">Thrown by <a href="../mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum"><code>MecanumDrive</code></a> or
+<a href="../mechanisms/config/MecanumDriveConfig.html" title="class in yams.core.mechanisms.config"><code>MecanumDriveConfig</code></a> when a required field is missing or a config
+invariant is violated, such as driving to a pose without a translation or rotation controller.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab5"><a href="MotorNotPresentException.html" title="class in yams.core.exceptions">MotorNotPresentException</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab5">
 <div class="block">Thrown by a <a href="../mechanisms/SmartMechanism.html" title="class in yams.core.mechanisms"><code>SmartMechanism</code></a> subclass when the primary
 <a href="../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a> has not been set before the mechanism attempts
 to use it.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab5"><a href="NoStagesGivenException.html" title="class in yams.core.exceptions">NoStagesGivenException</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab5">
+<div class="col-first even-row-color class-summary class-summary-tab5"><a href="NoStagesGivenException.html" title="class in yams.core.exceptions">NoStagesGivenException</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab5">
 <div class="block">Thrown by <a href="../gearing/GearBox.html" title="class in yams.core.gearing"><code>GearBox</code></a>, <a href="../gearing/Sprocket.html" title="class in yams.core.gearing"><code>Sprocket</code></a>, and
 <a href="../math/SmartMath.html" title="class in yams.core.math"><code>SmartMath</code></a> when a gear reduction calculation is requested but no gear stages were
 supplied.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab5"><a href="PivotConfigurationException.html" title="class in yams.core.exceptions">PivotConfigurationException</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab5">
+<div class="col-first odd-row-color class-summary class-summary-tab5"><a href="PivotConfigurationException.html" title="class in yams.core.exceptions">PivotConfigurationException</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab5">
 <div class="block">Thrown by <a href="../mechanisms/positional/Pivot.html" title="class in yams.core.mechanisms.positional"><code>Pivot</code></a> or
 <a href="../mechanisms/config/PivotConfig.html" title="class in yams.core.mechanisms.config"><code>PivotConfig</code></a> when a required field in
 <a href="../mechanisms/config/PivotConfig.html" title="class in yams.core.mechanisms.config"><code>PivotConfig</code></a> is missing or invalid.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab5"><a href="SmartMotorControllerConfigurationException.html" title="class in yams.core.exceptions">SmartMotorControllerConfigurationException</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab5">
+<div class="col-first even-row-color class-summary class-summary-tab5"><a href="SmartMotorControllerConfigurationException.html" title="class in yams.core.exceptions">SmartMotorControllerConfigurationException</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab5">
 <div class="block">Thrown by <a href="../motorcontrollers/SmartMotorControllerConfig.html" title="class in yams.core.motorcontrollers"><code>SmartMotorControllerConfig</code></a> or a
 <a href="../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a> wrapper when the applied configuration contains
 conflicting, incomplete, or incompatible settings.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab5"><a href="SwerveDriveConfigurationException.html" title="class in yams.core.exceptions">SwerveDriveConfigurationException</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab5">
+<div class="col-first odd-row-color class-summary class-summary-tab5"><a href="SwerveDriveConfigurationException.html" title="class in yams.core.exceptions">SwerveDriveConfigurationException</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab5">
 <div class="block">Thrown by <a href="../mechanisms/swerve/SwerveDrive.html" title="class in yams.core.mechanisms.swerve"><code>SwerveDrive</code></a> or
 <a href="../mechanisms/config/SwerveDriveConfig.html" title="class in yams.core.mechanisms.config"><code>SwerveDriveConfig</code></a> when a required field is missing or a config
 invariant is violated.</div>

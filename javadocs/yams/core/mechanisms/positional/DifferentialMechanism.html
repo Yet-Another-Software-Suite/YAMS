@@ -355,7 +355,12 @@ movement plane, then twisted about its own length.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updateTelemetry</span>()</div>
 <div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="../SmartMechanism.html#updateTelemetry()">SmartMechanism</a></code></span></div>
-<div class="block">Update the mechanism's telemetry.</div>
+<div class="block">Update the mechanism's telemetry.
+
+<p>YAMS's mechanisms hold the mechanism's lock while this runs, so <a href="../SmartMechanism.html#simIterate()"><code>SmartMechanism.simIterate()</code></a> can run from its own
+thread, such as a <code>Notifier</code> stepping the simulation every millisecond, while the
+robot loop runs <a href="../SmartMechanism.html#updateTelemetry()"><code>SmartMechanism.updateTelemetry()</code></a>. The motor controller is not thread safe: its setpoints and
+getters do not take this lock.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../SmartMechanism.html#updateTelemetry()">updateTelemetry</a></code>&nbsp;in class&nbsp;<code><a href="../SmartMechanism.html" title="class in yams.core.mechanisms">SmartMechanism</a></code></dd>
@@ -369,7 +374,12 @@ movement plane, then twisted about its own length.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">simIterate</span>()</div>
 <div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="../SmartMechanism.html#simIterate()">SmartMechanism</a></code></span></div>
-<div class="block">Iterate sim</div>
+<div class="block">Iterate sim
+
+<p>YAMS's mechanisms hold the mechanism's lock while this runs, so <a href="../SmartMechanism.html#simIterate()"><code>SmartMechanism.simIterate()</code></a> can run from its own
+thread, such as a <code>Notifier</code> stepping the simulation every millisecond, while the
+robot loop runs <a href="../SmartMechanism.html#updateTelemetry()"><code>SmartMechanism.updateTelemetry()</code></a>. The motor controller is not thread safe: its setpoints and
+getters do not take this lock.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../SmartMechanism.html#simIterate()">simIterate</a></code>&nbsp;in class&nbsp;<code><a href="../SmartMechanism.html" title="class in yams.core.mechanisms">SmartMechanism</a></code></dd>

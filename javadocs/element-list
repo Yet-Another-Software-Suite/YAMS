@@ -1,8 +1,10 @@
 yams.commands2.config
+yams.commands2.mecanum
 yams.commands2.mechanisms
 yams.commands2.swerve
 yams.commands2.telemetry
 yams.commands3.config
+yams.commands3.mecanum
 yams.commands3.mechanisms
 yams.commands3.swerve
 yams.commands3.telemetry
@@ -13,6 +15,7 @@ yams.core.math
 yams.core.mechanisms
 yams.core.mechanisms.config
 yams.core.mechanisms.config.enums
+yams.core.mechanisms.mecanum
 yams.core.mechanisms.positional
 yams.core.mechanisms.swerve
 yams.core.mechanisms.velocity

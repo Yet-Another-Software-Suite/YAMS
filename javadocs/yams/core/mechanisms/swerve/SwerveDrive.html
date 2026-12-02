@@ -139,7 +139,15 @@ loadScripts(document, 'script');</script>
 
 <p>This core class holds swerve state, odometry, and physics simulation only. Command
 factories such as <code>drive()</code> live on <a href="../../../commands2/swerve/SwerveDrive.html" title="class in yams.commands2.swerve"><code>SwerveDrive</code></a>, which
-extends this class. See that class's Javadoc for a full usage example.</div>
+extends this class. See that class's Javadoc for a full usage example.
+
+<p><a href="#simIterate()"><code>simIterate()</code></a>, <a href="#updateTelemetry()"><code>updateTelemetry()</code></a>, <a href="#addVisionMeasurement(org.wpilib.math.geometry.Pose2d,double)"><code>addVisionMeasurement(Pose2d, double)</code></a>,
+<a href="#setVisionMeasurementStdDevs(org.wpilib.math.linalg.Matrix)"><code>setVisionMeasurementStdDevs(Matrix)</code></a> and <a href="#resetOdometry(org.wpilib.math.geometry.Pose2d)"><code>resetOdometry(Pose2d)</code></a>, which change the pose
+estimator and the simulation, hold the drive's lock. So
+<a href="#simIterate()"><code>simIterate()</code></a> can run from its own thread, such as a <code>Notifier</code> stepping the
+simulation every millisecond, while the robot loop updates telemetry and a vision thread adds measurements.
+Getters read the latest value without the lock. The gyro supplier runs while the lock is held: see
+<a href="../config/SwerveDriveConfig.html#withGyro(java.util.function.Supplier)"><code>SwerveDriveConfig.withGyro(java.util.function.Supplier)</code></a>.</div>
 </div>
 </section>
 <section class="summary">
@@ -183,7 +191,7 @@ extends this class. See that class's Javadoc for a full usage example.</div>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button><button id="method-summary-table-tab6" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab6', 3)" class="table-tab">Deprecated Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -319,8 +327,7 @@ correct.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.math.geometry.Pose2d</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSimPose()" class="member-name-link">getSimPose</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Get the simulated pose of the robot, assuming the <code>SwerveModuleVelocity</code>s commanded to
-the modules are met perfectly.</div>
+<div class="block">Get the simulated pose of the robot, moved by the modules' measured states.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.math.kinematics.SwerveModuleVelocity[]</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStateFromRobotRelativeChassisSpeeds(org.wpilib.math.kinematics.ChassisVelocities)" class="member-name-link">getStateFromRobotRelativeChassisSpeeds</a><wbr>(org.wpilib.math.kinematics.ChassisVelocities&nbsp;robotRelativeChassisSpeeds)</code></div>
@@ -407,7 +414,8 @@ wheel feedforward <code>Force</code> applied per module, e.g.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#simIterate()" class="member-name-link">simIterate</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Simulate the drive, updating the gyroscope based off of module states.</div>
+<div class="block">Simulate the drive: step each module's simulation, then move the simulated pose and gyro by the
+modules' measured states over the time since the last call, at most 0.1 s.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startDriveToPoseTuning()" class="member-name-link">startDriveToPoseTuning</a>()</code></div>
@@ -425,10 +433,12 @@ this <a href="SwerveDrive.html" title="class in yams.core.mechanisms.swerve"><co
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Update the telemetry and <code>SwerveDrivePoseEstimator</code> of the drive.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#zeroGyro()" class="member-name-link">zeroGyro</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Same as <a href="#zeroOdometryHeading()"><code>zeroOdometryHeading()</code></a>: field relative "forward" becomes the way the robot faces.</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code><a href="#zeroGyro()" class="member-name-link">zeroGyro</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6">
+<div class="block"><span class="deprecated-label">Deprecated.</span>
+<div class="deprecation-comment">Use <a href="#zeroOdometryHeading()"><code>zeroOdometryHeading()</code></a>, or <a href="#resetOdometry(org.wpilib.math.geometry.Pose2d)"><code>resetOdometry(Pose2d)</code></a> to set the whole pose.</div>
+</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#zeroOdometryHeading()" class="member-name-link">zeroOdometryHeading</a>()</code></div>
@@ -551,9 +561,8 @@ yaw is the robot's heading. In simulation, the simulated heading with no tilt.</
 <h3>getSimPose</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.math.geometry.Pose2d</span>&nbsp;<span class="element-name">getSimPose</span>()</div>
-<div class="block">Get the simulated pose of the robot, assuming the <code>SwerveModuleVelocity</code>s commanded to
-the modules are met perfectly. Useful for feeding a simulated vision system with ground-truth
-poses under perfect-world conditions.</div>
+<div class="block">Get the simulated pose of the robot, moved by the modules' measured states. Useful for feeding
+a simulated vision system with ground-truth poses.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>Simulated <code>Pose2d</code> of the robot. Only updated in simulation by
@@ -789,7 +798,11 @@ gyro's own reading.</div>
 <section class="detail" id="zeroGyro()">
 <h3>zeroGyro</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">zeroGyro</span>()</div>
+<div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">zeroGyro</span>()</div>
+<div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
+<div class="deprecation-comment">Use <a href="#zeroOdometryHeading()"><code>zeroOdometryHeading()</code></a>, or <a href="#resetOdometry(org.wpilib.math.geometry.Pose2d)"><code>resetOdometry(Pose2d)</code></a> to set the whole pose.</div>
+</div>
 <div class="block">Same as <a href="#zeroOdometryHeading()"><code>zeroOdometryHeading()</code></a>: field relative "forward" becomes the way the robot faces.</div>
 </div>
 </section>
@@ -1052,7 +1065,8 @@ with the given timestamp of the vision measurement.</div>
 <h3>simIterate</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">simIterate</span>()</div>
-<div class="block">Simulate the drive, updating the gyroscope based off of module states.</div>
+<div class="block">Simulate the drive: step each module's simulation, then move the simulated pose and gyro by the
+modules' measured states over the time since the last call, at most 0.1 s.</div>
 </div>
 </section>
 </li>

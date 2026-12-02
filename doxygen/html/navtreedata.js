@@ -26,6 +26,7 @@ var NAVTREE =
 [
   [ "YAMS", "index.html", [
     [ "YAMS Yet Another Mechanism System", "index.html", "index" ],
+    [ "Deprecated List", "deprecated.html", null ],
     [ "Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ],
       [ "Namespace Members", "namespacemembers.html", [
@@ -58,21 +59,21 @@ var NAVTREEINDEX =
 [
 "A301Wrapper_8hpp.html",
 "classyams_1_1math_1_1ADRCConfig.html#ab162bf509449dbdfb6ca3d7fa7c50954a0727a5b7a92dc07a4e5ed231272d0bde",
-"classyams_1_1mechanisms_1_1SmartMechanism.html#aaa7a173a23ddf2903f308be112df686a",
-"classyams_1_1mechanisms_1_1config_1_1SwerveModuleConfig.html#aa8667679ccbcd6469c02de41aecf06c6",
-"classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#ac1eb57a3749d184f13a0ecf79b32d29d",
-"classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#ac50ea06789785fc43168e7a7908b95e5",
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a1f20f2a6861d0e9eb12a766629b83240",
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#af10ad976b508bbd57a10face7a62f44b",
-"classyams_1_1motorcontrollers_1_1SmartMotorControllerConfig.html#ab531f7e97c646ef53ebd47f8ec030559",
-"classyams_1_1motorcontrollers_1_1local_1_1A301Wrapper.html#ad0c570d87c8595cb18d352131b7e942e",
-"classyams_1_1motorcontrollers_1_1local_1_1SparkWrapper.html#a7cb9a99d4fe3aed2cba14c30fbb3c4b3",
-"classyams_1_1motorcontrollers_1_1remote_1_1TalonFXSWrapper.html#af9534fcada2a40ca863fb1ee4a849954",
-"classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#abcf0b822897ef3409cd1496fcafd9c30",
-"classyams_1_1telemetry_1_1BooleanTelemetry.html",
-"classyams_1_1telemetry_1_1StructTelemetry.html#a89f927d96ed21ff9bcdbb974047f3e80",
-"classyams_1_1telemetry_1_1SwerveModuleTelemetryConfig.html#ab6fea042236fed7c93a09fc03bbabc48",
-"structyams_1_1math_1_1ADRCGains.html#af75c602e1626b9d39fd667eab03dce97"
+"classyams_1_1mechanisms_1_1SmartMechanism.html#a9b4c440713d89131422493792ed6cef2",
+"classyams_1_1mechanisms_1_1config_1_1SwerveModuleConfig.html#aa70477f4d81153ec2586c0a2f9569755",
+"classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html#abfa0689c62643d71c175adeb5d9839b4",
+"classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#ac4212ef749da864102f0153b854ee775",
+"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a1eef408cc3fa1dd1a8d52b4b705f2519",
+"classyams_1_1motorcontrollers_1_1SmartMotorController.html#af05fd0959e6561484393211f342d7d6d",
+"classyams_1_1motorcontrollers_1_1SmartMotorControllerConfig.html#ab4cdbb67fb31e17b6716eb90e50c493b",
+"classyams_1_1motorcontrollers_1_1local_1_1A301Wrapper.html#acf78d0420d882df7341104d7d128d7e8",
+"classyams_1_1motorcontrollers_1_1local_1_1SparkWrapper.html#a7c779267d70ccbff11cdf355cfbadcec",
+"classyams_1_1motorcontrollers_1_1remote_1_1TalonFXSWrapper.html#af35cc2c1136fda183140b201382ec63e",
+"classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#abb05f892f436a280229dc59575fa217e",
+"classyams_1_1motorcontrollers_1_1simulation_1_1SensorData.html#ae2ff6f390e34747ca865e7e68545d3cf",
+"classyams_1_1telemetry_1_1StructTelemetry.html#a89a4154c0206b6e0b4e5f853aec4c9eb",
+"classyams_1_1telemetry_1_1SwerveModuleTelemetryConfig.html#aaf391d3411206501ea459b11a786b08e",
+"structyams_1_1math_1_1ADRCGains.html#a31bf8eb49da65e4863ba6b6b5c83004e"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

@@ -153,6 +153,8 @@ Protected Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
+<tr class="memitem:a9b4c440713d89131422493792ed6cef2" id="r_a9b4c440713d89131422493792ed6cef2"><td class="memItemLeft" align="right" valign="top">std::mutex&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b4c440713d89131422493792ed6cef2">m_mechanismMutex</a></td></tr>
+<tr class="separator:a9b4c440713d89131422493792ed6cef2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abe244df028476d8c088389f2f5ffb597" id="r_abe244df028476d8c088389f2f5ffb597"><td class="memItemLeft" align="right" valign="top">wpi::cmd::SubsystemBase *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe244df028476d8c088389f2f5ffb597">m_subsystem</a> {nullptr}</td></tr>
 <tr class="separator:abe244df028476d8c088389f2f5ffb597"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac0687ea085d15713705322353588b87b" id="r_ac0687ea085d15713705322353588b87b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classyams_1_1motorcontrollers_1_1_smart_motor_controller.html">motorcontrollers::SmartMotorController</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0687ea085d15713705322353588b87b">m_smc</a> {nullptr}</td></tr>
@@ -677,6 +679,29 @@ Protected Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
+<a id="a9b4c440713d89131422493792ed6cef2" name="a9b4c440713d89131422493792ed6cef2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b4c440713d89131422493792ed6cef2">&#9670;&#160;</a></span>m_mechanismMutex</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::mutex yams::mechanisms::SmartMechanism::m_mechanismMutex</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Held by <a class="el" href="#ae7d2ec0b12c6763d31eb96ef262b3ad5">SimIterate()</a> and <a class="el" href="#a6c82cb5aa213cd3fde16715e9255b51f">UpdateTelemetry()</a>, so <a class="el" href="#ae7d2ec0b12c6763d31eb96ef262b3ad5">SimIterate()</a> can run from its own thread, such as a Notifier stepping the simulation every millisecond, while the robot loop runs <a class="el" href="#a6c82cb5aa213cd3fde16715e9255b51f">UpdateTelemetry()</a>. </p>
+
+</div>
+</div>
 <a id="a82465dc23ac263d5127f43bd23294a17" name="a82465dc23ac263d5127f43bd23294a17"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a82465dc23ac263d5127f43bd23294a17">&#9670;&#160;</a></span>m_mechanismWindow</h2>
 

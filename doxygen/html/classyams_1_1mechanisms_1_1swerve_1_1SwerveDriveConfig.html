@@ -765,6 +765,7 @@ Static Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Same as WithRotation: supply the gyro's full 3D attitude.</p>
+<p>The drive calls this supplier while holding its lock. Keep it fast, and never let it wait on another thread: if it waits for a lock, or a result, from a thread that is itself waiting to use the <a class="el" href="classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html">SwerveDrive</a>, such as a vision thread calling AddVisionMeasurement(), the two lock up. Read the gyro's latest value instead.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">gyroSupplier</td><td>Callable returning the gyro's attitude. </td></tr>
@@ -791,6 +792,7 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Supply the gyro's heading in degrees, for a gyro mounted flat.</p>
 <p>The attitude is taken to be this yaw with no roll or pitch, so anti-tipping does nothing and WithGyroHeadingAxis has nothing to rotate. Use the Rotation3d overload for either.</p>
+<p>The drive calls this supplier while holding its lock. Keep it fast, and never let it wait on another thread: if it waits for a lock, or a result, from a thread that is itself waiting to use the <a class="el" href="classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html">SwerveDrive</a>, such as a vision thread calling AddVisionMeasurement(), the two lock up. Read the gyro's latest value instead.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">gyroSupplier</td><td>Callable returning the current gyro angle. </td></tr>
@@ -1022,6 +1024,7 @@ Static Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Supply the robot's rotation from the gyro, as its full 3D attitude. See WithGyroHeadingAxis for a gyro that is not mounted flat.</p>
+<p>The drive calls this supplier while holding its lock. Keep it fast, and never let it wait on another thread: if it waits for a lock, or a result, from a thread that is itself waiting to use the <a class="el" href="classyams_1_1mechanisms_1_1swerve_1_1SwerveDrive.html">SwerveDrive</a>, such as a vision thread calling AddVisionMeasurement(), the two lock up. Read the gyro's latest value instead.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">rotationSupplier</td><td>Callable returning the gyro's attitude. </td></tr>

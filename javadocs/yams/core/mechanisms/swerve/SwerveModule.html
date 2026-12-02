@@ -545,7 +545,8 @@ steer by where it is, does not apply (see <a href="../config/SwerveModuleConfig.
 <h3>simIterate</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">simIterate</span>()</div>
-<div class="block">Update the simulation of the module.</div>
+<div class="block">Update the simulation of the module. Holds the module's lock, as <a href="#updateTelemetry()"><code>updateTelemetry()</code></a> does, so it can run
+from its own thread. The motor controllers are not thread safe.</div>
 </div>
 </section>
 </li>

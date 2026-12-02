@@ -22,6 +22,7 @@ var classyams_1_1mechanisms_1_1SmartMechanism =
     [ "SimIterate", "classyams_1_1mechanisms_1_1SmartMechanism.html#ae7d2ec0b12c6763d31eb96ef262b3ad5", null ],
     [ "UpdateTelemetry", "classyams_1_1mechanisms_1_1SmartMechanism.html#a6c82cb5aa213cd3fde16715e9255b51f", null ],
     [ "VisualizationUpdate", "classyams_1_1mechanisms_1_1SmartMechanism.html#a0759cf6d5b0bf764df83ae2be5f0c355", null ],
+    [ "m_mechanismMutex", "classyams_1_1mechanisms_1_1SmartMechanism.html#a9b4c440713d89131422493792ed6cef2", null ],
     [ "m_mechanismWindow", "classyams_1_1mechanisms_1_1SmartMechanism.html#a82465dc23ac263d5127f43bd23294a17", null ],
     [ "m_smc", "classyams_1_1mechanisms_1_1SmartMechanism.html#ac0687ea085d15713705322353588b87b", null ],
     [ "m_subsystem", "classyams_1_1mechanisms_1_1SmartMechanism.html#abe244df028476d8c088389f2f5ffb597", null ]

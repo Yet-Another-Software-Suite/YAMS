@@ -65,12 +65,16 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(yams.core.mechanisms.swerve.SwerveDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)" tabindex="0">SwerveInputStream(SwerveDrive, DoubleSupplier, DoubleSupplier, DoubleSupplier)</a></li>
 <li><a href="#%3Cinit%3E(yams.core.mechanisms.swerve.SwerveDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)" tabindex="0">SwerveInputStream(SwerveDrive, DoubleSupplier, DoubleSupplier, DoubleSupplier, DoubleSupplier)</a></li>
+<li><a href="#%3Cinit%3E(yams.core.mechanisms.mecanum.MecanumDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)" tabindex="0">SwerveInputStream(MecanumDrive, DoubleSupplier, DoubleSupplier, DoubleSupplier)</a></li>
+<li><a href="#%3Cinit%3E(yams.core.mechanisms.mecanum.MecanumDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)" tabindex="0">SwerveInputStream(MecanumDrive, DoubleSupplier, DoubleSupplier, DoubleSupplier, DoubleSupplier)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#of(yams.core.mechanisms.swerve.SwerveDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)" tabindex="0">of(SwerveDrive, DoubleSupplier, DoubleSupplier)</a></li>
 <li><a href="#of(yams.core.mechanisms.swerve.SwerveDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)" tabindex="0">of(SwerveDrive, DoubleSupplier, DoubleSupplier, DoubleSupplier)</a></li>
+<li><a href="#of(yams.core.mechanisms.mecanum.MecanumDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)" tabindex="0">of(MecanumDrive, DoubleSupplier, DoubleSupplier)</a></li>
+<li><a href="#of(yams.core.mechanisms.mecanum.MecanumDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)" tabindex="0">of(MecanumDrive, DoubleSupplier, DoubleSupplier, DoubleSupplier)</a></li>
 <li><a href="#clone()" tabindex="0">clone()</a></li>
 <li><a href="#getCurrentModeName()" tabindex="0">getCurrentModeName()</a></li>
 <li><a href="#getRotationControllerMeasurement()" tabindex="0">getRotationControllerMeasurement()</a></li>
@@ -197,6 +201,23 @@ swerveDrive.setFieldRelativeChassisSpeeds(angularVelocityStream.get());
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(yams.core.mechanisms.mecanum.MecanumDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)" class="member-name-link">SwerveInputStream</a><wbr>(<a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum">MecanumDrive</a>&nbsp;drive,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;x,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;y,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;rot)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Create a <a href="SwerveInputStream.html" title="class in yams.commands2.swerve"><code>SwerveInputStream</code></a> for a <a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum"><code>MecanumDrive</code></a> that rotates the robot with an
+angular velocity axis.</div>
+</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(yams.core.mechanisms.mecanum.MecanumDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)" class="member-name-link">SwerveInputStream</a><wbr>(<a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum">MecanumDrive</a>&nbsp;drive,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;x,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;y,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;headingX,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;headingY)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Create a <a href="SwerveInputStream.html" title="class in yams.commands2.swerve"><code>SwerveInputStream</code></a> for a <a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum"><code>MecanumDrive</code></a> that turns the robot to face the
+direction a controller stick points.</div>
+</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(yams.core.mechanisms.swerve.SwerveDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)" class="member-name-link">SwerveInputStream</a><wbr>(<a href="../../core/mechanisms/swerve/SwerveDrive.html" title="class in yams.core.mechanisms.swerve">SwerveDrive</a>&nbsp;drive,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;x,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;y,
@@ -325,6 +346,22 @@ controller and the <a href="#withAimFeedforward(org.wpilib.math.controller.Simpl
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isTranslationCubeEnabled()" class="member-name-link">isTranslationCubeEnabled</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Check if the translation magnitude is cubed, for finer control near the center of the stick.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="SwerveInputStream.html" title="class in yams.commands2.swerve">SwerveInputStream</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#of(yams.core.mechanisms.mecanum.MecanumDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)" class="member-name-link">of</a><wbr>(<a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum">MecanumDrive</a>&nbsp;drive,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;x,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;y)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Create a <a href="SwerveInputStream.html" title="class in yams.commands2.swerve"><code>SwerveInputStream</code></a> for a <a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum"><code>MecanumDrive</code></a> with only translation axes.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="SwerveInputStream.html" title="class in yams.commands2.swerve">SwerveInputStream</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#of(yams.core.mechanisms.mecanum.MecanumDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)" class="member-name-link">of</a><wbr>(<a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum">MecanumDrive</a>&nbsp;drive,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;x,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;y,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;rot)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Create a <a href="SwerveInputStream.html" title="class in yams.commands2.swerve"><code>SwerveInputStream</code></a> for a <a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum"><code>MecanumDrive</code></a> that rotates the robot with an
+angular velocity axis.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="SwerveInputStream.html" title="class in yams.commands2.swerve">SwerveInputStream</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#of(yams.core.mechanisms.swerve.SwerveDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)" class="member-name-link">of</a><wbr>(<a href="../../core/mechanisms/swerve/SwerveDrive.html" title="class in yams.core.mechanisms.swerve">SwerveDrive</a>&nbsp;drive,
@@ -581,6 +618,49 @@ Heading control is only used while <a href="#withHeadingControl(java.util.functi
 </div>
 </section>
 </li>
+<li>
+<section class="detail" id="&lt;init&gt;(yams.core.mechanisms.mecanum.MecanumDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)">
+<h3>SwerveInputStream</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">SwerveInputStream</span><wbr><span class="parameters">(<a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum">MecanumDrive</a>&nbsp;drive,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;x,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;y,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;rot)</span></div>
+<div class="block">Create a <a href="SwerveInputStream.html" title="class in yams.commands2.swerve"><code>SwerveInputStream</code></a> for a <a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum"><code>MecanumDrive</code></a> that rotates the robot with an
+angular velocity axis.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>drive</code> - <a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum"><code>MecanumDrive</code></a> the stream drives.</dd>
+<dd><code>x</code> - Field relative X (forward) translation axis, in [-1, 1].</dd>
+<dd><code>y</code> - Field relative Y (left) translation axis, in [-1, 1].</dd>
+<dd><code>rot</code> - Angular velocity axis, counter-clockwise positive, in [-1, 1].</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(yams.core.mechanisms.mecanum.MecanumDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)">
+<h3>SwerveInputStream</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">SwerveInputStream</span><wbr><span class="parameters">(<a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum">MecanumDrive</a>&nbsp;drive,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;x,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;y,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;headingX,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;headingY)</span></div>
+<div class="block">Create a <a href="SwerveInputStream.html" title="class in yams.commands2.swerve"><code>SwerveInputStream</code></a> for a <a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum"><code>MecanumDrive</code></a> that turns the robot to face the
+direction a controller stick points. Heading control is only used while
+<a href="#withHeadingControl(java.util.function.BooleanSupplier)"><code>withHeadingControl(BooleanSupplier)</code></a> is true.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>drive</code> - <a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum"><code>MecanumDrive</code></a> the stream drives.</dd>
+<dd><code>x</code> - Field relative X (forward) translation axis, in [-1, 1].</dd>
+<dd><code>y</code> - Field relative Y (left) translation axis, in [-1, 1].</dd>
+<dd><code>headingX</code> - Heading stick X axis, in [-1, 1].</dd>
+<dd><code>headingY</code> - Heading stick Y axis, in [-1, 1].</dd>
+</dl>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -622,6 +702,47 @@ Heading control is only used while <a href="#withHeadingControl(java.util.functi
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>drive</code> - <a href="../../core/mechanisms/swerve/SwerveDrive.html" title="class in yams.core.mechanisms.swerve"><code>SwerveDrive</code></a> the stream drives.</dd>
+<dd><code>x</code> - Field relative X (forward) translation axis, in [-1, 1].</dd>
+<dd><code>y</code> - Field relative Y (left) translation axis, in [-1, 1].</dd>
+<dd><code>rot</code> - Angular velocity axis, counter-clockwise positive, in [-1, 1].</dd>
+<dt>Returns:</dt>
+<dd>A new <a href="SwerveInputStream.html" title="class in yams.commands2.swerve"><code>SwerveInputStream</code></a>.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="of(yams.core.mechanisms.mecanum.MecanumDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)">
+<h3>of</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SwerveInputStream.html" title="class in yams.commands2.swerve">SwerveInputStream</a></span>&nbsp;<span class="element-name">of</span><wbr><span class="parameters">(<a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum">MecanumDrive</a>&nbsp;drive,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;x,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;y)</span></div>
+<div class="block">Create a <a href="SwerveInputStream.html" title="class in yams.commands2.swerve"><code>SwerveInputStream</code></a> for a <a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum"><code>MecanumDrive</code></a> with only translation axes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>drive</code> - <a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum"><code>MecanumDrive</code></a> the stream drives.</dd>
+<dd><code>x</code> - Field relative X (forward) translation axis, in [-1, 1].</dd>
+<dd><code>y</code> - Field relative Y (left) translation axis, in [-1, 1].</dd>
+<dt>Returns:</dt>
+<dd>A new <a href="SwerveInputStream.html" title="class in yams.commands2.swerve"><code>SwerveInputStream</code></a>.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="of(yams.core.mechanisms.mecanum.MecanumDrive,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier,java.util.function.DoubleSupplier)">
+<h3>of</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SwerveInputStream.html" title="class in yams.commands2.swerve">SwerveInputStream</a></span>&nbsp;<span class="element-name">of</span><wbr><span class="parameters">(<a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum">MecanumDrive</a>&nbsp;drive,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;x,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;y,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;rot)</span></div>
+<div class="block">Create a <a href="SwerveInputStream.html" title="class in yams.commands2.swerve"><code>SwerveInputStream</code></a> for a <a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum"><code>MecanumDrive</code></a> that rotates the robot with an
+angular velocity axis.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>drive</code> - <a href="../../core/mechanisms/mecanum/MecanumDrive.html" title="class in yams.core.mechanisms.mecanum"><code>MecanumDrive</code></a> the stream drives.</dd>
 <dd><code>x</code> - Field relative X (forward) translation axis, in [-1, 1].</dd>
 <dd><code>y</code> - Field relative Y (left) translation axis, in [-1, 1].</dd>
 <dd><code>rot</code> - Angular velocity axis, counter-clockwise positive, in [-1, 1].</dd>

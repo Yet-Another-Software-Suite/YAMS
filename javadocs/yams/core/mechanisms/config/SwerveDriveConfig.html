@@ -717,7 +717,13 @@ gyro angular velocity supplier, and gyro inversion.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in SwerveDriveConfig">T</a></span>&nbsp;<span class="element-name">withRotation</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;org.wpilib.math.geometry.Rotation3d&gt;&nbsp;rotation)</span></div>
 <div class="block">Set the robot's rotation from the gyro, as the robot's attitude: its yaw is the robot's heading
 (or the axis set with <a href="#withGyroHeadingAxis(yams.core.mechanisms.config.enums.GyroAxis)"><code>withGyroHeadingAxis(GyroAxis)</code></a>), and its roll and pitch are what
-anti-tipping corrects with (see <a href="#withAntiTipping(org.wpilib.math.controller.AntiTipping)"><code>withAntiTipping(AntiTipping)</code></a>).</div>
+anti-tipping corrects with (see <a href="#withAntiTipping(org.wpilib.math.controller.AntiTipping)"><code>withAntiTipping(AntiTipping)</code></a>).
+
+<p><b>The drive calls this supplier while holding its lock.</b> Keep it fast, and never let it wait on
+another thread: if it waits for a lock, or a result, from a thread that is itself waiting to use the
+<a href="../swerve/SwerveDrive.html" title="class in yams.core.mechanisms.swerve"><code>SwerveDrive</code></a>, such as a vision thread calling
+<code>addVisionMeasurement(...)</code>, the two lock up. Read the gyro's latest value instead, as
+<code>pigeon::getRotation3d</code> does.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>rotation</code> - <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link"><code>Supplier</code></a> for the robot's attitude, such as <code>pigeon::getRotation3d</code>
@@ -733,7 +739,13 @@ anti-tipping corrects with (see <a href="#withAntiTipping(org.wpilib.math.contro
 <h3>withGyro</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#type-param-T" title="type parameter in SwerveDriveConfig">T</a></span>&nbsp;<span class="element-name">withGyro</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;org.wpilib.math.geometry.Rotation3d&gt;&nbsp;gyro)</span></div>
-<div class="block">Same as <a href="#withRotation(java.util.function.Supplier)"><code>withRotation(Supplier)</code></a>: set the gyro, as the robot's attitude.</div>
+<div class="block">Same as <a href="#withRotation(java.util.function.Supplier)"><code>withRotation(Supplier)</code></a>: set the gyro, as the robot's attitude.
+
+<p><b>The drive calls this supplier while holding its lock.</b> Keep it fast, and never let it wait on
+another thread: if it waits for a lock, or a result, from a thread that is itself waiting to use the
+<a href="../swerve/SwerveDrive.html" title="class in yams.core.mechanisms.swerve"><code>SwerveDrive</code></a>, such as a vision thread calling
+<code>addVisionMeasurement(...)</code>, the two lock up. Read the gyro's latest value instead, as
+<code>pigeon::getRotation3d</code> does.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>gyro</code> - <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link"><code>Supplier</code></a> for the robot's attitude, such as <code>pigeon::getRotation3d</code> or

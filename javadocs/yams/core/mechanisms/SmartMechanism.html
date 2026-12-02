@@ -492,7 +492,12 @@ setpoint converted with the mechanism circumference.</div>
 <h3>simIterate</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">simIterate</span>()</div>
-<div class="block">Iterate sim</div>
+<div class="block">Iterate sim
+
+<p>YAMS's mechanisms hold the mechanism's lock while this runs, so <a href="#simIterate()"><code>simIterate()</code></a> can run from its own
+thread, such as a <code>Notifier</code> stepping the simulation every millisecond, while the
+robot loop runs <a href="#updateTelemetry()"><code>updateTelemetry()</code></a>. The motor controller is not thread safe: its setpoints and
+getters do not take this lock.</div>
 </div>
 </section>
 </li>
@@ -501,7 +506,12 @@ setpoint converted with the mechanism circumference.</div>
 <h3>updateTelemetry</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updateTelemetry</span>()</div>
-<div class="block">Update the mechanism's telemetry.</div>
+<div class="block">Update the mechanism's telemetry.
+
+<p>YAMS's mechanisms hold the mechanism's lock while this runs, so <a href="#simIterate()"><code>simIterate()</code></a> can run from its own
+thread, such as a <code>Notifier</code> stepping the simulation every millisecond, while the
+robot loop runs <a href="#updateTelemetry()"><code>updateTelemetry()</code></a>. The motor controller is not thread safe: its setpoints and
+getters do not take this lock.</div>
 </div>
 </section>
 </li>

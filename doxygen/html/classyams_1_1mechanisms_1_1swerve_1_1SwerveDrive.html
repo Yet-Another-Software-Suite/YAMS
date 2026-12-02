@@ -249,7 +249,7 @@ Example usage (inside a four-module subsystem)</h3>
 <div class="ttc" id="aclassyams_1_1motorcontrollers_1_1SmartMotorControllerConfig_html_ab805136bec30f6df6248dc451b03711a"><div class="ttname"><a href="classyams_1_1motorcontrollers_1_1SmartMotorControllerConfig.html#ab805136bec30f6df6248dc451b03711a">yams::motorcontrollers::SmartMotorControllerConfig::WithMechanismCircumference</a></div><div class="ttdeci">SmartMotorControllerConfig &amp; WithMechanismCircumference(wpi::units::meter_t circumference)</div></div>
 <div class="ttc" id="anamespaceyams_1_1gearing_html"><div class="ttname"><a href="namespaceyams_1_1gearing.html">yams::gearing</a></div><div class="ttdef"><b>Definition</b> GearBox.hpp:11</div></div>
 <div class="ttc" id="anamespaceyams_1_1mechanisms_1_1config_html"><div class="ttname"><a href="namespaceyams_1_1mechanisms_1_1config.html">yams::mechanisms::config</a></div><div class="ttdef"><b>Definition</b> ArmConfig.hpp:17</div></div>
-<div class="ttc" id="anamespaceyams_1_1mechanisms_1_1swerve_html"><div class="ttname"><a href="namespaceyams_1_1mechanisms_1_1swerve.html">yams::mechanisms::swerve</a></div><div class="ttdef"><b>Definition</b> SwerveDrive.hpp:51</div></div>
+<div class="ttc" id="anamespaceyams_1_1mechanisms_1_1swerve_html"><div class="ttname"><a href="namespaceyams_1_1mechanisms_1_1swerve.html">yams::mechanisms::swerve</a></div><div class="ttdef"><b>Definition</b> SwerveDrive.hpp:53</div></div>
 <div class="ttc" id="anamespaceyams_1_1motorcontrollers_1_1remote_html"><div class="ttname"><a href="namespaceyams_1_1motorcontrollers_1_1remote.html">yams::motorcontrollers::remote</a></div><div class="ttdef"><b>Definition</b> TalonFXSWrapper.hpp:38</div></div>
 <div class="ttc" id="anamespaceyams_1_1motorcontrollers_html"><div class="ttname"><a href="namespaceyams_1_1motorcontrollers.html">yams::motorcontrollers</a></div><div class="ttdef"><b>Definition</b> ADRCConfig.hpp:20</div></div>
 </div><!-- fragment --> </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -1172,7 +1172,7 @@ template&lt;size_t NumModules = 4&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Get the simulated pose of the robot, assuming the commanded module states are met perfectly. Useful for feeding a simulated vision system with ground-truth poses under perfect-world conditions.</p>
+<p>Get the simulated pose of the robot, moved by the modules' measured states. Useful for feeding a simulated vision system with ground-truth poses.</p>
 <p>Only updated in simulation by <a class="el" href="#a51eabea7c8418e7f26ce2f9924e4aa14">SimIterate()</a>; on a real robot this remains the configured starting pose. </p>
 
 </div>
@@ -1723,7 +1723,7 @@ template&lt;size_t NumModules = 4&gt; </div>
 </table>
 </div><div class="memdoc">
 <p>Advance the simulation model.</p>
-<p>Iterates each module's sim model, integrates the simulated ground-truth pose from the commanded (desired) module states assuming they are met perfectly, and integrates the simulated gyro angle from the measured chassis angular velocity. </p>
+<p>Iterates each module's sim model, then moves the simulated pose and gyro angle by the modules' measured states over the time since the last call, at most 0.1 s. </p>
 
 </div>
 </div>
@@ -1836,7 +1836,8 @@ template&lt;size_t NumModules = 4&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Same as <a class="el" href="#a258408f30b5dc478af7d03e88b9c985f">ZeroOdometryHeading()</a>: field-relative "forward" becomes the way the robot faces. </p>
+<p>Same as <a class="el" href="#a258408f30b5dc478af7d03e88b9c985f">ZeroOdometryHeading()</a>: field-relative "forward" becomes the way the robot faces.</p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000001">Deprecated</a></b></dt><dd>Use <a class="el" href="#a258408f30b5dc478af7d03e88b9c985f">ZeroOdometryHeading()</a>, or ResetOdometry(pose) to set the whole pose. </dd></dl>
 
 </div>
 </div>
