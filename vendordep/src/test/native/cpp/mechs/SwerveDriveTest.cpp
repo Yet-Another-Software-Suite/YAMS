@@ -1741,16 +1741,16 @@ TEST_CASE_METHOD(SwerveDriveTestFixture, "SwerveDriveTest.ClosedLoopPeriodIsOnTh
 }
 
 TEST_CASE_METHOD(SwerveDriveTestFixture,
-                 "SwerveDriveTest.VelocityMeasurementDelayIsSimulatedForTalons",
+                 "SwerveDriveTest.VelocityMeasurementDelayIsTheSimulationPeriod",
                  "[SwerveDriveTest]") {
-  // The Talons run these closed loops themselves, and Phoenix 6 simulates their filtering in its
-  // own thread, so the delay is not the simulation period.
+  // The Talons filter velocity in about 1 ms, but YAMS moves the simulated motors and sensors once
+  // a simulation period, 20 ms here, so a measurement can be that old.
   REQUIRE(m_fl->GetDriveMotorController()->GetVelocityMeasurementDelay().has_value());
   CHECK(m_fl->GetDriveMotorController()->GetVelocityMeasurementDelay()->value() ==
-        Catch::Approx(0.001));
+        Catch::Approx(0.02));
   REQUIRE(m_fl->GetAzimuthMotorController()->GetVelocityMeasurementDelay().has_value());
   CHECK(m_fl->GetAzimuthMotorController()->GetVelocityMeasurementDelay()->value() ==
-        Catch::Approx(0.001));
+        Catch::Approx(0.02));
 }
 
 }  // namespace yams::test

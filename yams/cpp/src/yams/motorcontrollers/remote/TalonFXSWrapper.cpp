@@ -5,6 +5,7 @@
 
 #include <ctre/unit/pid_ff.h>
 
+#include <algorithm>
 #include <chrono>
 #include <cstdint>
 #include <ctre/phoenix6/TalonFX.hpp>
@@ -918,10 +919,16 @@ void TalonFXSWrapper::SetVoltage(wpi::units::volt_t voltage) {
 }
 
 std::optional<wpi::units::second_t> TalonFXSWrapper::GetVelocityMeasurementDelay() const {
-  if (!m_closedLoopControllerThread) return wpi::units::second_t{0.001};
-  const wpi::units::hertz_t updateFrequency = m_talon->GetVelocity(false).GetAppliedUpdateFrequency();
-  if (updateFrequency <= 0_Hz) return std::nullopt;
-  return wpi::units::second_t{0.001} + 0.5 / updateFrequency;
+  std::optional<wpi::units::second_t> delay = wpi::units::second_t{0.001};
+  if (m_closedLoopControllerThread) {
+    const wpi::units::hertz_t updateFrequency = m_talon->GetVelocity(false).GetAppliedUpdateFrequency();
+    if (updateFrequency <= 0_Hz) return std::nullopt;
+    delay = wpi::units::second_t{0.001} + 0.5 / updateFrequency;
+  }
+  // YAMS moves the simulated motor and its sensors once a simulation period, so a measurement can be
+  // a whole period old.
+  if (wpi::RobotBase::IsSimulation()) return std::max(*delay, m_config->GetSimulationPeriod());
+  return delay;
 }
 
 wpi::units::volt_t TalonFXSWrapper::GetVoltage() {

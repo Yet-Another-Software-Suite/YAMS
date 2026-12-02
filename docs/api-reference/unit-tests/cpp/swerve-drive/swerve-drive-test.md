@@ -81,7 +81,7 @@ Checks a simulated four module swerve drive: odometry, the gyro, module states a
 | `SwerveDriveTest.VoltageTuningRunsWithoutTheClosedLoop`                                  | With drive voltage tuning on at 4 V, every drive motor gets about 4 V and the wheels roll. With azimuth voltage tuning on at 1 V, every azimuth motor gets about 1 V. Turning it off holds every wheel within 2 degrees of where it stopped.         |
 | `SwerveDriveTest.OnlyTheHighestTuningModeStaysOn`                                        | Turning on drive and azimuth tuning together leaves only drive tuning on. Turning on auto-align leaves only auto-align on.                                                                                                                           |
 | `SwerveDriveTest.ClosedLoopPeriodIsOnTheMotorController`                                 | The TalonFX drive and azimuth closed loops run on the motor controller, at 1 ms.                                                                                                                                                                     |
-| `SwerveDriveTest.VelocityMeasurementDelayIsSimulatedForTalons`                           | The drive and azimuth motors report a 1 ms velocity measurement delay, since Phoenix simulates the Talons' filtering.                                                                                                                                |
+| `SwerveDriveTest.VelocityMeasurementDelayIsTheSimulationPeriod`                          | The drive and azimuth Talons report a 20 ms velocity measurement delay, the simulation period, since the simulated motors and sensors move only once a period. |
 
 ## Run it
 

@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.wpilib.units.Units.Celsius;
 import static org.wpilib.units.Units.KilogramSquareMeters;
+import static org.wpilib.units.Units.Milliseconds;
 import static org.wpilib.units.Units.Radians;
 import static org.wpilib.units.Units.RadiansPerSecond;
 import static org.wpilib.units.Units.Volts;
@@ -248,13 +249,14 @@ public class TalonDeviceConfigTest {
   /**
    * The velocity a closed loop on the Talon uses is only the Kalman filter's 1 ms late. One on the
    * SystemCore, as for an LQR controller, reads it from the velocity status signal, on average half
-   * the signal's update period later.
+   * the signal's update period later. A 1 ms simulation period keeps the simulation from adding to
+   * either.
    */
   @ParameterizedTest(name = "{0}")
   @MethodSource("createControllers")
   void velocityMeasurementDelayDependsOnWhereTheClosedLoopRuns(Case testCase) {
     final String name = testCase.name();
-    SmartMotorController smc = testCase.create().apply(config(name + " delay pid"));
+    SmartMotorController smc = testCase.create().apply(config(name + " delay pid").withSimulationPeriod(Milliseconds.of(1)));
     try {
       ((SmartMotorControllerTestSubsystem)
               ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
@@ -269,6 +271,7 @@ public class TalonDeviceConfigTest {
             .create()
             .apply(
                 config(name + " delay lqr")
+                    .withSimulationPeriod(Milliseconds.of(1))
                     .withClosedLoopController(
                         new LQRController(
                             new LQRConfig(
@@ -293,6 +296,26 @@ public class TalonDeviceConfigTest {
               : ((TalonFXS) smc.getMotorController()).getVelocity(false).getAppliedUpdateFrequency();
       assertTrue(updateFrequency > 0, name + ": velocity signal is published");
       assertEquals(0.001 + 0.5 / updateFrequency, smc.getVelocityMeasurementDelay().orElseThrow().in(Seconds), 1e-9, name + ": closed loop on the SystemCore");
+    } finally {
+      close(smc);
+    }
+  }
+
+  /**
+   * In simulation, YAMS moves the Talon's simulated motor and sensors once a simulation period, so a
+   * measurement can be a whole period old: with the default 20 ms simulation period, the delay is
+   * 20 ms, wherever the closed loop runs.
+   */
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("createControllers")
+  void simulatedVelocityMeasurementDelayIsAtLeastTheSimulationPeriod(Case testCase) {
+    final String name = testCase.name();
+    SmartMotorController smc = testCase.create().apply(config(name + " delay sim"));
+    try {
+      ((SmartMotorControllerTestSubsystem)
+              ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
+          .setSMC(smc);
+      assertEquals(0.02, smc.getVelocityMeasurementDelay().orElseThrow().in(Seconds), 1e-9, name + ": a 20 ms simulation period");
     } finally {
       close(smc);
     }
