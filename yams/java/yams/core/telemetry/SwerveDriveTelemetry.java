@@ -272,7 +272,7 @@ public class SwerveDriveTelemetry {
               }
               // Without the velocity deadband or cosine compensation, so a slow speed such as 0.1 m/s is
               // driven, and the speed isn't scaled for good by an angle the wheel is still turning from.
-              drive.setSwerveModuleStatesForTuning(states);
+              drive.setSwerveModuleStates(states, true);
             }
             break;
           case DRIVE_VOLTAGE:
@@ -398,7 +398,7 @@ public class SwerveDriveTelemetry {
             for (int i = 0; i < modules.length; i++) {
               states[i] = new SwerveModuleVelocity(dt.get(), driveAngles[i]);
             }
-            drive.setSwerveModuleStatesForTuning(states);
+            drive.setSwerveModuleStates(states, true);
           }
           break;
         case ModulesDriveVoltage:

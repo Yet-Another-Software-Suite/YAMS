@@ -332,18 +332,19 @@ class SwerveDrive {
   }
 
   /**
-   * Command the swerve modules for drive tuning: without their velocity deadband or cosine
-   * compensation, so every wheel drives the setpoint once it points the right way, even a slow one
-   * such as 0.1 m/s.
+   * Directly command the swerve modules, optionally forcing the speeds through: forced, the modules'
+   * velocity deadband and cosine compensation are skipped, so every wheel drives its speed once it
+   * points the right way, even a slow one such as 0.1 m/s. Drive live tuning forces its setpoint.
    *
    * @param states Array of states (one per module, clockwise from front-left).
+   * @param force Skip the velocity deadband and cosine compensation. False is the same as
+   *              SetSwerveModuleStates(states).
    */
-  void SetSwerveModuleStatesForTuning(
-      wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states) {
+  void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states,
+                             bool force) {
     std::scoped_lock lock{m_mutex};
     for (size_t i = 0; i < NumModules; ++i) {
-      m_desiredModuleStates[i] =
-          m_config->GetModules()[i]->SetSwerveModuleStateForTuning(states[i]);
+      m_desiredModuleStates[i] = m_config->GetModules()[i]->SetSwerveModuleState(states[i], force);
     }
   }
 
@@ -1258,7 +1259,7 @@ void SwerveDriveTelemetry::ApplyTuningValues(mechanisms::swerve::SwerveDrive<Num
             }
             // Without the velocity deadband or cosine compensation, so a slow speed such as 0.1 m/s
             // is driven, and the speed isn't scaled for good by an angle the wheel is turning from.
-            drive->SetSwerveModuleStatesForTuning(states);
+            drive->SetSwerveModuleStates(states, true);
           }
           break;
         case TuningMode::DriveVoltage:
@@ -1413,7 +1414,7 @@ void SwerveDriveTelemetry::ApplyTuningValues(mechanisms::swerve::SwerveDrive<Num
             states[i] = wpi::math::SwerveModuleVelocity{wpi::units::meters_per_second_t{dt.Get()},
                                                         driveAngles[i]};
           }
-          drive->SetSwerveModuleStatesForTuning(states);
+          drive->SetSwerveModuleStates(states, true);
         }
         break;
       case DoubleTelemetryField::ModulesDriveVoltage:

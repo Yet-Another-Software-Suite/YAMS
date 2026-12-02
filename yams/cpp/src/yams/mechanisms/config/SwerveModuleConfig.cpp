@@ -294,9 +294,10 @@ wpi::math::SwerveModuleVelocity SwerveModuleConfig::GetOptimizedState(
   return state;
 }
 
-wpi::math::SwerveModuleVelocity SwerveModuleConfig::GetTuningState(
+wpi::math::SwerveModuleVelocity SwerveModuleConfig::GetOptimizedState(
     wpi::math::SwerveModuleVelocity state,
-    const swerve::SwerveModuleVelocityWithAzimuth& measured) const {
+    const swerve::SwerveModuleVelocityWithAzimuth& measured, bool force) const {
+  if (!force) return GetOptimizedState(state, measured);
   // A wheel asked for no speed at all has nothing to steer for: hold its angle, as the deadband would.
   if (state.velocity == 0_mps) {
     m_lastCommandedAngle = measured.angle;

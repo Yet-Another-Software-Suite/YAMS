@@ -650,18 +650,23 @@ public class SwerveModuleConfig {
   }
 
   /**
-   * Get the state drive tuning sends: optimized as in
-   * {@link #getOptimizedState(SwerveModuleVelocity, SwerveModuleVelocityWithAzimuth)}, but without
-   * the velocity deadband, so a slow speed such as 0.1 m/s is driven instead of held at zero, and
-   * without cosine compensation. Tuning sends a state once, so compensation worked out while the
-   * wheel is still turning would leave it slower than the setpoint for good. A wheel asked for no
-   * speed at all has nothing to steer for, so it holds its angle, as the deadband would hold it.
+   * Get the optimized {@link SwerveModuleVelocity}, optionally forcing the speed through. Forced, the
+   * state is still optimized, but the velocity deadband doesn't hold a slow speed such as 0.1 m/s at
+   * zero, and cosine compensation doesn't scale it, as drive tuning needs: tuning sends a state once,
+   * so compensation worked out while the wheel is still turning would leave it slower than the
+   * setpoint for good. A wheel asked for no speed at all has nothing to steer for, so it holds its
+   * angle, as the deadband would hold it.
    *
    * @param state    {@link SwerveModuleVelocity} to optimize.
    * @param measured The wheel's measured state: its angle and how fast it is turning.
+   * @param force    Skip the velocity deadband and cosine compensation. False is the same as
+   *                 {@link #getOptimizedState(SwerveModuleVelocity, SwerveModuleVelocityWithAzimuth)}.
    * @return {@link SwerveModuleVelocity} optimized.
    */
-  public SwerveModuleVelocity getTuningState(SwerveModuleVelocity state, SwerveModuleVelocityWithAzimuth measured) {
+  public SwerveModuleVelocity getOptimizedState(SwerveModuleVelocity state, SwerveModuleVelocityWithAzimuth measured, boolean force) {
+    if (!force) {
+      return getOptimizedState(state, measured);
+    }
     if (state.velocity == 0) {
       lastCommandedAngle = measured.angle;
       return new SwerveModuleVelocity(0, measured.angle);
