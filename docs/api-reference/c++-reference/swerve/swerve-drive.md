@@ -38,8 +38,6 @@ explicit SwerveDrive(SwerveDriveConfig* config)
   * Signature: `void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states, bool force)`
 * **`LockPose`**: Commands every module to zero speed with its wheel pointed along its location vector (the X pattern) and clears the desired chassis speeds. Call it every loop (for example from a `Run` command) to hold the lock.
   * Signature: `void LockPose()`
-* **`SetAzimuthAngles`**: Turns every module to `angle` with zero drive speed, skipping the velocity deadband that would hold the wheels where they are, and clears the desired chassis speeds. Used by the azimuth live tuning.
-  * Signature: `void SetAzimuthAngles(wpi::math::Rotation2d angle)`
 * **`GetStateFromRobotRelativeChassisSpeeds`**: Converts robot-relative speeds into module states, applying `SwerveDriveConfig::OptimizeRobotRelativeChassisSpeeds(...)` and the configured center of rotation.
   * Signature: `wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> GetStateFromRobotRelativeChassisSpeeds(wpi::math::ChassisVelocities robotRelativeSpeeds)`
 
@@ -171,7 +169,7 @@ The module tuning fields apply to every module on the drive at once, not to one 
 * **Auto-align** drives to its target pose every loop.
 * **When the modes change**, the new modes' setpoints are sent:
   * **Drive tuning** commands every module through `SwerveDrive::SetSwerveModuleStates(states, true)`. It's forced, so the velocity deadband doesn't hold a slow setpoint such as 0.1 m/s at zero. The modules point at `0°`, or with `ModulesDriveInPlace`, tangent to their position around the robot's center (their location angle plus `90°`), so a positive `ModulesDriveVelocity` spins the robot counterclockwise.
-  * **Azimuth tuning** turns every module to the tuned angle, with `0` drive velocity.
+  * **Azimuth tuning** turns every module to exactly the tuned angle, with `0` drive velocity. It's forced too, so optimization never turns a wheel to the opposite angle.
   * **No mode on:** every wheel is held where it is.
 * After that, only values that changed are applied.
 * **Voltage:** `ModulesDriveVoltageEnabled` and `ModulesAzimuthVoltageEnabled`, while their tuning mode is on, drive the drive or azimuth motors at `ModulesDriveVoltage` or `ModulesAzimuthVoltage` volts instead, without their closed loops, as for characterizing them. The drive wheels point as for drive tuning and aren't optimized. The drive motors are held at the coupling velocity while the azimuth turns. A closed loop that runs on the SystemCore is stopped while its voltage is on, and started again when it turns off.

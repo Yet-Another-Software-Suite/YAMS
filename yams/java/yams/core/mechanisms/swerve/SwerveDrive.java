@@ -234,20 +234,6 @@ public class SwerveDrive {
   }
 
   /**
-   * Turn every module to the given angle without driving, as for tuning the azimuth motors. The
-   * velocity deadband does not hold the wheels where they are (see
-   * {@link SwerveModule#setAzimuthAngle(Rotation2d)}).
-   *
-   * @param angle Angle to turn every module to.
-   */
-  public void setAzimuthAngles(Rotation2d angle) {
-    for (int i = 0; i < m_modules.length; i++) {
-      m_desiredModuleStates[i] = m_modules[i].setAzimuthAngle(angle);
-    }
-    m_desiredChassisSpeeds = new ChassisVelocities();
-  }
-
-  /**
    * Set the {@link SwerveModuleVelocity}s of the swerve drive directly.
    *
    * @param states {@link SwerveModuleVelocity}s to use, must be the same count as the swerve

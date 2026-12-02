@@ -32,7 +32,7 @@ Tests that are not parameterized use the TalonFX drive, SPARK MAX azimuth layout
   * `resetOdometry` to 90° sets the pose heading and `getRotation()` to 90°, and leaves the gyro heading as it was.
   * `zeroOdometryHeading`, and the deprecated `zeroGyro`, then set the pose heading to 0°, keep the pose's X, and leave the gyro.
 * **`lockPoseSetsXPattern`**: `lockPose` asks for zero chassis speed, and after 1 s every wheel points along its module's location from the robot center (within 10°, either way round). Runs on every layout.
-* **`setAzimuthAnglesTurnsEveryModule`**: `setAzimuthAngles(60°)` turns every wheel to 60° (within 10°, either way round) without driving, even though zero speed is inside the velocity deadband. Runs on every layout.
+* **`azimuthTuningTurnsToExactlyTheTypedAngle`**: azimuth live tuning to 100°, then -100°, turns every wheel to within 5° of each angle (not the opposite angle that optimization would pick), without driving. Runs on every layout.
 * **`driveVoltageTuningDrivesTheWheelsWithoutTheirClosedLoop`**: runs on every layout.
   * Live tuning a 4 V drive voltage gives every drive motor 4 V (within 0.25), drives each wheel forward faster than 0.5 m/s, and points it forward, given 1.2 s to turn from wherever the last test left it.
   * Turning the voltage off brings the wheels back to rest on their closed loop. They then follow a 1 m/s velocity setpoint.

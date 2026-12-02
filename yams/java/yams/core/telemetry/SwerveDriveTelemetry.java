@@ -289,9 +289,7 @@ public class SwerveDriveTelemetry {
             break;
           case AZIMUTH:
             if (!modes.contains(TuningMode.AZIMUTH_VOLTAGE)) {
-              // Zero speed states would be held where the wheels are by the velocity deadband, so turn
-              // the wheels without driving them.
-              drive.setAzimuthAngles(Rotation2d.fromDegrees(m_doubleTelemetry.get(DoubleTelemetryField.ModulesAzimuthAngle).get()));
+              turnWheelsTo(drive, Rotation2d.fromDegrees(m_doubleTelemetry.get(DoubleTelemetryField.ModulesAzimuthAngle).get()));
             }
             break;
           case AZIMUTH_VOLTAGE:
@@ -413,9 +411,7 @@ public class SwerveDriveTelemetry {
           break;
         case ModulesAzimuthAngle:
           if (modes.contains(TuningMode.AZIMUTH) && !modes.contains(TuningMode.AZIMUTH_VOLTAGE)) {
-            // Zero speed states would be held where the wheels are by the velocity deadband, so turn
-            // the wheels without driving them.
-            drive.setAzimuthAngles(Rotation2d.fromDegrees(dt.get()));
+            turnWheelsTo(drive, Rotation2d.fromDegrees(dt.get()));
           }
           break;
         case ModulesAzimuthVoltage:
@@ -431,6 +427,23 @@ public class SwerveDriveTelemetry {
           break;
       }
     }
+  }
+
+  /**
+   * Turn every wheel to exactly the tuned azimuth angle, without driving it. The states are forced:
+   * optimization would turn a wheel to the opposite angle when that is nearer (from 100 degrees,
+   * -100 becomes 80), and the velocity deadband would hold a zero speed wheel where it is. A tuning
+   * step has to go to the angle that was typed.
+   *
+   * @param drive Swerve drive to turn.
+   * @param angle Angle to turn every wheel to.
+   */
+  private static void turnWheelsTo(SwerveDrive drive, Rotation2d angle) {
+    SwerveModuleVelocity[] states = new SwerveModuleVelocity[drive.getModules().length];
+    for (int i = 0; i < states.length; i++) {
+      states[i] = new SwerveModuleVelocity(0, angle);
+    }
+    drive.setSwerveModuleStates(states, true);
   }
 
   /**
