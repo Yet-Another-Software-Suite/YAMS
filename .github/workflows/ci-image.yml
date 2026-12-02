@@ -29,11 +29,27 @@ env:
 
 jobs:
   image:
-    name: Build the CI image
+    name: Build the CI image - ${{ matrix.tag }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write # lets GITHUB_TOKEN push to ghcr.io
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The SystemCore, Linux, C++ and Java unit test jobs.
+          - tag: trixie
+            base-image: wpilib/systemcore-cross-debian:trixie
+            apt-packages: doxygen graphviz python3
+            warm-tasks: compileTestJava installYAMSTestLinuxx86-64DebugGoogleTestExe
+            warm-check: build/install
+          # Build - Arm64. It publishes without the C++ docs, so no doxygen.
+          - tag: aarch64-trixie
+            base-image: wpilib/aarch64-cross-debian:trixie
+            apt-packages: ""
+            warm-tasks: publish -Ponlylinuxarm64
+            warm-check: build/maven
     steps:
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v3
@@ -43,12 +59,18 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      # trixie always points at the newest image. The commit tag keeps older images to roll back to.
+      # The plain tag always points at the newest image. The commit tag keeps older images to roll
+      # back to.
       - uses: docker/build-push-action@v6
         with:
           context: .
           file: .github/docker/Dockerfile
+          build-args: |
+            BASE_IMAGE=${{ matrix.base-image }}
+            APT_PACKAGES=${{ matrix.apt-packages }}
+            WARM_TASKS=${{ matrix.warm-tasks }}
+            WARM_CHECK=${{ matrix.warm-check }}
           push: ${{ github.event_name != 'pull_request' }}
           tags: |
-            ${{ env.IMAGE }}:trixie
-            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:${{ matrix.tag }}
+            ${{ env.IMAGE }}:${{ matrix.tag }}-${{ github.sha }}
