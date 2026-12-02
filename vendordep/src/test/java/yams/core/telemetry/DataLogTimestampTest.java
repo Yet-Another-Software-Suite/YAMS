@@ -3,6 +3,7 @@
 
 package yams.core.telemetry;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
@@ -76,6 +77,18 @@ public class DataLogTimestampTest {
       assertTrue(Math.abs(yams.get(i) - ref.get(i)) < halfSecond / 100,
                  "record " + i + " is on the DataLog clock: YAMS " + yams + ", reference " + ref);
     }
+    // AdvantageScope reads the unit from the entry's metadata, as it does from the NT topic.
+    assertEquals("{\"unit\": \"units\"}", metadataOf(file, "Test/units/value"));
+  }
+
+  /** The metadata an entry started with, or null when it is not in the file. */
+  private static String metadataOf(Path file, String name) throws IOException {
+    for (DataLogRecord record : new DataLogReader(file.toString())) {
+      if (record.isStart() && record.getStartData().name.equals(name)) {
+        return record.getStartData().metadata;
+      }
+    }
+    return null;
   }
 
   private static void sleep(long ms) {
