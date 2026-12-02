@@ -256,13 +256,26 @@ public class SwerveDrive {
    * @implNote Not compatible with AdvantageKit if MapleSim is defined.
    */
   public void setSwerveModuleStates(SwerveModuleVelocity[] states) {
+    setSwerveModuleStates(states, false);
+  }
+
+  /**
+   * Set the {@link SwerveModuleVelocity}s of the swerve drive directly, optionally forcing them:
+   * forced states are sent exactly as given, without optimization, the modules' velocity deadband or
+   * cosine compensation, so even a slow speed such as 0.1 m/s is driven. Drive live tuning forces its
+   * setpoint.
+   *
+   * @param states {@link SwerveModuleVelocity}s to use, FL, FR, BL, BR.
+   * @param force  Send the states exactly as given.
+   */
+  public void setSwerveModuleStates(SwerveModuleVelocity[] states, boolean force) {
     for (int i = 0; i < states.length; i++) {
       // if MapleSim is configured, run the swerve states through it.
       //      if (RobotBase.isSimulation() && m_config.getMapleDriveSim().isPresent())
       //      {
       //        m_config.getMapleDriveSim().get().runSwerveStates(states);
       //      }
-      m_desiredModuleStates[i] = m_modules[i].setSwerveModuleState(states[i]);
+      m_desiredModuleStates[i] = m_modules[i].setSwerveModuleState(states[i], force);
     }
   }
 

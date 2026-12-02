@@ -325,9 +325,22 @@ class SwerveDrive {
    * @param states Array of states (one per module, clockwise from front-left).
    */
   void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states) {
+    SetSwerveModuleStates(states, false);
+  }
+
+  /**
+   * Directly command the swerve modules, optionally forcing the states: forced states are sent
+   * exactly as given, without optimization, the velocity deadband or cosine compensation, so even a
+   * slow speed such as 0.1 m/s is driven. Drive live tuning forces its setpoint.
+   *
+   * @param states Array of states (one per module, clockwise from front-left).
+   * @param force Send the states exactly as given.
+   */
+  void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states,
+                             bool force) {
     std::scoped_lock lock{m_mutex};
     for (size_t i = 0; i < NumModules; ++i) {
-      m_desiredModuleStates[i] = m_config->GetModules()[i]->SetSwerveModuleState(states[i]);
+      m_desiredModuleStates[i] = m_config->GetModules()[i]->SetSwerveModuleState(states[i], force);
     }
   }
 
@@ -1240,7 +1253,9 @@ void SwerveDriveTelemetry::ApplyTuningValues(mechanisms::swerve::SwerveDrive<Num
                       doubleFields.at(DoubleTelemetryField::ModulesDriveVelocity).Get()},
                   driveAngles[i]};
             }
-            drive->SetSwerveModuleStates(states);
+            // Forced: sent as given, so the velocity deadband doesn't hold a slow speed such as
+            // 0.1 m/s at zero, and cosine compensation doesn't scale it for good.
+            drive->SetSwerveModuleStates(states, true);
           }
           break;
         case TuningMode::DriveVoltage:
@@ -1395,7 +1410,7 @@ void SwerveDriveTelemetry::ApplyTuningValues(mechanisms::swerve::SwerveDrive<Num
             states[i] = wpi::math::SwerveModuleVelocity{wpi::units::meters_per_second_t{dt.Get()},
                                                         driveAngles[i]};
           }
-          drive->SetSwerveModuleStates(states);
+          drive->SetSwerveModuleStates(states, true);
         }
         break;
       case DoubleTelemetryField::ModulesDriveVoltage:

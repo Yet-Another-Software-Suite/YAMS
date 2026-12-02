@@ -809,6 +809,37 @@ TEST_CASE_METHOD(SwerveDriveTestFixture,
   }
 }
 
+// SetSwerveModuleStates(states, true) sends the states exactly as given, as drive live tuning does,
+// so a speed at or below the velocity deadband is driven, where SetSwerveModuleStates(states) holds
+// the wheel at zero. Java's driveTuningDrivesSpeedsInsideTheVelocityDeadband checks the wheels then
+// reach it.
+TEST_CASE_METHOD(SwerveDriveTestFixture,
+                 "SwerveDriveTest.ForcedStatesAreSentAsGiven",
+                 "[SwerveDriveTest]") {
+  for (auto* cfg : {&m_flCfg, &m_frCfg, &m_blCfg, &m_brCfg}) {
+    cfg->WithVelocityDeadband(0.1_mps);
+  }
+  auto states = [](wpi::units::meters_per_second_t speed, wpi::units::degree_t angle) {
+    wpi::util::array<wpi::math::SwerveModuleVelocity, 4> s{wpi::util::empty_array};
+    for (auto& state : s) state = wpi::math::SwerveModuleVelocity{speed, wpi::math::Rotation2d{angle}};
+    return s;
+  };
+
+  for (auto [speed, angle] : {std::pair{0.1_mps, 0_deg}, std::pair{0.1_mps, 135_deg},
+                              std::pair{0_mps, 90_deg}}) {
+    m_drive->SetSwerveModuleStates(states(speed, angle), true);
+    for (const auto& state : m_drive->GetDesiredModuleStates()) {
+      INFO(speed.value() << " m/s at " << angle.value() << " degrees");
+      CHECK(state.velocity.value() == Catch::Approx(speed.value()).margin(1e-9));
+      CHECK(state.angle.Degrees().value() == Catch::Approx(angle.value()).margin(1e-9));
+    }
+  }
+  m_drive->SetSwerveModuleStates(states(0.1_mps, 0_deg));
+  for (const auto& state : m_drive->GetDesiredModuleStates()) {
+    CHECK(state.velocity.value() == Catch::Approx(0.0).margin(1e-9));
+  }
+}
+
 // Optimization reverses the wheel when that is the shorter turn, and then keeps the orientation the
 // wheel was sent to instead of reversing it back for a target that moved a little.
 TEST_CASE_METHOD(SwerveDriveTestFixture,

@@ -198,6 +198,28 @@ public class SwerveModule {
   }
 
   /**
+   * Set the {@link SwerveModuleVelocity} of the module, optionally forcing it: a forced state is sent
+   * exactly as given, without optimization, the velocity deadband or cosine compensation, so even a
+   * slow speed such as 0.1 m/s is driven, as drive tuning needs.
+   *
+   * @param state State to set.
+   * @param force Send the state exactly as given. Otherwise it is optimized with
+   *              {@link SwerveModuleConfig#getOptimizedState(SwerveModuleVelocity, SwerveModuleVelocityWithAzimuth)}.
+   * @return The {@link SwerveModuleVelocity} sent.
+   * @throws SmartMotorControllerConfigurationException if the drive motor has no mechanism
+   *                                                    circumference configured (e.g. via
+   *                                                    {@link SwerveModuleConfig#withWheelRadius(org.wpilib.units.measure.Distance)}).
+   */
+  public SwerveModuleVelocity setSwerveModuleState(SwerveModuleVelocity state, boolean force) {
+    if (!force) {
+      state = m_config.getOptimizedState(state, getState());
+    }
+    m_driveMotorController.setVelocity(MetersPerSecond.of(state.velocity).plus(getCouplingVelocity()));
+    m_azimuthMotorController.setPosition(state.angle.getMeasure());
+    return state;
+  }
+
+  /**
    * Set the {@link SwerveModuleVelocity} of the module.
    *
    * @param state State to set.
@@ -207,10 +229,7 @@ public class SwerveModule {
    *                                                    {@link SwerveModuleConfig#withWheelRadius(org.wpilib.units.measure.Distance)}).
    */
   public SwerveModuleVelocity setSwerveModuleState(SwerveModuleVelocity state) {
-    state = m_config.getOptimizedState(state, getState());
-    m_driveMotorController.setVelocity(MetersPerSecond.of(state.velocity).plus(getCouplingVelocity()));
-    m_azimuthMotorController.setPosition(state.angle.getMeasure());
-    return state;
+    return setSwerveModuleState(state, false);
   }
 
   /**

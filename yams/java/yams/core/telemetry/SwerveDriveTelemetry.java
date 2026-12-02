@@ -270,7 +270,10 @@ public class SwerveDriveTelemetry {
               for (int i = 0; i < modules.length; i++) {
                 states[i] = new SwerveModuleVelocity(m_doubleTelemetry.get(DoubleTelemetryField.ModulesDriveVelocity).get(), driveAngles[i]);
               }
-              drive.setSwerveModuleStates(states);
+              // Forced: sent as given, so the velocity deadband doesn't hold a slow speed such as 0.1 m/s
+              // at zero, and cosine compensation doesn't scale it for good by an angle the wheel is
+              // still turning from.
+              drive.setSwerveModuleStates(states, true);
             }
             break;
           case DRIVE_VOLTAGE:
@@ -396,7 +399,7 @@ public class SwerveDriveTelemetry {
             for (int i = 0; i < modules.length; i++) {
               states[i] = new SwerveModuleVelocity(dt.get(), driveAngles[i]);
             }
-            drive.setSwerveModuleStates(states);
+            drive.setSwerveModuleStates(states, true);
           }
           break;
         case ModulesDriveVoltage:
