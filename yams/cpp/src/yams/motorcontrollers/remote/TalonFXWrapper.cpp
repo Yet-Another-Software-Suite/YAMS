@@ -14,6 +14,8 @@
 #include <string>
 #include <thread>
 #include <type_traits>
+#include <utility>
+#include <vector>
 #include <wpi/units/math.hpp>
 #include <wpi/system/Timer.hpp>
 #include <wpi/framework/RobotBase.hpp>
@@ -186,6 +188,9 @@ TalonFXWrapper::TalonFXWrapper(hardware::TalonFX* talon, wpi::math::DCMotor dcMo
   }
   // Keep a simulation motor the user chose.
   if (!m_config->GetSimMotor()) m_config->WithSimMotor(dcMotor);
+  // The FOC version of a motor, such as DCMotor::KrakenX60FOC(1), drives it with FOC, and the
+  // non-FOC version without. Another motor keeps Phoenix's default, FOC.
+  m_foc = IsFOCMotor(dcMotor).value_or(true);
 
   m_rioControllerAlert.emplace("YAMS", AlertId("ClosedLoop"),
                                GetName() + " closed loop controller is running on the SystemCore.",
@@ -275,6 +280,21 @@ void TalonFXWrapper::SetFOC(bool foc) {
   };
   std::visit(setFOC, m_positionReq);
   std::visit(setFOC, m_velocityReq);
+  const bool changed = m_foc != foc;
+  m_foc = foc;
+  // A simulation motor that is the motor itself switches with it.
+  if (auto simMotor = m_config->GetSimMotor(); simMotor && IsMotor(*simMotor, m_dcMotor)) {
+    m_config->WithSimMotor(WithFOC(*simMotor, foc));
+  }
+  m_dcMotor = WithFOC(m_dcMotor, foc);
+  // Simulate the motor the requests now drive, from where the mechanism is.
+  if (changed && m_motorSim &&
+      std::dynamic_pointer_cast<simulation::DCMotorSimSupplier>(m_simSupplier)) {
+    const auto position = m_motorSim->GetAngularPosition();
+    const auto velocity = m_motorSim->GetAngularVelocity();
+    CreateMotorSim();
+    m_motorSim->SetState(position, velocity);
+  }
 }
 
 TalonFXWrapper& TalonFXWrapper::EnableFOC() {
@@ -490,6 +510,7 @@ bool TalonFXWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
     m_talonConfig.Slot1.StaticFeedforwardSign = StaticFeedforwardSignValue::UseClosedLoopSign;
     m_talonConfig.Slot2.StaticFeedforwardSign = StaticFeedforwardSignValue::UseClosedLoopSign;
   }
+  SetRequestsFOC();
 
   // Phoenix 6 has no LQR: hand control to the RoboRIO when one is configured.
   if (UsesSystemCoreController()) {
@@ -784,17 +805,64 @@ void TalonFXWrapper::ApplyVendorControlRequest(const SmartMotorControllerConfig&
 
 // ---- Simulation -------------------------------------------------------------
 
+namespace {
+/** The non-FOC and FOC versions of the motors a Talon FX drives, for 1 to 4 motors. */
+std::vector<std::pair<wpi::math::DCMotor, wpi::math::DCMotor>> FOCVariants() {
+  std::vector<std::pair<wpi::math::DCMotor, wpi::math::DCMotor>> variants;
+  for (int i = 1; i <= 4; i++) {
+    variants.emplace_back(wpi::math::DCMotor::KrakenX60(i), wpi::math::DCMotor::KrakenX60FOC(i));
+    variants.emplace_back(wpi::math::DCMotor::KrakenX44(i), wpi::math::DCMotor::KrakenX44FOC(i));
+    variants.emplace_back(wpi::math::DCMotor::Falcon500(i), wpi::math::DCMotor::Falcon500FOC(i));
+  }
+  return variants;
+}
+}  // namespace
+
+std::optional<bool> TalonFXWrapper::IsFOCMotor(const wpi::math::DCMotor& motor) const {
+  for (const auto& [plain, foc] : FOCVariants()) {
+    if (IsMotor(motor, foc)) return true;
+    if (IsMotor(motor, plain)) return false;
+  }
+  return std::nullopt;
+}
+
+wpi::math::DCMotor TalonFXWrapper::WithFOC(const wpi::math::DCMotor& motor, bool useFOC) const {
+  for (const auto& [plain, foc] : FOCVariants()) {
+    if (IsMotor(motor, plain) || IsMotor(motor, foc)) return useFOC ? foc : plain;
+  }
+  return motor;
+}
+
+void TalonFXWrapper::SetRequestsFOC() {
+  auto setFOC = [this](auto& req) {
+    if constexpr (requires { req.WithEnableFOC(m_foc); }) req.WithEnableFOC(m_foc);
+  };
+  std::visit(setFOC, m_positionReq);
+  std::visit(setFOC, m_velocityReq);
+}
+
+wpi::math::DCMotor TalonFXWrapper::SimulatedMotor() const {
+  return WithFOC(m_config->GetSimMotor().value_or(m_dcMotor), m_foc);
+}
+
+void TalonFXWrapper::CreateMotorSim() {
+  const double mechanismToRotor = m_config->GetMotorGearing()
+                                      .value_or(gearing::MechanismGearing::kOne)
+                                      .GetMechanismToRotorRatio();
+  const auto simMotor = SimulatedMotor();
+  auto plant = wpi::math::Models::SingleJointedArmFromPhysicalConstants(
+      simMotor, m_config->GetMOI(), mechanismToRotor);
+  m_motorSim.emplace(plant, simMotor);
+  SetSimSupplier(std::make_shared<simulation::DCMotorSimSupplier>(*m_motorSim, *this));
+}
+
 void TalonFXWrapper::SetupSimulation() {
   if (!wpi::RobotBase::IsSimulation()) return;
   const double mechanismToRotor = m_config->GetMotorGearing()
                                       .value_or(gearing::MechanismGearing::kOne)
                                       .GetMechanismToRotorRatio();
   if (!m_motorSim) {
-    const auto simMotor = m_config->GetSimMotor().value_or(m_dcMotor);
-    auto plant = wpi::math::Models::SingleJointedArmFromPhysicalConstants(
-        simMotor, m_config->GetMOI(), mechanismToRotor);
-    m_motorSim.emplace(plant, simMotor);
-    SetSimSupplier(std::make_shared<simulation::DCMotorSimSupplier>(*m_motorSim, *this));
+    CreateMotorSim();
     m_defaultMomentOfInertiaAlert->Set(!m_config->IsMomentOfInertiaConfigured());
   }
   if (auto startPos = m_config->GetStartingPosition()) {

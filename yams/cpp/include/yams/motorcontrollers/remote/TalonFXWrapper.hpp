@@ -43,6 +43,12 @@ namespace yams::motorcontrollers::remote {
  * Wraps a TalonFX hardware object and exposes the full SmartMotorController interface
  * including MotionMagic profiles, CANcoder/CANdi synchronization, and simulation support.
  *
+ * The DCMotor decides whether the Talon FX drives with FOC: the FOC version of the Kraken X60,
+ * Kraken X44 or Falcon 500, such as DCMotor::KrakenX60FOC(1), drives with FOC, and the non-FOC
+ * version without. Another motor drives with FOC, Phoenix's default. EnableFOC() and DisableFOC()
+ * change it, and switch the DCMotor to the matching version, so the simulation models the motor as
+ * the Talon FX drives it. FOC needs a Phoenix Pro license on the robot.
+ *
  * ### Example usage (inside a subsystem constructor)
  * @code{.cpp}
  * using namespace yams::motorcontrollers;
@@ -69,7 +75,7 @@ namespace yams::motorcontrollers::remote {
  *    .WithClosedLoopMode()
  *    .WithTelemetry("ArmMotor", Cfg::TelemetryVerbosity::HIGH);
  *
- * m_smc.emplace(m_talon, wpi::math::DCMotor::KrakenX60(1), &cfg);
+ * m_smc.emplace(m_talon, wpi::math::DCMotor::KrakenX60FOC(1), &cfg);
  * @endcode
  */
 class TalonFXWrapper : public SmartMotorController {
@@ -95,7 +101,8 @@ class TalonFXWrapper : public SmartMotorController {
 
   // ---- TalonFX specific ---------------------------------------------------
   /**
-   * Enable FOC for the position and velocity control requests; ignored by unlicensed devices.
+   * Enable FOC for the position and velocity control requests; ignored by unlicensed devices. Drives
+   * the FOC version of the DCMotor, such as DCMotor::KrakenX60FOC(1) for a Kraken X60.
    *
    * Throws SmartMotorControllerConfigurationException if a request is a TorqueCurrentFOC request
    * (set through WithVendorControlRequest), which cannot toggle FOC.
@@ -104,7 +111,8 @@ class TalonFXWrapper : public SmartMotorController {
    */
   TalonFXWrapper& EnableFOC();
   /**
-   * Disable FOC for the position and velocity control requests.
+   * Disable FOC for the position and velocity control requests. Drives the non-FOC version of the
+   * DCMotor, such as DCMotor::KrakenX60(1) for a Kraken X60.
    *
    * Throws SmartMotorControllerConfigurationException if a request is a TorqueCurrentFOC request.
    *
@@ -413,6 +421,23 @@ class TalonFXWrapper : public SmartMotorController {
 
   // Simulation
   std::optional<wpi::sim::DCMotorSim> m_motorSim;
+  /** Whether the position and velocity requests use FOC, from the DCMotor the Talon FX drives. */
+  bool m_foc{true};
+  /**
+   * The motor to simulate: the simulation motor with or without FOC, to match the requests. The
+   * simulated Talon FX drives and limits the current with the motor's FOC constants under an FOC
+   * request, so a simulation with the other constants brakes more weakly than the Talon expects
+   * under a current limit, and a stiff position controller can overshoot without end.
+   */
+  wpi::math::DCMotor SimulatedMotor() const;
+  /** Set m_foc on the position and velocity requests YAMS chose. */
+  void SetRequestsFOC();
+  /** True for the FOC version of a Talon FX motor, false for the non-FOC version, empty otherwise. */
+  std::optional<bool> IsFOCMotor(const wpi::math::DCMotor& motor) const;
+  /** The FOC or non-FOC version of a Talon FX motor, or the given motor for another motor. */
+  wpi::math::DCMotor WithFOC(const wpi::math::DCMotor& motor, bool foc) const;
+  /** Create m_motorSim for SimulatedMotor() and its sim supplier. */
+  void CreateMotorSim();
 
   /** Shown while the closed loop controller runs on the RoboRIO. */
   std::optional<wpi::util::Alert> m_rioControllerAlert;

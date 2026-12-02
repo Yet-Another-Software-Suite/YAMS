@@ -101,12 +101,14 @@ JAVA_GROUPS = [
                     ' --tests "yams.core.motorcontrollers.ADRCConfigTest"'},
     # Live tuning: every motor controller applying the tuned values, the Live Tuning command a
     # mechanism registers for its motor controllers, and driving a leader and its loosely coupled
-    # follower at the tuning voltage, on pivots led by a SPARK Flex, a TalonFX and a SPARK MAX.
+    # follower at the tuning voltage, on pivots led by a SPARK Flex, a TalonFX and a SPARK MAX, and a
+    # swerve azimuth tuned to a stiff kP settling on its setpoint.
     {"group": "live-tuning",
      "test-filter": '--tests "yams.core.motorcontrollers.LiveTuningTest"'
                     ' --tests "yams.core.telemetry.MechanismLiveTuningTest"'
                     ' --tests "yams.mechs.VoltageLiveTuningTest"'
-                    ' --tests "yams.core.motorcontrollers.ADRCLiveTuningTest"'},
+                    ' --tests "yams.core.motorcontrollers.ADRCLiveTuningTest"'
+                    ' --tests "yams.core.motorcontrollers.AzimuthLiveTuningTest"'},
     # Every motor controller (SPARK MAX, SPARK Flex, TalonFX, TalonFXS and Nova) given the same gains
     # in YAMS units: the voltage of each feedback and feedforward gain, and the gains of the selected
     # closed loop slot. The Talons run in real time, as Phoenix simulates them, and one JVM with all
