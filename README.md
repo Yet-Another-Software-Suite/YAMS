@@ -1,151 +1,90 @@
-# YAMS - Yet Another Mechanism System
-[![CI](https://github.com/Yet-Another-Software-Suite/YAMS/actions/workflows/ci.yml/badge.svg)](https://github.com/Yet-Another-Software-Suite/YAMS/actions/workflows/ci.yml) [![Release](https://github.com/Yet-Another-Software-Suite/YAMS/actions/workflows/release.yml/badge.svg)](https://github.com/Yet-Another-Software-Suite/YAMS/actions/workflows/release.yml) [![Examples](https://github.com/Yet-Another-Software-Suite/YAMS/actions/workflows/build-examples.yml/badge.svg)](https://github.com/Yet-Another-Software-Suite/YAMS/actions/workflows/build-examples.yml)
+<h1 align="center">YAMS</h1>
 
-> A flexible, extensible FRC mechanism library built for elevators, arms, turrets, and more — with simulation and telemetry included.
+<p align="center"><b>Yet Another Mechanism System</b><br>
+Describe your mechanism once. Get the commands, simulation, telemetry and live tuning.</p>
 
-**YAMS** is a WPILib-compatible library that provides a **unified and extensible interface** for common FRC mechanisms like **elevators**, **arms**, and **pivots** (e.g., turrets). It emphasizes clean separation of control, simulation, and configuration, while offering first-class support for **telemetry**, **feedforward**, and **tuning**.
+<p align="center">
+  <a href="https://github.com/Yet-Another-Software-Suite/YAMS/actions/workflows/ci.yml"><img src="https://github.com/Yet-Another-Software-Suite/YAMS/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Yet-Another-Software-Suite/YAMS/actions/workflows/build-examples.yml"><img src="https://github.com/Yet-Another-Software-Suite/YAMS/actions/workflows/build-examples.yml/badge.svg" alt="Examples"></a>
+  <a href="https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest"><img src="https://img.shields.io/github/v/release/Yet-Another-Software-Suite/YAMS?label=release" alt="Latest release"></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-LGPL--3.0-blue" alt="License: LGPL-3.0"></a>
+</p>
 
----
-
-## Documentation
-
-[YAMS Gitbook](https://yagsl.gitbook.io/yams/documentation)
-
-[Java API (Javadocs)](https://javadocs.yassrobotics.com/yams/)
-
-[C++ API (Doxygen)](https://doxygen.yassrobotics.com/yams/)
-
-[YASS Website](https://yetanothersoftwaresuite.com)
-
----
-
-## Key Features
-
-- Unified interfaces for `Arm`, `Elevator`, and `Pivot` mechanisms
--  CTRE-style configuration: familiar and readable
-- SmartMotorController abstraction: consistent API for different motor vendors (REV, CTRE, etc.)
-- Physics-based simulation support (`simIterate()`)
-- Built-in telemetry (works with AdvantageKit, NT, and custom logging)
-- Composable and declarative configuration style
+<p align="center">
+  <a href="https://yams.yassrobotics.com"><b>Documentation</b></a> ·
+  <a href="https://yamg.yassrobotics.com"><b>Mechanism Generator</b></a> ·
+  <a href="https://javadocs.yassrobotics.com/yams/">Javadocs</a> ·
+  <a href="https://doxygen.yassrobotics.com/yams/">C++ API</a> ·
+  <a href="https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest">Example robots</a>
+</p>
 
 ---
 
-## Installation (WPILib Vendordep)
+YAMS is an open-source FRC library for the mechanisms on your robot: arms, elevators, pivots, turrets, flywheels, double jointed arms, and swerve and mecanum drives. It runs on WPILib 2027 and the SystemCore, in Java and C++.
 
-1. In **VS Code** with WPILib extension:
-   - Open Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`)
-   - Select: `WPILib: Manage Vendor Libraries`
-   - Choose `Install new library (online or offline)`
-   - Select **Online**
-   - Paste the URL to the YAMS vendordep JSON file, e.g.:
-     `https://yet-another-software-suite.github.io/YAMS/yams.json`
-   - Press Enter to install
+## Why YAMS?
 
----
+- **Less code.** One config sets up the motor, gearing, limits and control. YAMS gives you the commands.
+- **Test without a robot.** Every mechanism simulates with real physics, so you can test code before the robot is built.
+- **Tune while it runs.** Change gains from the dashboard and watch the mechanism respond. No redeploying.
+- **Any motor, same code.** CTRE TalonFX and TalonFXS, REV SPARK, Thrifty Nova and the A301 all use the same API.
+- **See what's happening.** Built-in telemetry and DataLog logging for every mechanism and motor.
 
+## Get started
 
-## Examples
+1. **Create a WPILib 2027 project.**
+2. **Install the YAMS vendordep.** In VS Code, run **WPILib: Manage Vendor Libraries** → **Install new libraries (online)**, and paste the URL for your command framework:
+   - Commands v2 (Java and C++): `https://cdn.yassrobotics.com/yams_commands2.json`
+   - Commands v3 (Java): `https://cdn.yassrobotics.com/yams_commands3.json`
+3. **Describe your mechanism**, or let [YAMG](https://yamg.yassrobotics.com) write it for you from a form.
 
-The repository contains several example projects under the `/examples` folder demonstrating how to use YAMS for arms, elevators, pivots, and combined subsystems.
+The [project setup tutorial](https://yams.yassrobotics.com/documentation/tutorials/project-setup) walks through each step.
 
-These example projects do **not** include YAMS as a dependency via Maven or vendordep directly. Instead, they use a modified `build.gradle` that links the YAMS source code located in the `/yams` folder relative to the example.
+## What it looks like
 
-This is done by adding the following snippet to the `sourceSets` block in each example’s `build.gradle`:
-
-```groovy
-sourceSets {
-    main {
-        java {
-            srcDirs 'src/main/java'
-            srcDirs '../../yams/'
-        }
-    }
-}
-```
-
----
-## Quick Example
-
-Here’s a simplified `ArmSubsystem` using a wrapped `TalonFX`:
+An arm, ready to simulate, tune and command:
 
 ```java
-public class ArmSubsystem extends SubsystemBase {
-  private final TalonFXS armMotor = new TalonFXS(1);
-  private final SmartMotorController motor = new TalonFXSWrapper(armMotor, DCMotor.getNEO(1),
-      new SmartMotorControllerConfig(this)
-          .withClosedLoopController(4, 0, 0)
-          .withTrapezoidalProfile(DegreesPerSecond.of(180), DegreesPerSecondPerSecond.of(90))
-          .withSoftLimits(Degrees.of(-30), Degrees.of(100))
-          .withGearing(gearing(gearbox(3, 4)))
-          .withZeroPower(MotorMode.BRAKE)
-          .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH)
-          .withStatorCurrentLimit(Amps.of(40))
-          .withFeedforward(new ArmFeedforward(0, 0, 0, 0))
-          .withControlMode(ControlMode.CLOSED_LOOP)
-          .withStartingPosition(Degrees.of(0))
-  );
+// Inside your arm subsystem's constructor: `this` is the subsystem.
+SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
+    .withControlMode(ControlMode.CLOSED_LOOP)
+    .withClosedLoopController(4, 0, 0)
+    .withTrapezoidalProfile(DegreesPerSecond.of(180), DegreesPerSecondPerSecond.of(90))
+    .withFeedforward(new ArmFeedforward(0, 0, 0, 0))
+    .withGearing(new MechanismGearing(GearBox.fromReductionStages(3, 4)))
+    .withSoftLimits(Degrees.of(-30), Degrees.of(100))
+    .withStatorCurrentLimit(Amps.of(40))
+    .withZeroPower(MotorMode.BRAKE)
+    .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH);
 
-  private final Arm arm = new Arm(new ArmConfig(motor)
-      .withLength(Meters.of(0.135))
-      .withHardLimits(Degrees.of(-100), Degrees.of(200))
-      .withTelemetry("ArmExample", TelemetryVerbosity.HIGH)
-  );
+TalonFX armMotor = new TalonFX(1, new CANBus(CANPort.CAN_S0));
+SmartMotorController motor = new TalonFXWrapper(armMotor, DCMotor.getKrakenX60(1), motorConfig);
 
-  @Override
-  public void periodic() {
-    arm.updateTelemetry();
-  }
+Arm arm = new Arm(new ArmConfig()
+    .withLength(Meters.of(0.135))
+    .withHardLimits(Degrees.of(-100), Degrees.of(200))
+    .withTelemetry("Arm", TelemetryVerbosity.HIGH), motor);
 
-  @Override
-  public void simulationPeriodic() {
-    arm.simIterate();
-  }
-
-  public Command setAngle(Angle angle) {
-    return arm.setAngle(angle);
-  }
-}
+Command raise = arm.setAngle(Degrees.of(90));
 ```
 
-More detailed examples for **Elevator** and **Pivot** mechanisms can be found in the `/examples` folder (or your team’s repo if it includes all three like above).
+## Example robots
 
----
+Complete robot projects for Commands v2 and v3, including BroncBotz, Everybot, Kitbot and the REV and WCP 2026 robots, are in [`examples/`](examples/). Download them ready to simulate from the [latest release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest).
 
-## Simulation
+## Related projects
 
-Just call `simIterate()` inside `simulationPeriodic()` to simulate the mechanism’s physical behavior — based on voltage inputs, mass, length, and more.
+- [**YAMG**](https://yamg.yassrobotics.com): generates YAMS subsystems from a form.
+- [**YAGSL**](https://github.com/Yet-Another-Software-Suite/YAGSL): builds a YAMS swerve drive from a JSON config.
 
----
+## Contributing
 
-## Telemetry
-
-YAMS supports telemetry via its internal telemetry interfaces and `SmartMotorControllerTelemetryConfig`.
-
-It integrates with:
-
-* [AdvantageKit](https://github.com/Mechanical-Advantage/AdvantageKit)
-* Custom logging tools
-* NetworkTables `/Mechanisms` and `/Tuning`
-
----
+Bug reports, feature requests and pull requests are welcome. [Open an issue](https://github.com/Yet-Another-Software-Suite/YAMS/issues) or fork the repository and open a pull request against `master`.
 
 ## License
 
-**This project is licensed under the Lesser GNU General Public License v3.0**.
-You are free to use, modify, and redistribute the software, provided that any derivative work is also licensed under LGPLv3.
+YAMS is licensed under the [GNU Lesser General Public License v3.0](LICENSE.txt).
 
-See [`LICENSE`](./LICENSE.txt) for full details.
+## Thanks
 
----
-
-## 🤝 Contributing
-
-We welcome feedback and contributions!
-Open an issue for bug reports or feature requests, or fork and open a pull request to contribute.
-
-# Special Thanks
-GitBook for supporting our documentation!
-
-Inspired by [Manip-Lib](https://github.com/frc5517/Manip-Lib).
-
----
+To GitBook for hosting our documentation, and to [Manip-Lib](https://github.com/frc5517/Manip-Lib), which inspired YAMS.
