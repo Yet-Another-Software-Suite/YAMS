@@ -1844,6 +1844,17 @@ configuration is supported.</div>
 <div class="block">The motor inside the FIRST A301, before its gearbox, at 12 V: 13,500 RPM free, and 0.078 N-m
 stalled, twice the 5.27 N-m at peak power of FIRST's 135:1 gearbox.</div>
 </dd>
+<dt><a href="yams/core/mechanisms/config/SwerveModuleConfig.html#getAbsoluteEncoder()" class="member-name-link">getAbsoluteEncoder()</a> - Method in class yams.core.mechanisms.config.<a href="yams/core/mechanisms/config/SwerveModuleConfig.html" title="class in yams.core.mechanisms.config">SwerveModuleConfig</a></dt>
+<dd>
+<div class="block">Get the absolute encoder's vendor object: the one given with
+<a href="yams/core/mechanisms/config/SwerveModuleConfig.html#withAbsoluteEncoder(java.lang.Object,java.util.function.Supplier)"><code>SwerveModuleConfig.withAbsoluteEncoder(Object, Supplier)</code></a>, the same vendor one given with
+<a href="yams/core/mechanisms/config/SwerveModuleConfig.html#withAbsoluteEncoder(java.lang.Object)"><code>SwerveModuleConfig.withAbsoluteEncoder(Object)</code></a>, or else the azimuth motor's external encoder.</div>
+</dd>
+<dt><a href="yams/core/mechanisms/swerve/SwerveModule.html#getAbsoluteEncoder()" class="member-name-link">getAbsoluteEncoder()</a> - Method in class yams.core.mechanisms.swerve.<a href="yams/core/mechanisms/swerve/SwerveModule.html" title="class in yams.core.mechanisms.swerve">SwerveModule</a></dt>
+<dd>
+<div class="block">Get the absolute encoder's vendor object (see <a href="yams/core/mechanisms/config/SwerveModuleConfig.html#getAbsoluteEncoder()"><code>SwerveModuleConfig.getAbsoluteEncoder()</code></a>),
+for settings YAMS does not cover.</div>
+</dd>
 <dt><a href="yams/core/mechanisms/config/SwerveModuleConfig.html#getAbsoluteEncoderAngle()" class="member-name-link">getAbsoluteEncoderAngle()</a> - Method in class yams.core.mechanisms.config.<a href="yams/core/mechanisms/config/SwerveModuleConfig.html" title="class in yams.core.mechanisms.config">SwerveModuleConfig</a></dt>
 <dd>
 <div class="block">Get the absolute encoder angle for the azimuth <a href="yams/core/motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a>.</div>
@@ -2411,6 +2422,15 @@ configured external encoder <a href="yams/core/gearing/MechanismGearing.html" ti
 <dd>
 <div class="block">Get the gearing to convert rotor rotations to mechanisms rotations connected to the
 <a href="yams/core/motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a></div>
+</dd>
+<dt><a href="yams/core/mechanisms/config/SwerveDriveConfig.html#getGyro()" class="member-name-link">getGyro()</a> - Method in class yams.core.mechanisms.config.<a href="yams/core/mechanisms/config/SwerveDriveConfig.html" title="class in yams.core.mechanisms.config">SwerveDriveConfig</a></dt>
+<dd>
+<div class="block">Get the gyro's vendor object, if one was given with <a href="yams/core/mechanisms/config/SwerveDriveConfig.html#withGyro(java.lang.Object,java.util.function.Supplier)"><code>SwerveDriveConfig.withGyro(Object, Supplier)</code></a>.</div>
+</dd>
+<dt><a href="yams/core/mechanisms/swerve/SwerveDrive.html#getGyro()" class="member-name-link">getGyro()</a> - Method in class yams.core.mechanisms.swerve.<a href="yams/core/mechanisms/swerve/SwerveDrive.html" title="class in yams.core.mechanisms.swerve">SwerveDrive</a></dt>
+<dd>
+<div class="block">Get the gyro's vendor object, given with <a href="yams/core/mechanisms/config/SwerveDriveConfig.html#withGyro(java.lang.Object,java.util.function.Supplier)"><code>SwerveDriveConfig.withGyro(Object, java.util.function.Supplier)</code></a>,
+for settings YAMS does not cover.</div>
 </dd>
 <dt><a href="yams/core/mechanisms/config/MecanumDriveConfig.html#getGyroRotation3d()" class="member-name-link">getGyroRotation3d()</a> - Method in class yams.core.mechanisms.config.<a href="yams/core/mechanisms/config/MecanumDriveConfig.html" title="class in yams.core.mechanisms.config">MecanumDriveConfig</a></dt>
 <dd>
@@ -9097,6 +9117,12 @@ instead of the velocity setpoint, without its closed loop controller, as for cha
 <div class="block">Set the absolute encoder for the azimuth <a href="yams/core/motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a> if it's the SAME VENDOR,
 only.</div>
 </dd>
+<dt><a href="yams/core/mechanisms/config/SwerveModuleConfig.html#withAbsoluteEncoder(java.lang.Object,java.util.function.Supplier)" class="member-name-link">withAbsoluteEncoder(Object, Supplier)</a> - Method in class yams.core.mechanisms.config.<a href="yams/core/mechanisms/config/SwerveModuleConfig.html" title="class in yams.core.mechanisms.config">SwerveModuleConfig</a></dt>
+<dd>
+<div class="block">Supply a non-alike vendor absolute encoder for the azimuth <a href="yams/core/motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a>, like
+<a href="yams/core/mechanisms/config/SwerveModuleConfig.html#withAbsoluteEncoder(java.util.function.Supplier)"><code>SwerveModuleConfig.withAbsoluteEncoder(Supplier)</code></a>, and keep the encoder's vendor object so
+<a href="yams/core/mechanisms/swerve/SwerveModule.html#getAbsoluteEncoder()"><code>SwerveModule.getAbsoluteEncoder()</code></a> can return it.</div>
+</dd>
 <dt><a href="yams/core/mechanisms/config/SwerveModuleConfig.html#withAbsoluteEncoder(java.util.function.DoubleSupplier)" class="member-name-link">withAbsoluteEncoder(DoubleSupplier)</a> - Method in class yams.core.mechanisms.config.<a href="yams/core/mechanisms/config/SwerveModuleConfig.html" title="class in yams.core.mechanisms.config">SwerveModuleConfig</a></dt>
 <dd>
 <div class="block">Supply a non-alike vendor absolute encoder for the azimuth <a href="yams/core/motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a>.</div>
@@ -9700,6 +9726,11 @@ per second squared.</div>
 <dt><a href="yams/core/telemetry/SwerveDriveTelemetryConfig.html#withGyro()" class="member-name-link">withGyro()</a> - Method in class yams.core.telemetry.<a href="yams/core/telemetry/SwerveDriveTelemetryConfig.html" title="class in yams.core.telemetry">SwerveDriveTelemetryConfig</a></dt>
 <dd>
 <div class="block">Enables logging the gyro's rotation as a <code>Rotation2d</code> at <code>gyro</code>.</div>
+</dd>
+<dt><a href="yams/core/mechanisms/config/SwerveDriveConfig.html#withGyro(java.lang.Object,java.util.function.Supplier)" class="member-name-link">withGyro(Object, Supplier)</a> - Method in class yams.core.mechanisms.config.<a href="yams/core/mechanisms/config/SwerveDriveConfig.html" title="class in yams.core.mechanisms.config">SwerveDriveConfig</a></dt>
+<dd>
+<div class="block">Set the gyro, as the robot's attitude, like <a href="yams/core/mechanisms/config/SwerveDriveConfig.html#withGyro(java.util.function.Supplier)"><code>SwerveDriveConfig.withGyro(Supplier)</code></a>, and keep the gyro's
+vendor object so <a href="yams/core/mechanisms/swerve/SwerveDrive.html#getGyro()"><code>SwerveDrive.getGyro()</code></a> can return it.</div>
 </dd>
 <dt><a href="yams/core/mechanisms/config/MecanumDriveConfig.html#withGyro(java.util.function.Supplier)" class="member-name-link">withGyro(Supplier)</a> - Method in class yams.core.mechanisms.config.<a href="yams/core/mechanisms/config/MecanumDriveConfig.html" title="class in yams.core.mechanisms.config">MecanumDriveConfig</a></dt>
 <dd>

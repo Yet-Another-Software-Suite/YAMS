@@ -80,6 +80,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#withLocation(org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance)" tabindex="0">withLocation(Distance, Distance)</a></li>
 <li><a href="#withLocation(org.wpilib.units.measure.Distance,org.wpilib.units.measure.Angle)" tabindex="0">withLocation(Distance, Angle)</a></li>
 <li><a href="#withAbsoluteEncoder(java.util.function.Supplier)" tabindex="0">withAbsoluteEncoder(Supplier)</a></li>
+<li><a href="#withAbsoluteEncoder(java.lang.Object,java.util.function.Supplier)" tabindex="0">withAbsoluteEncoder(Object, Supplier)</a></li>
+<li><a href="#getAbsoluteEncoder()" tabindex="0">getAbsoluteEncoder()</a></li>
 <li><a href="#withAbsoluteEncoder(java.util.function.DoubleSupplier)" tabindex="0">withAbsoluteEncoder(DoubleSupplier)</a></li>
 <li><a href="#withAbsoluteEncoderGearing(yams.core.gearing.GearBox)" tabindex="0">withAbsoluteEncoderGearing(GearBox)</a></li>
 <li><a href="#withAbsoluteEncoderOffset(org.wpilib.units.measure.Angle)" tabindex="0">withAbsoluteEncoderOffset(Angle)</a></li>
@@ -209,92 +211,107 @@ SwerveModuleConfig frontLeftConfig = new SwerveModuleConfig(driveMotor, steerMot
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleConfig.html" title="class in yams.core.mechanisms.config">SwerveModuleConfig</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clone()" class="member-name-link">clone</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.units.measure.Angle</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAbsoluteEncoderAngle()" class="member-name-link">getAbsoluteEncoderAngle</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAbsoluteEncoder()" class="member-name-link">getAbsoluteEncoder</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get the absolute encoder's vendor object: the one given with
+<a href="#withAbsoluteEncoder(java.lang.Object,java.util.function.Supplier)"><code>withAbsoluteEncoder(Object, Supplier)</code></a>, the same vendor one given with
+<a href="#withAbsoluteEncoder(java.lang.Object)"><code>withAbsoluteEncoder(Object)</code></a>, or else the azimuth motor's external encoder.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.units.measure.Angle</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAbsoluteEncoderAngle()" class="member-name-link">getAbsoluteEncoderAngle</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the absolute encoder angle for the azimuth <a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;org.wpilib.units.measure.Angle&gt;&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAbsoluteEncoderSupplier()" class="member-name-link">getAbsoluteEncoderSupplier</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;org.wpilib.units.measure.Angle&gt;&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAbsoluteEncoderSupplier()" class="member-name-link">getAbsoluteEncoderSupplier</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the absolute encoder supplier</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers">SmartMotorController</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAzimuthMotor()" class="member-name-link">getAzimuthMotor</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers">SmartMotorController</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAzimuthMotor()" class="member-name-link">getAzimuthMotor</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the azimuth <a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a> for the <a href="../swerve/SwerveModule.html" title="class in yams.core.mechanisms.swerve"><code>SwerveModule</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCosineCompensationScalar(org.wpilib.math.geometry.Rotation2d)" class="member-name-link">getCosineCompensationScalar</a><wbr>(org.wpilib.math.geometry.Rotation2d&nbsp;desiredAngle)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCosineCompensationScalar(org.wpilib.math.geometry.Rotation2d)" class="member-name-link">getCosineCompensationScalar</a><wbr>(org.wpilib.math.geometry.Rotation2d&nbsp;desiredAngle)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the cosine compensation factor for the given desired module angle, measured against the
 current azimuth angle.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="../../gearing/GearBox.html" title="class in yams.core.gearing">GearBox</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCouplingRatio()" class="member-name-link">getCouplingRatio</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="../../gearing/GearBox.html" title="class in yams.core.gearing">GearBox</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCouplingRatio()" class="member-name-link">getCouplingRatio</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the steer to drive coupling ratio.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers">SmartMotorController</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDriveMotor()" class="member-name-link">getDriveMotor</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers">SmartMotorController</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDriveMotor()" class="member-name-link">getDriveMotor</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the drive <a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a> for the <a href="../swerve/SwerveModule.html" title="class in yams.core.mechanisms.swerve"><code>SwerveModule</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;org.wpilib.math.geometry.Translation2d&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLocation()" class="member-name-link">getLocation</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;org.wpilib.math.geometry.Translation2d&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLocation()" class="member-name-link">getLocation</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the location of the <a href="../swerve/SwerveModule.html" title="class in yams.core.mechanisms.swerve"><code>SwerveModule</code></a> in meters from the center of rotation.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.math.kinematics.SwerveModuleVelocity</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLockedState(org.wpilib.math.geometry.Rotation2d,yams.core.mechanisms.swerve.SwerveModuleVelocityWithAzimuth)" class="member-name-link">getLockedState</a><wbr>(org.wpilib.math.geometry.Rotation2d&nbsp;angle,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.math.kinematics.SwerveModuleVelocity</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLockedState(org.wpilib.math.geometry.Rotation2d,yams.core.mechanisms.swerve.SwerveModuleVelocityWithAzimuth)" class="member-name-link">getLockedState</a><wbr>(org.wpilib.math.geometry.Rotation2d&nbsp;angle,
  <a href="../swerve/SwerveModuleVelocityWithAzimuth.html" title="class in yams.core.mechanisms.swerve">SwerveModuleVelocityWithAzimuth</a>&nbsp;measured)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the state that turns the wheel to <code>angle</code> without driving it, as for locking the
 drive in place.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.math.kinematics.SwerveModuleVelocity</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOptimizedState(org.wpilib.math.kinematics.SwerveModuleVelocity)" class="member-name-link">getOptimizedState</a><wbr>(org.wpilib.math.kinematics.SwerveModuleVelocity&nbsp;state)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.math.kinematics.SwerveModuleVelocity</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOptimizedState(org.wpilib.math.kinematics.SwerveModuleVelocity)" class="member-name-link">getOptimizedState</a><wbr>(org.wpilib.math.kinematics.SwerveModuleVelocity&nbsp;state)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the optimized <code>SwerveModuleVelocity</code> applying all optional optimizations, measuring
 the wheel with the azimuth motor controller.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.math.kinematics.SwerveModuleVelocity</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOptimizedState(org.wpilib.math.kinematics.SwerveModuleVelocity,yams.core.mechanisms.swerve.SwerveModuleVelocityWithAzimuth)" class="member-name-link">getOptimizedState</a><wbr>(org.wpilib.math.kinematics.SwerveModuleVelocity&nbsp;state,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.math.kinematics.SwerveModuleVelocity</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOptimizedState(org.wpilib.math.kinematics.SwerveModuleVelocity,yams.core.mechanisms.swerve.SwerveModuleVelocityWithAzimuth)" class="member-name-link">getOptimizedState</a><wbr>(org.wpilib.math.kinematics.SwerveModuleVelocity&nbsp;state,
  <a href="../swerve/SwerveModuleVelocityWithAzimuth.html" title="class in yams.core.mechanisms.swerve">SwerveModuleVelocityWithAzimuth</a>&nbsp;measured)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the optimized <code>SwerveModuleVelocity</code> applying all optional optimizations.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a><wbr>&lt;org.wpilib.units.measure.Angle&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRawAbsoluteEncoderAngle()" class="member-name-link">getRawAbsoluteEncoderAngle</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a><wbr>&lt;org.wpilib.units.measure.Angle&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRawAbsoluteEncoderAngle()" class="member-name-link">getRawAbsoluteEncoderAngle</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the absolute encoder angle as a supplier without offsets applied.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStateOptimization()" class="member-name-link">getStateOptimization</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getStateOptimization()" class="member-name-link">getStateOptimization</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Enable or disable state optimization.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="../../telemetry/SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSwerveModuleTelemetryConfig()" class="member-name-link">getSwerveModuleTelemetryConfig</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="../../telemetry/SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSwerveModuleTelemetryConfig()" class="member-name-link">getSwerveModuleTelemetryConfig</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the user specified <a href="../../telemetry/SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry"><code>SwerveModuleTelemetryConfig</code></a>, if configured via
 <a href="#withTelemetry(java.lang.String,yams.core.telemetry.SwerveModuleTelemetryConfig)"><code>withTelemetry(String, SwerveModuleTelemetryConfig)</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTelemetryName()" class="member-name-link">getTelemetryName</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTelemetryName()" class="member-name-link">getTelemetryName</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the telemetry name for the <a href="../swerve/SwerveModule.html" title="class in yams.core.mechanisms.swerve"><code>SwerveModule</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="../../telemetry/enums/TelemetryVerbosity.html" title="enum class in yams.core.telemetry.enums">TelemetryVerbosity</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTelemetryVerbosity()" class="member-name-link">getTelemetryVerbosity</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="../../telemetry/enums/TelemetryVerbosity.html" title="enum class in yams.core.telemetry.enums">TelemetryVerbosity</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTelemetryVerbosity()" class="member-name-link">getTelemetryVerbosity</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the telemetry verbosity for the <a href="../swerve/SwerveModule.html" title="class in yams.core.mechanisms.swerve"><code>SwerveModule</code></a>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleConfig.html" title="class in yams.core.mechanisms.config">SwerveModuleConfig</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withAbsoluteEncoder(java.lang.Object)" class="member-name-link">withAbsoluteEncoder</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;absoluteEncoder)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleConfig.html" title="class in yams.core.mechanisms.config">SwerveModuleConfig</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withAbsoluteEncoder(java.lang.Object)" class="member-name-link">withAbsoluteEncoder</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;absoluteEncoder)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Set the absolute encoder for the azimuth <a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a> if it's the SAME VENDOR,
 only.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleConfig.html" title="class in yams.core.mechanisms.config">SwerveModuleConfig</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withAbsoluteEncoder(java.lang.Object,java.util.function.Supplier)" class="member-name-link">withAbsoluteEncoder</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;absoluteEncoder,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;org.wpilib.units.measure.Angle&gt;&nbsp;locationProvider)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Supply a non-alike vendor absolute encoder for the azimuth <a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a>, like
+<a href="#withAbsoluteEncoder(java.util.function.Supplier)"><code>withAbsoluteEncoder(Supplier)</code></a>, and keep the encoder's vendor object so
+<a href="../swerve/SwerveModule.html#getAbsoluteEncoder()"><code>SwerveModule.getAbsoluteEncoder()</code></a> can return it.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleConfig.html" title="class in yams.core.mechanisms.config">SwerveModuleConfig</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withAbsoluteEncoder(java.util.function.DoubleSupplier)" class="member-name-link">withAbsoluteEncoder</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/DoubleSupplier.html" title="class or interface in java.util.function" class="external-link">DoubleSupplier</a>&nbsp;rotationSupplier)</code></div>
@@ -654,6 +671,40 @@ only.</div>
 <dd><code>locationProvider</code> - Provides the Rotation for the azimuth <a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a>.</dd>
 <dt>Returns:</dt>
 <dd><a href="SwerveModuleConfig.html" title="class in yams.core.mechanisms.config"><code>SwerveModuleConfig</code></a> for chaining.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="withAbsoluteEncoder(java.lang.Object,java.util.function.Supplier)">
+<h3>withAbsoluteEncoder</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SwerveModuleConfig.html" title="class in yams.core.mechanisms.config">SwerveModuleConfig</a></span>&nbsp;<span class="element-name">withAbsoluteEncoder</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;absoluteEncoder,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;org.wpilib.units.measure.Angle&gt;&nbsp;locationProvider)</span></div>
+<div class="block">Supply a non-alike vendor absolute encoder for the azimuth <a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a>, like
+<a href="#withAbsoluteEncoder(java.util.function.Supplier)"><code>withAbsoluteEncoder(Supplier)</code></a>, and keep the encoder's vendor object so
+<a href="../swerve/SwerveModule.html#getAbsoluteEncoder()"><code>SwerveModule.getAbsoluteEncoder()</code></a> can return it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>absoluteEncoder</code> - The absolute encoder's vendor object, such as a <code>CANcoder</code>.</dd>
+<dd><code>locationProvider</code> - Provides the Rotation for the azimuth <a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a>.</dd>
+<dt>Returns:</dt>
+<dd><a href="SwerveModuleConfig.html" title="class in yams.core.mechanisms.config"><code>SwerveModuleConfig</code></a> for chaining.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getAbsoluteEncoder()">
+<h3>getAbsoluteEncoder</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name">getAbsoluteEncoder</span>()</div>
+<div class="block">Get the absolute encoder's vendor object: the one given with
+<a href="#withAbsoluteEncoder(java.lang.Object,java.util.function.Supplier)"><code>withAbsoluteEncoder(Object, Supplier)</code></a>, the same vendor one given with
+<a href="#withAbsoluteEncoder(java.lang.Object)"><code>withAbsoluteEncoder(Object)</code></a>, or else the azimuth motor's external encoder.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The absolute encoder's vendor object, or empty if there is none.</dd>
 </dl>
 </div>
 </section>
