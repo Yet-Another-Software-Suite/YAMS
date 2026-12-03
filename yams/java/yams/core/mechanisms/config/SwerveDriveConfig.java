@@ -67,6 +67,11 @@ public abstract class SwerveDriveConfig<T extends SwerveDriveConfig<T>> {
    */
   private Optional<Supplier<Rotation3d>> gyroSupplier = Optional.empty();
   /**
+   * The gyro's vendor object, such as a {@code Pigeon2}, if one was given with
+   * {@link #withGyro(Object, Supplier)}.
+   */
+  private Optional<Object> gyro = Optional.empty();
+  /**
    * Axis of the gyro that points up through the robot.
    */
   private GyroAxis gyroHeadingAxis = GyroAxis.YAW;
@@ -206,6 +211,7 @@ public abstract class SwerveDriveConfig<T extends SwerveDriveConfig<T>> {
     this.antiTipping = cfg.antiTipping;
     // Intentionally not copying these, as they are not user-configurable.
     //    this.gyroSupplier = cfg.gyroSupplier;
+    //    this.gyro = cfg.gyro;
     //    this.gyroAngularVelocitySupplier = cfg.gyroAngularVelocitySupplier;
     //    this.gyroInverted = cfg.gyroInverted;
     //    this.telemetryName = cfg.telemetryName;
@@ -387,6 +393,7 @@ public abstract class SwerveDriveConfig<T extends SwerveDriveConfig<T>> {
    */
   public T withRotation(Supplier<Rotation3d> rotation) {
     gyroSupplier = Optional.ofNullable(rotation);
+    gyro = Optional.empty();
     continuousHeadingRead = false;
     return self();
   }
@@ -406,6 +413,32 @@ public abstract class SwerveDriveConfig<T extends SwerveDriveConfig<T>> {
    */
   public T withGyro(Supplier<Rotation3d> gyro) {
     return withRotation(gyro);
+  }
+
+  /**
+   * Set the gyro, as the robot's attitude, like {@link #withGyro(Supplier)}, and keep the gyro's
+   * vendor object so {@link yams.core.mechanisms.swerve.SwerveDrive#getGyro()} can return it.
+   *
+   * <p><b>The drive calls the rotation supplier while holding its lock.</b> See
+   * {@link #withRotation(Supplier)}.
+   *
+   * @param gyro     The gyro's vendor object, such as a {@code Pigeon2}.
+   * @param rotation {@link Supplier} for the robot's attitude, such as {@code pigeon::getRotation3d}.
+   * @return {@link SwerveDriveConfig} for chaining.
+   */
+  public T withGyro(Object gyro, Supplier<Rotation3d> rotation) {
+    withRotation(rotation);
+    this.gyro = Optional.ofNullable(gyro);
+    return self();
+  }
+
+  /**
+   * Get the gyro's vendor object, if one was given with {@link #withGyro(Object, Supplier)}.
+   *
+   * @return The gyro's vendor object, such as a {@code Pigeon2}, or empty if none was given.
+   */
+  public Optional<Object> getGyro() {
+    return gyro;
   }
 
   /**
