@@ -380,14 +380,14 @@ public class SwerveModuleConfig {
 
   /**
    * Get the absolute encoder's vendor object: the one given with
-   * {@link #withAbsoluteEncoder(Object, Supplier)}, or the same vendor one given with
-   * {@link #withAbsoluteEncoder(Object)}.
+   * {@link #withAbsoluteEncoder(Object, Supplier)}, the same vendor one given with
+   * {@link #withAbsoluteEncoder(Object)}, or else the azimuth motor's external encoder.
    *
-   * @return The absolute encoder's vendor object, or empty if the config was given only an angle
-   *     supplier.
+   * @return The absolute encoder's vendor object, or empty if there is none.
    */
   public Optional<Object> getAbsoluteEncoder() {
-    return absoluteEncoderDevice.or(() -> absoluteEncoder);
+    return absoluteEncoderDevice.or(() -> absoluteEncoder)
+        .or(() -> azimuthMotor.flatMap(motor -> motor.getConfig().getExternalEncoder()));
   }
 
   /**
