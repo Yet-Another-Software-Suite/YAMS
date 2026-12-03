@@ -6,7 +6,7 @@ Describe your mechanism once. Get the commands, simulation, telemetry and live t
 <p align="center">
   <a href="https://github.com/Yet-Another-Software-Suite/YAMS/actions/workflows/ci.yml"><img src="https://github.com/Yet-Another-Software-Suite/YAMS/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/Yet-Another-Software-Suite/YAMS/actions/workflows/build-examples.yml"><img src="https://github.com/Yet-Another-Software-Suite/YAMS/actions/workflows/build-examples.yml/badge.svg" alt="Examples"></a>
-  <a href="https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest"><img src="https://img.shields.io/github/v/release/Yet-Another-Software-Suite/YAMS?label=release" alt="Latest release"></a>
+  <a href="https://github.com/Yet-Another-Software-Suite/YAMS/releases"><img src="https://img.shields.io/github/v/release/Yet-Another-Software-Suite/YAMS?label=release&include_prereleases&sort=date" alt="Latest release"></a>
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-LGPL--3.0-blue" alt="License: LGPL-3.0"></a>
 </p>
 
