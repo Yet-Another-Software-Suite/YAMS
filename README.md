@@ -22,6 +22,12 @@ Describe your mechanism once. Get the commands, simulation, telemetry and live t
 
 YAMS is an open-source FRC library for the mechanisms on your robot: arms, elevators, pivots, turrets, flywheels, double jointed arms, and swerve and mecanum drives. It runs on WPILib 2027 and the SystemCore, in Java and C++.
 
+<p align="center">
+  <img src=".github/assets/advantagescope-arm-elevator.gif" width="900" alt="AdvantageScope showing a simulated YAMS arm and elevator. On the left, the Mechanism2d YAMS publishes for each: the elevator rises and falls while the arm swings between angles. On the right, a graph of the arm's angle and the elevator's height, each following its setpoint.">
+  <br>
+  <sub>A simulated arm and elevator in AdvantageScope, using only the telemetry YAMS publishes.</sub>
+</p>
+
 ## Why YAMS?
 
 - **Less code.** One config sets up the motor, gearing, limits and control. YAMS gives you the commands.
