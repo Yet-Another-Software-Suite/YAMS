@@ -108,6 +108,11 @@ public class SwerveModuleConfig {
    */
   private Optional<Supplier<Angle>> absoluteEncoderSupplier = Optional.empty();
   /**
+   * The vendor object of an absolute encoder read through {@link #absoluteEncoderSupplier}, if one
+   * was given with {@link #withAbsoluteEncoder(Object, Supplier)}.
+   */
+  private Optional<Object> absoluteEncoderDevice = Optional.empty();
+  /**
    * Absolute encoder offset for the azimuth {@link SmartMotorController} to 0 with the bevel facing
    * left.
    */
@@ -182,6 +187,7 @@ public class SwerveModuleConfig {
     this.telemetryVerbosity = cfg.telemetryVerbosity;
     this.specifiedTelemetryConfig = cfg.specifiedTelemetryConfig;
     this.absoluteEncoderSupplier = cfg.absoluteEncoderSupplier;
+    this.absoluteEncoderDevice = cfg.absoluteEncoderDevice;
     this.absoluteEncoderOffset = cfg.absoluteEncoderOffset;
     this.absoluteEncoderGearbox = cfg.absoluteEncoderGearbox;
     this.swerveModuleStateOptimization = cfg.swerveModuleStateOptimization;
@@ -292,6 +298,7 @@ public class SwerveModuleConfig {
   public SwerveModuleConfig withAbsoluteEncoder(Object absoluteEncoder) {
     this.absoluteEncoder = Optional.ofNullable(absoluteEncoder);
     this.absoluteEncoderSupplier = Optional.empty();
+    this.absoluteEncoderDevice = Optional.empty();
     azimuthMotor.ifPresent(azimuthMotor -> azimuthMotor.getConfig().withExternalEncoder(absoluteEncoder));
     return this;
   }
@@ -352,7 +359,35 @@ public class SwerveModuleConfig {
    */
   public SwerveModuleConfig withAbsoluteEncoder(Supplier<Angle> locationProvider) {
     absoluteEncoderSupplier = Optional.ofNullable(locationProvider);
+    absoluteEncoderDevice = Optional.empty();
     return this;
+  }
+
+  /**
+   * Supply a non-alike vendor absolute encoder for the azimuth {@link SmartMotorController}, like
+   * {@link #withAbsoluteEncoder(Supplier)}, and keep the encoder's vendor object so
+   * {@link SwerveModule#getAbsoluteEncoder()} can return it.
+   *
+   * @param absoluteEncoder  The absolute encoder's vendor object, such as a {@code CANcoder}.
+   * @param locationProvider Provides the Rotation for the azimuth {@link SmartMotorController}.
+   * @return {@link SwerveModuleConfig} for chaining.
+   */
+  public SwerveModuleConfig withAbsoluteEncoder(Object absoluteEncoder, Supplier<Angle> locationProvider) {
+    withAbsoluteEncoder(locationProvider);
+    absoluteEncoderDevice = Optional.ofNullable(absoluteEncoder);
+    return this;
+  }
+
+  /**
+   * Get the absolute encoder's vendor object: the one given with
+   * {@link #withAbsoluteEncoder(Object, Supplier)}, or the same vendor one given with
+   * {@link #withAbsoluteEncoder(Object)}.
+   *
+   * @return The absolute encoder's vendor object, or empty if the config was given only an angle
+   *     supplier.
+   */
+  public Optional<Object> getAbsoluteEncoder() {
+    return absoluteEncoderDevice.or(() -> absoluteEncoder);
   }
 
   /**

@@ -195,6 +195,7 @@
   * [other](unit-tests/java/other/README.md)
     * [MechanismPoseTest](unit-tests/java/other/mechanism-pose-test.md)
     * [SwerveDriveAntiTippingTest](unit-tests/java/other/swerve-drive-anti-tipping-test.md)
+    * [SwerveDeviceObjectTest](unit-tests/java/other/swerve-device-object-test.md)
     * [SwerveDriveGyroAxisTest](unit-tests/java/other/swerve-drive-gyro-axis-test.md)
     * [SwerveModuleConfigTest](unit-tests/java/other/swerve-module-config-test.md)
     * [BatterySimTest](unit-tests/java/other/battery-sim-test.md)

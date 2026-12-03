@@ -29,6 +29,10 @@ layout:
 
 Not released yet. These changes are on `master` and will be in the next release.
 
+### Added
+
+* `SwerveDrive.getGyro()` and `SwerveModule.getAbsoluteEncoder()` (Java) return the gyro and absolute encoder objects, such as a `Pigeon2` or `CANcoder`, for settings YAMS doesn't cover. Give the objects with the new `SwerveDriveConfig.withGyro(gyro, rotation)` and `SwerveModuleConfig.withAbsoluteEncoder(encoder, supplier)` overloads. Both return an empty `Optional` when only a supplier was given.
+
 ### Fixed
 
 * Swerve azimuth live tuning turned the wheels to the opposite angle for any step over 90°: from 100°, a target of -100° went to 80° with the drive reversed. It now turns every wheel to exactly the typed angle.

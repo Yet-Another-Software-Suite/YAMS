@@ -208,6 +208,17 @@ public class SwerveDrive {
   }
 
   /**
+   * Get the gyro's vendor object, given with {@link SwerveDriveConfig#withGyro(Object, java.util.function.Supplier)},
+   * for settings YAMS does not cover. Cast it to the gyro's class, such as
+   * {@code (Pigeon2) drive.getGyro().orElseThrow()}.
+   *
+   * @return The gyro's vendor object, or empty if the config was given only a rotation supplier.
+   */
+  public Optional<Object> getGyro() {
+    return m_config.getGyro();
+  }
+
+  /**
    * Get the simulated pose of the robot, moved by the modules' measured states. Useful for feeding
    * a simulated vision system with ground-truth poses.
    *

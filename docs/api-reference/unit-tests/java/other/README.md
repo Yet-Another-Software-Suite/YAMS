@@ -6,6 +6,7 @@ Everything else: swerve config, mechanism poses, the battery simulation and the 
 
 * **[MechanismPoseTest](mechanism-pose-test.md)** (20 tests): Checks each mechanism's 3D pose and multi stage elevator stage poses against poses worked out by hand.
 * **[SwerveDriveAntiTippingTest](swerve-drive-anti-tipping-test.md)** (8 tests): Checks the anti tipping correction's threshold, direction, cap, how it is added to chassis speeds, and invalid settings.
+* **[SwerveDeviceObjectTest](swerve-device-object-test.md)** (4 tests): Checks that the swerve configs keep the gyro and absolute encoder objects they are given.
 * **[SwerveDriveGyroAxisTest](swerve-drive-gyro-axis-test.md)** (7 tests): Checks that a side mounted gyro's heading, inversion, offset and tilt are rotated into the robot's frame.
 * **[SwerveModuleConfigTest](swerve-module-config-test.md)** (6 tests): Checks swerve module optimization: quarter turn limit, hysteresis against flipping, and holding the wheel below the velocity deadband.
 * **[BatterySimTest](battery-sim-test.md)** (9 tests): Checks the simulated battery's sag, drain, charge curve, capacity derating and thread safety under heavy load from six motor controllers.

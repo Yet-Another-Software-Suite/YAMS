@@ -8,6 +8,7 @@ import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.Rotations;
 
 import java.util.NoSuchElementException;
+import java.util.Optional;
 import java.util.function.Supplier;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.math.geometry.Rotation2d;
@@ -177,6 +178,18 @@ public class SwerveModule {
    */
   public SwerveModuleConfig getConfig() {
     return m_config;
+  }
+
+  /**
+   * Get the absolute encoder's vendor object (see {@link SwerveModuleConfig#getAbsoluteEncoder()}),
+   * for settings YAMS does not cover. Cast it to the encoder's class, such as
+   * {@code (CANcoder) module.getAbsoluteEncoder().orElseThrow()}.
+   *
+   * @return The absolute encoder's vendor object, or empty if the config was given only an angle
+   *     supplier.
+   */
+  public Optional<Object> getAbsoluteEncoder() {
+    return m_config.getAbsoluteEncoder();
   }
 
   /**
