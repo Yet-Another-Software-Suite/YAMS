@@ -52,38 +52,6 @@ layout:
 {% endcolumn %}
 {% endcolumns %}
 
-<h2 align="center"><mark style="color:$primary;">Teams who started here</mark></h2>
-
-{% columns %}
-{% column %}
-> "With no mentors experienced in coding... students with little to no programming background have been able to successfully code entire robots, including swerve drives and multiple advanced subsystems."
->
-> **RoboRaiders, Team 3561**
-{% endcolumn %}
-
-{% column %}
-> "We've had to restart FRC coding from the ground up, but YASS has made that process far more manageable. Its simplicity and reliability have taken much of the stress out of programming, allowing us to focus on developing our skills and building confidence."
->
-> **Grease Monkeys, Team 457**
-{% endcolumn %}
-{% endcolumns %}
-
-{% columns %}
-{% column %}
-> "With the built-in simulation, we were able to get Drive to Pose commands working and tested without access to a field... Now with YAMS, we're able to take everything to the next level with simulation of any mechanism we might want to use."
->
-> **GEARS, Team 2181**
-{% endcolumn %}
-
-{% column %}
-> "It raises the floor for teams across FRC with how easy and accessible it makes programming, without limiting teams to certain hardware brands."
->
-> **Camber Robotics, Team 9658**
-{% endcolumn %}
-{% endcolumns %}
-
-<p align="center"><a href="https://yassrobotics.com/teams" class="button secondary" data-icon="users">Meet more YASS teams</a></p>
-
 {% columns %}
 {% column %}
 ### A whole arm, in one place
@@ -208,3 +176,35 @@ File issues, open pull requests, or browse the source for any of our projects.
 <a href="https://github.com/Yet-Another-Software-Suite/YAMS/issues" class="button primary" data-icon="github">Report an issue</a> <a href="https://github.com/Yet-Another-Software-Suite/YAMS/pulls" class="button secondary" data-icon="code-pull-request">Pull requests</a>
 {% endcolumn %}
 {% endcolumns %}
+
+<h2 align="center"><mark style="color:$primary;">Teams who started here</mark></h2>
+
+{% columns %}
+{% column %}
+> "With no mentors experienced in coding... students with little to no programming background have been able to successfully code entire robots, including swerve drives and multiple advanced subsystems."
+>
+> **RoboRaiders, Team 3561**
+{% endcolumn %}
+
+{% column %}
+> "We've had to restart FRC coding from the ground up, but YASS has made that process far more manageable. Its simplicity and reliability have taken much of the stress out of programming, allowing us to focus on developing our skills and building confidence."
+>
+> **Grease Monkeys, Team 457**
+{% endcolumn %}
+{% endcolumns %}
+
+{% columns %}
+{% column %}
+> "With the built-in simulation, we were able to get Drive to Pose commands working and tested without access to a field... Now with YAMS, we're able to take everything to the next level with simulation of any mechanism we might want to use."
+>
+> **GEARS, Team 2181**
+{% endcolumn %}
+
+{% column %}
+> "It raises the floor for teams across FRC with how easy and accessible it makes programming, without limiting teams to certain hardware brands."
+>
+> **Camber Robotics, Team 9658**
+{% endcolumn %}
+{% endcolumns %}
+
+<p align="center"><a href="https://yassrobotics.com/teams" class="button secondary" data-icon="users">Meet more YASS teams</a></p>
