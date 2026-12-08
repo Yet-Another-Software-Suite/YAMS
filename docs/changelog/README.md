@@ -25,9 +25,25 @@ layout:
 
 # Changelog
 
-## Unreleased
+## Upcoming changes
 
 Not released yet. These changes are on `master` and will be in the next release.
+
+To try them now, install the dev build. A new one is built every night when `master` has changed.
+
+| Command framework | Dev vendordep URL                                           |
+| ----------------- | ----------------------------------------------------------- |
+| Commands v2       | `https://cdn.yassrobotics.com/dev/yams/yams_commands2.json` |
+| Commands v3       | `https://cdn.yassrobotics.com/dev/yams/yams_commands3.json` |
+
+1. Run **WPILib: Manage Vendor Libraries**, then **Install new libraries (online)**.
+2. Paste the dev URL for your command framework.
+
+It replaces the YAMS vendordep you have, and shows up as **Yet Another Mechanism System (Commands v2) - dev build** (or Commands v3). To go back, install the [release URL](https://yams.yassrobotics.com/documentation/#installation).
+
+{% hint style="warning" %}
+Only the newest dev build is kept. If a build says it cannot find a dev version of YAMS, install the dev URL again to get the newest one. Use a release at competitions.
+{% endhint %}
 
 ### Added
 
