@@ -134,7 +134,7 @@ jobs:
   # Stitches the platforms together and replaces the dev folder on the CDN. MAVEN_DEV_SSH_KEY only
   # reaches /srv/maven/dev/yams (`rrsync /srv/maven/dev/yams` for the yams-deploy account), so the
   # --delete that removes the previous dev build cannot touch anything else. The secrets live in
-  # the maven-cloud environment, which only deploys from master and 2026.
+  # the maven-cloud environment, which only deploys from master.
   publish:
     name: Dev - Publish to the CDN
     needs: [changes, build-cross, build-host]

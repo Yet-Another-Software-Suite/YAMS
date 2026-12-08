@@ -500,7 +500,7 @@ jobs:
   # Uploads the release (every maven artifact and both vendordep JSONs) to cdn.yassrobotics.com. The
   # yams-deploy account only accepts MAVEN_SSH_KEY through `rrsync -wo /srv/maven`: it can write
   # files under /srv/maven, but cannot read them back, run commands or reach anything else. The
-  # secrets live in the maven-cloud environment, which only deploys from master and 2026.
+  # secrets live in the maven-cloud environment, which only deploys from master.
   # If this job fails, re-run it: the maven-cdn artifact has everything it uploads.
   publish-maven-cdn:
     name: Release - Maven CDN
