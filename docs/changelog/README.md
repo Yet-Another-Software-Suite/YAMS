@@ -25,7 +25,7 @@ layout:
 
 # Changelog
 
-## Unreleased
+## Upcoming changes
 
 Not released yet. These changes are on `master` and will be in the next release.
 
