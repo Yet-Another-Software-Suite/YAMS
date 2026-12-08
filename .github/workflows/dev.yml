@@ -1,0 +1,219 @@
+name: Dev Build
+# Builds master as a dev build and deploys it to https://cdn.yassrobotics.com/dev/yams/: every night,
+# only when master changed since the last dev build, or on request. Install it with
+# https://cdn.yassrobotics.com/dev/yams/yams_commands2.json or .../yams_commands3.json.
+#
+# A dev build is never the primary version: it is not tagged, has no GitHub release, is never
+# sent to the WPILib vendor-json-repo, and lives apart from the releases, so it never shows up in
+# their maven metadata. That folder only ever holds one dev build: each upload replaces it whole.
+on:
+  schedule:
+    # Nightly, 07:00 UTC.
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        type: boolean
+        description: "Build even if master has not changed since the last dev build"
+        default: false
+
+concurrency:
+  group: dev-build
+  cancel-in-progress: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  # Read by vendordepJson.gradle: the vendordep JSONs point at the dev folder.
+  devBuild: "true"
+  DEV_URL: https://cdn.yassrobotics.com/dev/yams
+
+jobs:
+  changes:
+    name: Dev - Check for changes
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.check.outputs.build }}
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      # A dev build's version is the build date and the commit, like 2026.12.08-dev.1a2b3c4, so
+      # every dev build has its own version and Gradle never reuses a cached older one.
+      - name: Compare master with the last dev build
+        id: check
+        run: |
+          SHA="${GITHUB_SHA::7}"
+          echo "version=$(date -u +%Y.%m.%d)-dev.$SHA" >> "$GITHUB_OUTPUT"
+          LAST=$(curl -fsS -A yass-dev-ci "$DEV_URL/yams_commands2.json" | jq -r .version || true)
+          echo "Last dev build: ${LAST:-none}, master: $SHA"
+          if [ "${{ inputs.force }}" = "true" ] || [ "${LAST##*.}" != "$SHA" ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No changes since the last dev build."
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  # Mirrors release.yml's build jobs.
+  build-cross:
+    name: Dev - ${{ matrix.artifact-name }}
+    needs: [changes]
+    if: ${{ needs.changes.outputs.build == 'true' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - container: wpilib/systemcore-cross-debian:trixie
+            artifact-name: SystemCore
+            build-options: "-Ponlylinuxsystemcore"
+          - container: wpilib/aarch64-cross-debian:trixie
+            artifact-name: Arm64
+            build-options: "-Ponlylinuxarm64"
+    runs-on: ubuntu-24.04
+    container: ${{ matrix.container }}
+    env:
+      releaseVersion: ${{ needs.changes.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Configure git safe directory
+        run: git config --global --add safe.directory /__w/${{ github.event.repository.name }}/${{ github.event.repository.name }}
+      - name: Install toolchain
+        run: ./gradlew installSystemCoreToolchain
+        working-directory: vendordep
+      - name: Publish
+        run: ./gradlew publish ${{ matrix.build-options }}
+        working-directory: vendordep
+      - uses: actions/upload-artifact@v7
+        with:
+          name: maven-${{ matrix.artifact-name }}
+          path: vendordep/build/maven/
+          retention-days: 3
+
+  build-host:
+    name: Dev - ${{ matrix.artifact-name }}
+    needs: [changes]
+    if: ${{ needs.changes.outputs.build == 'true' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            artifact-name: windows
+            gradlew: ./gradlew.bat
+            architecture: x64
+            build-options: "-Ponlywindows64"
+          - os: macos-15
+            artifact-name: macos
+            gradlew: ./gradlew
+            architecture: aarch64
+            build-options: "-Ponlyosxuniversal"
+    runs-on: ${{ matrix.os }}
+    env:
+      releaseVersion: ${{ needs.changes.outputs.version }}
+    defaults:
+      run:
+        working-directory: vendordep
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+          architecture: ${{ matrix.architecture }}
+      - name: Make gradlew executable
+        if: runner.os != 'Windows'
+        run: chmod +x gradlew
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Install toolchain
+        run: ${{ matrix.gradlew }} installSystemCoreToolchain
+      - name: Publish
+        run: ${{ matrix.gradlew }} publish ${{ matrix.build-options }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: maven-${{ matrix.artifact-name }}
+          path: vendordep/build/maven/
+          retention-days: 3
+
+  # Stitches the platforms together and replaces the dev folder on the CDN. MAVEN_DEV_SSH_KEY only
+  # reaches /srv/maven/dev/yams (`rrsync /srv/maven/dev/yams` for the yams-deploy account), so the
+  # --delete that removes the previous dev build cannot touch anything else. The secrets live in
+  # the maven-cloud environment, which only deploys from master and 2026.
+  publish:
+    name: Dev - Publish to the CDN
+    needs: [changes, build-cross, build-host]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    environment:
+      name: maven-cloud
+      url: https://cdn.yassrobotics.com/dev/yams/yams_commands2.json
+    env:
+      releaseVersion: ${{ needs.changes.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - run: chmod +x gradlew
+        working-directory: vendordep
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Install toolchain
+        run: ./gradlew installSystemCoreToolchain
+        working-directory: vendordep
+
+      - name: Download cross-platform maven artifacts
+        uses: actions/download-artifact@v7
+        with:
+          pattern: maven-*
+          path: cross/
+          merge-multiple: false
+
+      - name: Merge cross-platform artifacts
+        run: |
+          mkdir -p vendordep/build/maven
+          for dir in cross/maven-*/; do
+            cp -r "$dir." vendordep/build/maven/
+          done
+
+      # The maven metadata lists only this version, which is right: the dev folder only ever holds it.
+      - name: Build and publish (stitch maven metadata)
+        run: ./gradlew publish -Ponlylinuxx64
+        working-directory: vendordep
+
+      - name: Stage the CDN upload
+        run: |
+          mkdir -p dev
+          cp -r vendordep/build/maven/releases/. dev/
+          cp vendordep/build/maven/yams_commands2.json vendordep/build/maven/yams_commands3.json dev/
+          find dev/ -type f
+
+      # The host key is pinned in MAVEN_KNOWN_HOSTS, so ssh never trusts an unknown server.
+      # --delay-updates puts every file in place only after the whole upload succeeds, and
+      # --delete-after then removes the previous dev build, so the folder never holds two.
+      - name: Upload to the CDN
+        env:
+          SSH_KEY: ${{ secrets.MAVEN_DEV_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.MAVEN_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/yams-dev-ci)
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -rl --checksum --delay-updates --delete-after \
+            -e "ssh -i $HOME/.ssh/yams-dev-ci -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes" \
+            dev/ yams-deploy@159.223.199.132:
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/yams-dev-ci
+
+      - name: Check the dev build is served
+        run: |
+          v="${{ needs.changes.outputs.version }}"
+          for variant in commands2 commands3; do
+            curl -fsS -A yass-dev-ci "$DEV_URL/yams_${variant}.json" | jq -e --arg v "$v" '.version == $v'
+            curl -fsS -A yass-dev-ci -o /dev/null "$DEV_URL/yams/YAMS-$variant/$v/YAMS-$variant-$v.pom"
+          done
+          curl -fsS -A yass-dev-ci -o /dev/null "$DEV_URL/yams/YAMS-cpp/$v/YAMS-cpp-$v.pom"

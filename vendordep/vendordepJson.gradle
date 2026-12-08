@@ -17,6 +17,13 @@ import groovy.json.JsonSlurper
 // vendor-json-repo rejects an empty one.
 def baseVendorFile = "yams.json"
 
+// Dev builds (dev.yml) set devBuild=true. Their maven repo and vendordep JSONs live in
+// https://cdn.yassrobotics.com/dev/yams/, which only ever holds the newest dev build, so they never
+// show up in the release metadata. They keep the release uuid and fileName, so installing one
+// replaces the release and back.
+def devBuild = System.getenv("devBuild") == "true"
+def cdnUrl = devBuild ? "https://cdn.yassrobotics.com/dev/yams/" : "https://cdn.yassrobotics.com/"
+
 def vendordepVariants = [
     commands2: [
         taskSuffix        : 'Commands2',
@@ -67,9 +74,10 @@ ext.createVendordepJsonTask = { variant ->
 
         def vendordep = new JsonSlurper().parse(outFile)
         vendordep.fileName = variant.fileName
-        vendordep.name = variant.name
+        vendordep.name = devBuild ? "${variant.name} - dev build" : variant.name
         vendordep.uuid = variant.uuid
-        vendordep.jsonUrl = "https://cdn.yassrobotics.com/${variant.fileName}"
+        vendordep.mavenUrls = [cdnUrl]
+        vendordep.jsonUrl = "${cdnUrl}${variant.fileName}"
         vendordep.javaDependencies << [
             groupId   : artifactGroupId,
             artifactId: "${baseArtifactId}-${variant.javaArtifactSuffix}",
