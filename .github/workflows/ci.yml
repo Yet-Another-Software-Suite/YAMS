@@ -225,7 +225,7 @@ jobs:
             gradlew: ./gradlew.bat
             architecture: x64
             build-options: "-Ponlywindows64"
-          - os: macos-15
+          - os: macos-26
             artifact-name: macos
             gradlew: ./gradlew
             architecture: aarch64
