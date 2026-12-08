@@ -155,9 +155,14 @@ jobs:
     permissions:
       contents: write
       actions: read
+      pages: write
+      deployments: read
+      id-token: write
     env:
       releaseVersion: ${{ inputs.releaseVersion }}
       workingDirectory: ${{ github.workspace }}/vendordep
+    environment:
+      name: github-pages
     steps:
       - run: git config --global user.name "thenetworkgrinch" && git config --global user.email "thenetworkgrinch@noreply.users.github.com"
 
@@ -255,24 +260,60 @@ jobs:
           done
 
       # Laid out like /srv/maven on the CDN: the maven repo (yams/...) and the vendordep JSONs at
-      # the root, and the API docs in apidocs/yams/, which javadocs.yassrobotics.com and
-      # doxygen.yassrobotics.com serve. publish-maven-cdn uploads it.
+      # the root. publish-maven-cdn uploads it.
       - name: Stage the CDN upload
         run: |
-          maven=${{ env.workingDirectory }}/build/maven
-          mkdir -p cdn/apidocs/yams
-          cp -r "$maven/releases/." cdn/
-          cp "$maven"/yams_commands*.json cdn/
-          cp -r "$maven/javadocs" cdn/apidocs/yams/javadocs
-          if [ -d "$maven/doxygen" ]; then
-            cp -r "$maven/doxygen" cdn/apidocs/yams/doxygen
-          fi
-          find cdn/ -type f -not -path 'cdn/apidocs/*'
+          mkdir -p cdn
+          cp -r ${{ env.workingDirectory }}/build/maven/releases/. cdn/
+          cp ${{ env.workingDirectory }}/build/maven/yams_commands*.json cdn/
+          find cdn/ -type f
 
       - uses: actions/upload-artifact@v7
         with:
           name: maven-cdn
           path: cdn/
+
+      # GitHub Pages only gets the API docs, which javadocs.yassrobotics.com and
+      # doxygen.yassrobotics.com serve. The rest of gh-pages (the maven repo and vendordep JSONs
+      # of older releases) is never changed again, but stays deployed for the 2026 vendordeps that
+      # still point at it, since a Pages deployment replaces the whole site.
+      - name: Checkout gh-pages branch
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      # Replaced whole, so pages for removed classes go away. Doxygen only runs with the C++ library.
+      - name: Copy the API docs into gh-pages
+        run: |
+          maven=${{ env.workingDirectory }}/build/maven
+          rm -rf gh-pages/javadocs
+          cp -r "$maven/javadocs" gh-pages/javadocs
+          if [ -d "$maven/doxygen" ]; then
+            rm -rf gh-pages/doxygen
+            cp -r "$maven/doxygen" gh-pages/doxygen
+          fi
+
+      - name: Push to gh-pages
+        run: |
+          git add -A javadocs doxygen
+          git diff --cached --quiet || git commit -m "API docs for YAMS version ${{ inputs.releaseVersion }}"
+          git push
+        working-directory: gh-pages
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload to GitHub Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          name: github-pages
+          retention-days: '90'
+          path: gh-pages/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
       # Builds the release description: first the example projects attached to this release, with a
       # download link for each, then installation instructions, then a "What's new" list of every
@@ -456,7 +497,7 @@ jobs:
           pr_branch: "publish_yams_commands3_${{ inputs.releaseVersion }}"
         continue-on-error: true
 
-  # Uploads the release (every maven artifact, both vendordep JSONs and the API docs) to the CDN. The
+  # Uploads the release (every maven artifact and both vendordep JSONs) to cdn.yassrobotics.com. The
   # yams-deploy account only accepts MAVEN_SSH_KEY through `rrsync -wo /srv/maven`: it can write
   # files under /srv/maven, but cannot read them back, run commands or reach anything else. The
   # secrets live in the maven-cloud environment, which only deploys from master and 2026.
