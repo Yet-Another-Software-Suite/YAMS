@@ -81,24 +81,6 @@ If you are not sure which one you need, use Commands v2. The [tutorials](tutoria
 
 YAMS maven artifacts are served from `https://cdn.yassrobotics.com/`.
 
-#### Dev builds
-
-Want a fix or a feature before it is released? Install the dev build. A new one is built every night when YAMS has changed.
-
-| Command framework | Dev vendordep URL                                           |
-| ----------------- | ----------------------------------------------------------- |
-| Commands v2       | `https://cdn.yassrobotics.com/dev/yams/yams_commands2.json` |
-| Commands v3       | `https://cdn.yassrobotics.com/dev/yams/yams_commands3.json` |
-
-1. Run **WPILib: Manage Vendor Libraries**, then **Install new libraries (online)**.
-2. Paste the dev URL for your command framework.
-
-It replaces the YAMS vendordep you have, and shows up as **Yet Another Mechanism System (Commands v2) - dev build** (or Commands v3). To go back, install the release URL from the table above.
-
-{% hint style="warning" %}
-Only the newest dev build is kept. If a build says it cannot find a dev version of YAMS, install the dev URL again to get the newest one. Use a release at competitions.
-{% endhint %}
-
 ### Get started with YAMG
 
 The quickest way to get started is [YAMG](https://yamg.yassrobotics.com/), the Yet Another Mechanisms Generator. Fill in a form about your mechanism and it writes the code for you, ready to copy into your project.
