@@ -155,6 +155,35 @@ public class SwerveModule {
     return m_azimuthEncoderWithoutOffsets.get();
   }
 
+  /**
+   * Get the absolute encoder offset, the reading with the wheel facing forwards and bevel to the
+   * left.
+   *
+   * @return The absolute encoder offset, zero if none was set.
+   */
+  public Angle getAbsoluteEncoderOffset() {
+    return m_config.getAbsoluteEncoderOffset().orElse(Rotations.zero());
+  }
+
+  /**
+   * Change the absolute encoder offset while the robot runs, such as from the
+   * {@code absoluteEncoderOffset} entry in the module's tuning table. With the absolute encoder
+   * plugged into the azimuth motor controller, its config is applied again with the new zero
+   * offset, which can take a moment, so change it with the robot disabled. The azimuth encoder is
+   * then seeded from the absolute encoder again.
+   *
+   * @param offset The absolute encoder's reading with the wheel facing forwards and bevel to the
+   *               left.
+   */
+  public void setAbsoluteEncoderOffset(Angle offset) {
+    m_config.withAbsoluteEncoderOffset(offset);
+    var azimuthConfig = m_azimuthMotorController.getConfig();
+    if (azimuthConfig.getExternalEncoder().isPresent()) {
+      m_azimuthMotorController.applyConfig(azimuthConfig);
+    }
+    seedAzimuthEncoder();
+  }
+
   /** Seed the azimuth encoder with the absolute encoder angle. */
   public void seedAzimuthEncoder() {
     if (RobotBase.isReal() && (m_azimuthMotorController.getConfig().getExternalEncoder().isEmpty() || !m_azimuthMotorController.getConfig().getUseExternalFeedback())) {

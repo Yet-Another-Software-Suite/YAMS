@@ -47,6 +47,7 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 
 ### Added
 
+* Change a swerve module's absolute encoder offset while the robot runs: `SwerveModule.setAbsoluteEncoderOffset(Angle)` (C++ `SetAbsoluteEncoderOffset`), or the new `absoluteEncoderOffset` entry in each module's tuning table at `HIGH` verbosity, which starts at the module's offset. `SwerveModule.getAbsoluteEncoderOffset()` and `SwerveModuleConfig.getAbsoluteEncoderOffset()` read it. See [Changing the absolute encoder offset on the robot](https://yams.yassrobotics.com/documentation/understanding/swerve-drive/telemetry-and-tuning#changing-the-absolute-encoder-offset-on-the-robot).
 * `SwerveDrive.getGyro()` and `SwerveModule.getAbsoluteEncoder()` (Java) return the gyro and absolute encoder objects, such as a `Pigeon2` or `CANcoder`, for settings YAMS doesn't cover. Give the objects with the new `SwerveDriveConfig.withGyro(gyro, rotation)` and `SwerveModuleConfig.withAbsoluteEncoder(encoder, supplier)` overloads. Both return an empty `Optional` when only a supplier was given.
 
 ### Fixed

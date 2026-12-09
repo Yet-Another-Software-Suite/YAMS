@@ -12,6 +12,11 @@ SwerveModuleTelemetryConfig::SwerveModuleTelemetryConfig() {
       DoubleTelemetryField::AbsoluteEncoder,
       DoubleTelemetry<DoubleTelemetryField>{"encoder", 0.0, DoubleTelemetryField::AbsoluteEncoder,
                                             false, "degrees"});
+  m_doubleFields.emplace(
+      DoubleTelemetryField::AbsoluteEncoderOffset,
+      DoubleTelemetry<DoubleTelemetryField>{"absoluteEncoderOffset", 0.0,
+                                            DoubleTelemetryField::AbsoluteEncoderOffset, true,
+                                            "degrees"});
   m_structFields.emplace(
       StructTelemetryField::State,
       StructTelemetry<wpi::math::SwerveModuleVelocity, StructTelemetryField>{
@@ -44,6 +49,7 @@ SwerveModuleTelemetryConfig& SwerveModuleTelemetryConfig::WithTelemetryVerbosity
   switch (verbosity) {
     case TelemetryVerbosity::HIGH:
       m_structFields.at(StructTelemetryField::State).Enable();
+      m_doubleFields.at(DoubleTelemetryField::AbsoluteEncoderOffset).Enable();
       [[fallthrough]];
     case TelemetryVerbosity::MEDIUM:
     case TelemetryVerbosity::LOW:
@@ -52,6 +58,11 @@ SwerveModuleTelemetryConfig& SwerveModuleTelemetryConfig::WithTelemetryVerbosity
     case TelemetryVerbosity::NONE:
       break;
   }
+  return *this;
+}
+
+SwerveModuleTelemetryConfig& SwerveModuleTelemetryConfig::WithAbsoluteEncoderOffset() {
+  m_doubleFields.at(DoubleTelemetryField::AbsoluteEncoderOffset).Enable();
   return *this;
 }
 

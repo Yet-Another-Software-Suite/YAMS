@@ -194,17 +194,22 @@ wpi::units::degree_t SwerveModuleConfig::GetAbsoluteEncoderAngle() const {
   return m_azimuthMotor->GetMechanismPosition();
 }
 
+std::optional<wpi::units::degree_t> SwerveModuleConfig::GetAbsoluteEncoderOffset() const {
+  return m_absoluteEncoderOffset;
+}
+
 std::function<wpi::units::degree_t()> SwerveModuleConfig::GetRawAbsoluteEncoderAngle() const {
   if (m_absoluteEncoderSupplier) {
     return *m_absoluteEncoderSupplier;
   }
   auto* azimuth = m_azimuthMotor;
-  wpi::units::degree_t offset{0};
-  if (!wpi::RobotBase::IsSimulation() && azimuth) {
-    offset = wpi::units::degree_t{
-        azimuth->GetConfig().GetExternalEncoderZeroOffset().value_or(wpi::units::turn_t{0})};
-  }
-  return [azimuth, offset]() -> wpi::units::degree_t {
+  // The offset is read each time, so a new one (SwerveModule::SetAbsoluteEncoderOffset) applies at once.
+  return [azimuth]() -> wpi::units::degree_t {
+    wpi::units::degree_t offset{0};
+    if (!wpi::RobotBase::IsSimulation()) {
+      offset = wpi::units::degree_t{
+          azimuth->GetConfig().GetExternalEncoderZeroOffset().value_or(wpi::units::turn_t{0})};
+    }
     return wpi::units::degree_t{azimuth->GetMechanismPosition()} + offset;
   };
 }

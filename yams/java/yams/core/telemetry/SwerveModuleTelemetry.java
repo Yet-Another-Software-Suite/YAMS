@@ -58,6 +58,10 @@ public class SwerveModuleTelemetry {
       if (!dt.enabled) {
         continue;
       }
+      // The tuning entry starts at the module's offset, so it doesn't count as changed.
+      if (dt.getField() == DoubleTelemetryField.AbsoluteEncoderOffset) {
+        dt.setDefaultValue(module.getAbsoluteEncoderOffset().in(Degrees));
+      }
       if (m_config.getNT4Enabled()) {
         dt.setupNetworkTables(m_dataNt, m_tuningNt);
       }
@@ -91,6 +95,13 @@ public class SwerveModuleTelemetry {
       }
       switch (dt.getField()) {
         case AbsoluteEncoder -> dt.set(module.getRawAbsoluteEncoderAngle().in(Degrees));
+        // Applied whenever it changes, not only during Live Tuning: offsets are measured with the
+        // robot disabled and the wheels held facing forwards.
+        case AbsoluteEncoderOffset -> {
+          if (dt.tunable()) {
+            module.setAbsoluteEncoderOffset(Degrees.of(dt.get()));
+          }
+        }
       }
     }
     for (Map.Entry<StructTelemetryField, StructTelemetry<?, StructTelemetryField>> entry : m_structTelemetry.entrySet()) {
@@ -127,7 +138,12 @@ public class SwerveModuleTelemetry {
     /**
      * Absolute encoder angle, without offsets applied, in degrees.
      */
-    AbsoluteEncoder("encoder", 0, false, "degrees");
+    AbsoluteEncoder("encoder", 0, false, "degrees"),
+    /**
+     * Absolute encoder offset, in degrees, tunable: the absolute encoder's reading with the wheel
+     * facing forwards and bevel to the left. A new value applies at once, robot enabled or not.
+     */
+    AbsoluteEncoderOffset("absoluteEncoderOffset", 0, true, "degrees");
 
     /**
      * Default value of the double telemetry field.

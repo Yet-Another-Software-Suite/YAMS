@@ -131,6 +131,14 @@ class SwerveModuleConfig {
   SwerveModuleConfig& WithAbsoluteEncoderOffset(wpi::units::degree_t offset);
 
   /**
+   * Get the absolute encoder offset, the reading with the wheel facing forwards and bevel to the
+   * left.
+   *
+   * @return The offset, or empty if none was set.
+   */
+  std::optional<wpi::units::degree_t> GetAbsoluteEncoderOffset() const;
+
+  /**
    * Set the module location from the robot center as a Cartesian Translation2d
    * (X = forward, Y = left) in metres.
    *

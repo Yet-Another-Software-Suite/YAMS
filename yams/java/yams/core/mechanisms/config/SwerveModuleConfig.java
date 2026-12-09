@@ -440,6 +440,16 @@ public class SwerveModuleConfig {
   }
 
   /**
+   * Get the absolute encoder offset, the reading with the wheel facing forwards and bevel to the
+   * left.
+   *
+   * @return The absolute encoder offset, or empty if none was set.
+   */
+  public Optional<Angle> getAbsoluteEncoderOffset() {
+    return absoluteEncoderOffset;
+  }
+
+  /**
    * Set the wheel radius for the {@link SmartMotorController}, ideally should be set inside the
    * drive motor {@link SmartMotorControllerConfig}
    *
@@ -552,8 +562,11 @@ public class SwerveModuleConfig {
     if (absoluteEncoderSupplier.isPresent()) {
       return absoluteEncoderSupplier.get();
     } else {
-      var offset = RobotBase.isSimulation() ? Rotations.zero() : azimuthMotor.orElseThrow().getConfig().getExternalEncoderZeroOffset().orElse(Rotations.zero());
-      return () -> azimuthMotor.orElseThrow().getMechanismPosition().plus(offset);
+      // The offset is read each time, so a new one (SwerveModule#setAbsoluteEncoderOffset) applies at once.
+      return () -> {
+        var offset = RobotBase.isSimulation() ? Rotations.zero() : azimuthMotor.orElseThrow().getConfig().getExternalEncoderZeroOffset().orElse(Rotations.zero());
+        return azimuthMotor.orElseThrow().getMechanismPosition().plus(offset);
+      };
     }
   }
 
