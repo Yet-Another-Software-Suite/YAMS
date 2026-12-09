@@ -1,5 +1,7 @@
 # Contributing
 
+Thanks for helping! For all the ways you can help, from reporting a bug to testing on your robot, see [Help make YASS better](https://www.yassrobotics.com/blog/help-make-yass-better/).
+
 ## How we use AI
 
 YAMS, including its code, docs, examples and pictures, is made with the help of artificial intelligence tools. Experienced mentors, each with more than ten years in FIRST robotics, review that work before it is merged.
