@@ -84,7 +84,7 @@ Heading, aim and translation-only control need a rotation controller on the driv
 
 ### Field orientation
 
-* **[`withAllianceRelativeControl()`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withAllianceRelativeControl%28%29)**: Flips translation 180 degrees on the Red alliance so "forward" always points away from your driver station. Always enabled.
+* **[`withAllianceRelativeControl()`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withAllianceRelativeControl%28%29)**: Flips translation and the heading stick's heading 180 degrees on the Red alliance, so "forward" and "stick up" always point away from your driver station. A heading from `withHeading` isn't flipped. Ignored while robot-relative control is active. Always enabled.
 * **[`withAllianceRelativeControl(BooleanSupplier enabled)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withAllianceRelativeControl%28java.util.function.BooleanSupplier%29)** (`enabled`): Alliance-relative control when supplier returns `true`.
 * **[`withRobotRelative()`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withRobotRelative%28%29)**: Treats the translation axes as robot relative. The output is still field relative, and alliance flipping is skipped. Always enabled.
 * **[`withRobotRelative(BooleanSupplier enabled)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withRobotRelative%28java.util.function.BooleanSupplier%29)** (`enabled`): Robot-relative translation axes when supplier returns `true`.

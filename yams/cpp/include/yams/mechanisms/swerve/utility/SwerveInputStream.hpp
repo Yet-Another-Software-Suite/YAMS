@@ -427,8 +427,7 @@ class SwerveInputStream {
         break;
       }
       case SwerveInputMode::HEADING: {
-        omega = CalculateRotation(m_swerveDrive->GetRotation().Radians(),
-                                  m_headingSupplier.value()());
+        omega = CalculateRotation(m_swerveDrive->GetRotation().Radians(), HeadingTarget());
         if (m_controllerHeadingX.has_value() && m_controllerHeadingY.has_value() &&
             m_axisDeadband.has_value() &&
             std::abs(m_controllerHeadingX.value()()) + std::abs(m_controllerHeadingY.value()()) <
@@ -669,17 +668,34 @@ class SwerveInputStream {
     return speeds;
   }
 
-  wpi::math::Translation2d ApplyAllianceAwareTranslation(wpi::math::Translation2d translation) {
+  // Whether the driver's inputs turn 180 degrees: alliance relative control on, not robot relative, on the red
+  // alliance, whose driver station faces the other way down the field.
+  bool FlipsForRedAlliance() const {
     if (m_robotRelative.has_value() && m_robotRelative.value()()) {
-      return translation;
+      return false;
     }
-    if (m_allianceRelative.has_value() && m_allianceRelative.value()()) {
-      auto alliance = wpi::MatchState::GetAlliance();
-      if (alliance.has_value() && alliance.value() == wpi::Alliance::RED) {
-        return translation.RotateBy(wpi::math::Rotation2d{wpi::units::degree_t{180.0}});
-      }
+    if (!m_allianceRelative.has_value() || !m_allianceRelative.value()()) {
+      return false;
     }
-    return translation;
+    auto alliance = wpi::MatchState::GetAlliance();
+    return alliance.has_value() && alliance.value() == wpi::Alliance::RED;
+  }
+
+  wpi::math::Translation2d ApplyAllianceAwareTranslation(wpi::math::Translation2d translation) {
+    return FlipsForRedAlliance()
+               ? translation.RotateBy(wpi::math::Rotation2d{wpi::units::degree_t{180.0}})
+               : translation;
+  }
+
+  // The heading to face in HEADING mode, in the field's frame. A heading from the controller's heading stick is the
+  // driver's, so it turns with the translation on the red alliance (up always faces away from the driver station). A
+  // heading from WithHeading() is already field relative and is used as is.
+  wpi::units::radian_t HeadingTarget() const {
+    wpi::units::radian_t heading = m_headingSupplier.value()();
+    if (m_controllerHeadingX.has_value() && m_controllerHeadingY.has_value() && FlipsForRedAlliance()) {
+      heading += wpi::units::radian_t{std::numbers::pi};
+    }
+    return heading;
   }
 
   wpi::math::ChassisVelocities ApplyTranslationHeadingOffset(wpi::math::ChassisVelocities speeds) {
