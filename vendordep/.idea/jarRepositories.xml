@@ -61,5 +61,10 @@
       <option name="name" value="WPILocal" />
       <option name="url" value="file:$USER_HOME$/.local/share/wpilib/2027_alpha7/maven/" />
     </remote-repository>
+    <remote-repository>
+      <option name="id" value="WPI60b2694b-9e6e-4026-81ee-6f167946f4b0_0Release" />
+      <option name="name" value="WPI60b2694b-9e6e-4026-81ee-6f167946f4b0_0Release" />
+      <option name="url" value="https://software.thethriftybot.com/maven" />
+    </remote-repository>
   </component>
 </project>
