@@ -141,11 +141,12 @@ public class SwerveModuleAbsoluteEncoderOffsetTest {
     var azimuthConfig = module.getAzimuthMotorController().getConfig();
     assertEquals(30, degrees(azimuthConfig.getExternalEncoderZeroOffset().orElseThrow()), kTolerance, "the configured zero offset");
 
-    module.setAbsoluteEncoderOffset(Degrees.of(-45));
+    // The SPARK MAX keeps its zero offset from 0 to 360 degrees, so -45 would read back as 315.
+    module.setAbsoluteEncoderOffset(Degrees.of(75));
 
-    assertEquals(-45, degrees(module.getAbsoluteEncoderOffset()), kTolerance, "the module's offset");
+    assertEquals(75, degrees(module.getAbsoluteEncoderOffset()), kTolerance, "the module's offset");
     assertEquals(
-        -45,
+        75,
         degrees(module.getAzimuthMotorController().getConfig().getExternalEncoderZeroOffset().orElseThrow()),
         kTolerance,
         "the azimuth motor controller's zero offset");
