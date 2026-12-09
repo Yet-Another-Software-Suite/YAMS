@@ -18,7 +18,7 @@ Before you open a pull request:
 
 * **Understand every line.** Be ready to explain any change when a reviewer asks about it.
 * **Test it.** Run it in simulation or on a robot, and run the tests.
-* **Keep it focused.** One fix or feature per pull request is easier to review.
+* **Keep it small.** Keep your changes small and your pull request as small as you can, with one fix or feature in each. Large pull requests take a long time to review and are more likely to be declined.
 * **Own it.** You're responsible for what you submit, including having the right to share it under this project's license.
 * **Credit people, not AI agents.** Don't list an AI agent as a co-author. Remove any `Co-Authored-By` lines that name an AI tool from your commits before you open the pull request. We want our contributor list to show the people behind the agents.
 
