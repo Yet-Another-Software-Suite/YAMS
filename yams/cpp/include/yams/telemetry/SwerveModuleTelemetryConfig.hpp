@@ -42,6 +42,11 @@ class SwerveModuleTelemetryConfig {
   enum class DoubleTelemetryField {
     /** Absolute encoder angle, without offsets applied, in degrees. */
     AbsoluteEncoder,
+    /**
+     * Absolute encoder offset, in degrees, tunable: the absolute encoder's reading with the wheel
+     * facing forwards and bevel to the left. A new value applies at once, robot enabled or not.
+     */
+    AbsoluteEncoderOffset,
   };
 
   /** Struct telemetry field for a SwerveModule, backed by wpi::math::SwerveModuleVelocity. */
@@ -89,6 +94,11 @@ class SwerveModuleTelemetryConfig {
 
   /** Enables the absolute encoder angle logging. @return *this for chaining. */
   SwerveModuleTelemetryConfig& WithAbsoluteEncoder();
+  /**
+   * Enables the tunable absolute encoder offset, absoluteEncoderOffset in the module's tuning
+   * table. @return *this for chaining.
+   */
+  SwerveModuleTelemetryConfig& WithAbsoluteEncoderOffset();
   /** Enables the SwerveModuleState logging. @return *this for chaining. */
   SwerveModuleTelemetryConfig& WithState();
 

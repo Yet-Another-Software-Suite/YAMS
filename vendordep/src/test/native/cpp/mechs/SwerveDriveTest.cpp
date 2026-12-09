@@ -1762,4 +1762,59 @@ TEST_CASE_METHOD(SwerveDriveTestFixture,
         Catch::Approx(0.02));
 }
 
+// A module's absolute encoder offset changes while the robot runs: the new offset reaches the
+// module, its config and the angle the module reads from its absolute encoder.
+TEST_CASE_METHOD(SwerveDriveTestFixture, "SwerveDriveTest.AbsoluteEncoderOffsetChangesOnTheFly",
+                 "[SwerveDriveTest]") {
+  SwerveSuiteHardware& hw = Hardware();
+  wpi::units::degree_t raw{100};
+  SwerveModuleConfig cfg{hw.flDriveSMC, hw.flAzimuthSMC};
+  cfg.WithAbsoluteEncoder([&raw] { return raw; })
+      .WithAbsoluteEncoderOffset(30.0_deg)
+      .WithWheelDiameter(4.0_in)
+      .WithLocation(kModuleX, kModuleY)
+      .WithTelemetry("OffsetTest", SwerveModuleConfig::TelemetryVerbosity::NONE);
+  SwerveModule module{&cfg};
+  CHECK(module.GetAbsoluteEncoderOffset().value() == Catch::Approx(30));
+  CHECK(cfg.GetAbsoluteEncoderAngle().value() == Catch::Approx(70));
+
+  module.SetAbsoluteEncoderOffset(40.0_deg);
+
+  CHECK(module.GetAbsoluteEncoderOffset().value() == Catch::Approx(40));
+  REQUIRE(cfg.GetAbsoluteEncoderOffset().has_value());
+  CHECK(cfg.GetAbsoluteEncoderOffset()->value() == Catch::Approx(40));
+  CHECK(cfg.GetAbsoluteEncoderAngle().value() == Catch::Approx(60));
+  CHECK(module.GetRawAbsoluteEncoderAngle().value() == Catch::Approx(100));
+}
+
+// The absoluteEncoderOffset entry in the module's tuning table starts at the configured offset, and
+// a new value written to it changes the module's offset.
+TEST_CASE_METHOD(SwerveDriveTestFixture, "SwerveDriveTest.AbsoluteEncoderOffsetTuningEntry",
+                 "[SwerveDriveTest]") {
+  SwerveSuiteHardware& hw = Hardware();
+  wpi::units::degree_t raw{100};
+  SwerveModuleConfig cfg{hw.flDriveSMC, hw.flAzimuthSMC};
+  cfg.WithAbsoluteEncoder([&raw] { return raw; })
+      .WithAbsoluteEncoderOffset(30.0_deg)
+      .WithWheelDiameter(4.0_in)
+      .WithLocation(kModuleX, kModuleY)
+      .WithTelemetry("OffsetTestTuning", SwerveModuleConfig::TelemetryVerbosity::HIGH);
+  SwerveModule module{&cfg};
+  module.SetupTelemetry("OffsetTestDrive");
+  auto entry = wpi::nt::NetworkTableInstance::GetDefault().GetEntry(
+      "/Tuning/OffsetTestDrive/modules/OffsetTestTuning/absoluteEncoderOffset");
+  CHECK(entry.GetDouble(std::numeric_limits<double>::quiet_NaN()) == Catch::Approx(30));
+
+  module.UpdateTelemetry();
+  CHECK(module.GetAbsoluteEncoderOffset().value() == Catch::Approx(30));
+
+  entry.SetDouble(55);
+  module.UpdateTelemetry();
+  CHECK(module.GetAbsoluteEncoderOffset().value() == Catch::Approx(55));
+  CHECK(cfg.GetAbsoluteEncoderAngle().value() == Catch::Approx(45));
+
+  raw = 55.0_deg;
+  CHECK(cfg.GetAbsoluteEncoderAngle().value() == Catch::Approx(0));
+}
+
 }  // namespace yams::test

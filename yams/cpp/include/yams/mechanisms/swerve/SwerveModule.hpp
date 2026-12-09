@@ -104,6 +104,26 @@ class SwerveModule {
    */
   void SeedAzimuthEncoder();
 
+  /**
+   * Get the absolute encoder offset, the reading with the wheel facing forwards and bevel to the
+   * left.
+   *
+   * @return The offset, zero if none was set.
+   */
+  wpi::units::degree_t GetAbsoluteEncoderOffset() const;
+
+  /**
+   * Change the absolute encoder offset while the robot runs, such as from the
+   * absoluteEncoderOffset entry in the module's tuning table. With the absolute encoder plugged
+   * into the azimuth motor controller, its config is applied again with the new zero offset, which
+   * can take a moment, so change it with the robot disabled. The azimuth encoder is then seeded
+   * from the absolute encoder again.
+   *
+   * @param offset The absolute encoder's reading with the wheel facing forwards and bevel to the
+   *               left.
+   */
+  void SetAbsoluteEncoderOffset(wpi::units::degree_t offset);
+
   /** Get the module name (from telemetry config). */
   std::string GetName() const;
 

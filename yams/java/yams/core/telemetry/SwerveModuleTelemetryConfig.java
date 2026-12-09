@@ -99,6 +99,7 @@ public class SwerveModuleTelemetryConfig {
     switch (verbosity) {
       case HIGH:
         structFields.get(StructTelemetryField.State).enable();
+        doubleFields.get(DoubleTelemetryField.AbsoluteEncoderOffset).enable();
       case MID:
       case LOW:
         doubleFields.get(DoubleTelemetryField.AbsoluteEncoder).enable();
@@ -149,6 +150,17 @@ public class SwerveModuleTelemetryConfig {
    */
   public SwerveModuleTelemetryConfig withAbsoluteEncoder() {
     doubleFields.get(DoubleTelemetryField.AbsoluteEncoder).enable();
+    return this;
+  }
+
+  /**
+   * Enables the tunable absolute encoder offset, {@code absoluteEncoderOffset} in the module's
+   * tuning table.
+   *
+   * @return {@link SwerveModuleTelemetryConfig} for chaining.
+   */
+  public SwerveModuleTelemetryConfig withAbsoluteEncoderOffset() {
+    doubleFields.get(DoubleTelemetryField.AbsoluteEncoderOffset).enable();
     return this;
   }
 

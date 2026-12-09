@@ -147,12 +147,21 @@ At `HIGH` verbosity the drive publishes a tuning command, `NT:/Tuning/<name>/Liv
 
 [`SwerveModuleConfig.withTelemetry(name, TelemetryVerbosity)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) (or the [`SwerveModuleTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config) version, for more control) is separate from the drive's telemetry. But [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) sets it up for you: `SwerveDriveTelemetry.setupTelemetry(...)` calls [`SwerveModule.setupTelemetry(driveName)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) for every module. That puts each module's NetworkTables entries under `Mechanisms/<driveName>/modules/<moduleName>`.
 
-[`SwerveModuleTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config) publishes two fields:
+[`SwerveModuleTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config) publishes three fields:
 
-| Field                                               | NetworkTables key | `LOW` | `MID` | `HIGH` |
-| --------------------------------------------------- | ----------------- | :---: | :---: | :----: |
-| Absolute encoder angle, raw (no offset), in degrees | `encoder`         |   ✓   |   ✓   |    ✓   |
-| SwerveModuleVelocity                                | `state`           |       |       |    ✓   |
+| Field                                                | NetworkTables key                                     | `LOW` | `MID` | `HIGH` |
+| ---------------------------------------------------- | ----------------------------------------------------- | :---: | :---: | :----: |
+| Absolute encoder angle, raw (no offset), in degrees  | `encoder`                                             |   ✓   |   ✓   |    ✓   |
+| SwerveModuleVelocity                                 | `state`                                               |       |       |    ✓   |
+| Absolute encoder offset, in degrees (tunable)        | `absoluteEncoderOffset`, under `Tuning/<driveName>/modules/<moduleName>` |       |       |    ✓   |
+
+### Changing the absolute encoder offset on the robot
+
+Each module's tuning table has `absoluteEncoderOffset`, which starts at the module's offset. Write a new one there, or call [`SwerveModule.setAbsoluteEncoderOffset(Angle)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) (C++ `SetAbsoluteEncoderOffset`), and the module uses it right away, robot enabled or not:
+
+* The offset is the absolute encoder's reading with the wheel facing forwards, bevel to the left. Read it from `encoder` with the wheels pointed that way.
+* With the absolute encoder plugged into the azimuth motor controller, its config is applied again with the new zero offset, which can take a moment. Change it with the robot disabled.
+* It isn't saved. Copy the offset into your code or config, such as YAGSL's `absoluteEncoderOffset`, before you redeploy.
 
 See [Telemetry](../telemetry.md) for how struct-encoded fields and verbosity presets work across YAMS generally.
 

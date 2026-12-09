@@ -55,6 +55,19 @@ void SwerveModule::SetupTelemetry(const std::string& mechName) {
   m_swerveModuleTelemetry->SetupTelemetry(mechName, *this);
 }
 
+wpi::units::degree_t SwerveModule::GetAbsoluteEncoderOffset() const {
+  return m_config->GetAbsoluteEncoderOffset().value_or(wpi::units::degree_t{0});
+}
+
+void SwerveModule::SetAbsoluteEncoderOffset(wpi::units::degree_t offset) {
+  m_config->WithAbsoluteEncoderOffset(offset);
+  auto& azimuthConfig = m_azimuthMotorController->GetConfig();
+  if (azimuthConfig.GetExternalEncoder().has_value()) {
+    m_azimuthMotorController->ApplyConfig(azimuthConfig);
+  }
+  SeedAzimuthEncoder();
+}
+
 void SwerveModule::SeedAzimuthEncoder() {
   if (wpi::RobotBase::IsReal()) {
     // Only seed from the absolute encoder when the motor is NOT using an

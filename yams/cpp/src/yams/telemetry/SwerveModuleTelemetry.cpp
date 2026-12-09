@@ -30,6 +30,10 @@ void SwerveModuleTelemetry::SetupTelemetry(const std::string& mechName,
 
   for (auto& [field, dt] : m_config.GetDoubleFields()) {
     if (!dt.IsEnabled()) continue;
+    // The tuning entry starts at the module's offset, so it doesn't count as changed.
+    if (field == DoubleTelemetryField::AbsoluteEncoderOffset) {
+      dt.SetDefaultValue(module.GetAbsoluteEncoderOffset().value());
+    }
     if (nt4Enabled) dt.SetupNetworkTables(m_dataTable, m_tuningTable);
     if (dataLogName) dt.SetupDataLog(*dataLogName);
   }
@@ -49,6 +53,13 @@ void SwerveModuleTelemetry::Publish(mechanisms::swerve::SwerveModule& module) {
     switch (field) {
       case DoubleTelemetryField::AbsoluteEncoder:
         dt.Set(module.GetRawAbsoluteEncoderAngle().value());
+        break;
+      // Applied whenever it changes, not only during Live Tuning: offsets are measured with the
+      // robot disabled and the wheels held facing forwards.
+      case DoubleTelemetryField::AbsoluteEncoderOffset:
+        if (dt.IsTunable()) {
+          module.SetAbsoluteEncoderOffset(wpi::units::degree_t{dt.Get()});
+        }
         break;
       default:
         break;
