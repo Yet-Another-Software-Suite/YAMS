@@ -4,7 +4,7 @@ Thanks for helping! For all the ways you can help, from reporting a bug to testi
 
 ## How we use AI
 
-YAMS, including its code, docs, examples and pictures, is made with the help of artificial intelligence tools. Experienced mentors, each with more than ten years in FIRST robotics, review that work before it is merged.
+YAMS, including its code, docs, examples and pictures, is made with the help of artificial intelligence tools. Experienced mentors, most with more than ten years in FIRST robotics, review that work before it is merged.
 
 We understand that some people prefer not to use material made this way. If that is your preference, we respect it, and we invite you to use material that you or your team have written yourselves.
 
