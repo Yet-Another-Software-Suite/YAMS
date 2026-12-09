@@ -21,6 +21,12 @@ Before you open a pull request:
 
 Before you open an issue, check that the problem happens on your robot or in simulation, and include the steps to make it happen.
 
+## Writing docs with AI
+
+We write our documentation with the help of AI. It's how we keep the docs up to date with every change, and we plan to keep doing it.
+
+If you use AI to write or edit the docs, have it follow [`docs/skills/yams-docs-review/SKILL.md`](docs/skills/yams-docs-review/SKILL.md). That skill holds our house style and checks that a new FRC programmer can learn from the page, so your pages match the rest of the docs. For example, tell your AI tool: "Follow docs/skills/yams-docs-review/SKILL.md while you write this page."
+
 ## Questions
 
 Please send any questions or concerns to [rivet@yassrobotics.com](mailto:rivet@yassrobotics.com).
