@@ -23,8 +23,30 @@ env:
 # Mirrors ci.yml's build jobs, but only runs `publish` (never `build` or `test`) so no unit tests
 # are compiled or run during a release.
 jobs:
+  # A released version is never overwritten: its tag, its GitHub release and the vendor-json-repo
+  # PR already went out. Stop before building if the tag or the release exists. To redo a failed
+  # release, delete the tag and release by hand, or release a new version number.
+  check-version:
+    name: Check the version is new
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if the tag or release already exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ inputs.releaseVersion }}
+        run: |
+          if gh api "repos/${{ github.repository }}/git/ref/tags/$TAG" > /dev/null 2>&1; then
+            echo "::error::Tag $TAG already exists. Release a new version number, or delete the tag by hand first."
+            exit 1
+          fi
+          if gh release view "$TAG" --repo "${{ github.repository }}" > /dev/null 2>&1; then
+            echo "::error::Release $TAG already exists. Release a new version number, or delete the release by hand first."
+            exit 1
+          fi
+
   build-cross:
     name: Release - ${{ matrix.artifact-name }}
+    needs: [check-version]
     strategy:
       fail-fast: false
       matrix:
@@ -56,6 +78,7 @@ jobs:
 
   build-host:
     name: Release - ${{ matrix.artifact-name }}
+    needs: [check-version]
     strategy:
       fail-fast: false
       matrix:
@@ -190,19 +213,12 @@ jobs:
         run: ./gradlew installSystemCoreToolchain
         working-directory: ${{ env.workingDirectory }}
 
+      # Without -f, both commands fail if the tag appeared after check-version ran.
       - name: Create and push release tag
-        id: create_tag
         run: |
           TAG="v${{ inputs.releaseVersion }}"
-          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null 2>&1; then
-            echo "Tag $TAG already exists on origin, deleting it before re-creating."
-            git push origin ":refs/tags/$TAG"
-            echo "tag_existed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "tag_existed=false" >> "$GITHUB_OUTPUT"
-          fi
-          git tag -f "$TAG" ${{ github.sha }}
-          git push origin "$TAG"
+          git tag "$TAG" ${{ github.sha }}
+          git push origin "refs/tags/$TAG"
 
       - name: Download cross-platform maven artifacts
         uses: actions/download-artifact@v7
@@ -332,7 +348,7 @@ jobs:
             echo "Could not read wpilibYear from yams_commands2.json" >&2
             exit 1
           fi
-          # Newest full release other than this one (it may still exist when re-running a release).
+          # Newest full release other than this one.
           PREVIOUS_TAG=$(gh release list --exclude-pre-releases --exclude-drafts --limit 100 \
             --json tagName --jq '.[].tagName' | grep -vxF "$TAG" | head -n 1 || true)
           if [ -n "$PREVIOUS_TAG" ]; then
@@ -447,8 +463,8 @@ jobs:
           sed -i "s/@WPILIB_YEAR@/$WPILIB_YEAR/g" release-notes.md
           cat release-notes.md
 
+      # gh release create fails if the release already exists.
       - name: Create GitHub Release
-        id: create_release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -458,25 +474,14 @@ jobs:
           else
             RELEASE_FLAGS="--prerelease"
           fi
-          if gh release view "$TAG" > /dev/null 2>&1; then
-            echo "Release $TAG already exists, deleting it before re-creating."
-            gh release delete "$TAG" --yes
-            echo "release_existed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "release_existed=false" >> "$GITHUB_OUTPUT"
-          fi
           gh release create "$TAG" \
             --title "YAMS v${{ inputs.releaseVersion }}" \
             --notes-file release-notes.md \
             $RELEASE_FLAGS \
             release-artifacts/*
 
-      # Skip re-publishing to the WPILib vendor-json-repo when this run is overwriting an
-      # existing tag/release for the same version, e.g. a re-run after a failure. That repo's PR
-      # represents "this version now exists"; re-filing it for a version that already went out
-      # would just create a duplicate/no-op PR against vendor-json-repo.
       - name: Create Vendor JSON Repo PR (Commands v2)
-        if: ${{ inputs.publish == true && steps.create_tag.outputs.tag_existed == 'false' && steps.create_release.outputs.release_existed == 'false' }}
+        if: ${{ inputs.publish == true }}
         uses: wpilibsuite/vendor-json-repo/.github/actions/add_vendordep@main
         with:
           repo: Yet-Another-Software-Suite/vendor-json-repo
@@ -487,7 +492,7 @@ jobs:
         continue-on-error: true
 
       - name: Create Vendor JSON Repo PR (Commands v3)
-        if: ${{ inputs.publish == true && steps.create_tag.outputs.tag_existed == 'false' && steps.create_release.outputs.release_existed == 'false' }}
+        if: ${{ inputs.publish == true }}
         uses: wpilibsuite/vendor-json-repo/.github/actions/add_vendordep@main
         with:
           repo: Yet-Another-Software-Suite/vendor-json-repo
