@@ -115,7 +115,7 @@ Neither the drive's nor a module's DataLog name cascades to the drive/azimuth mo
 
 ### Getting granular fields out of a swerve module's motors
 
-The drive and azimuth motors of a [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) are still ordinary [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s inside. For field-level control or a DataLog name on just the drive or azimuth motor, set it on that motor's own [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config), before you build the `SwerveModule`, just like a standalone motor:
+The drive and azimuth motors of a [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) are still ordinary [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s inside. For field-level control or a DataLog name on just the drive or azimuth motor, set it on that motor's own [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). Do it before you build the `SwerveModule`, just like a standalone motor:
 
 ```java
 SmartMotorControllerTelemetryConfig driveTelemetry = new SmartMotorControllerTelemetryConfig()

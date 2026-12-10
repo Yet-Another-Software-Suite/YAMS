@@ -7,7 +7,13 @@ icon: code
 
 # The shoot on the move example
 
-The [`shoot_on_the_move` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/shoot_on_the_move) in the YAMS repository is a swerve robot that shoots while it drives. Hold the right bumper, and it turns to face the shot's aim point, keeps its flywheel at the speed the shot needs, and runs its feeder only once the shot is ready. The left stick keeps driving the whole time. It comes in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/shoot_on_the_move).
+The [`shoot_on_the_move` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/shoot_on_the_move) in the YAMS repository is a swerve robot that shoots while it drives. Hold the right bumper, and it:
+
+* turns to face the shot's aim point
+* keeps its flywheel at the speed the shot needs
+* runs its feeder only once the shot is ready
+
+The left stick keeps driving the whole time. It comes in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/shoot_on_the_move).
 
 [Shoot on the move](./) is the reference for the ideas, and [Shooting on the move](../../understanding/flywheels-intakes/shooting-on-the-move.md) explains the lead with pictures. This page connects them to the code: what each file does, and where each idea lives in it.
 
@@ -95,7 +101,7 @@ ready.whileTrue(feeder.feed());
 
 The tolerances, the debounce and the lookahead are all in `Constants`. Tighter is more accurate, but slower to fire.
 
-`ShootOnTheMoveTest` runs the whole robot in simulation and checks that the feeder waits until the robot faces the target and the flywheel is at speed, then runs, and stops when the bumper is let go.
+`ShootOnTheMoveTest` runs the whole robot in simulation. It checks that the feeder waits until the robot faces the target and the flywheel is at speed. Then the feeder runs, and it stops when the bumper is let go.
 
 ## Why the heading controller's kP is 5
 
@@ -129,6 +135,6 @@ If your shooter does not point out of the front of the robot, add [`withAimHeadi
 
   See [Aim at a target](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target).
 * **The robot turns, but stops a few degrees short, and the feeder never runs.** The rotation controller's kP is too low for the velocity deadband: see [Why the heading controller's kP is 5](#why-the-heading-controllers-kp-is-5).
-* **The feeder never runs, and the robot faces the target.** The robot is out of range, or the flywheel never gets within its tolerance: tune it with [How do I shoot with a shooter?](../../how-to-mechanisms/how-to-shoot-with-a-shooter.md)
+* **The feeder never runs, and the robot faces the target.** The robot is out of range, or the flywheel never gets within its tolerance. Tune it with [How do I shoot with a shooter?](../../how-to-mechanisms/how-to-shoot-with-a-shooter.md)
 * **The flywheel's speed stays below its setpoint.** A table asks for more than the shooter can reach: keep the speeds well below its top speed, or change its gearing.
 * **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).

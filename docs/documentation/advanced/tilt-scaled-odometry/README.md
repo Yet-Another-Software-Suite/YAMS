@@ -22,8 +22,8 @@ None of this is part of YAMS itself: the scaling is plain robot code that reads 
 ## Words this page uses
 
 * **Pose:** where the robot is on the field and which way it faces, as a WPILib `Pose2d` (X, Y and a heading).
-* **Pose estimator:** a WPILib class, here `SwerveDrivePoseEstimator`, that keeps a pose up to date from the wheel distances and the gyro's heading, and blends in vision measurements when you give it some.
-* **Vision measurement:** a pose worked out by a camera that sees an AprilTag (one of the square black and white targets on the field), with the time the picture was taken.
+* **Pose estimator:** a WPILib class, here `SwerveDrivePoseEstimator`. It keeps a pose up to date from the wheel distances and the gyro's heading, and blends in vision measurements when you give it some.
+* **Vision measurement:** a pose worked out by a camera that sees an AprilTag, with the time the picture was taken. An AprilTag is one of the square black and white targets on the field.
 * **Roll and pitch:** how far the robot is tipped sideways (roll) and nose up or down (pitch). Yaw, the third angle, is its heading.
 * **Scale:** the number between 0 and 1 that the example multiplies each wheel's distance by. 1 trusts the wheels fully, 0 ignores them.
 

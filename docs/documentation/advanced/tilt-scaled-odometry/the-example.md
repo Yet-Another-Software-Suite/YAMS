@@ -94,7 +94,7 @@ public boolean shouldAcceptVision(Rotation3d attitude) {
 {% endtab %}
 
 {% tab title="C++" %}
-The example is Java only. This is the same part ported to the YAMS C++ port, as a starting point: it is not in the repository, and `ScalePositions` and `Reset` are left for you to port the same way.
+The example is Java only. This is the same part ported to the YAMS C++ port, as a starting point. It is not in the repository. `ScalePositions` and `Reset` are left for you to port the same way.
 
 {% code title="TiltOdometryScaler.hpp (fragment)" %}
 ```cpp

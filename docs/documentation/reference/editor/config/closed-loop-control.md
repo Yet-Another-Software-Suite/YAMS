@@ -27,7 +27,7 @@ Write gains in volts per mechanism rotation, or volts per meter for a [distance 
 
 Passing an [`LQRController`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller) instead replaces the PID with an LQR: see [LQR controllers](../../../understanding/lqr-controllers.md). To use an ADRC, see [`withADRCController`](closed-loop-control.md#withadrccontroller).
 
-**Supported on every motor controller.** Every controller accepts PID gains. An [LQR controller](../../../understanding/lqr-controllers.md) or an [ADRC](../../../understanding/adrc-controllers/) always runs on the SystemCore, on every controller, and so does every loop of an A301, which has no closed loop gains of its own.
+**Supported on every motor controller.** Every controller accepts PID gains. An [LQR controller](../../../understanding/lqr-controllers.md) or an [ADRC](../../../understanding/adrc-controllers/) always runs on the SystemCore, on every controller. So does every loop of an A301, which has no closed loop gains of its own.
 
 | TalonFX | TalonFXS | SPARK MAX / Flex | Thrifty Nova           | A301                         |
 | ------- | -------- | ---------------- | ---------------------- | ---------------------------- |
@@ -124,7 +124,7 @@ A mechanism with ends, whose absolute encoder must read across zero (such as an 
 
 **Not the same everywhere.**
 
-* A Thrifty Nova wraps continuously by itself over any one rotation range (such as -180° to 180°) of an absolute encoder that closes its loop and is mounted 1:1 on the mechanism.
+* A Thrifty Nova wraps continuously by itself over any one rotation range, such as -180° to 180°. The absolute encoder must close its loop and be mounted 1:1 on the mechanism.
 * It also wraps its motor's own encoder or a quadrature encoder: YAMS sends each target as the equivalent nearest the mechanism, so the Nova takes the short way.
 * A Nova swerve azimuth seeded from a `CANcoder` runs entirely on the Nova, like a SPARK MAX with one.
 * Only an absolute encoder geared to the mechanism runs the closed loop [on the SystemCore](closed-loop-control.md#where-the-loop-runs). It wraps once per encoder rotation, inside the mechanism's range.
@@ -248,11 +248,11 @@ A SPARK's closed loop works on its own encoder, not on the mechanism. Its PID ou
 | Profile velocity     | mechanism rotations (or meters) per second      | encoder RPM                     | × ratio × 60            |
 | Profile acceleration | mechanism rotations (or meters) per second²     | encoder RPM per second          | × ratio × 60            |
 
-* **The ratio** is the gearing between the mechanism and the encoder the SPARK uses: your [gearing](gearing-and-units.md), or the [external encoder's gearing](encoders.md#withexternalencodergearing) when the SPARK uses an external encoder for feedback.
+* **The ratio** is the gearing between the mechanism and the encoder the SPARK uses. That's your [gearing](gearing-and-units.md), or the [external encoder's gearing](encoders.md#withexternalencodergearing) when the SPARK uses an external encoder for feedback.
 * **The 12 V** is your [voltage compensation](limits-and-protection.md#withvoltagecompensation) if you set one, and 12 V if you don't. The SPARK's PID output is a fraction of full output, from -1 to 1, in every closed loop control type YAMS sends: position, velocity and both MAXMotion types.
   * With voltage compensation, full output is the compensation voltage, so the gains are exact.
   * Without it, full output is the battery's voltage. So at 11 V, the PID pushes about 8% less than you tuned for.
-* **The feedforward is in volts**, not a fraction of full output. The SPARK's `kS`, `kV`, `kA`, `kG` and `kCos` are in volts, and YAMS sends its own feedforward with each setpoint in volts (`ArbFFUnits.kVoltage`), so the feedforward does not change with the battery's voltage.
+* **The feedforward is in volts**, not a fraction of full output. The SPARK's `kS`, `kV`, `kA`, `kG` and `kCos` are in volts. YAMS sends its own feedforward with each setpoint in volts too (`ArbFFUnits.kVoltage`). So the feedforward does not change with the battery's voltage.
 * **An elevator, or any distance based controller,** has every gain per meter, as on a Talon: `kP`, `kI`, `kD`, `kV` and `kA`, and the profile's limits. `kS` and `kG` are volts either way. YAMS first divides a gain per meter by the mechanism rotations per meter (multiplies, for a profile limit), then converts the result as in the table. An `ElevatorFeedforward` or [`withLinearClosedLoopController`](closed-loop-control.md#withlinearclosedloopcontroller) makes the controller distance based.
 * **Position and velocity need different gains.** A SPARK measures position error in rotations and velocity error in RPM. So YAMS writes the position or velocity version of your gains whenever the type of setpoint changes. You still tune only one set.
 * **An arm's `kG`** goes to the SPARK's `kCos`, with a `kCosRatio` of 1 over the ratio so the SPARK can turn its encoder's rotations into the arm's angle.
@@ -276,7 +276,7 @@ With an [external encoder](encoders.md#withexternalencoder), the `SensorToMechan
 {% endtab %}
 
 {% tab title="Thrifty Nova" %}
-The Nova's `sensorToMechanismRatio` is set to the gear ratio, or to the external encoder's gearing when that encoder closes the loop, so it already works in mechanism rotations, like a Talon. Each closed loop slot goes to one of the Nova's two slots:
+The Nova's `sensorToMechanismRatio` is set to the gear ratio, or to the external encoder's gearing when that encoder closes the loop. So it already works in mechanism rotations, like a Talon. Each closed loop slot goes to one of the Nova's two slots:
 
 * **`kP`, `kI`, `kD`**
   * On the Nova: the slot's PID (`Pid0` or `Pid1`), outputting volts.

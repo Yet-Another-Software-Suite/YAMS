@@ -284,7 +284,7 @@ Some settings are **not** tunable live and have to be changed in the config: the
 
 For position control the error is in rotations of the mechanism (or meters with linear closed loop control). For velocity control it is in rotations per second (or meters per second).
 
-**What a kP means in practice.** A rotation is 360 degrees, so a kP of `50` on an arm is 50 V per rotation, or about 0.14 V for every degree of error. With the arm 10 degrees from its setpoint, kP asks for about 1.4 V. Divide by 360 to turn any kP into volts per degree.
+**What a kP means in practice.** A rotation is 360 degrees. So a kP of `50` on an arm is 50 V per rotation, or about 0.14 V for every degree of error. With the arm 10 degrees from its setpoint, kP asks for about 1.4 V. Divide by 360 to turn any kP into volts per degree.
 
 </details>
 

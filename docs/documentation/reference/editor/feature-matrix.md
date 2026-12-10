@@ -161,7 +161,7 @@ This is every option against every motor controller. What each option does, with
 {% endhint %}
 
 {% hint style="info" %}
-**A301 Closed Loop Execution**: the A301 has no closed loop gains, so [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) always runs its closed loop controller (PID or [LQR](../../understanding/lqr-controllers.md), motion profiles and feedforwards) on the SystemCore and commands the A301 with voltage. A YAMS alert reports that the closed loop controller is running on the SystemCore.
+**A301 Closed Loop Execution**: the A301 has no closed loop gains, so [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) always runs its closed loop controller on the SystemCore, and commands the A301 with voltage. That includes PID or [LQR](../../understanding/lqr-controllers.md), motion profiles and feedforwards. A YAMS alert reports that the closed loop controller is running on the SystemCore.
 {% endhint %}
 
 ### Motion profiles
@@ -250,7 +250,10 @@ See [`withSoftLimits`](config/limits-and-protection.md#withsoftlimits).
 
 * **TalonFX**: `CANcoder`, `CANdi` (PWM1/PWM2)
 * **TalonFXS**: `CANcoder`, `CANdi` (PWM1/PWM2)
-* **SparkMax/Flex**: `SparkAbsoluteEncoder` (an absolute encoder on the SPARK, such as a Through Bore), `SparkMaxAlternateEncoder` or `SparkFlexExternalEncoder` (a quadrature encoder on the SPARK), `DetachedEncoder` (a REV absolute encoder read over CAN)
+* **SparkMax/Flex**:
+  * `SparkAbsoluteEncoder`: an absolute encoder on the SPARK, such as a Through Bore
+  * `SparkMaxAlternateEncoder` or `SparkFlexExternalEncoder`: a quadrature encoder on the SPARK
+  * `DetachedEncoder`: a REV absolute encoder read over CAN
 * **Nova**: `FeedbackSensorType.ABS` (absolute encoder on the data port), `FeedbackSensorType.QUAD` (quadrature encoder on the data port), `CanEncoder` (Thrifty CAN Encoder)
 * **A301**: The `A301` itself (its own absolute encoder, on its output shaft)
 

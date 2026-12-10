@@ -22,7 +22,7 @@ None of this is part of YAMS itself: the monitor is plain robot code that reads 
 * **Attitude:** which way the robot is facing and tilted, as a WPILib `Rotation3d`. The gyro reports it.
 * **Linear acceleration:** how fast the robot's speed is changing, the acceleration you would expect from driving or a hit.
 * **Jerk:** how fast the acceleration is changing, in g per second. Driving changes acceleration smoothly, so its jerk is small. A hit changes it in a single loop, so its jerk is large.
-* **Latch:** a flag that turns on when a hit is detected and stays on for a short time afterward, so code that checks it a few loops later still sees it. In the example it is `bumpedRecently`.
+* **Latch:** a flag that turns on when a hit is detected, and stays on for a short time afterward. Code that checks it a few loops later still sees it. In the example it is `bumpedRecently`.
 
 ## Why checking the total acceleration fails
 
@@ -42,12 +42,12 @@ The fix has two parts:
 
 ## How the monitor works
 
-* **Find the true linear acceleration**: `removeGravity(...)` turns the field's (0, 0, 1 g) into the body frame with the inverse of the gyro's attitude, `new Rotation3d(attitude.getQuaternion().inverse())`, and subtracts it from the accelerometer reading.
+* **Find the true linear acceleration**: `removeGravity(...)` turns the field's (0, 0, 1 g) into the body frame, with the inverse of the gyro's attitude: `new Rotation3d(attitude.getQuaternion().inverse())`. Then it subtracts that from the accelerometer reading.
 * **Tell hits from hard driving**: `update(...)` works out the jerk: the change in linear acceleration since last loop, divided by the time between them. It counts a hit only when the jerk reaches `jerkThresholdGsPerSecond` and the linear acceleration reaches `minImpactLinearAccelGs`.
 * **Count one hit once**: After a hit, no new hit is counted until `collisionCooldown` has passed, so one impact that rattles for a few loops counts once.
 * **Keep the latch on after a hit**: `bumpedRecently` stays true for `bumpLatchDuration` after the last hit.
 * **Survive a bad gyro reading**: A reading that is not a number (`NaN`) or infinite is ignored, and the latch keeps its value instead of turning off.
-* **Let you see which way the hit came from**: `getLastLinearAccelVectorGs()` returns the last linear acceleration as a body frame vector, so you can tell a hit from the front from one from the side.
+* **Let you see which way the hit came from**: `getLastLinearAccelVectorGs()` returns the last linear acceleration as a body frame vector. So you can tell a hit from the front from one from the side.
 
 All of these numbers come in through `CollisionJerkMonitor.Config`, and the example sets them in `Constants`.
 

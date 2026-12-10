@@ -267,7 +267,7 @@ On the **Tuner** tab, **Range of motion** changes the range set in the [Range of
 
 ## Drive with voltage
 
-The Live tune card's **Voltage** tab moves the mechanism with voltage instead of the closed loop, for example to feel how much voltage it takes, or to bring it somewhere by hand.
+The Live tune card's **Voltage** tab moves the mechanism with voltage instead of the closed loop. Use it to feel how much voltage it takes, or to bring it somewhere by hand.
 
 Hold **Hold: drive up** or **Hold: drive down**, or drag the **Voltage** slider. The buttons drive at the slider's ends, ±2 V to start with; select either end to change it. The drive stops at the ends of the range of motion, or the soft limits if there is none.
 

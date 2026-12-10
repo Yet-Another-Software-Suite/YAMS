@@ -214,7 +214,7 @@ When exponential profiles run on the SystemCore, there's slightly more latency c
 
 ## More on exponential profiles
 
-* **[Tune an exponential profile](tune.md)**: Setting the maximum voltage, the feedforward and starting values, measuring kV and kA, refining the profile live, and tuning the PID, with what to try if it does not work.
+* **[Tune an exponential profile](tune.md)**: Setting the maximum voltage, the feedforward and starting values. Then measuring kV and kA, refining the profile live, and tuning the PID, with what to try if it does not work.
 * **[Example: an elevator](example.md)**: A complete Commands v2 elevator subsystem with an exponential profile.
 
 ## Further reading

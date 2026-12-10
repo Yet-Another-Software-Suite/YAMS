@@ -65,7 +65,7 @@ Each [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference
 
 ## Running the simulation
 
-A mechanism class steps its motor's simulation for you when you call its [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation). A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) used without a mechanism class needs its own [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) called every loop in simulation, and its own [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) called every loop, so it publishes values and picks up live tuning. In a Commands v2 subsystem:
+A mechanism class steps its motor's simulation for you when you call its [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation). A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) used without a mechanism class needs its own [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) called every loop in simulation. It also needs its own [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) called every loop, so it publishes values and picks up live tuning. In a Commands v2 subsystem:
 
 ```java
 @Override

@@ -41,7 +41,7 @@ Loosely coupled followers are for motors that aren't on the same shaft or gearbo
 
 Each follower is a full [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller), with its own config, encoder and closed loop. The leader sends it every position and velocity setpoint it's given.
 
-**You can mix brands.** Because each motor closes its own loop, a loosely coupled follower can be any supported motor controller, whatever the leader is, such as a SPARK leading a TalonFX.
+**You can mix brands.** Each motor closes its own loop. So a loosely coupled follower can be any supported motor controller, whatever the leader is, such as a SPARK leading a TalonFX.
 
 **Supported on:** every supported motor controller.
 
@@ -253,11 +253,11 @@ Call `UpdateTelemetry()` on each follower, as on the arm. The arm's `SimIterate(
 * **The follower doesn't follow the profile.** The leader sends the follower the final setpoint. So a follower needs the same motion profile as the leader, and the same gearing, gains and feedforward, or it gets there at a different speed.
 * **The follower drives the wrong way.** Each motor is inverted in its own config, with [`withMotorInverted`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings). Motors on opposite sides of a mechanism usually face each other, so one of them is inverted.
 * **The two sides fight.** Nothing keeps the motors together except the mechanism: each one only follows its own encoder. If they start at different positions, or one side slips, they pull against each other through the mechanism. Give every motor the same starting position, and when you zero or home the mechanism, set every motor's encoder.
-* **Manual control moves only one side.** A voltage or duty cycle, such as manual control with a joystick or a SysId routine, only drives the leader, and the followers are stopped. Command each motor yourself, or characterize one side with the other side unpowered. A mechanism class simulates this too: the stopped followers hold the mechanism back.
+* **Manual control moves only one side.** A voltage or duty cycle only drives the leader, and the followers are stopped. That includes manual control with a joystick, or a SysId routine. Command each motor yourself, or characterize one side with the other side unpowered. A mechanism class simulates this too: the stopped followers hold the mechanism back.
 
 ### Motors that need different setpoints
 
-Loosely coupled followers are sent the leader's setpoints exactly. When the motors need different ones, such as two flywheels spinning at different speeds, command each [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) yourself: see [How do I control a mechanism without a mechanism class?](../../../how-to-mechanisms/how-do-i-control-a-mechanism-without-a-mechanism-class.md) and the [double flywheel tutorial](../../../tutorials/double-flywheel/spin-and-followers.md).
+Loosely coupled followers are sent the leader's setpoints exactly. The motors may need different ones, such as two flywheels spinning at different speeds. Then command each [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) yourself: see [How do I control a mechanism without a mechanism class?](../../../how-to-mechanisms/how-do-i-control-a-mechanism-without-a-mechanism-class.md) and the [double flywheel tutorial](../../../tutorials/double-flywheel/spin-and-followers.md).
 
 ## Code reference
 

@@ -46,7 +46,7 @@ The class is `yams::math::LQRConfig`, and the motor config takes it directly wit
 
 The motor, the gearing, and the moment of inertia. Required.
 
-`new LQRConfig(DCMotor motor, MechanismGearing gearing, MomentOfInertia moi)`. The model is built from these. An elevator does not use the moment of inertia, since its model comes from the carriage mass and drum radius given to [`withElevator`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods), but the constructor still needs one: pass any, such as `KilogramSquareMeters.of(0.01)`.
+`new LQRConfig(DCMotor motor, MechanismGearing gearing, MomentOfInertia moi)`. The model is built from these. An elevator does not use the moment of inertia. Its model comes from the carriage mass and drum radius given to [`withElevator`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods). The constructor still needs one, so pass any, such as `KilogramSquareMeters.of(0.01)`.
 
 In C++ the model comes with the type: `WithFlywheelSystem(motor, moi, reduction)`, `WithArmSystem(motor, moi, reduction)` or `WithElevatorSystem(motor, mass, drumRadius, reduction)`.
 
@@ -112,7 +112,7 @@ The most voltage the LQR outputs. Default 12 V. Lower it to cap the output, for 
 
 ## The loop period
 
-The LQR's model is worked out for a 20 ms period, the default closed loop control period. Java has no setter, so keep the default period with an LQR: [`withClosedLoopControlPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) changes how often the loop runs but not the period the LQR was built for, and the Talon wrappers refuse it. In C++, `WithPeriod(...)` sets it.
+The LQR's model is worked out for a 20 ms period, the default closed loop control period. Java has no setter, so keep the default period with an LQR. [`withClosedLoopControlPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) changes how often the loop runs, but not the period the LQR was built for. The Talon wrappers refuse it. In C++, `WithPeriod(...)` sets it.
 
 ## `withAggressiveness` and `withMeasurementDelay`
 

@@ -28,7 +28,7 @@ m_motorConfig.WithADRCController(adrc);
 ```
 {% endcode %}
 
-The class is `yams::math::ADRCConfig`. Its methods start with a capital letter (`WithSettlingTime`), take WPILib units where a value has one, and the motor config keeps its own copy: change it through `GetADRCController()`, not through the one you passed in.
+The class is `yams::math::ADRCConfig`. Its methods start with a capital letter (`WithSettlingTime`), and take WPILib units where a value has one. The motor config keeps its own copy, so change it through `GetADRCController()`, not through the one you passed in.
 {% endtab %}
 {% endtabs %}
 
