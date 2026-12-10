@@ -19,13 +19,11 @@ explicit SwerveModule(config::SwerveModuleConfig* config)
 
 ## State
 
-| Method                       | Signature                                                 | Description                                                                              |
-| ---------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `GetState`                   | `wpi::math::SwerveModuleVelocity GetState() const`        | Current drive velocity and azimuth angle.                                                |
-| `GetPosition`                | `wpi::math::SwerveModulePosition GetPosition() const`     | Integrated drive distance and azimuth angle.                                             |
-| `GetName`                    | `std::string GetName() const`                             | Module name from config.                                                                 |
-| `GetConfig`                  | `const config::SwerveModuleConfig& GetConfig() const`     | Module configuration.                                                                    |
-| `GetRawAbsoluteEncoderAngle` | `wpi::units::degree_t GetRawAbsoluteEncoderAngle() const` | Absolute encoder angle with no offset applied: the raw reading captured at construction. |
+* **`GetState`** (signature `wpi::math::SwerveModuleVelocity GetState() const`): Current drive velocity and azimuth angle.
+* **`GetPosition`** (signature `wpi::math::SwerveModulePosition GetPosition() const`): Integrated drive distance and azimuth angle.
+* **`GetName`** (signature `std::string GetName() const`): Module name from config.
+* **`GetConfig`** (signature `const config::SwerveModuleConfig& GetConfig() const`): Module configuration.
+* **`GetRawAbsoluteEncoderAngle`** (signature `wpi::units::degree_t GetRawAbsoluteEncoderAngle() const`): Absolute encoder angle with no offset applied: the raw reading captured at construction.
 
 ***
 

@@ -63,18 +63,14 @@ The [`MecanumDrive`](mecanum-drive.md) calls the gyro supplier, and reads the od
 
 Applied, in this order, to every robot relative chassis speed.
 
-| Method                                                                                              | Description                                                                                                       |
-| --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `withAntiTipping(LinearVelocity kP, Angle tippingThreshold, LinearVelocity maxCorrectionSpeed)` / `withAntiTipping(AntiTipping)` | Drive back under the robot when it starts to tip, with WPILib's `AntiTipping`.             |
-| `withGyroAngularVelocityScaleFactor(double scale)` / `withSimGyroAngularVelocityScaleFactor(double scale)` | Correct the drift that grows with how fast the robot turns.                                               |
-| `withDiscretizationTime(Time dt)` / `withSimDiscretizationTime(Time dt)`                            | Discretize the chassis speeds over a loop.                                                                        |
+* **`withAntiTipping(LinearVelocity kP, Angle tippingThreshold, LinearVelocity maxCorrectionSpeed)` / `withAntiTipping(AntiTipping)`:** Drive back under the robot when it starts to tip, with WPILib's `AntiTipping`.
+* **`withGyroAngularVelocityScaleFactor(double scale)` / `withSimGyroAngularVelocityScaleFactor(double scale)`:** Correct the drift that grows with how fast the robot turns.
+* **`withDiscretizationTime(Time dt)` / `withSimDiscretizationTime(Time dt)`:** Discretize the chassis speeds over a loop.
 
 ## Drive to pose
 
-| Method                                                                                 | Description                                                                                         |
-| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `withTranslationController(PIDController)` / `withSimTranslationController(PIDController)` | Translation controller, in meters. The simulation one is used in simulation when set.           |
-| `withRotationController(PIDController)` / `withSimRotationController(PIDController)`   | Rotation controller, in radians, made continuous. Also used by [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html)'s heading control. |
+* **`withTranslationController(PIDController)` / `withSimTranslationController(PIDController)`:** Translation controller, in meters. The simulation one is used in simulation when set.
+* **`withRotationController(PIDController)` / `withSimRotationController(PIDController)`:** Rotation controller, in radians, made continuous. Also used by [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html)'s heading control.
 
 ## Telemetry
 

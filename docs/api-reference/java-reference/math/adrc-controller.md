@@ -34,9 +34,7 @@ The plant order is 1 for a velocity loop (a flywheel), 2 for a position loop (an
 ADRCController(ADRCConfig config)
 ```
 
-| Name     | Type         | Description                                                                         |
-| -------- | ------------ | ----------------------------------------------------------------------------------- |
-| `config` | [`ADRCConfig`](https://javadocs.yassrobotics.com/yams/yams/core/math/ADRCConfig.html) | The config the controller reads every setting and gain from. Sets the plant order. |
+* **`config`** ([`ADRCConfig`](https://javadocs.yassrobotics.com/yams/yams/core/math/ADRCConfig.html)): The config the controller reads every setting and gain from. Sets the plant order.
 
 Throws `IllegalArgumentException` if the config has no system order.
 

@@ -30,11 +30,9 @@ MechanismGearing(GearBox gearBox, Sprocket sprockets)
 
 ## Methods
 
-| Method                       | Returns            | Description                                                                                   |
-| ---------------------------- | ------------------ | --------------------------------------------------------------------------------------------- |
-| [`getRotorToMechanismRatio()`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html#getRotorToMechanismRatio%28%29) | `double`           | Motor rotations per mechanism rotation (the reduction ratio). For a 10:1 box, returns `10.0`. |
-| [`getMechanismToRotorRatio()`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html#getMechanismToRotorRatio%28%29) | `double`           | Mechanism rotations per motor rotation. For a 10:1 box, returns `0.1`.                        |
-| [`div(double i)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html#div%28double%29)              | [`MechanismGearing`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html) | Divides the gearbox portion by `i`.                                                           |
+* **[`getRotorToMechanismRatio()`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html#getRotorToMechanismRatio%28%29)** (returns `double`): Motor rotations per mechanism rotation (the reduction ratio). For a 10:1 box, returns `10.0`.
+* **[`getMechanismToRotorRatio()`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html#getMechanismToRotorRatio%28%29)** (returns `double`): Mechanism rotations per motor rotation. For a 10:1 box, returns `0.1`.
+* **[`div(double i)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html#div%28double%29)** (returns [`MechanismGearing`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html)): Divides the gearbox portion by `i`.
 
 ***
 

@@ -71,18 +71,16 @@ These work like WPILib's `org.wpilib.drive.MecanumDrive`: the same clamping to [
 
 A closed loop controller run on the SystemCore, such as a Nova's or an A301's, would replace a duty cycle on its next loop, so each wheel stops it before driving open loop.
 
-| Method                                                                                       | Returns           | Description                                                                                                                            |
-| -------------------------------------------------------------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `driveCartesian(double xSpeed, double ySpeed, double zRotation)`                             | `void`            | Drives robot relative. Each input is in [-1, 1].                                                                                       |
-| `driveCartesian(double xSpeed, double ySpeed, double zRotation, Rotation2d gyroAngle)`       | `void`            | Same, with the inputs turned by `gyroAngle`. Pass `getRotation()` to drive field relative.                                             |
-| `drivePolar(double magnitude, Rotation2d angle, double zRotation)`                           | `void`            | Drives at `magnitude` in the direction `angle`, counterclockwise from forward.                                                         |
-| `static driveCartesianIK(double xSpeed, double ySpeed, double zRotation)`                    | `WheelVelocities` | The wheel duty cycles `driveCartesian` sends, as WPILib's `MecanumDrive.WheelVelocities`.                                              |
-| `static driveCartesianIK(double xSpeed, double ySpeed, double zRotation, Rotation2d gyroAngle)` | `WheelVelocities` | Same, turned by `gyroAngle`.                                                                                                        |
-| `setDeadband(double deadband)`                                                               | `void`            | Deadband applied to `xSpeed` and `ySpeed`.                                                                                             |
-| `setMaxOutput(double maxOutput)`                                                             | `void`            | Multiplies every duty cycle `driveCartesian` sends.                                                                                    |
-| `stopMotor()`                                                                                | `void`            | Sets every wheel's duty cycle to 0.                                                                                                    |
-| `setWheelDutyCycles(double frontLeft, double frontRight, double backLeft, double backRight)` | `void`            | Drives each wheel at a duty cycle.                                                                                                     |
-| `setWheelVoltages(Voltage frontLeft, Voltage frontRight, Voltage backLeft, Voltage backRight)` | `void`          | Drives each wheel at a voltage, as for characterizing the drive.                                                                       |
+* **`driveCartesian(double xSpeed, double ySpeed, double zRotation)`** (returns `void`): Drives robot relative. Each input is in [-1, 1].
+* **`driveCartesian(double xSpeed, double ySpeed, double zRotation, Rotation2d gyroAngle)`** (returns `void`): Same, with the inputs turned by `gyroAngle`. Pass `getRotation()` to drive field relative.
+* **`drivePolar(double magnitude, Rotation2d angle, double zRotation)`** (returns `void`): Drives at `magnitude` in the direction `angle`, counterclockwise from forward.
+* **`static driveCartesianIK(double xSpeed, double ySpeed, double zRotation)`** (returns `WheelVelocities`): The wheel duty cycles `driveCartesian` sends, as WPILib's `MecanumDrive.WheelVelocities`.
+* **`static driveCartesianIK(double xSpeed, double ySpeed, double zRotation, Rotation2d gyroAngle)`** (returns `WheelVelocities`): Same, turned by `gyroAngle`.
+* **`setDeadband(double deadband)`** (returns `void`): Deadband applied to `xSpeed` and `ySpeed`.
+* **`setMaxOutput(double maxOutput)`** (returns `void`): Multiplies every duty cycle `driveCartesian` sends.
+* **`stopMotor()`** (returns `void`): Sets every wheel's duty cycle to 0.
+* **`setWheelDutyCycles(double frontLeft, double frontRight, double backLeft, double backRight)`** (returns `void`): Drives each wheel at a duty cycle.
+* **`setWheelVoltages(Voltage frontLeft, Voltage frontRight, Voltage backLeft, Voltage backRight)`** (returns `void`): Drives each wheel at a voltage, as for characterizing the drive.
 
 ***
 
@@ -109,19 +107,17 @@ A closed loop controller run on the SystemCore, such as a Nova's or an A301's, w
 
 ## Odometry and vision
 
-| Method                                                                                        | Returns                       | Description                                                                                    |
-| --------------------------------------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------- |
-| `getPose()`                                                                                   | `Pose2d`                      | The estimated pose, from the wheels and gyro, or from the [odometry pods](odometry-pods.md) if set. |
-| `resetOdometry(Pose2d pose)`                                                                  | `void`                        | Resets the pose. The gyro is not changed.                                                      |
-| `addVisionMeasurement(Pose2d robotPose, double timestamp)`                                    | `void`                        | Fuses a vision pose into the estimate.                                                         |
-| `addVisionMeasurement(Pose2d robotPose, double timestamp, Matrix<N3, N1> stdDevs)`            | `void`                        | Same, with standard deviations for this measurement.                                           |
-| `setVisionMeasurementStdDevs(Matrix<N3, N1> stdDevs)`                                         | `void`                        | Sets how much vision measurements are trusted.                                                 |
-| `getRobotRelativeSpeed()` / `getFieldRelativeSpeed()`                                         | `ChassisVelocities`           | Measured chassis speed, from the wheel velocities.                                             |
-| `getWheelPositions()`                                                                         | `MecanumDriveWheelPositions`  | Distance each wheel has driven.                                                                |
-| `getWheelVelocities()`                                                                        | `MecanumDriveWheelVelocities` | Measured wheel velocities.                                                                     |
-| `getDesiredChassisSpeeds()` / `getDesiredWheelVelocities()`                                   | various                       | The last commanded setpoints.                                                                  |
-| `getKinematics()`                                                                             | `MecanumDriveKinematics`      | Kinematics built from the wheel locations.                                                     |
-| `getSimPose()`                                                                                | `Pose2d`                      | In simulation, where the simulated robot is, moved by the wheels' measured velocities.          |
+* **`getPose()`** (returns `Pose2d`): The estimated pose, from the wheels and gyro, or from the [odometry pods](odometry-pods.md) if set.
+* **`resetOdometry(Pose2d pose)`** (returns `void`): Resets the pose. The gyro is not changed.
+* **`addVisionMeasurement(Pose2d robotPose, double timestamp)`** (returns `void`): Fuses a vision pose into the estimate.
+* **`addVisionMeasurement(Pose2d robotPose, double timestamp, Matrix<N3, N1> stdDevs)`** (returns `void`): Same, with standard deviations for this measurement.
+* **`setVisionMeasurementStdDevs(Matrix<N3, N1> stdDevs)`** (returns `void`): Sets how much vision measurements are trusted.
+* **`getRobotRelativeSpeed()` / `getFieldRelativeSpeed()`** (returns `ChassisVelocities`): Measured chassis speed, from the wheel velocities.
+* **`getWheelPositions()`** (returns `MecanumDriveWheelPositions`): Distance each wheel has driven.
+* **`getWheelVelocities()`** (returns `MecanumDriveWheelVelocities`): Measured wheel velocities.
+* **`getDesiredChassisSpeeds()` / `getDesiredWheelVelocities()`** (returns various): The last commanded setpoints.
+* **`getKinematics()`** (returns `MecanumDriveKinematics`): Kinematics built from the wheel locations.
+* **`getSimPose()`** (returns `Pose2d`): In simulation, where the simulated robot is, moved by the wheels' measured velocities.
 
 ***
 

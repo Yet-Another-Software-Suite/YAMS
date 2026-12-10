@@ -43,10 +43,8 @@ SwerveModule(SwerveModuleConfig config)
 
 ## Lifecycle
 
-| Method              | Returns | Description                                                                                       |
-| ------------------- | ------- | ------------------------------------------------------------------------------------------------- |
-| [`updateTelemetry()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html#updateTelemetry%28%29) | `void`  | Publishes module state and encoder readings to NetworkTables, and updates both motors' telemetry. |
-| [`simIterate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html#simIterate%28%29)      | `void`  | Advances module simulation by one loop iteration.                                                 |
+* **[`updateTelemetry()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html#updateTelemetry%28%29)** (returns `void`): Publishes module state and encoder readings to NetworkTables, and updates both motors' telemetry.
+* **[`simIterate()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html#simIterate%28%29)** (returns `void`): Advances module simulation by one loop iteration.
 
 `simIterate()` and `updateTelemetry()` hold the module's lock, so `simIterate()` can run from its own thread, such as a `Notifier` stepping the simulation every millisecond, while the robot loop runs `updateTelemetry()`. The motor controllers are not thread safe: setpoints and getters go straight to them, without the lock.
 

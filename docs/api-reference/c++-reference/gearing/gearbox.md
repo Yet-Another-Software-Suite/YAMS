@@ -45,11 +45,9 @@ static GearBox FromTeeth(std::initializer_list<int> teeth)  // alternating drive
 
 ## Exceptions
 
-| Exception                                | Thrown When                                                                   |
-| ---------------------------------------- | ----------------------------------------------------------------------------- |
-| `exceptions::NoStagesGivenException`     | Stage list is empty                                                           |
-| `exceptions::InvalidStageGivenException` | A string stage is not in `"IN:OUT"` format                                    |
-| `std::invalid_argument`                  | `FromTeeth` gets fewer than two tooth counts, or a count that is not positive |
+* **`exceptions::NoStagesGivenException`:** Stage list is empty
+* **`exceptions::InvalidStageGivenException`:** A string stage is not in `"IN:OUT"` format
+* **`std::invalid_argument`:** `FromTeeth` gets fewer than two tooth counts, or a count that is not positive
 
 ***
 

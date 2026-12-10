@@ -46,12 +46,10 @@ They start at the values in the [`LQRConfig`](https://javadocs.yassrobotics.com/
 
 ## Builder methods: Output channels
 
-| Method                                                 | Description                                                                                         |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| [`withDataLogName(String dataLogName)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withDataLogName%28java.lang.String%29)                  | Enables DataLog recording; writes all enabled fields to this prefix path (for example, `"motors/shooter"`). |
-| [`withNetworkTables(boolean enabled)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withNetworkTables%28boolean%29)                   | Enables or disables NT4 publishing. Default: `true`.                                                |
-| [`withoutNetworkTables()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withoutNetworkTables%28%29)                               | Disables NT4 publishing. Useful during competition matches to reduce CAN/network load.              |
-| [`withTelemetryVerbosity(TelemetryVerbosity verbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29) | Enables a preset bundle of fields (`LOW`, `MID`, or `HIGH`).                                        |
+* **[`withDataLogName(String dataLogName)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withDataLogName%28java.lang.String%29):** Enables DataLog recording; writes all enabled fields to this prefix path (for example, `"motors/shooter"`).
+* **[`withNetworkTables(boolean enabled)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withNetworkTables%28boolean%29):** Enables or disables NT4 publishing. Default: `true`.
+* **[`withoutNetworkTables()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withoutNetworkTables%28%29):** Disables NT4 publishing. Useful during competition matches to reduce CAN/network load.
+* **[`withTelemetryVerbosity(TelemetryVerbosity verbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29):** Enables a preset bundle of fields (`LOW`, `MID`, or `HIGH`).
 
 ## Builder methods: Boolean fields
 

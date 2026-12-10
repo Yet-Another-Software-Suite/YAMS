@@ -27,11 +27,9 @@ Both constructors throw `IllegalStateException` if two fields share the same nam
 
 The [`SensorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html) overload is the preferred way to create sensors; see [SensorConfig](../config/sensor-config.md).
 
-| Parameter      | Description                                                                |
-| -------------- | -------------------------------------------------------------------------- |
-| `sensorName`   | Display name shown in the Glass simulation window under `Sensor[name]`.    |
-| `sensorFields` | Fields to register. Each field must have a unique name within this sensor. |
-| `cfg`          | A completed [`SensorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html) builder.                                        |
+* **`sensorName`:** Display name shown in the Glass simulation window under `Sensor[name]`.
+* **`sensorFields`:** Fields to register. Each field must have a unique name within this sensor.
+* **`cfg`:** A completed [`SensorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html) builder.
 
 ## Field access methods
 

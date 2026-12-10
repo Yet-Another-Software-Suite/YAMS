@@ -28,12 +28,10 @@ The auto-align gains are only published for a controller the drive has, and the 
 
 ## Builder methods: output channels
 
-| Method                                                 | Description                                                                                          |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| [`withDataLogName(String dataLogName)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withDataLogName%28java.lang.String%29)                  | Records the drive's telemetry to a DataLog entry with this name.                                     |
-| [`withNetworkTables(boolean NT4Telemetry)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withNetworkTables%28boolean%29)              | Turns NetworkTables publishing on or off. On by default.                                             |
-| [`withoutNetworkTables()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withoutNetworkTables%28%29)                               | Turns NetworkTables publishing off, such as during a competition match, when a DataLog is enough.    |
-| [`withTelemetryVerbosity(TelemetryVerbosity verbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29) | Turns on a verbosity level's fields.                                                       |
+* **[`withDataLogName(String dataLogName)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withDataLogName%28java.lang.String%29):** Records the drive's telemetry to a DataLog entry with this name.
+* **[`withNetworkTables(boolean NT4Telemetry)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withNetworkTables%28boolean%29):** Turns NetworkTables publishing on or off. On by default.
+* **[`withoutNetworkTables()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withoutNetworkTables%28%29):** Turns NetworkTables publishing off, such as during a competition match, when a DataLog is enough.
+* **[`withTelemetryVerbosity(TelemetryVerbosity verbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29):** Turns on a verbosity level's fields.
 
 ## Builder methods: fields
 

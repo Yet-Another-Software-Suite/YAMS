@@ -7,10 +7,8 @@
 
 ## Methods
 
-| Method                   | Signature                                                | Description                                                                                                  |
-| ------------------------ | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `sensorToMechanismRatio` | [`static double sensorToMechanismRatio(double... stages)`](https://javadocs.yassrobotics.com/yams/yams/core/math/SmartMath.html#sensorToMechanismRatio%28double...%29) | Multiplies all stage values together. Returns the combined ratio of sensor rotations per mechanism rotation. |
-| `gearBox`                | [`static double gearBox(double... stages)`](https://javadocs.yassrobotics.com/yams/yams/core/math/SmartMath.html#gearBox%28double...%29)                | Computes the mechanism-to-rotor ratio (MECHANISM\_ROTATIONS / ROTOR\_ROTATIONS) by multiplying all stages.   |
+* **`sensorToMechanismRatio`** (signature [`static double sensorToMechanismRatio(double... stages)`](https://javadocs.yassrobotics.com/yams/yams/core/math/SmartMath.html#sensorToMechanismRatio%28double...%29)): Multiplies all stage values together. Returns the combined ratio of sensor rotations per mechanism rotation.
+* **`gearBox`** (signature [`static double gearBox(double... stages)`](https://javadocs.yassrobotics.com/yams/yams/core/math/SmartMath.html#gearBox%28double...%29)): Computes the mechanism-to-rotor ratio (MECHANISM\_ROTATIONS / ROTOR\_ROTATIONS) by multiplying all stages.
 
 ## Example
 

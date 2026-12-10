@@ -123,11 +123,9 @@ public Command runTo(Supplier<Translation2d> translation, Supplier<Boolean> inve
 
 Moves to the target with inverse kinematics, ending when the end-effector is within `tolerance` of the target position. If the subsystem has a default command it takes over afterwards.
 
-| Name          | Type                                        | Description                                                                            |
-| ------------- | ------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `translation` | `Translation2d` / `Supplier<Translation2d>` | Desired end-effector position                                                          |
-| `invert`      | `boolean` / `Supplier<Boolean>`             | Invert the elbow direction                                                             |
-| `tolerance`   | `Distance`                                  | Maximum acceptable distance between current and target position for the command to end |
+* **`translation`** (type `Translation2d` / `Supplier<Translation2d>`): Desired end-effector position
+* **`invert`** (type `boolean` / `Supplier<Boolean>`): Invert the elbow direction
+* **`tolerance`** (type `Distance`): Maximum acceptable distance between current and target position for the command to end
 
 **Returns:** `Command`: ends when within tolerance.
 

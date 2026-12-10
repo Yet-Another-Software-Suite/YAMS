@@ -147,9 +147,7 @@ The A301 does not report these fields, so `GetUnsupportedTelemetryFields()` list
 
 Alerts are published in the `YAMS` alert group and cleared when the wrapper is destroyed.
 
-| Alert                                                         | When                                                                            |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `<name> closed loop controller is running on the SystemCore.` | The A301 is in closed loop mode. Its closed loop always runs on the SystemCore. |
+* **`<name> closed loop controller is running on the SystemCore.`:** The A301 is in closed loop mode. Its closed loop always runs on the SystemCore.
 
 ***
 

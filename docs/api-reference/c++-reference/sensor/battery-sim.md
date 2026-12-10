@@ -43,11 +43,9 @@ static void Reset();
 static bool HasCurrent(const void* id);
 ```
 
-| Method          | Description                                                                                               |
-| --------------- | --------------------------------------------------------------------------------------------------------- |
-| `RemoveCurrent` | Stops counting the given consumer's draw. `SmartMotorController` calls this for itself when it is closed. |
-| `Reset`         | Clears every tracked draw and resets discharge simulation to a fresh, fully charged, disabled state.      |
-| `HasCurrent`    | Whether a draw is tracked for `id`.                                                             |
+* **`RemoveCurrent`:** Stops counting the given consumer's draw. `SmartMotorController` calls this for itself when it is closed.
+* **`Reset`:** Clears every tracked draw and resets discharge simulation to a fresh, fully charged, disabled state.
+* **`HasCurrent`:** Whether a draw is tracked for `id`.
 
 ## Discharge simulation
 
@@ -69,12 +67,10 @@ static void ResetDischarge();
 static double GetStateOfCharge();
 ```
 
-| Method             | Description                                                                                        |
-| ------------------ | -------------------------------------------------------------------------------------------------- |
-| `EnableDischarge`  | Enables discharge modeling with the given capacity and nominal (fully-charged) voltage/resistance. |
-| `DisableDischarge` | Disables discharge modeling; reverts to a constant `BatteryVoltage`/`BatteryResistance`.           |
-| `ResetDischarge`   | Resets the simulated battery back to a full charge and clears the discharge-integration timestamp. |
-| `GetStateOfCharge` | Current state of charge, from `0` (empty) to `1` (full).                                           |
+* **`EnableDischarge`:** Enables discharge modeling with the given capacity and nominal (fully-charged) voltage/resistance.
+* **`DisableDischarge`:** Disables discharge modeling; reverts to a constant `BatteryVoltage`/`BatteryResistance`.
+* **`ResetDischarge`:** Resets the simulated battery back to a full charge and clears the discharge-integration timestamp.
+* **`GetStateOfCharge`:** Current state of charge, from `0` (empty) to `1` (full).
 
 {% hint style="warning" %}
 Discharge simulation only affects `CalculateVoltage(...)`. It has no effect on a real robot, where the SystemCore's measured battery voltage reflects actual hardware.
@@ -126,9 +122,7 @@ Sealed lead-acid batteries deliver fewer amp-hours the faster they're drained (t
 static void ReplaceCapacityDerating(const std::map<double, double>& currentToCapacityFraction);
 ```
 
-| Method                    | Description                                                                                                 |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `ReplaceCapacityDerating` | Replaces the discharge-current (Amps) → capacity-fraction `[0, 1]` table used to derate amp-hours consumed. |
+* **`ReplaceCapacityDerating`:** Replaces the discharge-current (Amps) → capacity-fraction `[0, 1]` table used to derate amp-hours consumed.
 
 The default table is averaged from discharge testing across five FRC battery manufacturers, see [Detailed FRC Battery Comparison for 2026](https://www.chiefdelphi.com/t/detailed-frc-battery-comparison-for-2026/508077):
 

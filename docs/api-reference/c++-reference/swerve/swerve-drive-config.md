@@ -127,10 +127,8 @@ driveConfig.WithSubsystem(this)
 
 ## Static helpers
 
-| Method             | Signature                                                                                               | Description                                                                                                    |
-| ------------------ | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `CubeTranslation`  | `static wpi::math::Translation2d CubeTranslation(wpi::math::Translation2d translation)`                 | Cubes the translation's magnitude and keeps its direction. Near-zero input is returned unchanged.              |
-| `ScaleTranslation` | `static wpi::math::Translation2d ScaleTranslation(wpi::math::Translation2d translation, double scalar)` | Scales the translation's magnitude by `scalar` and keeps its direction. Near-zero input is returned unchanged. |
+* **`CubeTranslation`** (signature `static wpi::math::Translation2d CubeTranslation(wpi::math::Translation2d translation)`): Cubes the translation's magnitude and keeps its direction. Near-zero input is returned unchanged.
+* **`ScaleTranslation`** (signature `static wpi::math::Translation2d ScaleTranslation(wpi::math::Translation2d translation, double scalar)`): Scales the translation's magnitude by `scalar` and keeps its direction. Near-zero input is returned unchanged.
 
 ***
 

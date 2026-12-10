@@ -28,11 +28,9 @@ The command factories differ between the two frameworks.
 
 {% tabs %}
 {% tab title="Commands v2" %}
-| Method                                                          | Returns     | Description                                                                                                                    |
-| --------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| [`drive(Supplier<ChassisVelocities> robotRelativeChassisSpeeds)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveDrive.html#drive%28java.util.function.Supplier%29) | `Command`   | Continuously sets robot-relative chassis velocities from a supplier. Requires the drive's `Subsystem`. Runs until interrupted. |
-| [`driveToPose(Pose2d pose)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveDrive.html#driveToPose%28org.wpilib.math.geometry.Pose2d%29)                                      | `Command`   | Resets the translation/rotation PID controllers, then continuously drives toward the field-relative `pose` until interrupted.  |
-| [`getSubsystem()`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveDrive.html#getSubsystem%28%29)                                                | `Subsystem` | The `Subsystem` set on the [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html).                                                                                |
+* **[`drive(Supplier<ChassisVelocities> robotRelativeChassisSpeeds)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveDrive.html#drive%28java.util.function.Supplier%29)** (returns `Command`): Continuously sets robot-relative chassis velocities from a supplier. Requires the drive's `Subsystem`. Runs until interrupted.
+* **[`driveToPose(Pose2d pose)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveDrive.html#driveToPose%28org.wpilib.math.geometry.Pose2d%29)** (returns `Command`): Resets the translation/rotation PID controllers, then continuously drives toward the field-relative `pose` until interrupted.
+* **[`getSubsystem()`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveDrive.html#getSubsystem%28%29)** (returns `Subsystem`): The `Subsystem` set on the [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html).
 {% endtab %}
 
 {% tab title="Commands v3" %}

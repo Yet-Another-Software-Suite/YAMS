@@ -28,12 +28,10 @@ GearBox(String[] reductionStage)   // "IN:OUT" format per stage
 
 ## Methods
 
-| Method                               | Returns   | Description                                                                             |
-| ------------------------------------ | --------- | --------------------------------------------------------------------------------------- |
-| [`getInputToOutputConversionFactor()`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html#getInputToOutputConversionFactor%28%29) | `double`  | Returns `OUT/IN`: mechanism rotations per motor rotation. For a 5:1 box, returns `0.2`. |
-| [`getOutputToInputConversionFactor()`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html#getOutputToInputConversionFactor%28%29) | `double`  | Returns `IN/OUT`: motor rotations per mechanism rotation. For a 5:1 box, returns `5.0`. |
-| [`times(double x)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html#times%28double%29)                    | [`GearBox`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html) | Multiplies the reduction ratio by `x`. Returns the same [`GearBox`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html) for chaining.         |
-| [`div(double x)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html#div%28double%29)                      | [`GearBox`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html) | Divides the reduction ratio by `x`. Returns the same [`GearBox`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html) for chaining.            |
+* **[`getInputToOutputConversionFactor()`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html#getInputToOutputConversionFactor%28%29)** (returns `double`): Returns `OUT/IN`: mechanism rotations per motor rotation. For a 5:1 box, returns `0.2`.
+* **[`getOutputToInputConversionFactor()`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html#getOutputToInputConversionFactor%28%29)** (returns `double`): Returns `IN/OUT`: motor rotations per mechanism rotation. For a 5:1 box, returns `5.0`.
+* **[`times(double x)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html#times%28double%29)** (returns [`GearBox`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html)): Multiplies the reduction ratio by `x`. Returns the same [`GearBox`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html) for chaining.
+* **[`div(double x)`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html#div%28double%29)** (returns [`GearBox`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html)): Divides the reduction ratio by `x`. Returns the same [`GearBox`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html) for chaining.
 
 ***
 

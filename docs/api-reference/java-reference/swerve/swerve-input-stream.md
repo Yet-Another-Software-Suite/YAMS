@@ -61,12 +61,10 @@ A stream copies [`SwerveDriveConfig.withMaximumChassisSpeed(...)`](https://javad
 
 ### Input curves
 
-| Method                                                       | Parameters | Description                                                                                 |
-| ------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------- |
-| [`withCubeTranslationControllerAxis()`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeTranslationControllerAxis%28%29)                        | N/A        | Applies a cubic curve to translation magnitude for finer low-speed control. Always enabled. |
-| [`withCubeTranslationControllerAxis(BooleanSupplier enabled)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeTranslationControllerAxis%28java.util.function.BooleanSupplier%29) | `enabled`  | Applies a cubic curve to translation magnitude when supplier returns `true`.                |
-| [`withCubeRotationControllerAxis()`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeRotationControllerAxis%28%29)                           | N/A        | Applies a cubic curve to the rotation axis. Always enabled.                                 |
-| [`withCubeRotationControllerAxis(BooleanSupplier enabled)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeRotationControllerAxis%28java.util.function.BooleanSupplier%29)    | `enabled`  | Applies a cubic curve to the rotation axis when supplier returns `true`.                    |
+* **[`withCubeTranslationControllerAxis()`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeTranslationControllerAxis%28%29)** (parameters N/A): Applies a cubic curve to translation magnitude for finer low-speed control. Always enabled.
+* **[`withCubeTranslationControllerAxis(BooleanSupplier enabled)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeTranslationControllerAxis%28java.util.function.BooleanSupplier%29)** (parameters `enabled`): Applies a cubic curve to translation magnitude when supplier returns `true`.
+* **[`withCubeRotationControllerAxis()`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeRotationControllerAxis%28%29)** (parameters N/A): Applies a cubic curve to the rotation axis. Always enabled.
+* **[`withCubeRotationControllerAxis(BooleanSupplier enabled)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeRotationControllerAxis%28java.util.function.BooleanSupplier%29)** (parameters `enabled`): Applies a cubic curve to the rotation axis when supplier returns `true`.
 
 ### Drive modes
 

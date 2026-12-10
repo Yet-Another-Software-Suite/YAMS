@@ -30,10 +30,8 @@ LQRController(LQRType type, LinearSystemLoop<?, ?, ?> loop, Time period)
 
 ## Getters
 
-| Method        | Returns               | Description                                                                                     |
-| ------------- | --------------------- | ----------------------------------------------------------------------------------------------- |
-| [`getType()`](https://javadocs.yassrobotics.com/yams/yams/core/math/LQRController.html#getType%28%29)   | [`LQRType`](https://javadocs.yassrobotics.com/yams/yams/core/math/LQRConfig.LQRType.html)             | The mechanism type this controller was configured for.                                          |
-| [`getConfig()`](https://javadocs.yassrobotics.com/yams/yams/core/math/LQRController.html#getConfig%28%29) | `Optional<LQRConfig>` | The [`LQRConfig`](https://javadocs.yassrobotics.com/yams/yams/core/math/LQRConfig.html) used to construct this controller, or empty if constructed from raw components. |
+* **[`getType()`](https://javadocs.yassrobotics.com/yams/yams/core/math/LQRController.html#getType%28%29)** (returns [`LQRType`](https://javadocs.yassrobotics.com/yams/yams/core/math/LQRConfig.LQRType.html)): The mechanism type this controller was configured for.
+* **[`getConfig()`](https://javadocs.yassrobotics.com/yams/yams/core/math/LQRController.html#getConfig%28%29)** (returns `Optional<LQRConfig>`): The [`LQRConfig`](https://javadocs.yassrobotics.com/yams/yams/core/math/LQRConfig.html) used to construct this controller, or empty if constructed from raw components.
 
 ## Usage with SmartMotorControllerConfig
 

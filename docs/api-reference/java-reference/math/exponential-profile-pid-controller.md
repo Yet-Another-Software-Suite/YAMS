@@ -34,19 +34,17 @@ These static methods produce `ExponentialProfile.Constraints` suited to specific
 
 ## State query methods
 
-| Method                         | Returns                 | Description                                                                                                       |
-| ------------------------------ | ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| [`atSetpoint()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#atSetpoint%28%29)                 | `boolean`               | True when the measurement is within the configured tolerance of the setpoint.                                     |
-| [`getSetpoint()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getSetpoint%28%29)                | `double`                | The current profile position target.                                                                              |
-| [`getCurrentState()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getCurrentState%28%29)            | `State`                 | The current profile state (position + velocity).                                                                  |
-| [`getCurrentAngle()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getCurrentAngle%28%29)            | `Angle`                 | Current profile position as an `Angle`.                                                                           |
-| [`getNextAngle()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getNextAngle%28%29)               | `Angle`                 | Next profile position (one timestep ahead).                                                                       |
-| [`getCurrentVelocitySetpoint()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getCurrentVelocitySetpoint%28%29) | `AngularVelocity`       | Current velocity setpoint from the profile.                                                                       |
-| [`getNextVelocitySetpoint()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getNextVelocitySetpoint%28%29)    | `AngularVelocity`       | Next velocity setpoint.                                                                                           |
-| [`getNextState()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getNextState%28%29)               | `Optional<State>`       | The next profile state, or empty if not yet calculated.                                                           |
-| [`getConstraints()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getConstraints%28%29)             | `Optional<Constraints>` | The configured constraints, or empty.                                                                             |
-| [`getKv()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getKv%28%29)                      | `AngularVelocity`       | Velocity gain derived from the constraints (`-A/B`). Throws `IllegalStateException` if no constraints are set.    |
-| [`getKa()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getKa%28%29)                      | `AngularAcceleration`   | Acceleration gain derived from the constraints (`1/B`). Throws `IllegalStateException` if no constraints are set. |
+* **[`atSetpoint()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#atSetpoint%28%29)** (returns `boolean`): True when the measurement is within the configured tolerance of the setpoint.
+* **[`getSetpoint()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getSetpoint%28%29)** (returns `double`): The current profile position target.
+* **[`getCurrentState()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getCurrentState%28%29)** (returns `State`): The current profile state (position + velocity).
+* **[`getCurrentAngle()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getCurrentAngle%28%29)** (returns `Angle`): Current profile position as an `Angle`.
+* **[`getNextAngle()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getNextAngle%28%29)** (returns `Angle`): Next profile position (one timestep ahead).
+* **[`getCurrentVelocitySetpoint()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getCurrentVelocitySetpoint%28%29)** (returns `AngularVelocity`): Current velocity setpoint from the profile.
+* **[`getNextVelocitySetpoint()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getNextVelocitySetpoint%28%29)** (returns `AngularVelocity`): Next velocity setpoint.
+* **[`getNextState()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getNextState%28%29)** (returns `Optional<State>`): The next profile state, or empty if not yet calculated.
+* **[`getConstraints()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getConstraints%28%29)** (returns `Optional<Constraints>`): The configured constraints, or empty.
+* **[`getKv()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getKv%28%29)** (returns `AngularVelocity`): Velocity gain derived from the constraints (`-A/B`). Throws `IllegalStateException` if no constraints are set.
+* **[`getKa()`](https://javadocs.yassrobotics.com/yams/yams/core/math/ExponentialProfilePIDController.html#getKa%28%29)** (returns `AngularAcceleration`): Acceleration gain derived from the constraints (`1/B`). Throws `IllegalStateException` if no constraints are set.
 
 ## PID tuning methods
 

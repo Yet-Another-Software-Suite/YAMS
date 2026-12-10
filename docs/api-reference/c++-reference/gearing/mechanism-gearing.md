@@ -31,11 +31,9 @@ MechanismGearing(const GearBox& gearBox, const Sprocket& sprockets)
 
 ## Methods
 
-| Method                             | Returns             | Description                                                                                                   |
-| ---------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `GetRotorToMechanismRatio() const` | `double`            | Mechanism rotations per motor rotation (less than 1 for a reduction)                                          |
-| `GetMechanismToRotorRatio() const` | `double`            | Motor rotations per mechanism rotation (the overall reduction, greater than 1 for a reduction)                |
-| `Div(double i)`                    | `MechanismGearing&` | Calls `GearBox::Div(i)` on the gearbox stage (multiplies the reduction by `i`). Returns `*this` for chaining. |
+* **`GetRotorToMechanismRatio() const`** (returns `double`): Mechanism rotations per motor rotation (less than 1 for a reduction)
+* **`GetMechanismToRotorRatio() const`** (returns `double`): Motor rotations per mechanism rotation (the overall reduction, greater than 1 for a reduction)
+* **`Div(double i)`** (returns `MechanismGearing&`): Calls `GearBox::Div(i)` on the gearbox stage (multiplies the reduction by `i`). Returns `*this` for chaining.
 
 ***
 

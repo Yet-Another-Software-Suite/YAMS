@@ -19,10 +19,8 @@ DifferentialMechanismConfig()  // call withSmartMotorControllers(...) before use
 DifferentialMechanismConfig clone()  // Copy
 ```
 
-| Parameter | Type                   | Description                                                                        |
-| --------- | ---------------------- | ---------------------------------------------------------------------------------- |
-| `left`    | [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) | The "left" motor. Its output mixes with the right motor to produce tilt and twist. |
-| `right`   | [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) | The "right" motor.                                                                 |
+* **`left`** (type [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)): The "left" motor. Its output mixes with the right motor to produce tilt and twist.
+* **`right`** (type [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)): The "right" motor.
 
 Both motor controllers, a starting tilt and twist, and a length are **required** before the config is used by a [`DifferentialMechanism`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html); it throws [`DifferentialMechanismConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/DifferentialMechanismConfigurationException.html) otherwise. The default movement plane is XY.
 

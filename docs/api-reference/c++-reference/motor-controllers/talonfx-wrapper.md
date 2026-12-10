@@ -45,29 +45,25 @@ The `TalonFXWrapper` implements the full [`SmartMotorController`](smart-motor-co
 
 #### Closed loop setpoints
 
-| Method        | Signature                                                    | Description                                                                                                    |
-| ------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `SetPosition` | `void SetPosition(wpi::units::turn_t angle)`                 | Command an angular position setpoint (closed loop).                                                            |
-| `SetPosition` | `void SetPosition(wpi::units::meter_t distance)`             | Command a linear position setpoint. Converts to turns using the configured mechanism circumference.            |
-| `SetVelocity` | `void SetVelocity(wpi::units::turns_per_second_t velocity)`  | Command an angular velocity setpoint (closed loop).                                                            |
-| `SetVelocity` | `void SetVelocity(wpi::units::meters_per_second_t velocity)` | Command a linear velocity setpoint. Converts to turns per second using the configured mechanism circumference. |
+* **`SetPosition`** (signature `void SetPosition(wpi::units::turn_t angle)`): Command an angular position setpoint (closed loop).
+* **`SetPosition`** (signature `void SetPosition(wpi::units::meter_t distance)`): Command a linear position setpoint. Converts to turns using the configured mechanism circumference.
+* **`SetVelocity`** (signature `void SetVelocity(wpi::units::turns_per_second_t velocity)`): Command an angular velocity setpoint (closed loop).
+* **`SetVelocity`** (signature `void SetVelocity(wpi::units::meters_per_second_t velocity)`): Command a linear velocity setpoint. Converts to turns per second using the configured mechanism circumference.
 
 #### Encoder reads
 
-| Method                                | Signature                                                                             | Description                                                                                          |
-| ------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `GetMechanismPosition`                | `wpi::units::turn_t GetMechanismPosition()`                                           | Mechanism-side angular position (after gearing).                                                     |
-| `GetMechanismVelocity`                | `wpi::units::turns_per_second_t GetMechanismVelocity()`                               | Mechanism-side angular velocity.                                                                     |
-| `GetMechanismAcceleration`            | `wpi::units::turns_per_second_squared_t GetMechanismAcceleration()`                   | Mechanism-side angular acceleration.                                                                 |
-| `GetRotorPosition`                    | `wpi::units::turn_t GetRotorPosition()`                                               | Raw rotor position (before gearing).                                                                 |
-| `GetRotorVelocity`                    | `wpi::units::turns_per_second_t GetRotorVelocity()`                                   | Raw rotor velocity.                                                                                  |
-| `GetMeasurementPosition`              | `wpi::units::meter_t GetMeasurementPosition()`                                        | Linear measurement position.                                                                         |
-| `GetMeasurementVelocity`              | `wpi::units::meters_per_second_t GetMeasurementVelocity()`                            | Linear measurement velocity.                                                                         |
-| `GetMeasurementAcceleration`          | `wpi::units::meters_per_second_squared_t GetMeasurementAcceleration()`                | Linear measurement acceleration.                                                                     |
-| `GetRelativeMechanismPosition`        | `wpi::units::turn_t GetRelativeMechanismPosition()`                                   | Mechanism position from the motor's own rotor sensor, never the external encoder.                    |
-| `GetRelativeMechanismVelocity`        | `wpi::units::turns_per_second_t GetRelativeMechanismVelocity()`                       | Mechanism velocity from the motor's own rotor sensor.                                                |
-| `GetExternalEncoderMechanismPosition` | `std::optional<wpi::units::turn_t> GetExternalEncoderMechanismPosition()`             | External encoder position in mechanism turns, empty if no external encoder is configured.            |
-| `GetExternalEncoderMechanismVelocity` | `std::optional<wpi::units::turns_per_second_t> GetExternalEncoderMechanismVelocity()` | External encoder velocity in mechanism turns per second, empty if no external encoder is configured. |
+* **`GetMechanismPosition`** (signature `wpi::units::turn_t GetMechanismPosition()`): Mechanism-side angular position (after gearing).
+* **`GetMechanismVelocity`** (signature `wpi::units::turns_per_second_t GetMechanismVelocity()`): Mechanism-side angular velocity.
+* **`GetMechanismAcceleration`** (signature `wpi::units::turns_per_second_squared_t GetMechanismAcceleration()`): Mechanism-side angular acceleration.
+* **`GetRotorPosition`** (signature `wpi::units::turn_t GetRotorPosition()`): Raw rotor position (before gearing).
+* **`GetRotorVelocity`** (signature `wpi::units::turns_per_second_t GetRotorVelocity()`): Raw rotor velocity.
+* **`GetMeasurementPosition`** (signature `wpi::units::meter_t GetMeasurementPosition()`): Linear measurement position.
+* **`GetMeasurementVelocity`** (signature `wpi::units::meters_per_second_t GetMeasurementVelocity()`): Linear measurement velocity.
+* **`GetMeasurementAcceleration`** (signature `wpi::units::meters_per_second_squared_t GetMeasurementAcceleration()`): Linear measurement acceleration.
+* **`GetRelativeMechanismPosition`** (signature `wpi::units::turn_t GetRelativeMechanismPosition()`): Mechanism position from the motor's own rotor sensor, never the external encoder.
+* **`GetRelativeMechanismVelocity`** (signature `wpi::units::turns_per_second_t GetRelativeMechanismVelocity()`): Mechanism velocity from the motor's own rotor sensor.
+* **`GetExternalEncoderMechanismPosition`** (signature `std::optional<wpi::units::turn_t> GetExternalEncoderMechanismPosition()`): External encoder position in mechanism turns, empty if no external encoder is configured.
+* **`GetExternalEncoderMechanismVelocity`** (signature `std::optional<wpi::units::turns_per_second_t> GetExternalEncoderMechanismVelocity()`): External encoder velocity in mechanism turns per second, empty if no external encoder is configured.
 
 {% hint style="info" %}
 To read an external encoder, use `GetExternalEncoderMechanismPosition()` and `GetExternalEncoderMechanismVelocity()`.
@@ -85,20 +81,18 @@ To read an external encoder, use `GetExternalEncoderMechanismPosition()` and `Ge
 
 These methods apply changes immediately without requiring a full `ApplyConfig` call.
 
-| Method                            | Signature                                                                     | Description                                                                                                       |
-| --------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `SetZeroPower`                    | `void SetZeroPower(MotorMode mode)`                                           | Coast or Brake.                                                                                                   |
-| `SetMotorInverted`                | `void SetMotorInverted(bool inverted)`                                        | Invert motor output direction.                                                                                    |
-| `SetEncoderInverted`              | `void SetEncoderInverted(bool inverted)`                                      | No effect on `TalonFXWrapper`. On `TalonFXSWrapper` it sets the external feedback sensor phase.                   |
-| `SetFeedback`                     | `void SetFeedback(double kP, double kI, double kD)`                           | Update PID gains in the active slot.                                                                              |
-| `SetFeedforward`                  | `void SetFeedforward(double kS, double kV, double kA, double kG)`             | Update feedforward gains in the active slot.                                                                      |
-| `SetStatorCurrentLimit`           | `void SetStatorCurrentLimit(wpi::units::ampere_t limit)`                      | Cap motor stator current.                                                                                         |
-| `SetSupplyCurrentLimit`           | `void SetSupplyCurrentLimit(wpi::units::ampere_t limit)`                      | Cap battery supply current.                                                                                       |
-| `SetMechanismLimits`              | `void SetMechanismLimits(wpi::units::turn_t lower, wpi::units::turn_t upper)` | Update angular soft limits.                                                                                       |
-| `SetMechanismLimitsEnabled`       | `void SetMechanismLimitsEnabled(bool enabled)`                                | Enable or disable angular soft limits.                                                                            |
-| `SetMotionProfileMaxVelocity`     | Two overloads: `turns_per_second_t` and `meters_per_second_t`                 | Cap motion profile velocity.                                                                                      |
-| `SetMotionProfileMaxAcceleration` | Two overloads: `turns_per_second_squared_t` and `meters_per_second_squared_t` | Cap motion profile acceleration.                                                                                  |
-| `SetClosedLoopSlot`               | `void SetClosedLoopSlot(ClosedLoopControllerSlot slot)`                       | Select active PID/FF gain slot. TalonFX supports SLOT\_0 through SLOT\_2; SLOT\_3 throws `std::invalid_argument`. |
+* **`SetZeroPower`** (signature `void SetZeroPower(MotorMode mode)`): Coast or Brake.
+* **`SetMotorInverted`** (signature `void SetMotorInverted(bool inverted)`): Invert motor output direction.
+* **`SetEncoderInverted`** (signature `void SetEncoderInverted(bool inverted)`): No effect on `TalonFXWrapper`. On `TalonFXSWrapper` it sets the external feedback sensor phase.
+* **`SetFeedback`** (signature `void SetFeedback(double kP, double kI, double kD)`): Update PID gains in the active slot.
+* **`SetFeedforward`** (signature `void SetFeedforward(double kS, double kV, double kA, double kG)`): Update feedforward gains in the active slot.
+* **`SetStatorCurrentLimit`** (signature `void SetStatorCurrentLimit(wpi::units::ampere_t limit)`): Cap motor stator current.
+* **`SetSupplyCurrentLimit`** (signature `void SetSupplyCurrentLimit(wpi::units::ampere_t limit)`): Cap battery supply current.
+* **`SetMechanismLimits`** (signature `void SetMechanismLimits(wpi::units::turn_t lower, wpi::units::turn_t upper)`): Update angular soft limits.
+* **`SetMechanismLimitsEnabled`** (signature `void SetMechanismLimitsEnabled(bool enabled)`): Enable or disable angular soft limits.
+* **`SetMotionProfileMaxVelocity`** (signature Two overloads: `turns_per_second_t` and `meters_per_second_t`): Cap motion profile velocity.
+* **`SetMotionProfileMaxAcceleration`** (signature Two overloads: `turns_per_second_squared_t` and `meters_per_second_squared_t`): Cap motion profile acceleration.
+* **`SetClosedLoopSlot`** (signature `void SetClosedLoopSlot(ClosedLoopControllerSlot slot)`): Select active PID/FF gain slot. TalonFX supports SLOT\_0 through SLOT\_2; SLOT\_3 throws `std::invalid_argument`.
 
 #### CTRE-specific methods
 

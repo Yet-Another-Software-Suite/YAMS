@@ -41,12 +41,10 @@ Turn on discharge modeling to add state-of-charge tracking on top of the constan
 * The resting voltage droops along a lookup table: flat through most of the charge, sagging quickly near empty. See [Custom Discharge Curves](battery-sim.md#custom-discharge-curves).
 * The internal resistance rises as the battery empties.
 
-| Method                                                                                          | Returns  | Description                                                                                        |
-| ----------------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------- |
-| [`enableDischarge(double batteryCapacityAmpHours, Voltage nomVoltage, Resistance nomResistance)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#enableDischarge%28double,org.wpilib.units.measure.Voltage,org.wpilib.units.measure.Resistance%29) | `void`   | Enables discharge modeling with the given capacity and nominal (fully-charged) voltage/resistance. |
-| [`disableDischarge()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#disableDischarge%28%29)                                                                            | `void`   | Disables discharge modeling; reverts to a constant nominal voltage/resistance.                     |
-| [`resetDischarge()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#resetDischarge%28%29)                                                                              | `void`   | Resets the simulated battery back to a full charge and clears the discharge-integration timestamp. |
-| [`getStateOfCharge()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#getStateOfCharge%28%29)                                                                            | `double` | Current state of charge, from `0` (empty) to `1` (full).                                           |
+* **[`enableDischarge(double batteryCapacityAmpHours, Voltage nomVoltage, Resistance nomResistance)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#enableDischarge%28double,org.wpilib.units.measure.Voltage,org.wpilib.units.measure.Resistance%29)** (returns `void`): Enables discharge modeling with the given capacity and nominal (fully-charged) voltage/resistance.
+* **[`disableDischarge()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#disableDischarge%28%29)** (returns `void`): Disables discharge modeling; reverts to a constant nominal voltage/resistance.
+* **[`resetDischarge()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#resetDischarge%28%29)** (returns `void`): Resets the simulated battery back to a full charge and clears the discharge-integration timestamp.
+* **[`getStateOfCharge()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#getStateOfCharge%28%29)** (returns `double`): Current state of charge, from `0` (empty) to `1` (full).
 
 {% hint style="warning" %}
 Discharge simulation only affects [`calculateVoltage(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#calculateVoltage%28java.util.UUID,org.wpilib.units.measure.Current%29). It has no effect on a real robot, where `RobotController.getBatteryVoltage()` reflects actual hardware.
@@ -102,9 +100,9 @@ Sealed lead-acid batteries deliver fewer amp-hours the faster they're drained (t
 * A battery rated for 18 Ah at a light 0.9 A might only deliver \~11 Ah at a sustained 54 A, well within normal FRC match currents.
 * [`enableDischarge(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#enableDischarge%28double,org.wpilib.units.measure.Voltage,org.wpilib.units.measure.Resistance%29) derates the amp-hours used with a table from discharge current to capacity fraction. So the modeled charge drops faster under heavy, sustained load, instead of assuming the full rated capacity at any current.
 
-| Method                                                                          | Returns | Description                                                                                                 |
-| ------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------- |
-| [`replaceCapacityDerating(InterpolatingDoubleTreeMap currentToCapacityFraction)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#replaceCapacityDerating%28org.wpilib.math.interpolation.InterpolatingDoubleTreeMap%29) | `void`  | Replaces the discharge-current (Amps) → capacity-fraction `[0, 1]` table used to derate amp-hours consumed. |
+* **Method:** [`replaceCapacityDerating(InterpolatingDoubleTreeMap currentToCapacityFraction)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#replaceCapacityDerating%28org.wpilib.math.interpolation.InterpolatingDoubleTreeMap%29)
+* **Returns:** `void`
+* **Description:** Replaces the discharge-current (Amps) → capacity-fraction `[0, 1]` table used to derate amp-hours consumed.
 
 The default table is averaged from discharge testing across five FRC battery manufacturers, see [Detailed FRC Battery Comparison for 2026](https://www.chiefdelphi.com/t/detailed-frc-battery-comparison-for-2026/508077):
 

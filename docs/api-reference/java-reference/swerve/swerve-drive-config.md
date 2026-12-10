@@ -19,10 +19,8 @@ import yams.commands2.config.SwerveDriveConfig;
 SwerveDriveConfig(Subsystem swerveSubsystem, SwerveModule... modules)
 ```
 
-| Parameter         | Type              | Description                                                                                          |
-| ----------------- | ----------------- | ---------------------------------------------------------------------------------------------------- |
-| `swerveSubsystem` | `Subsystem`       | The subsystem that owns this drivetrain. Used for command requirements.                              |
-| `modules`         | `SwerveModule...` | One module per corner, in the order: front-left, front-right, back-left, back-right (by convention). |
+* **`swerveSubsystem`** (type `Subsystem`): The subsystem that owns this drivetrain. Used for command requirements.
+* **`modules`** (type `SwerveModule...`): One module per corner, in the order: front-left, front-right, back-left, back-right (by convention).
 
 Use the no-arg constructor plus [`withSubsystem(Subsystem)`](https://javadocs.yassrobotics.com/yams/yams/commands2/config/SwerveDriveConfig.html#withSubsystem%28org.wpilib.command2.Subsystem%29) and [`withModules(SwerveModule...)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html#withModules%28yams.core.mechanisms.swerve.SwerveModule...%29) when the modules aren't available yet at construction time. [`getSubsystem()`](https://javadocs.yassrobotics.com/yams/yams/commands2/config/SwerveDriveConfig.html#getSubsystem%28%29) returns the subsystem.
 {% endtab %}
@@ -36,10 +34,8 @@ import yams.commands3.config.SwerveDriveConfig;
 SwerveDriveConfig(Mechanism swerveMechanism, SwerveModule... modules)
 ```
 
-| Parameter         | Type              | Description                                                                                          |
-| ----------------- | ----------------- | ---------------------------------------------------------------------------------------------------- |
-| `swerveMechanism` | `Mechanism`       | The mechanism that owns this drivetrain. Used for command requirements.                              |
-| `modules`         | `SwerveModule...` | One module per corner, in the order: front-left, front-right, back-left, back-right (by convention). |
+* **`swerveMechanism`** (type `Mechanism`): The mechanism that owns this drivetrain. Used for command requirements.
+* **`modules`** (type `SwerveModule...`): One module per corner, in the order: front-left, front-right, back-left, back-right (by convention).
 
 Use the no-arg constructor plus [`withMechanism(Mechanism)`](https://javadocs.yassrobotics.com/yams/yams/commands3/config/SwerveDriveConfig.html#withMechanism%28org.wpilib.command3.Mechanism%29) and [`withModules(SwerveModule...)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html#withModules%28yams.core.mechanisms.swerve.SwerveModule...%29) when the modules aren't available yet at construction time. [`getMechanism()`](https://javadocs.yassrobotics.com/yams/yams/commands3/config/SwerveDriveConfig.html#getMechanism%28%29) returns the mechanism.
 {% endtab %}
