@@ -65,6 +65,8 @@ Everything the motor controller should do goes into one [`SmartMotorControllerCo
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ElevatorSubsystem.java`:
+
 {% code title="subsystems/ElevatorSubsystem.java" %}
 ```java
 // What the motor controller should do: its control mode, gains, gearing and limits.
@@ -75,6 +77,8 @@ private final SmartMotorControllerConfig smcConfig = new SmartMotorControllerCon
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ElevatorMechanism.java`:
+
 {% code title="mechanisms/ElevatorMechanism.java" %}
 ```java
 // What the motor controller should do: its control mode, gains, gearing and limits.
@@ -85,12 +89,16 @@ private final SmartMotorControllerConfig smcConfig = new SmartMotorControllerCon
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ElevatorSubsystem.hpp`:
+
 {% code title="include/subsystems/ElevatorSubsystem.hpp" %}
 ```cpp
 // What the motor controller should do. It is filled in by the constructor.
 yams::motorcontrollers::SmartMotorControllerConfig m_smcConfig;
 ```
 {% endcode %}
+
+In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
 ```cpp
@@ -115,6 +123,8 @@ An elevator has to know how far the carriage moves for each turn of the output s
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ElevatorSubsystem.java`:
+
 {% code title="subsystems/ElevatorSubsystem.java" %}
 ```java
 // How far the carriage moves for each turn of the output shaft:
@@ -126,6 +136,8 @@ An elevator has to know how far the carriage moves for each turn of the output s
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ElevatorMechanism.java`:
+
 {% code title="mechanisms/ElevatorMechanism.java" %}
 ```java
 // How far the carriage moves for each turn of the output shaft:
@@ -137,6 +149,8 @@ An elevator has to know how far the carriage moves for each turn of the output s
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ElevatorSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
 ```cpp
 // How far the carriage moves for each turn of the output shaft:
@@ -190,6 +204,8 @@ The PID gains correct the difference between where the elevator is and where you
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ElevatorSubsystem.java`:
+
 {% code title="subsystems/ElevatorSubsystem.java" %}
 ```java
 // Feedback constants (PID), on the real robot and in simulation.
@@ -204,6 +220,8 @@ The PID gains correct the difference between where the elevator is and where you
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ElevatorMechanism.java`:
+
 {% code title="mechanisms/ElevatorMechanism.java" %}
 ```java
 // Feedback constants (PID), on the real robot and in simulation.
@@ -218,6 +236,8 @@ The PID gains correct the difference between where the elevator is and where you
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ElevatorSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
 ```cpp
 // Feedback constants (PID), on the real robot and in simulation.
@@ -250,6 +270,8 @@ The profile caps how fast the elevator may move and accelerate on its way to a s
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ElevatorSubsystem.java`:
+
 {% code title="subsystems/ElevatorSubsystem.java" %}
 ```java
 // The fastest the closed loop is allowed to move and accelerate the carriage.
@@ -259,6 +281,8 @@ The profile caps how fast the elevator may move and accelerate on its way to a s
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ElevatorMechanism.java`:
+
 {% code title="mechanisms/ElevatorMechanism.java" %}
 ```java
 // The fastest the closed loop is allowed to move and accelerate the carriage.
@@ -268,6 +292,8 @@ The profile caps how fast the elevator may move and accelerate on its way to a s
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ElevatorSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
 ```cpp
 // The fastest the closed loop is allowed to move and accelerate the carriage.
@@ -291,6 +317,8 @@ The gearing tells YAMS how many turns of the motor make one turn of the sprocket
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ElevatorSubsystem.java`:
+
 {% code title="subsystems/ElevatorSubsystem.java" %}
 ```java
 // Gearing from the motor rotor to the sprocket: a 3:1 stage and a 4:1 stage, 12:1 in total.
@@ -300,6 +328,8 @@ The gearing tells YAMS how many turns of the motor make one turn of the sprocket
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ElevatorMechanism.java`:
+
 {% code title="mechanisms/ElevatorMechanism.java" %}
 ```java
 // Gearing from the motor rotor to the sprocket: a 3:1 stage and a 4:1 stage, 12:1 in total.
@@ -309,6 +339,8 @@ The gearing tells YAMS how many turns of the motor make one turn of the sprocket
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ElevatorSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
 ```cpp
 // Gearing from the motor rotor to the sprocket: a 3:1 stage and a 4:1 stage, 12:1 in total.
@@ -352,6 +384,8 @@ Which way is positive, what the motor does when it is given no power, and the mo
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ElevatorSubsystem.java`:
+
 {% code title="subsystems/ElevatorSubsystem.java" %}
 ```java
 .withMotorInverted(false)
@@ -362,6 +396,8 @@ Which way is positive, what the motor does when it is given no power, and the mo
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ElevatorMechanism.java`:
+
 {% code title="mechanisms/ElevatorMechanism.java" %}
 ```java
 .withMotorInverted(false)
@@ -372,6 +408,8 @@ Which way is positive, what the motor does when it is given no power, and the mo
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ElevatorSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
 ```cpp
 .WithMotorInverted(false)
@@ -396,6 +434,8 @@ The starting position is where the elevator is when the robot turns on. The soft
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ElevatorSubsystem.java`:
+
 {% code title="subsystems/ElevatorSubsystem.java" %}
 ```java
 // Where the carriage is when the robot turns on.
@@ -407,6 +447,8 @@ The starting position is where the elevator is when the robot turns on. The soft
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ElevatorMechanism.java`:
+
 {% code title="mechanisms/ElevatorMechanism.java" %}
 ```java
 // Where the carriage is when the robot turns on.
@@ -418,6 +460,8 @@ The starting position is where the elevator is when the robot turns on. The soft
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ElevatorSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
 ```cpp
 // Where the carriage is when the robot turns on.
@@ -445,6 +489,8 @@ The name the motor gets on your dashboard, and how much it publishes. `HIGH` pub
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ElevatorSubsystem.java`:
+
 {% code title="subsystems/ElevatorSubsystem.java" %}
 ```java
 // Telemetry name and how much to publish.
@@ -454,6 +500,8 @@ The name the motor gets on your dashboard, and how much it publishes. `HIGH` pub
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ElevatorMechanism.java`:
+
 {% code title="mechanisms/ElevatorMechanism.java" %}
 ```java
 // Telemetry name and how much to publish.
@@ -463,6 +511,8 @@ The name the motor gets on your dashboard, and how much it publishes. `HIGH` pub
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ElevatorSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
 ```cpp
 // Telemetry name and how much to publish.
@@ -482,6 +532,8 @@ This is the vendor's own object, exactly as you would create it without YAMS.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ElevatorSubsystem.java`:
+
 {% code title="subsystems/ElevatorSubsystem.java" %}
 ```java
 // The vendor motor controller object: a SPARK MAX with CAN ID 4.
@@ -491,6 +543,8 @@ private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushl
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ElevatorMechanism.java`:
+
 {% code title="mechanisms/ElevatorMechanism.java" %}
 ```java
 // The vendor motor controller object: a SPARK MAX with CAN ID 4.
@@ -500,6 +554,8 @@ private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushl
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ElevatorSubsystem.hpp`:
+
 {% code title="include/subsystems/ElevatorSubsystem.hpp" %}
 ```cpp
 // The vendor motor controller object: a SPARK MAX with CAN ID 4.
@@ -519,6 +575,8 @@ The wrapper brings the three together: the motor controller object, the motor pl
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ElevatorSubsystem.java`:
+
 {% code title="subsystems/ElevatorSubsystem.java" %}
 ```java
 // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
@@ -528,6 +586,8 @@ private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNE
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ElevatorMechanism.java`:
+
 {% code title="mechanisms/ElevatorMechanism.java" %}
 ```java
 // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
@@ -537,12 +597,16 @@ private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNE
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ElevatorSubsystem.hpp`:
+
 {% code title="include/subsystems/ElevatorSubsystem.hpp" %}
 ```cpp
 // The SmartMotorController, created in the constructor once the config is ready.
 std::optional<yams::motorcontrollers::local::SparkWrapper> m_motor;
 ```
 {% endcode %}
+
+In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
 ```cpp
@@ -565,6 +629,8 @@ Every part above, in one file, with its imports.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ElevatorSubsystem.java`:
+
 {% code title="subsystems/ElevatorSubsystem.java" lineNumbers="true" %}
 ```java
 package first.robot.subsystems;
@@ -630,6 +696,8 @@ public class ElevatorSubsystem extends SubsystemBase {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ElevatorMechanism.java`:
+
 {% code title="mechanisms/ElevatorMechanism.java" lineNumbers="true" %}
 ```java
 package first.robot.mechanisms;
@@ -695,6 +763,8 @@ public class ElevatorMechanism implements Mechanism {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ElevatorSubsystem.hpp`:
+
 {% code title="include/subsystems/ElevatorSubsystem.hpp" lineNumbers="true" %}
 ```cpp
 #pragma once
@@ -724,6 +794,8 @@ class ElevatorSubsystem : public wpi::cmd::SubsystemBase {
 };
 ```
 {% endcode %}
+
+In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp" lineNumbers="true" %}
 ```cpp

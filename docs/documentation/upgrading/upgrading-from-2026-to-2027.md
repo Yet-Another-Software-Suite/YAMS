@@ -128,6 +128,8 @@ Run **WPILib: Simulate Robot Code**, enable the robot and run each mechanism onc
 
 `.withSmartMotorController(...)` on the mechanism config is gone. Pass the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) to the mechanism's constructor instead. This is the same for [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) and [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel).
 
+For example:
+
 ```java
 // Before (2026)
 FlyWheel flywheel = new FlyWheel(config.withSmartMotorController(smc));

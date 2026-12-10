@@ -21,6 +21,8 @@ A single command sets both velocity setpoints every loop, so the two wheels alwa
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/DoubleFlywheelSubsystem.java`:
+
 {% code title="subsystems/DoubleFlywheelSubsystem.java" %}
 ```java
 /** Spin both flywheels. One command sets both speeds, so the two always change together. */
@@ -35,6 +37,8 @@ public Command setFlywheelSpeeds(AngularVelocity upperSpeed, AngularVelocity low
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/DoubleFlywheelMechanism.java`:
+
 {% code title="mechanisms/DoubleFlywheelMechanism.java" %}
 ```java
 /** Spin both flywheels. One command sets both speeds, so the two always change together. */
@@ -52,6 +56,8 @@ public Command setFlywheelSpeeds(AngularVelocity upperSpeed, AngularVelocity low
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/DoubleFlywheelSubsystem.hpp`:
+
 {% code title="include/subsystems/DoubleFlywheelSubsystem.hpp" %}
 ```cpp
 /** Spin both flywheels. One command sets both speeds, so the two always change together. */
@@ -59,6 +65,8 @@ wpi::cmd::CommandPtr SetFlywheelSpeeds(wpi::units::revolutions_per_minute_t uppe
                                        wpi::units::revolutions_per_minute_t lowerSpeed);
 ```
 {% endcode %}
+
+In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 {% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
 ```cpp
@@ -92,6 +100,8 @@ Each preset is that one command with two speeds filled in. Stop is different: it
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/DoubleFlywheelSubsystem.java`:
+
 {% code title="subsystems/DoubleFlywheelSubsystem.java" %}
 ```java
 /** Both flywheels at the same speed: no spin. */
@@ -122,6 +132,8 @@ public Command stopFlywheels() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/DoubleFlywheelMechanism.java`:
+
 {% code title="mechanisms/DoubleFlywheelMechanism.java" %}
 ```java
 /** Both flywheels at the same speed: no spin. */
@@ -152,6 +164,8 @@ public Command stopFlywheels() {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/DoubleFlywheelSubsystem.hpp`:
+
 {% code title="include/subsystems/DoubleFlywheelSubsystem.hpp" %}
 ```cpp
 /** Both flywheels at the same speed: no spin. */
@@ -167,6 +181,8 @@ wpi::cmd::CommandPtr TopspinShot();
 wpi::cmd::CommandPtr StopFlywheels();
 ```
 {% endcode %}
+
+In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 {% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
 ```cpp
@@ -200,10 +216,12 @@ wpi::cmd::CommandPtr DoubleFlywheelSubsystem::StopFlywheels() {
 {% step %}
 ### Know when it is ready
 
-This `Trigger` is true while both wheels are at their speeds, so that you can hold the feeder back until the shooter is ready. It works like `atSpeed` in [the shooter tutorial](../shooter-flywheels/commands.md#knowing-when-it-is-up-to-speed): bind a feeder command to it, or use it in a command sequence. Nothing in this tutorial uses it yet.
+This `Trigger` is true while both wheels are at their speeds, so that you can hold the feeder back until the shooter is ready. It works like `atSpeed` in [the shooter tutorial](../shooter-flywheels/commands.md#know-when-its-up-to-speed): bind a feeder command to it, or use it in a command sequence. Nothing in this tutorial uses it yet.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/DoubleFlywheelSubsystem.java`:
+
 {% code title="subsystems/DoubleFlywheelSubsystem.java" %}
 ```java
 /** A Trigger that is true while both flywheels are within the tolerance of their target speeds. */
@@ -216,6 +234,8 @@ public Trigger atTargetVelocity(AngularVelocity upperTarget, AngularVelocity low
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/DoubleFlywheelMechanism.java`:
+
 {% code title="mechanisms/DoubleFlywheelMechanism.java" %}
 ```java
 /** A Trigger that is true while both flywheels are within the tolerance of their target speeds. */
@@ -228,6 +248,8 @@ public Trigger atTargetVelocity(AngularVelocity upperTarget, AngularVelocity low
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/DoubleFlywheelSubsystem.hpp`:
+
 {% code title="include/subsystems/DoubleFlywheelSubsystem.hpp" %}
 ```cpp
 /** A Trigger that is true while both flywheels are within the tolerance of their target speeds. */
@@ -236,6 +258,8 @@ wpi::cmd::Trigger AtTargetVelocity(wpi::units::revolutions_per_minute_t upperTar
                                    wpi::units::revolutions_per_minute_t tolerance);
 ```
 {% endcode %}
+
+In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 {% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
 ```cpp
@@ -262,6 +286,8 @@ Want the details? [How do I shoot with a shooter?](../../how-to-mechanisms/how-t
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `RobotContainer.java`:
+
 {% code title="RobotContainer.java" %}
 ```java
 import first.robot.subsystems.DoubleFlywheelSubsystem;
@@ -278,6 +304,8 @@ driverController.faceUp().onTrue(doubleFlywheel.stopFlywheels());
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `ExampleTeleop.java`:
+
 {% code title="ExampleTeleop.java" %}
 ```java
 // Bottom (A): no spin. Right (B): backspin. Left (X): topspin. Top (Y): stop.
@@ -290,6 +318,8 @@ robot.exampleController.faceUp().onTrue(robot.doubleFlywheel.stopFlywheels());
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/RobotContainer.hpp`:
+
 {% code title="include/RobotContainer.hpp" %}
 ```cpp
 #include "subsystems/DoubleFlywheelSubsystem.hpp"
@@ -297,6 +327,8 @@ robot.exampleController.faceUp().onTrue(robot.doubleFlywheel.stopFlywheels());
 DoubleFlywheelSubsystem doubleFlywheel;
 ```
 {% endcode %}
+
+In `cpp/RobotContainer.cpp`:
 
 {% code title="cpp/RobotContainer.cpp" %}
 ```cpp

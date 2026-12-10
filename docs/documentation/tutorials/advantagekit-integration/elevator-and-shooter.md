@@ -28,6 +28,8 @@ The code below is for Commands v2. For Commands v3, make the same changes as in 
 
 ### IO interface
 
+The complete file:
+
 ```java
 package first.robot.subsystems.akit;
 
@@ -62,6 +64,8 @@ public interface ElevatorIO {
 ```
 
 ### IO class (real and sim)
+
+The complete file:
 
 ```java
 package first.robot.subsystems.akit;
@@ -161,6 +165,8 @@ public class ElevatorIOTalonFX implements ElevatorIO {
 
 ### Replay IO class
 
+The complete file:
+
 ```java
 package first.robot.subsystems.akit;
 
@@ -172,6 +178,8 @@ public class ElevatorIOReplay implements ElevatorIO {}
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+The complete file:
+
 ```java
 package first.robot.subsystems.akit;
 
@@ -278,6 +286,8 @@ Create it with `new ElevatorSubsystem(ElevatorIOTalonFX::new)` (or `new Elevator
 
 ### IO interface
 
+The complete file:
+
 ```java
 package first.robot.subsystems.akit;
 
@@ -311,6 +321,8 @@ public interface ShooterIO {
 ```
 
 ### IO class (real and sim)
+
+The complete file:
 
 ```java
 package first.robot.subsystems.akit;
@@ -403,6 +415,8 @@ public class ShooterIOTalonFX implements ShooterIO {
 
 ### Replay IO class
 
+The complete file:
+
 ```java
 package first.robot.subsystems.akit;
 
@@ -414,6 +428,8 @@ public class ShooterIOReplay implements ShooterIO {}
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+The complete file:
+
 ```java
 package first.robot.subsystems.akit;
 

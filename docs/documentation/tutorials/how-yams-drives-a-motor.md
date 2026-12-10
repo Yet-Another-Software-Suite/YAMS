@@ -39,7 +39,7 @@ YAMS measures a motor's movement in three places. These words mean the same thin
 [`withGearing`](../reference/editor/config/gearing-and-units.md#withgearing) tells YAMS how many rotor rotations make one mechanism rotation, so you only ever think in mechanism units.
 
 {% hint style="info" %}
-#### Engineering Note
+#### Engineering note
 
 A rotor is the rotating part of an electric motor. It sits inside the stator, and turns when it inteacts with the magnetic field produced by the stator.\
 \

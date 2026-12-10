@@ -23,6 +23,8 @@ Writing a motor subsystem from scratch is repetitive and error-prone. A producti
 
 A typical Arm subsystem created from scratch is 150-300 lines of code: config, sim state, periodic updates, command factories, limit enforcement, and telemetry. The YAMS equivalent is about 20 lines: one [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config), one [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller), one [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config), and one [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), whose commands you use directly.
 
+Inside an arm subsystem's constructor (Java, Commands v2):
+
 {% code title="Inside an arm subsystem's constructor (Java, Commands v2)" %}
 ```java
 // `this` is the arm subsystem.

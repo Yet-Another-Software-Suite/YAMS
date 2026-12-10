@@ -30,6 +30,8 @@ The command is called `driveFieldRelative`, not [`drive`](https://yams.yassrobot
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/SwerveSubsystem.java`:
+
 {% code title="subsystems/SwerveSubsystem.java" %}
 ```java
 /** Drive with field relative chassis speeds. */
@@ -59,6 +61,8 @@ public SwerveInputStream getChassisSpeedsSupplier(DoubleSupplier translationX, D
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/SwerveMechanism.java`:
+
 {% code title="mechanisms/SwerveMechanism.java" %}
 ```java
 /** Drive with field relative chassis speeds. */
@@ -92,6 +96,8 @@ public SwerveInputStream getChassisSpeedsSupplier(DoubleSupplier translationX, D
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/SwerveSubsystem.hpp`:
+
 {% code title="include/subsystems/SwerveSubsystem.hpp" %}
 ```cpp
 /** Drive field relative from three controller axes. */
@@ -103,6 +109,8 @@ wpi::cmd::CommandPtr DriveWithSticks(std::function<double()> translationX,
 std::optional<yams::mechanisms::swerve::utility::SwerveInputStream<4>> m_inputStream;
 ```
 {% endcode %}
+
+In `cpp/subsystems/SwerveSubsystem.cpp`:
 
 {% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
 ```cpp
@@ -158,6 +166,8 @@ This tutorial leaves out [`withAllianceRelativeControl()`](https://yams.yassrobo
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/SwerveSubsystem.java`:
+
 {% code title="subsystems/SwerveSubsystem.java" %}
 ```java
 /** Drive to a pose on the field. */
@@ -179,6 +189,8 @@ public Command zeroOdometryHeading() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/SwerveMechanism.java`:
+
 {% code title="mechanisms/SwerveMechanism.java" %}
 ```java
 /** Drive to a pose on the field. */
@@ -207,6 +219,8 @@ public Command zeroOdometryHeading() {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/SwerveSubsystem.hpp`:
+
 {% code title="include/subsystems/SwerveSubsystem.hpp" %}
 ```cpp
 /** Drive to a pose on the field. */
@@ -219,6 +233,8 @@ wpi::cmd::CommandPtr Lock();
 wpi::cmd::CommandPtr ZeroOdometryHeading();
 ```
 {% endcode %}
+
+In `cpp/subsystems/SwerveSubsystem.cpp`:
 
 {% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
 ```cpp
@@ -250,11 +266,15 @@ Pushing a stick forward or to the left reads **negative** on a controller, so ea
 {% tab title="Java, Commands v2" %}
 These are three fragments of `RobotContainer.java`. [The complete file](driving.md#the-complete-file) shows where each goes, with its imports.
 
+In `RobotContainer.java`, a field, next to the other subsystems:
+
 {% code title="RobotContainer.java: a field, next to the other subsystems" %}
 ```java
 private final SwerveSubsystem drive = new SwerveSubsystem();
 ```
 {% endcode %}
+
+In `RobotContainer.java`, in the constructor `RobotContainer()`:
 
 {% code title="RobotContainer.java: in the constructor, RobotContainer()" %}
 ```java
@@ -269,6 +289,8 @@ drive.setDefaultCommand(drive.driveFieldRelative(
 ```
 {% endcode %}
 
+In `RobotContainer.java`, in `configureBindings()`:
+
 {% code title="RobotContainer.java: in configureBindings()" %}
 ```java
 // Drive to a pose on the field while the left bumper is held.
@@ -282,6 +304,8 @@ driverController.faceUp().onTrue(drive.zeroOdometryHeading());
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `ExampleTeleop.java`, in the constructor `ExampleTeleop(Robot robot)`:
+
 {% code title="ExampleTeleop.java: in the constructor, ExampleTeleop(Robot robot)" %}
 ```java
 // The left stick translates and the right stick's X axis rotates.
@@ -304,11 +328,15 @@ robot.exampleController.faceUp().onTrue(robot.drive.zeroOdometryHeading());
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/RobotContainer.hpp`, a member, next to the other subsystems:
+
 {% code title="include/RobotContainer.hpp: a member, next to the other subsystems" %}
 ```cpp
 SwerveSubsystem drive;
 ```
 {% endcode %}
+
+In `cpp/RobotContainer.cpp`, in the constructor `RobotContainer::RobotContainer()`:
 
 {% code title="cpp/RobotContainer.cpp: in the constructor, RobotContainer::RobotContainer()" %}
 ```cpp
@@ -321,6 +349,8 @@ drive.SetDefaultCommand(drive.DriveWithSticks(
     [this] { return -driverController.GetRightX(); }));
 ```
 {% endcode %}
+
+In `cpp/RobotContainer.cpp`, in `ConfigureBindings()`:
 
 {% code title="cpp/RobotContainer.cpp: in ConfigureBindings()" %}
 ```cpp

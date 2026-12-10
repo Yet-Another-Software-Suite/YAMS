@@ -54,6 +54,8 @@ Everything the motor controller should do goes into one [`SmartMotorControllerCo
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 // What the motor controller should do: its control mode, gains, gearing and limits.
@@ -64,6 +66,8 @@ private final SmartMotorControllerConfig smcConfig = new SmartMotorControllerCon
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 // What the motor controller should do: its control mode, gains, gearing and limits.
@@ -74,12 +78,16 @@ private final SmartMotorControllerConfig smcConfig = new SmartMotorControllerCon
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ArmSubsystem.hpp`:
+
 {% code title="include/subsystems/ArmSubsystem.hpp" %}
 ```cpp
 // What the motor controller should do. It is filled in by the constructor.
 yams::motorcontrollers::SmartMotorControllerConfig m_smcConfig;
 ```
 {% endcode %}
+
+In `cpp/subsystems/ArmSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ArmSubsystem.cpp" %}
 ```cpp
@@ -102,6 +110,8 @@ The PID gains correct the difference between where the arm is and where you aske
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 // Feedback constants (PID), on the real robot and in simulation.
@@ -116,6 +126,8 @@ The PID gains correct the difference between where the arm is and where you aske
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 // Feedback constants (PID), on the real robot and in simulation.
@@ -130,6 +142,8 @@ The PID gains correct the difference between where the arm is and where you aske
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ArmSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ArmSubsystem.cpp" %}
 ```cpp
 // Feedback constants (PID), on the real robot and in simulation.
@@ -156,6 +170,8 @@ The profile caps how fast the arm may move and accelerate on its way to a setpoi
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 // The fastest the closed loop is allowed to move and accelerate the arm.
@@ -165,6 +181,8 @@ The profile caps how fast the arm may move and accelerate on its way to a setpoi
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 // The fastest the closed loop is allowed to move and accelerate the arm.
@@ -174,6 +192,8 @@ The profile caps how fast the arm may move and accelerate on its way to a setpoi
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ArmSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ArmSubsystem.cpp" %}
 ```cpp
 // The fastest the closed loop is allowed to move and accelerate the arm.
@@ -197,6 +217,8 @@ The gearing tells YAMS how many turns of the motor make one turn of the arm.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 // Gearing from the motor rotor to the arm: a 3:1 stage and a 4:1 stage, 12:1 in total.
@@ -206,6 +228,8 @@ The gearing tells YAMS how many turns of the motor make one turn of the arm.
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 // Gearing from the motor rotor to the arm: a 3:1 stage and a 4:1 stage, 12:1 in total.
@@ -215,6 +239,8 @@ The gearing tells YAMS how many turns of the motor make one turn of the arm.
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ArmSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ArmSubsystem.cpp" %}
 ```cpp
 // Gearing from the motor rotor to the arm: a 3:1 stage and a 4:1 stage, 12:1 in total.
@@ -236,6 +262,8 @@ Which way is positive, what the motor does when it is given no power, and the mo
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 .withMotorInverted(false)
@@ -246,6 +274,8 @@ Which way is positive, what the motor does when it is given no power, and the mo
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 .withMotorInverted(false)
@@ -256,6 +286,8 @@ Which way is positive, what the motor does when it is given no power, and the mo
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ArmSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ArmSubsystem.cpp" %}
 ```cpp
 .WithMotorInverted(false)
@@ -280,6 +312,8 @@ The starting position is where the arm is when the robot turns on. The soft limi
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 // Where the arm is when the robot turns on.
@@ -291,6 +325,8 @@ The starting position is where the arm is when the robot turns on. The soft limi
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 // Where the arm is when the robot turns on.
@@ -302,6 +338,8 @@ The starting position is where the arm is when the robot turns on. The soft limi
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ArmSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ArmSubsystem.cpp" %}
 ```cpp
 // Where the arm is when the robot turns on.
@@ -325,6 +363,8 @@ The name the motor gets on your dashboard, and how much it publishes. `HIGH` pub
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 // Telemetry name and how much to publish.
@@ -334,6 +374,8 @@ The name the motor gets on your dashboard, and how much it publishes. `HIGH` pub
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 // Telemetry name and how much to publish.
@@ -343,6 +385,8 @@ The name the motor gets on your dashboard, and how much it publishes. `HIGH` pub
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ArmSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ArmSubsystem.cpp" %}
 ```cpp
 // Telemetry name and how much to publish.
@@ -362,6 +406,8 @@ This is the vendor's own object, exactly as you would create it without YAMS.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 // The vendor motor controller object: a SPARK MAX with CAN ID 4.
@@ -371,6 +417,8 @@ private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushl
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 // The vendor motor controller object: a SPARK MAX with CAN ID 4.
@@ -380,6 +428,8 @@ private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushl
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ArmSubsystem.hpp`:
+
 {% code title="include/subsystems/ArmSubsystem.hpp" %}
 ```cpp
 // The vendor motor controller object: a SPARK MAX with CAN ID 4.
@@ -399,6 +449,8 @@ The wrapper brings the three together: the motor controller object, the motor pl
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
@@ -408,6 +460,8 @@ private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNE
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
@@ -417,12 +471,16 @@ private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNE
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ArmSubsystem.hpp`:
+
 {% code title="include/subsystems/ArmSubsystem.hpp" %}
 ```cpp
 // The SmartMotorController, created in the constructor once the config is ready.
 std::optional<yams::motorcontrollers::local::SparkWrapper> m_motor;
 ```
 {% endcode %}
+
+In `cpp/subsystems/ArmSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ArmSubsystem.cpp" %}
 ```cpp
@@ -445,6 +503,8 @@ Every part above, in one file, with its imports.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" lineNumbers="true" %}
 ```java
 package first.robot.subsystems;
@@ -505,6 +565,8 @@ public class ArmSubsystem extends SubsystemBase {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" lineNumbers="true" %}
 ```java
 package first.robot.mechanisms;
@@ -565,6 +627,8 @@ public class ArmMechanism implements Mechanism {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ArmSubsystem.hpp`:
+
 {% code title="include/subsystems/ArmSubsystem.hpp" lineNumbers="true" %}
 ```cpp
 #pragma once
@@ -594,6 +658,8 @@ class ArmSubsystem : public wpi::cmd::SubsystemBase {
 };
 ```
 {% endcode %}
+
+In `cpp/subsystems/ArmSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ArmSubsystem.cpp" lineNumbers="true" %}
 ```cpp

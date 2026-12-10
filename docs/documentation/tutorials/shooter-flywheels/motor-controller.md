@@ -57,6 +57,8 @@ Everything the motor controller should do goes into one [`SmartMotorControllerCo
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" %}
 ```java
 // What the motor controller should do: its control mode, gains and gearing.
@@ -67,6 +69,8 @@ private final SmartMotorControllerConfig smcConfig = new SmartMotorControllerCon
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 // What the motor controller should do: its control mode, gains and gearing.
@@ -77,12 +81,16 @@ private final SmartMotorControllerConfig smcConfig = new SmartMotorControllerCon
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ShooterSubsystem.hpp`:
+
 {% code title="include/subsystems/ShooterSubsystem.hpp" %}
 ```cpp
 // What the motor controller should do. It is filled in by the constructor.
 yams::motorcontrollers::SmartMotorControllerConfig m_smcConfig;
 ```
 {% endcode %}
+
+In `cpp/subsystems/ShooterSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ShooterSubsystem.cpp" %}
 ```cpp
@@ -110,6 +118,8 @@ The `Sim` options are used only in simulation, so the simulation can be tuned wi
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" %}
 ```java
 // Feedback constants (PID), on the real robot and in simulation.
@@ -124,6 +134,8 @@ The `Sim` options are used only in simulation, so the simulation can be tuned wi
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 // Feedback constants (PID), on the real robot and in simulation.
@@ -138,6 +150,8 @@ The `Sim` options are used only in simulation, so the simulation can be tuned wi
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ShooterSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ShooterSubsystem.cpp" %}
 ```cpp
 // Feedback constants (PID), on the real robot and in simulation.
@@ -179,6 +193,8 @@ The moment of inertia says how hard the wheel is to spin up. Only the simulation
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" %}
 ```java
 // Gearing from the motor rotor to the flywheel: one 1.5:1 stage.
@@ -191,6 +207,8 @@ The moment of inertia says how hard the wheel is to spin up. Only the simulation
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 // Gearing from the motor rotor to the flywheel: one 1.5:1 stage.
@@ -203,6 +221,8 @@ The moment of inertia says how hard the wheel is to spin up. Only the simulation
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ShooterSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ShooterSubsystem.cpp" %}
 ```cpp
 // Gearing from the motor rotor to the flywheel: one 1.5:1 stage.
@@ -227,6 +247,8 @@ Which way is positive, what the motor does when it is given no power, and the mo
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" %}
 ```java
 .withMotorInverted(false)
@@ -238,6 +260,8 @@ Which way is positive, what the motor does when it is given no power, and the mo
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 .withMotorInverted(false)
@@ -249,6 +273,8 @@ Which way is positive, what the motor does when it is given no power, and the mo
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ShooterSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ShooterSubsystem.cpp" %}
 ```cpp
 .WithMotorInverted(false)
@@ -272,6 +298,8 @@ The name the motor gets on your dashboard, and how much it publishes. `HIGH` pub
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" %}
 ```java
 // Telemetry name and how much to publish.
@@ -281,6 +309,8 @@ The name the motor gets on your dashboard, and how much it publishes. `HIGH` pub
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 // Telemetry name and how much to publish.
@@ -290,6 +320,8 @@ The name the motor gets on your dashboard, and how much it publishes. `HIGH` pub
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ShooterSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ShooterSubsystem.cpp" %}
 ```cpp
 // Telemetry name and how much to publish.
@@ -309,6 +341,8 @@ This is the vendor's own object, exactly as you would create it without YAMS.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" %}
 ```java
 // The vendor motor controller object: a SPARK MAX with CAN ID 4.
@@ -318,6 +352,8 @@ private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushl
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 // The vendor motor controller object: a SPARK MAX with CAN ID 4.
@@ -327,6 +363,8 @@ private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushl
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ShooterSubsystem.hpp`:
+
 {% code title="include/subsystems/ShooterSubsystem.hpp" %}
 ```cpp
 // The vendor motor controller object: a SPARK MAX with CAN ID 4.
@@ -346,6 +384,8 @@ The wrapper brings the three together: the motor controller object, the motor pl
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" %}
 ```java
 // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
@@ -355,6 +395,8 @@ private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNE
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
@@ -364,12 +406,16 @@ private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNE
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ShooterSubsystem.hpp`:
+
 {% code title="include/subsystems/ShooterSubsystem.hpp" %}
 ```cpp
 // The SmartMotorController, created in the constructor once the config is ready.
 std::optional<yams::motorcontrollers::local::SparkWrapper> m_motor;
 ```
 {% endcode %}
+
+In `cpp/subsystems/ShooterSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ShooterSubsystem.cpp" %}
 ```cpp
@@ -392,6 +438,8 @@ Every part above, in one file, with its imports.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" lineNumbers="true" %}
 ```java
 package first.robot.subsystems;
@@ -449,6 +497,8 @@ public class ShooterSubsystem extends SubsystemBase {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" lineNumbers="true" %}
 ```java
 package first.robot.mechanisms;
@@ -506,6 +556,8 @@ public class ShooterMechanism implements Mechanism {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ShooterSubsystem.hpp`:
+
 {% code title="include/subsystems/ShooterSubsystem.hpp" lineNumbers="true" %}
 ```cpp
 #pragma once
@@ -535,6 +587,8 @@ class ShooterSubsystem : public wpi::cmd::SubsystemBase {
 };
 ```
 {% endcode %}
+
+In `cpp/subsystems/ShooterSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ShooterSubsystem.cpp" lineNumbers="true" %}
 ```cpp

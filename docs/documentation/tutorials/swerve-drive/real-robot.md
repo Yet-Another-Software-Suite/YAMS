@@ -73,6 +73,8 @@ Each `CANcoder` is mounted at its own angle, so each reads a different number wi
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/SwerveSubsystem.java`, in the constructor:
+
 {% code title="subsystems/SwerveSubsystem.java: in the constructor" %}
 ```java
 // Each offset is that module's encoder reading with its wheel forward, bevel gear left.
@@ -85,6 +87,8 @@ var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushles
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/SwerveMechanism.java`, in the constructor:
+
 {% code title="mechanisms/SwerveMechanism.java: in the constructor" %}
 ```java
 // Each offset is that module's encoder reading with its wheel forward, bevel gear left.
@@ -97,6 +101,8 @@ var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushles
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/SwerveSubsystem.cpp`, in the constructor:
+
 {% code title="cpp/subsystems/SwerveSubsystem.cpp: in the constructor" %}
 ```cpp
 // Each offset is that module's encoder reading with its wheel forward, bevel gear left.

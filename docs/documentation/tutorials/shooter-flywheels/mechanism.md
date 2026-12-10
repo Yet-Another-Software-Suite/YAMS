@@ -23,6 +23,8 @@ The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-re
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" %}
 ```java
 private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
@@ -35,6 +37,8 @@ private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
@@ -47,6 +51,8 @@ private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ShooterSubsystem.hpp`:
+
 {% code title="include/subsystems/ShooterSubsystem.hpp" %}
 ```cpp
 // The flywheel mechanism and its config, also set up in the constructor.
@@ -54,6 +60,8 @@ yams::mechanisms::config::FlyWheelConfig m_shooterConfig;
 std::optional<yams::mechanisms::velocity::FlyWheel> m_shooter;
 ```
 {% endcode %}
+
+In `cpp/subsystems/ShooterSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ShooterSubsystem.cpp" %}
 ```cpp
@@ -79,6 +87,8 @@ Hand the config, and the [`SmartMotorController`](https://yams.yassrobotics.com/
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" %}
 ```java
 // The flywheel mechanism.
@@ -88,6 +98,8 @@ private final FlyWheel shooter = new FlyWheel(shooterConfig, motor);
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 // The flywheel mechanism.
@@ -97,6 +109,8 @@ private final FlyWheel shooter = new FlyWheel(shooterConfig, motor);
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ShooterSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ShooterSubsystem.cpp" %}
 ```cpp
 // The flywheel mechanism.
@@ -120,6 +134,8 @@ If your `Robot.java` already has `simulationInit()` and `startSimulation(...)` f
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" %}
 ```java
 @Override
@@ -138,6 +154,8 @@ public void simulationPeriodic() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 /** Call this from Robot.robotPeriodic(), before the scheduler runs. */
@@ -153,6 +171,8 @@ public void simulationPeriodic() {
 }
 ```
 {% endcode %}
+
+In `Robot.java`:
 
 {% code title="Robot.java" %}
 ```java
@@ -171,12 +191,16 @@ startSimulation("Shooter", shooter::simulationPeriodic);
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ShooterSubsystem.hpp`:
+
 {% code title="include/subsystems/ShooterSubsystem.hpp" %}
 ```cpp
 void Periodic() override;
 void SimulationPeriodic() override;
 ```
 {% endcode %}
+
+In `cpp/subsystems/ShooterSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ShooterSubsystem.cpp" %}
 ```cpp

@@ -14,6 +14,8 @@ Create `ArmIOTalonFX.java` in the same `akit` folder as `ArmIO.java`. Set `CAN_I
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+The complete file:
+
 ```java
 package first.robot.subsystems.akit;
 
@@ -111,6 +113,8 @@ public class ArmIOTalonFX implements ArmIO {
 
 {% tab title="Java, Commands v3" %}
 The same class as Commands v2, with the `yams.commands3` imports, and a `Mechanism` in the constructor instead of a `SubsystemBase`.
+
+The complete file:
 
 ```java
 package first.robot.mechanisms.akit;

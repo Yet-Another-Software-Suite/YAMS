@@ -23,6 +23,8 @@ The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-re
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 private final ArmConfig armConfig = new ArmConfig()
@@ -37,6 +39,8 @@ private final ArmConfig armConfig = new ArmConfig()
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 private final ArmConfig armConfig = new ArmConfig()
@@ -51,6 +55,8 @@ private final ArmConfig armConfig = new ArmConfig()
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ArmSubsystem.hpp`:
+
 {% code title="include/subsystems/ArmSubsystem.hpp" %}
 ```cpp
 // The arm mechanism and its config, also set up in the constructor.
@@ -58,6 +64,8 @@ yams::mechanisms::config::ArmConfig m_armConfig;
 std::optional<yams::mechanisms::positional::Arm> m_arm;
 ```
 {% endcode %}
+
+In `cpp/subsystems/ArmSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ArmSubsystem.cpp" %}
 ```cpp
@@ -86,6 +94,8 @@ Hand the config, and the [`SmartMotorController`](https://yams.yassrobotics.com/
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 // The arm mechanism.
@@ -95,6 +105,8 @@ private final Arm arm = new Arm(armConfig, motor);
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 // The arm mechanism.
@@ -104,6 +116,8 @@ private final Arm arm = new Arm(armConfig, motor);
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ArmSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ArmSubsystem.cpp" %}
 ```cpp
 // The arm mechanism.
@@ -135,6 +149,8 @@ Two small changes tidy up the template while you're here:
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 @Override
@@ -153,6 +169,8 @@ public void simulationPeriodic() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 /** Call this from Robot.robotPeriodic(), before the scheduler runs. */
@@ -168,6 +186,8 @@ public void simulationPeriodic() {
 }
 ```
 {% endcode %}
+
+In `Robot.java`:
 
 {% code title="Robot.java" %}
 ```java
@@ -219,12 +239,16 @@ public class Robot extends OpModeRobot {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ArmSubsystem.hpp`:
+
 {% code title="include/subsystems/ArmSubsystem.hpp" %}
 ```cpp
 void Periodic() override;
 void SimulationPeriodic() override;
 ```
 {% endcode %}
+
+In `cpp/subsystems/ArmSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ArmSubsystem.cpp" %}
 ```cpp

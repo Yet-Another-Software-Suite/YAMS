@@ -19,6 +19,8 @@ The average of the two speeds stays at the base speed, so changing the spin does
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/DoubleFlywheelSubsystem.java`:
+
 {% code title="subsystems/DoubleFlywheelSubsystem.java" %}
 ```java
 /**
@@ -39,6 +41,8 @@ public Command setSpinShot(AngularVelocity baseSpeed, double spinRatio) {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/DoubleFlywheelMechanism.java`:
+
 {% code title="mechanisms/DoubleFlywheelMechanism.java" %}
 ```java
 /**
@@ -59,6 +63,8 @@ public Command setSpinShot(AngularVelocity baseSpeed, double spinRatio) {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/DoubleFlywheelSubsystem.hpp`:
+
 {% code title="include/subsystems/DoubleFlywheelSubsystem.hpp" %}
 ```cpp
 /**
@@ -70,6 +76,8 @@ public Command setSpinShot(AngularVelocity baseSpeed, double spinRatio) {
 wpi::cmd::CommandPtr SetSpinShot(wpi::units::revolutions_per_minute_t baseSpeed, double spinRatio);
 ```
 {% endcode %}
+
+In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 {% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
 ```cpp
@@ -94,6 +102,8 @@ Bind it to a button to see it work. The right bumper here shoots at 3000 RPM wit
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `RobotContainer.java`:
+
 {% code title="RobotContainer.java" %}
 ```java
 // Right bumper: 3000 RPM with some backspin.
@@ -103,6 +113,8 @@ driverController.rightBumper().onTrue(doubleFlywheel.setSpinShot(RPM.of(3000), 0
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `ExampleTeleop.java`:
+
 {% code title="ExampleTeleop.java" %}
 ```java
 // Right bumper: 3000 RPM with some backspin.
@@ -112,6 +124,8 @@ robot.exampleController.rightBumper().onTrue(robot.doubleFlywheel.setSpinShot(RP
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/RobotContainer.cpp`:
+
 {% code title="cpp/RobotContainer.cpp" %}
 ```cpp
 // Right bumper: 3000 RPM with some backspin.
@@ -622,6 +636,8 @@ So far each wheel has one motor. If a wheel is driven by two motors on the same 
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+For example:
+
 ```java
 private final SmartMotorControllerConfig upperConfig = new SmartMotorControllerConfig(this)
     // ... config options from step 1
@@ -632,6 +648,8 @@ private final SmartMotorControllerConfig upperConfig = new SmartMotorControllerC
 
 {% tab title="Java, Commands v3" %}
 The same as Commands v2, with [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) from `yams.commands3.config`.
+
+For example:
 
 ```java
 private final SmartMotorControllerConfig upperConfig = new SmartMotorControllerConfig(this)
@@ -681,6 +699,8 @@ SmartMotorController upperMotor = new TalonFXWrapper(upperTalon, DCMotor.getKrak
 
 {% tab title="Java, Commands v3" %}
 The same as Commands v2, with [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) from `yams.commands3.config`.
+
+For example:
 
 ```java
 SmartMotorControllerConfig lowerConfig = new SmartMotorControllerConfig(this)

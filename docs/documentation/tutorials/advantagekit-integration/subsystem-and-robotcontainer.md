@@ -96,6 +96,8 @@ public class ArmSubsystem extends SubsystemBase {
 {% tab title="Java, Commands v3" %}
 `ArmMechanism.java`. A Commands v3 `Mechanism` has no `periodic()` that the scheduler calls, so `Robot` calls `periodic()` and `simulationPeriodic()` itself in Step 4. Commands are coroutines that set the target and `yield()` every loop.
 
+The complete file:
+
 ```java
 package first.robot.mechanisms.akit;
 
@@ -196,6 +198,8 @@ With YAMS's simulation, you don't need conditional logic for real vs sim. The sa
 {% tabs %}
 {% tab title="Java, Commands v2" %}
 Replace `RobotContainer.java` with this. `getAutonomousCommand()` stays, because `Robot` calls it.
+
+The complete file:
 
 ```java
 package first.robot;

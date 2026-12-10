@@ -32,6 +32,8 @@ The [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanism
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 /** Go to an angle and hold it. This command does not end on its own. */
@@ -53,6 +55,8 @@ public Command set(double dutycycle) {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 /** Go to an angle and hold it. This command does not end on its own. */
@@ -74,6 +78,8 @@ public Command set(double dutycycle) {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ArmSubsystem.hpp`:
+
 {% code title="include/subsystems/ArmSubsystem.hpp" %}
 ```cpp
 /** Go to an angle and hold it. This command does not end on its own. */
@@ -86,6 +92,8 @@ wpi::cmd::CommandPtr RunTo(wpi::units::degree_t angle, wpi::units::degree_t tole
 wpi::cmd::CommandPtr Set(double dutycycle);
 ```
 {% endcode %}
+
+In `cpp/subsystems/ArmSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ArmSubsystem.cpp" %}
 ```cpp
@@ -117,6 +125,8 @@ The **default command** runs whenever no other command is using the arm. Here it
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `RobotContainer.java`:
+
 {% code title="RobotContainer.java" %}
 ```java
 import first.robot.subsystems.ArmSubsystem;
@@ -130,6 +140,8 @@ arm.setDefaultCommand(arm.run(Degrees.of(0)));
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 /** Hold an angle at the lowest priority, so that any other arm command can interrupt it. */
@@ -140,6 +152,8 @@ public Command hold(Angle angle) {
 }
 ```
 {% endcode %}
+
+In `Robot.java`:
 
 {% code title="Robot.java" %}
 ```java
@@ -158,6 +172,8 @@ public class Robot extends OpModeRobot {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/RobotContainer.hpp`:
+
 {% code title="include/RobotContainer.hpp" %}
 ```cpp
 #include "subsystems/ArmSubsystem.hpp"
@@ -165,6 +181,8 @@ public class Robot extends OpModeRobot {
 ArmSubsystem arm;
 ```
 {% endcode %}
+
+In `cpp/RobotContainer.cpp`:
 
 {% code title="cpp/RobotContainer.cpp" %}
 ```cpp
@@ -187,6 +205,8 @@ arm.SetDefaultCommand(arm.Run(0_deg));
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `RobotContainer.java`:
+
 {% code title="RobotContainer.java" %}
 ```java
 // Hold an angle while the bottom (A) or right (B) face button is held.
@@ -200,6 +220,8 @@ driverController.faceUp().whileTrue(arm.set(-0.3));
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `ExampleTeleop.java`:
+
 {% code title="ExampleTeleop.java" %}
 ```java
 // Hold an angle while the bottom (A) or right (B) face button is held.
@@ -213,6 +235,8 @@ robot.exampleController.faceUp().whileTrue(robot.arm.set(-0.3));
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/RobotContainer.cpp`:
+
 {% code title="cpp/RobotContainer.cpp" %}
 ```cpp
 // Hold an angle while the bottom (A) or right (B) face button is held.
@@ -809,7 +833,7 @@ wpi::cmd::CommandPtr RobotContainer::GetAutonomousCommand() {
 These commands are helpers that start and stop the closed loop for you. If you would rather set setpoints from your own command or state machine, see [How do I write my own mechanism command?](../../how-to-mechanisms/how-do-i-write-my-own-mechanism-command.md).
 {% endhint %}
 
-## run or runTo?
+## Choose run or runTo
 
 <figure><img src="../../.gitbook/assets/howto-arm-run-vs-runto.gif" alt="Animation of the same arm moving to 45 degrees with two commands, with a default command of run to 0 degrees. With run the command keeps running after the arm arrives, and the arm stays at 45 degrees. With runTo and a tolerance of 3 degrees the command ends once the arm has stayed inside the tolerance for 0.1 seconds, then the default command takes over and moves the arm back to 0 degrees."><figcaption><p><code>run()</code> keeps running until something interrupts it. <code>runTo()</code> ends at the setpoint, and the default command takes over.</p></figcaption></figure>
 

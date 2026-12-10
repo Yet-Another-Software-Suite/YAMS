@@ -219,6 +219,8 @@ Dashboard changes are lost when the code restarts. Write the numbers you ended u
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 // Before
@@ -235,6 +237,8 @@ Copy the motion profile limits into [`withTrapezoidalProfile`](https://yams.yass
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 // Before

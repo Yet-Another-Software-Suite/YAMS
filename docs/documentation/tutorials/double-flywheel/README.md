@@ -15,7 +15,7 @@ At the end of this tutorial you will have a **Double FlyWheel** shooter with two
 This tutorial does not use the [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) class from the [Shooter/FlyWheels](../shooter-flywheels/) tutorial. A [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) drives one wheel, or several motors that always turn together, at one speed. Here each wheel needs its own speed, so the subsystem controls the two motor controllers directly. If you have not done the Shooter/FlyWheels tutorial, it is the easier place to start.
 {% endhint %}
 
-## What is a Double FlyWheel?
+## What a double flywheel is
 
 A double flywheel is a shooter with two separate flywheels, one on each side of the game piece:
 

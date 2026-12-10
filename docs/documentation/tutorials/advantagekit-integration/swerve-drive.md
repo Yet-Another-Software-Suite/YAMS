@@ -10,6 +10,8 @@ YAMS swerve integrates seamlessly with AdvantageKit. Here's a complete example b
 WPILib 2027 renamed the swerve kinematics types: `ChassisSpeeds` is now `ChassisVelocities` and `SwerveModuleState` is now `SwerveModuleVelocity`. The YAMS swerve API uses the new names.
 {% endhint %}
 
+The complete file:
+
 ```java
 package first.robot.subsystems;
 
@@ -244,6 +246,8 @@ The [Commands v3 AdvantageKit example](../../../../examples/commands3/advantage_
 * Commands are coroutines (`while (true)` + `coroutine.yield()`).
 * `periodic()` and `simulationPeriodic()` are plain methods that `Robot.robotPeriodic()` and `Robot.simulationPeriodic()` call before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories).
 * The teleop opmode creates the [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) and hands it to the drive mechanism.
+
+For example:
 
 ```java
 // SwerveMechanism

@@ -61,6 +61,8 @@ The gains are placeholders.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/SwerveSubsystem.java`:
+
 {% code title="subsystems/SwerveSubsystem.java" %}
 ```java
 /** The config of one drive motor. Drive motors are velocity controlled. */
@@ -85,6 +87,8 @@ private SmartMotorControllerConfig buildDriveCfg() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/SwerveMechanism.java`:
+
 {% code title="mechanisms/SwerveMechanism.java" %}
 ```java
 /** The config of one drive motor. Drive motors are velocity controlled. */
@@ -109,12 +113,16 @@ private SmartMotorControllerConfig buildDriveCfg() {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/SwerveSubsystem.hpp`:
+
 {% code title="include/subsystems/SwerveSubsystem.hpp" %}
 ```cpp
 /** Fill in the config of one drive motor. Drive motors are velocity controlled. */
 void ConfigureDrive(yams::motorcontrollers::SmartMotorControllerConfig& config);
 ```
 {% endcode %}
+
+In `cpp/subsystems/SwerveSubsystem.cpp`:
 
 {% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
 ```cpp
@@ -155,6 +163,8 @@ The azimuth motor steers the module and is **position** controlled. Two settings
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/SwerveSubsystem.java`:
+
 {% code title="subsystems/SwerveSubsystem.java" %}
 ```java
 /** The config of one azimuth (steering) motor. Azimuth motors are position controlled. */
@@ -178,6 +188,8 @@ private SmartMotorControllerConfig buildAzimuthCfg() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/SwerveMechanism.java`:
+
 {% code title="mechanisms/SwerveMechanism.java" %}
 ```java
 /** The config of one azimuth (steering) motor. Azimuth motors are position controlled. */
@@ -201,12 +213,16 @@ private SmartMotorControllerConfig buildAzimuthCfg() {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/SwerveSubsystem.hpp`:
+
 {% code title="include/subsystems/SwerveSubsystem.hpp" %}
 ```cpp
 /** Fill in the config of one azimuth (steering) motor. Azimuth motors are position controlled. */
 void ConfigureAzimuth(yams::motorcontrollers::SmartMotorControllerConfig& config);
 ```
 {% endcode %}
+
+In `cpp/subsystems/SwerveSubsystem.cpp`:
 
 {% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
 ```cpp
@@ -241,6 +257,8 @@ Want the details? [Swerve Module](../../understanding/swerve-drive/swerve-module
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/SwerveSubsystem.java`:
+
 {% code title="subsystems/SwerveSubsystem.java" lineNumbers="true" %}
 ```java
 package first.robot.subsystems;
@@ -297,6 +315,8 @@ public class SwerveSubsystem extends SubsystemBase {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/SwerveMechanism.java`:
+
 {% code title="mechanisms/SwerveMechanism.java" lineNumbers="true" %}
 ```java
 package first.robot.mechanisms;
@@ -353,6 +373,8 @@ public class SwerveMechanism implements Mechanism {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/SwerveSubsystem.hpp`:
+
 {% code title="include/subsystems/SwerveSubsystem.hpp" lineNumbers="true" %}
 ```cpp
 #pragma once
@@ -374,6 +396,8 @@ class SwerveSubsystem : public wpi::cmd::SubsystemBase {
 };
 ```
 {% endcode %}
+
+In `cpp/subsystems/SwerveSubsystem.cpp`:
 
 {% code title="cpp/subsystems/SwerveSubsystem.cpp" lineNumbers="true" %}
 ```cpp
