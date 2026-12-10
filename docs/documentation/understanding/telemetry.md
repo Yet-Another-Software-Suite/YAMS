@@ -136,9 +136,9 @@ In the subsystem's constructor:
 ```cpp
 m_smcConfig
     // ... the rest of the config from the tutorial
-    // What the arm motor publishes: the MID fields, live and to a DataLog.
+    // What the arm motor publishes: the MEDIUM fields, live and to a DataLog.
     .WithTelemetry("ArmMotor",
-                   yams::telemetry::SmartMotorControllerTelemetryConfig{Cfg::TelemetryVerbosity::MID}
+                   yams::telemetry::SmartMotorControllerTelemetryConfig{Cfg::TelemetryVerbosity::MEDIUM}
                        .WithDataLogName("Arm/ArmMotor"));
 ```
 {% endtab %}

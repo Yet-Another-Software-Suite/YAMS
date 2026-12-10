@@ -28,7 +28,7 @@ explicit SmartMotorControllerTelemetryConfig(TelemetryVerbosity verbosity)
 ```cpp
 cfg.WithTelemetry("ArmMotor",
                   yams::telemetry::SmartMotorControllerTelemetryConfig{
-                      yams::motorcontrollers::SmartMotorControllerConfig::TelemetryVerbosity::MID}
+                      yams::motorcontrollers::SmartMotorControllerConfig::TelemetryVerbosity::MEDIUM}
                       .WithDataLogName("Arm/ArmMotor"));
 ```
 

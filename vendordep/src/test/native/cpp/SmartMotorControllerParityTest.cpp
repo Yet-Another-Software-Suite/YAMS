@@ -523,7 +523,7 @@ TEST_CASE("SMCParity.TelemetryConfigVerbosityConstructor", "[SMCParity]") {
     smc.Close();
     return topics;
   };
-  for (auto verbosity : {Verbosity::LOW, Verbosity::MID, Verbosity::HIGH}) {
+  for (auto verbosity : {Verbosity::LOW, Verbosity::MEDIUM, Verbosity::HIGH}) {
     CAPTURE(static_cast<int>(verbosity));
     telemetry::SmartMotorControllerTelemetryConfig chained;
     chained.WithTelemetryVerbosity(verbosity);
