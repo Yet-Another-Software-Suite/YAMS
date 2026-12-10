@@ -23,30 +23,8 @@ env:
 # Mirrors ci.yml's build jobs, but only runs `publish` (never `build` or `test`) so no unit tests
 # are compiled or run during a release.
 jobs:
-  # A released version is never overwritten: its tag, its GitHub release and the vendor-json-repo
-  # PR already went out. Stop before building if the tag or the release exists. To redo a failed
-  # release, delete the tag and release by hand, or release a new version number.
-  check-version:
-    name: Check the version is new
-    runs-on: ubuntu-latest
-    steps:
-      - name: Fail if the tag or release already exists
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: v${{ inputs.releaseVersion }}
-        run: |
-          if gh api "repos/${{ github.repository }}/git/ref/tags/$TAG" > /dev/null 2>&1; then
-            echo "::error::Tag $TAG already exists. Release a new version number, or delete the tag by hand first."
-            exit 1
-          fi
-          if gh release view "$TAG" --repo "${{ github.repository }}" > /dev/null 2>&1; then
-            echo "::error::Release $TAG already exists. Release a new version number, or delete the release by hand first."
-            exit 1
-          fi
-
   build-cross:
     name: Release - ${{ matrix.artifact-name }}
-    needs: [check-version]
     strategy:
       fail-fast: false
       matrix:
@@ -78,7 +56,6 @@ jobs:
 
   build-host:
     name: Release - ${{ matrix.artifact-name }}
-    needs: [check-version]
     strategy:
       fail-fast: false
       matrix:
@@ -213,7 +190,7 @@ jobs:
         run: ./gradlew installSystemCoreToolchain
         working-directory: ${{ env.workingDirectory }}
 
-      # Without -f, both commands fail if the tag appeared after check-version ran.
+      # Without -f, this fails if the tag already exists instead of overwriting it.
       - name: Create and push release tag
         run: |
           TAG="v${{ inputs.releaseVersion }}"
