@@ -148,4 +148,4 @@ The typed `getAs*` methods throw `IllegalStateException` if the field was regist
 
 * [SensorConfig](../config/sensor-config.md)
 * [Sensor (C++)](../../c++-reference/sensor/)
-* [Tutorial: Using YAMS Sensors](../../guides/using-yams-sensors.md)
+* [How do I use a sensor?](../../../documentation/how-to-motor-controllers-and-sensors/how-do-i-use-a-sensor.md)

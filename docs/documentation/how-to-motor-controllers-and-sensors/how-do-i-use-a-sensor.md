@@ -152,4 +152,91 @@ A SystemCore Smart IO port reads `true` while a normally open switch, wired betw
 {% endstep %}
 {% endstepper %}
 
+## Do the same in C++
+
+In C++, build the sensor with a [`SimSensorConfig`](../../api-reference/c++-reference/config/sim-sensor-config.md), and read it through [`GetSensor()`](../../api-reference/c++-reference/config/sim-sensor-config.md#accessors). Keep the `SimSensorConfig` and the `DigitalInput` as members of the subsystem: the sensor reads them for as long as it's used. `GetSensor()` builds the `Sensor` the first time you call it, and returns the same one after that.
+
+The same beam break, with the same simulated values, in `IntakeSubsystem.hpp`:
+
+```cpp
+#include <wpi/commands2/SubsystemBase.hpp>
+#include <wpi/commands2/button/Trigger.hpp>
+#include <wpi/hardware/discrete/DigitalInput.hpp>
+#include <yams/mechanisms/config/SimSensorConfig.hpp>
+#include <yams/mechanisms/positional/Arm.hpp>
+#include <yams/motorcontrollers/simulation/Sensor.hpp>
+
+class IntakeSubsystem : public wpi::cmd::SubsystemBase {
+ public:
+  explicit IntakeSubsystem(yams::mechanisms::positional::Arm& arm) : arm_{arm} {
+    coralSensor_
+        .WithField("Beam", [this] { return dio_.Get(); }, false)
+        // in simulation, true from 4 s left until 3 s left in the period
+        .WithSimulatedValue("Beam", 3_s, 4_s, true)
+        // and while the arm is within 2 degrees of 40 degrees
+        .WithSimulatedValue("Beam", [this] {
+          auto angle = arm_.GetAngle();
+          return angle > 38_deg && angle < 42_deg;
+        }, true);
+  }
+
+  bool GetBeamBreak() {
+    // return dio_.Get(); // does not see the simulated values
+    return coralSensor_.GetSensor().GetAsBoolean("Beam");
+  }
+
+  wpi::cmd::Trigger BeamBroken() {
+    return wpi::cmd::Trigger{[this] { return GetBeamBreak(); }};
+  }
+
+ private:
+  yams::mechanisms::positional::Arm& arm_;
+  wpi::DigitalInput dio_{0};
+  yams::mechanisms::config::SimSensorConfig coralSensor_{"CoralDetectorBeamBreak"};
+};
+```
+
+To add a simulated value to a sensor you already have, call [`AddSimTrigger`](../../api-reference/c++-reference/sensor/README.md#simulation-methods) on it. For example, to make `Beam` read `true` during autonomous:
+
+```cpp
+#include <wpi/driverstation/RobotState.hpp>
+#include <yams/motorcontrollers/simulation/SensorData.hpp>
+
+coralSensor_.GetSensor().AddSimTrigger(
+    "Beam",
+    yams::motorcontrollers::simulation::SensorData::Convert(true),
+    [] { return wpi::RobotState::IsAutonomous(); });
+```
+
+## Put several readings on one sensor
+
+One sensor can hold several related readings, each in its own field. In this fragment, `encoder` is the arm's encoder, and `upperLimit` and `lowerLimit` are `DigitalInput` limit switches:
+
+{% tabs %}
+{% tab title="Java" %}
+```java
+Sensor armSensor = new SensorConfig("Arm")
+    .withField("PositionDegrees", encoder::getPosition, 0.0)
+    .withField("AtUpperLimit",    upperLimit::get,      false)
+    .withField("AtLowerLimit",    lowerLimit::get,      false)
+    .getSensor();
+
+double  position = armSensor.getAsDouble("PositionDegrees");
+boolean atTop    = armSensor.getAsBoolean("AtUpperLimit");
+```
+{% endtab %}
+
+{% tab title="C++" %}
+```cpp
+armSensor_
+    .WithField("PositionDegrees", [this] { return encoder_.GetPosition(); }, 0.0)
+    .WithField("AtUpperLimit",    [this] { return upperLimit_.Get(); },     false)
+    .WithField("AtLowerLimit",    [this] { return lowerLimit_.Get(); },     false);
+
+double position = armSensor_.GetSensor().GetAsDouble("PositionDegrees");
+bool   atTop    = armSensor_.GetSensor().GetAsBoolean("AtUpperLimit");
+```
+{% endtab %}
+{% endtabs %}
+
 To reset the encoder each time a limit switch is pressed, see [How do I home a mechanism with limit switches?](../how-to-mechanisms/how-do-i-home-a-mechanism-with-limit-switches.md) [YAMG](https://yamg.yassrobotics.com) generates the sensor and the homing code when you turn on **Homing**.

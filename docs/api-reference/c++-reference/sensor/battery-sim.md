@@ -179,4 +179,4 @@ void Robot::UtilityInit() {
 
 * [SmartMotorController](../motor-controllers/smart-motor-controller.md)
 * [BatterySim (Java)](../../java-reference/sensor/battery-sim.md)
-* [Simulation](../../guides/simulation.md)
+* [How do I enable battery discharge simulation?](../../../documentation/how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md)
