@@ -98,7 +98,7 @@ jobs:
             artifact-name: windows
             gradlew: ./gradlew.bat
             architecture: x64
-            build-options: "-Ponlywindows64"
+            build-options: "-Ponlywindowsx86-64"
           - os: macos-15
             artifact-name: macos
             gradlew: ./gradlew
@@ -180,7 +180,7 @@ jobs:
 
       # The maven metadata lists only this version, which is right: the dev folder only ever holds it.
       - name: Build and publish (stitch maven metadata)
-        run: ./gradlew publish -Ponlylinuxx64
+        run: ./gradlew publish -Ponlylinuxx86-64
         working-directory: vendordep
 
       - name: Stage the CDN upload

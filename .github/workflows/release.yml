@@ -64,7 +64,7 @@ jobs:
             artifact-name: windows
             gradlew: ./gradlew.bat
             architecture: x64
-            build-options: "-Ponlywindows64"
+            build-options: "-Ponlywindowsx86-64"
           - os: macos-15
             artifact-name: macos
             gradlew: ./gradlew
@@ -214,7 +214,7 @@ jobs:
           done
 
       - name: Build and publish (stitch current version maven metadata)
-        run: ./gradlew publish -Ponlylinuxx64 -PskipCpp=${{ env.skipCpp }}
+        run: ./gradlew publish -Ponlylinuxx86-64 -PskipCpp=${{ env.skipCpp }}
         working-directory: ${{ env.workingDirectory }}
 
       - name: Download example artifacts

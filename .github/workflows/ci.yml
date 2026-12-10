@@ -78,7 +78,7 @@ jobs:
         run: git config --global --add safe.directory /__w/${{ github.event.repository.name }}/${{ github.event.repository.name }}
       - run: chmod +x gradlew
       - name: Publish
-        run: ./gradlew publish -Ponlylinuxx64
+        run: ./gradlew publish -Ponlylinuxx86-64
       - uses: actions/upload-artifact@v7
         with:
           name: maven-linux
@@ -224,7 +224,7 @@ jobs:
             artifact-name: windows
             gradlew: ./gradlew.bat
             architecture: x64
-            build-options: "-Ponlywindows64"
+            build-options: "-Ponlywindowsx86-64"
           - os: macos-15
             artifact-name: macos
             gradlew: ./gradlew

@@ -32,25 +32,7 @@ nativeUtils.setSinglePrintPerPlatform()
 model {
     components {
         all {
-            if (project.hasProperty('onlylinuxathena')) {
-                it.targetPlatform nativeUtils.wpi.platforms.roborio
-            } else if (project.hasProperty('onlylinuxarm32')) {
-                it.targetPlatform nativeUtils.wpi.platforms.linuxarm32
-            } else if (project.hasProperty('onlylinuxarm64')) {
-                it.targetPlatform nativeUtils.wpi.platforms.linuxarm64
-            } else if (project.hasProperty('onlywindowsarm64')) {
-                it.targetPlatform nativeUtils.wpi.platforms.windowsarm64
-            } else if (project.hasProperty('onlylinuxsystemcore')) {
-                it.targetPlatform nativeUtils.wpi.platforms.systemcore
-            } else if (project.hasProperty('onlywindows64')) {
-                it.targetPlatform nativeUtils.wpi.platforms.windowsx64
-            } else if (project.hasProperty('onlyosxuniversal')) {
-                it.targetPlatform nativeUtils.wpi.platforms.osxuniversal
-            } else if (project.hasProperty('onlylinuxx64')) {
-                it.targetPlatform nativeUtils.wpi.platforms.linuxx64
-            } else {
-                nativeUtils.useAllPlatforms(it)
-            }
+            nativeUtils.useAllPlatforms(it)
         }
     }
     binaries {
