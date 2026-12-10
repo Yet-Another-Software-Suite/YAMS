@@ -91,7 +91,7 @@ input.withAimFeedforward(new SimpleMotorFeedforward(0, 0.1));
 
 **How to use it:** hold the aim button and drive sideways past the target, while you watch the heading or [`aimLock`](swerve-input-stream-aim.md#aim-lock).
 
-* With telemetry at `MID` or above, graph the [rotation controller's measurement against its setpoint](swerve-input-stream-telemetry.md#rotation-controller-inputs) to see the lag.
+* With telemetry at `MID` or above, graph the [rotation controller's measurement against its setpoint](swerve-input-stream-telemetry.md#see-how-well-the-robot-turns-to-a-heading) to see the lag.
 * If the robot trails the target, start with a small `kV` and raise it until it keeps up. Too much makes the heading overshoot and wobble.
 * `kS` and `kA` can usually stay at 0.
 
