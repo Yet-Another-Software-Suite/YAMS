@@ -168,7 +168,7 @@ public ArmMechanism() {
 {% endtab %}
 {% endtabs %}
 
-The gains in this code are **placeholders** to show the shape of the change; use the ones you measured above.
+The gains in this code are **placeholders** to show the shape of the change; use the ones you measured in [Measure the gains with the game piece](#measure-the-gains-with-the-game-piece).
 
 `hasGamePiece()` is whatever tells you the mechanism has a game piece. That can be a beam break, a distance sensor, or the intake's current, as in [How do I detect a game piece from motor current?](../how-to-motor-controllers-and-sensors/how-do-i-sense-activity-based-off-of-the-current.md). The slot takes effect with the next setpoint, and a mechanism's commands send a setpoint every loop.
 
@@ -178,7 +178,7 @@ The gains in this code are **placeholders** to show the shape of the change; use
 
 A telescoping arm, an arm with a wrist, or an elevator picking up its stages needs a different `kG` as it moves, not only with a game piece. Two ways to handle it:
 
-* **Slots for ranges.** Up to four sets of gains, such as retracted, extended, and each with a game piece. Switch with triggers on the position, as above. This is the simplest, and the gains in each slot can be tuned on their own.
+* **Slots for ranges.** Up to four sets of gains, such as retracted, extended, and each with a game piece. Switch with triggers on the position, as in [Switch gains when the mechanism picks up a game piece](#switch-gains-when-the-mechanism-picks-up-a-game-piece). This is the simplest, and the gains in each slot can be tuned on their own.
 * **Change `kG` as it moves**, with [`motor.setKg(kG)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller), worked out from the extension or angle. Only do this when `kG` has changed enough to matter, not every loop: on a Talon, SPARK or Thrifty Nova, [`setKg`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) writes the motor controller's configuration, which takes time. On a mechanism whose [closed loop runs on the SystemCore](../reference/editor/config/closed-loop-control.md#where-the-loop-runs), it only changes a number.
 
 ## Common pitfalls

@@ -120,7 +120,7 @@ A pod that is off the robot's center rolls when the robot turns in place. The dr
 
 ## Three pods
 
-Some robots have three pods: two reading forward on either side of the center, and one reading left. They measure the heading themselves, from how differently the two forward pods roll, so odometry doesn't use the gyro. The further apart the forward pods are, the more precise the heading. Set up each encoder as above.
+Some robots have three pods: two reading forward on either side of the center, and one reading left. They measure the heading themselves, from how differently the two forward pods roll, so odometry doesn't use the gyro. The further apart the forward pods are, the more precise the heading. Set up each encoder as in [Set up the pods](#set-up-the-pods).
 
 For example:
 

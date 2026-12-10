@@ -22,7 +22,7 @@ Each [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-r
 | [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) (Thrifty Nova)          | `FeedbackSensorType.ABS` (absolute encoder on the Nova's data port), Thrifty `CanEncoder` |
 | [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) (FIRST A301)            | The `A301` itself: its own absolute encoder, on its output shaft                          |
 
-Set the encoder up in this order, in your [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). The [complete examples](how-do-i-use-absolute-encoders-on-my-arm.md#complete-examples) below put every step together for each motor controller.
+Set the encoder up in this order, in your [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). The [complete examples](how-do-i-use-absolute-encoders-on-my-arm.md#complete-examples) put every step together for each motor controller.
 
 {% stepper %}
 {% step %}
@@ -85,7 +85,7 @@ Each motor controller only accepts the ranges its encoder can read: see [`withWr
 {% endhint %}
 
 {% hint style="warning" %}
-If the arm's physical range of motion crosses the wrap point, the position will jump mid-travel and break closed-loop control. If this happens, remove the encoder, rotate the bearing so the wrap point falls outside the arm's travel range, and remount.
+If the arm's physical range of motion crosses the wrap point, the position jumps mid-travel and break closed-loop control. If this happens, remove the encoder, rotate the bearing so the wrap point falls outside the arm's travel range, and remount.
 {% endhint %}
 
 <figure><img src="../.gitbook/assets/smc-encoder-wrapping-range.gif" alt="Animation of a 1:1 arm moving between hard stops at minus 40 and 110 degrees, with the two wrapping ranges. The absolute encoder is drawn with a white line on its casing and one on its bearing, which line up at the arm&#x27;s zero in both panels. Wrapping over 0 to 1 rotation, the wrap point is at the line on the casing, inside the travel, so the reading jumps by 360 degrees when the arm goes below zero. Wrapping over minus 0.5 to 0.5 rotations, the wrap point is 180 degrees from the line, where the arm never goes, and the reading follows the arm the whole way."><figcaption><p>Wrapping over [0, 1), the wrap point is at the line on the casing. Over [-0.5, 0.5) it is 180° from it, and the line has not moved.</p></figcaption></figure>
@@ -314,7 +314,7 @@ Imports for these examples: [`SmartMotorControllerConfig`](https://yams.yassrobo
 
 ## Use absolute encoders on a pivot
 
-The exact same external encoder setup described above works identically for [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) mechanisms (turrets, wrists, and any other single-axis rotational mechanism). The configuration API and all five setup steps are unchanged, just substitute your [`PivotConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/pivot-config) and the appropriate wrapper.
+The external encoder setup on this page works the same for [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) mechanisms (turrets, wrists, and any other single-axis rotational mechanism). The configuration API and all five setup steps are unchanged, just substitute your [`PivotConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/pivot-config) and the appropriate wrapper.
 
 ## Code reference
 
@@ -330,7 +330,7 @@ The arm example demonstrates configuring an arm with a CANcoder as its external 
 
 ## If it did not work
 
-* **The angle reads about twice your offset, or the offset is the wrong way.** Check the units above, and that the client had no offset of its own set when you read the value.
+* **The angle reads about twice your offset, or the offset is the wrong way.** Check the units in [Find your zero offset](#find-your-zero-offset), and that the client had no offset of its own set when you read the value.
 * **The angle jumps by 360° partway through the travel.** The wrap point is inside the travel; see [Choose the wrapping range](how-do-i-use-absolute-encoders-on-my-arm.md#choose-the-wrapping-range).
 * **The angle goes the wrong way.** See [Check your inversion](how-do-i-use-absolute-encoders-on-my-arm.md#check-your-inversion), or [Troubleshooting](../tutorials/troubleshooting.md).
 

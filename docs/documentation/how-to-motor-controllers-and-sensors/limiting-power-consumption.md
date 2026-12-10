@@ -17,7 +17,7 @@ A SPARK MAX or SPARK Flex only has a stator current limit. [`SparkWrapper`](http
 ## Before you start
 
 * Your mechanisms run in simulation, each with [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) called every loop. YAMS adds their current draw into one simulated battery: see [Battery simulation](../understanding/battery-simulation.md).
-* Each motor's telemetry is at `TelemetryVerbosity.HIGH`, so the current limits are published and tunable. The keys below are under `NT:/Mechanisms/<Mechanism>/<Motor>/`, as in [Live tuning keys and units](../reference/keys-and-units.md).
+* Each motor's telemetry is at `TelemetryVerbosity.HIGH`, so the current limits are published and tunable. The keys in this section are under `NT:/Mechanisms/<Mechanism>/<Motor>/`, as in [Live tuning keys and units](../reference/keys-and-units.md).
 
 {% stepper %}
 {% step %}

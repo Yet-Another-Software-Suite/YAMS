@@ -24,7 +24,7 @@ Two failures are worth seeing in motion.
 
 * **Always empty**: An encoder is not zeroed at the mechanism's zero, or one encoder counts the wrong way.
 * **Empty in some positions only**: Backlash or a loose pinion is using up the margin. See [Check your margin](how-do-i-set-up-easycrt.md#check-your-margin).
-* **Empty at the ends of travel**: The mechanism is past the travel you gave, or the travel is the whole unique range. See the warning above.
+* **Empty at the ends of travel**: The mechanism is past the travel you gave, or the travel is the whole unique range. See the warning at the top of this page.
 * **Angle is off by a fixed amount**: Encoder A's zero is off. The result follows encoder A.
 * **Angle is off by a whole number of pinion turns**: The readings were taken while moving, or encoder B's zero is off.
 * **Angle is mirrored**: Both encoders count the wrong way.

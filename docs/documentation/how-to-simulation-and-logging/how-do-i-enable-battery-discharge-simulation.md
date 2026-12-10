@@ -70,7 +70,7 @@ Discharge modeling only affects simulation. On a real robot [`BatterySim`](https
 {% step %}
 ### Make sure your mechanisms report accurate current draw
 
-The simulated battery only runs down as fast as the current your mechanisms draw, and that comes from each mechanism's physics simulation. If a mechanism's moment of inertia is guessed rather than measured, its simulated current draw, and so how fast it drains the battery, will be off. Set a real one on each [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) with [`withMomentOfInertia(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) before relying on discharge numbers: see [MOI](../understanding/turrets-wrists/README.md#moment-of-inertia) for how.
+The simulated battery only runs down as fast as the current your mechanisms draw, and that comes from each mechanism's physics simulation. If a mechanism's moment of inertia is guessed rather than measured, its simulated current draw, and so how fast it drains the battery, is off. Set a real one on each [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) with [`withMomentOfInertia(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) before relying on discharge numbers: see [MOI](../understanding/turrets-wrists/README.md#moment-of-inertia) for how.
 
 <figure><img src="../.gitbook/assets/battery-sim-mechanisms.png" alt="Six sketches of current over time. Arm: spikes when it starts and stops, then a steady draw to hold against gravity. Elevator: largest going up, steady to hold a height. Flywheel, shooter, rollers: very large while spinning up, small at speed, a bump on every shot. Pivot, turret, wrist: short bursts when starting and stopping. Swerve drive: eight motors, usually the largest draw. All together: the draws add up and overlapping peaks cause the deepest sag"><figcaption><p>When each kind of mechanism draws current.</p></figcaption></figure>
 {% endstep %}
@@ -225,7 +225,7 @@ BatterySim::EnableDischarge(15.0, wpi::units::volt_t{12.6}, wpi::units::ohm_t{0.
 {% endtabs %}
 
 {% hint style="info" %}
-Cover the whole range of charge, from `0` to `1`. Outside the points you give, the voltage stays at the nearest point's, so a curve missing the low or high end will not sag realistically there. See [Custom discharge curves](../understanding/battery-simulation.md#custom-discharge-curves) for choosing the points.
+Cover the whole range of charge, from `0` to `1`. Outside the points you give, the voltage stays at the nearest point's, so a curve missing the low or high end doesn't sag realistically there. See [Custom discharge curves](../understanding/battery-simulation.md#custom-discharge-curves) for choosing the points.
 {% endhint %}
 {% endstep %}
 

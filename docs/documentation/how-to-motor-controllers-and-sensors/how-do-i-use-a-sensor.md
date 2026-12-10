@@ -66,7 +66,7 @@ The circled value turns true while the arm is within 2° of 40°. You can also c
 You can add a simulated value to a `Sensor` you already have with [`addSimTrigger(field, value, condition)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor#simulation-methods). The value is a `HALValue` (`org.wpilib.hardware.hal.HALValue`), for example `HALValue.makeBoolean(true)`. For example, to add the arm condition to a sensor that doesn't have it yet:
 
 ```java
-// Fragment: coralSensor is the Sensor above, without its second withSimulatedValue
+// Fragment: coralSensor is the Sensor from the previous step, without its second withSimulatedValue
 coralSensor.addSimTrigger("Beam", HALValue.makeBoolean(true),
                           () -> arm.isNear(Degrees.of(40), Degrees.of(2))); // true while the arm is near 40 degrees
 ```

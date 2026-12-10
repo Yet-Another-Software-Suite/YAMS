@@ -42,7 +42,7 @@ A fragment of a flywheel motor config, with the line in place:
 * **[`withTelemetry(name, TelemetryVerbosity.HIGH)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry)**: Registered for you.
 * **[`withTelemetry(name, telemetryConfig)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) with a [`SmartMotorControllerTelemetryConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config.md)**: Registered for you.
 * **A mechanism, such as an [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md), [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md), [`Pivot`](../../../api-reference/java-reference/mechanisms/pivot.md) or [`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md), with [`withTelemetry(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) on its own config too**: Registered for you, for the mechanism's motor controllers.
-* **You call [`setupTelemetry(NetworkTable, NetworkTable)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry) yourself (Java)**: Call [`setupLiveTuning()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) afterwards, see below.
+* **You call [`setupTelemetry(NetworkTable, NetworkTable)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry) yourself (Java)**: Call [`setupLiveTuning()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) afterwards, as [Turn it on](#turn-it-on) shows.
 * **C++ with `TelemetryVerbosity::HIGH` and a subsystem on the config**: Registered for you when `SetupTelemetry()` runs.
 
 YAMS registers **one** `Live Tuning` command per subsystem (Commands v2) or mechanism (Commands v3). Every motor controller in that subsystem or mechanism joins the same command.
@@ -87,7 +87,7 @@ Using CTRE TalonFX or TalonFXS motors? Phoenix Tuner X can connect to your simul
 Like all tuning, live tuning can be **dangerous**. It's best to practice in simulation before the real robot.
 {% endhint %}
 
-The steps below are a first run with the arm from the [Arm tutorial](../../tutorials/arm/): `ArmSubsystem` in Commands v2 and C++, `ArmMechanism` in Commands v3. Its mechanism is named [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md) and its motor `ArmMotor`, so:
+These steps are a first run with the arm from the [Arm tutorial](../../tutorials/arm/): `ArmSubsystem` in Commands v2 and C++, `ArmMechanism` in Commands v3. Its mechanism is named [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md) and its motor `ArmMotor`, so:
 
 * The `Live Tuning` command is at `NT:/Tuning/ArmSubsystem/Live Tuning` (Commands v2 and C++, the subsystem's name) or `NT:/Tuning/ArmMechanism/Live Tuning` (Commands v3, the `Mechanism`'s [`getName()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry)).
 * The values you type are under `NT:/Tuning/Arm/ArmMotor/`.
@@ -164,7 +164,7 @@ Graph these two together. They are what you compare after every change:
 * `NT:/Mechanisms/Arm/ArmMotor/closedloop/setpoint/position`: where the arm is told to be.
 * `NT:/Mechanisms/Arm/ArmMotor/mechanism/position`: where it is.
 
-Add `NT:/Mechanisms/Arm/ArmMotor/motor/outputVoltage` too: it is how you find kG below.
+Add `NT:/Mechanisms/Arm/ArmMotor/motor/outputVoltage` too: the voltage that holds the arm still is how you find kG.
 
 {% hint style="warning" %}
 **You type degrees, you read rotations.** A setpoint typed as `15` (degrees) is graphed as `0.0417` (rotations). To graph in degrees, see [See both in the same units with AdvantageScope](../../reference/keys-and-units.md#see-both-in-the-same-units-with-advantagescope). All the units are in [Units: what you type and what you read](../../reference/keys-and-units.md#units-what-you-type-and-what-you-read).
@@ -322,7 +322,7 @@ A constant force spring pulls the carriage up with about the same force at every
 
 Don't copy kG from a calculation, or from the robot before the springs went on. Measure it.
 
-With a spring, holding the carriage with kP and reading the voltage (as the [Elevator tutorial's Tune it step](../../tutorials/elevator/tune.md) does) can land anywhere between the up and down voltages. So use the two voltages below instead. The steps below type the voltages into `closedloop/feedforward/kG`. You can type them into [`voltage/setpoint`](./#drive-a-motor-at-a-voltage) with `voltage/enabled` on instead, which takes the closed loop out of the way without zeroing any gains:
+With a spring, holding the carriage with kP and reading the voltage (as the [Elevator tutorial's Tune it step](../../tutorials/elevator/tune.md) does) can land anywhere between the up and down voltages. So use the two voltages instead. These steps type the voltages into `closedloop/feedforward/kG`. You can type them into [`voltage/setpoint`](./#drive-a-motor-at-a-voltage) with `voltage/enabled` on instead, which takes the closed loop out of the way without zeroing any gains:
 
 <figure><img src="../../.gitbook/assets/live-tuning-spring-test.png" alt="A bar chart of two voltages: plus 1.1 volts just makes the carriage creep up and minus 0.5 volts just makes it creep down. kG is halfway between them, 0.3 volts. kS is half the gap between them, 0.8 volts"><figcaption><p>Two voltages give kG and kS. Example values.</p></figcaption></figure>
 

@@ -86,7 +86,7 @@ Two gearings are involved, and they are not the same thing:
 * **The motor's gearing** (`motorToTurret`) goes in the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) with [`withGearing(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement). It is the whole reduction from the motor to the turret.
 * **The shared gear's gearing** is only needed in layout 4, to turn the solved angle into the turret angle.
 
-[`setEncoderPosition(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder) always takes the turret angle, and applies the motor's gearing itself. The tooth counts below are examples.
+[`setEncoderPosition(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder) always takes the turret angle, and applies the motor's gearing itself. The tooth counts in this example are placeholders.
 
 {% tabs %}
 {% tab title="Java" %}

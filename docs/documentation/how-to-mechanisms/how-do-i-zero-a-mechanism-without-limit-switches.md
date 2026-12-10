@@ -8,7 +8,7 @@ icon: arrows-down-to-line
 
 **Before you begin:** you need an arm or elevator subsystem, such as the one from the [Arm tutorial](../tutorials/arm/README.md).
 
-A motor's built-in encoder is **relative**: it only knows how far the mechanism has moved since it was last set. YAMS sets it once, when the robot code starts, to the starting position in your config. Everything after that is counted from there. If the mechanism was somewhere else at power on, or a belt skipped, every position is off by the same amount.
+A motor's built-in encoder is **relative**: it only measures how far the mechanism has moved since it was last set. YAMS sets it once, when the robot code starts, to the starting position in your config. Everything after that is counted from there. If the mechanism was somewhere else at power on, or a belt skipped, every position is off by the same amount.
 
 There are three ways to set it without a switch, from simplest to most automatic. They are alternatives: pick one. If you can add a sensor, an [absolute encoder](how-do-i-use-absolute-encoders-on-my-arm.md) or a [limit switch](how-do-i-home-a-mechanism-with-limit-switches.md) is more reliable than any of them.
 
@@ -53,7 +53,7 @@ public Command zeroHere() {
 ```
 {% endcode %}
 
-Bind it to a button the drive team will not press by accident, for example `m_operatorController.back().onTrue(elevator.zeroHere());`.
+Bind it to a button the drive team won't press by accident, for example `m_operatorController.back().onTrue(elevator.zeroHere());`.
 {% endtab %}
 
 {% tab title="Commands v3" %}
@@ -81,7 +81,7 @@ The robot can find the hard stop itself: drive the mechanism slowly toward it, a
 
 Use the `home()` command from [Home on demand: drive onto the switch](how-do-i-home-a-mechanism-with-limit-switches.md#optional-home-on-demand-by-driving-onto-the-switch), with two changes:
 
-* it stops on `isStalled()` below, instead of `isLowerSwitchPressed()`
+* it stops on `isStalled()`, in the following code, instead of `isLowerSwitchPressed()`
 * it sets the encoder to your hard stop, `Meters.of(0)` here, with `elevator.setMeasurementPositionSetpoint(Meters.of(0))` to hold it
 
 The stall check is the only new part, and it's the same for Commands v2 and v3:

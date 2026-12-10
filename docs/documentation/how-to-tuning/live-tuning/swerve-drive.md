@@ -311,7 +311,7 @@ Set `autoalign/enabled` to `true`. The robot drives to the pose with the current
 
 Change a gain and watch `NT:/Mechanisms/<name>/pose` on a 2D field. Changing a gain only resets that controller when the value actually changed. Raise `p` until the robot arrives quickly; if it overshoots or wobbles at the end, lower it or add a little `d`.
 
-**Check it:** the robot settles on the target, as in the pictures below.
+**Check it:** the robot settles on the target, as in the following pictures.
 {% endstep %}
 
 {% step %}

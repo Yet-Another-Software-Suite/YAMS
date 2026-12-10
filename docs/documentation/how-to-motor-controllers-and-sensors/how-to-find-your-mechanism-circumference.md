@@ -8,7 +8,7 @@ icon: ruler
 
 **Before you begin:** you need an elevator, linear slide or wheel with its [gearing](../reference/editor/config/gearing-and-units.md) set, and a ruler or the drum's or sprocket's datasheet.
 
-YAMS turns rotations into distance with the **mechanism circumference**: the distance the mechanism moves for one rotation of its final shaft (after the gearbox). If the circumference is wrong, every height is off by the same factor, and the gains you tune will not make sense.
+YAMS turns rotations into distance with the **mechanism circumference**: the distance the mechanism moves for one rotation of its final shaft (after the gearbox). If the circumference is wrong, every height is off by the same factor, and the gains you tune don't make sense.
 
 <figure><img src="../.gitbook/assets/image.png" alt="A swerve style wheel, its shaft, a gearbox and a NEO motor laid out in a row. The motor shaft is labelled Rotor, the shaft after the gearbox is labelled Mechanism, and the wheel&#x27;s outer edge is labelled Measurement. Rotor and Mechanism are an angle and angular velocity; Measurement is a distance and linear velocity."><figcaption><p>The circumference turns Mechanism rotations into a Measurement distance.</p></figcaption></figure>
 
@@ -27,7 +27,7 @@ The circumference belongs to the last part that turns: the drum, sprocket, pulle
 {% step %}
 ### Set it in YAMS
 
-Use **exactly one** of these methods in your [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). They all set the same value, so if you call more than one, the last call wins. Pick the one that matches what you can measure. Each line below is a fragment that goes in the config chain.
+Use **exactly one** of these methods in your [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). They all set the same value, so if you call more than one, the last call wins. Pick the one that matches what you can measure. Each line in the following example is a fragment that goes in the config chain.
 
 For example:
 

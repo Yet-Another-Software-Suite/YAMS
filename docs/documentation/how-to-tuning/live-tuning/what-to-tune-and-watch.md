@@ -24,7 +24,7 @@ Every tunable field has a read-only field that tells you whether your change wor
 
 For a velocity mechanism such as a flywheel, compare `mechanism/velocity` with `closedloop/setpoint/velocity` instead.
 
-Gains are in volts per rotation of error (per meter for linear mechanisms). See [Gain units](../../reference/keys-and-units.md#gain-units) below.
+Gains are in volts per rotation of error (per meter for linear mechanisms). See [Gain units](../../reference/keys-and-units.md#gain-units).
 {% endtab %}
 
 {% tab title="LQR" %}

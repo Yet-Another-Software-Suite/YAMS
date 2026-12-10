@@ -19,7 +19,7 @@ This builds on [How do I show my mechanisms on a 3D robot model?](./): set that 
 
 An elevator with moving stages has a component for each stage. Give its [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config) the stages with [`withStages`](../../reference/mechanism-configs/elevator-config.md#withstages): how far each moving stage travels relative to the stage below it, one height for each stage, the carriage last. The heights must add up to the elevator's maximum height, and without hard limits they set it.
 
-YAMS only knows the carriage's height, [`getHeight()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries). Where each stage below it sits depends on how the elevator is rigged, so there are two methods. Both return a pose for each moving stage:
+YAMS only measures the carriage's height, [`getHeight()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries). Where each stage below it sits depends on how the elevator is rigged, so there are two methods. Both return a pose for each moving stage:
 
 * in order from the stage nearest the fixed stage, to the carriage
 * the last pose is always the carriage, the same as [`getPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation)

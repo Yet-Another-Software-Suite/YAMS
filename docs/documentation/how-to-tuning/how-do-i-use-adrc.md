@@ -146,7 +146,7 @@ An elevator also needs [`withLinearClosedLoopController(true)`](https://yams.yas
 
 [`withClosedLoopRampRate(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) limits how fast the voltage changes; leave it off unless the mechanism needs it, since it slows the response and adds overshoot.
 
-**Check it:** in the graph below, `motor/outputVoltage` never goes past the limit.
+**Check it:** in the following graph, `motor/outputVoltage` never goes past the limit.
 {% endstep %}
 
 {% step %}

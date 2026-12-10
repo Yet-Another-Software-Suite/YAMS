@@ -1,7 +1,7 @@
 ---
 description: >-
   Step the simulated physics every millisecond from a Notifier, so a closed loop
-  running on the motor controller sees a fresh measurement on every run.
+  running on the motor controller gets a fresh measurement on every run.
 icon: microscope
 ---
 
@@ -11,7 +11,7 @@ A TalonFX, TalonFXS or SPARK can run its closed loop on the motor controller, on
 
 For most robots that is close enough. It stops being close enough with stiff gains. A loop that holds steady on the robot can oscillate in simulation. Gains tuned in simulation come out softer than the robot can take.
 
-A high fidelity simulation steps the physics every 1 ms instead, from a `Notifier`, so every run of the motor controller's loop sees where the mechanism actually is.
+A high fidelity simulation steps the physics every 1 ms instead, from a `Notifier`, so every run of the motor controller's loop gets where the mechanism actually is.
 
 {% hint style="info" %}
 This only changes simulation. Nothing on this page has any effect on the real robot.
@@ -43,7 +43,7 @@ This only changes simulation. Nothing on this page has any effect on the real ro
 {% step %}
 #### Set the simulation period to 1 ms
 
-Add [`withSimulationPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) to the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) of every motor the `Notifier` will step. For a swerve drive that is the drive motor and the azimuth motor of every module.
+Add [`withSimulationPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) to the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) of every motor the `Notifier` steps. For a swerve drive that is the drive motor and the azimuth motor of every module.
 
 {% tabs %}
 {% tab title="Java" %}

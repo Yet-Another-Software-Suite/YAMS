@@ -8,7 +8,7 @@ icon: house
 
 **Before you begin:** you need an arm or elevator subsystem, such as the one from the [Arm tutorial](../tutorials/arm/README.md), and a limit switch at one of its hard stops.
 
-A relative encoder only knows how far the mechanism has moved since the robot turned on, and a slipped belt or a skipped gear throws it off. A limit switch at a hard stop tells the mechanism where it is: when the mechanism presses it, the motor's encoder is set to that hard stop. This is homing. It works for arms, elevators, pivots and turrets.
+A relative encoder only measures how far the mechanism has moved since the robot turned on, and a slipped belt or a skipped gear throws it off. A limit switch at a hard stop tells the mechanism where it is: when the mechanism presses it, the motor's encoder is set to that hard stop. This is homing. It works for arms, elevators, pivots and turrets.
 
 [YAMG](https://yamg.yassrobotics.com) generates this code for you: turn on **Homing** in its form.
 
@@ -110,7 +110,7 @@ The trigger runs its command once each time the switch goes from released to pre
 {% step %}
 ### Optional: home on demand by driving onto the switch
 
-The trigger above homes the arm whenever it happens to press the switch. To home it on purpose (at the start of autonomous, or from a button in the pits), drive it slowly toward the switch until it's pressed, then set the encoder.
+The trigger from the previous step homes the arm whenever it happens to press the switch. To home it on purpose (at the start of autonomous, or from a button in the pits), drive it slowly toward the switch until it's pressed, then set the encoder.
 
 * A low voltage moves it without slamming the hard stop. Start around 1 to 2 volts, and raise it only if the arm doesn't move.
 * Negative voltage here moves the arm down toward the lower switch. Flip the sign if yours is the other way.
@@ -234,4 +234,4 @@ In REVLib 2027.0.0-alpha-7, the simulated SPARK sets its encoder back to its own
 
 ## If it did not work
 
-See the pitfalls above, or [Troubleshooting](../tutorials/troubleshooting.md).
+See [Common pitfalls](#common-pitfalls), or [Troubleshooting](../tutorials/troubleshooting.md).
