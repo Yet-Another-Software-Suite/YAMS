@@ -46,6 +46,15 @@ YAMS is an open-source FRC library for the mechanisms on your robot: arms, eleva
 
 The [project setup tutorial](https://yams.yassrobotics.com/documentation/tutorials/project-setup) walks through each step.
 
+### Nightly dev builds
+
+To try changes that aren't released yet, install a dev URL instead. A new dev build is made every night that `master` has changed. The [changelog](https://yams.yassrobotics.com/changelog/) lists what's in it under Upcoming changes.
+
+- Commands v2 (Java and C++): `https://cdn.yassrobotics.com/dev/yams/yams_commands2.json`
+- Commands v3 (Java): `https://cdn.yassrobotics.com/dev/yams/yams_commands3.json`
+
+Only the newest dev build is kept. Use a release at competitions.
+
 ## What it looks like
 
 An arm, ready to simulate, tune and command:
