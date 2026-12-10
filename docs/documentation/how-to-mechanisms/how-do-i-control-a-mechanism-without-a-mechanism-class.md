@@ -39,7 +39,7 @@ The fix is one command that sets both motors, which is what this page writes.
 
 ## The subsystem
 
-The code uses two SPARK MAXes (CAN IDs 4 and 5), each driving a NEO 1:1 to a 4 inch wheel. The gains are **placeholders**: with them the wheels reach roughly the right speed in simulation, but tune them for your robot with [Step 5: Tune it](../tutorials/arm/tune.md) (for a flywheel, find `kV` first, then `kP`).
+The code uses two SPARK MAXes (CAN IDs 4 and 5), each driving a NEO 1:1 to a 4 inch wheel. The gains are **placeholders**. With them the wheels reach roughly the right speed in simulation. Tune them for your robot with [Step 5: Tune it](../tutorials/arm/tune.md): for a flywheel, find `kV` first, then `kP`.
 
 {% tabs %}
 {% tab title="Commands v2" %}

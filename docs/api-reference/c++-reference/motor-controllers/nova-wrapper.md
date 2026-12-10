@@ -41,7 +41,8 @@ Where the closed loop runs depends on the controller (ThriftyLib 2027.0.0-alpha-
 * **A feedforward without a motion profile, such as a swerve drive motor's or flywheel's kS and kV, or an arm's kG**: on the Nova.
   * YAMS sends kS, kV, kA and kG to the slot's motion profile either way. The Nova applies them with the gravity type (cosine for an arm), with or without a motion profile, in plain position and velocity control too.
   * A velocity request only carries a feedforward force from `SetVelocity(velocity, force)`.
-  * In simulation, kS (by the sign of the velocity target, or of the position error) and kG apply in position and velocity control too. kV times the velocity target applies in velocity control. kA doesn't, since a plain velocity request has no acceleration target.
+  * In simulation, kS and kG apply in position and velocity control too. kS takes the sign of the velocity target, or of the position error.
+  * kV times the velocity target applies in velocity control. kA doesn't, since a plain velocity request has no acceleration target.
 * **[LQR](../math/lqr-controller.md), exponential profile or velocity trapezoidal profile**: On the SystemCore. YAMS runs the loop in a notifier, commands the Nova with voltage, and raises an alert (see [Alerts](nova-wrapper.md#alerts)).
 * **Continuous wrapping over any one rotation range of an absolute encoder closing the loop with 1:1 external encoder gearing**: On the Nova. The Nova wraps it itself (`AbsWrapping`), and YAMS sends each position target folded into `[0, 1)`. Positions are still reported in the configured range.
 * **Continuous wrapping of the motor's own encoder or a quadrature encoder, such as a swerve azimuth seeded from a CANcoder**: on the Nova. YAMS sends each target as the equivalent nearest the mechanism (at 3.2 rotations, a target of 0.25 is sent as 3.25). So the Nova's position loop takes the short way, like a SPARK MAX with a CANcoder.

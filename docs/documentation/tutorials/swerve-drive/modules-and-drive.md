@@ -1049,7 +1049,7 @@ Nothing drives yet, but the drive already runs in simulation.
 3. Open a **2D Field** tab and drag `NT:/Mechanisms/swerve/pose` onto it. That is the same pose [`drive.getField2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose) shows, which is published at `NT:/Mechanisms/swerve/field` for a dashboard such as Elastic.
 4. Open a **Swerve** tab and drag `NT:/Mechanisms/swerve/states/current` onto it.
 
-**What you should see:** the robot sits at (0, 0) in the corner of the field, facing away from the blue alliance wall, and the Swerve tab shows four modules with no speed.
+**What you should see:** the robot sits at (0, 0), the center of the field, facing away from the blue alliance wall. The Swerve tab shows four modules with no speed.
 
 **If not:**
 

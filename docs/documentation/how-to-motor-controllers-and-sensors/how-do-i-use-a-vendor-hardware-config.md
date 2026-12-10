@@ -139,7 +139,7 @@ A vendor config passed to [`withVendorConfig`](https://yams.yassrobotics.com/api
 <figure><img src="../.gitbook/assets/smc-config-layers.png" alt="Two stacks of layers applied top to bottom. With the reset on, the default, the controller starts from factory defaults, then your vendor config if you gave one, then your SmartMotorControllerConfig options. With the reset off it starts from whatever is already saved on the controller, so old settings you did not set stay."><figcaption><p>What the controller ends up with, with and without the reset.</p></figcaption></figure>
 
 {% hint style="warning" %}
-Always verify the final applied configuration on your hardware. Use your vendor's tuning tool (such as Phoenix Tuner X or REV Hardware Client) to confirm that YAMS didn't silently overwrite a setting you intended to keep from your vendor config.
+Always verify the final applied configuration on your hardware. Use your vendor's tuning tool, such as Phoenix Tuner X or REV Hardware Client. Confirm that YAMS didn't silently overwrite a setting you meant to keep from your vendor config.
 {% endhint %}
 
 ## Check it

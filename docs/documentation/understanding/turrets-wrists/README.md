@@ -12,7 +12,7 @@ Turrets and wrists are both a [`Pivot`](https://yams.yassrobotics.com/api-refere
 
 A pivot is controlled exactly like an arm, with one difference: a [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) does not account for gravity. It has no `kG`, its simulation applies no gravity, and it uses [`SimpleMotorFeedforward`](../../reference/editor/config/feedforward.md#withfeedforward) where an arm uses `ArmFeedforward`.
 
-That is the right model for a turret, which turns about a vertical axis, and for a wrist that is balanced about its shaft: neither needs voltage just to stay where it is. It also makes a pivot simpler to tune.
+That is the right model for a turret, which turns about a vertical axis, and for a wrist balanced about its shaft. Neither needs voltage just to stay where it is. It also makes a pivot simpler to tune.
 
 If your mechanism needs voltage to hold itself up, it needs gravity accounted for: use an [Arm](../arms/README.md).
 

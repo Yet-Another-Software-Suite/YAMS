@@ -134,7 +134,7 @@ The [Shooter/FlyWheels](../shooter-flywheels/motor-controller.md) tutorial has a
 
 There's also a [`withMomentOfInertia(length, mass)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) version, but it treats the length as an arm swinging from one end (1/3 x mass x length²), so it doesn't fit a wheel.
 
-**For your robot:** Set your own gearing (top speed = motor free speed / reduction, and keep your fastest shot below it), and your wheel's moment of inertia from its mass and radius. Work out a starting `kV` as 12 divided by the wheel's top speed in rotations per second.
+**For your robot:** Set your own gearing. Top speed = motor free speed / reduction, so keep your fastest shot below it. Set your wheel's moment of inertia from its mass and radius. Work out a starting `kV` as 12 divided by the wheel's top speed in rotations per second.
 
 Want the details? [SmartMotorControllerConfig](../../reference/editor/config/)
 {% endstep %}

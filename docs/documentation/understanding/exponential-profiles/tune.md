@@ -73,7 +73,7 @@ Start with the maximum voltage and a description of the mechanism, and let YAMS 
   * Good for: Starting closer to the real mechanism, so there is less to tune.
 
 {% hint style="info" %}
-**Start slower than you think the mechanism can go.** CTRE's advice for Motion Magic Expo: it's safer to start from a higher kV and kA than ideal, which gives a profile with a lower top velocity and acceleration. So if the starting values are in doubt, raise kV and kA (or start from a lower top velocity and acceleration). Bring them down once the mechanism follows the profile well.
+**Start slower than you think the mechanism can go.** CTRE's advice for Motion Magic Expo: it's safer to start from a higher kV and kA than ideal. That gives a profile with a lower top velocity and acceleration. So if the starting values are in doubt, raise kV and kA (or start from a lower top velocity and acceleration). Bring them down once the mechanism follows the profile well.
 {% endhint %}
 
 {% hint style="warning" %}

@@ -178,7 +178,7 @@ A slower loop reacts later to every error, so it can't use gains as high as a fa
 
 What this means in practice:
 
-* **Tune again whenever the loop moves.** On a SPARK or Thrifty Nova, that happens when you switch between a trapezoidal profile (runs on the controller) and an exponential profile or an [LQR controller](../../../understanding/lqr-controllers.md) (run on the SystemCore). Moving a mechanism to a different brand of motor controller can move the loop too.
+* **Tune again whenever the loop moves.** On a SPARK or Thrifty Nova, a trapezoidal profile runs on the controller. An exponential profile or an [LQR controller](../../../understanding/lqr-controllers.md) runs on the SystemCore. So the loop moves when you switch between them. Moving a mechanism to a different brand of motor controller can move the loop too.
 * **Tune again after changing** [**`withClosedLoopControlPeriod`**](closed-loop-control.md#withclosedloopcontrolperiod)**.** A different period is a different loop.
 * **Do not copy gains from another team or another robot** without checking where their loop ran and how fast.
 

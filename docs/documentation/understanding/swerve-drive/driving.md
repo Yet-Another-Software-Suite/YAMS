@@ -114,7 +114,7 @@ drive.setFieldRelativeChassisSpeeds(new ChassisVelocities(1.0, 0, 0));
 ```
 
 {% hint style="info" %}
-[`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) is the recommended way to turn raw joystick axes into a field-relative `ChassisVelocities` supplier; it handles deadbanding, axis cubing, and alliance-relative flipping so you don't have to write that math by hand. See [Swerve Input Stream](../../reference/swerve-input-stream/) for the full picture, or the [tutorial](../../tutorials/swerve-drive/) for a worked example.
+[`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) is the recommended way to turn raw joystick axes into a field-relative `ChassisVelocities` supplier. It handles deadbanding, axis cubing and alliance-relative flipping, so you don't have to write that math by hand. See [Swerve Input Stream](../../reference/swerve-input-stream/) for the full picture, or the [tutorial](../../tutorials/swerve-drive/) for a worked example.
 {% endhint %}
 
 A Commands v2 fragment, in the subsystem's constructor. `controller` is a `CommandGamepad`:

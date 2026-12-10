@@ -13,7 +13,10 @@ A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-refe
 
 1. **The vendor's motor controller object**, here a `SparkMax`.
 2. **The motor** that is plugged into it, here one NEO.
-3. **A [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)** that says what the motor controller should do: its control mode, PID and feedforward gains, motion profile, the gearing between the motor and the arm, where the arm starts, and how far the closed loop may take it.
+3. **A [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)** that says what the motor controller should do:
+   * its control mode, PID and feedforward gains, and motion profile
+   * the gearing between the motor and the arm
+   * where the arm starts, and how far the closed loop may take it
 
 YAMS applies the config to the `SparkMax` for you, and uses the same config to build the simulation.
 

@@ -10,12 +10,12 @@ This page explains how [`MecanumDrive`](../../api-reference/java-reference/mecan
 
 <figure><img src="../.gitbook/assets/mech-mecanum-how.png" alt="A flow diagram. You ask for a ChassisVelocities with vx, vy and omega. The kinematics, built from the wheel locations, turn it into four wheel speeds, one per motor, with no steering. Odometry combines wheel travel and the gyro into the robot&#x27;s pose, which feeds field relative driving, drive to pose and paths."><figcaption><p>From one chassis velocity to four wheels, and back to a pose.</p></figcaption></figure>
 
-A mecanum wheel has rollers set at 45 degrees around its rim. Each wheel pushes the robot both forward and sideways, so by spinning the four wheels at different speeds the robot can drive in any direction and turn at the same time, without steering anything.
+A mecanum wheel has rollers set at 45 degrees around its rim. Each wheel pushes the robot both forward and sideways. By spinning the four wheels at different speeds, the robot can drive in any direction and turn at the same time, without steering anything.
 
 You tell the drive how the whole robot should move, as a `ChassisVelocities`: forward speed, sideways speed and turn rate.
 
 * The drive's kinematics (WPILib's `MecanumDriveKinematics`, built from where each wheel is) turn that into a speed for every wheel.
-* Going the other way, the drive adds up how far each wheel has rolled, and combines it with the gyro to estimate where the robot is on the field, with WPILib's `MecanumDrivePoseEstimator`.
+* Going the other way, the drive adds up how far each wheel has rolled. It combines that with the gyro to estimate where the robot is on the field, with WPILib's `MecanumDrivePoseEstimator`.
 
 That pose is what makes field relative driving, drive to pose and path following possible.
 
@@ -242,21 +242,25 @@ public class MecanumMechanism implements Mechanism {
 [`updateTelemetry()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#telemetry-and-simulation) is what updates the pose estimate, so it must be called every loop even if you do not look at the telemetry.
 {% endhint %}
 
-A joystick's forward is negative Y and its right is positive X, so the sticks are negated: pushing forward drives forward, pushing left strafes left, and pushing the right stick left turns counterclockwise.
+A joystick's forward is negative Y and its right is positive X, so the sticks are negated:
+
+* Pushing forward drives forward.
+* Pushing left strafes left.
+* Pushing the right stick left turns counterclockwise.
 
 ## Driving the wheels yourself
 
-For anything the commands don't cover, call the drive's functions from your own command: closed loop [`setRobotRelativeChassisSpeeds`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop), [`setFieldRelativeChassisSpeeds`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop) and [`setWheelVelocities`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop), or open loop [`driveCartesian`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop), [`drivePolar`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop), [`setWheelDutyCycles`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) and [`setWheelVoltages`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop), as WPILib's [`MecanumDrive`](../../api-reference/java-reference/mecanum/mecanum-drive.md) does. [MecanumDrive](../../api-reference/java-reference/mecanum/mecanum-drive.md) in the API reference lists them all.
+For anything the commands don't cover, call the drive's functions from your own command. Closed loop: [`setRobotRelativeChassisSpeeds`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop), [`setFieldRelativeChassisSpeeds`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop) and [`setWheelVelocities`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop). Open loop: [`driveCartesian`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop), [`drivePolar`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop), [`setWheelDutyCycles`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) and [`setWheelVoltages`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop), as WPILib's [`MecanumDrive`](../../api-reference/java-reference/mecanum/mecanum-drive.md) does. [MecanumDrive](../../api-reference/java-reference/mecanum/mecanum-drive.md) in the API reference lists them all.
 
 ## Speed limits
 
 <figure><img src="../.gitbook/assets/mech-mecanum-desaturation.png" alt="Two bar charts of the four wheel speeds for driving forward at 2 meters per second, left at 0.5 and turning at 1.5 radians per second. As asked for, the front right wheel needs 3.03 meters per second, above the 2.5 maximum. With withMaximumWheelSpeed of 2.5 all four are slowed by the same factor, so the front right is at 2.5."><figcaption><p>Wheel speeds before and after they are limited.</p></figcaption></figure>
 
-When a move asks a wheel to go faster than [`withMaximumWheelSpeed`](../reference/mechanism-configs/mecanum-drive-config.md#speed-limits), every wheel is slowed by the same factor, so the robot still drives in the direction asked for, just slower. Driving diagonally while turning is where this happens most: the wheels that both drive and turn the robot add the two speeds together.
+When a move asks a wheel to go faster than [`withMaximumWheelSpeed`](../reference/mechanism-configs/mecanum-drive-config.md#speed-limits), every wheel is slowed by the same factor. So the robot still drives in the direction asked for, just slower. This happens most when driving diagonally while turning. The wheels that both drive and turn the robot add the two speeds together.
 
 ## Gains from simulation
 
-The gains in the example were found by driving the drive in simulation and changing one gain at a time, the way [Tune a mecanum drive](../how-to-tuning/live-tuning/mecanum-drive.md) does on a real robot. The robot weighs 30 lb, has 104 mm wheels 14 inches apart each way, and each motor's moment of inertia is a quarter of the robot's mass at the wheel's radius.
+The gains in the example were found by driving the drive in simulation and changing one gain at a time. [Tune a mecanum drive](../how-to-tuning/live-tuning/mecanum-drive.md) does the same on a real robot. The robot weighs 30 lb, with 104 mm wheels 14 inches apart each way. Each motor's moment of inertia is a quarter of the robot's mass at the wheel's radius.
 
 | Wheel motors                        | Wheel kV | Wheel kP | Translation P | Rotation P |
 | ----------------------------------- | -------- | -------- | ------------- | ---------- |
@@ -283,7 +287,7 @@ Call [`updateTelemetry()`](../../api-reference/java-reference/mecanum/mecanum-dr
 
 Vision measurements are added with [`addVisionMeasurement(pose, timestamp)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#odometry-and-vision), or with standard deviations, as for WPILib's `MecanumDrivePoseEstimator`.
 
-In simulation, call [`simIterate()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#telemetry-and-simulation) every loop. Each wheel motor is simulated from its `DCMotor` and gearing, and the robot's heading comes from the simulated wheels instead of the gyro, so the drive works without a gyro in simulation.
+In simulation, call [`simIterate()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#telemetry-and-simulation) every loop. Each wheel motor is simulated from its `DCMotor` and gearing. The robot's heading comes from the simulated wheels instead of the gyro, so the drive works without a gyro in simulation.
 
 ## Odometry pods
 

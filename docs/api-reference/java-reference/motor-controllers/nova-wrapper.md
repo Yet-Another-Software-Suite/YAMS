@@ -58,14 +58,15 @@ SmartMotorController motor = new NovaWrapper(
   * YAMS sends kS, kV, kA and kG to the slot's motion profile either way. The Nova applies them with the gravity type (cosine for an arm), with or without a motion profile, in plain position and velocity control too.
   * A velocity request only carries a feedforward force from [`setVelocity(velocity, force)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/NovaWrapper.html#setVelocity%28org.wpilib.units.measure.AngularVelocity,org.wpilib.units.measure.Force%29).
   * So a swerve drive motor or flywheel keeps its kS and kV on the Nova, and an arm without a profile keeps its kG.
-  * In simulation, kS (by the sign of the velocity target, or of the position error) and kG apply in position and velocity control too. kV times the velocity target applies in velocity control. kA doesn't, since a plain velocity request has no acceleration target.
+  * In simulation, kS and kG apply in position and velocity control too. kS takes the sign of the velocity target, or of the position error.
+  * kV times the velocity target applies in velocity control. kA doesn't, since a plain velocity request has no acceleration target.
 * YAMS sends the Nova a sensor-to-mechanism ratio, so targets, gains and soft limits are in mechanism rotations. kI and kD are sent as configured (per second).
 * The closed loop tolerance is the slot's allowable error.
 * The mechanism limits become the Nova's soft limits.
 * Live setters (gains, profile, tolerance, limits) update the Nova.
 * Continuous wrapping runs on the Nova over any one rotation range, such as `[-0.5, 0.5)` or `[0, 1)`.
   * For an absolute encoder (`ABS` or a `CanEncoder`) closing the loop with 1:1 external encoder gearing, the Nova wraps it itself (`absWrapping`). YAMS sends each position target folded into `[0, 1)`. Positions are still reported in the configured range.
-  * For the motor's own encoder or a quadrature encoder, YAMS sends each target as the equivalent nearest the mechanism (at 3.2 rotations, a target of 0.25 is sent as 3.25), so the Nova's position loop takes the short way.
+  * For the motor's own encoder or a quadrature encoder, YAMS sends each target as the equivalent nearest the mechanism, so the Nova's position loop takes the short way. At 3.2 rotations, a target of 0.25 is sent as 3.25.
   * A swerve azimuth seeded from a CANcoder runs entirely on the Nova, like a SPARK MAX with one.
 
 The closed loop runs on the SystemCore instead, which commands the Nova with voltage, for:

@@ -106,7 +106,7 @@ Small robots built to show one feature each.
 * **`advantage_kit`**: a swerve drive, an elevator, an arm and a shooter logged with AdvantageKit. The [AdvantageKit](tutorials/advantagekit-integration/README.md) tutorial walks through the same pattern.
 * **`shoot_on_the_move`** and **`collision_jerk_detection`**: the example robots for the [Advanced](advanced/README.md) pages [Shoot on the move](advanced/shoot-on-the-move/README.md) and [Collision and jerk detection](advanced/collision-jerk-detection/README.md), which go through them file by file.
 
-Most examples have tests that run the robot in simulation, and CI builds and tests every example whenever YAMS or the examples change, so they keep working with the current YAMS. Every example publishes its mechanisms' telemetry to NetworkTables under `Mechanisms/`. To record it to a file as well, see [How do I view my DataLog in AdvantageScope?](how-to-simulation-and-logging/how-do-i-view-my-datalog-in-advantagescope.md)
+Most examples have tests that run the robot in simulation. CI builds and tests every example whenever YAMS or the examples change, so they keep working with the current YAMS. Every example publishes its mechanisms' telemetry to NetworkTables under `Mechanisms/`. To record it to a file as well, see [How do I view my DataLog in AdvantageScope?](how-to-simulation-and-logging/how-do-i-view-my-datalog-in-advantagescope.md)
 
 ## Run one
 
@@ -167,7 +167,7 @@ The example's README lists its controls. If it has no README, look in `RobotCont
 
 <summary>Starting from the repository instead</summary>
 
-Copy the generated project's folder out of `examples/generated/` and open its `build.gradle`. Delete the block between `// YAMS_TESTING` and `// END_YAMS_TESTING`, which builds YAMS from the repository's source. Then install the YAMS vendordep for its framework: **WPILib: Manage Vendor Libraries**, then **Install new libraries (online)**, with `https://cdn.yassrobotics.com/yams_commands2.json` or `https://cdn.yassrobotics.com/yams_commands3.json` (see [Create a project and install YAMS](tutorials/project-setup/README.md)), and carry on from step 2.
+Copy the generated project's folder out of `examples/generated/` and open its `build.gradle`. Delete the block between `// YAMS_TESTING` and `// END_YAMS_TESTING`, which builds YAMS from the repository's source. Then install the YAMS vendordep for its framework, as in [Create a project and install YAMS](tutorials/project-setup/README.md). Run **WPILib: Manage Vendor Libraries**, then **Install new libraries (online)**, with `https://cdn.yassrobotics.com/yams_commands2.json` or `https://cdn.yassrobotics.com/yams_commands3.json`. Then carry on from step 2.
 
 </details>
 

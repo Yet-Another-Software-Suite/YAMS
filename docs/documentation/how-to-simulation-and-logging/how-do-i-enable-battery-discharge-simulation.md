@@ -68,7 +68,7 @@ The simulated battery only runs down as fast as the current your mechanisms draw
 
 The simulated battery keeps its charge from one simulated match to the next, like a real battery.
 
-* To start every simulated match or unit test from a full battery, call [`resetDischarge()`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) at the start of it: in your unit tests' setup, or wherever you reset robot state between simulated matches.
+* To start every simulated match or unit test from a full battery, call [`resetDischarge()`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) at the start of it. Put it in your unit tests' setup, or wherever you reset robot state between simulated matches.
 * [`disableDischarge()`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) turns discharge modeling back off.
 
 {% tabs %}
@@ -142,7 +142,7 @@ void Robot::RobotPeriodic() {
 
 ## Replace the state-of-charge curve (optional)
 
-[`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) lowers the resting voltage along a curve for a typical FRC sealed lead-acid battery: flat through most of the charge, then dropping quickly near empty. To model a different battery, such as a well-used one that sags earlier, or one you measured with a load tester, call [`replaceSOCInterpolation(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#custom-discharge-curves) with your own curve of state of charge to voltage, **before** [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation).
+[`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) lowers the resting voltage along a curve for a typical FRC sealed lead-acid battery. The curve is flat through most of the charge, then drops quickly near empty. To model a different battery, call [`replaceSOCInterpolation(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#custom-discharge-curves) with your own curve of state of charge to voltage. That could be a well-used battery that sags earlier, or one you measured with a load tester. Call it **before** [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation).
 
 {% tabs %}
 {% tab title="Java" %}

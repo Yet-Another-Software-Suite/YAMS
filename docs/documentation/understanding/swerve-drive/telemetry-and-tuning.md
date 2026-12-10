@@ -14,7 +14,10 @@ A swerve drive publishes poses, chassis velocities and module states. Those are 
 
 Like every other mechanism, [`SwerveDriveConfig.withTelemetry(name, TelemetryVerbosity)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) picks a preset of fields to publish. Each level includes everything below it:
 
-* **`LOW`:** everything a dashboard's swerve widget needs: the pose, the robot's rotation from odometry, the gyro's rotation, the current and desired chassis speeds and module states, and the modules' maximum speed.
+* **`LOW`:** everything a dashboard's swerve widget needs:
+  * the pose, the robot's rotation from odometry, and the gyro's rotation
+  * the current and desired chassis speeds and module states
+  * the modules' maximum speed
 * **`MID`:** adds the field-relative chassis speeds.
 * **`HIGH`:** adds the tuning keys.
 
@@ -60,7 +63,7 @@ config.withTelemetry("swerve", TelemetryVerbosity.HIGH);
 {% endhint %}
 
 {% hint style="warning" %}
-The `modules/drive/*` and `modules/azimuth/*` fields are **shared across every module**, not per-module. There is no way to tune a single module's PID or setpoint independently through this mechanism; it applies the same gains and setpoint to all modules on the drive at once.
+The `modules/drive/*` and `modules/azimuth/*` fields are **shared across every module**, not per-module. You can't tune one module's PID or setpoint on its own this way. It applies the same gains and setpoint to every module on the drive at once.
 {% endhint %}
 
 ### Using `SwerveDriveTelemetryConfig` directly
@@ -167,7 +170,7 @@ See [Telemetry](../telemetry.md) for how struct-encoded fields and verbosity pre
 
 ### Using `SwerveModuleTelemetryConfig` directly
 
-Pass a [`SwerveModuleTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config) instead of a verbosity level when you need to route a single module's telemetry somewhere specific, such as nesting its DataLog entries under the same prefix as the parent drive:
+Pass a [`SwerveModuleTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config) instead of a verbosity level to send one module's telemetry somewhere specific. For example, to nest its DataLog entries under the parent drive's prefix:
 
 ```java
 SwerveModuleTelemetryConfig telemetryCfg =

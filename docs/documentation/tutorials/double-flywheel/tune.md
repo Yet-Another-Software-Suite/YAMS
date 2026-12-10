@@ -24,7 +24,7 @@ Then tune with the YAMS Live Tuner, or by typing the values in AdvantageScope an
 
 {% tabs %}
 {% tab title="YAMS Live Tuner" %}
-The [YAMS Live Tuner](../../how-to-tuning/live-tuning/live-tuner.md) tunes both wheels of a double flywheel together: it checks each wheel before anything spins, then you send speeds and change gains while watching both on one graph.
+The [YAMS Live Tuner](../../how-to-tuning/live-tuning/live-tuner.md) tunes both wheels of a double flywheel together. It checks each wheel before anything spins. Then you send speeds and change gains while watching both on one graph.
 
 {% stepper %}
 {% step %}
@@ -56,7 +56,7 @@ The inversions are checked one wheel at a time, starting with `UpperFlyWheel`.
 1. Tick every item on the pre-motion checklist, leave **Current trip (A)** at 40, and press **Continue**.
 2. Tick the confirmation and press **Start voltage control**.
 3. Drag the voltage slider to the right and hold it. The upper wheel spins up. Let go once **Positive voltage moves forward** is ticked: the slider goes back to 0 V.
-4. If the wheel does not spin with the slider all the way to the right, select the number at the slider's right end, 1.00 V to start with, and raise it a little.
+4. If the wheel does not spin with the slider all the way to the right, raise the number at the slider's right end a little. It starts at 1.00 V.
 5. Press **Finish check**. `UpperFlyWheel` now reads **passed**.
 6. Choose `LowerFlyWheel` under **Wheel**, press **Start voltage control**, and do the same.
 

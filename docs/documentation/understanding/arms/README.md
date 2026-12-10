@@ -122,7 +122,7 @@ An arm that does not know where it is when the robot turns on has to be started 
 YAMS reads an absolute encoder through the motor controller, so it must be one that motor controller supports: see [Encoders](../../reference/editor/config/encoders.md#withexternalencoder). For any other encoder, read it yourself and call [`SmartMotorController.setEncoderPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder) once at startup.
 {% endhint %}
 
-[How do I use absolute encoders on my arm?](../../how-to-mechanisms/how-do-i-use-absolute-encoders-on-my-arm.md) has a complete example for each vendor, including the [zero offset](../../reference/editor/config/encoders.md#withexternalencoderzerooffset) that makes the encoder read 0 when the arm is level.
+[How do I use absolute encoders on my arm?](../../how-to-mechanisms/how-do-i-use-absolute-encoders-on-my-arm.md) has a complete example for each vendor. It includes the [zero offset](../../reference/editor/config/encoders.md#withexternalencoderzerooffset) that makes the encoder read 0 when the arm is level.
 
 ## ArmConfig options
 

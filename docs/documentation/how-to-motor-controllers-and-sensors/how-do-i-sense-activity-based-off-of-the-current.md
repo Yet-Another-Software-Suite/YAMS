@@ -18,7 +18,7 @@ This page builds on the `IntakeSubsystem` from [How do I set up an intake roller
 
 Simulation does not model a game piece, so this step has to be done on the real robot. Pick the threshold from your robot, not from this page.
 
-1. Deploy the intake from [How do I set up an intake roller?](../how-to-mechanisms/how-do-i-set-up-an-intake-roller.md) to the robot and open the motor's `current/stator` value under **NetworkTables > Mechanisms** as a graph (Elastic, AdvantageScope or the Glass graph widget).
+1. Deploy the intake from [How do I set up an intake roller?](../how-to-mechanisms/how-do-i-set-up-an-intake-roller.md) to the robot. Graph the motor's `current/stator` value under **NetworkTables > Mechanisms**, in Elastic, AdvantageScope or the Glass graph widget.
 2. Run the intake with nothing in it. Note the current once it is up to speed; a roller like this one often sits around 5 to 15 amps.
 3. Feed it a game piece and let it jam. Note how high the current goes and how long it stays there.
 
@@ -34,7 +34,7 @@ Choose a threshold between the two, well clear of both: if it runs at 10 A empty
 {% step %}
 ### Add the detection
 
-Add a `Debouncer` and a method to the intake class. The `Debouncer` only reports `true` once the current has stayed over the threshold for 0.1 seconds, so the short spike when the motor starts does not count as a game piece. These lines are a fragment: they go in the `IntakeSubsystem` (or `IntakeMechanism`) class, next to the `motor` field.
+Add a `Debouncer` and a method to the intake class. The `Debouncer` only reports `true` once the current has stayed over the threshold for 0.1 seconds. So the short spike when the motor starts does not count as a game piece. These lines are a fragment: they go in the `IntakeSubsystem` (or `IntakeMechanism`) class, next to the `motor` field.
 
 {% code title="IntakeSubsystem.java (fragment)" %}
 ```java

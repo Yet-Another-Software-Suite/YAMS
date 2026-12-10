@@ -25,7 +25,7 @@ YAMS only knows the carriage's height, [`getHeight()`](https://yams.yassrobotics
 
 In a cascading elevator, every stage is rigged to the one below it, so every stage moves at once. Use [`getCascadePose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation). Each stage moves its share of the carriage's height (its travel divided by the total travel), on top of the stage below it.
 
-For example, with stages of 0.6 m, 0.6 m and 0.5 m, a carriage at 0.85 m (halfway) puts stage 1 at 0.3 m, stage 2 at 0.6 m, and the carriage at 0.85 m.
+For example, take stages of 0.6 m, 0.6 m and 0.5 m. A carriage at 0.85 m (halfway) puts stage 1 at 0.3 m, stage 2 at 0.6 m, and the carriage at 0.85 m.
 
 <figure><img src="../../.gitbook/assets/howto-elevator-cascade-stages.gif" alt="Animation of a cascading elevator with a fixed stage, stage 1, stage 2 and a carriage, rising from 0 to 1.7 meters and back down. Every stage moves at the same time. A bar for each stage shows how far it has moved along the stage below it, and all three bars fill and empty together. At 0.9 meters stage 1 is at 0.32 meters, stage 2 at 0.64 meters and the carriage at 0.9 meters."><figcaption><p>A cascading elevator: every stage is always the same fraction of the way up the stage below it.</p></figcaption></figure>
 
@@ -121,7 +121,7 @@ Both need 2 or more stages, and throw an `ElevatorConfigurationException` withou
 
 ## Line up the stages
 
-Export each stage as its own component, as the robot model page's [Export the model](./#export-the-model) does for any part, in the order you publish the poses. Then zero each one as in [Line each part up with its pose](./#line-each-part-up-with-its-pose): a stage sits as it does with the elevator all the way down, moved by the same offset as the carriage.
+Export each stage as its own component, as the robot model page's [Export the model](./#export-the-model) does for any part, in the order you publish the poses. Then zero each one as in [Line each part up with its pose](./#line-each-part-up-with-its-pose). A stage sits as it does with the elevator all the way down, moved by the same offset as the carriage.
 
 ## Check it
 

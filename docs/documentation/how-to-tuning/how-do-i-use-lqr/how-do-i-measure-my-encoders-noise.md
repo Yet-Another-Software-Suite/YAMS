@@ -12,7 +12,7 @@ An LQR's **encoder trust** is how noisy the encoder is, as a standard deviation.
 * A way to get its log into AdvantageScope, as in [How do I view my DataLog in AdvantageScope?](../../how-to-simulation-and-logging/how-do-i-view-my-datalog-in-advantagescope.md).
 * AdvantageScope 2027, from the WPILib installer.
 
-The screenshots below use an example log of an arm resting at -20° on a NEO with a 60:1 reduction, and a flywheel held at 3,000 RPM, each with encoder noise added. Your numbers will differ.
+The screenshots below use an example log with encoder noise added. It has an arm resting at -20° on a NEO with a 60:1 reduction, and a flywheel held at 3,000 RPM. Your numbers will differ.
 
 ## Measure it
 
@@ -73,7 +73,7 @@ Set **Time Range** to **Full Log**, so the statistics cover the whole log.
 
 <figure><img src="../../.gitbook/assets/lqr-stats-4-time-range.png" alt="AdvantageScope 2027&#x27;s Statistics tab with rotor/position in the Measurements list and a bell-shaped histogram of its values. Box 1 is around the Time Range drop-down, set to Full Log."><figcaption><p>Time Range: Full Log.</p></figcaption></figure>
 
-If the log also has the mechanism moving, use **Visible Range** instead, and zoom the timeline to just the part where it holds still: motion in the range would count as noise.
+If the log also has the mechanism moving, use **Visible Range** instead. Zoom the timeline to just the part where it holds still, since motion in the range would count as noise.
 
 **Check it:** Count, at the top of the table, is the number of readings in the log, not 1 or a dash.
 {% endstep %}
@@ -113,7 +113,7 @@ For the example arm: 0.020 ÷ 60 × 360 = **0.12°**. For the example flywheel, 
     | `new MechanismGearing(GearBox.fromReductionStages(3, 4), Sprocket.fromStages("12:24"))`  | 3 × 4 × 2 = 24 |
 
     A sprocket written as a number, such as `new Sprocket(2)`, is a 1:2 step-up, which divides the ratio instead: print it to be sure. An elevator's circumference is what you gave [`withMechanismCircumference(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), or 2 × π × the drum radius.
-* **Count is 1, or the table shows dashes.** The time range does not cover the log: set Time Range to Full Log, or zoom the timeline to the part you want with Visible Range.
+* **Count is 1, or the table shows dashes.** The time range does not cover the log. Set Time Range to Full Log, or zoom the timeline to the part you want with Visible Range.
 * **Standard Deviation is 0.000 for `rotor/position` too.** The noise is smaller than one count of the encoder. Use one count divided by 3.5 (√12) instead. A NEO's built-in encoder counts 42 times a motor turn, so on a 60:1 arm one count is 360° ÷ (42 × 60) = 0.14°, and its trust about 0.04°.
 * **The mechanism has its own encoder,** such as an absolute encoder on the arm's shaft. Its field, `externalencoder/position`, is in rotations of the mechanism, so it rounds to 0.000 too: use one count of that encoder divided by 3.5. A 4,096-count encoder gives 0.088° ÷ 3.5 = 0.025°.
-* **The standard deviation is much larger than you expect.** Something moved: check the mechanism held still for the whole range, and that the robot was disabled or the flywheel's speed was steady.
+* **The standard deviation is much larger than you expect.** Something moved. Check the mechanism held still for the whole range. Check the robot was disabled, or the flywheel's speed was steady.

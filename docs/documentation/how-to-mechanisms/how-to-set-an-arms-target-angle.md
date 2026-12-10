@@ -8,7 +8,7 @@ icon: hand-fist
 
 This page assumes you already have an [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) in a subsystem. If you do not, build one with the [Arm tutorial](../tutorials/arm/) first; it ends with complete files you can copy.
 
-YAMS drives the arm to a target with **closed loop** control: you give it an angle, and its controller keeps adjusting the voltage until the encoder says the arm is there. **Open loop** commands ([`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)) send an output straight to the motor instead. [Open loop and closed loop](../tutorials/how-yams-drives-a-motor.md#open-loop-and-closed-loop) explains both.
+YAMS drives the arm to a target with **closed loop** control. You give it an angle, and its controller keeps adjusting the voltage until the encoder says the arm is there. **Open loop** commands ([`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)) send an output straight to the motor instead. [Open loop and closed loop](../tutorials/how-yams-drives-a-motor.md#open-loop-and-closed-loop) explains both.
 
 An arm's target is an `Angle` (`org.wpilib.units.measure.Angle`), for example `Degrees.of(25)`. YAMS gives you three ways to set it:
 

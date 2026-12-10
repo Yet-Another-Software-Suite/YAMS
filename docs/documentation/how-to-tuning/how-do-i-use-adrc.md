@@ -4,7 +4,7 @@ icon: wave-square
 
 # How do I use ADRC instead of PID?
 
-ADRC (active disturbance rejection control) replaces a PID controller and its feedforward. You tell it what kind of mechanism it drives and how quickly it should reach a setpoint, and it works out the rest: there is no kP, kI, kD, kS, kV or kG to tune. **ADRC in YAMS was written by FRC Team 8331**, who contributed it to YAMS.
+ADRC (active disturbance rejection control) replaces a PID controller and its feedforward. You tell it what kind of mechanism it drives and how quickly it should reach a setpoint. It works out the rest: there is no kP, kI, kD, kS, kV or kG to tune. **ADRC in YAMS was written by FRC Team 8331**, who contributed it to YAMS.
 
 This page sets one up and tunes it. [ADRC controllers](../understanding/adrc-controllers/) explains how it works.
 
@@ -136,7 +136,7 @@ An elevator also needs [`withLinearClosedLoopController(true)`](https://yams.yas
 
 * **12 V for normal use,** as in the examples. A move then comes out the same on a fresh battery and a tired one.
 * **About 6 V the first time on the robot,** so a wrong setting can't slam the mechanism. Raise it once the mechanism behaves.
-* **A lower limit needs a longer settling time.** The mechanism can't move as fast, and if the voltage sits at the limit for most of a move, a shorter settling time only adds overshoot.
+* **A lower limit needs a longer settling time.** The mechanism can't move as fast. If the voltage sits at the limit for most of a move, a shorter settling time only adds overshoot.
 
 [`withClosedLoopRampRate(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) limits how fast the voltage changes; leave it off unless the mechanism needs it, since it slows the response and adds overshoot.
 

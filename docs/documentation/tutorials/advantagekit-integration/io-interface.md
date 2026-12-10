@@ -110,4 +110,4 @@ AdvantageKit logs each field with its first letter capitalized, so `positionRota
 
 **Check:** build the project. It succeeds, and `ArmIOInputsAutoLogged` can be imported (it is generated under `build/generated`).
 
-**If it did not work:** if `ArmIOInputsAutoLogged` is not generated, check the line from [Add the AutoLog code generator](setup.md#add-the-autolog-code-generator), then clean the project with `gradlew clean` (Windows) or `./gradlew clean` (Linux/macOS) and build again. If it still does not generate, try commenting out the `annotationProcessor wpi.java.deps.wpilibAnnotations()` line and clean again.
+**If it did not work:** if `ArmIOInputsAutoLogged` is not generated, check the line from [Add the AutoLog code generator](setup.md#add-the-autolog-code-generator). Then clean the project with `gradlew clean` (Windows) or `./gradlew clean` (Linux/macOS), and build again. If it still does not generate, try commenting out the `annotationProcessor wpi.java.deps.wpilibAnnotations()` line and clean again.

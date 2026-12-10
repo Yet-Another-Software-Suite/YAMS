@@ -42,12 +42,12 @@ If it decreases, invert the encoder reading:
 {% step %}
 ### Check your gear ratio and mount
 
-The absolute encoder must complete **at most one full rotation** across the entire range of motion of the arm. Confirm this in the hardware client by moving the arm through its full travel and watching the encoder position, it must never wrap from 1 rotation back to 0 more than once.
+The absolute encoder must complete **at most one full rotation** across the entire range of motion of the arm. To confirm it, move the arm through its full travel and watch the encoder position in the hardware client. It must never wrap from 1 rotation back to 0 more than once.
 
 If the encoder is mounted directly on the arm's shaft (1:1), leave [`withExternalEncoderGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-external-encoder) unset. Only if the encoder is driven through a reduction, pass the encoder-to-mechanism ratio with `.withExternalEncoderGearing(...)`, and read the note on gearing in [Choose the wrapping range](how-do-i-use-absolute-encoders-on-my-arm.md#choose-the-wrapping-range).
 
 {% hint style="warning" %}
-If the gear ratio causes the encoder to exceed 1 rotation during the arm's range of motion, the encoder position will wrap unpredictably and **cannot** be used as the primary PID feedback device. Either remount the encoder closer to the mechanism output shaft or change the reduction so the encoder never exceeds 1 rotation.
+The gear ratio can make the encoder turn more than 1 rotation over the arm's range of motion. Then the encoder position wraps unpredictably, and it **cannot** be the primary PID feedback device. Either remount the encoder closer to the mechanism output shaft or change the reduction so the encoder never exceeds 1 rotation.
 {% endhint %}
 
 <figure><img src="../.gitbook/assets/smc-encoder-gearing-wrap.gif" alt="Animation of the same arm moving between hard stops 120 degrees apart, read through two encoder gearings. Each absolute encoder is drawn with a white line on its casing and a white line on its bearing, which line up at the wrap point. With a gearing of 2 the encoder turns 240 degrees, the lines never meet, and YAMS always reports the right angle. With a gearing of 4 the encoder needs 480 degrees, the lines meet partway through the travel, and YAMS then reports an angle 90 degrees too low."><figcaption><p>The same arm and hard stops. Both read [0, 1), so they wrap at the line on the casing. With a gearing of 2 the white lines never meet. With a gearing of 4 they do, and the reported angle is wrong.</p></figcaption></figure>

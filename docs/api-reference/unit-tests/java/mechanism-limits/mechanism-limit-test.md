@@ -13,7 +13,7 @@ Robot code that uses these triggers to stop a mechanism relies on them firing in
 
 ## Setup
 
-* Each trigger test runs on 12 cases: SPARK MAX (NEO), SPARK Flex (Vortex), TalonFXS (NEO), TalonFX (Kraken X60), Nova (NEO) and A301, each at a starting position inside the soft limits (expects `false`), and one just past the soft limit (expects `true`).
+* Each trigger test runs on 12 cases: SPARK MAX (NEO), SPARK Flex (Vortex), TalonFXS (NEO), TalonFX (Kraken X60), Nova (NEO) and A301. Each starts once inside the soft limits (expects `false`) and once just past the soft limit (expects `true`).
 * The starting position is set in the motor controller config, so the mechanism's simulation is seeded the normal way. Each trigger test runs one 20 ms scheduler cycle before reading the trigger.
 * Soft limits are -100° to 100° for the pivot and arm, and 0 m to 5 m for the elevator. The hard limits are a little wider at the bottom so the "past the lower limit" start can be built.
 * The Nova gets a trapezoidal profile, as it applies a feedforward only with a motion profile. The A301 runs on its 64:1 gearbox without current limits.

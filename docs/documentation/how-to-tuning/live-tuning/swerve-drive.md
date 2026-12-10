@@ -24,7 +24,7 @@ To learn these steps first, go through the [Swerve Drive tutorial's Tune it step
 
 `<name>` is the name given to [`SwerveDriveConfig.withTelemetry(name, ...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods). The keys are published at `TelemetryVerbosity.HIGH`.
 
-Only one mode drives the robot at a time. Auto-align outranks drive tuning, and drive tuning outranks azimuth tuning: turning on a mode turns the ones below it back off, in NetworkTables too, so the dashboard shows what is actually running.
+Only one mode drives the robot at a time. Auto-align outranks drive tuning, and drive tuning outranks azimuth tuning. Turning on a mode turns the ones below it back off, in NetworkTables too. So the dashboard shows what is actually running.
 
 {% hint style="warning" %}
 The tuning command is only published when both a translation and a rotation controller are set with [`withTranslationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and [`withRotationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods). Nothing you type is applied unless the command is running.

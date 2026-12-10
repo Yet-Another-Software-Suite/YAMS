@@ -13,7 +13,10 @@ A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-refe
 
 1. **The vendor's motor controller object**, here a `SparkMax`.
 2. **The motor** that is plugged into it, here one NEO.
-3. **A [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)** that says what the motor controller should do: its control mode, its PID and feedforward gains, the gearing between the motor and the flywheel, and how heavy the wheel is for the simulation.
+3. **A [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)** that says what the motor controller should do:
+   * its control mode, and its PID and feedforward gains
+   * the gearing between the motor and the flywheel
+   * how heavy the wheel is, for the simulation
 
 YAMS applies the config to the `SparkMax` for you, and uses the same config to build the simulation.
 
@@ -155,7 +158,7 @@ These gains are **placeholders**, worked out from the motor rather than tuned:
 * 12 volts divided by 63 rotations per second is about `0.19` volts for each rotation per second. That's the `kV` here.
 * `kP` of `0.2` adds 0.2 volts for each rotation per second (60 RPM) the wheel is too slow.
 
-**What to expect with them:** in simulation, the wheel reaches a 3000 RPM setpoint in well under a second, and holds it within a few tens of RPM, inside the 50 RPM band you use in step 3. A real wheel has friction, so it settles a little below the setpoint until you tune it in [Step 5: Tune it](tune.md).
+**What to expect with them:** in simulation, the wheel reaches a 3000 RPM setpoint in well under a second. It holds it within a few tens of RPM, inside the 50 RPM band you use in step 3. A real wheel has friction, so it settles a little below the setpoint until you tune it in [Step 5: Tune it](tune.md).
 
 **For your robot:** Work out your own starting `kV` the same way: 12 divided by your wheel's top speed in rotations per second. Then tune both gains in step 5.
 

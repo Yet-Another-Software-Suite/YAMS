@@ -4,7 +4,7 @@ icon: microchip
 
 # TunerX in simulation
 
-Phoenix Tuner X can connect to your simulation and show every simulated TalonFX and TalonFXS signal (position, velocity, closed loop error, applied voltage, current draw) as it would on real hardware. You can check gain behavior, confirm soft and hard limits trigger, and plot signals without a robot.
+Phoenix Tuner X can connect to your simulation, and show every simulated TalonFX and TalonFXS signal as it would on real hardware. That includes position, velocity, closed loop error, applied voltage and current draw. You can check gain behavior, confirm soft and hard limits trigger, and plot signals without a robot.
 
 {% hint style="info" %}
 This works because YAMS feeds its physics simulation results back to the simulated Talons through Phoenix's `getSimState()` API. It is specific to **CTRE TalonFX and TalonFXS** motors. REV SPARKs and the Thrifty Nova use WPILib's simulation, and are visible through AdvantageScope or Elastic over NetworkTables instead.

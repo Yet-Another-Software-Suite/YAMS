@@ -12,7 +12,7 @@ There are three ways to set it without a switch, from simplest to most automatic
 
 ## Always start in the same place
 
-Pick a position the mechanism can always rest in when the robot is turned on, usually against its lower hard stop, and tell YAMS that position with [`withStartingPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) on the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). A `Distance` starting position needs the drum size first, so it goes after [`withMechanismCircumference`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) (or [`withDrumRadius`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement)): without it, YAMS cannot turn meters into rotations and throws.
+Pick a position the mechanism can always rest in when the robot is turned on, usually against its lower hard stop. Tell YAMS that position with [`withStartingPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) on the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). A `Distance` starting position needs the drum size first, so it goes after [`withMechanismCircumference`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) (or [`withDrumRadius`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement)): without it, YAMS cannot turn meters into rotations and throws.
 
 {% code title="ElevatorSubsystem.java (fragment)" %}
 ```java
@@ -103,7 +103,7 @@ private boolean isStalled() {
 
 The speed check matters: the current also rises for a moment when the motor starts, but the mechanism is moving then. It is the same idea as [detecting a game piece from motor current](../how-to-motor-controllers-and-sensors/how-do-i-sense-activity-based-off-of-the-current.md).
 
-Put the soft limit at the hard stop. A soft limit inside it stops the mechanism short, so homing never finishes: on a TalonFX or TalonFXS, the Talon enforces the soft limits itself and stops the homing voltage too. See [Soft limits keep the mechanism off the switch](how-do-i-home-a-mechanism-with-limit-switches.md#soft-limits-keep-the-mechanism-off-the-switch).
+Put the soft limit at the hard stop. A soft limit inside it stops the mechanism short, so homing never finishes. On a TalonFX or TalonFXS, the Talon enforces the soft limits itself, and stops the homing voltage too. See [Soft limits keep the mechanism off the switch](how-do-i-home-a-mechanism-with-limit-switches.md#soft-limits-keep-the-mechanism-off-the-switch).
 
 ## Check it
 
@@ -113,7 +113,7 @@ Put the soft limit at the hard stop. A soft limit inside it stops the mechanism 
 
 ## If it did not work
 
-* **The position is off by the same amount every time.** Either the mechanism wasn't at the starting position when the code started, or the zero position in your code isn't where the hard stop really is.
+* **The position is off by the same amount every time.** Either the mechanism wasn't at the starting position when the code started, or your code's zero position isn't where the hard stop really is.
 * **Stall homing ends too early.** The threshold is too low, or the start up spike is longer than the debounce. Raise the threshold or the debounce time.
 * **Stall homing never ends.** The threshold is at or above the current limit, or the soft limit is inside the hard stop. Move the soft limit to the hard stop.
 * **Something else.** See [Troubleshooting](../tutorials/troubleshooting.md).

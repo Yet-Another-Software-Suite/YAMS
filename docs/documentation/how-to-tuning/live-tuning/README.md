@@ -18,7 +18,7 @@ This page shows how to turn it on, start it, change values and drive a motor at 
 .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH) // yams.core.telemetry.enums.TelemetryVerbosity
 ```
 
-`TelemetryVerbosity.HIGH` publishes the tunable values and registers the `Live Tuning` command. That is all most robots need. Live tuning also needs `.withControlMode(ControlMode.CLOSED_LOOP)` on the same config, and a subsystem (Commands v2) or mechanism (Commands v3) on it, from `new SmartMotorControllerConfig(this)`, [`withSubsystem(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) or [`withMechanism(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry): the command is registered with it.
+`TelemetryVerbosity.HIGH` publishes the tunable values and registers the `Live Tuning` command. That is all most robots need. Live tuning also needs `.withControlMode(ControlMode.CLOSED_LOOP)` on the same config. The config also needs a subsystem (Commands v2) or mechanism (Commands v3), since the command is registered with it. Set it with `new SmartMotorControllerConfig(this)`, [`withSubsystem(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) or [`withMechanism(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry).
 
 Only what the config has is published. The motion profile keys, `closedloop/motionprofile/...`, only exist when the config has a profile, such as [`withTrapezoidalProfile(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) or [`withExponentialProfile(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control), and `closedloop/feedforward/kG` only with a feedforward.
 
@@ -97,7 +97,7 @@ For your own robot, swap in your subsystem's class name and the names you gave [
 {% step %}
 ### Run the code in simulation
 
-Run the robot code in simulation and go through these steps there first. In simulation you are tuning the [`withSimClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides) and [`withSimFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides) gains: the simulation uses those when they are set, so the values the dashboard starts at, and the ones you find, belong in the `withSim...` lines.
+Run the robot code in simulation and go through these steps there first. In simulation you are tuning the [`withSimClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides) and [`withSimFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides) gains. The simulation uses those when they are set. So the values the dashboard starts at, and the ones you find, belong in the `withSim...` lines.
 
 **Check it:** the arm shows on the simulation's `Mechanism2d` and `NT:/Mechanisms/Arm/ArmMotor/mechanism/position` updates.
 {% endstep %}
@@ -230,10 +230,10 @@ Tune the feedforward first, then the feedback, then the motion profile last, one
 
 ### What is different on a real robot
 
-Use the same order on the robot, and start again from the tutorial's placeholder gains rather than trusting the simulation's: the simulation does not know about friction, cables, springs or a slightly wrong mass.
+Use the same order on the robot. Start again from the tutorial's placeholder gains, rather than trusting the simulation's. The simulation does not know about friction, cables, springs or a slightly wrong mass.
 
 * **kS is real.** The simulation has almost no friction, so kS there is near 0. On the robot, find the voltage that just starts the mechanism moving with [Drive a motor at a voltage](./#drive-a-motor-at-a-voltage).
-* **Friction and binding make kG and kS harder to read.** Holding an arm or elevator with kP and reading the voltage lands anywhere between the voltage that moves it up and the one that lets it move down. Find both with a voltage, then use `kG = (up + down) / 2` and `kS = (up - down) / 2`.
+* **Friction and binding make kG and kS harder to read.** If you hold an arm or elevator with kP and read the voltage, it can land anywhere between the voltage that moves it up and the one that lets it move down. Find both with a voltage, then use `kG = (up + down) / 2` and `kS = (up - down) / 2`.
 * **Springs change kG.** A constant force spring on an elevator does part of the motor's job: see [Elevators with a constant force spring](./#elevators-with-a-constant-force-spring).
 * **The robot gains go in different lines.** Copy what you find on the robot into [`withClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control), not the `withSim...` lines.
 
@@ -302,7 +302,7 @@ Set `voltage/enabled` to `false`. The voltage goes to 0, the closed loop starts 
 
 **Loosely coupled followers** are driven at the same voltage, each with its own inversion, and their closed loops stop and start again with the leader's.
 
-**When the `Live Tuning` command ends**, because you stopped it or another command for the subsystem or mechanism interrupted it, the voltage stops too. YAMS turns the voltage off, sets `voltage/enabled` back to `false` so the voltage is not applied again as soon as the command starts again, and the closed loop holds the setpoint.
+**When the `Live Tuning` command ends**, the voltage stops too. That's when you stop it, or another command for the subsystem or mechanism interrupts it. YAMS turns the voltage off, and the closed loop holds the setpoint. YAMS also sets `voltage/enabled` back to `false`, so the voltage isn't applied again as soon as the command starts again.
 
 {% hint style="warning" %}
 A voltage has no speed limit and no motion profile. Start low, keep the mechanism away from its hard stops, and keep a hand on disable. On an arm or elevator, a voltage too small to hold it up lets it fall.
@@ -352,7 +352,7 @@ Lower `closedloop/feedforward/kG` slowly until the carriage just creeps downward
 {% step %}
 ### Check it at the bottom, middle and top
 
-With only the feedforward, the carriage should stay where you leave it at every height. "Constant force" springs are not perfectly constant, and each stage of a multi stage elevator can have its own springs. If the carriage drifts at one end, use the kG that holds best in the range you care about most and let kP hold the rest.
+With only the feedforward, the carriage should stay where you leave it at every height. "Constant force" springs are not perfectly constant, and each stage of a multi stage elevator can have its own springs. If the carriage drifts at one end, use the kG that holds best in the range you care about most. Let kP hold the rest.
 
 **Check it:** the carriage holds at the heights you use most.
 {% endstep %}

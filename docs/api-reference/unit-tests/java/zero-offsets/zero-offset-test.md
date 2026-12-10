@@ -22,7 +22,14 @@ Checks `withExternalEncoderZeroOffset`: the zero offset is the angle the absolut
 ## Tests
 
 * **`encoderReadsZeroWhereTheMechanismIsAtZero`**: runs on each of the 11 absolute encoders under each of the 4 controllers: 44 cases.
-  * The encoder holds the 40° offset in its own terms: a CANcoder's `MagnetOffset`, a CANdi's PWM1 `AbsoluteSensorOffset`, a SPARK CAN encoder's duty cycle offset, a Thrifty zero offset for a Nova or CAN Encoder, or a SPARK absolute encoder's zero offset. (The A301 applies the offset to its readings instead.)
+  * The encoder holds the 40° offset in its own terms:
+    * a CANcoder's `MagnetOffset`
+    * a CANdi's PWM1 `AbsoluteSensorOffset`
+    * a SPARK CAN encoder's duty cycle offset
+    * a Thrifty zero offset for a Nova or CAN Encoder
+    * a SPARK absolute encoder's zero offset
+
+    The A301 applies the offset to its readings instead.
   * After 2.5 seconds driving to 100°, the simulated mechanism and the mechanism reading are within 5° of 100° (within a rotation), and the encoder reads within 5° of 100°.
 * **`negativeZeroOffsetIsTheSameAngleWithinARotation`**: A zero offset of -10° is stored as 350°.
 * **`withoutAnAbsoluteEncoder`**: With a 40° zero offset but no absolute encoder, a SPARK, Nova or A301 throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html). A Talon ignores the offset: the mechanism reads within 5° of 0° at the start, and after driving to 100° both the simulated mechanism and the reading are within 5° of 100°. Runs on each of the 9 setups under each of the 4 controllers: 36 cases.

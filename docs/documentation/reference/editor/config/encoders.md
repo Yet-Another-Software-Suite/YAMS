@@ -259,7 +259,7 @@ The zero offset and the wrapping range work together, and the order matters: **t
 What this means in practice:
 
 * **The white lines tell you where the wrap is only when there is no zero offset.** Once an offset is set, work from the mechanism's zero instead.
-* **Set the zero offset first, then choose the range.** With the offset at the mechanism's zero and wrapping over \[-0.5, 0.5), a 1:1 encoder wraps as far from zero as it can, however it was installed.
+* **Set the zero offset first, then choose the range.** Put the offset at the mechanism's zero, and wrap over \[-0.5, 0.5). Then a 1:1 encoder wraps as far from zero as it can, however it was installed.
 * **A geared encoder is still limited to one turn.** The same rule applies to the encoder's own shaft: 180° of the encoder is `180° / gearing` of the mechanism. See [Only gear an absolute encoder if it cannot wrap](encoders.md#only-gear-an-absolute-encoder-if-it-cannot-wrap).
 
 #### Where each motor controller applies them

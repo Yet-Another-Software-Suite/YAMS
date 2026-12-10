@@ -8,7 +8,7 @@ This page explains what an exponential profile is, when to use one, and how YAMS
 
 ## What is a motion profile?
 
-A motion profile is a trajectory that defines how a mechanism should move from one position to another over time. Instead of commanding a mechanism to instantly jump to a target position (which would require infinite acceleration), motion profiles generate a smooth path that respects the physical limitations of your system.
+A motion profile is a trajectory that defines how a mechanism should move from one position to another over time. Jumping to a target position instantly would take infinite acceleration. Instead, a motion profile makes a smooth path that respects your system's physical limits.
 
 Motion profiles output a series of intermediate setpoints (position and velocity) that your closed-loop controller tracks. This results in:
 

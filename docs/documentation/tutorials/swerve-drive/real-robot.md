@@ -50,7 +50,7 @@ The `Pigeon2` is 14. Set the `SparkMax` IDs with the REV Hardware Client, and th
 
 The IDs must also be on the right module. Turn the front left wheel by hand, about a quarter turn of steering, and watch `NT:/Mechanisms/swerve/modules/frontleft/encoder`. Do the same for the other three.
 
-**What you should see:** every device shows up in its tool with the ID in the table, no two devices share an ID, and turning a wheel changes only that module's `encoder`.
+**What you should see:** every device shows up in its tool with the ID in the table, and no two devices share an ID. Turning a wheel changes only that module's `encoder`.
 
 **If not:**
 
@@ -164,7 +164,7 @@ The gains from step 1 are placeholders. Tune the real modules on blocks, azimuth
 
 Copy the gains you find into `buildAzimuthCfg()` and `buildDriveCfg()` (C++: `ConfigureAzimuth` and `ConfigureDrive`), then deploy again. Values typed on the dashboard are lost when the code restarts.
 
-**What you should see:** stepping `modules/azimuth/angle` between `0` and `90` snaps every wheel to the angle without shaking, and a `modules/drive/velocity` of `1` holds each wheel's measured speed at 1 m/s.
+**What you should see:** stepping `modules/azimuth/angle` between `0` and `90` snaps every wheel to the angle without shaking. A `modules/drive/velocity` of `1` holds each wheel's measured speed at 1 m/s.
 
 **If not:** the modules are still slow, or shake. See [When tuning does not help](../troubleshooting.md#when-tuning-does-not-help).
 {% endstep %}

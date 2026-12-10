@@ -168,7 +168,7 @@ See [Digital Inputs - Hardware](https://docs.wpilib.org/en/latest/docs/hardware/
 Code ported from an older robot often reads `!input.get()`, because the older controllers' pull-up made a pressed switch read `false`. On a SystemCore that reads backwards, and the mechanism homes whenever the switch is _not_ pressed.
 
 {% hint style="danger" %}
-Never wire a switch between the power and ground pins, as switches on older controllers were wired between signal and ground: closing it connects power directly to ground, which trips the SystemCore's protection.
+Never wire a switch between the power and ground pins, the way switches on older controllers were wired between signal and ground. Closing it connects power directly to ground, which trips the SystemCore's protection.
 {% endhint %}
 
 Check the switch before trusting it: press it by hand and watch the field on your dashboard.
@@ -183,7 +183,7 @@ A homing command doesn't get around this. On a TalonFX or TalonFXS in `CLOSED_LO
 
 Home with `onTrue`. It sets the encoder once, the moment the switch is pressed (the rising edge).
 
-* **Not `whileTrue`, or an `if` in `periodic()`:** those set it every loop while the switch is held. A mechanism often rests on its lower switch for most of a match, so that's a write to the motor controller every 20 ms, and a Talon waits for each one to be acknowledged. It also holds the encoder at the hard stop while the switch is pressed, so the encoder doesn't follow the mechanism through the last bit of the switch's travel.
+* **Not `whileTrue`, or an `if` in `periodic()`:** those set it every loop while the switch is held. A mechanism often rests on its lower switch for most of a match. So that's a write to the motor controller every 20 ms, and a Talon waits for each one to be acknowledged. It also holds the encoder at the hard stop while the switch is pressed. So the encoder doesn't follow the mechanism through the last bit of the switch's travel.
 * **Not `onFalse`:** that's the falling edge. It homes as the mechanism leaves the switch, and where that happens depends on which way the mechanism moves and on the switch's hysteresis.
 
 ### The switch is not where the hard stop is

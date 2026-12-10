@@ -22,7 +22,7 @@ Then tune with the YAMS Live Tuner, or by typing the values in AdvantageScope an
 
 {% tabs %}
 {% tab title="YAMS Live Tuner" %}
-The [YAMS Live Tuner](../../how-to-tuning/live-tuning/live-tuner.md) is a web page that walks you through it: it checks the arm before anything moves, then you send setpoints and change gains while watching a graph.
+The [YAMS Live Tuner](../../how-to-tuning/live-tuning/live-tuner.md) is a web page that walks you through it. It checks the arm before anything moves. Then you send setpoints and change gains while watching a graph.
 
 {% stepper %}
 {% step %}
@@ -54,7 +54,7 @@ Open [tuning.yassrobotics.com](https://tuning.yassrobotics.com/), pick **Simulat
 1. Tick every item on the pre-motion checklist, leave **Current trip (A)** at 40, and press **Continue**.
 2. Tick the confirmation and press **Start voltage control**.
 3. Drag the voltage slider all the way to the right and hold it. The arm swings up, and with no closed loop it keeps going until its hard stop, so let go once **Positive voltage moves forward** is ticked. The slider goes back to 0 V when you let go.
-4. If the arm does not move with the slider all the way to the right, select the number at the slider's right end, 1.00 V to start with, and raise it a little. The number at the left end sets how far the slider goes the other way.
+4. If the arm does not move with the slider all the way to the right, raise the number at the slider's right end a little. It starts at 1.00 V. The number at the left end sets how far the slider goes the other way.
 5. Press **Finish check**.
 
 <figure><img src="../../.gitbook/assets/live-tuner-tutorial-arm-inversions.png" alt="Holding 1 V: Positive voltage moves forward is ticked, the position reads 41.7 degrees, and Finish check is enabled"><figcaption><p>At 1 V the arm swings up, so <strong>Positive voltage moves forward</strong> is ticked.</p></figcaption></figure>

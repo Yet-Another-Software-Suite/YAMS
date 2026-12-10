@@ -15,7 +15,7 @@ Checks that every motor controller follows a trapezoidal profile from each close
 ## Tests
 
 * **`rotaryFollowsProfile`**: A rotating mechanism with no gravity (0.1 kg m², `SimpleMotorFeedforward`, kP = 10) follows a 1 rotation per second, 4 rotations per second squared profile from 0 to 1.5 rotations.
-* **`armFollowsProfile`**: an arm under gravity (0.1 kg m², 0.5 m long, `ArmFeedforward`, kP = 10) in a `SingleJointedArmSim` follows a 0.5 rotation per second, 2 rotations per second squared profile, from -30 to 90 degrees.
+* **`armFollowsProfile`**: an arm under gravity in a `SingleJointedArmSim` follows a profile from -30 to 90 degrees. The arm is 0.1 kg m² and 0.5 m long, with `ArmFeedforward` and kP = 10. The profile is 0.5 rotations per second and 2 rotations per second squared.
 * **`elevatorFollowsProfile`**: A 10 kg elevator with a 0.02 m drum (`ElevatorFeedforward`, kP = 40) in an `ElevatorSim` follows a 0.4 m/s, 1 m/s² profile from 0.1 m to 0.6 m. Skipped for the A301, whose motor cannot lift it at that speed.
 
 ## Run it
