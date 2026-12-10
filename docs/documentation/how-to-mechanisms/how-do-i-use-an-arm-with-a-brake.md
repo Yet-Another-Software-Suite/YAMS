@@ -4,6 +4,10 @@ icon: hand
 
 # How do I use an arm with a brake?
 
+**Goal:** let a brake module hold your arm, so the motor rests between moves.
+
+**Before you begin:** you need an arm that's configured and tuned, as in [How do I configure and tune an arm?](how-do-i-configure-and-tune-an-arm.md), with a brake module on it.
+
 Some arms have a brake module that holds the arm so the motor can stop working. That saves battery and keeps the motor cool on an arm that holds a heavy load for a long time.
 
 <figure><img src="../.gitbook/assets/mech-arm-brake.png" alt="Four stages: when the motor drives, the brake lets go, by itself or on command; the arm moves with runTo; when the motor stops driving, the brake bites and holds the arm; then the motor output is zero, so it draws no current and makes no heat. A graph of motor current shows a spike while moving, a steady holding current until the brake bites, and then almost none, where an arm without a brake would draw holding current forever."><figcaption><p>The brake holds the arm once the motor stops driving it.</p></figcaption></figure>
@@ -13,8 +17,6 @@ This is not `MotorMode.BRAKE`. [Brake mode](../reference/editor/config/motor-bas
 {% endhint %}
 
 Most brake modules are **automatic**: they bite on their own when the motor stops driving and let go when it drives again, with nothing for your code to command. Some are **manual**, released by a solenoid or a servo that your code controls. Check which yours is, because it changes what you can do. YAMS has no brake class of its own for either kind.
-
-**Before you begin:** you need an arm that's configured and tuned, as in [How do I configure and tune an arm?](how-do-i-configure-and-tune-an-arm.md), with a brake module on it.
 
 ## What to aim for
 

@@ -7,6 +7,10 @@ icon: sliders
 
 # How do I write my own mechanism command?
 
+**Goal:** write a command for a YAMS mechanism when the built-in commands don't do what you need.
+
+**Before you begin:** you need a subsystem with a YAMS mechanism, such as the [Arm tutorial](../tutorials/arm/README.md)'s arm.
+
 The built-in commands, [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control), cover most needs. When they don't, set the target yourself with the mechanism's **setpoint functions**. For example, when:
 
 * the target needs extra logic every loop
@@ -18,8 +22,6 @@ This page shows each case.
 [Mechanism commands and setpoints](../reference/controlling-a-mechanism.md#setpoint-functions) lists every setpoint function for each mechanism.
 
 <figure><img src="../.gitbook/assets/setpoint-two-ways.png" alt="Two paths to the same SmartMotorController. A command helper such as arm.run returns a Command that requires the subsystem; a button binding or auto sequence schedules it, and the scheduler stops it when another command needs the mechanism. A direct setpoint method such as arm.setMechanismPositionSetpoint returns nothing and sets the target at once; it is called from your own code, such as a custom command, an IO class or a state machine, and nothing is scheduled."><figcaption><p>A built-in command and a setpoint function end at the same motor controller.</p></figcaption></figure>
-
-**Before you begin:** you need a subsystem with a YAMS mechanism, such as the [Arm tutorial](../tutorials/arm/README.md)'s arm.
 
 ## The rules
 

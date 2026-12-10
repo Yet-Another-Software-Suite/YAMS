@@ -4,11 +4,13 @@ icon: chart-line
 
 # How do I use exponential profiles?
 
+**Goal:** move a mechanism with an exponential profile, which follows how a DC motor really accelerates, instead of a trapezoidal one.
+
+**Before you begin:** you need a mechanism with a closed loop and a feedforward, such as the one from the [Arm tutorial](../tutorials/arm/README.md).
+
 An exponential profile plans a move the way a DC motor actually moves: hard acceleration at first, then less as it nears top speed. Every [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) in YAMS supports them. This is the short version: [Exponential profiles](../understanding/exponential-profiles/README.md) has the full explanation and the tuning steps.
 
 <figure><img src="../.gitbook/assets/exponential-profile-compare.png" alt="Two graphs. Setpoint velocity over time: a trapezoidal profile ramps in a straight line to a flat top, an exponential profile rises quickly and curves over near top speed. Acceleration against speed: the motor&#x27;s available acceleration falls to zero at top speed, the exponential profile follows it, and the trapezoidal profile asks for a constant acceleration the motor cannot give at high speed"><figcaption><p>The two profiles, and why the motor can follow one more easily than the other.</p></figcaption></figure>
-
-**Before you begin:** you need a mechanism with a closed loop and a feedforward, such as the one from the [Arm tutorial](../tutorials/arm/README.md).
 
 ## Use one
 

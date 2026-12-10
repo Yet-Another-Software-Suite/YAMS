@@ -7,6 +7,10 @@ icon: microscope
 
 # How do I run a high fidelity simulation?
 
+**Goal:** make a simulated TalonFX, TalonFXS or SPARK run its closed loop against a fresh measurement every millisecond, so stiff gains behave in simulation as they do on the robot.
+
+**Before you begin:** you need a mechanism on a TalonFX, TalonFXS or SPARK that runs its closed loop on the motor controller. [Where the closed loop runs](../understanding/where-the-closed-loop-runs.md) explains which do.
+
 A TalonFX, TalonFXS or SPARK can run its closed loop on the motor controller, once every millisecond (1 kHz). By default YAMS steps the simulated physics once every 20 ms. Between two steps, the simulated motor controller runs its loop 20 times against a measurement that has not changed. A real controller would do the same if its encoder only updated every 20 ms.
 
 For most robots that is close enough. It stops being close enough with stiff gains. A loop that holds steady on the robot can oscillate in simulation. Gains tuned in simulation come out softer than the robot can take.
@@ -16,8 +20,6 @@ A high fidelity simulation steps the physics every 1 ms instead, from a `Notifie
 {% hint style="info" %}
 This only changes simulation. Nothing on this page has any effect on the real robot.
 {% endhint %}
-
-**Before you begin:** you need a mechanism on a TalonFX, TalonFXS or SPARK that runs its closed loop on the motor controller. [Where the closed loop runs](../understanding/where-the-closed-loop-runs.md) explains which do.
 
 ## What changes
 

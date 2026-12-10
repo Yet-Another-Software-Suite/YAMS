@@ -9,6 +9,8 @@ icon: microchip
 
 **Goal:** drive two motors that belong to one mechanism, but need **different** setpoints, from one subsystem with your own commands.
 
+**Before you begin:** you need a robot project with YAMS installed, as in [Create a project and install YAMS](../tutorials/project-setup/README.md), and two motors on one mechanism.
+
 The example is a shooter with a top wheel and a bottom wheel. Spinning the bottom wheel faster than the top one puts backspin on the game piece, so the two wheels need different speeds at the same time.
 
 ## When to use this page
