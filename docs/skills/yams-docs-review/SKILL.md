@@ -1,6 +1,6 @@
 ---
 name: yams-docs-review
-description: Review or write the YAMS docs (the GitBook pages under docs/) so a new FRC programmer can learn YAMS from them. Use when adding, editing or reviewing any page under docs/, when restructuring a SUMMARY.md, or when someone says the docs are hard to learn from. Checks the learning path, page type, length, examples and YAMS house style, and reports where a beginner gets stuck.
+description: Review or write the YAMS docs (the GitBook pages under docs/) so a new FRC programmer can learn YAMS from them. Use when adding, editing or reviewing any page under docs/, when restructuring a SUMMARY.md, or when someone says the docs are hard to learn from. Checks the learning path, page type, length, examples and YAMS house style, applies Google's developer documentation style guide, and reports where a beginner gets stuck.
 ---
 
 # YAMS docs review
@@ -161,12 +161,32 @@ GitBook adds a preview to each PR: `gh pr checks <number>` lists a "GitBook (./d
 
 Flag anything that renders wrong as a **Blocker**.
 
+## Step 8: Apply Google's developer documentation style
+
+After the YAMS steps, review the page against Google's developer documentation style guide, in [google/technical-documentation.md](google/technical-documentation.md). Before an audit or a rewrite, read [google/references/audit-checklist.md](google/references/audit-checklist.md): cite its rule IDs (R1, S2, P7...), and only the ones you have read. Read the other files in [google/references](google/references/) when a finding needs one.
+
+Work in its severity order: wrong facts first, then structure (page type, headings, tables, steps), then voice, then words. Check every function, option and behavior against the code before judging the prose.
+
+The YAMS rules on this page win where the two differ. Already settled:
+
+* **No serial comma.** "kP, kI and kD". Rule W8's serial comma does not apply.
+* **How-to titles are questions**, "How do I set up EasyCRT?", to match the how-to sections. Every other heading follows S2: an imperative for a task ("Create an arm"), a noun phrase for a concept ("Where the closed loop runs"), and no "-ing" first word. A noun such as "Starting values" or "Tracking differentiators" is fine.
+* **Lists instead of tables** whenever a cell holds a sentence (Step 4). A table that stays has short cells, a header row and an introducing sentence (S6). Grids of ✅ and ⚠️ stay tables, with long notes moved below them.
+* **Steppers for steps** (Step 4). A stepper satisfies P1. Each step still ends with something to check.
+* **"Read more", not "What's next".** Only where the next step isn't the next page in the table of contents (Step 2). Rule R5's verification line still applies inside the page.
+* **Pages follow the learning path's types** (Step 1). A step-by-step page belongs in a how-to section, not Understanding, and a long "why" section belongs on a concept page, not a reference page (R2). When a page moves, add a redirect from its old URL to `documentation/.gitbook.yaml`, and update the links and the link text that point to it.
+* **Code samples are introduced by a sentence ending in a colon** (P7). A sample with a `{% code title="..." %}` uses its file: "In `RobotContainer.java`, in the constructor:". Example code uses real values, not placeholders, so P8 rarely applies.
+* **Say what a value is for, not its type.** On documentation pages, a function or value gets a sentence on when to use it. Signatures, return types and the C++ equivalents belong in the API reference (W6, R6).
+* **The reader is a high school student** (The reader). Rule W6 is strict: define or link every term on first use.
+
 ## Report
 
 Report findings as a table, worst first:
 
-| Severity | Page | Where | Stuck point | Fix |
-| --- | --- | --- | --- | --- |
+| Severity | Page | Where | Rule | Stuck point | Fix |
+| --- | --- | --- | --- | --- | --- |
+
+Rule is a YAMS step ("Step 4") or a Google rule ID with its name ("S2 Task headings"). For a page-by-page review, also give each page its score from the Quick Diagnostic in [google/technical-documentation.md](google/technical-documentation.md), and the rows it fails.
 
 Severity:
 
