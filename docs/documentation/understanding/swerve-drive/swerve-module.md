@@ -4,7 +4,7 @@ icon: gear
 
 # Swerve Module
 
-Every [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config) option, with a graphic and an example, is on the [SwerveModuleConfig](../../reference/mechanism-configs/swerve-module-config.md) page under this one.
+A swerve module turns one wheel to an angle and rolls it at a speed. This page explains how a module works, how to set one up and how [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) uses it. Every [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config) option, with a graphic and an example, is on the [SwerveModuleConfig](../../reference/mechanism-configs/swerve-module-config.md) page.
 
 ## How a swerve module works
 

@@ -23,13 +23,21 @@ These are suggestions, not rules. With an automatic brake you do not control whe
 * **Avoid a default command that holds an angle.** It keeps the motor driving, which is the opposite of resting. A default command that rests the motor is ideal.
 * **Allow for the brake's timing.** A brake takes a moment to bite and to let go. Expect a small lurch or sag at each end of a move, and allow for it where you can.
 
-## Resting the motor
+{% stepper %}
+{% step %}
+### Rest the motor when nothing moves the arm
 
 Resting means an output of zero with the closed loop controller stopped. If the closed loop kept running it would go on driving the arm to its setpoint, against the brake.
 
-The [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) helper command does all of it. It stops the closed loop controller, holds the output at zero, and starts the closed loop again when another command takes over. So you can ignore the closed loop entirely: make [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) the arm's default command, and the arm rests whenever nothing else is moving it.
+The [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) helper command does all of it. It stops the closed loop controller, holds the output at zero, and starts the closed loop again when another command takes over. So you can ignore the closed loop entirely: make [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) the arm's default command, and the arm rests whenever nothing else is moving it. The code is in the next step, with the move.
+{% endstep %}
 
-## With an automatic brake
+{% step %}
+### Move the arm
+
+Choose the code for your kind of brake.
+
+#### With an automatic brake
 
 There is nothing to command on the brake. Move with [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), which ends when the arm arrives, and the default command rests the motor so the brake bites:
 
@@ -73,7 +81,7 @@ arm.setDefaultCommand(arm.rest());
 {% endtab %}
 {% endtabs %}
 
-## With a manual brake
+#### With a manual brake
 
 If your code controls the brake, release it before the move and engage it after. The default command still rests the motor:
 
@@ -116,15 +124,19 @@ Resting the motor with [`set(0)`](https://yams.yassrobotics.com/api-reference/ja
 {% endhint %}
 
 Soft limits still apply while the arm moves, with either kind of brake. The brake does not replace them.
+{% endstep %}
 
-## Tuning an arm with a brake
+{% step %}
+### Check the arm with its brake
 
 Tune the arm itself first, with [How do I configure and tune an arm?](how-do-i-configure-and-tune-an-arm.md). If your brake can be held off, hold it off while you do. If it is automatic and cannot be, tune with it in place and expect the gains to carry a little of its drag.
 
-Then look at how the arm and the brake work together. These are things to check and try, not steps that every brake allows:
+Then check how the arm and the brake work together. Not every brake allows every one of these:
 
 * **Watch the start of a move.** A lurch or a spike in `current/stator` at the start is the motor pushing on a brake that has not let go yet. A slower start to the [profile](../reference/editor/config/motion-profiles.md#withtrapezoidalprofile) gives an automatic brake time to release. With a manual brake, release it a moment earlier.
 * **Watch the end of a move.** If `mechanism/position` sags as the brake bites, the motor let go before the brake held. With a manual brake, engage it before resting the motor. With an automatic one, a sag of a known size can be allowed for in the setpoint.
 * **Check the rest.** With the arm braked, `current/stator` should be close to zero. If it is not, something is still commanding the motor: look for a default command that holds a setpoint.
 * **Widen the tolerance if it hunts.** A brake holds wherever it bites. If [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) takes a long time to finish, the last fraction of a degree is not worth the wait.
 * **Keep an eye on `motor/temperature`** over a few minutes of use. If the motor still runs hot, it is working against the brake somewhere.
+{% endstep %}
+{% endstepper %}

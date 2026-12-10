@@ -4,13 +4,13 @@ icon: database
 
 # DataLog best practices
 
-{% hint style="info" %}
-Using DataLog will increase your storage usage on the SystemCore and could have negative consequences if left unmanaged. Review [WPILib's DataLog documentation](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html#custom-data-logging-using-datalog) for more information.
-{% endhint %}
-
 Every YAMS telemetry field is published to NetworkTables by default. You can also add any field to a WPILib `DataLog`: the file AdvantageScope reads offline, which WPILib's `DataLogManager` saves to a USB drive or the SystemCore's storage during a match.
 
 This page covers how to control both separately. It also covers the one place where the rules are different: [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive).
+
+{% hint style="info" %}
+A DataLog uses the SystemCore's storage, so log only the fields you need. See [WPILib's DataLog documentation](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html#custom-data-logging-using-datalog) for how to manage the files.
+{% endhint %}
 
 ## The two knobs: NetworkTables and DataLog
 
