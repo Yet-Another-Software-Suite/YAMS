@@ -12,6 +12,8 @@ Do the configuration steps first, in simulation, then tune the real flywheel wit
 Like all tuning, this can be dangerous. Keep clear of the mechanism, start with low current limits and small moves, and practice in simulation first.
 {% endhint %}
 
+**Before you begin:** you need a flywheel subsystem, such as the one from the [Shooter/FlyWheels tutorial](../tutorials/shooter-flywheels/README.md).
+
 ## Configure it
 
 {% stepper %}

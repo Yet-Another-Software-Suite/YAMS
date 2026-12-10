@@ -12,6 +12,8 @@ Do the configuration steps first, in simulation, then tune the real elevator wit
 Like all tuning, this can be dangerous. Keep clear of the mechanism, start with low current limits and small moves, and practice in simulation first.
 {% endhint %}
 
+**Before you begin:** you need an elevator subsystem, such as the one from the [Elevator tutorial](../tutorials/elevator/README.md).
+
 ## Configure it
 
 {% stepper %}

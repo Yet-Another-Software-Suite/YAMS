@@ -6,6 +6,8 @@ icon: rotate
 
 **Goal:** keep the closed loop controller (its error, `kP` and profile limits) in rotations, while still reading positions and speeds in meters.
 
+**Before you begin:** you need an elevator subsystem, such as the one from the [Elevator tutorial](../tutorials/elevator/README.md).
+
 ## What linear closed loop control does
 
 YAMS's closed loop controller can work in one of two units:

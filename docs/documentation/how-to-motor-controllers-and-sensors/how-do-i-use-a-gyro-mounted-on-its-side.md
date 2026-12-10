@@ -8,6 +8,8 @@ A swerve drive needs the robot's heading: its rotation around the axis pointing 
 
 If you have to mount the gyro on its side (for example upright on a superstructure plate), the robot turning shows up as the gyro's roll or pitch instead. A [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) reading yaw would see almost no heading change. [`SwerveDriveConfig.withGyroHeadingAxis(GyroAxis)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) tells YAMS which gyro axis points up, so the heading and tilt are read correctly, with no math in your robot code.
 
+**Before you begin:** you need a swerve drive, such as the one from the [Swerve Drive tutorial](../tutorials/swerve-drive/README.md), with its gyro mounted on its side.
+
 {% stepper %}
 {% step %}
 ### Give the drive the gyro's full attitude

@@ -12,6 +12,8 @@ Coming from the 2026 `EasyCRTConfig` API? See [Upgrading from 2026 to 2027](../u
 
 The API is on [EasyCRT](../understanding/easycrt/README.md#the-api). `solve` returns an empty `Optional` (`std::nullopt` in C++) when the two readings do not agree on one angle, so your code has to handle that.
 
+**Before you begin:** you need a turret with two absolute encoders on pinions that mesh with one gear. [Gear layouts](../understanding/easycrt/layouts.md) shows where the pinions can go.
+
 {% stepper %}
 {% step %}
 ### Choose tooth counts

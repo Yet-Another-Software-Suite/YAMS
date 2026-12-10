@@ -6,6 +6,8 @@ icon: car-side
 
 **Goal:** tune the swerve modules on the real robot, lifted on blocks, and then its auto-align, with the [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) tuning command.
 
+**Before you begin:** you need a swerve drive from the [Swerve Drive tutorial](../../tutorials/swerve-drive/README.md), with the robot on blocks and every wheel off the ground.
+
 To learn these steps first, go through the [Swerve Drive tutorial's Tune it step](../../tutorials/swerve-drive/tune.md) in simulation. [Live tuning](./) explains how live tuning works for any mechanism.
 
 [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) has its own tuning command and its own keys. It can tune three things, one at a time:

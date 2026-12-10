@@ -6,6 +6,8 @@ icon: car-side
 
 **Goal:** tune the wheel motors on the real robot, lifted on blocks, and then its drive to pose, with the [`MecanumDrive`](../../../api-reference/java-reference/mecanum/mecanum-drive.md) tuning command.
 
+**Before you begin:** you need a mecanum drive set up as in [Mecanum Drive](../../understanding/mecanum-drive.md), with the robot on blocks and every wheel off the ground.
+
 [Live tuning](./) explains how live tuning works for any mechanism, and [Mecanum Drive](../../understanding/mecanum-drive.md) explains the drive.
 
 [`MecanumDrive`](../../../api-reference/java-reference/mecanum/mecanum-drive.md) has its own tuning command and its own keys. It can tune two things, one at a time:

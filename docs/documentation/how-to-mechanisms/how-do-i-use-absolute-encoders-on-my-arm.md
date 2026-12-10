@@ -6,6 +6,8 @@ icon: compass-drafting
 
 **Goal:** have the arm know its angle the moment the robot turns on, with no homing, by closing its loop on an absolute encoder.
 
+**Before you begin:** you need an arm subsystem, such as the one from the [Arm tutorial](../tutorials/arm/README.md), and an absolute encoder on the arm's shaft or plugged into its motor controller.
+
 An absolute encoder keeps its reading through a power cycle, and YAMS maps that reading to your arm's angles with a zero offset and a wrapping range.
 
 ## Supported encoder types

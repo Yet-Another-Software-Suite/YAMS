@@ -12,6 +12,8 @@ Do the configuration steps first, in simulation, then tune the real arm with [li
 Like all tuning, this can be dangerous. Keep clear of the mechanism, start with low current limits and small moves, and practice in simulation first.
 {% endhint %}
 
+**Before you begin:** you need an arm subsystem, such as the one from the [Arm tutorial](../tutorials/arm/README.md).
+
 ## Configure it
 
 {% stepper %}

@@ -6,6 +6,8 @@ icon: bolt
 
 **Goal:** know when your intake has a game piece, without a beam break or limit switch, by watching the roller motor's current.
 
+**Before you begin:** you need the intake from [How do I set up an intake roller?](../how-to-mechanisms/how-do-i-set-up-an-intake-roller.md), on the robot.
+
 When a game piece jams against a spinning roller, the roller slows and the motor draws more current. **Stator current** is the current through the motor's windings, and it rises with the load. YAMS reads it with [`SmartMotorController.getStatorCurrent()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#electrical), so you can turn "current has been high for a moment" into a `Trigger`.
 
 This is a fallback for when there is no room or time for a real sensor. A beam break is more reliable, so ask for one if you can.

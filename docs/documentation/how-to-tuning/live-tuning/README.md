@@ -10,6 +10,8 @@ This page shows how to turn it on, start it, change values and drive a motor at 
 
 <figure><img src="../../.gitbook/assets/live-tuning-loop.png" alt="A loop: the dashboard sends tunable values under NT:/Tuning to the Live Tuning command, which applies them to the SmartMotorController every loop, and telemetry under NT:/Mechanisms flows back to the dashboard"><figcaption><p>Change a number, watch the graph, change it again.</p></figcaption></figure>
 
+**Before you begin:** you need a mechanism with a closed loop, such as one from the [Arm tutorial](../../tutorials/arm/README.md).
+
 ## Turn it on
 
 **If you followed a tutorial, live tuning is already on.** It comes from this one line on the motor's [`SmartMotorControllerConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md):

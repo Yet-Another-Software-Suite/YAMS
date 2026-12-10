@@ -6,7 +6,8 @@ icon: elevator
 
 **Goal:** send your [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) to a height from a button, an autonomous routine or your own code.
 
-This page assumes you already have an [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) in a subsystem. If you do not, build one with the [Elevator tutorial](../tutorials/elevator/) first; it ends with complete files you can copy.
+**Before you begin:** you need the elevator subsystem from the [Elevator tutorial](../tutorials/elevator/README.md), or your own with a closed loop.
+
 
 An elevator works the same way as an arm. [How do I set an arm's target angle?](how-to-set-an-arms-target-angle.md) explains [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) and the setpoint method, the default command and the Commands v3 names. This page covers only what differs.
 

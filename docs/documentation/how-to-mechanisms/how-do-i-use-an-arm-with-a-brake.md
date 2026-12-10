@@ -14,6 +14,8 @@ This is not `MotorMode.BRAKE`. [Brake mode](../reference/editor/config/motor-bas
 
 Most brake modules are **automatic**: they bite on their own when the motor stops driving and let go when it drives again, with nothing for your code to command. Some are **manual**, released by a solenoid or a servo that your code controls. Check which yours is, because it changes what you can do. YAMS has no brake class of its own for either kind.
 
+**Before you begin:** you need an arm that's configured and tuned, as in [How do I configure and tune an arm?](how-do-i-configure-and-tune-an-arm.md), with a brake module on it.
+
 ## What to aim for
 
 These are suggestions, not rules. With an automatic brake you do not control when it bites, so you cannot always follow them. Get as close as your brake allows.

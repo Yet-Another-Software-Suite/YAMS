@@ -8,6 +8,8 @@ Every tunable field has a read-only field that tells you whether your change wor
 
 <figure><img src="../../.gitbook/assets/live-tuning-response.png" alt="Three step responses: kP too low rises slowly and stops short, about right settles quickly on the setpoint, kP too high overshoots and rings"><figcaption><p>What the position graph looks like after a setpoint change.</p></figcaption></figure>
 
+**Before you begin:** you need live tuning turned on, as in [Live tuning](README.md).
+
 {% tabs %}
 {% tab title="PID" %}
 * **`closedloop/feedback/kP`**

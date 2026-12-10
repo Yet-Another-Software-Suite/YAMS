@@ -25,6 +25,8 @@ Configuring Custom Robot Models for AdvantageScope
 
 [AdvantageScope's custom assets page](https://docs.advantagescope.org/more-features/custom-assets) has the full reference.
 
+**Before you begin:** you need AdvantageScope, your robot's CAD model, and robot code with YAMS mechanisms.
+
 {% stepper %}
 {% step %}
 ### Tell YAMS where each mechanism is

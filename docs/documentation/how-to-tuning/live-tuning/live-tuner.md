@@ -22,6 +22,8 @@ The screenshots below come from the YAMS Commands v3 examples running in simulat
 Like all tuning, this can be **dangerous** on a real robot. Practice in simulation first. Press **Space** anywhere on the page, or the red **STOP** button at the top, to stop straight away, and keep a hand on the Driver Station's disable.
 {% endhint %}
 
+**Before you begin:** you need robot code with live tuning turned on, as in [Live tuning](README.md), and a computer on the robot's network or running the simulation.
+
 ## Connect
 
 Open [tuning.yassrobotics.com](https://tuning.yassrobotics.com/). Pick where the robot code is running, then press **Connect**:

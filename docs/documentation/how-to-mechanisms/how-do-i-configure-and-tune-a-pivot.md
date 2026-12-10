@@ -12,6 +12,8 @@ Do the configuration steps first, in simulation, then tune the real pivot with [
 Like all tuning, this can be dangerous. Keep clear of the mechanism, start with low current limits and small moves, and practice in simulation first.
 {% endhint %}
 
+**Before you begin:** you need a turret or wrist driven by one motor controller. [Turrets/Wrists](../understanding/turrets-wrists/README.md) shows how to create a pivot.
+
 ## Configure it
 
 {% stepper %}

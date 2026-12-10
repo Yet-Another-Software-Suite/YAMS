@@ -17,6 +17,8 @@ A high fidelity simulation steps the physics every 1 ms instead, from a `Notifie
 This only changes simulation. Nothing on this page has any effect on the real robot.
 {% endhint %}
 
+**Before you begin:** you need a mechanism on a TalonFX, TalonFXS or SPARK that runs its closed loop on the motor controller. [Where the closed loop runs](../understanding/where-the-closed-loop-runs.md) explains which do.
+
 ## What changes
 
 |                                                                                                                                         | Default                                             | High fidelity                                      |

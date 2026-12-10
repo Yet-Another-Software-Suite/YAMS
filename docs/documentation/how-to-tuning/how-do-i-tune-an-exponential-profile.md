@@ -6,6 +6,8 @@ icon: sliders
 
 How to tune an [exponential profile](../understanding/exponential-profiles/README.md) on a real mechanism: set its limits, give it a feedforward and starting values, then refine the profile live and tune the PID. Work through the steps in order, since each depends on the one before. [How do I use exponential profiles?](../how-to-motor-controllers-and-sensors/how-do-i-use-exponential-profiles.md) is the short version.
 
+**Before you begin:** you need a mechanism with an exponential profile, as in [How do I use exponential profiles?](../how-to-motor-controllers-and-sensors/how-do-i-use-exponential-profiles.md).
+
 ## Set up the profile
 
 {% stepper %}

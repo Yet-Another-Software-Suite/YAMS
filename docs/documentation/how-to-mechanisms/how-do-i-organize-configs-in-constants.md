@@ -6,6 +6,8 @@ icon: folder-tree
 
 To keep every mechanism's config in one file, build the configs in a `Constants` class. Then bind each one to its subsystem when the subsystem is built, with `.withSubsystem()`. This page shows how, and when it's worth it.
 
+**Before you begin:** you need a Commands v2 robot with its YAMS mechanisms in their own subsystems.
+
 ## Why keep configs in one place
 
 Without organization, each subsystem file contains its own configuration inline:
@@ -331,6 +333,8 @@ public class ArmSubsystem extends SubsystemBase {
 If the config also has [`withSimClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) or [`withSimFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides), values found in simulation belong in those lines, because the simulation uses them.
 {% endstep %}
 {% endstepper %}
+
+**Check it:** the code builds, and each mechanism moves and tunes as it did before. If the robot throws a `SmartMotorControllerConfigurationException` at startup, two mechanisms share one config: clone it for each, as [Split the configs into several files](#split-the-configs-into-several-files) explains.
 
 ## Split the configs into several files
 

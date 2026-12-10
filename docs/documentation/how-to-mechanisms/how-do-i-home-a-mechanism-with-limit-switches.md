@@ -6,6 +6,8 @@ icon: house
 
 **Goal:** reset your mechanism's encoder to a known position whenever it presses a limit switch at a hard stop.
 
+**Before you begin:** you need an arm or elevator subsystem, such as the one from the [Arm tutorial](../tutorials/arm/README.md), and a limit switch at one of its hard stops.
+
 A relative encoder only knows how far the mechanism has moved since the robot turned on, and a slipped belt or a skipped gear throws it off. A limit switch at a hard stop tells the mechanism where it is: when the mechanism presses it, the motor's encoder is set to that hard stop. This is homing. It works for arms, elevators, pivots and turrets.
 
 [YAMG](https://yamg.yassrobotics.com) generates this code for you: turn on **Homing** in its form.

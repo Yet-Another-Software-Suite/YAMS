@@ -30,6 +30,8 @@ Two failures are worth seeing in motion.
 * **Angle is mirrored**: Both encoders count the wrong way.
 * **[`solve(a, b, min, max)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) throws an `IllegalArgumentException`**: The travel is longer than the unique range. Choose different pinions.
 
+**Before you begin:** you need EasyCRT set up as in [How do I set up EasyCRT?](how-do-i-set-up-easycrt.md).
+
 ## Checklist
 
 * [ ] Pinion tooth counts share no factor, and the unique range covers the full travel with room to spare.

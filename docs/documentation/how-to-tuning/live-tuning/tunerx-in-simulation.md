@@ -14,6 +14,8 @@ This works because YAMS feeds its physics simulation results back to the simulat
 Changes you make in Tuner X are not YAMS [live tuning](./), and are not saved to your YAMS config. YAMS applies its config to the Talon each time the code starts, which replaces the settings YAMS manages. Use Tuner X to watch the signals, and change gains, profiles and limits with live tuning, then copy them into your code.
 {% endhint %}
 
+**Before you begin:** you need Phoenix Tuner X, and robot code with a TalonFX or TalonFXS running in simulation.
+
 {% stepper %}
 {% step %}
 ### Run the simulation

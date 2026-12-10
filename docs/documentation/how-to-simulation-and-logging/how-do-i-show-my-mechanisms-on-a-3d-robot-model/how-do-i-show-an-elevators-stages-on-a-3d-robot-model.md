@@ -9,6 +9,8 @@ icon: elevator
 
 **Goal:** every stage of your elevator moves on the 3D robot model in AdvantageScope, not just the carriage.
 
+**Before you begin:** you need the robot model from [How do I show my mechanisms on a 3D robot model?](README.md), with an elevator that has more than one stage.
+
 This builds on [How do I show my mechanisms on a 3D robot model?](./): set that up first, with the elevator's [`MechanismPositionConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config), the model files and the component poses. An elevator with only a carriage needs nothing more than [`getPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation).
 
 {% stepper %}

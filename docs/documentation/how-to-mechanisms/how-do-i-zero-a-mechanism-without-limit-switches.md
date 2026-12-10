@@ -6,6 +6,8 @@ icon: arrows-down-to-line
 
 **Goal:** make your arm or elevator's encoder read the right position, when there is no limit switch and no absolute encoder.
 
+**Before you begin:** you need an arm or elevator subsystem, such as the one from the [Arm tutorial](../tutorials/arm/README.md).
+
 A motor's built-in encoder is **relative**: it only knows how far the mechanism has moved since it was last set. YAMS sets it once, when the robot code starts, to the starting position in your config. Everything after that is counted from there. If the mechanism was somewhere else at power on, or a belt skipped, every position is off by the same amount.
 
 There are three ways to set it without a switch, from simplest to most automatic. They are alternatives: pick one. If you can add a sensor, an [absolute encoder](how-do-i-use-absolute-encoders-on-my-arm.md) or a [limit switch](how-do-i-home-a-mechanism-with-limit-switches.md) is more reliable than any of them.

@@ -20,6 +20,8 @@ Fields hold `boolean`, `int`, `long` or `double` values.
 
 <figure><img src="../.gitbook/assets/sensor-value-source.png" alt="Two panels. On the real robot, getAsBoolean returns the real sensor reading from the supplier you gave, and simulated values are ignored. In simulation, the first simulated value whose condition is true is returned. Otherwise the value shown in the Sim GUI is returned, which starts as the default and can be changed by hand or with getField and set."><figcaption><p>Your code makes the same call on the real robot and in simulation.</p></figcaption></figure>
 
+**Before you begin:** you need a robot project with YAMS installed, and a sensor such as a beam break or limit switch plugged into a Smart IO port.
+
 {% stepper %}
 {% step %}
 ### Create the sensor

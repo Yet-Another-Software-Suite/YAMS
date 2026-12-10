@@ -6,6 +6,8 @@ icon: car-battery
 
 **Goal:** make the simulated battery run down over a match, so the voltage sags harder near the end than at the start, as a real battery does.
 
+**Before you begin:** you need a robot project with YAMS mechanisms that run in simulation, such as one of the [tutorials](../tutorials/arm/README.md).
+
 By default the simulated battery sags while your mechanisms draw current, but it never runs down. Every moment of the run starts from a full 12 V battery.
 
 Discharge simulation adds the battery's **state of charge**: how full it is, from 1 (full) to 0 (empty).
