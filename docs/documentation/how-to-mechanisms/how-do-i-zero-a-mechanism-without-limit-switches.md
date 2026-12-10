@@ -77,7 +77,7 @@ Disable the robot, push the carriage down onto the stop by hand, and press the b
 
 The robot can find the hard stop itself: drive the mechanism slowly toward it, and when it stops moving and the current rises, it has arrived. This is current, or stall, homing.
 
-Use the `home()` command from [Home on demand: drive onto the switch](how-do-i-home-a-mechanism-with-limit-switches.md#home-on-demand-drive-onto-the-switch), with two changes:
+Use the `home()` command from [Home on demand: drive onto the switch](how-do-i-home-a-mechanism-with-limit-switches.md#optional-home-on-demand-by-driving-onto-the-switch), with two changes:
 
 * it stops on `isStalled()` below, instead of `isLowerSwitchPressed()`
 * it sets the encoder to your hard stop, `Meters.of(0)` here, with `elevator.setMeasurementPositionSetpoint(Meters.of(0))` to hold it

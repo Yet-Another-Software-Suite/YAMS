@@ -132,7 +132,7 @@ Reach for this when:
 * **You're simulating a well-used competition battery.** It sags earlier and harder than a fresh one. A flatter, lower curve reproduces "that one tired battery", instead of assuming every match starts fresh.
 * **You have measured data**, such as from a real battery on a load tester. Feeding in its voltage against state of charge gives the most accurate brownout predictions for that battery.
 
-The code is in [How do I enable battery discharge simulation?](../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md#replace-the-state-of-charge-curve-optional).
+The code is in [How do I enable battery discharge simulation?](../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md#optional-replace-the-state-of-charge-curve).
 
 {% hint style="info" %}
 Keys and values should span the full `[0, 1]` state-of-charge range. Querying outside the range you defined returns the nearest endpoint's voltage instead of extrapolating, so a table missing the low or high end will not sag realistically there.
@@ -149,7 +149,7 @@ This is the [Peukert effect](https://en.wikipedia.org/wiki/Peukert's_law): the f
 * The default curve is averaged from discharge testing of five FRC battery makers. See [Detailed FRC Battery Comparison for 2026](https://www.chiefdelphi.com/t/detailed-frc-battery-comparison-for-2026/508077).
 * If you measured your own battery, call [`BatterySim.replaceCapacityDerating(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#capacity-derating) with your data, **before** `enableDischarge(...)`.
 
-The code is in [How do I enable battery discharge simulation?](../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md#replace-the-capacity-derating-curve-optional).
+The code is in [How do I enable battery discharge simulation?](../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md#optional-replace-the-capacity-derating-curve).
 
 ## Related pages
 

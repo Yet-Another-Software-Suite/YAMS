@@ -10,7 +10,9 @@ A relative encoder only knows how far the mechanism has moved since the robot tu
 
 [YAMG](https://yamg.yassrobotics.com) generates this code for you: turn on **Homing** in its form.
 
-## Wrap the switch in a `Sensor`
+{% stepper %}
+{% step %}
+### Wrap the switch in a `Sensor`
 
 Plug the switch into a SystemCore Smart IO port and read it with a `DigitalInput`. Wrap it in a [`Sensor`](../how-to-motor-controllers-and-sensors/how-do-i-use-a-sensor.md), so that the simulation can press it at the hard stop, as the mechanism presses the real one.
 
@@ -101,8 +103,10 @@ These are fragments of the class that owns the arm: `motor` is its [`SmartMotorC
 For an elevator, compare the height and set it in meters: `smcConfig.convertFromMechanism(sim.getMechanismPosition()).lte(Meters.of(0.0005))` and [`motor.setEncoderPosition(Meters.of(0))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder).
 
 The trigger runs its command once each time the switch goes from released to pressed, so the encoder is set once per press. The scheduler checks triggers every loop, which also reads the `Sensor` every loop, as its simulated values need.
+{% endstep %}
 
-## Home on demand: drive onto the switch
+{% step %}
+### Optional: home on demand by driving onto the switch
 
 The trigger above homes the arm whenever it happens to press the switch. To home it on purpose (at the start of autonomous, or from a button in the pits), drive it slowly toward the switch until it's pressed, then set the encoder.
 
@@ -154,6 +158,8 @@ public Command home() {
 {% endcode %}
 {% endtab %}
 {% endtabs %}
+{% endstep %}
+{% endstepper %}
 
 ## Check it
 

@@ -10,7 +10,9 @@ YAMS turns rotations into distance with the **mechanism circumference**: the dis
 
 <figure><img src="../.gitbook/assets/image.png" alt="A swerve style wheel, its shaft, a gearbox and a NEO motor laid out in a row. The motor shaft is labelled Rotor, the shaft after the gearbox is labelled Mechanism, and the wheel&#x27;s outer edge is labelled Measurement. Rotor and Mechanism are an angle and angular velocity; Measurement is a distance and linear velocity."><figcaption><p>The circumference turns Mechanism rotations into a Measurement distance.</p></figcaption></figure>
 
-## Find the circumference
+{% stepper %}
+{% step %}
+### Find the circumference
 
 The circumference belongs to the last part that turns: the drum, sprocket, pulley or wheel that moves the load.
 
@@ -18,8 +20,10 @@ The circumference belongs to the last part that turns: the drum, sprocket, pulle
 * **Sprocket on chain:** circumference = chain pitch × number of teeth. For example #25 chain (0.25 inch pitch) on a 22 tooth sprocket moves 5.5 inches per rotation.
 
 <figure><img src="../.gitbook/assets/howto-mechanism-circumference.gif" alt="Animation of a 4 inch drum and a 22 tooth sprocket on 0.25 inch pitch chain, each turning two rotations. The drum moves its cable 12.57 inches per rotation, 25.13 inches in total. The sprocket moves its chain 5.50 inches per rotation, 11 inches in total."><figcaption><p>Each rotation of the mechanism moves it by one circumference.</p></figcaption></figure>
+{% endstep %}
 
-## Set it in YAMS
+{% step %}
+### Set it in YAMS
 
 Use **exactly one** of these methods in your [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). They all set the same value, so if you call more than one, the last call wins. Pick the one that matches what you can measure. Each line below is a fragment that goes in the config chain.
 
@@ -60,7 +64,7 @@ SmartMotorControllerConfig smcConfig = new SmartMotorControllerConfig(this)
 ```
 {% endcode %}
 
-### A cascading elevator
+#### A cascading elevator
 
 In a cascading elevator each stage pulls the next, so the carriage moves faster than the chain or cable: with two moving stages, twice as fast. Tell the motor config with [`withCascadingElevatorStages(2)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), called **after** [`withGearing(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement): it divides the gearing already set by the number of stages, so a [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) call after it replaces the result. See [`withCascadingElevatorStages`](../reference/editor/config/gearing-and-units.md#withcascadingelevatorstages).
 
@@ -79,6 +83,8 @@ Part of `ExampleSubsystem.java`:
 {% hint style="warning" %}
 The height YAMS reports is measured from where the carriage was when the robot turned on, not from the floor. If you want heights from the floor, set [`withStartingPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) to the carriage's real starting height and set your limits to match.
 {% endhint %}
+{% endstep %}
+{% endstepper %}
 
 ## Check it
 

@@ -24,7 +24,9 @@ An arm's target is an `Angle` (`org.wpilib.units.measure.Angle`), for example `D
 
 All three start the closed loop controller again if an open loop command stopped it. [When mechanism commands end](../understanding/run-vs-runto.md) explains [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) with the default command.
 
-## Add the commands to your subsystem
+{% stepper %}
+{% step %}
+### Add the commands to your subsystem
 
 These methods go in the subsystem (Commands v2) or mechanism (Commands v3) that owns the `arm` field. They are fragments: the rest of the class is in the [Arm tutorial](../tutorials/arm/commands.md).
 
@@ -107,8 +109,10 @@ void ArmSubsystem::SetAngleSetpoint(wpi::units::degree_t angle) {
 Declare the three in `ArmSubsystem.hpp`, as the [Arm tutorial](../tutorials/arm/commands.md) does for `Run` and `RunTo`.
 {% endtab %}
 {% endtabs %}
+{% endstep %}
 
-## Bind them to buttons
+{% step %}
+### Bind them to buttons
 
 Every target must be inside your soft limits. The [Arm tutorial](../tutorials/arm/motor-controller.md) sets `.withSoftLimits(Degrees.of(-20), Degrees.of(30))` in the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config), so -5 and 25 degrees are both reachable.
 
@@ -174,6 +178,8 @@ driverController.FaceLeft().OnTrue(arm.RunTo(25_deg, 2_deg));
 In Commands v3 a `Mechanism` already has a [`run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) method that takes a coroutine, so the wrappers are called [`setAngle`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), `moveTo` and `hold`, as in the tutorial.
 
 If the target comes from a `Supplier<Angle>` (for example an aiming calculation), [`run(supplier)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`runTo(supplier, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) follow the supplier every loop. `runTo` ends once the arm has been within the tolerance of the supplier's current value for 0.1 seconds.
+{% endstep %}
+{% endstepper %}
 
 ## Check it
 
