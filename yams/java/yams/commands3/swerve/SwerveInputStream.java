@@ -945,16 +945,35 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
     return fieldRelativeSpeeds;
   }
 
-  private Translation2d applyAllianceAwareTranslation(Translation2d fieldRelativeTranslation) {
+  /**
+   * Whether the driver's inputs turn 180 degrees: alliance relative control on, not robot relative, on the red
+   * alliance, whose driver station faces the other way down the field.
+   */
+  private boolean flipsForRedAlliance() {
     if (robotRelative.isPresent() && robotRelative.get().getAsBoolean()) {
-      return fieldRelativeTranslation;
+      return false;
     }
-    if (allianceRelative.isPresent() && allianceRelative.get().getAsBoolean()) {
-      if (MatchState.getAlliance().isPresent() && MatchState.getAlliance().get() == Alliance.RED) {
-        return fieldRelativeTranslation.rotateBy(Rotation2d.k180deg);
-      }
+    return allianceRelative.isPresent()
+        && allianceRelative.get().getAsBoolean()
+        && MatchState.getAlliance().isPresent()
+        && MatchState.getAlliance().get() == Alliance.RED;
+  }
+
+  private Translation2d applyAllianceAwareTranslation(Translation2d fieldRelativeTranslation) {
+    return flipsForRedAlliance() ? fieldRelativeTranslation.rotateBy(Rotation2d.k180deg) : fieldRelativeTranslation;
+  }
+
+  /**
+   * The heading to face in {@link SwerveInputMode#HEADING}, in the field's frame. A heading from the controller's
+   * heading stick is the driver's, so it turns with the translation on the red alliance (up always faces away from the
+   * driver station). A heading from {@link #withHeading(Supplier)} is already field relative and is used as is.
+   */
+  private double headingTargetRadians() {
+    double heading = headingSupplier.orElseThrow().get().in(Radians);
+    if (controllerHeadingX.isPresent() && controllerHeadingY.isPresent() && flipsForRedAlliance()) {
+      heading += Math.PI;
     }
-    return fieldRelativeTranslation;
+    return heading;
   }
 
   private ChassisVelocities applyTranslationHeadingOffset(ChassisVelocities speeds) {
@@ -1060,8 +1079,7 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
         break;
       }
       case HEADING -> {
-        omegaRadiansPerSecond = calculateRotation(
-            driveRotation().getRadians(), headingSupplier.orElseThrow().get().in(Radians));
+        omegaRadiansPerSecond = calculateRotation(driveRotation().getRadians(), headingTargetRadians());
 
         if (controllerHeadingX.isPresent()
             && controllerHeadingY.isPresent()

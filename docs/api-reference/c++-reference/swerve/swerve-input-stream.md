@@ -113,7 +113,7 @@ A stream copies `SwerveDriveConfig::WithMaximumChassisSpeed(...)`'s value (if se
 
 ### Field orientation
 
-* **`WithAllianceRelativeControl`**: Rotates the translation input by 180 degrees on the Red alliance so "forward" always points away from your driver station. Ignored while robot-relative control is active.
+* **`WithAllianceRelativeControl`**: Rotates the translation input and the heading stick's heading by 180 degrees on the Red alliance, so "forward" and "stick up" always point away from your driver station. A heading from `WithHeading` isn't flipped. Ignored while robot-relative control is active.
   * Signature: `WithAllianceRelativeControl()` or `WithAllianceRelativeControl(std::function<bool()>)`
 * **`WithRobotRelative`**: Treats the translation input as robot-relative and converts it to field-relative using the drive's odometry rotation. The output of `Get()` is still field-relative.
   * Signature: `WithRobotRelative()` or `WithRobotRelative(std::function<bool()>)`
