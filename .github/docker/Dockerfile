@@ -13,7 +13,7 @@ LABEL org.opencontainers.image.description="WPILib's build image with YAMS's Gra
 ARG APT_PACKAGES="doxygen graphviz python3"
 # The Gradle runs to make, separated by ";", so their downloads end up in the image, and the folders
 # they must create. Each -Ponly... platform flag needs a run of its own.
-ARG WARM_TASKS="test --tests yams.core.motorcontrollers.MomentOfInertiaTest installYAMSTestLinuxx86-64DebugGoogleTestExe; publish -Ponlylinuxx64; publish -Ponlylinuxsystemcore"
+ARG WARM_TASKS="test --tests yams.core.motorcontrollers.MomentOfInertiaTest installYAMSTestLinuxx86-64DebugGoogleTestExe; publish -Ponlylinuxx86-64; publish -Ponlylinuxsystemcore"
 ARG WARM_CHECK="build/install build/maven"
 
 # Actions sets HOME to its own folder in container jobs, so ~/.gradle wouldn't be found. Gradle

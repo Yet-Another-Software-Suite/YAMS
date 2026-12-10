@@ -87,7 +87,7 @@ tasks.test {
     enabled = !gradle.startParameter.taskNames.contains('build')
 }
 
-if (project.hasProperty('onlylinuxathena') || project.hasProperty('onlylinuxarm32') || project.hasProperty('onlylinuxarm64') || project.hasProperty('onlywindowsarm64') || project.hasProperty('onlylinuxsystemcore') || project.hasProperty('onlywindows64') || project.hasProperty('onlyosxuniversal') || project.hasProperty('onlylinuxx64')) {
+if (project.hasProperty('onlylinuxarm64') || project.hasProperty('onlywindowsarm64') || project.hasProperty('onlylinuxsystemcore') || project.hasProperty('onlywindowsx86-64') || project.hasProperty('onlyosxuniversal') || project.hasProperty('onlylinuxx86-64')) {
     test.enabled = false
 }
 
