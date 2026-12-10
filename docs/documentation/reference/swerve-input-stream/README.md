@@ -25,7 +25,7 @@ This page covers building a stream and shaping the sticks. Two more pages cover 
 * [Heading and aim modes](swerve-input-stream-aim.md): facing a heading, aiming at a target, and driving without turning.
 * [Input stream telemetry and live tuning](swerve-input-stream-telemetry.md): what a stream publishes, and changing it from a dashboard.
 
-## Building a stream
+## Build a stream
 
 [`SwerveInputStream.of(drive, x, y)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) is the base factory, translation axes only. [`SwerveInputStream.of(drive, x, y, rot)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) (or the matching constructor) adds an angular velocity axis, and the `new SwerveInputStream(drive, x, y, headingX, headingY)` constructor adds heading axes for point-and-hold control instead. [`drive`](../../../api-reference/java-reference/swerve/swerve-drive.md#commands) is your YAMS [`SwerveDrive`](../../../api-reference/java-reference/swerve/swerve-drive.md). From there, `with*()` methods layer on deadbanding, scaling and a non-linear response.
 
@@ -33,6 +33,8 @@ These examples follow the [Swerve Drive tutorial](../../tutorials/swerve-drive/)
 
 {% tabs %}
 {% tab title="Commands v2" %}
+In `subsystems/SwerveSubsystem.java`:
+
 {% code title="subsystems/SwerveSubsystem.java" %}
 ```java
 /** Turn three controller axes into field relative chassis speeds. */
@@ -56,6 +58,8 @@ public Command driveFieldRelative(Supplier<ChassisVelocities> speedsSupplier) {
 ```
 {% endcode %}
 
+In `RobotContainer.java`, in the constructor:
+
 {% code title="RobotContainer.java: in the constructor" %}
 ```java
 // SwerveInputStream output is field relative.
@@ -69,6 +73,8 @@ drive.setDefaultCommand(drive.driveFieldRelative(
 {% endtab %}
 
 {% tab title="Commands v3" %}
+In `mechanisms/SwerveMechanism.java`:
+
 {% code title="mechanisms/SwerveMechanism.java" %}
 ```java
 /** Turn three controller axes into field relative chassis speeds. */
@@ -96,6 +102,8 @@ public Command driveFieldRelative(Supplier<ChassisVelocities> speedsSupplier) {
 ```
 {% endcode %}
 
+In `ExampleTeleop.java`, in the constructor:
+
 {% code title="ExampleTeleop.java: in the constructor" %}
 ```java
 // SwerveInputStream output is field relative.
@@ -109,6 +117,8 @@ robot.drive.setDefaultCommand(robot.drive.driveFieldRelative(
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/SwerveSubsystem.cpp`:
+
 {% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
 ```cpp
 // m_inputStream is a std::optional<SwerveInputStream<4>> member of the subsystem,
@@ -128,6 +138,8 @@ wpi::cmd::CommandPtr SwerveSubsystem::DriveWithSticks(std::function<double()> tr
 }
 ```
 {% endcode %}
+
+In `cpp/RobotContainer.cpp`, in the constructor:
 
 {% code title="cpp/RobotContainer.cpp: in the constructor" %}
 ```cpp
@@ -172,7 +184,7 @@ driverController.leftBumper().onTrue(Commands.runOnce(() ->
 Pressing the left bumper swaps the aim target from the speaker to the amp. The default command keeps reading the exact same `input` instance; it just starts computing `ChassisVelocities` toward a different pose the moment the mutation happens.
 
 {% hint style="info" %}
-[`clone()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#utility) is the one method here that doesn't change the stream. It returns an independent copy. Use it to make a second variant of a stream from a shared base, without one affecting the other. See [Copying a stream](./#copying-a-stream) below.
+[`clone()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#utility) is the one method here that doesn't change the stream. It returns an independent copy. Use it to make a second variant of a stream from a shared base, without one affecting the other. See [Copy a stream](./#copy-a-stream) below.
 {% endhint %}
 
 ## From stick to velocity
@@ -181,13 +193,21 @@ Every loop, [`get()`](../../../api-reference/java-reference/swerve/swerve-input-
 
 <figure><img src="../../.gitbook/assets/swerve-input-stream-pipeline.png" alt="A raw stick value of 0.60 goes through a 0.05 deadband to become 0.579, is scaled by 0.8 to 0.463, is cubed to 0.099, and is multiplied by a maximum velocity of 4.5 meters per second to give 0.45 meters per second"><figcaption><p>A 60% push, step by step.</p></figcaption></figure>
 
-| Step             | Method                                                                    | What it does                                                                    |
-| ---------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Deadband         | [`withDeadband(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration)                                                       | Ignores small values near the center, then rescales the rest to the full range. |
-| Scale            | [`withScaleTranslation(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration), [`withScaleRotation(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration)                     | Multiplies by a constant.                                                       |
-| Cube             | [`withCubeTranslationControllerAxis()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#input-curves), [`withCubeRotationControllerAxis()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#input-curves) | Raises to the third power for finer control near the center.                    |
-| Alliance flip    | [`withAllianceRelativeControl()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation)                                           | Turns translation and the heading stick 180 degrees on the red alliance.        |
-| Maximum velocity | [`withMaximumLinearVelocity(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits), [`withMaximumAngularVelocity(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits)       | Turns the result into meters per second and radians per second.                 |
+* **Deadband**
+  * Method: [`withDeadband(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration)
+  * What it does: Ignores small values near the center, then rescales the rest to the full range.
+* **Scale**
+  * Method: [`withScaleTranslation(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration), [`withScaleRotation(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration)
+  * What it does: Multiplies by a constant.
+* **Cube**
+  * Method: [`withCubeTranslationControllerAxis()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#input-curves), [`withCubeRotationControllerAxis()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#input-curves)
+  * What it does: Raises to the third power for finer control near the center.
+* **Alliance flip**
+  * Method: [`withAllianceRelativeControl()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation)
+  * What it does: Turns translation and the heading stick 180 degrees on the red alliance.
+* **Maximum velocity**
+  * Method: [`withMaximumLinearVelocity(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits), [`withMaximumAngularVelocity(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits)
+  * What it does: Turns the result into meters per second and radians per second.
 
 {% hint style="warning" %}
 The scale is applied **before** the cube. With [`withScaleTranslation(0.8)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration) and the cube enabled, a full stick gives `0.8³ = 0.512` of the maximum velocity, not `0.8`.
@@ -205,6 +225,8 @@ The maximum velocities are what a fully pushed stick produces.
 
 <figure><img src="../../.gitbook/assets/sis-velocity-limits.gif" alt="Animation of two robots with the stick fully pushed. With a maximum of 2.0 meters per second the robot moves slowly, with 4.5 meters per second it moves more than twice as fast"><figcaption><p>The same full stick with two maximum velocities.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withMaximumLinearVelocity(MetersPerSecond.of(4.5));
 ```
@@ -214,6 +236,8 @@ input.withMaximumLinearVelocity(MetersPerSecond.of(4.5));
 [`withMaximumAngularVelocity(AngularVelocity)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits) sets the top turn rate.
 
 <figure><img src="../../.gitbook/assets/sis-max-angular-velocity.gif" alt="Animation of two robots with the right stick fully pushed. With a maximum of 180 degrees per second the robot turns slowly, with 360 degrees per second it turns twice as fast"><figcaption><p>The same full stick with two maximum angular velocities.</p></figcaption></figure>
+
+For example:
 
 ```java
 input.withMaximumAngularVelocity(DegreesPerSecond.of(360));
@@ -233,6 +257,8 @@ Both methods set or replace a rotation source after construction. That is useful
 
 <figure><img src="../../.gitbook/assets/sis-rotation-axis.gif" alt="Animation of the right stick pushed left and then right. Pushed left the robot turns counter-clockwise, pushed right it turns clockwise"><figcaption><p>One axis sets a turn rate.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withControllerRotationAxis(() -> -driverController.getRightX());
 ```
@@ -247,6 +273,8 @@ The heading axes only replace rotation. The left stick keeps driving the robot, 
 
 <figure><img src="../../.gitbook/assets/sis-heading-axis-driving.gif" alt="Animation of a robot driving across the field along a curved path set by the left stick. While it drives, the right stick swings from left to right and the robot turns to face where the right stick points, without changing the path it drives"><figcaption><p>Driving with the left stick while the right stick sets the heading.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withControllerHeadingAxis(() -> -driverController.getRightX(), () -> -driverController.getRightY());
 ```
@@ -256,6 +284,8 @@ input.withControllerHeadingAxis(() -> -driverController.getRightX(), () -> -driv
 [`withDeadband(double)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration) (an alias for [`deadband(double)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration)) applies the same deadband to every axis before any scaling or cubing happens. `0` clears it.
 
 <figure><img src="../../.gitbook/assets/sis-deadband.gif" alt="Animation of a stick at rest reading small non-zero values. Without a deadband the robot creeps across the field. With a 0.1 deadband it stays still"><figcaption><p>Stick drift with and without a deadband.</p></figcaption></figure>
+
+For example:
 
 ```java
 input.withDeadband(0.05);
@@ -271,8 +301,10 @@ The scale methods multiply the stick output by a constant in `(0, 1]`, useful fo
 
 <figure><img src="../../.gitbook/assets/sis-scaling.gif" alt="Animation of two robots with the left stick fully pushed. With no scale the robot moves at full speed, with a scale of 0.5 it moves at half speed"><figcaption><p>A translation scale of 0.5.</p></figcaption></figure>
 
+For example:
+
 ```java
-input.withScaleTranslation(0.5); // e.g. bound to a "slow mode" trigger
+input.withScaleTranslation(0.5); // for example, bound to a "slow mode" trigger
 ```
 
 ### `withScaleRotation`
@@ -280,6 +312,8 @@ input.withScaleTranslation(0.5); // e.g. bound to a "slow mode" trigger
 [`withScaleRotation(double)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration) scales the turn rate.
 
 <figure><img src="../../.gitbook/assets/sis-scale-rotation.gif" alt="Animation of two robots with the right stick fully pushed. With no scale the robot turns at the full rate, with a scale of 0.5 it turns at half the rate"><figcaption><p>A rotation scale of 0.5.</p></figcaption></figure>
+
+For example:
 
 ```java
 input.withScaleRotation(0.5);
@@ -295,6 +329,8 @@ Cubing gives finer control near the center of the stick without sacrificing full
 
 <figure><img src="../../.gitbook/assets/sis-cube.gif" alt="Animation of a stick sweeping from center to full and back, with two bars and a graph. The linear output follows the stick. The cubed output stays very small until the stick is pushed far, then rises to the same maximum"><figcaption><p>Linear and cubed response to the same stick.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withCubeTranslationControllerAxis();
 ```
@@ -305,17 +341,21 @@ input.withCubeTranslationControllerAxis();
 
 <figure><img src="../../.gitbook/assets/sis-cube-rotation.gif" alt="Animation of the right stick sweeping from center to full and back, with two bars and a graph. The linear turn rate follows the stick. The cubed turn rate stays very small until the stick is pushed far, then rises to the same maximum"><figcaption><p>Linear and cubed turn rate from the same stick.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withCubeRotationControllerAxis(driverController.faceRight()); // only while the right face button is held
 ```
 
 ## Robot-relative control
 
-By default the translation axes are field relative. [`withRobotRelative()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) treats them as robot relative instead, so pushing the stick forward drives toward the robot's front. The stream still outputs **field-relative** `ChassisVelocities` (it converts using the current heading), so the drive command does not change. The [`withRobotRelative(BooleanSupplier)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) overload toggles it live, e.g. while a button is held.
+By default the translation axes are field relative. [`withRobotRelative()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) treats them as robot relative instead, so pushing the stick forward drives toward the robot's front. The stream still outputs **field-relative** `ChassisVelocities` (it converts using the current heading), so the drive command does not change. The [`withRobotRelative(BooleanSupplier)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) overload toggles it live, for example while a button is held.
 
 <figure><img src="../../.gitbook/assets/swerve-input-stream-frames.png" alt="Three drawings of a robot facing up and to the left with the left stick pushed forward. Field relative: it moves away from your driver station. Robot relative: it moves toward its own front. On the red alliance with alliance relative control: translation is flipped 180 degrees and it still moves away from you"><figcaption><p>Field relative, robot relative and alliance relative control.</p></figcaption></figure>
 
 <figure><img src="../../.gitbook/assets/sis-robot-relative.gif" alt="Animation of two robots facing up and to the left with the stick pushed forward. Field relative, the robot moves straight away from the driver station. Robot relative, it moves toward its own front"><figcaption><p>Stick forward, field relative and robot relative.</p></figcaption></figure>
+
+For example:
 
 ```java
 input.withRobotRelative(driverController.faceLeft()); // robot-relative while the left face button is held
@@ -326,6 +366,8 @@ input.withRobotRelative(driverController.faceLeft()); // robot-relative while th
 [`withAllianceRelativeControl()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) flips the field-relative translation 180 degrees on the Red alliance, so "forward" always means away from your own driver station regardless of which side you're on. It flips the heading from [`withControllerHeadingAxis`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) too, so pushing the heading stick up always faces away from your driver station. A heading from `withHeading(...)` is field relative and isn't flipped. [`withAllianceRelativeControl(BooleanSupplier)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) toggles it live.
 
 <figure><img src="../../.gitbook/assets/sis-alliance-relative.gif" alt="Animation of a blue alliance robot and a red alliance robot, both with the stick pushed forward. Each one drives away from its own driver station, which are at opposite ends of the field"><figcaption><p>Stick forward on each alliance.</p></figcaption></figure>
+
+For example:
 
 ```java
 input.withAllianceRelativeControl();
@@ -347,6 +389,8 @@ If the robot starts at a pose of 0 degrees on red (the default starting pose, or
 
 <figure><img src="../../.gitbook/assets/sis-heading-offset.gif" alt="Animation of two robots with the stick pushed forward. With no offset the robot moves forward. With a 90 degree offset it moves to the left"><figcaption><p>A 90° offset turns forward into left.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withTranslationHeadingOffset(Rotation2d.fromDegrees(90));
 ```
@@ -356,6 +400,8 @@ input.withTranslationHeadingOffset(Rotation2d.fromDegrees(90));
 The stream outputs a rotation rate, and the drive decides which point the robot rotates around. That point is not part of the stream: it is [`SwerveDriveConfig.withCenterOfRotation(...)`](../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods). The default is the center of the robot.
 
 <figure><img src="../../.gitbook/assets/swerve-center-of-rotation.gif" alt="Animation of two robots spinning with the same right stick input. The first spins around its own center. The second spins around its front left corner, so the rest of the robot swings around that corner"><figcaption><p>The same turn around two different points.</p></figcaption></figure>
+
+For example:
 
 ```java
 // 0, 0 is the center of the robot. X is forward and Y is left.
@@ -371,15 +417,17 @@ driverController.leftBumper()
     .onFalse(Commands.runOnce(() -> drive.getConfig().withCenterOfRotation(Meters.of(0), Meters.of(0))));
 ```
 
-## Copying a stream
+## Copy a stream
 
 [`clone()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#utility) is the only method on this page that doesn't mutate the original; it returns an independent copy that shares the base stream's configuration at the moment it was called. Changing the copy afterward, or changing the original, doesn't affect the other. A clone has no [telemetry](swerve-input-stream-telemetry.md); call [`withTelemetry`](../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods) on it if it needs its own.
+
+For example:
 
 ```java
 SwerveInputStream headingStream = input.clone();
 ```
 
-## Turning to a heading, aiming, and telemetry
+## Heading, aim and telemetry
 
 * [Heading and aim modes](swerve-input-stream-aim.md): [`withHeadingControl`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#drive-modes), [`withHeading`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration), [`withAim`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#drive-modes) and its options, and [`withTranslationOnly`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#drive-modes).
 * [Input stream telemetry and live tuning](swerve-input-stream-telemetry.md): [`withTelemetry`](../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods), the rotation controller's inputs, and the `Live Tuning` command.

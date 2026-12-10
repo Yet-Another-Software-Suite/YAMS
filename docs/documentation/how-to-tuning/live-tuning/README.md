@@ -6,9 +6,11 @@ icon: plug-circle-plus
 
 Live tuning lets you change gains, motion profiles and limits from a dashboard while the robot is enabled, and see the result straight away. It works over NetworkTables with AdvantageScope or Elastic.
 
-This page shows how to turn it on, start it, change values and drive a motor at a voltage. [Tune a swerve drive](swerve-drive.md) covers the [`SwerveDrive`](../../../api-reference/java-reference/swerve/swerve-drive.md) tuning command, and [Tune a mecanum drive](mecanum-drive.md) the [`MecanumDrive`](../../../api-reference/java-reference/mecanum/mecanum-drive.md) one. For every key, its units and what to watch, see [Live tuning keys and units](../../reference/keys-and-units.md).
+This page shows how to turn it on, start it, change values and drive a motor at a voltage. [How do I tune a swerve drive?](swerve-drive.md) covers the [`SwerveDrive`](../../../api-reference/java-reference/swerve/swerve-drive.md) tuning command, and [How do I tune a mecanum drive?](mecanum-drive.md) the [`MecanumDrive`](../../../api-reference/java-reference/mecanum/mecanum-drive.md) one. For every key, its units and what to watch, see [Live tuning keys and units](../../reference/keys-and-units.md).
 
 <figure><img src="../../.gitbook/assets/live-tuning-loop.png" alt="A loop: the dashboard sends tunable values under NT:/Tuning to the Live Tuning command, which applies them to the SmartMotorController every loop, and telemetry under NT:/Mechanisms flows back to the dashboard"><figcaption><p>Change a number, watch the graph, change it again.</p></figcaption></figure>
+
+**Before you begin:** you need a mechanism with a closed loop, such as one from the [Arm tutorial](../../tutorials/arm/README.md).
 
 ## Turn it on
 
@@ -40,7 +42,7 @@ A fragment of a flywheel motor config, with the line in place:
 * **[`withTelemetry(name, TelemetryVerbosity.HIGH)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry)**: Registered for you.
 * **[`withTelemetry(name, telemetryConfig)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) with a [`SmartMotorControllerTelemetryConfig`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config.md)**: Registered for you.
 * **A mechanism, such as an [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md), [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md), [`Pivot`](../../../api-reference/java-reference/mechanisms/pivot.md) or [`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md), with [`withTelemetry(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) on its own config too**: Registered for you, for the mechanism's motor controllers.
-* **You call [`setupTelemetry(NetworkTable, NetworkTable)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry) yourself (Java)**: Call [`setupLiveTuning()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) afterwards, see below.
+* **You call [`setupTelemetry(NetworkTable, NetworkTable)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry) yourself (Java)**: Call [`setupLiveTuning()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry) afterwards, as [Turn it on](#turn-it-on) shows.
 * **C++ with `TelemetryVerbosity::HIGH` and a subsystem on the config**: Registered for you when `SetupTelemetry()` runs.
 
 YAMS registers **one** `Live Tuning` command per subsystem (Commands v2) or mechanism (Commands v3). Every motor controller in that subsystem or mechanism joins the same command.
@@ -76,7 +78,7 @@ Tuning an elevator, arm, pivot or flywheel? The [YAMS Live Tuner](live-tuner.md)
 {% endhint %}
 
 {% hint style="info" %}
-Using CTRE TalonFX or TalonFXS motors? Phoenix Tuner X can connect to your simulation too. See [TunerX in simulation](tunerx-in-simulation.md).
+Using CTRE TalonFX or TalonFXS motors? Phoenix Tuner X can connect to your simulation too. See [How do I use Tuner X in simulation?](tunerx-in-simulation.md).
 {% endhint %}
 
 ## Use it
@@ -85,7 +87,7 @@ Using CTRE TalonFX or TalonFXS motors? Phoenix Tuner X can connect to your simul
 Like all tuning, live tuning can be **dangerous**. It's best to practice in simulation before the real robot.
 {% endhint %}
 
-The steps below are a first run with the arm from the [Arm tutorial](../../tutorials/arm/): `ArmSubsystem` in Commands v2 and C++, `ArmMechanism` in Commands v3. Its mechanism is named [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md) and its motor `ArmMotor`, so:
+These steps are a first run with the arm from the [Arm tutorial](../../tutorials/arm/): `ArmSubsystem` in Commands v2 and C++, `ArmMechanism` in Commands v3. Its mechanism is named [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md) and its motor `ArmMotor`, so:
 
 * The `Live Tuning` command is at `NT:/Tuning/ArmSubsystem/Live Tuning` (Commands v2 and C++, the subsystem's name) or `NT:/Tuning/ArmMechanism/Live Tuning` (Commands v3, the `Mechanism`'s [`getName()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#telemetry)).
 * The values you type are under `NT:/Tuning/Arm/ArmMotor/`.
@@ -162,7 +164,7 @@ Graph these two together. They are what you compare after every change:
 * `NT:/Mechanisms/Arm/ArmMotor/closedloop/setpoint/position`: where the arm is told to be.
 * `NT:/Mechanisms/Arm/ArmMotor/mechanism/position`: where it is.
 
-Add `NT:/Mechanisms/Arm/ArmMotor/motor/outputVoltage` too: it is how you find kG below.
+Add `NT:/Mechanisms/Arm/ArmMotor/motor/outputVoltage` too: the voltage that holds the arm still is how you find kG.
 
 {% hint style="warning" %}
 **You type degrees, you read rotations.** A setpoint typed as `15` (degrees) is graphed as `0.0417` (rotations). To graph in degrees, see [See both in the same units with AdvantageScope](../../reference/keys-and-units.md#see-both-in-the-same-units-with-advantagescope). All the units are in [Units: what you type and what you read](../../reference/keys-and-units.md#units-what-you-type-and-what-you-read).
@@ -198,7 +200,7 @@ Try it: type `10` into `NT:/Tuning/Arm/ArmMotor/closedloop/setpoint/position`.
 {% step %}
 ### Tune, then copy the values into your code
 
-Follow the [Tuning order](./#tuning-order) for your mechanism. Values typed on the dashboard are lost when the robot code restarts. So the last step is always to copy them into your config:
+Follow the [Tune in this order](./#tune-in-this-order) for your mechanism. Values typed on the dashboard are lost when the robot code restarts. So the last step is always to copy them into your config:
 
 * in simulation, into the `withSim...` lines
 * on the robot, into [`withClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control)
@@ -215,7 +217,7 @@ The `Live Tuning` command requires the subsystem or mechanism, so the controller
 
 <figure><img src="../../.gitbook/assets/AScopeLiveTuningExample.gif" alt="AdvantageScope with tuning mode on: a gain is edited in the sidebar and the position graph changes while the robot is enabled"><figcaption><p>Tuning while the robot is enabled.</p></figcaption></figure>
 
-## Tuning order
+## Tune in this order
 
 Tune the feedforward first, then the feedback, then the motion profile last, one value at a time. Each tutorial's Tune it step goes through it for its mechanism, with the keys to type and the graph to expect, in simulation:
 
@@ -223,10 +225,10 @@ Tune the feedforward first, then the feedback, then the motion profile last, one
 * [Elevator: Tune it](../../tutorials/elevator/tune.md)
 * [Shooter/FlyWheels: Tune it](../../tutorials/shooter-flywheels/tune.md)
 * [Double FlyWheel: Tune it](../../tutorials/double-flywheel/tune.md)
-* [Swerve Drive: Tune it](../../tutorials/swerve-drive/tune.md), then [Tune a swerve drive](swerve-drive.md) on the real robot
-* [Tune a mecanum drive](mecanum-drive.md)
+* [Swerve Drive: Tune it](../../tutorials/swerve-drive/tune.md), then [How do I tune a swerve drive?](swerve-drive.md) on the real robot
+* [How do I tune a mecanum drive?](mecanum-drive.md)
 
-[What to tune and what to watch](../../reference/keys-and-units.md#what-to-tune-and-what-to-watch) lists the key to watch for each value. The WPILib docs explain what each gain does, with interactive simulations to practice on: [Introduction to PID](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html) and [introduction to feedforward](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-feedforward.html).
+[What to tune and what to watch](what-to-tune-and-watch.md) lists the key to watch for each value. The WPILib docs explain what each gain does, with interactive simulations to practice on: [Introduction to PID](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html) and [introduction to feedforward](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-feedforward.html).
 
 ### What is different on a real robot
 
@@ -320,7 +322,7 @@ A constant force spring pulls the carriage up with about the same force at every
 
 Don't copy kG from a calculation, or from the robot before the springs went on. Measure it.
 
-With a spring, holding the carriage with kP and reading the voltage (as the [Elevator tutorial's Tune it step](../../tutorials/elevator/tune.md) does) can land anywhere between the up and down voltages. So use the two voltages below instead. The steps below type the voltages into `closedloop/feedforward/kG`. You can type them into [`voltage/setpoint`](./#drive-a-motor-at-a-voltage) with `voltage/enabled` on instead, which takes the closed loop out of the way without zeroing any gains:
+With a spring, holding the carriage with kP and reading the voltage (as the [Elevator tutorial's Tune it step](../../tutorials/elevator/tune.md) does) can land anywhere between the up and down voltages. So use the two voltages instead. These steps type the voltages into `closedloop/feedforward/kG`. You can type them into [`voltage/setpoint`](./#drive-a-motor-at-a-voltage) with `voltage/enabled` on instead, which takes the closed loop out of the way without zeroing any gains:
 
 <figure><img src="../../.gitbook/assets/live-tuning-spring-test.png" alt="A bar chart of two voltages: plus 1.1 volts just makes the carriage creep up and minus 0.5 volts just makes it creep down. kG is halfway between them, 0.3 volts. kS is half the gap between them, 0.8 volts"><figcaption><p>Two voltages give kG and kS. Example values.</p></figcaption></figure>
 
@@ -375,7 +377,7 @@ Follow the [Elevator tutorial's Tune it step](../../tutorials/elevator/tune.md),
 The simulation does not know about the spring: it models the full carriage weight from [`ElevatorConfig.withCarriageWeight(...)`](../../../api-reference/java-reference/config/elevator-config.md#builder-methods). Keep a separate kG for simulation with [`withSimFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-simulation-overrides), so a sprung robot's small kG does not make the simulated elevator sag.
 {% endhint %}
 
-## Troubleshooting
+## If it did not work
 
 For problems outside live tuning, such as a mechanism that does not move at all or moves the wrong way, see [Troubleshooting](../../tutorials/troubleshooting.md).
 
@@ -398,7 +400,7 @@ For problems outside live tuning, such as a mechanism that does not move at all 
   * Fix: Add `.withControlMode(ControlMode.CLOSED_LOOP)`.
 * **The gains reset when the code restarts**
   * Likely cause: Dashboard values are not saved.
-  * Fix: Copy them into your config, the last step of each tutorial's Tune it step: see [Tuning order](./#tuning-order).
+  * Fix: Copy them into your config, the last step of each tutorial's Tune it step: see [Tune in this order](./#tune-in-this-order).
 * **The gains you found in simulation do nothing on the robot**
   * Likely cause: Simulation uses the `withSim...` gains.
   * Fix: Copy them into [`withClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) too, then tune again on the robot.

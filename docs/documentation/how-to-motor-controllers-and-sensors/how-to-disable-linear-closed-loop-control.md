@@ -6,7 +6,9 @@ icon: rotate
 
 **Goal:** keep the closed loop controller (its error, `kP` and profile limits) in rotations, while still reading positions and speeds in meters.
 
-## What is linear closed loop control?
+**Before you begin:** you need an elevator subsystem, such as the one from the [Elevator tutorial](../tutorials/elevator/README.md).
+
+## What linear closed loop control does
 
 YAMS's closed loop controller can work in one of two units:
 
@@ -17,7 +19,7 @@ YAMS's closed loop controller can work in one of two units:
 
 The units change what your gains mean: a `kP` of 4 volts per meter is a very different controller from 4 volts per rotation.
 
-## When is it on?
+## When it's on
 
 It is **off by default**. Setting a circumference ([`withWheelDiameter`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), [`withDrumRadius`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) and so on) does not turn it on; that only lets YAMS report distances. These [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) calls turn it on:
 
@@ -28,7 +30,7 @@ It is **off by default**. Setting a circumference ([`withWheelDiameter`](https:/
 
 So a typical elevator config uses linear closed loop control without you asking for it.
 
-## When would I turn it off?
+## When to turn it off
 
 * You tuned an elevator in rotations and want to keep those gains.
 * You are copying gains from a tool or another robot that works in rotations.
@@ -40,7 +42,9 @@ Turning it off does not stop YAMS reporting distances. `getMeasurementPosition()
 {% step %}
 ### Turn it off
 
-Add [`withLinearClosedLoopController(false)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) **after** every call in the list above. Those calls switch it back on, so if one comes later in the chain, your `false` is lost.
+Add [`withLinearClosedLoopController(false)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) **after** every call in the list in [When it's on](#when-its-on). Those calls switch it back on, so if one comes later in the chain, your `false` is lost.
+
+Part of `ExampleSubsystem.java`:
 
 {% code title="ExampleSubsystem.java (fragment)" %}
 ```java
@@ -74,7 +78,7 @@ If the config has a motion profile, its limits must now be angular too, for exam
 
 ## If it did not work
 
-* **The setpoint is still in meters.** A call from the list above comes after [`withLinearClosedLoopController(false)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control). Move the `false` to the end of the chain.
+* **The setpoint is still in meters.** A call from the list in [When it's on](#when-its-on) comes after [`withLinearClosedLoopController(false)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control). Move the `false` to the end of the chain.
 * **The elevator is much too soft or too aggressive.** Your gains were tuned in the other unit. Tune `kP` again; see [Troubleshooting](../tutorials/troubleshooting.md).
 
 ## Read more

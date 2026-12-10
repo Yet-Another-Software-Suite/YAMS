@@ -116,7 +116,7 @@ Most examples have tests that run the robot in simulation. CI builds and tests e
 
 {% tabs %}
 {% tab title="Download a release" %}
-1. In an example's **Download** line above, click **v2** for Commands v2 or **v3** for Commands v3.
+1. In an example's **Download** line, in [Team robots, ported to YAMS](#team-robots-ported-to-yams) or [Feature examples](#feature-examples), click **v2** for Commands v2 or **v3** for Commands v3.
 2. Extract the zip.
 3. Open the extracted folder in WPILib VS Code.
 
@@ -159,7 +159,7 @@ The example's README lists its controls. If it has no README, look in `RobotCont
 
 ## Start your own robot from one
 
-1. Download the example for your command framework from its **Download** line above, or from the [latest release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest): `example-<name>.zip` for Commands v2, `example-commands3-<name>.zip` for Commands v3. It is ready to use.
+1. Download the example for your command framework from its **Download** line, or from the [latest release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/latest): `example-<name>.zip` for Commands v2, `example-commands3-<name>.zip` for Commands v3. It is ready to use.
 2. Set your team number (**WPILib: Set Team Number**).
 3. Change the CAN IDs, gearing and constants to match your robot.
 

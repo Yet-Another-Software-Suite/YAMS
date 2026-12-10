@@ -14,6 +14,8 @@ A second set of gains used only in simulation. They take the same arguments, inc
 
 <figure><img src="../../../.gitbook/assets/smc-sim-gains.png" alt="A diagram. On the real robot the closed loop controller uses the gains from withClosedLoopController and withFeedforward to drive the real mechanism, which has friction, backlash and flex. In simulation it uses the gains from withSimClosedLoopController and withSimFeedforward to drive a simulated mechanism, an ideal motor and load."><figcaption><p>Real gains for the real mechanism, simulation gains for the simulated one.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withClosedLoopController(4, 0, 0.2)
 .withSimClosedLoopController(12, 0, 0)
@@ -27,6 +29,8 @@ A second set of gains used only in simulation. They take the same arguments, inc
 
 Where the simulated mechanism starts, when that should differ from the real [starting position](encoders.md#withstartingposition).
 
+For example:
+
 ```java
 .withSimStartingPosition(Degrees.of(45))
 ```
@@ -36,6 +40,8 @@ It is most useful with an absolute encoder: the real robot reads its position fr
 ## `withMomentOfInertia`
 
 How hard the simulated load is to spin up. An [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) and [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) simulate with this value, and so does a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) simulated on its own. The default is 0.02 kg·m², so set it for anything heavier than a small roller. An [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) uses its carriage mass instead.
+
+For example:
 
 ```java
 .withMomentOfInertia(KilogramSquareMeters.of(0.02))          // from CAD
@@ -55,6 +61,8 @@ Set it once, with one of these.
 
 How often the simulated physics are stepped. The default is 20 ms, and it is independent of [`withClosedLoopControlPeriod`](closed-loop-control.md#withclosedloopcontrolperiod).
 
+For example:
+
 ```java
 .withSimulationPeriod(Milliseconds.of(5))
 ```
@@ -63,7 +71,7 @@ Each [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference
 
 <figure><img src="../../../.gitbook/assets/smc-simulation.png" alt="Two graphs. Simulated speed: a small moment of inertia spins up quickly and a large one more slowly, set by withMomentOfInertia. Simulated position: 20 millisecond steps, the default, make a coarse staircase and 5 millisecond steps make a finer curve, set by withSimulationPeriod."><figcaption><p>Moment of inertia and simulation period.</p></figcaption></figure>
 
-## Running the simulation
+## Run the simulation
 
 A mechanism class steps its motor's simulation for you when you call its [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation). A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) used without a mechanism class needs its own [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) called every loop in simulation. It also needs its own [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) called every loop, so it publishes values and picks up live tuning. In a Commands v2 subsystem:
 

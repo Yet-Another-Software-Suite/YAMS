@@ -4,7 +4,7 @@ icon: crosshairs
 
 # Heading and aim modes
 
-A [`SwerveInputStream`](./) normally turns the robot at the rate the rotation stick asks for. This page covers the other ways it can turn the robot: facing a heading, aiming at a target, and holding the heading while it drives. Build the stream first, as [Building a stream](./#building-a-stream) shows.
+A [`SwerveInputStream`](./) normally turns the robot at the rate the rotation stick asks for. This page covers the other ways it can turn the robot: facing a heading, aiming at a target, and holding the heading while it drives. Build the stream first, as [Build a stream](./#build-a-stream) shows.
 
 In the examples, `input` is your stream and `driverController` is the `CommandGamepad` from the [Swerve Drive tutorial](../../tutorials/swerve-drive/). Its buttons are `Trigger`s, which can be passed wherever a `BooleanSupplier` is expected. The methods are the same in Commands v2 and Commands v3, and C++ has each one in PascalCase.
 
@@ -30,6 +30,8 @@ A stream is always in exactly one of four modes: `ANGULAR_VELOCITY` (the default
 
 <figure><img src="../../.gitbook/assets/sis-heading.gif" alt="Animation of the right stick moving in an arc around its edge, from straight up round to the left, back through the top and round to the right. The robot turns with it, always facing the direction the stick points, a moment behind"><figcaption><p><code>HEADING</code> mode: as the right stick moves around, the robot turns to face where it points.</p></figcaption></figure>
 
+For example:
+
 ```java
 SwerveInputStream headingStream = input.clone()
     .withControllerHeadingAxis(() -> -driverController.getRightX(), () -> -driverController.getRightY())
@@ -42,6 +44,8 @@ SwerveInputStream headingStream = input.clone()
 
 <figure><img src="../../.gitbook/assets/sis-with-heading.gif" alt="Animation of a robot facing away from the driver station with both sticks at rest. While the A button is held the robot turns to face 90 degrees and holds it"><figcaption><p>A heading from code, enabled while A is held.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withHeading(() -> Degrees.of(90))
      .withHeadingControl(driverController.faceDown());
@@ -53,6 +57,8 @@ input.withHeading(() -> Degrees.of(90))
 
 <figure><img src="../../.gitbook/assets/sis-aim.gif" alt="Animation of a robot driven left and right by the left stick while it stays facing a target on the field"><figcaption><p><code>AIM</code> mode: the left stick drives, the robot keeps facing the target.</p></figcaption></figure>
 
+For example:
+
 ```java
 // The target on the field. Use your game's real position.
 Pose2d speakerPose = new Pose2d(Meters.of(0.2), Meters.of(5.5), Rotation2d.ZERO);
@@ -62,7 +68,7 @@ input.withAim(() -> speakerPose, driverController.rightBumper());
 [`withAim`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes) points the front of the robot at the pose it is given. The options below refine that. They are the same in Commands v2 and Commands v3, and C++ has each one in PascalCase.
 
 {% hint style="info" %}
-Aiming at a target is not the same as shooting on the move. The stream turns the robot, and it knows nothing about your shooter or how long a shot is in the air. [Shoot on the move](../../advanced/shoot-on-the-move/) explains what these options cover and what you still have to work out yourself, and its [example](../../advanced/shoot-on-the-move/the-example.md) puts them together.
+Aiming at a target is not the same as shooting on the move. The stream turns the robot, and it has no information about your shooter or how long a shot is in the air. [Shoot on the move](../../advanced/shoot-on-the-move/) explains what these options cover and what you still have to work out yourself, and its [example](../../advanced/shoot-on-the-move/the-example.md) puts them together.
 {% endhint %}
 
 ### Aim lookahead
@@ -72,6 +78,8 @@ Aiming at a target is not the same as shooting on the move. The stream turns the
 <figure><img src="../../.gitbook/assets/sis-aim-lookahead.gif" alt="Animation of a robot driving to the right with a faded copy of itself a short way ahead along its velocity. A grey dashed line runs from the robot to the target, and an orange dashed line runs from the faded copy to the target. The robot turns to the direction of the orange line."><figcaption><p>The robot turns to the direction it will need a moment from now.</p></figcaption></figure>
 
 A game piece leaves the robot a moment after the aim was calculated. The camera, the loop, the motors and the feed all take time, and the robot keeps moving through all of it. Add those delays together for a starting value, then tune it. It is often 100 to 200 milliseconds.
+
+For example:
 
 ```java
 input.withAimLookahead(Milliseconds.of(150));
@@ -85,13 +93,15 @@ The lookahead assumes the robot keeps its current velocity, so it works best whi
 
 <figure><img src="../../.gitbook/assets/sis-aim-feedforward.gif" alt="Animation of two robots driving back and forth past a target. A grey dashed line shows the direction to the target and an orange arrow shows where each robot faces. The robot with only the rotation controller trails the target by about 20 degrees as it passes in front of it. The robot with an aim feedforward trails by about 9 degrees."><figcaption><p>The lag is largest as the robot passes in front of the target. A feedforward shrinks it.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withAimFeedforward(new SimpleMotorFeedforward(0, 0.1));
 ```
 
 **How to use it:** hold the aim button and drive sideways past the target, while you watch the heading or [`aimLock`](swerve-input-stream-aim.md#aim-lock).
 
-* With telemetry at `MID` or above, graph the [rotation controller's measurement against its setpoint](swerve-input-stream-telemetry.md#rotation-controller-inputs) to see the lag.
+* With telemetry at `MID` or above, graph the [rotation controller's measurement against its setpoint](swerve-input-stream-telemetry.md#see-how-well-the-robot-turns-to-a-heading) to see the lag.
 * If the robot trails the target, start with a small `kV` and raise it until it keeps up. Too much makes the heading overshoot and wobble.
 * `kS` and `kA` can usually stay at 0.
 
@@ -102,6 +112,8 @@ The feedforward does not remove the lag completely, and it is no substitute for 
 [`withAimHeadingOffset(Rotation2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes) rotates the aim heading, for a shooter that does not point out of the front of the robot. The offset is counter-clockwise positive. [`withAimHeadingOffset(Rotation2d, BooleanSupplier)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes) only applies it while the supplier is true.
 
 <figure><img src="../../.gitbook/assets/sis-aim-heading-offset.gif" alt="Animation of two robots driving left and right in front of a target. Each has a shooter on its back, drawn in orange. With no offset the front of the robot faces the target and the shooter faces away from it. With an offset of 180 degrees the robot is turned around, so the shooter faces the target."><figcaption><p><code>withAim</code> points the front of the robot at the target. The offset turns the side with the shooter to it instead.</p></figcaption></figure>
+
+For example:
 
 ```java
 // The shooter points out of the back of the robot.
@@ -116,13 +128,15 @@ The version with a `BooleanSupplier` lets one stream serve two mechanisms. Aim t
 
 [`aimLock(Angle)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes) returns a `Trigger` that is true while the robot is aiming and its heading is within the tolerance of the aim heading. [`isAimLocked(Angle)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes) gives the same answer as a plain `boolean`. Use them to decide when to feed a game piece.
 
+For example:
+
 ```java
 Trigger aimed = input.aimLock(Degrees.of(2));
 ```
 
 The lock only updates while the stream is being read, and it is false whenever aiming is not enabled. C++ has `IsAimLocked(tolerance)` and no trigger version.
 
-### Building your own aim
+### Build your own aim
 
 Two methods expose the pieces the aim mode is made of:
 
@@ -134,6 +148,8 @@ Two methods expose the pieces the aim mode is made of:
 [`withTranslationOnly(trigger)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes) enables `TRANSLATION_ONLY` while `trigger` reports true, locking the current heading and suppressing rotation entirely:
 
 <figure><img src="../../.gitbook/assets/sis-translation-only.gif" alt="Animation of a robot driving across the field while the right stick is wiggled. The robot&#x27;s heading stays at 30 degrees the whole time"><figcaption><p><code>TRANSLATION_ONLY</code> mode: the right stick is ignored and the heading is held.</p></figcaption></figure>
+
+For example:
 
 ```java
 input.withTranslationOnly(driverController.leftStick()); // while the left stick is pressed in

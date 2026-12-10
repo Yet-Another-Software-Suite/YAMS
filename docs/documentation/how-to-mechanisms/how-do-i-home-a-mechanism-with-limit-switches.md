@@ -6,16 +6,22 @@ icon: house
 
 **Goal:** reset your mechanism's encoder to a known position whenever it presses a limit switch at a hard stop.
 
-A relative encoder only knows how far the mechanism has moved since the robot turned on, and a slipped belt or a skipped gear throws it off. A limit switch at a hard stop tells the mechanism where it is: when the mechanism presses it, the motor's encoder is set to that hard stop. This is homing. It works for arms, elevators, pivots and turrets.
+**Before you begin:** you need an arm or elevator subsystem, such as the one from the [Arm tutorial](../tutorials/arm/README.md), and a limit switch at one of its hard stops.
+
+A relative encoder only measures how far the mechanism has moved since the robot turned on, and a slipped belt or a skipped gear throws it off. A limit switch at a hard stop tells the mechanism where it is: when the mechanism presses it, the motor's encoder is set to that hard stop. This is homing. It works for arms, elevators, pivots and turrets.
 
 [YAMG](https://yamg.yassrobotics.com) generates this code for you: turn on **Homing** in its form.
 
-## Wrap the switch in a `Sensor`
+{% stepper %}
+{% step %}
+### Wrap the switch in a `Sensor`
 
-Plug the switch into a SystemCore Smart IO port and read it with a `DigitalInput`. Wrap it in a [`Sensor`](../understanding/sensors.md), so that the simulation can press it at the hard stop, as the mechanism presses the real one.
+Plug the switch into a SystemCore Smart IO port and read it with a `DigitalInput`. Wrap it in a [`Sensor`](../how-to-motor-controllers-and-sensors/how-do-i-use-a-sensor.md), so that the simulation can press it at the hard stop, as the mechanism presses the real one.
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `ArmSubsystem.java`:
+
 {% code title="ArmSubsystem.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.Degrees;
@@ -54,6 +60,8 @@ public boolean isLowerSwitchPressed() {
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ArmMechanism.java`:
+
 {% code title="ArmMechanism.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.Degrees;
@@ -97,16 +105,20 @@ These are fragments of the class that owns the arm: `motor` is its [`SmartMotorC
 For an elevator, compare the height and set it in meters: `smcConfig.convertFromMechanism(sim.getMechanismPosition()).lte(Meters.of(0.0005))` and [`motor.setEncoderPosition(Meters.of(0))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder).
 
 The trigger runs its command once each time the switch goes from released to pressed, so the encoder is set once per press. The scheduler checks triggers every loop, which also reads the `Sensor` every loop, as its simulated values need.
+{% endstep %}
 
-## Home on demand: drive onto the switch
+{% step %}
+### Optional: home on demand by driving onto the switch
 
-The trigger above homes the arm whenever it happens to press the switch. To home it on purpose (at the start of autonomous, or from a button in the pits), drive it slowly toward the switch until it's pressed, then set the encoder.
+The trigger from the previous step homes the arm whenever it happens to press the switch. To home it on purpose (at the start of autonomous, or from a button in the pits), drive it slowly toward the switch until it's pressed, then set the encoder.
 
 * A low voltage moves it without slamming the hard stop. Start around 1 to 2 volts, and raise it only if the arm doesn't move.
 * Negative voltage here moves the arm down toward the lower switch. Flip the sign if yours is the other way.
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `ArmSubsystem.java`:
+
 {% code title="ArmSubsystem.java (fragment)" %}
 ```java
 /** Drive down slowly until the lower switch is pressed, then set the encoder to the hard stop. */
@@ -125,6 +137,8 @@ public Command home() {
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ArmMechanism.java`:
+
 {% code title="ArmMechanism.java (fragment)" %}
 ```java
 /** Drive down slowly until the lower switch is pressed, then set the encoder to the hard stop. */
@@ -146,6 +160,8 @@ public Command home() {
 {% endcode %}
 {% endtab %}
 {% endtabs %}
+{% endstep %}
+{% endstepper %}
 
 ## Check it
 
@@ -218,4 +234,4 @@ In REVLib 2027.0.0-alpha-7, the simulated SPARK sets its encoder back to its own
 
 ## If it did not work
 
-See the pitfalls above, or [Troubleshooting](../tutorials/troubleshooting.md).
+See [Common pitfalls](#common-pitfalls), or [Troubleshooting](../tutorials/troubleshooting.md).

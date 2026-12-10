@@ -22,7 +22,7 @@ The wrappers live in `yams.core`, but you build them with the [`SmartMotorContro
 
 ## Vendor configuration classes
 
-Each wrapper accepts a specific vendor configuration class via [`SmartMotorControllerConfig.withVendorConfig()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry). This allows you to pass through vendor-specific settings that YAMS doesn't directly expose.
+Each wrapper accepts a specific vendor configuration class through [`SmartMotorControllerConfig.withVendorConfig()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry). This lets you pass through vendor-specific settings that YAMS doesn't directly expose.
 
 | Wrapper                    | Accepted Vendor Config Class                   | Package                        |
 | -------------------------- | ---------------------------------------------- | ------------------------------ |
@@ -34,7 +34,7 @@ Each wrapper accepts a specific vendor configuration class via [`SmartMotorContr
 | [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper)              | None: the A301 has no vendor config            |                                |
 
 {% hint style="warning" %}
-**SparkWrapper Note**: The vendor config class must match the actual hardware. Use `SparkMaxConfig` for `SparkMax` controllers and `SparkFlexConfig` for `SparkFlex` controllers. Using the wrong config type will throw a `SmartMotorControllerConfigurationException`.
+**SparkWrapper Note**: The vendor config class must match the actual hardware. Use `SparkMaxConfig` for `SparkMax` controllers and `SparkFlexConfig` for `SparkFlex` controllers. Using the wrong config type throws a `SmartMotorControllerConfigurationException`.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -195,7 +195,7 @@ This is every option against every motor controller. What each option does, with
 | -------------------- | -------------------------- | -------------------------- | -------------------------- | ------------------------------------------------------------------------------ | ------------------------------- |
 | Angle Soft Limits    | ⚠️ (closed loop mode only) | ⚠️ (closed loop mode only) | ⚠️ (closed loop mode only) | ⚠️ (closed loop mode only, both limits)                                        | ⚠️ (closed loop setpoints only) |
 | Distance Soft Limits | ⚠️ (closed loop mode only) | ⚠️ (closed loop mode only) | ⚠️ (closed loop mode only) | ⚠️ (closed loop mode only, both limits)                                        | ⚠️ (closed loop setpoints only) |
-| Continuous Wrapping  | ✅                          | ✅                          | ✅                          | ✅ (on the Nova; an absolute encoder geared to the mechanism on the SystemCore) | ✅                               |
+| Continuous Wrapping  | ✅                          | ✅                          | ✅                          | ✅ (see the note)                                                               | ✅                               |
 
 {% hint style="warning" %}
 **Soft limits** are only enforced in `ControlMode.CLOSED_LOOP`. They're set on the motor controller, and stop any output past them, voltage and duty cycle included.
@@ -203,6 +203,7 @@ This is every option against every motor controller. What each option does, with
 * A Thrifty Nova needs both an upper and a lower limit.
 * On an A301, whose loop runs on the SystemCore, a position setpoint past a limit is moved to the limit, but a voltage or duty cycle isn't stopped.
 * Soft limits can't be combined with continuous wrapping.
+* A Thrifty Nova wraps continuously on the Nova itself, except with an absolute encoder geared to the mechanism, which wraps on the SystemCore.
 
 See [`withSoftLimits`](config/limits-and-protection.md#withsoftlimits).
 {% endhint %}
@@ -332,10 +333,10 @@ With PID or a profile that runs on the motor controller, it doesn't work.
 
 ### TalonFXSWrapper
 
-* NEO (via JST connector)
-* NEO 550 (via JST connector)
-* NEO Vortex (via JST connector)
-* Minion (via JST connector, with Advanced Hall Support)
+* NEO (through the JST connector)
+* NEO 550 (through the JST connector)
+* NEO Vortex (through the JST connector)
+* Minion (through the JST connector, with Advanced Hall Support)
 
 ### SparkWrapper
 
@@ -365,6 +366,8 @@ These are fragments: each goes inside a subsystem, which is the `this` passed to
 
 ### TalonFX with CANcoder
 
+For example:
+
 ```java
 TalonFX motor = new TalonFX(1, new CANBus(CANPort.CAN_S0));
 CANcoder encoder = new CANcoder(2, new CANBus(CANPort.CAN_S0));
@@ -385,6 +388,8 @@ SmartMotorController smc = new TalonFXWrapper(motor, DCMotor.getKrakenX60(1), co
 
 ### TalonFXS with NEO
 
+For example:
+
 ```java
 TalonFXS motor = new TalonFXS(1, new CANBus(CANPort.CAN_S0));
 
@@ -401,6 +406,8 @@ SmartMotorController smc = new TalonFXSWrapper(motor, DCMotor.getNEO(1), config)
 ```
 
 ### SparkMax with absolute encoder
+
+For example:
 
 ```java
 SparkMax spark = new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless);
@@ -422,6 +429,8 @@ SmartMotorController smc = new SparkWrapper(spark, DCMotor.getNEO(1), config);
 
 ### Thrifty Nova with a CAN encoder
 
+For example:
+
 ```java
 Nova nova = new Nova(0, 3, MotorType.NEO);   // CAN bus 0, CAN ID 3
 CanEncoder encoder = new CanEncoder(0, 4);   // CAN bus 0, CAN ID 4
@@ -441,6 +450,8 @@ SmartMotorController smc = new NovaWrapper(nova, DCMotor.getNEO(1), config);
 ```
 
 ### A301 arm with its absolute encoder
+
+For example:
 
 ```java
 A301 a301 = new A301(CANPorts.fromBusId(1), 20);   // CAN bus 1, CAN ID 20

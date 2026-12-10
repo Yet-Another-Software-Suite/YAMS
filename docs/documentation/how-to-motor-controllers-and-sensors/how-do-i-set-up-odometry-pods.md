@@ -83,6 +83,8 @@ The X pod must count up when the robot moves forward, and the Y pod when it move
 
 `getRate()` is the pod's speed in meters per second, averaged over the rate window: from 5 to 255 milliseconds, 50 by default. A shorter window follows speed changes sooner but is noisier. YAMS reads only the distance, so this matters for your own use of `getRate()`, such as logging.
 
+For example:
+
 ```java
 xEncoder.setRateWindow(20); // milliseconds
 yEncoder.setRateWindow(20);
@@ -118,7 +120,9 @@ A pod that is off the robot's center rolls when the robot turns in place. The dr
 
 ## Three pods
 
-Some robots have three pods: two reading forward on either side of the center, and one reading left. They measure the heading themselves, from how differently the two forward pods roll, so odometry doesn't use the gyro. The further apart the forward pods are, the more precise the heading. Set up each encoder as above.
+Some robots have three pods: two reading forward on either side of the center, and one reading left. They measure the heading themselves, from how differently the two forward pods roll, so odometry doesn't use the gyro. The further apart the forward pods are, the more precise the heading. Set up each encoder as in [Set up the pods](#set-up-the-pods).
+
+For example:
 
 ```java
 config.withOdometryPods(OdometryPods.threePods(

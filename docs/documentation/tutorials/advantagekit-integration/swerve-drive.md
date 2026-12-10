@@ -10,6 +10,8 @@ YAMS swerve integrates seamlessly with AdvantageKit. Here's a complete example b
 WPILib 2027 renamed the swerve kinematics types: `ChassisSpeeds` is now `ChassisVelocities` and `SwerveModuleState` is now `SwerveModuleVelocity`. The YAMS swerve API uses the new names.
 {% endhint %}
 
+The complete file:
+
 ```java
 package first.robot.subsystems;
 
@@ -245,6 +247,8 @@ The [Commands v3 AdvantageKit example](../../../../examples/commands3/advantage_
 * `periodic()` and `simulationPeriodic()` are plain methods that `Robot.robotPeriodic()` and `Robot.simulationPeriodic()` call before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories).
 * The teleop opmode creates the [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) and hands it to the drive mechanism.
 
+For example:
+
 ```java
 // SwerveMechanism
 private SwerveInputStream inputStream;
@@ -298,7 +302,7 @@ robot.drive.setDefaultCommand(robot.drive.driveInputStream());
 {% hint style="warning" %}
 **Important: Replay Data Scope**
 
-During AdvantageKit log replay, **only data inside the `@AutoLog` inputs classes is mutated**. YAMS's built-in telemetry (published via [`withTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)) is NOT affected by replay: it will show live simulation values, not replayed values.
+During AdvantageKit log replay, **only data inside the `@AutoLog` inputs classes is mutated**. YAMS's built-in telemetry (published through [`withTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)) isn't affected by replay: it shows live simulation values, not replayed values.
 
 This means:
 

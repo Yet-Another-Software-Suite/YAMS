@@ -17,14 +17,23 @@ The [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mech
 
 The [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) makes the commands. Your class only hands them out, so that the rest of the robot code never touches the motor directly.
 
-| What it does                                                  | Java, Commands v2                | Java, Commands v3                | C++                                   |
-| ------------------------------------------------------------- | -------------------------------- | -------------------------------- | ------------------------------------- |
-| Spin at a speed and hold it. It never ends on its own.        | [`shooter.run(speed)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity)             | [`shooter.run(speed)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity)             | `m_shooter->Run(speed)`               |
-| Drive at a duty cycle from -1 to 1, with the closed loop off. | [`shooter.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle)         | [`shooter.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle)         | `m_shooter->Set(dutycycle)`           |
-| A `Trigger` that is true while the flywheel is near a speed.  | [`shooter.near(speed, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#near-angularvelocity-speed-angularvelocity-within) | [`shooter.near(speed, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#near-angularvelocity-speed-angularvelocity-within) | `m_shooter->IsNear(speed, tolerance)` |
+* **Spin at a speed and hold it. It never ends on its own.**
+  * Java, Commands v2: [`shooter.run(speed)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity)
+  * Java, Commands v3: [`shooter.run(speed)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity)
+  * C++: `m_shooter->Run(speed)`
+* **Drive at a duty cycle from -1 to 1, with the closed loop off.**
+  * Java, Commands v2: [`shooter.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle)
+  * Java, Commands v3: [`shooter.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle)
+  * C++: `m_shooter->Set(dutycycle)`
+* **A `Trigger` that is true while the flywheel is near a speed.**
+  * Java, Commands v2: [`shooter.near(speed, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#near-angularvelocity-speed-angularvelocity-within)
+  * Java, Commands v3: [`shooter.near(speed, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#near-angularvelocity-speed-angularvelocity-within)
+  * C++: `m_shooter->IsNear(speed, tolerance)`
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" %}
 ```java
 /** Spin at a speed and hold it. This command does not end on its own. */
@@ -46,6 +55,8 @@ public Trigger atSpeed(AngularVelocity speed) {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 /** Spin at a speed and hold it. This command does not end on its own. */
@@ -67,6 +78,8 @@ public Trigger atSpeed(AngularVelocity speed) {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ShooterSubsystem.hpp`:
+
 {% code title="include/subsystems/ShooterSubsystem.hpp" %}
 ```cpp
 /** Spin at a speed and hold it. This command does not end on its own. */
@@ -79,6 +92,8 @@ wpi::cmd::CommandPtr Set(double dutycycle);
 wpi::cmd::Trigger AtSpeed(wpi::units::revolutions_per_minute_t speed);
 ```
 {% endcode %}
+
+In `cpp/subsystems/ShooterSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ShooterSubsystem.cpp" %}
 ```cpp
@@ -110,6 +125,8 @@ The **default command** runs whenever no other command is using the shooter. Her
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `RobotContainer.java`:
+
 {% code title="RobotContainer.java" %}
 ```java
 import first.robot.subsystems.ShooterSubsystem;
@@ -123,6 +140,8 @@ shooter.setDefaultCommand(shooter.set(0));
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 /** Let the flywheel coast at the lowest priority, so that any other shooter command can interrupt it. */
@@ -133,6 +152,8 @@ public Command idle() {
 }
 ```
 {% endcode %}
+
+In `Robot.java`:
 
 {% code title="Robot.java" %}
 ```java
@@ -151,6 +172,8 @@ public class Robot extends OpModeRobot {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/RobotContainer.hpp`:
+
 {% code title="include/RobotContainer.hpp" %}
 ```cpp
 #include "subsystems/ShooterSubsystem.hpp"
@@ -158,6 +181,8 @@ public class Robot extends OpModeRobot {
 ShooterSubsystem shooter;
 ```
 {% endcode %}
+
+In `cpp/RobotContainer.cpp`:
 
 {% code title="cpp/RobotContainer.cpp" %}
 ```cpp
@@ -180,6 +205,8 @@ shooter.SetDefaultCommand(shooter.Set(0));
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `RobotContainer.java`:
+
 {% code title="RobotContainer.java" %}
 ```java
 // Hold a speed while the bottom (A) or right (B) face button is held.
@@ -193,6 +220,8 @@ driverController.faceUp().whileTrue(shooter.set(-0.3));
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `ExampleTeleop.java`:
+
 {% code title="ExampleTeleop.java" %}
 ```java
 // Hold a speed while the bottom (A) or right (B) face button is held.
@@ -206,6 +235,8 @@ robot.exampleController.faceUp().whileTrue(robot.shooter.set(-0.3));
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/RobotContainer.cpp`:
+
 {% code title="cpp/RobotContainer.cpp" %}
 ```cpp
 // Hold a speed while the bottom (A) or right (B) face button is held.
@@ -230,6 +261,8 @@ driverController.FaceUp().WhileTrue(shooter.Set(-0.3));
 The highlighted lines are new in this step.
 
 Add the commands to `ShooterSubsystem.java`, then create the subsystem and bind the buttons in `RobotContainer.java`. The template bound the right face button to its example command; that binding is replaced.
+
+The complete `subsystems/ShooterSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/ShooterSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
@@ -326,6 +359,8 @@ public class ShooterSubsystem extends SubsystemBase {
 }
 </code></pre>
 
+The complete `RobotContainer.java`:
+
 <pre class="language-java" data-title="RobotContainer.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import static org.wpilib.units.Units.RPM;
@@ -400,6 +435,8 @@ The highlighted lines are new in this step.
 Add the commands to `ShooterMechanism.java`, set the default command in `Robot.java`, and bind the buttons in `ExampleTeleop.java`.
 
 A `Mechanism` already has a [`run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity) method that takes a coroutine, so the commands here have their own names. The default command is wrapped with `Command.LOWEST_PRIORITY`, so that any other command for the flywheel can interrupt it.
+
+The complete `mechanisms/ShooterMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/ShooterMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
@@ -503,6 +540,8 @@ public class ShooterMechanism implements Mechanism {
 }
 </code></pre>
 
+The complete `Robot.java`:
+
 <pre class="language-java" data-title="Robot.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import static org.wpilib.units.Units.RPM;
@@ -561,6 +600,8 @@ public class Robot extends OpModeRobot {
 }
 </code></pre>
 
+The complete `ExampleTeleop.java`:
+
 <pre class="language-java" data-title="ExampleTeleop.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import static org.wpilib.units.Units.RPM;
@@ -588,6 +629,8 @@ public class ExampleTeleop implements OpMode {
 The highlighted lines are new in this step.
 
 Declare the commands in `ShooterSubsystem.hpp`, define them in `ShooterSubsystem.cpp`, then create the subsystem and bind the buttons in `RobotContainer`. The template bound the right face button to its example command; that binding is replaced.
+
+The complete `include/subsystems/ShooterSubsystem.hpp`:
 
 <pre class="language-cpp" data-title="include/subsystems/ShooterSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
@@ -636,6 +679,8 @@ class ShooterSubsystem : public wpi::cmd::SubsystemBase {
   std::optional&#x3C;yams::mechanisms::velocity::FlyWheel> m_shooter;
 };
 </code></pre>
+
+The complete `cpp/subsystems/ShooterSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/ShooterSubsystem.cpp" data-line-numbers><code class="lang-cpp">#include "subsystems/ShooterSubsystem.hpp"
 
@@ -713,6 +758,8 @@ void ShooterSubsystem::SimulationPeriodic() {
 }
 </code></pre>
 
+The complete `include/RobotContainer.hpp`:
+
 <pre class="language-cpp" data-title="include/RobotContainer.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
 #include "Constants.hpp"
@@ -746,6 +793,8 @@ class RobotContainer {
   void ConfigureBindings();
 };
 </code></pre>
+
+The complete `cpp/RobotContainer.cpp`:
 
 <pre class="language-cpp" data-title="cpp/RobotContainer.cpp" data-line-numbers><code class="lang-cpp">#include "RobotContainer.hpp"
 
@@ -792,7 +841,7 @@ wpi::cmd::CommandPtr RobotContainer::GetAutonomousCommand() {
 These commands are helpers that start and stop the closed loop for you. If you would rather set setpoints from your own command or state machine, see [How do I write my own mechanism command?](../../how-to-mechanisms/how-do-i-write-my-own-mechanism-command.md).
 {% endhint %}
 
-## Knowing when it is up to speed
+## Know when it's up to speed
 
 The `atSpeed` method added in this step returns a `Trigger`. Nothing in this tutorial uses it yet: it is there for the next thing you will want, which is to feed a game piece only once the flywheel is ready.
 

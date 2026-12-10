@@ -65,7 +65,7 @@ If you are not sure which one you need, use Commands v2. The [tutorials](tutoria
 {% tab title="Online" %}
 1. In VS Code, open the command palette with <kbd>Ctrl+Shift+P</kbd> (<kbd>Cmd+Shift+P</kbd> on macOS).
 2. Run **WPILib: Manage Vendor Libraries**, then **Install new libraries (online)**.
-3. Paste the vendordep URL for your command framework from the table above and press Enter.
+3. Paste the vendordep URL for your command framework from the table in [Installation](#installation), and press Enter.
 4. Install your motor controller's vendor library too, such as REVLib or Phoenix 6. YAMS drives the vendor's own motor controller objects, so it needs their library.
 {% endtab %}
 

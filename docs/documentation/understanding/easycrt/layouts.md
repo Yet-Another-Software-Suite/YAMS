@@ -4,7 +4,7 @@ icon: gears
 
 # Gear layouts
 
-There are four common places to put [EasyCRT](./)'s two encoder pinions on a turret. In every one, the gear both pinions mesh with is the shared gear, and its tooth count is what you give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt). [Set up EasyCRT](setup.md) has the code for layouts 1, 2 and 3.
+There are four common places to put [EasyCRT](./)'s two encoder pinions on a turret. In every one, the gear both pinions mesh with is the shared gear, and its tooth count is what you give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt). [How do I set up EasyCRT?](../../how-to-motor-controllers-and-sensors/how-do-i-set-up-easycrt.md) has the code for layouts 1, 2 and 3.
 
 <figure><img src="../../.gitbook/assets/easycrt-layouts.png" alt="Four EasyCRT gear layouts: pinions on the turret gear, on the drive gear, on a common gear, or on a second gear on the drive shaft"><figcaption><p>The four places to put the CRT pinions. Not to scale.</p></figcaption></figure>
 
@@ -12,13 +12,17 @@ There are four common places to put [EasyCRT](./)'s two encoder pinions on a tur
 
 <figure><img src="../../.gitbook/assets/easycrt-shortcut.png" alt="Turret gear, drive gear and encoder pinion in a row: 200 over 40 times 40 over 19 is 200 over 19, so the drive gear cancels"><figcaption><p>A gear that only meshes passes teeth through one for one.</p></figcaption></figure>
 
-When every gear between the pinions and the turret simply meshes with the next one, the gears in between cancel out. Each pinion turns `200 / 19` or `200 / 21` times per turret turn, whichever gear it touches. So in these three layouts you give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) the **turret** gear's tooth count, and `solve` returns the turret angle with no conversion:
+When every gear between the pinions and the turret meshes with the next one, the gears in between cancel out. Each pinion turns `200 / 19` or `200 / 21` times per turret turn, whichever gear it touches. So in these three layouts you give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) the **turret** gear's tooth count, and `solve` returns the turret angle with no conversion:
 
-| Layout | Where the pinions mesh                                  | Encoder direction                                                            |
-| ------ | ------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| 1      | On the turret gear                                      | Pinions turn opposite to the turret, so both encoders usually need inverting |
-| 2      | On the motor's drive gear, which drives the turret gear | Two meshes away, so the pinions turn the same way as the turret              |
-| 3      | On a common gear that meshes with the turret gear       | Two meshes away, the same way as the turret                                  |
+* **1**
+  * Where the pinions mesh: On the turret gear
+  * Encoder direction: Pinions turn opposite to the turret, so both encoders usually need inverting
+* **2**
+  * Where the pinions mesh: On the motor's drive gear, which drives the turret gear
+  * Encoder direction: Two meshes away, so the pinions turn the same way as the turret
+* **3**
+  * Where the pinions mesh: On a common gear that meshes with the turret gear
+  * Encoder direction: Two meshes away, the same way as the turret
 
 <figure><img src="../../.gitbook/assets/easycrt-layout-1-motion.gif" alt="Animation of layout 1: the turret gear turns the drive gear and both encoder pinions, and solve returns the turret angle"><figcaption><p>Layout 1: the pinions mesh with the turret gear.</p></figcaption></figure>
 
@@ -34,7 +38,7 @@ You can also give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-r
 
 </details>
 
-The code is in [Solve once at startup and seed the motor](setup.md#solve-once-at-startup-and-seed-the-motor).
+The code is in [Solve once at startup and seed the motor](../../how-to-motor-controllers-and-sensors/how-do-i-set-up-easycrt.md#solve-once-at-startup-and-seed-the-motor).
 
 ## Layout 4: CRT gears on the drive shaft
 
@@ -51,6 +55,8 @@ The same applies whenever the shared gear sits behind a gearbox stage. The pinio
 
 {% tabs %}
 {% tab title="Java" %}
+For example:
+
 ```java
 // Motor: 10:1 gearbox, then the 40 tooth drive gear on the 200 tooth turret gear (5:1).
 MechanismGearing motorToTurret = new MechanismGearing(GearBox.fromReductionStages(10, 200.0 / 40));

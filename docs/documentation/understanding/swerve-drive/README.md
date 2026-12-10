@@ -94,7 +94,7 @@ SwerveModule fl = new SwerveModule(moduleConfig);
 // ...repeat for fr, bl, br with their own locations...
 
 SwerveDriveConfig config = new SwerveDriveConfig(this, fl, fr, bl, br)
-      .withGyro(gyro::getRotation3d) // e.g. a Pigeon2 or the SystemCore's OnboardIMU
+      .withGyro(gyro::getRotation3d) // for example, a Pigeon2 or the SystemCore's OnboardIMU
       .withMaximumChassisSpeed(MetersPerSecond.of(4.5), DegreesPerSecond.of(360))
       .withTranslationController(new PIDController(1.0, 0, 0))
       .withRotationController(new PIDController(1.0, 0, 0))
@@ -113,13 +113,13 @@ Every module needs its location set before it's handed to [`SwerveDriveConfig`](
 
 The [`withOptimization(true)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) seen in the config above is a per-module flag, not a drive-level one. See [Optimization and Cosine Compensation](swerve-module.md#optimization-and-cosine-compensation) on the Swerve Module page for what it (and its counterpart [`withCosineCompensation`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) actually does.
 
-## Setting up a swerve drive on a real robot
+## Set up a swerve drive on a real robot
 
 Setting the encoder offsets, checking every direction, tuning the modules and the first drive on the ground are steps in a tutorial now: see [Step 5: On the real robot](../../tutorials/swerve-drive/real-robot.md). It ends with the speed limits, the drift corrections and auto-align, in the order to do them.
 
 ## The rest of the drive
 
-* **[Driving](driving.md)**: The commands, the driving functions, field and robot relative speeds, driving from a controller, locking the wheels, and asking the drive where it is.
+* **[Drive commands and functions](driving.md)**: The commands, the driving functions, field and robot relative speeds, driving from a controller, locking the wheels, and asking the drive where it is.
 * **[The gyro](gyro.md)**: Giving the drive its gyro, inverting it, gyros mounted on their side, and reading the heading.
 * **[Auto-align and paths](auto-align-and-paths.md)**: Driving to a pose, and following PathPlanner paths with feedforward forces.
 * **[Telemetry and tuning](telemetry-and-tuning.md)**: What the drive and its modules publish at each verbosity, and the live tuning keys.

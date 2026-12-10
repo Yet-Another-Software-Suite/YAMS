@@ -66,7 +66,7 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `S
   * Read about it in: [How the monitor works](./#how-the-monitor-works)
   * In the example: `update(Time, Voltage, Current)` in `PowerHealthMonitor`
 * **Every voltage, time and battery number**
-  * Read about it in: [Tune it for your robot](#tune-it-for-your-robot), below.
+  * Read about it in: [Tune it for your robot](#tune-it-for-your-robot).
   * In the example: `PowerHealthConstants` in `Constants`, gathered into `MONITOR_CONFIG`
 * **A simulated battery that runs down**
   * Read about it in: [How do I enable battery discharge simulation?](../../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md)
@@ -74,7 +74,7 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `S
 * **Adding up the motors' current**
   * Read about it in: [How the monitor works](./#how-the-monitor-works)
   * In the example: `getTotalMotorCurrent()` in `SwerveSubsystem`
-* **Updating the monitor every loop, and publishing what it sees**
+* **Updating the monitor every loop, and publishing what it measures**
   * Read about it in: This page, [Run it first](#run-it-first)
   * In the example: `periodic()` in `SwerveSubsystem`
 * **Slowing the drive**
@@ -87,6 +87,8 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `S
 ## The monitor's update
 
 `PowerHealthMonitor` is the same file in both examples. This is the heart of its `update` method: skip bad readings, add up the charge used, then the brownout, emergency and warning checks, each with its hysteresis.
+
+Part of `update` in `PowerHealthMonitor.java`:
 
 {% code title="PowerHealthMonitor.java (fragment of update)" %}
 ```java
@@ -140,12 +142,14 @@ return currentState;
 
 Between `emergencyVolts` and `emergencyVolts + hysteresisVolts`, neither branch runs: the timer pauses and the state stays as it was. That is the hysteresis band from [Why a simple voltage check is not enough](./#why-a-simple-voltage-check-is-not-enough).
 
-## Updating the monitor and slowing the drive
+## Update the monitor and slow the drive
 
 The drive updates the monitor every loop in `periodic()`, and multiplies the driver's speeds by the throttle scale in its drive command.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+Part of `SwerveSubsystem.java`:
+
 {% code title="SwerveSubsystem.java (fragment)" %}
 ```java
 public Command driveFieldRelative(
@@ -182,6 +186,8 @@ public void periodic() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+Part of `SwerveMechanism.java`:
+
 {% code title="SwerveMechanism.java (fragment)" %}
 ```java
 public Command driveFieldRelative(
@@ -211,7 +217,7 @@ public Command driveFieldRelative(
 
 Every number in `PowerHealthConstants` stands in for your robot. Do this on the real robot, with room to drive, and graph the `PowerHealth` values from [Enable teleop and watch the battery](#enable-teleop-and-watch-the-battery) in AdvantageScope.
 
-The example adds up the current of only the swerve drive's eight motors. To count the whole robot, add your other mechanisms' motors to the total, or use the power distribution board's total, as in [If it does not work](#if-it-does-not-work).
+The example adds up the current of only the swerve drive's eight motors. To count the whole robot, add your other mechanisms' motors to the total, or use the power distribution board's total, as in [If it did not work](#if-it-did-not-work).
 
 {% stepper %}
 {% step %}
@@ -255,7 +261,7 @@ With a freshly charged battery, drive as hard as you would in a match for a minu
 {% endstep %}
 {% endstepper %}
 
-## If it does not work
+## If it did not work
 
 * **The voltage never drops in simulation.** Check that [`BatterySim.enableDischarge(...)`](../../../api-reference/java-reference/sensor/battery-sim.md#discharge-simulation) runs in the `Robot` constructor. Check that the drive's simulation runs too: [`drive.simIterate()`](../../../api-reference/java-reference/swerve/swerve-drive.md#lifecycle) in `simulationPeriodic()`, or in Commands v3, the `Notifier` that `simulationInit()` starts.
 * **The state of charge falls faster than the battery really drains, on SPARK MAX or SPARK Flex.** SPARKs don't report supply current ([`getSupplyCurrent()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#electrical) is empty). So the example uses the stator current, which is higher than the battery's current at low speed. For a true count on a real robot, give the monitor the power distribution board's total instead: `Amps.of(powerDistribution.getTotalCurrent())`.

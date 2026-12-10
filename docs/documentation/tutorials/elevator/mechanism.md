@@ -19,10 +19,12 @@ The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-re
 
 [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config) describes the elevator itself: its hard limits and the weight of its carriage. The simulation uses both. The hard limits are where the carriage physically stops, which is different from the soft limits you set in step 1.
 
-<figure><img src="../../.gitbook/assets/tutorial-elevator-heights.png" alt="A side view of the elevator and the heights used in this tutorial. The hard limits are 0 and 3 meters: where the carriage physically stops, set on ElevatorConfig and used by the simulation. The soft limits are 0 and 2 meters: as far as the closed loop will go, set on SmartMotorControllerConfig. Inside them are the setpoints: 0.5 meters for the A button, 1 meter for the B button, and 0 meters for the default command, which is also where the carriage starts."><figcaption><p>The soft limits from step 1 sit inside the hard limits from this step.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/tutorial-elevator-heights.png" alt="A side view of the elevator and the heights used in this tutorial. The hard limits are 0 and 3 meters: where the carriage physically stops, set on ElevatorConfig and used by the simulation. The soft limits are 0 and 2 meters: as far as the closed loop goes, set on SmartMotorControllerConfig. Inside them are the setpoints: 0.5 meters for the A button, 1 meter for the B button, and 0 meters for the default command, which is also where the carriage starts."><figcaption><p>The soft limits from step 1 sit inside the hard limits from this step.</p></figcaption></figure>
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ElevatorSubsystem.java`:
+
 {% code title="subsystems/ElevatorSubsystem.java" %}
 ```java
 private final ElevatorConfig elevatorConfig = new ElevatorConfig()
@@ -37,6 +39,8 @@ private final ElevatorConfig elevatorConfig = new ElevatorConfig()
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ElevatorMechanism.java`:
+
 {% code title="mechanisms/ElevatorMechanism.java" %}
 ```java
 private final ElevatorConfig elevatorConfig = new ElevatorConfig()
@@ -51,6 +55,8 @@ private final ElevatorConfig elevatorConfig = new ElevatorConfig()
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ElevatorSubsystem.hpp`:
+
 {% code title="include/subsystems/ElevatorSubsystem.hpp" %}
 ```cpp
 // The elevator mechanism and its config, also set up in the constructor.
@@ -58,6 +64,8 @@ yams::mechanisms::config::ElevatorConfig m_elevatorConfig;
 std::optional<yams::mechanisms::positional::Elevator> m_elevator;
 ```
 {% endcode %}
+
+In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
 ```cpp
@@ -86,6 +94,8 @@ Hand the config, and the [`SmartMotorController`](https://yams.yassrobotics.com/
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ElevatorSubsystem.java`:
+
 {% code title="subsystems/ElevatorSubsystem.java" %}
 ```java
 // The elevator mechanism.
@@ -95,6 +105,8 @@ private final Elevator elevator = new Elevator(elevatorConfig, motor);
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ElevatorMechanism.java`:
+
 {% code title="mechanisms/ElevatorMechanism.java" %}
 ```java
 // The elevator mechanism.
@@ -104,6 +116,8 @@ private final Elevator elevator = new Elevator(elevatorConfig, motor);
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ElevatorSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
 ```cpp
 // The elevator mechanism.
@@ -123,10 +137,12 @@ In Commands v2 and C++ the scheduler calls a subsystem's periodic methods for yo
 
 In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it, the same way as in [the arm tutorial's step 2](../arm/mechanism.md#update-it-every-loop), which explains each part. Every mechanism gets one line in `robotPeriodic()`, before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories), and one in `simulationInit()`.
 
-If your `Robot.java` already has `simulationInit()` and `startSimulation(...)` from the arm tutorial, add the lines below. If not, copy the whole `Robot.java` from the Commands v3 tab of [the complete file](mechanism.md#the-complete-file).
+If your `Robot.java` already has `simulationInit()` and `startSimulation(...)` from the arm tutorial, add the following lines. If not, copy the whole `Robot.java` from the Commands v3 tab of [the complete file](mechanism.md#the-complete-file).
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ElevatorSubsystem.java`:
+
 {% code title="subsystems/ElevatorSubsystem.java" %}
 ```java
 @Override
@@ -145,6 +161,8 @@ public void simulationPeriodic() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ElevatorMechanism.java`:
+
 {% code title="mechanisms/ElevatorMechanism.java" %}
 ```java
 /** Call this from Robot.robotPeriodic(), before the scheduler runs. */
@@ -160,6 +178,8 @@ public void simulationPeriodic() {
 }
 ```
 {% endcode %}
+
+In `Robot.java`:
 
 {% code title="Robot.java" %}
 ```java
@@ -178,12 +198,16 @@ startSimulation("Elevator", elevator::simulationPeriodic);
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ElevatorSubsystem.hpp`:
+
 {% code title="include/subsystems/ElevatorSubsystem.hpp" %}
 ```cpp
 void Periodic() override;
 void SimulationPeriodic() override;
 ```
 {% endcode %}
+
+In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
 ```cpp
@@ -210,6 +234,8 @@ void ElevatorSubsystem::SimulationPeriodic() {
 The highlighted lines are new in this step.
 
 `ElevatorSubsystem` extends `SubsystemBase`, so the scheduler calls `periodic()` and `simulationPeriodic()` for you.
+
+The complete `subsystems/ElevatorSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/ElevatorSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
@@ -303,6 +329,8 @@ The highlighted lines are new in this step.
 
 Nothing calls a periodic method on a Commands v3 `Mechanism`, so give the class its own `periodic()` and `simulationPeriodic()` and create the mechanism in `Robot.java`. Then call its `periodic()` from `Robot.robotPeriodic()`, before the scheduler runs, and start its `simulationPeriodic()` in its own `Notifier` from `Robot.simulationInit()`.
 
+The complete `mechanisms/ElevatorMechanism.java`:
+
 <pre class="language-java" data-title="mechanisms/ElevatorMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
 import static org.wpilib.units.Units.Amps;
@@ -389,6 +417,8 @@ public class ElevatorMechanism implements Mechanism {
 </strong>}
 </code></pre>
 
+The complete `Robot.java`:
+
 <pre class="language-java" data-title="Robot.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import java.util.ArrayList;
@@ -448,6 +478,8 @@ The highlighted lines are new in this step.
 
 [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config) in C++ takes the two hard limits separately, with `WithMinimumHeight` and `WithMaximumHeight`, and `WithCarriageMass` is the C++ name of [`withCarriageWeight`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#builder-methods). The C++ mechanism configs take a telemetry name only.
 
+The complete `include/subsystems/ElevatorSubsystem.hpp`:
+
 <pre class="language-cpp" data-title="include/subsystems/ElevatorSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
 #include &#x3C;optional>
@@ -483,6 +515,8 @@ class ElevatorSubsystem : public wpi::cmd::SubsystemBase {
 </strong><strong>  std::optional&#x3C;yams::mechanisms::positional::Elevator> m_elevator;
 </strong>};
 </code></pre>
+
+The complete `cpp/subsystems/ElevatorSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/ElevatorSubsystem.cpp" data-line-numbers><code class="lang-cpp">#include "subsystems/ElevatorSubsystem.hpp"
 

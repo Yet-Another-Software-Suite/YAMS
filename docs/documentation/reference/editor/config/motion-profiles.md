@@ -12,6 +12,8 @@ A maximum velocity and a maximum acceleration.
 
 <figure><img src="../../../.gitbook/assets/smc-trapezoidal-profile.png" alt="Two graphs. Position: the goal is a flat line and the setpoint the PID follows rises to it in a smooth S shape. Velocity: the setpoint&#x27;s velocity ramps up at the maximum acceleration, holds at the maximum velocity, and ramps back down, making a trapezoid."><figcaption><p>The setpoint glides to the goal, and its velocity makes a trapezoid.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withTrapezoidalProfile(DegreesPerSecond.of(180), DegreesPerSecondPerSecond.of(360)) // arms, pivots
 .withTrapezoidalProfile(MetersPerSecond.of(1.5), MetersPerSecondPerSecond.of(3))     // elevators
@@ -28,7 +30,7 @@ A place to start, not an answer. Add the profile after the feedforward and PID h
 * **Maximum velocity:** about half the mechanism's free speed, which is the motor's free speed divided by your gearing. A NEO (about 95 rotations per second) through 12:1 is about 7.9 rotations per second, so start near 4 rotations per second (about 1400°/s). A heavy arm may need much less.
 * **Maximum acceleration:** about twice the maximum velocity, per second, so the mechanism reaches full speed in half a second.
 
-Graph the mechanism's velocity against the setpoint velocity during a long move. If the measured line falls behind the flat top, lower the maximum velocity. If it lags on the ramps or the stator current spikes, lower the acceleration. If it follows easily with voltage to spare, raise them a step at a time. [Step 5 of the Arm tutorial](../../../tutorials/arm/tune.md) and [Tuning order](../../../how-to-tuning/live-tuning/#tuning-order) walk through it.
+Graph the mechanism's velocity against the setpoint velocity during a long move. If the measured line falls behind the flat top, lower the maximum velocity. If it lags on the ramps or the stator current spikes, lower the acceleration. If it follows easily with voltage to spare, raise them a step at a time. [Step 5 of the Arm tutorial](../../../tutorials/arm/tune.md) and [Tune in this order](../../../how-to-tuning/live-tuning/#tune-in-this-order) walk through it.
 
 ### Other ways to set it
 
@@ -40,6 +42,8 @@ Graph the mechanism's velocity against the setpoint velocity during a long move.
 For mechanisms that hold a speed, such as a flywheel, the same method takes a maximum acceleration and a maximum jerk instead. Jerk is how quickly the acceleration changes, so limiting it rounds off the start and end of the spin up instead of slamming straight to full acceleration.
 
 <figure><img src="../../../.gitbook/assets/smc-velocity-profile.png" alt="A graph of velocity against time. The requested speed jumps up in a step. The setpoint rises to it in a smooth curve limited by a maximum acceleration and a maximum jerk, which is how quickly acceleration changes."><figcaption><p>A velocity setpoint limited by acceleration and jerk.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withTrapezoidalProfile(RotationsPerSecondPerSecond.of(200),
@@ -53,6 +57,8 @@ For mechanisms that hold a speed, such as a flywheel, the same method takes a ma
 An exponential profile follows what a DC motor can actually do: hard acceleration at first, easing off as it speeds up.
 
 <figure><img src="../../../.gitbook/assets/exponential-profile-compare.png" alt="A comparison of a trapezoidal profile, which accelerates at a constant rate, and an exponential profile, which accelerates hard at first and eases off as the motor speeds up"><figcaption><p>Trapezoidal and exponential profiles.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withExponentialProfile(Volts.of(10), DCMotor.getKrakenX60(1), KilogramSquareMeters.of(0.5)) // arm or flywheel; also sets the moment of inertia
@@ -72,9 +78,11 @@ You give it a maximum voltage and either the mechanism (its motor and its moment
 
 **Supported on every motor controller.** Every controller accepts both profiles, but they do not run in the same place.
 
-| TalonFX                                               | TalonFXS                                              | SPARK MAX / Flex                                                           | Thrifty Nova                                                                                     | A301                     |
-| ----------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------ |
-| ✅ on the controller (Motion Magic, Motion Magic Expo) | ✅ on the controller (Motion Magic, Motion Magic Expo) | ✅ trapezoidal on the controller (MAXMotion), exponential on the SystemCore | ✅ trapezoidal position on the controller, exponential and velocity trapezoidal on the SystemCore | ✅ both on the SystemCore |
+* **TalonFX:** ✅ on the controller (Motion Magic, Motion Magic Expo)
+* **TalonFXS:** ✅ on the controller (Motion Magic, Motion Magic Expo)
+* **SPARK MAX / Flex:** ✅ trapezoidal on the controller (MAXMotion), exponential on the SystemCore
+* **Thrifty Nova:** ✅ trapezoidal position on the controller, exponential and velocity trapezoidal on the SystemCore
+* **A301:** ✅ both on the SystemCore
 
 Where the profile runs decides which other options are available: see [where the loop runs](closed-loop-control.md#where-the-loop-runs).
 

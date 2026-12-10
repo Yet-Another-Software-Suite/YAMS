@@ -2,7 +2,7 @@
 icon: rotate
 ---
 
-# Turret or wrist?
+# Turrets and wrists compared
 
 A turret and a wrist are both a [`Pivot`](./), but they are measured, limited and moved differently.
 
@@ -14,10 +14,10 @@ A turret turns on top of the robot. Its angle is measured from the robot's front
 
 **Configure it** for how far it can turn:
 
-| The turret                                            | What to set                                                                                                                                                  |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Can spin forever (a slip ring, or nothing to wind up) | [`withContinuousWrapping`](../../reference/editor/config/closed-loop-control.md#withcontinuouswrapping) and no soft limits, so it takes the short way round.    |
-| Is limited by its wiring                              | [`withSoftLimits`](../../reference/editor/config/limits-and-protection.md#withsoftlimits), with hard limits a little wider. It may have to unwind the long way. |
+* **Can spin forever (a slip ring, or nothing to wind up):** [`withContinuousWrapping`](../../reference/editor/config/closed-loop-control.md#withcontinuouswrapping) and no soft limits, so it takes the short way round.
+* **Is limited by its wiring:** [`withSoftLimits`](../../reference/editor/config/limits-and-protection.md#withsoftlimits), with hard limits a little wider. It may have to unwind the long way.
+
+For example:
 
 ```java
 // Fragment: a turret limited by its wiring to one and a bit turns. Placeholder gains.
@@ -53,6 +53,8 @@ A turret geared so its encoders turn more than once over its travel cannot tell 
 A wrist turns on the end of another mechanism, usually an arm. Its angle is measured from the arm it is mounted on, not from the ground.
 
 **Configure it** with soft limits always, because a wrist has parts to hit at both ends of its travel, and a small moment of inertia.
+
+For example:
 
 ```java
 // Fragment: a wrist on the end of an arm. Placeholder gains.

@@ -4,34 +4,25 @@ icon: chart-line
 
 # Input stream telemetry and live tuning
 
-A [`SwerveInputStream`](./) can publish what it is doing, and let you change its deadband, scales and limits from a dashboard while you drive.
+A [`SwerveInputStream`](./) can publish what it's doing, and let you change its deadband, scales and limits from a dashboard while you drive. Use it to tune how the robot feels to the driver, and to tune heading and aim control.
 
-Telemetry is off until you call [`withTelemetry(name, verbosity)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) on a stream. It publishes every time the stream is read with [`get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods), so there is nothing to call each loop. [`getTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning) returns the stream's `SwerveInputStreamTelemetry` as an `Optional`.
+**Before you begin:** you need a stream that drives your robot, such as the one from the [Swerve Drive tutorial](../../tutorials/swerve-drive/driving.md).
 
-| Verbosity | Publishes                                                                                                                                       |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `LOW`     | The current drive mode                                                                                                                          |
-| `MID`     | Also the stream's configuration, read-only, and the [rotation controller's inputs](swerve-input-stream-telemetry.md#rotation-controller-inputs) |
-| `HIGH`    | Also editable copies of the configuration, and a `Live Tuning` command on the dashboard                                                         |
+## Turn on telemetry
 
-Call [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) last, after the rest of the configuration, so the dashboard starts with the configured values. Calling it again replaces the stream's telemetry, and [`getTelemetry().get().close()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning) stops publishing it, e.g. when replacing a stream with another of the same name.
+Telemetry is off until you call [`withTelemetry(name, verbosity)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning) on the stream. Call it last, after the rest of the configuration, so the dashboard starts with your values. The stream publishes every time it's read with [`get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods), so there's nothing to call each loop.
 
-## Rotation controller inputs
+The verbosity sets what it publishes:
 
-`HEADING`, `AIM` and `TRANSLATION_ONLY` turn the robot with the drive's rotation controller. At `MID` and above, the stream publishes what it gives that controller on every read, under `SwerveInputStream/<name>/rotationController`:
+* **`LOW`:** the current drive mode.
+* **`MID`:** also the stream's settings, read only, and the [rotation controller's values](#see-how-well-the-robot-turns-to-a-heading).
+* **`HIGH`:** also editable copies of the settings, and a `Live Tuning` command on the dashboard.
 
-* **`measurement`**: The robot's heading, in radians in the gyro's frame.
-* **`setpoint`**: The heading being turned to, in radians in the gyro's frame: the aim heading in `AIM`
-
-Both are `NaN` on reads in `ANGULAR_VELOCITY`, which doesn't use the controller, so a graph shows a gap rather than a stale value.
-
-Graph the two together while you hold the aim or heading button. The gap between them is the controller's error. A measurement that is slow to reach the setpoint needs more `kP`. One that overshoots and wobbles needs less `kP`, or some `kD`. Tune the gains in [`SwerveDriveConfig`](../mechanism-configs/swerve-drive-config.md#auto-align-controllers).
-
-[`getRotationControllerMeasurement()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) and [`getRotationControllerSetpoint()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) return the same values as `Optional<Angle>`s, empty when the last [`get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) didn't use the controller. C++ has `GetRotationControllerMeasurement()` and `GetRotationControllerSetpoint()`, returning `std::optional<wpi::units::radian_t>`.
+For example, with the tutorial's stream:
 
 {% tabs %}
 {% tab title="Commands v2" %}
-In `SwerveSubsystem.getChassisSpeedsSupplier(...)` from the [tutorial](../../tutorials/swerve-drive/driving.md), [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) goes last:
+In `SwerveSubsystem.getChassisSpeedsSupplier(...)` from the [tutorial](../../tutorials/swerve-drive/driving.md), [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning) goes last:
 
 ```java
 return SwerveInputStream.of(drive, translationX, translationY)
@@ -45,7 +36,7 @@ The `Live Tuning` command is a Commands v2 `Command`.
 {% endtab %}
 
 {% tab title="Commands v3" %}
-In `SwerveMechanism.getChassisSpeedsSupplier(...)` from the [tutorial](../../tutorials/swerve-drive/driving.md), [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) goes last:
+In `SwerveMechanism.getChassisSpeedsSupplier(...)` from the [tutorial](../../tutorials/swerve-drive/driving.md), [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning) goes last:
 
 ```java
 return SwerveInputStream.of(drive, translationX, translationY)
@@ -70,54 +61,71 @@ m_inputStream.emplace(
         .WithTelemetry("Driver", Cfg::TelemetryVerbosity::HIGH));
 ```
 
-C++ has the same API: `WithTelemetry(name, verbosity)` and `GetTelemetry()`, which returns a `std::optional<std::reference_wrapper<SwerveInputStreamTelemetry<N>>>`. The verbosities are `SwerveDriveConfig::TelemetryVerbosity`: `LOW`, `MEDIUM` (Java's `MID`) and `HIGH`, and `NONE` turns telemetry off. The `Live Tuning` command is a Commands v2 `Command`, from `GetLiveTuningCommand()`.
+C++ works the same way. The verbosities are `LOW`, `MEDIUM` (Java's `MID`) and `HIGH`, and `NONE` turns telemetry off. `GetTelemetry()` gives you the telemetry, and its `GetLiveTuningCommand()` gives you the `Live Tuning` command.
 
 The stream is a value type, so ownership works differently from Java:
 
-* `WithTelemetry` stores the name and verbosity. The telemetry is created when the stream is first read with `Get()` or `GetTelemetry()` is called, so the copies made while building a stream do not publish.
+* `WithTelemetry` stores the name and verbosity. The telemetry starts the first time the stream is read, so the copies made while building a stream don't publish.
 * The stream owns its telemetry and stops publishing when it is destroyed.
 * A copy of a stream keeps the telemetry settings and publishes under the same name once it is read. `Clone()` returns a copy without telemetry.
-* Moving a stream moves the settings; the moved-from stream stops publishing.
+* Moving a stream moves the settings, and the old stream stops publishing.
 {% endtab %}
 {% endtabs %}
 
-Neither framework's `Live Tuning` command requires a subsystem or mechanism, so running it does not interrupt the command driving with the stream.
+To stop publishing, such as before replacing a stream with one of the same name, call [`getTelemetry().get().close()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning). Calling `withTelemetry` again replaces the stream's telemetry.
 
-## Live tuning
+## See how well the robot turns to a heading
 
-At `HIGH`, values edited on the dashboard are applied to the stream every loop while the `Live Tuning` command runs. Start and stop it from the dashboard, or bind [`getTelemetry().get().getLiveTuningCommand()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning) to a button.
+When the stream turns the robot to a heading, it shows how well it's getting there. That happens in `HEADING`, `AIM` and `TRANSLATION_ONLY` mode. At `MID` and above, it publishes two values under `SwerveInputStream/<name>/rotationController`:
 
-* Tunable values stay in sync both ways while it runs. A change made in code is published to the dashboard and isn't overridden. For example, a slow mode binding calling [`withScaleTranslation`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#axis-configuration), or a `BooleanSupplier` passed to [`withAllianceRelativeControl`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#field-orientation) changing.
-* Dashboard values outside the allowed range are replaced with the stream's current value.
+* **`measurement`:** the robot's heading on the field, in radians.
+* **`setpoint`:** the heading it's turning to, in radians. In `AIM`, that's the aim heading.
 
-## NetworkTables topics
+Graph the two together while you hold the aim or heading button. The gap between them is the controller's error:
 
-`mode` (the current drive mode: `ANGULAR_VELOCITY`, `HEADING`, `AIM` or `TRANSLATION_ONLY`) is published to `/SwerveInputStream/<name>/` at every verbosity. At `MID` (`MEDIUM` in C++) and `HIGH`, the values below are also published there read-only. At `HIGH` they are published as tunable values under `/Tuning/SwerveInputStream/<name>/`, with the command at `/Tuning/SwerveInputStream/<name>/Live Tuning`.
+* **Slow to reach the setpoint:** raise `kP`.
+* **Overshoots and wobbles:** lower `kP`, or add some `kD`.
 
-| Topic                | Type    | Range   | Description                                                                                     |
-| -------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------- |
-| `deadband`           | double  | \[0, 1) | Controller axis deadband                                                                        |
-| `translationScale`   | double  | (0, 1]  | Translation axis scaling factor                                                                 |
-| `rotationScale`      | double  | (0, 1]  | Rotation axis scaling factor                                                                    |
-| `maxLinearVelocity`  | double  | > 0     | Maximum chassis linear velocity (m/s). Starts at the drive config's maximum and overrides it    |
-| `maxAngularVelocity` | double  | > 0     | Maximum chassis angular velocity (rad/s). Starts at the drive config's maximum and overrides it |
-| `translationCube`    | boolean | -       | Enable cubic translation response curve                                                         |
-| `rotationCube`       | boolean | -       | Enable cubic rotation response curve                                                            |
-| `allianceRelative`   | boolean | -       | Enable alliance-relative translation flip                                                       |
-| `robotRelative`      | boolean | -       | Enable robot-relative control                                                                   |
+Set the gains in [`SwerveDriveConfig`](../mechanism-configs/swerve-drive-config.md#auto-align-controllers). While you spin the robot with the stick, both values are `NaN`, so the graph shows a gap.
 
-The output velocities are not published: reading them would call [`get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) a second time each loop, which runs the heading controller twice. Log the speeds you send to the drive instead.
+To use them in your own code, such as to show the heading error to the driver, read [`getRotationControllerMeasurement()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) and [`getRotationControllerSetpoint()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods). They're empty while you spin the robot with the stick.
+
+## Tune the stream live
+
+At `HIGH`, you can change the stream's settings from the dashboard while you drive:
+
+1. Start the `Live Tuning` command from the dashboard, or bind [`getTelemetry().get().getLiveTuningCommand()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning) to a button.
+2. Change a value under `/Tuning/SwerveInputStream/<name>/`. The stream uses it on the next loop.
+3. When the values feel right, copy them into the stream's `with*()` calls in code. Values changed live aren't saved.
+
+The command doesn't require your subsystem or mechanism, so it doesn't interrupt the command that drives with the stream.
+
+While it runs, values stay in sync both ways. A change made in code shows on the dashboard, and the dashboard doesn't override it. For example, a slow mode button that calls [`withScaleTranslation`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#axis-configuration). A value outside its allowed range is replaced with the stream's current value.
 
 {% hint style="success" %}
-Once the values feel right, copy them from NetworkTables back into the stream's `with*()` calls in code. Values edited live are not persisted. For competition, use `TelemetryVerbosity.LOW`; in Java [`getTelemetry().get().close()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning) stops publishing, and in C++ `WithTelemetry(name, TelemetryVerbosity::NONE)` does.
+For competition, use `TelemetryVerbosity.LOW`.
 {% endhint %}
 
-| Issue                        | Solution                                                                       |
-| ---------------------------- | ------------------------------------------------------------------------------ |
-| Telemetry not appearing      | Check the stream was given [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and is read with [`get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) every loop |
-| Changes don't apply          | Start the `Live Tuning` command; it only exists at `TelemetryVerbosity.HIGH`   |
-| A dashboard value snaps back | The value is outside the allowed range in the table above                      |
+## NetworkTables values
 
-## Code reference
+The stream publishes `mode` under `/SwerveInputStream/<name>/` at every verbosity. It's the current drive mode: `ANGULAR_VELOCITY`, `HEADING`, `AIM` or `TRANSLATION_ONLY`.
 
-{% @github-files/github-code-block url="https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/examples/commands2/simple_robot-2027/src/main/java/first/robot/subsystems/SwerveSubsystem.java" %}
+At `MID` and `HIGH`, it also publishes these settings there, read only. At `HIGH`, they're also editable under `/Tuning/SwerveInputStream/<name>/`, next to the `Live Tuning` command:
+
+* **`deadband`:** the stick deadband, from 0 up to (not including) 1.
+* **`translationScale`:** the scale on the translation sticks, above 0, up to 1.
+* **`rotationScale`:** the scale on the rotation stick, above 0, up to 1.
+* **`maxLinearVelocity`:** the top speed, in m/s. It starts at the drive config's maximum.
+* **`maxAngularVelocity`:** the top turning speed, in rad/s. It starts at the drive config's maximum.
+* **`translationCube`:** whether the translation sticks use a cubic curve.
+* **`rotationCube`:** whether the rotation stick uses a cubic curve.
+* **`allianceRelative`:** whether the left stick and the heading stick flip on the red alliance.
+* **`robotRelative`:** whether the stream drives robot relative.
+
+The speeds the stream sends to the drive aren't published, since reading them would run the heading controller twice each loop. Log the speeds you send to the drive instead.
+
+## If it doesn't work
+
+* **Telemetry doesn't appear:** check the stream has [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning), and is read with [`get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) every loop.
+* **Changes don't apply:** start the `Live Tuning` command. It only exists at `HIGH`.
+* **A dashboard value snaps back:** it's outside its allowed range. See [NetworkTables values](#networktables-values).

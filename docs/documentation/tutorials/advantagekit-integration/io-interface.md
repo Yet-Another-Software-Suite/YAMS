@@ -16,6 +16,8 @@ Create `ArmIO.java` in a new `akit` folder: `subsystems/akit` for Commands v2, o
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+The complete file:
+
 ```java
 package first.robot.subsystems.akit;
 

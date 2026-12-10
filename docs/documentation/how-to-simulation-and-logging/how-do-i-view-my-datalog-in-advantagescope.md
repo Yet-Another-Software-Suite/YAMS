@@ -93,7 +93,7 @@ The same three changes, with `WithDataLogName`. From the [C++ swerve example](ht
     .WithDataLogName("Swerve/" + moduleName))
 ```
 
-The azimuth motor takes a `yams::telemetry::SmartMotorControllerTelemetryConfig` with `.WithDataLogName(...)`, as on the [Telemetry](../understanding/telemetry.md#recording-a-match-to-a-datalog) page.
+The azimuth motor takes a `yams::telemetry::SmartMotorControllerTelemetryConfig` with `.WithDataLogName(...)`, as on the [Telemetry](../understanding/telemetry.md#record-a-match-to-a-datalog) page.
 {% endtab %}
 {% endtabs %}
 
@@ -170,7 +170,7 @@ Drag the timeline at the top to move through the run, or press play to watch it 
 
 ## Check it
 
-The sidebar has a `Swerve` group with the entries in the table above, and dragging `Swerve/pose` into a 2D Field tab draws the path you drove.
+The sidebar has a `Swerve` group with the entries listed in [Open the file in AdvantageScope](#open-the-file-in-advantagescope), and dragging `Swerve/pose` into a 2D Field tab draws the path you drove.
 
 ## If it did not work
 

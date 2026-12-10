@@ -18,7 +18,7 @@ This page explains how it works. To set one up, see [How do I use LQR instead of
 
 An LQR in YAMS has three parts, which run every loop:
 
-1. **A model** of the mechanism, from the motor, the gearing and the moment of inertia (or, for an elevator, the carriage mass and drum radius). It predicts how a voltage will move the mechanism.
+1. **A model** of the mechanism, from the motor, the gearing and the moment of inertia (or, for an elevator, the carriage mass and drum radius). It predicts how a voltage moves the mechanism.
 2. **A Kalman filter**, which combines the model's prediction with the encoder reading into an estimate of where the mechanism is and how fast it is moving.
 3. **The regulator**, which multiplies the error between the setpoint and that estimate by its gains to get a voltage.
 
@@ -26,7 +26,7 @@ An LQR in YAMS has three parts, which run every loop:
 
 You give the regulator two kinds of tolerance:
 
-* **The state tolerances, "qelms":** how large a position error (and a velocity error) you will accept. A smaller tolerance makes an error more expensive, so the regulator pushes harder to remove it.
+* **The state tolerances, "qelms":** how large a position error (and a velocity error) you accept. A smaller tolerance makes an error more expensive, so the regulator pushes harder to remove it.
 * **The control effort, "relms":** how much voltage you are willing to use. A smaller effort makes voltage more expensive, so the regulator is gentler.
 
 LQR then finds the gains that minimize the total cost. Tightening the position tolerance raises kP, and the arm moves faster, until it asks for the full 12 V and can go no faster.
@@ -51,11 +51,11 @@ The result is a smooth estimate of both position and speed, without ever measuri
 YAMS's LQR model has no gravity in it. So on an arm or elevator, LQR alone settles short of the setpoint:
 
 * Its kP has to hold the weight up, and that takes an error.
-* Worse, its Kalman filter trusts a model that knows nothing of gravity. So it believes the arm is closer to the setpoint than it is, and the regulator pushes even less.
+* Worse, its Kalman filter trusts a model without gravity. So it estimates the arm is closer to the setpoint than it is, and the regulator pushes even less.
 
 Add a feedforward with a kG, which supplies the voltage gravity needs. Then the LQR only has to handle the rest.
 
-<figure><img src="../.gitbook/assets/lqr-gravity.gif" alt="Animation of two LQR arms under gravity, both commanded from 0 to 45 degrees. The orange arm, LQR alone, rises to about 39 degrees and then slowly sags to about 36, ending 9.3 degrees short, while a faint orange arm and a dotted line show where its Kalman filter thinks it is: 44 degrees, almost at the setpoint. The green arm, LQR plus a kG feedforward, reaches 45 degrees and holds there. Both use the full 12 volts to start the move, then the green one holds with the 0.4 volts gravity needs."><figcaption><p>LQR alone ends 9.3° short, and its filter thinks it is almost there. A kG of 0.4 V fixes it. Made with YAMS's LQRConfig on the same simulated arm, with a 6 kg load 0.4 m out.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/lqr-gravity.gif" alt="Animation of two LQR arms under gravity, both commanded from 0 to 45 degrees. The orange arm, LQR alone, rises to about 39 degrees and then slowly sags to about 36, ending 9.3 degrees short, while a faint orange arm and a dotted line show where its Kalman filter estimates it is: 44 degrees, almost at the setpoint. The green arm, LQR plus a kG feedforward, reaches 45 degrees and holds there. Both use the full 12 volts to start the move, then the green one holds with the 0.4 volts gravity needs."><figcaption><p>LQR alone ends 9.3° short, and its filter estimates it is almost there. A kG of 0.4 V fixes it. Made with YAMS's LQRConfig on the same simulated arm, with a 6 kg load 0.4 m out.</p></figcaption></figure>
 
 ## Where it runs
 
@@ -70,7 +70,7 @@ No motor controller runs an LQR itself: it needs a model, matrix math and a Kalm
 
 For most arms, elevators and flywheels, 50 Hz is enough.
 
-## LQR or PID?
+## Choose between LQR and PID
 
 |                  | PID                                    | LQR                                                 |
 | ---------------- | -------------------------------------- | --------------------------------------------------- |

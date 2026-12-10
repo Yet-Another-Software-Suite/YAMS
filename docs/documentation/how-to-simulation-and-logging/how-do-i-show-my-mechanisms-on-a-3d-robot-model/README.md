@@ -25,6 +25,8 @@ Configuring Custom Robot Models for AdvantageScope
 
 [AdvantageScope's custom assets page](https://docs.advantagescope.org/more-features/custom-assets) has the full reference.
 
+**Before you begin:** you need AdvantageScope, your robot's CAD model, and robot code with YAMS mechanisms.
+
 {% stepper %}
 {% step %}
 ### Tell YAMS where each mechanism is
@@ -56,6 +58,8 @@ A [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanism
 {% tab title="Java" %}
 One YAMS mechanism per subsystem, so these are fragments of three subsystems. Each one exposes its mechanism's pose with a [`getPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#visualization-and-simulation) method.
 
+Part of `ElevatorSubsystem.java`:
+
 {% code title="ElevatorSubsystem.java (fragment)" %}
 ```java
 import org.wpilib.math.geometry.Pose3d;
@@ -73,6 +77,8 @@ public Pose3d getPose3d() {
 }
 ```
 {% endcode %}
+
+Part of `ArmSubsystem.java`:
 
 {% code title="ArmSubsystem.java (fragment)" %}
 ```java
@@ -98,6 +104,8 @@ public Pose3d getPose3d() {
 ```
 {% endcode %}
 
+Part of `TurretSubsystem.java`:
+
 {% code title="TurretSubsystem.java (fragment)" %}
 ```java
 import org.wpilib.math.geometry.Pose3d;
@@ -122,6 +130,8 @@ public Pose3d getPose3d() {
 {% endtab %}
 
 {% tab title="C++" %}
+For example:
+
 ```cpp
 using yams::mechanisms::config::MechanismPositionConfig;
 
@@ -159,6 +169,8 @@ Publish every component's pose in one array, in the same order as the components
 {% tab title="Java" %}
 Commands v2: add a method to `RobotContainer`, where all three subsystems are, and call it from `Robot.robotPeriodic()`. Commands v3: put the call in `Robot.robotPeriodic()`.
 
+Part of `RobotContainer.java`:
+
 {% code title="RobotContainer.java (fragment)" %}
 ```java
 import org.wpilib.math.geometry.Pose3d;
@@ -175,6 +187,8 @@ public void publishComponents() {
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/RobotContainer.cpp`:
+
 {% code title="cpp/RobotContainer.cpp (fragment)" %}
 ```cpp
 #include <array>
@@ -202,6 +216,8 @@ Export the robot from CAD without the moving parts as `model.glb`. Export each m
 
 Put them in a folder named `Robot_<name>`, such as `Robot_Dozer`, with a `config.json`, in AdvantageScope's assets folder (`App`/`AdvantageScope` > `Show Assets Folder`). Or use `App`/`AdvantageScope` > `Use Custom Assets Folder` to load them from your robot project, so they're kept with your code.
 
+For example:
+
 ```json
 {
   "name": "Dozer",
@@ -224,22 +240,20 @@ Put them in a folder named `Robot_<name>`, such as `Robot_Dozer`, with a `config
 
 AdvantageScope moves each component from where its `zeroedRotations` and `zeroedPosition` put it, by the pose you publish. Set them so that each part sits at the origin as YAMS's pose for it at zero expects:
 
-| Component            | Zeroed at the origin                                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------ |
-| An arm or pivot      | Its axis at the origin, pointing along +X at 0° (+Y in the YZ plane)                       |
-| An elevator carriage | The carriage's reference point, the point you gave as its relative position, at the origin |
-| A flywheel           | Its axle at the origin                                                                     |
-| A part on another    | As for its own kind: its relative position is from its parent, not the robot               |
+* **An arm or pivot:** Its axis at the origin, pointing along +X at 0° (+Y in the YZ plane)
+* **An elevator carriage:** The carriage's reference point, the point you gave as its relative position, at the origin
+* **A flywheel:** Its axle at the origin
+* **A part on another:** As for its own kind: its relative position is from its parent, not the robot
 
 To set them:
 
 1. Publish a zeroed robot pose every loop, such as `Telemetry.log("Robot/ZeroPose", Pose2d.ZERO, Pose2d.struct);`, select it as the robot's pose in AdvantageScope, and pick the "Axes" field, which shows the origin.
 2. Adjust the model's `rotations`, then its `position`, until the robot is upright, facing +X, with its center on the origin and its wheels on the floor.
 3. Publish an array of zeroed poses, one for each component, such as `Telemetry.log("Robot/ZeroComponents", new Pose3d[] {Pose3d.ZERO, Pose3d.ZERO, Pose3d.ZERO}, Pose3d.struct);`, and select it as the component poses.
-4. For each component, adjust its `zeroedRotations`, then its `zeroedPosition`, until it sits at the origin as the table above says.
+4. For each component, adjust its `zeroedRotations`, then its `zeroedPosition`, until it sits at the origin, as [Tell YAMS where each mechanism is](#tell-yams-where-each-mechanism-is) says.
 5. Publish the real poses, as in [Publish the poses](./#publish-the-poses). Each part now moves with its mechanism.
 
-**Check it:** with the zeroed poses, every part sits where the table above says.
+**Check it:** with the zeroed poses, every part sits where [Tell YAMS where each mechanism is](#tell-yams-where-each-mechanism-is) says.
 {% endstep %}
 {% endstepper %}
 

@@ -10,21 +10,21 @@ A [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/jav
 
 ## Where to find each option
 
-| Page                                              | What it covers                                                                                    |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| [Motor basics](motor-basics.md)                   | Control mode, inversion, brake or coast, starting from a clean config, vendor configs, telemetry. |
-| [Gearing and units](gearing-and-units.md)         | Gear ratios, circumference, wheels and drums, cascading elevator stages.                          |
-| [Closed loop control](closed-loop-control.md)     | PID gains, slots, tolerance, continuous wrapping, output limits, where the loop runs.             |
-| [Feedforward](feedforward.md)                     | Simple, arm and elevator feedforwards and what each gain does.                                    |
-| [Motion profiles](motion-profiles.md)             | Trapezoidal, velocity and exponential profiles.                                                   |
-| [Limits and protection](limits-and-protection.md) | Soft limits, current limits, ramp rates, voltage compensation, temperature cutoff.                |
-| [Encoders](encoders.md)                           | Starting position, encoder inversion, external encoders and their zero offset.                    |
-| [Followers](followers.md)                         | Followers on one shaft, and loosely coupled followers.                                            |
-| [Simulation](simulation.md)                       | Simulation-only gains, starting position, moment of inertia and step size.                        |
+* **[Motor basics](motor-basics.md):** Control mode, inversion, brake or coast, starting from a clean config, vendor configs, telemetry.
+* **[Gearing and units](gearing-and-units.md):** Gear ratios, circumference, wheels and drums, cascading elevator stages.
+* **[Closed loop control](closed-loop-control.md):** PID gains, slots, tolerance, continuous wrapping, output limits, where the loop runs.
+* **[Feedforward](feedforward.md):** Simple, arm and elevator feedforwards and what each gain does.
+* **[Motion profiles](motion-profiles.md):** Trapezoidal, velocity and exponential profiles.
+* **[Limits and protection](limits-and-protection.md):** Soft limits, current limits, ramp rates, voltage compensation, temperature cutoff.
+* **[Encoders](encoders.md):** Starting position, encoder inversion, external encoders and their zero offset.
+* **[Followers](followers.md):** Followers on one shaft, and loosely coupled followers.
+* **[Simulation](simulation.md):** Simulation-only gains, starting position, moment of inertia and step size.
 
 ## How the config is used
 
 <figure><img src="../../../.gitbook/assets/smc-config-flow.png" alt="A flow diagram. Your SmartMotorControllerConfig goes to a wrapper such as TalonFXWrapper, SparkWrapper or NovaWrapper, which translates each option into the vendor&#x27;s own config, which is sent once at startup to the motor controller. An option the controller cannot do throws an exception at startup that names the method to change."><figcaption><p>The same config works for every supported motor controller.</p></figcaption></figure>
+
+For example:
 
 ```java
 SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
@@ -53,7 +53,7 @@ Three things are worth knowing before reading the option pages:
 ## Not every option works on every motor controller
 
 {% hint style="warning" %}
-Motor controllers differ. Some options only exist on one of them, and some only work in certain situations, for example only when the closed loop runs on the SystemCore. An option a controller cannot do normally throws a `SmartMotorControllerConfigurationException` or an `IllegalArgumentException` at startup, but check the table for each option you rely on.
+Motor controllers differ. Some options only exist on one of them, and some only work in certain situations, for example only when the closed loop runs on the SystemCore. An option a controller cannot do normally throws a `SmartMotorControllerConfigurationException` or an `IllegalArgumentException` at startup, but check the [Motor controller feature matrix](../feature-matrix.md) for each option you rely on.
 {% endhint %}
 
 Every option on the following pages has a table showing where it works. The [motor controller feature matrix](../feature-matrix.md#feature-support-matrix) has every option against every motor controller in one place. The ones that most often catch teams out:
@@ -66,7 +66,7 @@ Every option on the following pages has a table showing where it works. The [mot
 
 Many of these depend on where the closed loop runs, which is explained in [where the loop runs](closed-loop-control.md#where-the-loop-runs).
 
-## Changing a config later
+## Change a config later
 
 Most options can be changed while the robot runs through [live tuning](../../../how-to-tuning/live-tuning/), which is the quickest way to find gains and limits. Once you have them, put the numbers back in the config so they survive a restart.
 

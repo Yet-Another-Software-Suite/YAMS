@@ -23,6 +23,8 @@ The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-re
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" %}
 ```java
 private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
@@ -35,6 +37,8 @@ private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
@@ -47,6 +51,8 @@ private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ShooterSubsystem.hpp`:
+
 {% code title="include/subsystems/ShooterSubsystem.hpp" %}
 ```cpp
 // The flywheel mechanism and its config, also set up in the constructor.
@@ -54,6 +60,8 @@ yams::mechanisms::config::FlyWheelConfig m_shooterConfig;
 std::optional<yams::mechanisms::velocity::FlyWheel> m_shooter;
 ```
 {% endcode %}
+
+In `cpp/subsystems/ShooterSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ShooterSubsystem.cpp" %}
 ```cpp
@@ -79,6 +87,8 @@ Hand the config, and the [`SmartMotorController`](https://yams.yassrobotics.com/
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" %}
 ```java
 // The flywheel mechanism.
@@ -88,6 +98,8 @@ private final FlyWheel shooter = new FlyWheel(shooterConfig, motor);
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 // The flywheel mechanism.
@@ -97,6 +109,8 @@ private final FlyWheel shooter = new FlyWheel(shooterConfig, motor);
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ShooterSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ShooterSubsystem.cpp" %}
 ```cpp
 // The flywheel mechanism.
@@ -116,10 +130,12 @@ In Commands v2 and C++ the scheduler calls a subsystem's periodic methods for yo
 
 In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it, the same way as in [the arm tutorial's step 2](../arm/mechanism.md#update-it-every-loop), which explains each part. Every mechanism gets one line in `robotPeriodic()`, before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity), and one in `simulationInit()`.
 
-If your `Robot.java` already has `simulationInit()` and `startSimulation(...)` from the arm tutorial, add the lines below. If not, copy the whole `Robot.java` from the Commands v3 tab of [the complete file](mechanism.md#the-complete-file).
+If your `Robot.java` already has `simulationInit()` and `startSimulation(...)` from the arm tutorial, add the following lines. If not, copy the whole `Robot.java` from the Commands v3 tab of [the complete file](mechanism.md#the-complete-file).
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" %}
 ```java
 @Override
@@ -138,6 +154,8 @@ public void simulationPeriodic() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 /** Call this from Robot.robotPeriodic(), before the scheduler runs. */
@@ -153,6 +171,8 @@ public void simulationPeriodic() {
 }
 ```
 {% endcode %}
+
+In `Robot.java`:
 
 {% code title="Robot.java" %}
 ```java
@@ -171,12 +191,16 @@ startSimulation("Shooter", shooter::simulationPeriodic);
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ShooterSubsystem.hpp`:
+
 {% code title="include/subsystems/ShooterSubsystem.hpp" %}
 ```cpp
 void Periodic() override;
 void SimulationPeriodic() override;
 ```
 {% endcode %}
+
+In `cpp/subsystems/ShooterSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ShooterSubsystem.cpp" %}
 ```cpp
@@ -203,6 +227,8 @@ void ShooterSubsystem::SimulationPeriodic() {
 The highlighted lines are new in this step.
 
 `ShooterSubsystem` extends `SubsystemBase`, so the scheduler calls `periodic()` and `simulationPeriodic()` for you.
+
+The complete `subsystems/ShooterSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/ShooterSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
@@ -286,6 +312,8 @@ The highlighted lines are new in this step.
 
 Nothing calls a periodic method on a Commands v3 `Mechanism`, so give the class its own `periodic()` and `simulationPeriodic()` and create the mechanism in `Robot.java`. Then call its `periodic()` from `Robot.robotPeriodic()`, before the scheduler runs, and start its `simulationPeriodic()` in its own `Notifier` from `Robot.simulationInit()`.
 
+The complete `mechanisms/ShooterMechanism.java`:
+
 <pre class="language-java" data-title="mechanisms/ShooterMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
 import static org.wpilib.units.Units.Amps;
@@ -362,6 +390,8 @@ public class ShooterMechanism implements Mechanism {
 </strong>}
 </code></pre>
 
+The complete `Robot.java`:
+
 <pre class="language-java" data-title="Robot.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import java.util.ArrayList;
@@ -421,6 +451,8 @@ The highlighted lines are new in this step.
 
 `WithRollerDiameter` is the C++ name of [`withDiameter`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config#builder-methods). The C++ mechanism configs take a telemetry name only.
 
+The complete `include/subsystems/ShooterSubsystem.hpp`:
+
 <pre class="language-cpp" data-title="include/subsystems/ShooterSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
 #include &#x3C;optional>
@@ -456,6 +488,8 @@ class ShooterSubsystem : public wpi::cmd::SubsystemBase {
 </strong><strong>  std::optional&#x3C;yams::mechanisms::velocity::FlyWheel> m_shooter;
 </strong>};
 </code></pre>
+
+The complete `cpp/subsystems/ShooterSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/ShooterSubsystem.cpp" data-line-numbers><code class="lang-cpp">#include "subsystems/ShooterSubsystem.hpp"
 

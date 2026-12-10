@@ -6,7 +6,8 @@ icon: hand-fist
 
 **Goal:** send your [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) to an angle from a button, an autonomous routine or your own code.
 
-This page assumes you already have an [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) in a subsystem. If you do not, build one with the [Arm tutorial](../tutorials/arm/) first; it ends with complete files you can copy.
+**Before you begin:** you need the arm subsystem from the [Arm tutorial](../tutorials/arm/README.md), or your own with a closed loop.
+
 
 YAMS drives the arm to a target with **closed loop** control. You give it an angle, and its controller keeps adjusting the voltage until the encoder says the arm is there. **Open loop** commands ([`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)) send an output straight to the motor instead. [Open loop and closed loop](../tutorials/how-yams-drives-a-motor.md#open-loop-and-closed-loop) explains both.
 
@@ -24,12 +25,16 @@ An arm's target is an `Angle` (`org.wpilib.units.measure.Angle`), for example `D
 
 All three start the closed loop controller again if an open loop command stopped it. [When mechanism commands end](../understanding/run-vs-runto.md) explains [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) with the default command.
 
-## Add the commands to your subsystem
+{% stepper %}
+{% step %}
+### Add the commands to your subsystem
 
 These methods go in the subsystem (Commands v2) or mechanism (Commands v3) that owns the `arm` field. They are fragments: the rest of the class is in the [Arm tutorial](../tutorials/arm/commands.md).
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `ExampleSubsystem.java`:
+
 {% code title="ExampleSubsystem.java (fragment)" %}
 ```java
 /** Go to an angle and hold it. Never ends on its own. */
@@ -51,6 +56,8 @@ public void setAngleSetpoint(Angle angle) {
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ExampleMechanism.java`:
+
 {% code title="ExampleMechanism.java (fragment)" %}
 ```java
 /** Go to an angle and hold it. Never ends on its own. */
@@ -79,6 +86,8 @@ public void setAngleSetpoint(Angle angle) {
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/subsystems/ArmSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ArmSubsystem.cpp (fragment)" %}
 ```cpp
 // Go to an angle and hold it. Never ends on its own.
@@ -101,13 +110,17 @@ void ArmSubsystem::SetAngleSetpoint(wpi::units::degree_t angle) {
 Declare the three in `ArmSubsystem.hpp`, as the [Arm tutorial](../tutorials/arm/commands.md) does for `Run` and `RunTo`.
 {% endtab %}
 {% endtabs %}
+{% endstep %}
 
-## Bind them to buttons
+{% step %}
+### Bind them to buttons
 
 Every target must be inside your soft limits. The [Arm tutorial](../tutorials/arm/motor-controller.md) sets `.withSoftLimits(Degrees.of(-20), Degrees.of(30))` in the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config), so -5 and 25 degrees are both reachable.
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `RobotContainer.java`:
+
 {% code title="RobotContainer.java (fragment)" %}
 ```java
 // Hold the arm at 0 degrees when nothing else is using it.
@@ -126,6 +139,8 @@ m_driverController.x().onTrue(
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ExampleTeleop.java`:
+
 {% code title="ExampleTeleop.java (fragment)" %}
 ```java
 // In Robot(): hold the arm at 0 degrees when nothing else is using it.
@@ -143,6 +158,8 @@ controller.x().onTrue(robot.exampleMechanism.moveTo(Degrees.of(25), Degrees.of(2
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/RobotContainer.cpp`:
+
 {% code title="cpp/RobotContainer.cpp (fragment)" %}
 ```cpp
 // Hold the arm at 0 degrees when nothing else is using it.
@@ -162,6 +179,8 @@ driverController.FaceLeft().OnTrue(arm.RunTo(25_deg, 2_deg));
 In Commands v3 a `Mechanism` already has a [`run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) method that takes a coroutine, so the wrappers are called [`setAngle`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), `moveTo` and `hold`, as in the tutorial.
 
 If the target comes from a `Supplier<Angle>` (for example an aiming calculation), [`run(supplier)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`runTo(supplier, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) follow the supplier every loop. `runTo` ends once the arm has been within the tolerance of the supplier's current value for 0.1 seconds.
+{% endstep %}
+{% endstepper %}
 
 ## Check it
 

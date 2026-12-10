@@ -5,11 +5,11 @@ description: >-
 icon: gamepad
 ---
 
-# Controlling a mechanism
+# Mechanism commands and setpoints
 
 An [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), a [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot), an [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) and a [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) are controlled the same way. This page lists what each one gives you, in one table per job, so the mechanism pages do not have to repeat it. If you have not built a mechanism yet, start with the [Arm tutorial](../tutorials/arm/).
 
-Each column uses the mechanism's own unit:
+Each mechanism uses its own unit:
 
 | Mechanism  | A target is a                         | For example                                 |
 | ---------- | ------------------------------------- | ------------------------------------------- |
@@ -24,7 +24,7 @@ Each column uses the mechanism's own unit:
 
 A YAMS mechanism is a thin layer over one [`SmartMotorController`](editor/).
 
-* **The mechanism** knows what it is (its length, its hard stops, how to simulate it), and turns your commands into setpoints.
+* **The mechanism** holds what it is (its length, its hard stops, how to simulate it), and turns your commands into setpoints.
 * **The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)** does the closed loop control: the motion profile, PID and feedforward.
 
 That loop runs either on the motor controller itself or on the SystemCore, depending on the motor controller and your options. [Where the loop runs](editor/config/closed-loop-control.md#where-the-loop-runs) lists which.
@@ -80,15 +80,34 @@ When a command ends, the motor keeps its last request. [When mechanism commands 
 
 The commands are built on plain functions that set the target and return at once. Use them when something other than a ready-made command decides the target: your own command, an AdvantageKit IO class or a state machine. [How do I write my own mechanism command?](../how-to-mechanisms/how-do-i-write-my-own-mechanism-command.md) shows each.
 
-| Function                                         | [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot)                                                                                                                               | [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator)                                                                 | [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel)                                                                                                          |
-| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `setMechanismPositionSetpoint(Angle)`            | Go to this angle.                                                                                                                            | Turn the drum to this angle. Rarely what you want: use the `Distance` one. | Not for a flywheel.                                                                                                 |
-| `setMeasurementPositionSetpoint(Distance)`       | Only with a [circumference](editor/config/gearing-and-units.md#withmechanismcircumference) set, which an arm or pivot usually does not have. | Go to this height.                                                         | Not for a flywheel.                                                                                                 |
-| `setMechanismVelocitySetpoint(AngularVelocity)`  | Turn at this speed. Rarely wanted on a positional mechanism.                                                                                 | The same.                                                                  | Spin at this speed.                                                                                                 |
-| `setMeasurementVelocitySetpoint(LinearVelocity)` | Only with a circumference set.                                                                                                               | Move at this speed.                                                        | Spin so the surface moves at this speed. Needs [`withDiameter`](mechanism-configs/flywheel-config.md#withdiameter). |
-| `setVoltageSetpoint(Voltage)`                    | Output this voltage.                                                                                                                         | The same.                                                                  | The same.                                                                                                           |
-| `setDutyCycleSetpoint(double)`                   | Output this duty cycle, from -1 to 1.                                                                                                        | The same.                                                                  | The same.                                                                                                           |
-| Read the current target                          | [`getMechanismSetpoint()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries), an `Optional<Angle>`                                                                                               | [`getMeasurementSetpoint()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries), an `Optional<Distance>`                        | [`getMechanismSetpointVelocity()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#state-queries), an `Optional<AngularVelocity>`                                                    |
+* **`setMechanismPositionSetpoint(Angle)`**
+  * [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot): Go to this angle.
+  * [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator): Turn the drum to this angle. Rarely what you want: use the `Distance` one.
+  * [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel): Not for a flywheel.
+* **`setMeasurementPositionSetpoint(Distance)`**
+  * [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot): Only with a [circumference](editor/config/gearing-and-units.md#withmechanismcircumference) set, which an arm or pivot usually does not have.
+  * [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator): Go to this height.
+  * [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel): Not for a flywheel.
+* **`setMechanismVelocitySetpoint(AngularVelocity)`**
+  * [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot): Turn at this speed. Rarely wanted on a positional mechanism.
+  * [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator): The same.
+  * [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel): Spin at this speed.
+* **`setMeasurementVelocitySetpoint(LinearVelocity)`**
+  * [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot): Only with a circumference set.
+  * [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator): Move at this speed.
+  * [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel): Spin so the surface moves at this speed. Needs [`withDiameter`](mechanism-configs/flywheel-config.md#withdiameter).
+* **`setVoltageSetpoint(Voltage)`**
+  * [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot): Output this voltage.
+  * [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator): The same.
+  * [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel): The same.
+* **`setDutyCycleSetpoint(double)`**
+  * [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot): Output this duty cycle, from -1 to 1.
+  * [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator): The same.
+  * [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel): The same.
+* **Read the current target**
+  * [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot): [`getMechanismSetpoint()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries), an `Optional<Angle>`
+  * [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator): [`getMeasurementSetpoint()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries), an `Optional<Distance>`
+  * [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel): [`getMechanismSetpointVelocity()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#state-queries), an `Optional<AngularVelocity>`
 
 A position or velocity setpoint function starts the closed loop if it was stopped. A voltage or duty cycle one stops it. A `Distance` or `LinearVelocity` function called without a circumference throws a `SmartMotorControllerConfigurationException` (a `FlyWheelConfigurationException` on a flywheel with no diameter).
 
@@ -96,7 +115,7 @@ A position or velocity setpoint function starts the closed loop if it was stoppe
 The setpoint functions do not require the subsystem, so nothing stops two callers fighting over the target. Prefer the commands unless you need these.
 {% endhint %}
 
-## Asking where it is
+## Where the mechanism is
 
 <figure><img src="../.gitbook/assets/mech-triggers.png" alt="A number line from minus 30 to 120 degrees with a mechanism at 72 degrees. near 80 within 10 is true. between 0 and 60 is false. gte 45 is true. lte 45 is false. max and min, at the ends of the travel, are false. Each is a Trigger, and the is functions such as isNear give the same answers as booleans."><figcaption><p>The same questions as Triggers or as booleans.</p></figcaption></figure>
 
@@ -129,12 +148,14 @@ To read the value itself:
 | [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator)     | [`getHeight()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries), and [`getVelocity()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries) for its speed              |
 | [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel)     | [`getSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#state-queries), and [`getLinearVelocity()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#state-queries) for the surface speed |
 
+For example:
+
 ```java
 // Fragment: arm and intake are fields of your RobotContainer (Commands v2)
 arm.near(Degrees.of(80), Degrees.of(2)).onTrue(intake.eject());
 if (arm.isNear(Degrees.of(0), Degrees.of(2))) { /* stowed */ }
 ```
 
-## Next
+## Read more
 
 [When mechanism commands end](../understanding/run-vs-runto.md) explains how to choose between [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), and how they work with a default command.

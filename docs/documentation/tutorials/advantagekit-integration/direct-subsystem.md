@@ -101,6 +101,8 @@ public class ArmSubsystem extends SubsystemBase {
 {% tab title="Commands v3" %}
 In Commands v3 the class implements `Mechanism`, imports the `yams.commands3` bindings, and `Robot` calls `periodic()` and `simulationPeriodic()` itself. The inputs, configuration and `updateInputs()` are the same as the Commands v2 tab.
 
+The complete file:
+
 ```java
 package first.robot.mechanisms;
 

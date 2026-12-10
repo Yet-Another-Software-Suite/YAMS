@@ -7,7 +7,7 @@ icon: chart-line
 A [motion profile](../../reference/editor/config/motion-profiles.md) turns a step into a trajectory: a setpoint that moves at a limited speed and acceleration. An [ADRC](./) follows one well only if two things are true:
 
 * it's fed the profile the right way
-* its observer knows about the motor's back-EMF
+* its observer models the motor's back-EMF
 
 This page explains both. You don't need to do anything: YAMS does this for you when a motor config has a motion profile and an ADRC. **ADRC in YAMS was written by FRC Team 8331.**
 
@@ -19,7 +19,7 @@ Every number here was measured in simulation with one pivot:
 
 At 12:1, this pivot runs a [second order position loop](./#two-kinds-of-position-loop).
 
-## Feeding the profile
+## How the profile reaches the ADRC
 
 ### Only the position: the ADRC trails behind
 
@@ -46,11 +46,11 @@ Without a motion profile, both states are the setpoint standing still, so a plai
 
 <figure><img src="../../.gitbook/assets/adrc-profile-feed.gif" alt="Animation of three 12:1 pivots following the same trapezoidal profile to 90 degrees, drawn side by side above a graph of their angles. Fed only the next position, the orange pivot lags well behind the dashed profile, by up to 28 degrees, and creeps up to 90 late. Fed the next position and speed, the red pivot runs ahead of the profile and swings past 90 to about 95 degrees before settling. Fed the profile now and next, as YAMS does, the green pivot stays on the dashed profile line the whole way and stops on 90."><figcaption><p>Three ways to feed the same profile. Only now and next follows it and stops on the goal. Made with YAMS's ADRC on a simulated pivot, with the back-EMF modeled in all three.</p></figcaption></figure>
 
-## Modeling the back-EMF
+## The back-EMF model
 
 ### Why lumping it overshoots
 
-The ADRC's [observer](./#what-is-adrc) estimates the total disturbance: everything that moves the mechanism other than its voltage. For a DC motor that includes its **back-EMF**: as the motor spins faster it generates a voltage against its supply, which brakes it in proportion to its speed.
+The ADRC's [observer](./#the-idea-behind-adrc) estimates the total disturbance: everything that moves the mechanism other than its voltage. For a DC motor that includes its **back-EMF**: as the motor spins faster it generates a voltage against its supply, which brakes it in proportion to its speed.
 
 Lumped into the disturbance, the back-EMF changes as fast as the mechanism's speed does, and the observer can only follow a change so fast.
 

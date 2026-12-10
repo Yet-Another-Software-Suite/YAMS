@@ -12,6 +12,8 @@ Every option on this page is used on the real robot and in simulation.
 
 A module is built from a drive [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) and an azimuth [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller), each with its own [`SmartMotorControllerConfig`](../editor/config/).
 
+For example:
+
 ```java
 SwerveModuleConfig config = new SwerveModuleConfig(driveMotor, azimuthMotor);
 ```
@@ -43,6 +45,8 @@ Where the module is, measured from the center of the robot.
 
 <figure><img src="../../.gitbook/assets/mech-module-location.png" alt="A top view of a robot with the center at zero, plus X pointing forward and plus Y pointing left. The front left module is at 0.3, 0.3; front right at 0.3, minus 0.3; back left at minus 0.3, 0.3; back right at minus 0.3, minus 0.3, in meters."><figcaption><p>Module locations: X is forward and Y is left.</p></figcaption></figure>
 
+For example:
+
 ```java
 config.withLocation(Meters.of(0.3), Meters.of(0.3));  // front, left
 config.withLocation(Meters.of(0.42), Degrees.of(45)); // distance and angle from the center
@@ -60,6 +64,8 @@ The absolute encoder tells the module which way its wheel points when the robot 
 
 An absolute encoder from **any vendor**, read by your code. The module reads it once at startup and sets the azimuth motor's own encoder from it.
 
+For example:
+
 ```java
 config.withAbsoluteEncoder(canCoder.getAbsolutePosition().asSupplier());
 ```
@@ -69,6 +75,8 @@ A `DoubleSupplier` in rotations works too. This is the form the [Swerve Drive tu
 ### `withAbsoluteEncoder(Object)`
 
 An absolute encoder from the **same vendor** as the azimuth motor, read by the motor controller itself, such as a `CANcoder` on a `TalonFX`. The azimuth motor's closed loop then runs on the absolute encoder.
+
+For example:
 
 ```java
 config.withAbsoluteEncoder(new CANcoder(11, new CANBus(CANPort.CAN_S0)));
@@ -83,6 +91,8 @@ This form only accepts an encoder the azimuth motor controller can read itself: 
 ### `withAbsoluteEncoderOffset`
 
 The absolute encoder's reading when the wheel points straight forward with its bevel gear to the robot's left. YAMS subtracts it, so the module reads 0 there.
+
+For example:
 
 ```java
 config.withAbsoluteEncoderOffset(Degrees.of(64));
@@ -100,6 +110,8 @@ If a module then drives backward while the others drive forward, its bevel gear 
 
 For an absolute encoder that does not turn once per turn of the wheel's steering. Most modules mount it 1:1 and do not need this.
 
+For example:
+
 ```java
 config.withAbsoluteEncoderGearing(new GearBox(new double[]{1.5}));
 ```
@@ -109,6 +121,8 @@ config.withAbsoluteEncoderGearing(new GearBox(new double[]{1.5}));
 Lets a wheel reverse its drive instead of turning more than 90°. It is on by default.
 
 <figure><img src="../../.gitbook/assets/mech-module-optimization.png" alt="Two panels of a wheel asked to point 160 degrees away from where it is. Without optimization it turns 160 degrees and drives forwards, which is slow. With optimization, the default, it turns 20 degrees the other way and drives backwards, and never turns more than 90 degrees."><figcaption><p>Turning 160° without optimization, 20° with it.</p></figcaption></figure>
+
+For example:
 
 ```java
 config.withOptimization(true);
@@ -122,6 +136,8 @@ Slows a wheel's drive while it is still turning to its angle. It is off by defau
 
 <figure><img src="../../.gitbook/assets/mech-module-cosine.png" alt="A wheel pointing 40 degrees away from where it should, where full speed would push the robot sideways. A graph of drive speed against angle error: without the option the speed is always full, with it the speed is multiplied by the cosine of the error, 77 percent at 40 degrees."><figcaption><p>Drive speed scaled by the cosine of the angle error.</p></figcaption></figure>
 
+For example:
+
 ```java
 config.withCosineCompensation(true);
 ```
@@ -131,6 +147,8 @@ config.withCosineCompensation(true);
 A wheel asked to go slower than this stops and holds its angle. The default is 0.1 m/s.
 
 <figure><img src="../../.gitbook/assets/swerve-velocity-deadband.gif" alt="Animation of a wheel whose requested speed sweeps up and down. Inside the velocity deadband the commanded speed is zero and the wheel is stopped"><figcaption><p>Requested and commanded wheel speed with the default deadband.</p></figcaption></figure>
+
+For example:
 
 ```java
 config.withVelocityDeadband(MetersPerSecond.of(0.05));
@@ -144,6 +162,8 @@ Compensates for steering also rolling the wheel.
 
 <figure><img src="../../.gitbook/assets/mech-module-coupling.png" alt="Inside a swerve module, turning the azimuth also turns the wheel through the drive gearing, even with the drive motor stopped. withCouplingRatio takes how many drive motor rotations one azimuth rotation causes. With it set, YAMS adds that motion to the drive setpoint and removes it from the measured wheel speed and distance."><figcaption><p>Turning the azimuth turns the wheel through the drive gearing.</p></figcaption></figure>
 
+For example:
+
 ```java
 config.withCouplingRatio(3.5); // drive motor rotations per azimuth rotation
 ```
@@ -153,6 +173,8 @@ It depends on the module's gearing, and some modules do not need it. See [Steer 
 ## `withTelemetry`
 
 Names the module and chooses what it publishes. The name appears under the drive's `modules` table.
+
+For example:
 
 ```java
 config.withTelemetry("frontleft", TelemetryVerbosity.HIGH);

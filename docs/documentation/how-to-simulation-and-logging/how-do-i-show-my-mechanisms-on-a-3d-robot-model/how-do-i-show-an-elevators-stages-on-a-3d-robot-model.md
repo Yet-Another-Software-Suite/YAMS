@@ -9,19 +9,23 @@ icon: elevator
 
 **Goal:** every stage of your elevator moves on the 3D robot model in AdvantageScope, not just the carriage.
 
+**Before you begin:** you need the robot model from [How do I show my mechanisms on a 3D robot model?](README.md), with an elevator that has more than one stage.
+
 This builds on [How do I show my mechanisms on a 3D robot model?](./): set that up first, with the elevator's [`MechanismPositionConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/mechanism-position-config), the model files and the component poses. An elevator with only a carriage needs nothing more than [`getPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation).
 
-## Give YAMS the stages
+{% stepper %}
+{% step %}
+### Give YAMS the stages
 
 An elevator with moving stages has a component for each stage. Give its [`ElevatorConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config) the stages with [`withStages`](../../reference/mechanism-configs/elevator-config.md#withstages): how far each moving stage travels relative to the stage below it, one height for each stage, the carriage last. The heights must add up to the elevator's maximum height, and without hard limits they set it.
 
-YAMS only knows the carriage's height, [`getHeight()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries). Where each stage below it sits depends on how the elevator is rigged, so there are two methods. Both return a pose for each moving stage:
+YAMS only measures the carriage's height, [`getHeight()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries). Where each stage below it sits depends on how the elevator is rigged, so there are two methods. Both return a pose for each moving stage:
 
 * in order from the stage nearest the fixed stage, to the carriage
 * the last pose is always the carriage, the same as [`getPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation)
 * each pose is the stage's bottom, moved straight along the elevator's angle from where the elevator is mounted
 
-## Cascading elevators
+#### Cascading elevators
 
 In a cascading elevator, every stage is rigged to the one below it, so every stage moves at once. Use [`getCascadePose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation). Each stage moves its share of the carriage's height (its travel divided by the total travel), on top of the stage below it.
 
@@ -29,7 +33,7 @@ For example, take stages of 0.6 m, 0.6 m and 0.5 m. A carriage at 0.85 m (halfwa
 
 <figure><img src="../../.gitbook/assets/howto-elevator-cascade-stages.gif" alt="Animation of a cascading elevator with a fixed stage, stage 1, stage 2 and a carriage, rising from 0 to 1.7 meters and back down. Every stage moves at the same time. A bar for each stage shows how far it has moved along the stage below it, and all three bars fill and empty together. At 0.9 meters stage 1 is at 0.32 meters, stage 2 at 0.64 meters and the carriage at 0.9 meters."><figcaption><p>A cascading elevator: every stage is always the same fraction of the way up the stage below it.</p></figcaption></figure>
 
-## Continuous elevators
+#### Continuous elevators
 
 In a continuous elevator one rope runs through every stage, so the stages move one at a time. Which moves first depends on how it is rigged, and on friction and the weight it carries, so watch your elevator move and tell [`getContinuousPose3d(carriageFirst)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation) which it is. Either way, the carriage is always at the elevator's height.
 
@@ -44,8 +48,10 @@ With the same stages, a carriage at 0.85 m has risen its whole 0.5 m, and stage 
 With the same stages, a carriage at 0.85 m has stage 1 at the top of its 0.6 m, and stage 2 has risen the other 0.25 m. So stage 1 is at 0.6 m, and stage 2 and the carriage are both at 0.85 m.
 
 <figure><img src="../../.gitbook/assets/howto-elevator-continuous-carriage-last-stages.gif" alt="Animation of a continuous elevator with a fixed stage, stage 1, stage 2 and a carriage, rising from 0 to 1.7 meters and back down. Stage 1 rises its whole 0.6 meters first, carrying stage 2 and the carriage with it, then stage 2 rises its 0.6 meters, then the carriage its 0.5 meters. Coming down, the carriage lowers first, then stage 2, then stage 1."><figcaption><p>A continuous elevator that moves the carriage last: <code>getContinuousPose3d(false)</code>.</p></figcaption></figure>
+{% endstep %}
 
-## Publish the stages
+{% step %}
+### Publish the stages
 
 Publish the stage poses in place of the carriage's [`getPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation), and put any mechanism mounted on the carriage after them:
 
@@ -77,6 +83,8 @@ public List<Pose3d> getContinuousPose3d(boolean carriageFirst) {
 
 `elevator` inside `ElevatorSubsystem` is the YAMS [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator). In Commands v3, put the two methods in your `ElevatorMechanism` instead.
 
+Part of `RobotContainer.java`:
+
 {% code title="RobotContainer.java (fragment)" %}
 ```java
 import java.util.ArrayList;
@@ -97,6 +105,8 @@ Telemetry.log("Robot/Components", components.toArray(Pose3d[]::new), Pose3d.stru
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/subsystems/ElevatorSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp (fragment)" %}
 ```cpp
 #include <span>
@@ -118,10 +128,14 @@ wpi::telemetry::Log("Robot/Components", std::span<const wpi::math::Pose3d>{compo
 {% endtabs %}
 
 Both need 2 or more stages, and throw an `ElevatorConfigurationException` without them: an elevator with only a carriage uses [`getPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation). In AdvantageScope each stage is a component, zeroed like the carriage: as it sits with the elevator all the way down.
+{% endstep %}
 
-## Line up the stages
+{% step %}
+### Line up the stages
 
 Export each stage as its own component, as the robot model page's [Export the model](./#export-the-model) does for any part, in the order you publish the poses. Then zero each one as in [Line each part up with its pose](./#line-each-part-up-with-its-pose). A stage sits as it does with the elevator all the way down, moved by the same offset as the carriage.
+{% endstep %}
+{% endstepper %}
 
 ## Check it
 

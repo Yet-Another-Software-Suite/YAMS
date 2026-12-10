@@ -6,7 +6,8 @@ icon: elevator
 
 **Goal:** send your [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) to a height from a button, an autonomous routine or your own code.
 
-This page assumes you already have an [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) in a subsystem. If you do not, build one with the [Elevator tutorial](../tutorials/elevator/) first; it ends with complete files you can copy.
+**Before you begin:** you need the elevator subsystem from the [Elevator tutorial](../tutorials/elevator/README.md), or your own with a closed loop.
+
 
 An elevator works the same way as an arm. [How do I set an arm's target angle?](how-to-set-an-arms-target-angle.md) explains [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) and the setpoint method, the default command and the Commands v3 names. This page covers only what differs.
 
@@ -23,6 +24,8 @@ The [Elevator tutorial](../tutorials/elevator/motor-controller.md) sets `.withSo
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `ExampleSubsystem.java`:
+
 {% code title="ExampleSubsystem.java (fragment)" %}
 ```java
 /** Go to a height and hold it. Never ends on its own. */
@@ -42,6 +45,8 @@ public void setHeightSetpoint(Distance height) {
 ```
 {% endcode %}
 
+Part of `RobotContainer.java`:
+
 {% code title="RobotContainer.java (fragment)" %}
 ```java
 m_exampleSubsystem.setDefaultCommand(m_exampleSubsystem.run(Meters.of(0)));
@@ -53,6 +58,8 @@ m_driverController.x().onTrue(m_exampleSubsystem.runTo(Meters.of(1), Centimeters
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ExampleMechanism.java`:
+
 {% code title="ExampleMechanism.java (fragment)" %}
 ```java
 /** Go to a height and hold it. Never ends on its own. */
@@ -79,6 +86,8 @@ public void setHeightSetpoint(Distance height) {
 ```
 {% endcode %}
 
+Part of `ExampleTeleop.java`:
+
 {% code title="ExampleTeleop.java (fragment)" %}
 ```java
 // In Robot():
@@ -92,6 +101,8 @@ controller.x().onTrue(robot.exampleMechanism.moveTo(Meters.of(1), Centimeters.of
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/subsystems/ElevatorSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp (fragment)" %}
 ```cpp
 wpi::cmd::CommandPtr ElevatorSubsystem::Run(wpi::units::meter_t height) {
@@ -107,6 +118,8 @@ void ElevatorSubsystem::SetHeightSetpoint(wpi::units::meter_t height) {
 }
 ```
 {% endcode %}
+
+Part of `cpp/RobotContainer.cpp`:
 
 {% code title="cpp/RobotContainer.cpp (fragment)" %}
 ```cpp

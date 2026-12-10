@@ -12,6 +12,8 @@ Names the mechanism and chooses how much it publishes. This is the mechanism's o
 
 <figure><img src="../../.gitbook/assets/telemetry-tree.png" alt="Two NetworkTables trees for a mechanism: the read-only values under NT Mechanisms and the tunable values under NT Tuning"><figcaption><p>Where a mechanism's values appear in NetworkTables.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withTelemetry("Arm", TelemetryVerbosity.HIGH)
 ```
@@ -26,7 +28,9 @@ The name is the `<Mechanism>` part of every NetworkTables path, and the name [li
 
 Where the mechanism physically cannot go any further.
 
-<figure><img src="../../.gitbook/assets/mech-hard-limits.png" alt="A bar of a mechanism&#x27;s travel. The hard limits at each end are physical stops. The soft limits sit a little inside them and are where the motor controller keeps the mechanism. withHardLimits is set on the mechanism config and the simulated mechanism cannot pass them. withSoftLimits is set on the motor config and the real motor controller will not drive past them."><figcaption><p>Hard limits are physical stops. Soft limits sit inside them.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/mech-hard-limits.png" alt="A bar of a mechanism&#x27;s travel. The hard limits at each end are physical stops. The soft limits sit a little inside them and are where the motor controller keeps the mechanism. withHardLimits is set on the mechanism config and the simulated mechanism cannot pass them. withSoftLimits is set on the motor config and the real motor controller doesn't drive past them."><figcaption><p>Hard limits are physical stops. Soft limits sit inside them.</p></figcaption></figure>
+
+For example:
 
 ```java
 new ArmConfig().withHardLimits(Degrees.of(-30), Degrees.of(110));
@@ -44,6 +48,8 @@ The simulated mechanism stops dead at them, as the real one would against metal.
 
 The color of the mechanism's line in its `Mechanism2d` window. The default is orange.
 
+For example:
+
 ```java
 .withSimColor(new Color8Bit(Color.BLUE))
 ```
@@ -57,6 +63,8 @@ The color of the mechanism's line in its `Mechanism2d` window. The default is or
 Places the mechanism on a drawing of the robot, so several mechanisms line up when you view them together.
 
 <figure><img src="../../.gitbook/assets/mech-window.png" alt="A Mechanism2d window showing a robot outline, the mechanism as an orange line and its setpoint as a grey line. withSimColor sets the color of the mechanism&#x27;s line. withMechanismPositionConfig sets where it sits on the robot with withRelativePosition, the size of the window with withMaxRobotLength and withMaxRobotHeight, and the plane it moves in with withMovementPlane. None of these change how the mechanism moves."><figcaption><p>The Mechanism2d window, and what each option changes in it.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withMechanismPositionConfig(new MechanismPositionConfig()

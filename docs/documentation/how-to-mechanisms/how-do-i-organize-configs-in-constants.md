@@ -2,11 +2,13 @@
 icon: folder-tree
 ---
 
-# Organizing configs in constants
+# How do I organize configs in constants?
 
-As your robot grows, managing configuration across multiple subsystems can become unwieldy. YAMS supports a clean pattern where you define all your configs in a centralized Constants file, then bind them to subsystems at construction time using `.withSubsystem()`.
+To keep every mechanism's config in one file, build the configs in a `Constants` class. Then bind each one to its subsystem when the subsystem is built, with `.withSubsystem()`. This page shows how, and when it's worth it.
 
-## The problem
+**Before you begin:** you need a Commands v2 robot with its YAMS mechanisms in their own subsystems.
+
+## Why keep configs in one place
 
 Without organization, each subsystem file contains its own configuration inline:
 
@@ -40,13 +42,25 @@ This approach has drawbacks:
 * Tuning requires opening multiple files
 * CAN IDs, motor types, and gear ratios are buried in subsystem code
 
-## The solution: Centralized constants with `withSubsystem()`
+Keeping them in one file gives you:
+
+* **Single Source of Truth:** All CAN IDs, gear ratios, PID gains in one file.
+* **Easy Comparison:** See all mechanism configs side-by-side.
+* **Faster Tuning:** Change gains without navigating subsystem files.
+* **Cleaner Subsystems:** Subsystem classes focus on behavior, not configuration.
+* **Reusable Configs:** Share base configs between similar mechanisms.
+
+{% stepper %}
+{% step %}
+### Build the configs without a subsystem
 
 YAMS configs can be created **without** a subsystem reference, then bound later using `.withSubsystem()`. This enables a clean separation:
 
 {% hint style="info" %}
 This page uses Commands v2 (`yams.commands2.config.SmartMotorControllerConfig`). With Commands v3, import `yams.commands3.config.SmartMotorControllerConfig` and bind it with `.withMechanism(this)` from your `Mechanism` class instead of `.withSubsystem(this)`. Everything else is the same.
 {% endhint %}
+
+For example:
 
 ```java
 // Constants.java - ALL configs in one place
@@ -141,18 +155,12 @@ public class ArmSubsystem extends SubsystemBase {
   }
 }
 ```
+{% endstep %}
 
-## Benefits of this pattern
+{% step %}
+### Write the Constants file
 
-| Benefit                    | Description                                            |
-| -------------------------- | ------------------------------------------------------ |
-| **Single Source of Truth** | All CAN IDs, gear ratios, PID gains in one file        |
-| **Easy Comparison**        | See all mechanism configs side-by-side                 |
-| **Faster Tuning**          | Change gains without navigating subsystem files        |
-| **Cleaner Subsystems**     | Subsystem classes focus on behavior, not configuration |
-| **Reusable Configs**       | Share base configs between similar mechanisms          |
-
-## Complete example: Constants file
+The complete `Constants` file:
 
 ```java
 package first.robot;
@@ -237,8 +245,12 @@ public final class Constants {
   }
 }
 ```
+{% endstep %}
 
-## Complete example: Subsystem using constants
+{% step %}
+### Bind each config in its subsystem
+
+The complete subsystem, built from the constants:
 
 ```java
 package first.robot.subsystems;
@@ -302,10 +314,12 @@ public class ArmSubsystem extends SubsystemBase {
   }
 }
 ```
+{% endstep %}
 
-## After live tuning: copy the values into Constants
+{% step %}
+### Copy live-tuned values into Constants
 
-[Live tuning](../how-to-tuning/live-tuning/) changes gains while the robot runs, but the values are lost when the code restarts. With this pattern the gains live in `Constants`, so that is where you copy them:
+[Live tuning](../how-to-tuning/live-tuning/README.md) changes gains while the robot runs, but the values are lost when the code restarts. With this pattern the gains live in `Constants`, so that is where you copy them:
 
 ```java
 // Before
@@ -317,10 +331,14 @@ public class ArmSubsystem extends SubsystemBase {
 ```
 
 If the config also has [`withSimClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) or [`withSimFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides), values found in simulation belong in those lines, because the simulation uses them.
+{% endstep %}
+{% endstepper %}
 
-## Organizing multiple config files
+**Check it:** the code builds, and each mechanism moves and tunes as it did before. If the robot throws a `SmartMotorControllerConfigurationException` at startup, two mechanisms share one config: clone it for each, as [Split the configs into several files](#split-the-configs-into-several-files) explains.
 
-For larger robots, you may want to split configs into separate files:
+## Split the configs into several files
+
+On a larger robot, you can split the configs into one file per mechanism:
 
 ```
 first/robot/

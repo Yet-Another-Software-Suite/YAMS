@@ -4,7 +4,7 @@ icon: gear
 
 # Swerve Module
 
-Every [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config) option, with a graphic and an example, is on the [SwerveModuleConfig](../../reference/mechanism-configs/swerve-module-config.md) page under this one.
+A swerve module turns one wheel to an angle and rolls it at a speed. This page explains how a module works, how to set one up and how [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) uses it. Every [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config) option, with a graphic and an example, is on the [SwerveModuleConfig](../../reference/mechanism-configs/swerve-module-config.md) page.
 
 ## How a swerve module works
 
@@ -41,7 +41,7 @@ import yams.core.mechanisms.swerve.SwerveModule;
 
 Module states are WPILib 2027 `SwerveModuleVelocity`s (the 2027 name for `SwerveModuleState`).
 
-## Setting up a module on a real robot
+## Set up a module on a real robot
 
 These are steps in a tutorial now: finding each module's absolute encoder offset, checking which way the motors turn, and tuning the azimuth and drive motors. See [Step 5: On the real robot](../../tutorials/swerve-drive/real-robot.md).
 
@@ -82,6 +82,8 @@ See [Swerve Drive's Basic Swerve Config](./#basic-swerve-config) for a full work
 There's also a no-arg `SwerveModuleConfig()` constructor paired with [`withSmartMotorController(drive, azimuth)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods), for cases where the config needs to exist before both motor controllers are ready. Calling [`withSmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) twice on the same config throws an `IllegalStateException`, it's meant to be set exactly once.
 {% endhint %}
 
+For example:
+
 ```java
 SwerveModuleConfig moduleConfig = new SwerveModuleConfig();
 moduleConfig.withSmartMotorController(driveSMC, azimuthSMC);
@@ -97,6 +99,8 @@ Unlike an [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mec
 * Pass a `Supplier<Angle>` (or `DoubleSupplier`) for any other absolute encoder, such as a CANcoder read through its own API on a non-CTRE azimuth motor.
 
 A CANcoder feeding a `TalonFXWrapper` azimuth motor is same-vendor, so it can be passed directly. The azimuth motor's closed loop then runs on the CANcoder, so its config needs [`withUseExternalFeedbackEncoder(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-external-encoder). Without it, `new SwerveModule(...)` throws a `SmartMotorControllerConfigurationException` (`External encoder cannot be used without external feedback`).
+
+For example:
 
 ```java
 CANBus canBus = new CANBus(CANPort.CAN_S0);
@@ -119,6 +123,8 @@ azimuthSMC.applyConfig(azimuthCfg);
 ```
 
 You can also set the external encoder inside the azimuth config yourself, which also lets you set its other options. [`withExternalEncoderZeroOffset(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) is read back with `getExternalEncoderZeroOffset()` (formerly `getZeroOffset()`).
+
+For example:
 
 ```java
 SmartMotorControllerConfig azimuthCfg = new SmartMotorControllerConfig(this)
@@ -152,6 +158,8 @@ A CANcoder feeding a REV azimuth motor is a different vendor, so it goes through
 
 That raw reading, taken with the wheel forward and the bevel gear on the left, is the offset. [Step 5: On the real robot](../../tutorials/swerve-drive/real-robot.md#set-the-absolute-encoder-offsets) walks through it.
 
+For example:
+
 ```java
 Angle angle = moduleConfig.getAbsoluteEncoderAngle();
 Angle raw = moduleConfig.getRawAbsoluteEncoderAngle().get();
@@ -163,6 +171,8 @@ Two [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-refe
 
 * [`withOptimization(true)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) optimizes each state like WPILib's `SwerveModuleVelocity.optimize(...)`. A module never turns more than 90 degrees to reach a heading: it reverses the drive direction instead of steering the long way round. [`SwerveDriveConfig.withModuleStateOptimization(boolean)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) overrides this on every module of a drive at once, even while it's running.
 * [`withCosineCompensation(true)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) scales the commanded drive speed by the cosine of how far the module still has to turn. So a module that hasn't finished turning doesn't also drive at full speed in the wrong direction.
+
+For example:
 
 ```java
 moduleConfig.withOptimization(true)
@@ -200,13 +210,15 @@ That matters whenever the robot is meant to creep:
 * **The end of auto-align or a path.** As a PID closes in on its target it asks for smaller and smaller speeds. Once they drop inside the deadband the wheels stop, and the robot can settle a little short of the target.
 * **Slow turns.** Wheels closer to the center of rotation move slower, so they can fall inside the deadband while the others keep driving.
 
-If the robot stops short or will not creep, lower the deadband. If the wheels twitch at rest, raise it. Pass `null` to turn it off and always steer.
+If the robot stops short or doesn't creep, lower the deadband. If the wheels twitch at rest, raise it. Pass `null` to turn it off and always steer.
+
+For example:
 
 ```java
 moduleConfig.withVelocityDeadband(MetersPerSecond.of(0.05));
 ```
 
-The deadband does not apply when the drive locks its wheels with [`lockPose()`](driving.md#locking-the-wheels-x-pattern): [`SwerveModule.setAzimuthAngle(Rotation2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control) uses [`SwerveModuleConfig.getLockedState(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#state-helpers). It turns the wheel to the lock angle at zero speed, instead of holding it where it is. Azimuth [live tuning](../../how-to-tuning/live-tuning/swerve-drive.md) skips the deadband too: it sends forced states with [`SwerveDrive.setSwerveModuleStates(states, true)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving).
+The deadband does not apply when the drive locks its wheels with [`lockPose()`](driving.md#lock-the-wheels-x-pattern): [`SwerveModule.setAzimuthAngle(Rotation2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control) uses [`SwerveModuleConfig.getLockedState(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#state-helpers). It turns the wheel to the lock angle at zero speed, instead of holding it where it is. Azimuth [live tuning](../../how-to-tuning/live-tuning/swerve-drive.md) skips the deadband too: it sends forced states with [`SwerveDrive.setSwerveModuleStates(states, true)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving).
 
 ## Steer to drive coupling
 
@@ -214,8 +226,10 @@ On most modules, the drive gearing turns the wheel when the azimuth rotates, eve
 
 [`withCouplingRatio(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) makes up for this, the same way the CTRE swerve API does. The drive setpoint includes the motion steering causes, and that motion is taken out of the measured wheel speed and distance.
 
+For example:
+
 ```java
-moduleConfig.withCouplingRatio(3.5); // drive motor rotations per azimuth rotation, e.g. kCoupleRatio from CTRE Tuner X
+moduleConfig.withCouplingRatio(3.5); // drive motor rotations per azimuth rotation, for example kCoupleRatio from CTRE Tuner X
 ```
 
 [`withCouplingRatio(GearBox)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) takes the same ratio as a [`GearBox`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/gearbox) from the drive motor (input) to the azimuth (output). A ratio of `0` disables compensation.
@@ -226,7 +240,7 @@ Each module publishes its raw absolute encoder angle and its state under the dri
 
 ## How SwerveDrive uses each module
 
-[`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) computes one `SwerveModuleVelocity[]` per loop from the requested `ChassisVelocities` via kinematics, then calls [`setSwerveModuleState(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control) on each module. That call is also where [optimization and cosine compensation](swerve-module.md#optimization-and-cosine-compensation) are applied. So the state [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) asked for and the state a module actually drives to can differ slightly by design.
+[`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) computes one `SwerveModuleVelocity[]` per loop from the requested `ChassisVelocities` with kinematics, then calls [`setSwerveModuleState(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control) on each module. That call is also where [optimization and cosine compensation](swerve-module.md#optimization-and-cosine-compensation) are applied. So the state [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) asked for and the state a module actually drives to can differ slightly by design.
 
 ## Code reference
 

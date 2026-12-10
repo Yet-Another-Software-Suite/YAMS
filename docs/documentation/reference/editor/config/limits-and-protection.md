@@ -16,6 +16,8 @@ The range the mechanism is allowed to move through.
 
 <figure><img src="../../../.gitbook/assets/smc-soft-limits.png" alt="A bar showing a mechanism&#x27;s travel between two hard stops, with a lower and an upper soft limit a little inside them. The mechanism may move between the soft limits. A setpoint asked for beyond the upper limit is moved back to the limit."><figcaption><p>Soft limits sit a little inside the hard stops.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withSoftLimits(Degrees.of(-20), Degrees.of(100))
 .withSoftLimits(Meters.of(0), Meters.of(1.2))     // needs a circumference
@@ -23,7 +25,7 @@ The range the mechanism is allowed to move through.
 
 The lower limit must be below the upper limit. Soft limits cannot be combined with [continuous wrapping](closed-loop-control.md#withcontinuouswrapping): setting both throws a `SmartMotorControllerConfigurationException`, in either order. They can be combined with [`withWrapping`](encoders.md#withwrapping), which only sets the range an absolute encoder reads.
 
-Soft limits rely on the encoder being right. If the mechanism does not start where the encoder thinks it does, the limits are in the wrong place: see [starting position](encoders.md#withstartingposition).
+Soft limits rely on the encoder being right. If the mechanism doesn't start where the encoder reads, the limits are in the wrong place: see [starting position](encoders.md#withstartingposition).
 
 **Only in closed loop mode.** Soft limits are only enforced with [`withControlMode(ControlMode.CLOSED_LOOP)`](motor-basics.md#withcontrolmode), the default. They're set on the motor controller, and stop any output that would go past them, including a voltage or duty cycle.
 
@@ -39,6 +41,8 @@ Soft limits rely on the encoder being right. If the mechanism does not start whe
 [`withStatorCurrentLimit`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) limits the current through the motor, which limits its torque and heat. [`withSupplyCurrentLimit`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) limits the current drawn from the battery, which protects the breaker and the battery voltage.
 
 <figure><img src="../../../.gitbook/assets/power-supply-stator.png" alt="Supply current flows from the battery to the motor controller, and stator current flows from the motor controller through the motor. A supply limit protects the battery and breaker, a stator limit protects the motor and limits torque"><figcaption><p>Supply current and stator current.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withStatorCurrentLimit(Amps.of(40))
@@ -61,6 +65,8 @@ Soft limits rely on the encoder being right. If the mechanism does not start whe
 
 <figure><img src="../../../.gitbook/assets/power-ramp-rate.png" alt="A graph of output against time. Without a ramp rate the output jumps to full at once. With a ramp rate it rises in a straight line over the ramp time"><figcaption><p>The output with and without a ramp rate.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withOpenLoopRampRate(Seconds.of(0.25))
 .withClosedLoopRampRate(Seconds.of(0.1))
@@ -80,6 +86,8 @@ Scales the output so a duty cycle means the same voltage whatever the battery vo
 
 <figure><img src="../../../.gitbook/assets/smc-voltage-compensation.png" alt="Two panels comparing a 50 percent output at a 12.6 volt and a 10.5 volt battery. Without voltage compensation the motor gets 6.3 volts and then 5.25 volts, so the mechanism slows as the battery drains. With compensation to 12 volts it gets 6 volts both times."><figcaption><p>A 50% output at two battery voltages.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withVoltageCompensation(Volts.of(12))
 ```
@@ -96,11 +104,13 @@ Stops the closed loop controller driving the motor once it reaches a temperature
 
 <figure><img src="../../../.gitbook/assets/smc-temperature-cutoff.png" alt="A graph against time. The motor temperature climbs until it reaches the cutoff temperature. At that moment the closed loop output drops to zero volts, the motor stops driving, and the temperature falls."><figcaption><p>The output drops to zero at the cutoff temperature.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withTemperatureCutoff(Celsius.of(80))
 ```
 
-While the motor is at or above the cutoff, the closed loop output is zero, so a mechanism that was being held up will drop. Treat it as a last resort and fix the cause with [current limits](../../../how-to-motor-controllers-and-sensors/limiting-power-consumption.md) or gearing.
+While the motor is at or above the cutoff, the closed loop output is zero, so a mechanism that was being held up drops. Treat it as a last resort and fix the cause with [current limits](../../../how-to-motor-controllers-and-sensors/limiting-power-consumption.md) or gearing.
 
 {% hint style="danger" %}
 On a SPARK MAX, SPARK Flex or Thrifty Nova with a **trapezoidal** position profile, or a PID alone, the cutoff is rejected. The loop runs on the motor controller, but only the loop on the SystemCore checks the cutoff. Use an exponential profile if you rely on the cutoff.
@@ -108,9 +118,11 @@ On a SPARK MAX, SPARK Flex or Thrifty Nova with a **trapezoidal** position profi
 
 **Not supported everywhere.** The cutoff is enforced by the closed loop running on the SystemCore, so it only works where the loop runs there. An [LQR controller](../../../understanding/lqr-controllers.md) always runs there, so the cutoff works with LQR on every motor controller. An A301's loop always runs there, so on an A301 it works in closed loop mode.
 
-| TalonFX                                                                     | TalonFXS                                                                    | SPARK MAX / Flex                                                                                      | Thrifty Nova                                                                                                                                                                        | A301                        |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| ⚠️ only with an [LQR controller](../../../understanding/lqr-controllers.md) | ⚠️ only with an [LQR controller](../../../understanding/lqr-controllers.md) | ⚠️ only with an exponential profile or an [LQR controller](../../../understanding/lqr-controllers.md) | ⚠️ only when the loop runs on the SystemCore, such as with an exponential profile, a velocity trapezoidal profile or an [LQR controller](../../../understanding/lqr-controllers.md) | ⚠️ only in closed loop mode |
+* **TalonFX:** ⚠️ only with an [LQR controller](../../../understanding/lqr-controllers.md)
+* **TalonFXS:** ⚠️ only with an [LQR controller](../../../understanding/lqr-controllers.md)
+* **SPARK MAX / Flex:** ⚠️ only with an exponential profile or an [LQR controller](../../../understanding/lqr-controllers.md)
+* **Thrifty Nova:** ⚠️ only when the loop runs on the SystemCore, such as with an exponential profile, a velocity trapezoidal profile or an [LQR controller](../../../understanding/lqr-controllers.md)
+* **A301:** ⚠️ only in closed loop mode
 
 ## Code reference
 

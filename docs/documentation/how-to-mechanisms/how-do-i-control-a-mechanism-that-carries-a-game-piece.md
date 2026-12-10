@@ -15,14 +15,24 @@ How much changes depends on the mechanism: how heavy the game piece is next to t
 
 ## What changes, and what doesn't
 
-| Gain           | Depends on                                                   | With a game piece                                                         |
-| -------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| `kS`           | Friction in the gearbox and bearings                         | Barely changes                                                            |
-| `kV`           | The motor and the gearing                                    | **Does not change.** It is the voltage the motor needs to spin at a speed |
-| `kG`           | The weight, and for an arm how far out the center of mass is | **Goes up**, often a lot                                                  |
-| `kA`           | The mass, or for an arm the moment of inertia                | Goes up                                                                   |
-| `kP`, `kD`     | The mass or inertia they have to move                        | The same gains move a heavier mechanism more slowly, with more overshoot  |
-| Profile limits | How fast the motors can accelerate the mechanism             | A heavier mechanism may not keep up with the profile                      |
+* **`kS`**
+  * Depends on: Friction in the gearbox and bearings
+  * With a game piece: Barely changes
+* **`kV`**
+  * Depends on: The motor and the gearing
+  * With a game piece: **Does not change.** It is the voltage the motor needs to spin at a speed
+* **`kG`**
+  * Depends on: The weight, and for an arm how far out the center of mass is
+  * With a game piece: **Goes up**, often a lot
+* **`kA`**
+  * Depends on: The mass, or for an arm the moment of inertia
+  * With a game piece: Goes up
+* **`kP`, `kD`**
+  * Depends on: The mass or inertia they have to move
+  * With a game piece: The same gains move a heavier mechanism more slowly, with more overshoot
+* **Profile limits**
+  * Depends on: How fast the motors can accelerate the mechanism
+  * With a game piece: A heavier mechanism may not keep up with the profile
 
 `kG` is usually the one that matters. It holds the mechanism up, so a `kG` that is too small makes the mechanism sit below its setpoint, with `kP` pushing against the difference.
 
@@ -76,7 +86,7 @@ Raise `voltage/setpoint` until the mechanism just starts to move up, and note it
 
 `kG` is halfway between the two voltages. `kS` is half the difference between them. Turn `voltage/enabled` off and type the new `kG` into the loaded slot's feedforward.
 
-**Check it:** the loaded `kG` is larger than the empty one, by about what [the table above](how-do-i-control-a-mechanism-that-carries-a-game-piece.md#how-much-it-changes-by-mechanism) predicts.
+**Check it:** the loaded `kG` is larger than the empty one, by about what [How much it changes, by mechanism](#how-much-it-changes-by-mechanism) predicts.
 {% endstep %}
 
 {% step %}
@@ -94,6 +104,8 @@ A motor controller holds up to four [slots](../reference/editor/config/closed-lo
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `ArmSubsystem.java`:
+
 {% code title="ArmSubsystem.java (fragment)" %}
 ```java
 import org.wpilib.command2.Commands;
@@ -123,6 +135,8 @@ public ArmSubsystem() {
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ArmMechanism.java`:
+
 {% code title="ArmMechanism.java (fragment)" %}
 ```java
 import org.wpilib.command3.Command;
@@ -154,7 +168,7 @@ public ArmMechanism() {
 {% endtab %}
 {% endtabs %}
 
-The gains in this code are **placeholders** to show the shape of the change; use the ones you measured above.
+The gains in this code are **placeholders** to show the shape of the change; use the ones you measured in [Measure the gains with the game piece](#measure-the-gains-with-the-game-piece).
 
 `hasGamePiece()` is whatever tells you the mechanism has a game piece. That can be a beam break, a distance sensor, or the intake's current, as in [How do I detect a game piece from motor current?](../how-to-motor-controllers-and-sensors/how-do-i-sense-activity-based-off-of-the-current.md). The slot takes effect with the next setpoint, and a mechanism's commands send a setpoint every loop.
 
@@ -164,7 +178,7 @@ The gains in this code are **placeholders** to show the shape of the change; use
 
 A telescoping arm, an arm with a wrist, or an elevator picking up its stages needs a different `kG` as it moves, not only with a game piece. Two ways to handle it:
 
-* **Slots for ranges.** Up to four sets of gains, such as retracted, extended, and each with a game piece. Switch with triggers on the position, as above. This is the simplest, and the gains in each slot can be tuned on their own.
+* **Slots for ranges.** Up to four sets of gains, such as retracted, extended, and each with a game piece. Switch with triggers on the position, as in [Switch gains when the mechanism picks up a game piece](#switch-gains-when-the-mechanism-picks-up-a-game-piece). This is the simplest, and the gains in each slot can be tuned on their own.
 * **Change `kG` as it moves**, with [`motor.setKg(kG)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller), worked out from the extension or angle. Only do this when `kG` has changed enough to matter, not every loop: on a Talon, SPARK or Thrifty Nova, [`setKg`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) writes the motor controller's configuration, which takes time. On a mechanism whose [closed loop runs on the SystemCore](../reference/editor/config/closed-loop-control.md#where-the-loop-runs), it only changes a number.
 
 ## Common pitfalls

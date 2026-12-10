@@ -6,6 +6,8 @@ icon: car-battery
 
 **Goal:** make the simulated battery run down over a match, so the voltage sags harder near the end than at the start, as a real battery does.
 
+**Before you begin:** you need a robot project with YAMS mechanisms that run in simulation, such as one of the [tutorials](../tutorials/arm/README.md).
+
 By default the simulated battery sags while your mechanisms draw current, but it never runs down. Every moment of the run starts from a full 12 V battery.
 
 Discharge simulation adds the battery's **state of charge**: how full it is, from 1 (full) to 0 (empty).
@@ -16,12 +18,16 @@ Discharge simulation adds the battery's **state of charge**: how full it is, fro
 
 For why YAMS models one shared battery at all, see [Battery Simulation](../understanding/battery-simulation.md).
 
-## Turn on discharge modeling
+{% stepper %}
+{% step %}
+### Turn on discharge modeling
 
 Call [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) once, early on, with the battery's capacity in amp-hours (how much charge it holds), its voltage when full, and its internal resistance when full. The `Robot` constructor is a good place for it. A fresh 18 Ah competition battery is a reasonable default if you have no measured numbers for your own.
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `Robot.java`:
+
 {% code title="Robot.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.MilliOhms;
@@ -38,6 +44,8 @@ public Robot() {
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/Robot.cpp`:
+
 {% code title="cpp/Robot.cpp (fragment)" %}
 ```cpp
 #include <yams/motorcontrollers/simulation/BatterySim.hpp>
@@ -57,14 +65,18 @@ Discharge modeling only affects simulation. On a real robot [`BatterySim`](https
 {% endhint %}
 
 <figure><img src="../.gitbook/assets/battery-sim-discharge.png" alt="Two graphs of the default discharge model. Resting voltage against state of charge falls slowly from 12.9 volts at full to 12.0 volts at 20 percent, then steeply to 9 volts when empty. Usable capacity against sustained current falls from 100 percent at 0.9 amps to 60 percent at 54 amps. Internal resistance rises from 20 milliohms when full to 60 milliohms when empty"><figcaption><p>The default discharge curves.</p></figcaption></figure>
+{% endstep %}
 
-## Make sure your mechanisms report accurate current draw
+{% step %}
+### Make sure your mechanisms report accurate current draw
 
-The simulated battery only runs down as fast as the current your mechanisms draw, and that comes from each mechanism's physics simulation. If a mechanism's moment of inertia is guessed rather than measured, its simulated current draw, and so how fast it drains the battery, will be off. Set a real one on each [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) with [`withMomentOfInertia(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) before relying on discharge numbers: see [MOI](../understanding/turrets-wrists/README.md#moment-of-inertia) for how.
+The simulated battery only runs down as fast as the current your mechanisms draw, and that comes from each mechanism's physics simulation. If a mechanism's moment of inertia is guessed rather than measured, its simulated current draw, and so how fast it drains the battery, is off. Set a real one on each [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) with [`withMomentOfInertia(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) before relying on discharge numbers: see [MOI](../understanding/turrets-wrists/README.md#moment-of-inertia) for how.
 
 <figure><img src="../.gitbook/assets/battery-sim-mechanisms.png" alt="Six sketches of current over time. Arm: spikes when it starts and stops, then a steady draw to hold against gravity. Elevator: largest going up, steady to hold a height. Flywheel, shooter, rollers: very large while spinning up, small at speed, a bump on every shot. Pivot, turret, wrist: short bursts when starting and stopping. Swerve drive: eight motors, usually the largest draw. All together: the draws add up and overlapping peaks cause the deepest sag"><figcaption><p>When each kind of mechanism draws current.</p></figcaption></figure>
+{% endstep %}
 
-## Reset between runs (optional)
+{% step %}
+### Optional: reset between runs
 
 The simulated battery keeps its charge from one simulated match to the next, like a real battery.
 
@@ -73,6 +85,8 @@ The simulated battery keeps its charge from one simulated match to the next, lik
 
 {% tabs %}
 {% tab title="Java" %}
+Part of a unit test:
+
 {% code title="A unit test (fragment)" %}
 ```java
 import org.junit.jupiter.api.BeforeEach;
@@ -87,6 +101,8 @@ void setup() {
 {% endtab %}
 
 {% tab title="C++" %}
+Part of a unit test:
+
 {% code title="A unit test (fragment)" %}
 ```cpp
 #include <yams/motorcontrollers/simulation/BatterySim.hpp>
@@ -97,13 +113,17 @@ yams::motorcontrollers::simulation::BatterySim::ResetDischarge();
 {% endcode %}
 {% endtab %}
 {% endtabs %}
+{% endstep %}
 
-## Read the state of charge for telemetry (optional)
+{% step %}
+### Optional: read the state of charge for telemetry
 
 [`getStateOfCharge()`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) returns the charge from `0` (empty) to `1` (full). Publish it every loop to watch the battery run down over a simulated match. YAMS sets the simulated battery voltage but does not publish it, so publish that too: it is what `RobotController` reports, in simulation as on the robot.
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `Robot.java`:
+
 {% code title="Robot.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.Volts;
@@ -123,6 +143,8 @@ public void robotPeriodic() {
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/Robot.cpp`:
+
 {% code title="cpp/Robot.cpp (fragment)" %}
 ```cpp
 #include <wpi/system/RobotController.hpp>
@@ -139,13 +161,17 @@ void Robot::RobotPeriodic() {
 {% endcode %}
 {% endtab %}
 {% endtabs %}
+{% endstep %}
 
-## Replace the state-of-charge curve (optional)
+{% step %}
+### Optional: replace the state-of-charge curve
 
 [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) lowers the resting voltage along a curve for a typical FRC sealed lead-acid battery. The curve is flat through most of the charge, then drops quickly near empty. To model a different battery, call [`replaceSOCInterpolation(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#custom-discharge-curves) with your own curve of state of charge to voltage. That could be a well-used battery that sags earlier, or one you measured with a load tester. Call it **before** [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation).
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `Robot.java`:
+
 {% code title="Robot.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.MilliOhms;
@@ -174,6 +200,8 @@ BatterySim.enableDischarge(15.0, Volts.of(12.6), MilliOhms.of(28));
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/Robot.cpp`:
+
 {% code title="cpp/Robot.cpp (fragment)" %}
 ```cpp
 #include <map>
@@ -197,10 +225,12 @@ BatterySim::EnableDischarge(15.0, wpi::units::volt_t{12.6}, wpi::units::ohm_t{0.
 {% endtabs %}
 
 {% hint style="info" %}
-Cover the whole range of charge, from `0` to `1`. Outside the points you give, the voltage stays at the nearest point's, so a curve missing the low or high end will not sag realistically there. See [Custom discharge curves](../understanding/battery-simulation.md#custom-discharge-curves) for choosing the points.
+Cover the whole range of charge, from `0` to `1`. Outside the points you give, the voltage stays at the nearest point's, so a curve missing the low or high end doesn't sag realistically there. See [Custom discharge curves](../understanding/battery-simulation.md#custom-discharge-curves) for choosing the points.
 {% endhint %}
+{% endstep %}
 
-## Replace the capacity derating curve (optional)
+{% step %}
+### Optional: replace the capacity derating curve
 
 A lead-acid battery gives fewer amp-hours the faster it's drained (the Peukert effect). [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) accounts for this with a curve from real FRC battery testing: sustained current to the fraction of the capacity you get.
 
@@ -208,6 +238,8 @@ If you measured your own battery, call [`replaceCapacityDerating(...)`](https://
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `Robot.java`:
+
 {% code title="Robot.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.MilliOhms;
@@ -231,6 +263,8 @@ BatterySim.enableDischarge(18.0, Volts.of(12.9), MilliOhms.of(20));
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/Robot.cpp`:
+
 {% code title="cpp/Robot.cpp (fragment)" %}
 ```cpp
 #include <map>
@@ -251,16 +285,18 @@ BatterySim::EnableDischarge(18.0, wpi::units::volt_t{12.9}, wpi::units::ohm_t{0.
 {% endtabs %}
 
 See [Capacity derating](../understanding/battery-simulation.md#capacity-derating) for where the default curve comes from.
+{% endstep %}
+{% endstepper %}
 
 ## Check it
 
-1. Publish the state of charge and the battery voltage as in [Read the state of charge for telemetry](how-do-i-enable-battery-discharge-simulation.md#read-the-state-of-charge-for-telemetry-optional), start the simulation, and graph `Battery/StateOfCharge` and `Battery/Voltage` in AdvantageScope.
+1. Publish the state of charge and the battery voltage as in [Read the state of charge for telemetry](how-do-i-enable-battery-discharge-simulation.md#optional-read-the-state-of-charge-for-telemetry), start the simulation, and graph `Battery/StateOfCharge` and `Battery/Voltage` in AdvantageScope.
 2. Run your mechanisms hard for a minute or two: spin up a shooter, drive the swerve back and forth.
 3. `Battery/StateOfCharge` should start at 1, fall steadily while mechanisms run, and stay put while they're idle. `Battery/Voltage` should sag more under the same load late in the run than at the start, and its resting value should creep down.
 
 If the state of charge never moves, [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) was not called. If it barely moves, check the moments of inertia: see [Make sure your mechanisms report accurate current draw](how-do-i-enable-battery-discharge-simulation.md#make-sure-your-mechanisms-report-accurate-current-draw).
 
-## Related pages
+## Read more
 
 * [Battery Simulation](../understanding/battery-simulation.md), the full explanation of the shared battery model and why it matters
 * [MOI](../understanding/turrets-wrists/README.md#moment-of-inertia), accurate current draw starts with an accurate moment of inertia

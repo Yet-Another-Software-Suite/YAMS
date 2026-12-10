@@ -4,7 +4,9 @@ icon: file-code
 
 # Example: an elevator
 
-A complete Commands v2 elevator subsystem with an [exponential profile](./), from the constraints helper. Two NEOs on SPARK MAXs drive a 22 tooth sprocket on #25 chain through a 5:1 and a 4:1 stage. The gains are starting points: [Tune an exponential profile](tune.md) finds the real ones.
+A complete Commands v2 elevator subsystem with an [exponential profile](./), from the constraints helper. Two NEOs on SPARK MAXs drive a 22 tooth sprocket on #25 chain through a 5:1 and a 4:1 stage. The gains are starting points: [How do I tune an exponential profile?](../../how-to-tuning/how-do-i-tune-an-exponential-profile.md) finds the real ones.
+
+The complete file:
 
 ```java
 package first.robot.subsystems;

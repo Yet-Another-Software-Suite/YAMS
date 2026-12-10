@@ -14,6 +14,8 @@ Every option on this page is used on the real robot and in simulation unless it 
 
 The modules are given to the constructor, or with [`withModules`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods). The drive's kinematics are built from [each module's location](swerve-module-config.md#withlocation).
 
+For example:
+
 ```java
 SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight);
 ```
@@ -21,6 +23,8 @@ SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, ba
 ### `withModuleStateOptimization`
 
 Turns [state optimization](swerve-module-config.md#withoptimization) on or off for every module at once, overriding each module's own setting. It can be changed while the drive is running.
+
+For example:
 
 ```java
 drive.getConfig().withModuleStateOptimization(false);
@@ -36,6 +40,8 @@ drive.getConfig().withModuleStateOptimization(false);
 * **[`withGyroHeadingAxis(GyroAxis)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)**: Chooses which axis is the heading, for a gyro mounted on its side.
 * **[`withGyroVelocity(Supplier<AngularVelocity>)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)**: Supplies the turn rate, used by [`withGyroAngularVelocityScaleFactor`](swerve-drive-config.md#withgyroangularvelocityscalefactor). Without it the turn rate is estimated from the heading.
 
+For example:
+
 ```java
 config.withGyro(pigeon::getRotation3d)
       .withGyroVelocity(() -> pigeon.getAngularVelocityZWorld().getValue());
@@ -50,6 +56,8 @@ In simulation the heading comes from the simulated drive, not from the gyro supp
 ## Speed limits
 
 <figure><img src="../../.gitbook/assets/mech-swerve-desaturation.png" alt="Two bar charts of four wheel speeds. As asked for, two wheels are above the 4.5 meters per second maximum. With withMaximumModuleSpeed all four are slowed by the same factor so the fastest is at the maximum, which keeps the direction of travel."><figcaption><p>Wheel speeds before and after they are limited.</p></figcaption></figure>
+
+For example:
 
 ```java
 config.withMaximumModuleSpeed(MetersPerSecond.of(4.5))
@@ -67,6 +75,8 @@ Without [`withMaximumModuleSpeed`](https://yams.yassrobotics.com/api-reference/j
 
 <figure><img src="../../.gitbook/assets/mech-swerve-controllers.png" alt="A field with a robot and a target pose, marking the distance left and the angle left. withTranslationController takes meters from the target and outputs how fast to drive there. withRotationController takes radians from the target heading and outputs how fast to turn, and wraps at 180 degrees for you."><figcaption><p>The translation and rotation controllers.</p></figcaption></figure>
 
+For example:
+
 ```java
 config.withTranslationController(new PIDController(4, 0, 0))
       .withRotationController(new PIDController(5, 0, 0));
@@ -74,7 +84,7 @@ config.withTranslationController(new PIDController(4, 0, 0))
 
 They are used by [auto-align](../../understanding/swerve-drive/auto-align-and-paths.md#auto-align) and by the heading, aim and translation-only modes of a [`SwerveInputStream`](../swerve-input-stream/swerve-input-stream-aim.md#modes-are-chosen-automatically), which throw a `SwerveDriveConfigurationException` if no rotation controller is set. Normal stick driving does not use them.
 
-[`withSimTranslationController`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and [`withSimRotationController`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) give different gains for simulation only. [Tune a swerve drive](../../how-to-tuning/live-tuning/swerve-drive.md#tune-auto-align) shows how to find the values.
+[`withSimTranslationController`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and [`withSimRotationController`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) give different gains for simulation only. [How do I tune a swerve drive?](../../how-to-tuning/live-tuning/swerve-drive.md#tune-auto-align) shows how to find the values.
 
 ## Driving corrections
 
@@ -83,6 +93,8 @@ They are used by [auto-align](../../understanding/swerve-drive/auto-align-and-pa
 Corrects the path of a robot that is driving and turning at the same time.
 
 <figure><img src="../../.gitbook/assets/mech-swerve-discretization.png" alt="Two panels of a robot asked to drive in a straight line while spinning. Without the option its path drifts off to one side. With withDiscretizationTime of 20 milliseconds it stays on the line."><figcaption><p>A straight line while spinning, without and with discretization.</p></figcaption></figure>
+
+For example:
 
 ```java
 config.withDiscretizationTime(Milliseconds.of(20)); // the robot's loop time
@@ -94,6 +106,8 @@ config.withDiscretizationTime(Milliseconds.of(20)); // the robot's loop time
 
 A second correction for the same drift, using how fast the gyro says the robot is turning. It is a number from 0 to 1, found by experiment: drive in a straight line while spinning and adjust it until the drift is smallest.
 
+For example:
+
 ```java
 config.withGyroVelocity(() -> pigeon.getAngularVelocityZWorld().getValue())
       .withGyroAngularVelocityScaleFactor(0.1);
@@ -102,7 +116,7 @@ config.withGyroVelocity(() -> pigeon.getAngularVelocityZWorld().getValue())
 It needs a gyro: without [`withGyroVelocity(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) it reads the gyro set with [`withGyro(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), and throws an `IllegalStateException` if that is not set either. [`withSimGyroAngularVelocityScaleFactor`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) sets a different value for simulation.
 
 {% hint style="info" %}
-This option has no graphic of its own: it corrects the same drift shown above for [`withDiscretizationTime`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods).
+This option has no graphic of its own: it corrects the same drift shown in [`withDiscretizationTime`](#withdiscretizationtime).
 {% endhint %}
 
 ### `withAntiTipping`
@@ -110,6 +124,8 @@ This option has no graphic of its own: it corrects the same drift shown above fo
 Drives the robot back under itself when it starts to tip.
 
 <figure><img src="../../.gitbook/assets/mech-swerve-anti-tipping.png" alt="A robot with a tall mechanism tilted past the threshold. A correction arrow drives it toward the side it is tipping to. The three numbers are the tipping threshold, the tilt at which it starts correcting; kP, the correction speed for a given tilt; and the maximum correction speed."><figcaption><p>The correction drives toward the side the robot is falling to.</p></figcaption></figure>
+
+For example:
 
 ```java
 config.withAntiTipping(MetersPerSecond.of(2), Degrees.of(8), MetersPerSecond.of(1.5));
@@ -124,6 +140,8 @@ The point the robot spins around. The default is the center of the robot.
 
 <figure><img src="../../.gitbook/assets/swerve-center-of-rotation.gif" alt="Animation of two robots spinning with the same input. The first spins around its own center. The second spins around its front left corner"><figcaption><p>The same turn around the center and around a corner.</p></figcaption></figure>
 
+For example:
+
 ```java
 config.withCenterOfRotation(Meters.of(0.3), Meters.of(0.3)); // forward, left
 ```
@@ -136,6 +154,8 @@ It can be changed while driving: see [Center of Rotation](../swerve-input-stream
 
 Where on the field the robot starts. The default is `new Pose2d()`. An autonomous routine or a vision measurement usually replaces it.
 
+For example:
+
 ```java
 config.withStartingPose(new Pose2d(2, 4, Rotation2d.fromDegrees(180)));
 ```
@@ -146,11 +166,13 @@ Names the drive and chooses what it publishes. The default name is `swerve`.
 
 <figure><img src="../../.gitbook/assets/telemetry-swerve-tree.png" alt="The NetworkTables tree for a swerve drive: pose, gyro, chassis velocities, module states and each module&#x27;s motors"><figcaption><p>What a swerve drive publishes.</p></figcaption></figure>
 
+For example:
+
 ```java
 config.withTelemetry("swerve", TelemetryVerbosity.HIGH);
 ```
 
-[Telemetry](../../understanding/swerve-drive/telemetry-and-tuning.md) lists what each level publishes, and [Tune a swerve drive](../../how-to-tuning/live-tuning/swerve-drive.md) needs `HIGH`.
+[Telemetry](../../understanding/swerve-drive/telemetry-and-tuning.md) lists what each level publishes, and [How do I tune a swerve drive?](../../how-to-tuning/live-tuning/swerve-drive.md) needs `HIGH`.
 
 ## Code reference
 

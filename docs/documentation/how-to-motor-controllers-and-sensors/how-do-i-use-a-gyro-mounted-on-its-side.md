@@ -4,15 +4,23 @@ icon: compass
 
 # How do I use a gyro mounted on its side?
 
+**Goal:** give a swerve drive the right heading from a gyro mounted on its side.
+
+**Before you begin:** you need a swerve drive, such as the one from the [Swerve Drive tutorial](../tutorials/swerve-drive/README.md), with its gyro mounted on its side.
+
 A swerve drive needs the robot's heading: its rotation around the axis pointing up through the robot. A gyro mounted flat reports that as its yaw.
 
 If you have to mount the gyro on its side (for example upright on a superstructure plate), the robot turning shows up as the gyro's roll or pitch instead. A [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) reading yaw would see almost no heading change. [`SwerveDriveConfig.withGyroHeadingAxis(GyroAxis)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) tells YAMS which gyro axis points up, so the heading and tilt are read correctly, with no math in your robot code.
 
-## Give the drive the gyro's full attitude
+{% stepper %}
+{% step %}
+### Give the drive the gyro's full attitude
 
 [`withGyro(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) takes a `Supplier<Rotation3d>` (`WithGyro(std::function<Rotation3d()>)` in C++): the gyro's full 3D attitude, not just a yaw angle. [`withRotation(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) (C++ `WithRotation`) is the same method under another name. Most gyros expose this directly, such as `pigeon::getRotation3d`.
+{% endstep %}
 
-## Pick the heading axis
+{% step %}
+### Pick the heading axis
 
 [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis) lives in `yams.core.mechanisms.config.enums` (`yams::mechanisms::config::GyroAxis` in C++) and names the gyro axis that points up through the robot:
 
@@ -30,6 +38,8 @@ If you have to mount the gyro on its side (for example upright on a superstructu
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `SwerveSubsystem.java`:
+
 {% code title="SwerveSubsystem.java (fragment)" %}
 ```java
 import com.ctre.phoenix6.CANBus;
@@ -60,6 +70,8 @@ For Commands v3, import [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/subsystems/SwerveSubsystem.cpp`:
+
 {% code title="cpp/subsystems/SwerveSubsystem.cpp (fragment)" %}
 ```cpp
 #include <ctre/phoenix6/Pigeon2.hpp>
@@ -90,8 +102,10 @@ This is the drive config from the [Swerve Drive tutorial](../tutorials/swerve-dr
 {% endtabs %}
 
 YAMS rotates the gyro's attitude into the robot's frame before anything reads it. After that, the yaw of the result is the robot's heading, and its roll and pitch are the robot's tilt (which anti-tipping uses), whichever way the gyro is mounted. [`withGyroInverted(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) applies to the resulting heading.
+{% endstep %}
 
-## Read the heading
+{% step %}
+### Read the heading
 
 Use [`getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) (`GetGyroRotation3d()` in C++), which returns the robot's attitude with the heading axis already applied:
 
@@ -100,6 +114,8 @@ Rotation2d heading = drive.getGyroRotation3d().toRotation2d();
 ```
 
 The heading wraps at ±180 degrees. Use [`drive.getPose().getRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose) if you want the odometry heading instead of the raw gyro heading.
+{% endstep %}
+{% endstepper %}
 
 ## Check it
 
@@ -110,6 +126,6 @@ Put the robot on blocks or a cart, and graph `NT:/Mechanisms/<drive name>/gyro` 
 * **The heading barely changes:** the wrong axis is selected. Try the other of `ROLL` and `PITCH`.
 * **It changes in the wrong direction:** add `.withGyroInverted(true)`.
 
-## Related pages
+## Read more
 
 * [Swerve Drive](../tutorials/swerve-drive/)

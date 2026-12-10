@@ -23,6 +23,8 @@ Like every other mechanism, [`SwerveDriveConfig.withTelemetry(name, TelemetryVer
 
 Whenever NetworkTables output is on, `.type` reads [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive), so a dashboard can recognize the drive's table.
 
+For example:
+
 ```java
 config.withTelemetry("swerve", TelemetryVerbosity.HIGH);
 ```
@@ -66,7 +68,7 @@ config.withTelemetry("swerve", TelemetryVerbosity.HIGH);
 The `modules/drive/*` and `modules/azimuth/*` fields are **shared across every module**, not per-module. You can't tune one module's PID or setpoint on its own this way. It applies the same gains and setpoint to every module on the drive at once.
 {% endhint %}
 
-### Using `SwerveDriveTelemetryConfig` directly
+### Use `SwerveDriveTelemetryConfig` directly
 
 Pass a [`SwerveDriveTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config) instead of a verbosity level when you need more control than a preset. For example, to turn off the auto-align tuning fields, or to send telemetry to a DataLog instead of NetworkTables during competition:
 
@@ -93,6 +95,8 @@ Each field also has its own `with*()` method. The drive's and the module's telem
 | ----------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
 | [`SwerveDriveTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config)  | [`SwerveDriveConfig.withTelemetry(name, config)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)  | [`withPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`withRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`withGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`withCurrentModuleStates()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`withDesiredModuleStates()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`withMaximumModuleVelocity()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields) |
 | [`SwerveModuleTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config) | [`SwerveModuleConfig.withTelemetry(name, config)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) | [`withAbsoluteEncoder()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config#builder-methods), [`withState()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config#builder-methods)                                                                                                |
+
+For example:
 
 ```java
 SwerveDriveTelemetryConfig driveTelemetryConfig = new SwerveDriveTelemetryConfig()
@@ -142,9 +146,9 @@ Both behave like `DoubleTelemetry`: they can be enabled per field, sent to Netwo
 
 ## Live tuning
 
-At `HIGH` verbosity the drive publishes a tuning command, `NT:/Tuning/<name>/Live Tuning`, and the tunable keys in the table above. While the command runs it can tune three things, one at a time: the drive motors, the azimuth motors, and auto-align. The module keys apply the same gains and setpoint to every module.
+At `HIGH` verbosity the drive publishes a tuning command, `NT:/Tuning/<name>/Live Tuning`, and the tunable keys listed in [Drive telemetry](#drive-telemetry). While the command runs it can tune three things, one at a time: the drive motors, the azimuth motors, and auto-align. The module keys apply the same gains and setpoint to every module.
 
-[Tune a swerve drive](../../how-to-tuning/live-tuning/swerve-drive.md) walks through each, in the order to do them.
+[How do I tune a swerve drive?](../../how-to-tuning/live-tuning/swerve-drive.md) walks through each, in the order to do them.
 
 ## Module telemetry
 
@@ -158,7 +162,7 @@ At `HIGH` verbosity the drive publishes a tuning command, `NT:/Tuning/<name>/Liv
 | SwerveModuleVelocity                                 | `state`                                               |       |       |    ✓   |
 | Absolute encoder offset, in degrees (tunable)        | `absoluteEncoderOffset`, under `Tuning/<driveName>/modules/<moduleName>` |       |       |    ✓   |
 
-### Changing the absolute encoder offset on the robot
+### Change the absolute encoder offset on the robot
 
 Each module's tuning table has `absoluteEncoderOffset`, which starts at the module's offset. Write a new one there, or call [`SwerveModule.setAbsoluteEncoderOffset(Angle)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) (C++ `SetAbsoluteEncoderOffset`), and the module uses it right away, robot enabled or not:
 
@@ -168,7 +172,7 @@ Each module's tuning table has `absoluteEncoderOffset`, which starts at the modu
 
 See [Telemetry](../telemetry.md) for how struct-encoded fields and verbosity presets work across YAMS generally.
 
-### Using `SwerveModuleTelemetryConfig` directly
+### Use `SwerveModuleTelemetryConfig` directly
 
 Pass a [`SwerveModuleTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config) instead of a verbosity level to send one module's telemetry somewhere specific. For example, to nest its DataLog entries under the parent drive's prefix:
 

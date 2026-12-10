@@ -39,7 +39,7 @@ YAMS measures a motor's movement in three places. These words mean the same thin
 [`withGearing`](../reference/editor/config/gearing-and-units.md#withgearing) tells YAMS how many rotor rotations make one mechanism rotation, so you only ever think in mechanism units.
 
 {% hint style="info" %}
-#### Engineering Note
+#### Engineering note
 
 A rotor is the rotating part of an electric motor. It sits inside the stator, and turns when it inteacts with the magnetic field produced by the stator.\
 \
@@ -76,7 +76,7 @@ You don't call anything either way. It matters for a few options, and for tuning
 
 Write every gain in mechanism units: **volts per mechanism rotation**, or **volts per meter** for an elevator or another mechanism that moves in a line. A `kP` of 4 on an arm means 4 V of output for each full rotation of error, which is about 0.1 V for each 10° off. A feedforward `kV` of 2 means 2 V for each rotation per second.
 
-YAMS converts your gains to whatever each motor controller wants, so the same numbers behave the same on a SPARK, a Talon, a Nova or an A301. You never multiply by the gear ratio yourself.
+YAMS converts your gains to whatever each motor controller uses, so the same numbers behave the same on a SPARK, a Talon, a Nova or an A301. You never multiply by the gear ratio yourself.
 
 ## Next
 

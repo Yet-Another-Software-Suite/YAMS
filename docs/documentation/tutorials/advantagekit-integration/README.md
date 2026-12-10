@@ -6,7 +6,7 @@ icon: database
 
 YAMS integrates seamlessly with [AdvantageKit](https://docs.advantagekit.org/), Team 6328's logging and replay framework. This guide shows how to use YAMS mechanisms with AdvantageKit's IO layer pattern for deterministic log replay.
 
-## What is AdvantageKit?
+## What AdvantageKit does
 
 [AdvantageKit](https://docs.advantagekit.org/getting-started/what-is-advantagekit) is a logging framework that records **all inputs** to your robot code, enabling deterministic replay in simulation. Unlike traditional logging that captures specific values, AdvantageKit captures everything flowing into your code, allowing you to:
 
@@ -15,7 +15,7 @@ YAMS integrates seamlessly with [AdvantageKit](https://docs.advantagekit.org/), 
 * Test code changes against real match data
 * Debug issues that only occurred on the real robot
 
-<figure><img src="../../.gitbook/assets/akit-loop-live-and-replay.gif" alt="Animation of one loop of the robot shown twice. On the real robot and in simulation, the IO class reads the YAMS arm into the inputs, the inputs are written to the log, the subsystem logic runs on them, and its setpoint goes back through the IO class to the YAMS arm. In log replay the inputs come from the log file, the same subsystem logic runs on them, and the outputs go to an empty replay IO class that drops them."><figcaption><p>The subsystem only sees the inputs, so replaying the logged inputs replays its decisions.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/akit-loop-live-and-replay.gif" alt="Animation of one loop of the robot shown twice. On the real robot and in simulation, the IO class reads the YAMS arm into the inputs, the inputs are written to the log, the subsystem logic runs on them, and its setpoint goes back through the IO class to the YAMS arm. In log replay the inputs come from the log file, the same subsystem logic runs on them, and the outputs go to an empty replay IO class that drops them."><figcaption><p>The subsystem only gets the inputs, so replaying the logged inputs replays its decisions.</p></figcaption></figure>
 
 {% hint style="info" %}
 AdvantageKit is optional. YAMS works perfectly without it using its built-in telemetry system. Consider AdvantageKit if you want deterministic log replay capabilities.

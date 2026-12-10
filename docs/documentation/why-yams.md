@@ -23,6 +23,8 @@ Writing a motor subsystem from scratch is repetitive and error-prone. A producti
 
 A typical Arm subsystem created from scratch is 150-300 lines of code: config, sim state, periodic updates, command factories, limit enforcement, and telemetry. The YAMS equivalent is about 20 lines: one [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config), one [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller), one [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config), and one [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), whose commands you use directly.
 
+Inside an arm subsystem's constructor (Java, Commands v2):
+
 {% code title="Inside an arm subsystem's constructor (Java, Commands v2)" %}
 ```java
 // `this` is the arm subsystem.
@@ -67,7 +69,7 @@ Because the simulation uses accurate physics, the PID and feedforward gains you 
 
 For CTRE TalonFX and TalonFXS motors, YAMS feeds its physics results back into Phoenix's simulation, so Phoenix Tuner X can connect to your simulated robot. Every TalonFX signal (position, velocity, voltage and current) reads exactly as it would from real hardware.
 
-You can watch closed-loop error, plot signal graphs, and verify your gains in TunerX's familiar interface without touching a physical robot. The same workflow you use to diagnose real hardware works identically in simulation. [TunerX in simulation](how-to-tuning/live-tuning/tunerx-in-simulation.md) shows how to connect.
+You can watch closed-loop error, plot signal graphs, and verify your gains in TunerX's familiar interface without touching a physical robot. The same workflow you use to diagnose real hardware works identically in simulation. [How do I use Tuner X in simulation?](how-to-tuning/live-tuning/tunerx-in-simulation.md) shows how to connect.
 
 ## Live tuning without redeploying
 

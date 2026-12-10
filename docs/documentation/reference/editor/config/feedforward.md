@@ -14,6 +14,8 @@ Takes one of WPILib's three feedforward classes.
 
 <figure><img src="../../../.gitbook/assets/smc-feedforward-types.png" alt="Three feedforward types. SimpleMotorFeedforward, for flywheels, rollers and turrets, has kS, kV and kA and nothing to hold up. ArmFeedforward, for arms and pivots, adds kG times the cosine of the angle. ElevatorFeedforward, for elevators, adds a constant kG."><figcaption><p>The three feedforward types.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withFeedforward(new SimpleMotorFeedforward(0.1, 0.12, 0.01))   // kS, kV, kA
 .withFeedforward(new ArmFeedforward(0.1, 0.35, 1.2, 0.02))      // kS, kG, kV, kA
@@ -64,28 +66,36 @@ These are only places to start, so you can see which way to go. Tune `kS` and `k
 
 The mechanism's free speed is the motor's free speed divided by your gearing. A NEO (about 95 rotations per second) through 12:1 gives about 7.9 rotations per second, so `kV` starts near 12 / 7.9 = 1.5. A Kraken X60 (about 100 rotations per second) driving a flywheel 1:1 starts near 0.12. For an elevator, multiply the mechanism's free speed by the [circumference](gearing-and-units.md#withmechanismcircumference) to get meters per second first.
 
-Graph velocity against the setpoint velocity during a long move. [Step 5 of the Arm tutorial](../../../tutorials/arm/tune.md) walks through it, and [Tuning order](../../../how-to-tuning/live-tuning/#tuning-order) has the order for each mechanism.
+Graph velocity against the setpoint velocity during a long move. [Step 5 of the Arm tutorial](../../../tutorials/arm/tune.md) walks through it, and [Tune in this order](../../../how-to-tuning/live-tuning/#tune-in-this-order) has the order for each mechanism.
 
 ### These are not an exponential profile's `kV` and `kA`
 
 An [exponential profile](../../../understanding/exponential-profiles/README.md) also has a `kV` and a `kA`. They share the names and the units, but they are separate settings that do different jobs, and changing one pair does not change the other.
 
-|              | Feedforward `kV` and `kA`                                                    | Exponential profile `kV` and `kA`                                                                                                |
-| ------------ | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Set with     | [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)                                                       | [`withExponentialProfile(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)                                                                                                    |
-| What they do | Turn the velocity and acceleration of the setpoint into volts for the motor. | Shape the plan. The maximum voltage divided by `kV` is the profile's top speed, and divided by `kA` is its maximum acceleration. |
-| Raising them | Sends the motor more voltage.                                                | Makes the profile slower. No extra voltage is sent.                                                                              |
-| Tuned by     | Watching how well the mechanism follows the setpoint.                        | Watching whether the mechanism can keep up with the profile.                                                                     |
+* **Set with**
+  * Feedforward `kV` and `kA`: [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)
+  * Exponential profile `kV` and `kA`: [`withExponentialProfile(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)
+* **What they do**
+  * Feedforward `kV` and `kA`: Turn the velocity and acceleration of the setpoint into volts for the motor.
+  * Exponential profile `kV` and `kA`: Shape the plan. The maximum voltage divided by `kV` is the profile's top speed, and divided by `kA` is its maximum acceleration.
+* **Raising them**
+  * Feedforward `kV` and `kA`: Sends the motor more voltage.
+  * Exponential profile `kV` and `kA`: Makes the profile slower. No extra voltage is sent.
+* **Tuned by**
+  * Feedforward `kV` and `kA`: Watching how well the mechanism follows the setpoint.
+  * Exponential profile `kV` and `kA`: Watching whether the mechanism can keep up with the profile.
 
 A mechanism with an exponential profile needs both pairs: the profile's to plan the move, and the feedforward's to follow it. Do not copy one pair into the other. The profile's values are often set higher than the feedforward's, so the plan asks for less than the motor can give and leaves voltage in reserve.
 
-[Measuring kV and kA](../../../understanding/exponential-profiles/tune.md#measure-kv-and-ka) on the exponential profiles page measures the profile's pair, and [refining the profile live](../../../understanding/exponential-profiles/tune.md#refine-the-profile-live) tunes them.
+[Measuring kV and kA](../../../how-to-tuning/how-do-i-tune-an-exponential-profile.md#measure-kv-and-ka) on the exponential profiles page measures the profile's pair, and [refining the profile live](../../../how-to-tuning/how-do-i-tune-an-exponential-profile.md#refine-the-profile-live) tunes them.
 
 ### Slots
 
 A feedforward can be given a slot, so it switches together with the [PID gains in that slot](closed-loop-control.md#slots).
 
 <figure><img src="../../../.gitbook/assets/smc-slots.png" alt="Four slots, SLOT_0 to SLOT_3, each holding its own PID gains and feedforward, for example one for holding nothing, one for holding a game piece and one for climbing. SLOT_0 is in use. SLOT_3 is not available on TalonFX or TalonFXS. motor.setClosedLoopSlot switches slot at once."><figcaption><p>Each slot holds a feedforward alongside its PID gains, and both switch together.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withFeedforward(new ArmFeedforward(0.1, 0.35, 1.2), ClosedLoopControllerSlot.SLOT_0)

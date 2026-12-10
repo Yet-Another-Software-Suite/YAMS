@@ -46,14 +46,14 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `S
 
 | Idea | Read about it in | In the example |
 | --- | --- | --- |
-| How tilted the robot is | [How tilted is the robot?](./#how-tilted-is-the-robot) | `TiltOdometryScaler.computeTiltAngle(Rotation3d)` |
-| The scale for each mode | [Choosing a scaling mode](./#choosing-a-scaling-mode) | `TiltOdometryScaler.computeScale(Rotation3d)`, and `SCALING_MODE` in `Constants.TiltConstants` |
-| Shrinking each wheel's distance since the last loop | [Choosing a scaling mode](./#choosing-a-scaling-mode) | `TiltOdometryScaler.scalePositions(Rotation3d, SwerveModulePosition[])` |
+| How tilted the robot is | [How tilted the robot is](./#how-tilted-the-robot-is) | `TiltOdometryScaler.computeTiltAngle(Rotation3d)` |
+| The scale for each mode | [Choose a scaling mode](./#choose-a-scaling-mode) | `TiltOdometryScaler.computeScale(Rotation3d)`, and `SCALING_MODE` in `Constants.TiltConstants` |
+| Shrinking each wheel's distance since the last loop | [Choose a scaling mode](./#choose-a-scaling-mode) | `TiltOdometryScaler.scalePositions(Rotation3d, SwerveModulePosition[])` |
 | The second pose estimate | [How the ideas apply to YAMS](./#how-the-ideas-apply-to-yams) | `updateTiltOdometry()` in `SwerveSubsystem`, called from `periodic()` |
-| Ignoring the camera while tilted | [Ignoring the camera while tilted](./#ignoring-the-camera-while-tilted) | `TiltOdometryScaler.shouldAcceptVision(Rotation3d)`, used by `addVisionMeasurement(Pose2d, Time)` in `SwerveSubsystem` |
-| Starting over when the pose is reset | [Tuning the YAMS side](./#tuning-the-yams-side) | `resetOdometry(Pose2d)` in `SwerveSubsystem` |
+| Ignoring the camera while tilted | [Ignore the camera while tilted](./#ignore-the-camera-while-tilted) | `TiltOdometryScaler.shouldAcceptVision(Rotation3d)`, used by `addVisionMeasurement(Pose2d, Time)` in `SwerveSubsystem` |
+| Starting over when the pose is reset | [Tune the YAMS side](./#tune-the-yams-side) | `resetOdometry(Pose2d)` in `SwerveSubsystem` |
 
-## Scaling the wheel distances
+## Scale the wheel distances
 
 `TiltOdometryScaler` works out the tilt, picks the scale, and checks whether a vision measurement should be used. This is the heart of it:
 
@@ -90,11 +90,13 @@ public boolean shouldAcceptVision(Rotation3d attitude) {
 ```
 {% endcode %}
 
-`scalePositions` remembers each wheel's distance from the last loop. It multiplies how far the wheel moved since then by the scale, and adds that to a running total, which it hands back as the wheel's position. The pose estimator only ever sees the scaled totals.
+`scalePositions` remembers each wheel's distance from the last loop. It multiplies how far the wheel moved since then by the scale, and adds that to a running total, which it hands back as the wheel's position. The pose estimator only ever gets the scaled totals.
 {% endtab %}
 
 {% tab title="C++" %}
 The example is Java only. This is the same part ported to the YAMS C++ port, as a starting point. It is not in the repository. `ScalePositions` and `Reset` are left for you to port the same way.
+
+Part of `TiltOdometryScaler.hpp`:
 
 {% code title="TiltOdometryScaler.hpp (fragment)" %}
 ```cpp
@@ -151,7 +153,7 @@ class TiltOdometryScaler {
 {% endtab %}
 {% endtabs %}
 
-## Wiring it into the drive
+## Wire it into the drive
 
 Every loop, the drive reads the gyro, scales the wheel positions, and updates its own pose estimator. Vision measurements go through the tilt check first:
 
@@ -247,7 +249,7 @@ When you set the robot's pose, such as at the start of autonomous, call the subs
 {% endstep %}
 {% endstepper %}
 
-## If it does not work
+## If it did not work
 
 * **`TiltDeg` is not 0 while the robot sits on flat carpet.** The gyro is mounted at an angle, or its mount is not set up. Even 5 degrees of offset shrinks every wheel distance in `LINEAR_TRUST_RAMP`. See [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)
 * **The pose falls behind the robot on a long ramp.** You are using `LINEAR_TRUST_RAMP`, which scales by 0.43 at 15 degrees. Switch to `COSINE_PROJECTION`, which scales by 0.966.

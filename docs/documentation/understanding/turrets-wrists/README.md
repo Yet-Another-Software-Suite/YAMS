@@ -16,12 +16,14 @@ That is the right model for a turret, which turns about a vertical axis, and for
 
 If your mechanism needs voltage to hold itself up, it needs gravity accounted for: use an [Arm](../arms/README.md).
 
-## Creating a pivot
+## Create a pivot
 
 This is the shape of a turret class, not a complete file: the imports and the motor controller object (`spark`, a `SparkMax`) are left out. The [Arm tutorial](../../tutorials/arm/mechanism.md) builds a complete mechanism file the same way. The code is the same for Commands v2 and Commands v3 except for the package you import from and the class that owns the mechanism.
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.Pivot;
@@ -64,6 +66,8 @@ public class TurretSubsystem extends SubsystemBase
 {% endtab %}
 
 {% tab title="Commands v3" %}
+For example:
+
 ```java
 import yams.commands3.config.SmartMotorControllerConfig;
 import yams.commands3.mechanisms.Pivot;
@@ -109,12 +113,12 @@ The options in `motorConfig` are explained in [SmartMotorControllerConfig](../..
 In the rest of your code, `turret` is the `TurretSubsystem` (or `TurretMechanism`), and `pivot` is the YAMS [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) inside it.
 
 {% hint style="info" %}
-The gains (`kP` of 4, `kS` of 0.1, `kV` of 0.5) and the profile are placeholders. In simulation the turret should turn to its target and stop there, perhaps with some overshoot. On your robot they will be wrong: tune them with [Configure and tune a pivot](configure-and-tune.md).
+The gains (`kP` of 4, `kS` of 0.1, `kV` of 0.5) and the profile are placeholders. In simulation the turret should turn to its target and stop there, perhaps with some overshoot. On your robot they need tuning: tune them with [How do I configure and tune a pivot?](../../how-to-mechanisms/how-do-i-configure-and-tune-a-pivot.md).
 {% endhint %}
 
-## Controlling a pivot
+## Control a pivot
 
-A pivot takes `Angle` targets: [`pivot.setAngle(Degrees.of(90))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#command-factories) goes to 90° and holds it, [`pivot.runTo(Degrees.of(90), Degrees.of(1))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#command-factories) ends when it gets there, and [`pivot.getAngle()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#state-queries) reads where it is. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
+A pivot takes `Angle` targets: [`pivot.setAngle(Degrees.of(90))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#command-factories) goes to 90° and holds it, [`pivot.runTo(Degrees.of(90), Degrees.of(1))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#command-factories) ends when it gets there, and [`pivot.getAngle()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#state-queries) reads where it is. [Mechanism commands and setpoints](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
 
 To track a moving target, give [`setAngle`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#command-factories) (or [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#command-factories)) a `Supplier<Angle>`. It follows the supplier every loop, and never ends. [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot#command-factories) with a supplier also follows it, but ends as soon as the turret catches up, so it's not for tracking.
 
@@ -130,10 +134,8 @@ A [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanism
 
 ## More on the pivot
 
-| Page | What it covers |
-| --- | --- |
-| [Turret or wrist?](turret-or-wrist.md) | How a turret and a wrist differ in their angle, limits and moves. |
-| [Configure and tune a pivot](configure-and-tune.md) | The configuration steps in order, and what is different about tuning a pivot. |
+* **[Turrets and wrists compared](turret-or-wrist.md):** How a turret and a wrist differ in their angle, limits and moves.
+* **[How do I configure and tune a pivot?](../../how-to-mechanisms/how-do-i-configure-and-tune-a-pivot.md):** The configuration steps in order, and what is different about tuning a pivot.
 
 ## Code reference
 

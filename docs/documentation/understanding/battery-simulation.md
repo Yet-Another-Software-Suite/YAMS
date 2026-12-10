@@ -40,13 +40,21 @@ A robot that never browns out in simulation can still brown out for these reason
 
 The battery voltage drops for two different reasons, and the simulation models them separately.
 
-|                  | Battery sag                                                                                                            | Battery drain                                                                                                                                         |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| What it is       | The voltage dropping **while current is being drawn**, because of the battery's internal resistance.                   | The battery **emptying** as amp-hours are used up over a match.                                                                                       |
-| How fast         | Instant. It follows the current loop by loop.                                                                          | Slow. It builds up over minutes.                                                                                                                      |
-| Does it recover? | Yes. The voltage comes back as soon as the load stops.                                                                 | No. It stays until the battery is recharged.                                                                                                          |
-| What it changes  | The loaded voltage only.                                                                                               | The resting voltage goes down and the internal resistance goes up.                                                                                    |
-| In YAMS          | Always on. See [How each mechanism affects the battery](battery-simulation.md#how-each-mechanism-affects-the-battery). | Off until you call [`BatterySim.enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation). See [Realistic discharge over a match](battery-simulation.md#realistic-discharge-over-a-match). |
+* **What it is**
+  * Battery sag: The voltage dropping **while current is being drawn**, because of the battery's internal resistance.
+  * Battery drain: The battery **emptying** as amp-hours are used up over a match.
+* **How fast**
+  * Battery sag: Instant. It follows the current loop by loop.
+  * Battery drain: Slow. It builds up over minutes.
+* **Does it recover?**
+  * Battery sag: Yes. The voltage comes back as soon as the load stops.
+  * Battery drain: No. It stays until the battery is recharged.
+* **What it changes**
+  * Battery sag: The loaded voltage only.
+  * Battery drain: The resting voltage goes down and the internal resistance goes up.
+* **In YAMS**
+  * Battery sag: Always on. See [How each mechanism affects the battery](battery-simulation.md#how-each-mechanism-affects-the-battery).
+  * Battery drain: Off until you call [`BatterySim.enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation). See [Realistic discharge over a match](battery-simulation.md#realistic-discharge-over-a-match).
 
 The two add up. A drained battery starts from a lower resting voltage and has more internal resistance, so the same current sags it further. That is why a move that is fine at the start of a match can brown out at the end of it.
 
@@ -124,10 +132,10 @@ Reach for this when:
 * **You're simulating a well-used competition battery.** It sags earlier and harder than a fresh one. A flatter, lower curve reproduces "that one tired battery", instead of assuming every match starts fresh.
 * **You have measured data**, such as from a real battery on a load tester. Feeding in its voltage against state of charge gives the most accurate brownout predictions for that battery.
 
-The code is in [How do I enable battery discharge simulation?](../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md#replace-the-state-of-charge-curve-optional).
+The code is in [How do I enable battery discharge simulation?](../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md#optional-replace-the-state-of-charge-curve).
 
 {% hint style="info" %}
-Keys and values should span the full `[0, 1]` state-of-charge range. Querying outside the range you defined just returns the nearest endpoint's voltage instead of extrapolating, so a table missing the low or high end will not sag realistically there.
+Keys and values should span the full `[0, 1]` state-of-charge range. Querying outside the range you defined returns the nearest endpoint's voltage instead of extrapolating, so a table missing the low or high end will not sag realistically there.
 {% endhint %}
 
 ## Capacity derating
@@ -141,7 +149,7 @@ This is the [Peukert effect](https://en.wikipedia.org/wiki/Peukert's_law): the f
 * The default curve is averaged from discharge testing of five FRC battery makers. See [Detailed FRC Battery Comparison for 2026](https://www.chiefdelphi.com/t/detailed-frc-battery-comparison-for-2026/508077).
 * If you measured your own battery, call [`BatterySim.replaceCapacityDerating(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#capacity-derating) with your data, **before** `enableDischarge(...)`.
 
-The code is in [How do I enable battery discharge simulation?](../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md#replace-the-capacity-derating-curve-optional).
+The code is in [How do I enable battery discharge simulation?](../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md#optional-replace-the-capacity-derating-curve).
 
 ## Related pages
 

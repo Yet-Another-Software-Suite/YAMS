@@ -6,3 +6,13 @@ structure:
 
 redirects:
   understanding/shooters: understanding/flywheels-intakes/README.md
+  understanding/config-organization: how-to-mechanisms/how-do-i-organize-configs-in-constants.md
+  understanding/arms/configure-and-tune: how-to-mechanisms/how-do-i-configure-and-tune-an-arm.md
+  understanding/arms/brakes: how-to-mechanisms/how-do-i-use-an-arm-with-a-brake.md
+  understanding/elevators/configure-and-tune: how-to-mechanisms/how-do-i-configure-and-tune-an-elevator.md
+  understanding/turrets-wrists/configure-and-tune: how-to-mechanisms/how-do-i-configure-and-tune-a-pivot.md
+  understanding/flywheels-intakes/configure-and-tune: how-to-mechanisms/how-do-i-configure-and-tune-a-flywheel.md
+  understanding/easycrt/setup: how-to-motor-controllers-and-sensors/how-do-i-set-up-easycrt.md
+  understanding/easycrt/troubleshooting: how-to-motor-controllers-and-sensors/how-do-i-troubleshoot-easycrt.md
+  understanding/sensors: how-to-motor-controllers-and-sensors/how-do-i-use-a-sensor.md
+  understanding/exponential-profiles/tune: how-to-tuning/how-do-i-tune-an-exponential-profile.md

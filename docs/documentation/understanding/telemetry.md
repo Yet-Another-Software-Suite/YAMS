@@ -44,7 +44,7 @@ Use them to see at a glance whether the mechanism is heading where you asked, an
 
 {% embed url="https://docs.wpilib.org/en/stable/docs/software/dashboards/glass/mech2d-widget.html" %}
 
-## Choosing what a motor publishes
+## Choose what a motor publishes
 
 There are two ways to choose: pick a verbosity level, or pick the fields yourself.
 
@@ -64,7 +64,7 @@ There are two ways to choose: pick a verbosity level, or pick the fields yoursel
   * Adds: Every tunable value, `motor/temperature`, `closedloop/period`, the status booleans, and the `Live Tuning` command.
   * Good for: Tuning and development.
 
-### Choosing fields yourself
+### Choose fields yourself
 
 Build a [`SmartMotorControllerTelemetryConfig`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config.md) and enable only what you want:
 
@@ -102,7 +102,7 @@ In C++ the methods are `WithCustom(field, enabled)` and `WithCustom(std::vector,
 
 The [`SmartMotorControllerTelemetryConfig`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config.md) lists every method.
 
-## Recording a match to a DataLog
+## Record a match to a DataLog
 
 NetworkTables only shows what is happening now. To look back at a match afterwards, also send the same values to a DataLog file on the SystemCore.
 
@@ -134,6 +134,8 @@ SmartMotorControllerConfig smcConfig = new SmartMotorControllerConfig(this)
 {% endtab %}
 
 {% tab title="C++" %}
+For example:
+
 ```cpp
 // What the arm motor publishes: the MID fields, live and to a DataLog.
 yams::telemetry::SmartMotorControllerTelemetryConfig armMotorTelemetry;
@@ -193,9 +195,9 @@ The drive publishes under `NT:/Mechanisms/<name>`:
   * Verbosity: the motor's own.
   * What it is: Each wheel motor's telemetry, by the name given to its [`withTelemetry(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry).
 
-At `HIGH` verbosity the drive also publishes the live tuning keys: see [Tune a mecanum drive](../how-to-tuning/live-tuning/mecanum-drive.md). For a robot driven open loop, `wheels/desired` is the duty cycles times the maximum wheel speed, or 0 without one.
+At `HIGH` verbosity the drive also publishes the live tuning keys: see [How do I tune a mecanum drive?](../how-to-tuning/live-tuning/mecanum-drive.md). For a robot driven open loop, `wheels/desired` is the duty cycles times the maximum wheel speed, or 0 without one.
 
-To choose each field yourself, pass a `MecanumDriveTelemetryConfig` to [`withTelemetry(name, config)`](../../api-reference/java-reference/mecanum/mecanum-drive-config.md#telemetry). It has `withPose()`, `withRotation()`, `withGyro()`, `withCurrentWheelVelocities()`, `withDesiredWheelVelocities()`, `withWheelPositions()`, the chassis speed fields and `withDataLogName(...)`, and works the same way as the [swerve drive telemetry config](swerve-drive/telemetry-and-tuning.md#using-swervedrivetelemetryconfig-directly).
+To choose each field yourself, pass a `MecanumDriveTelemetryConfig` to [`withTelemetry(name, config)`](../../api-reference/java-reference/mecanum/mecanum-drive-config.md#telemetry). It has `withPose()`, `withRotation()`, `withGyro()`, `withCurrentWheelVelocities()`, `withDesiredWheelVelocities()`, `withWheelPositions()`, the chassis speed fields and `withDataLogName(...)`, and works the same way as the [swerve drive telemetry config](swerve-drive/telemetry-and-tuning.md#use-swervedrivetelemetryconfig-directly).
 
 ## Units
 
@@ -203,7 +205,7 @@ Values you read under `NT:/Mechanisms` are in rotations and rotations per second
 
 [Live tuning keys and units](../reference/keys-and-units.md#units-of-each-key) lists the unit of every key.
 
-## Next
+## Read more
 
 * Watch your mechanism while you tune it: [Step 5: Tune it](../tutorials/arm/tune.md)
 * Review a match afterwards: [How do I view my DataLog in AdvantageScope?](../how-to-simulation-and-logging/how-do-i-view-my-datalog-in-advantagescope.md)

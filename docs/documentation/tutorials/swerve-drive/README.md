@@ -60,5 +60,5 @@ The same drive in the other two flavors:
 ## Read more
 
 * [AdvantageKit Integration](../advantagekit-integration/) for swerve
-* [Organizing Configs in Constants](../../understanding/config-organization.md) for cleaner code
+* [How do I organize configs in constants?](../../how-to-mechanisms/how-do-i-organize-configs-in-constants.md) for cleaner code
 * [How do I view my DataLog in AdvantageScope?](../../how-to-simulation-and-logging/how-do-i-view-my-datalog-in-advantagescope.md), to review this drive's telemetry after a match

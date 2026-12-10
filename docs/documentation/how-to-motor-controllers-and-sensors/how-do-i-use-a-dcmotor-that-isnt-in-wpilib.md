@@ -10,7 +10,7 @@ Every YAMS wrapper but one ([`SparkWrapper`](https://yams.yassrobotics.com/api-r
 
 First look for a ready-made one:
 
-* **WPILib's factories** cover the motors it knows: `getNEO`, `getNeo550`, `getNeoVortex`, `getFalcon500`, `getKrakenX60`, `getKrakenX44`, `getMinion` and more.
+* **WPILib's factories** cover the motors it has models for: `getNEO`, `getNeo550`, `getNeoVortex`, `getFalcon500`, `getKrakenX60`, `getKrakenX44`, `getMinion` and more.
 * **`YMotors`** (`yams.core.motorcontrollers.YMotors`, Java) adds the motors WPILib does not have yet:
   * `YMotors.getThriftyPulsar(1)` for a Thrifty Pulsar 775
   * `YMotors.getA301(1)` for the motor inside a FIRST A301. In C++, use `YMotors::A301()` from `yams/motorcontrollers/YMotors.hpp`.
@@ -38,6 +38,8 @@ You need four numbers, measured at a nominal voltage (usually 12 V): stall torqu
 ### Build the DCMotor
 
 The constructor takes the values in this order. Torque is in newton meters, current in amps and free speed in radians per second.
+
+For example:
 
 ```java
 public DCMotor(
@@ -82,7 +84,7 @@ private final SmartMotorController motor = new SparkWrapper(spark, minion, smcCo
 {% endcode %}
 
 {% hint style="warning" %}
-`TalonFXSWrapper` uses the `DCMotor` to choose the TalonFXS motor arrangement. So it only accepts the motors it knows (Minion, NEO, NEO 550, NEO Vortex and Thrifty Pulsar), compared value for value.
+`TalonFXSWrapper` uses the `DCMotor` to choose the TalonFXS motor arrangement. So it only accepts the motors it supports (Minion, NEO, NEO 550, NEO Vortex and Thrifty Pulsar), compared value for value.
 
 * Any other `DCMotor` throws an `IllegalArgumentException` ("Unknown motor for TalonFXS").
 * That includes a Pulsar you build yourself: the comparison is exact, so different datasheet numbers or a different unit conversion fail it.

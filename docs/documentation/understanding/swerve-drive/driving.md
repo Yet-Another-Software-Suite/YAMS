@@ -2,7 +2,7 @@
 icon: steering-wheel
 ---
 
-# Driving
+# Drive commands and functions
 
 This page covers how to drive a [`SwerveDrive`](./):
 
@@ -29,6 +29,8 @@ Field relative driving from a controller is a command you write around a [`Swerv
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 public class SwerveSubsystem extends SubsystemBase
 {
@@ -89,7 +91,7 @@ public class SwerveMechanism implements Mechanism
 [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#lifecycle) is what updates the pose estimate, so it must be called every loop even if you do not look at the telemetry.
 {% endhint %}
 
-## Driving functions
+## Drive functions
 
 These set what the drive does and return at once. They are what the commands above are built on.
 
@@ -109,6 +111,8 @@ Inside, [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-referen
 * [`getFieldRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), driving to a pose, and [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream)'s heading control use the same rotation. So a vision correction to the pose's heading also corrects which way "forward" is. Without vision, it's the gyro's heading.
 * [`resetOdometry(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose) and [`zeroOdometryHeading()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) reset that rotation and leave the gyro alone. The pose estimator keeps the offset between the two.
 
+For example:
+
 ```java
 drive.setFieldRelativeChassisSpeeds(new ChassisVelocities(1.0, 0, 0));
 ```
@@ -127,7 +131,7 @@ SwerveInputStream input =
 setDefaultCommand(run(() -> drive.setFieldRelativeChassisSpeeds(input.get())));
 ```
 
-## Locking the wheels (X pattern)
+## Lock the wheels (X pattern)
 
 [`SwerveDrive.lockPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) turns every wheel to point at the robot center (each module's angle from its [`withLocation(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) without driving it. On a rectangular chassis the four wheels form an X, so the robot resists being pushed. Call it every loop for as long as the lock should hold:
 
@@ -166,7 +170,7 @@ To turn every module to exactly one angle without driving, as the azimuth live t
 [`lockPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) is not compatible with AdvantageKit, like the other [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) methods that command the modules directly.
 {% endhint %}
 
-## Asking where it is
+## Where the robot is
 
 * **[`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)**: The estimated position and heading on the field.
 * **[`getRobotRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), [`getFieldRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)**: How the robot is moving now.

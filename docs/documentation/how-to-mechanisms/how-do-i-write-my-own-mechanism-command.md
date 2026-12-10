@@ -7,6 +7,10 @@ icon: sliders
 
 # How do I write my own mechanism command?
 
+**Goal:** write a command for a YAMS mechanism when the built-in commands don't do what you need.
+
+**Before you begin:** you need a subsystem with a YAMS mechanism, such as the [Arm tutorial](../tutorials/arm/README.md)'s arm.
+
 The built-in commands, [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control), cover most needs. When they don't, set the target yourself with the mechanism's **setpoint functions**. For example, when:
 
 * the target needs extra logic every loop
@@ -15,7 +19,7 @@ The built-in commands, [`run`](https://yams.yassrobotics.com/api-reference/java-
 
 This page shows each case.
 
-[Controlling a mechanism](../reference/controlling-a-mechanism.md#setpoint-functions) lists every setpoint function for each mechanism.
+[Mechanism commands and setpoints](../reference/controlling-a-mechanism.md#setpoint-functions) lists every setpoint function for each mechanism.
 
 <figure><img src="../.gitbook/assets/setpoint-two-ways.png" alt="Two paths to the same SmartMotorController. A command helper such as arm.run returns a Command that requires the subsystem; a button binding or auto sequence schedules it, and the scheduler stops it when another command needs the mechanism. A direct setpoint method such as arm.setMechanismPositionSetpoint returns nothing and sets the target at once; it is called from your own code, such as a custom command, an IO class or a state machine, and nothing is scheduled."><figcaption><p>A built-in command and a setpoint function end at the same motor controller.</p></figcaption></figure>
 
@@ -32,6 +36,8 @@ This command follows a target from a supplier, and adds 5 degrees while the arm 
 
 {% tabs %}
 {% tab title="Commands v2" %}
+The complete file:
+
 ```java
 package first.robot.commands;
 
@@ -133,6 +139,8 @@ public class ArmIOYAMS implements ArmIO
 
 WPILib's Commands v3 has a state machine built in, `org.wpilib.command3.StateMachine`. Each state runs one command, and transitions say when to move to another state. The state machine cancels the current state's command and starts the next one for you.
 
+For example:
+
 ```java
 // Fragment of ArmMechanism. motorConfig, motor and armConfig are built as in the Arm tutorial.
 private static final Angle STOW_ANGLE   = Degrees.of(0);
@@ -190,11 +198,15 @@ How it behaves:
 * **The state machine itself requires nothing; each state's command requires the arm.** Another command that takes the arm cancels the running state. If that state has no `whenComplete()` transition, the state machine exits.
 * **A state whose command ends by itself, with no `whenComplete()` transition, also ends the state machine.** These `holdAt` commands never end, so this one runs until it is canceled.
 
-## Driving the motor controller yourself
+## Drive the motor controller yourself
 
 You can skip the mechanism and call the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) from [`arm.getMotorController()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries), with [`setPosition(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control), [`setVelocity(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control), [`setVoltage(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control) or [`setDutyCycle(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control). Unlike the setpoint functions, these calls do not start or stop the closed loop, so your command calls [`startClosedLoopController()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) or [`stopClosedLoopController()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) once when it starts. [How do I control a mechanism without a mechanism class?](how-do-i-control-a-mechanism-without-a-mechanism-class.md) shows this in full.
 
 <figure><img src="../.gitbook/assets/setpoint-closed-loop-state.png" alt="Two panels for calls made straight to the SmartMotorController. Position or velocity requests, motor.setPosition and motor.setVelocity, need the closed loop running: call startClosedLoopController once when your command starts, or the request is ignored and the mechanism does not move. Voltage or duty cycle requests, motor.setVoltage and motor.setDutyCycle, need the closed loop stopped: call stopClosedLoopController once when your command starts, or the loop overwrites your output on its next run. This only matters when the closed loop runs on the SystemCore. The mechanism setpoint functions and command helpers do it for you."><figcaption><p>Calling the motor controller directly: start the closed loop for position and velocity, stop it for voltage and duty cycle. The setpoint functions do this for you.</p></figcaption></figure>
+
+## Check it
+
+Run the command in simulation, and graph the mechanism's setpoint and position from its telemetry ([Live tuning keys and units](../reference/keys-and-units.md) lists the keys). The setpoint follows your command, and the mechanism follows the setpoint. When another command for the mechanism starts, yours ends.
 
 ## Read more
 

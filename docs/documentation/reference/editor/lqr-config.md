@@ -8,6 +8,8 @@ An [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference/math
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `LQRArmSubsystem.java`:
+
 {% code title="LQRArmSubsystem.java (fragment)" %}
 ```java
 LQRController lqr = new LQRController(new LQRConfig(
@@ -24,6 +26,8 @@ The classes are `yams.core.math.LQRConfig` and `yams.core.math.LQRController`.
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `LQRArmSubsystem.cpp`:
+
 {% code title="LQRArmSubsystem.cpp (fragment)" %}
 ```cpp
 yams::math::LQRConfig lqrConfig;
@@ -54,6 +58,8 @@ In C++ the model comes with the type: `WithFlywheelSystem(motor, moi, reduction)
 
 An arm: a two-state model, position and velocity, in radians.
 
+For example:
+
 ```java
 .withArm(
     Radians.of(0.1),          // qelms position: the position error you accept
@@ -63,18 +69,26 @@ An arm: a two-state model, position and velocity, in radians.
     Radians.of(0.01))         // encoder position trust
 ```
 
-| Parameter                                  | Unit                   | What it does                                                                                |
-| ------------------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------- |
-| `qelmsPosition`                            | Angle                  | The position error you accept. Smaller closes position error harder.                        |
-| `qelmsVelocity`                            | AngularVelocity        | The velocity error you accept. Smaller damps overshoot.                                     |
-| `modelPositionTrust`, `modelVelocityTrust` | Angle, AngularVelocity | How far the Kalman filter trusts the model: its standard deviations. Larger trusts it less. |
-| `encoderPositionTrust`                     | Angle                  | How noisy the encoder is: its standard deviation. Larger trusts it less.                    |
+* **`qelmsPosition`**
+  * Unit: Angle
+  * What it does: The position error you accept. Smaller closes position error harder.
+* **`qelmsVelocity`**
+  * Unit: AngularVelocity
+  * What it does: The velocity error you accept. Smaller damps overshoot.
+* **`modelPositionTrust`, `modelVelocityTrust`**
+  * Unit: Angle, AngularVelocity
+  * What it does: How far the Kalman filter trusts the model: its standard deviations. Larger trusts it less.
+* **`encoderPositionTrust`**
+  * Unit: Angle
+  * What it does: How noisy the encoder is: its standard deviation. Larger trusts it less.
 
 The model has no gravity: give the motor config an `ArmFeedforward` with a kG. In C++: `WithArmSystem`, then `WithQElems({position, velocity})`, `WithStateStdDevs({position, velocity})` and `WithMeasurementStdDevs({position})`.
 
 ## `withElevator`
 
 An elevator: a two-state model, position and velocity, in meters.
+
+For example:
 
 ```java
 .withElevator(
@@ -92,6 +106,8 @@ The tolerances and trusts mean the same as an arm's, in meters. `mass` is the ca
 ## `withFlyWheel`
 
 A flywheel: a one-state model, velocity, in radians per second.
+
+For example:
 
 ```java
 .withFlyWheel(
@@ -149,6 +165,8 @@ The qelms and trusts have no defaults: [`withFlyWheel`](https://yams.yassrobotic
 
 [`withSimClosedLoopController(lqrController)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) on the motor config uses the LQR only in simulation, with the real robot keeping its PID. Use it to try LQR, or to compare it with the PID, before deploying.
 
+For example:
+
 ```java
 config.withClosedLoopController(5.0, 0, 0.5)       // the robot runs this PID
     .withSimClosedLoopController(simLqrController); // simulation runs the LQR
@@ -180,14 +198,12 @@ A change rebuilds the LQR from every field, starting from the old one's estimate
 
 ## `LQRController`
 
-| Method                                    | What it does                                                                   |
-| ----------------------------------------- | ------------------------------------------------------------------------------ |
-| `LQRController(LQRConfig)`                | Builds the model, the regulator and the Kalman filter.                         |
-| [`calculate(measured, position, velocity)`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller#calculate-overloads) | One step for an arm (angles) or elevator (distances): the voltage to apply.    |
-| [`calculate(measured, velocity)`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller#calculate-overloads)           | One step for a flywheel.                                                       |
-| [`reset(position, velocity)`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller#methods)               | Starts the Kalman filter at a state.                                           |
-| [`retune(LQRConfig)`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller#methods)                       | Rebuilds the LQR from a new config, keeping its estimate. Live tuning uses it. |
-| [`getType()`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#getters), [`getConfig()`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller#getters)                | The LQR's type, and its config.                                                |
+* **`LQRController(LQRConfig)`:** Builds the model, the regulator and the Kalman filter.
+* **[`calculate(measured, position, velocity)`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller#calculate-overloads):** One step for an arm (angles) or elevator (distances): the voltage to apply.
+* **[`calculate(measured, velocity)`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller#calculate-overloads):** One step for a flywheel.
+* **[`reset(position, velocity)`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller#methods):** Starts the Kalman filter at a state.
+* **[`retune(LQRConfig)`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller#methods):** Rebuilds the LQR from a new config, keeping its estimate. Live tuning uses it.
+* **[`getType()`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#getters), [`getConfig()`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller#getters):** The LQR's type, and its config.
 
 ## Code reference
 

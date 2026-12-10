@@ -6,6 +6,8 @@ icon: bolt
 
 **Goal:** know when your intake has a game piece, without a beam break or limit switch, by watching the roller motor's current.
 
+**Before you begin:** you need the intake from [How do I set up an intake roller?](../how-to-mechanisms/how-do-i-set-up-an-intake-roller.md), on the robot.
+
 When a game piece jams against a spinning roller, the roller slows and the motor draws more current. **Stator current** is the current through the motor's windings, and it rises with the load. YAMS reads it with [`SmartMotorController.getStatorCurrent()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#electrical), so you can turn "current has been high for a moment" into a `Trigger`.
 
 This is a fallback for when there is no room or time for a real sensor. A beam break is more reliable, so ask for one if you can.
@@ -35,6 +37,8 @@ Choose a threshold between the two, well clear of both: if it runs at 10 A empty
 ### Add the detection
 
 Add a `Debouncer` and a method to the intake class. The `Debouncer` only reports `true` once the current has stayed over the threshold for 0.1 seconds. So the short spike when the motor starts does not count as a game piece. These lines are a fragment: they go in the `IntakeSubsystem` (or `IntakeMechanism`) class, next to the `motor` field.
+
+Part of `IntakeSubsystem.java`:
 
 {% code title="IntakeSubsystem.java (fragment)" %}
 ```java
@@ -66,6 +70,8 @@ Run the intake until it has a game piece, then stop.
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `IntakeSubsystem.java`:
+
 {% code title="IntakeSubsystem.java (fragment)" %}
 ```java
 /** Run the intake until a game piece is detected. */
@@ -79,6 +85,8 @@ To use it as a `Trigger` elsewhere (for example to rumble the controller), wrap 
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `IntakeMechanism.java`:
+
 {% code title="IntakeMechanism.java (fragment)" %}
 ```java
 /** Run the intake until a game piece is detected. */

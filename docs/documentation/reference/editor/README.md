@@ -28,7 +28,7 @@ A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-refe
 
 New to YAMS? Read [How YAMS drives a motor](../../tutorials/how-yams-drives-a-motor.md) first. It explains the three layers (motor controller, mechanism, subsystem), the words rotor, mechanism and measurement, open and closed loop, and the units your gains are in.
 
-## Where to go next
+## Find the right page
 
 | You want to                                             | Read                                                                                                                            |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -62,7 +62,7 @@ A mechanism config such as [`ArmConfig`](https://yams.yassrobotics.com/api-refer
 
 ## Simulation without a mechanism
 
-A mechanism class simulates its motor for you. A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) used on its own needs [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) and [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) called every loop: see [Running the simulation](config/simulation.md#running-the-simulation).
+A mechanism class simulates its motor for you. A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) used on its own needs [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) and [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) called every loop: see [Run the simulation](config/simulation.md#run-the-simulation).
 
 ## Learn more about motors
 

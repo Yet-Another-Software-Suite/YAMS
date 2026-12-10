@@ -14,6 +14,8 @@ The reduction between the rotor and the mechanism.
 
 <figure><img src="../../../.gitbook/assets/smc-gearing.png" alt="A motor rotor drives a gearbox with 3 to 1 and 4 to 1 stages, 12 to 1 in total, which drives the mechanism&#x27;s output shaft. Twelve rotor rotations are one mechanism rotation. GearBox.fromReductionStages(3, 4) and withGearing(12) mean the same."><figcaption><p>A 12:1 reduction in two stages.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withGearing(new MechanismGearing(GearBox.fromReductionStages(3, 4))) // 3:1 then 4:1
 .withGearing(12)                                                       // the same, as one number
@@ -30,6 +32,8 @@ On an A301 the rotor is inside the A301. So the gearing includes the gearbox on 
 How far the mechanism travels in one rotation of its output. Setting it lets you use distances (`Meters`, `Inches`) anywhere YAMS takes an angle.
 
 <figure><img src="../../../.gitbook/assets/smc-circumference.png" alt="A drum with its radius marked. One mechanism rotation is one circumference of travel, two times pi times the radius. The same value can be given with withMechanismCircumference, withWheelRadius or withWheelDiameter, withDrumRadius, or withDrumRadius with a chain pitch and tooth count."><figcaption><p>One rotation of the drum is one circumference of travel.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withMechanismCircumference(Meters.of(0.25))
@@ -49,6 +53,8 @@ Several options need it first and throw a `SmartMotorControllerConfigurationExce
 Divides the gearing by the number of cascading stages, because each stage adds the same travel again.
 
 <figure><img src="../../../.gitbook/assets/smc-cascading-stages.png" alt="Three elevators with one, two and three cascading stages. For the same motor movement the carriage travels one, two and three times as far, so the gearing is divided by the number of stages."><figcaption><p>The carriage of a cascading elevator moves further than the first stage.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withGearing(new MechanismGearing(GearBox.fromReductionStages(5, 4)))

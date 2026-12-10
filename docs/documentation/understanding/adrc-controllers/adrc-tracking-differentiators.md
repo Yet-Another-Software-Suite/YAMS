@@ -17,6 +17,8 @@ It also works out `ydd`, the second derivative, which the ADRC does not use. It 
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `ADRCArmSubsystem.java`:
+
 {% code title="ADRCArmSubsystem.java (fragment)" %}
 ```java
 new ADRCConfig()
@@ -29,6 +31,8 @@ new ADRCConfig()
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `ADRCArmSubsystem.cpp`:
+
 {% code title="ADRCArmSubsystem.cpp (fragment)" %}
 ```cpp
 adrc.WithSystemOrder(yams::math::ADRCConfig::SystemOrder::ARM)
@@ -86,7 +90,7 @@ Measured on the TD alone at the 20 ms default period, stepping an arm 90° (a qu
 | `TOD` 4                       | Never holds 2%, 8% | 1.4 s, 8%   | 6.2 s, 1%       | `yd` chatters at rest                                     |
 | `RED` 3, 4                    | 0.40 s, 13%        | 0.76 s, 10% | 5.3 s, 8%       | Overshoots, and `yd` chatters at rest                     |
 
-## Choosing and tuning one
+## Choose and tune one
 
 * **Start with `LD`.** It has one parameter, in seconds, that means the same thing on every mechanism, and it never overshoots.
   * Pick `lambda` so 5.8 × `lambda` is about how long a move should take.
@@ -100,9 +104,11 @@ Measured on the TD alone at the 20 ms default period, stepping an arm 90° (a qu
 * **Avoid `EULER` on a position loop.** It smooths `y`, but its `yd` still jumps on every step, which is what a TD is meant to prevent.
 * **Avoid `TOD` and `RED` at the default period.** They switch direction every loop near the setpoint. So their `yd` chatters at rest, and the ADRC passes the chatter to the motor. A large `TOD` `r` never settles.
 
-## Using one on its own
+## Use one on its own
 
 `TrackingDifferentiator` also works without an ADRC, to smooth any setpoint. Give it the method, the sample time in seconds and the parameters, then update it each loop. [ADRCConfig](../../reference/editor/adrc-config.md#trackingdifferentiator-on-its-own) lists its methods.
+
+For example:
 
 ```java
 TrackingDifferentiator td =

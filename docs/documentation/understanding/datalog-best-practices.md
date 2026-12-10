@@ -4,13 +4,13 @@ icon: database
 
 # DataLog best practices
 
-{% hint style="info" %}
-Using DataLog will increase your storage usage on the SystemCore and could have negative consequences if left unmanaged. Review [WPILib's DataLog documentation](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html#custom-data-logging-using-datalog) for more information.
-{% endhint %}
-
 Every YAMS telemetry field is published to NetworkTables by default. You can also add any field to a WPILib `DataLog`: the file AdvantageScope reads offline, which WPILib's `DataLogManager` saves to a USB drive or the SystemCore's storage during a match.
 
 This page covers how to control both separately. It also covers the one place where the rules are different: [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive).
+
+{% hint style="info" %}
+A DataLog uses the SystemCore's storage, so log only the fields you need. See [WPILib's DataLog documentation](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html#custom-data-logging-using-datalog) for how to manage the files.
+{% endhint %}
 
 ## The two knobs: NetworkTables and DataLog
 
@@ -38,7 +38,7 @@ SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
 Set a DataLogName for competition matches. It costs almost nothing to add and gives you a full record to review between matches, often the difference between guessing why a mechanism stalled and knowing exactly why.
 {% endhint %}
 
-## Choosing what to log
+## Choose what to log
 
 Every field is off by default. [`withTelemetryVerbosity()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config#builder-methods-output-channels) gives you a preset (`LOW` → `MID` → `HIGH`, each including everything below it), so you don't have to turn on dozens of fields by hand. Then add or remove single fields as needed.
 
@@ -59,7 +59,7 @@ SmartMotorControllerTelemetryConfig telemetryConfig = new SmartMotorControllerTe
     }, true);
 ```
 
-## Enabling/disabling NetworkTables conditionally
+## Turn NetworkTables on or off in code
 
 [`withNetworkTables(boolean)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config#builder-methods-output-channels) takes a plain boolean, read once when the config is built, so drive it from a constant you set before you deploy:
 
@@ -113,7 +113,7 @@ SwerveModuleConfig frontLeftConfig = new SwerveModuleConfig(driveMotorFL, azimut
 Neither the drive's nor a module's DataLog name cascades to the drive/azimuth motors that make up that module. Setting one does not log the other, and neither logs the motors.
 {% endhint %}
 
-### Getting granular fields out of a swerve module's motors
+### Get single fields from a swerve module's motors
 
 The drive and azimuth motors of a [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) are still ordinary [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s inside. For field-level control or a DataLog name on just the drive or azimuth motor, set it on that motor's own [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). Do it before you build the `SwerveModule`, just like a standalone motor:
 

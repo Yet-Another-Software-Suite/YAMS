@@ -6,13 +6,17 @@ icon: arrows-down-to-line
 
 **Goal:** make your arm or elevator's encoder read the right position, when there is no limit switch and no absolute encoder.
 
-A motor's built-in encoder is **relative**: it only knows how far the mechanism has moved since it was last set. YAMS sets it once, when the robot code starts, to the starting position in your config. Everything after that is counted from there. If the mechanism was somewhere else at power on, or a belt skipped, every position is off by the same amount.
+**Before you begin:** you need an arm or elevator subsystem, such as the one from the [Arm tutorial](../tutorials/arm/README.md).
+
+A motor's built-in encoder is **relative**: it only measures how far the mechanism has moved since it was last set. YAMS sets it once, when the robot code starts, to the starting position in your config. Everything after that is counted from there. If the mechanism was somewhere else at power on, or a belt skipped, every position is off by the same amount.
 
 There are three ways to set it without a switch, from simplest to most automatic. They are alternatives: pick one. If you can add a sensor, an [absolute encoder](how-do-i-use-absolute-encoders-on-my-arm.md) or a [limit switch](how-do-i-home-a-mechanism-with-limit-switches.md) is more reliable than any of them.
 
 ## Always start in the same place
 
 Pick a position the mechanism can always rest in when the robot is turned on, usually against its lower hard stop. Tell YAMS that position with [`withStartingPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) on the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). A `Distance` starting position needs the drum size first, so it goes after [`withMechanismCircumference`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) (or [`withDrumRadius`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement)): without it, YAMS cannot turn meters into rotations and throws.
+
+Part of `ElevatorSubsystem.java`:
 
 {% code title="ElevatorSubsystem.java (fragment)" %}
 ```java
@@ -36,6 +40,8 @@ When the encoder is wrong, a person can push the mechanism to its hard stop and 
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `ElevatorSubsystem.java`:
+
 {% code title="ElevatorSubsystem.java (fragment)" %}
 ```java
 /** Tell the encoder the carriage is on its lower hard stop. Works while disabled. */
@@ -47,10 +53,12 @@ public Command zeroHere() {
 ```
 {% endcode %}
 
-Bind it to a button the drive team will not press by accident, for example `m_operatorController.back().onTrue(elevator.zeroHere());`.
+Bind it to a button the drive team won't press by accident, for example `m_operatorController.back().onTrue(elevator.zeroHere());`.
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ElevatorMechanism.java`:
+
 {% code title="ElevatorMechanism.java (fragment)" %}
 ```java
 /** Tell the encoder the carriage is on its lower hard stop. */
@@ -71,9 +79,9 @@ Disable the robot, push the carriage down onto the stop by hand, and press the b
 
 The robot can find the hard stop itself: drive the mechanism slowly toward it, and when it stops moving and the current rises, it has arrived. This is current, or stall, homing.
 
-Use the `home()` command from [Home on demand: drive onto the switch](how-do-i-home-a-mechanism-with-limit-switches.md#home-on-demand-drive-onto-the-switch), with two changes:
+Use the `home()` command from [Home on demand: drive onto the switch](how-do-i-home-a-mechanism-with-limit-switches.md#optional-home-on-demand-by-driving-onto-the-switch), with two changes:
 
-* it stops on `isStalled()` below, instead of `isLowerSwitchPressed()`
+* it stops on `isStalled()`, in the following code, instead of `isLowerSwitchPressed()`
 * it sets the encoder to your hard stop, `Meters.of(0)` here, with `elevator.setMeasurementPositionSetpoint(Meters.of(0))` to hold it
 
 The stall check is the only new part, and it's the same for Commands v2 and v3:

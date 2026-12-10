@@ -7,7 +7,7 @@ icon: play
 
 # When mechanism commands end
 
-Every YAMS mechanism gives you three kinds of command: [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) (also called [`setAngle`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) or [`setHeight`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), and [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) with [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control). They differ in one way that matters a lot: when they end. This page explains that, and what happens to the motor and to your default command afterwards. The full list of commands for each mechanism is in [Controlling a mechanism](../reference/controlling-a-mechanism.md).
+Every YAMS mechanism gives you three kinds of command: [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) (also called [`setAngle`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) or [`setHeight`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), and [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) with [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control). They differ in one way that matters a lot: when they end. This page explains that, and what happens to the motor and to your default command afterwards. The full list of commands for each mechanism is in [Mechanism commands and setpoints](../reference/controlling-a-mechanism.md).
 
 You need to know what a command and a default command are. [WPILib's command-based docs](https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html) cover both.
 
@@ -83,6 +83,8 @@ You press A. The elevator rises to 1 meter, [`runTo`](https://yams.yassrobotics.
 
 If the elevator should stay at the target until another button moves it, use the command that never ends. The default command only comes back once nothing else is running.
 
+For example:
+
 ```java
 controller.a().onTrue(elevator.hold(Meters.of(1.0)));
 ```
@@ -90,6 +92,8 @@ controller.a().onTrue(elevator.hold(Meters.of(1.0)));
 ### Solution 2: no default command
 
 If the elevator should hold wherever it was last sent, do not give it a default command. When [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) ends nothing else runs, and the motor keeps holding the last target.
+
+For example:
 
 ```java
 // No setDefaultCommand for the elevator
@@ -100,6 +104,8 @@ controller.b().onTrue(elevator.moveTo(Meters.of(1.0)));
 ### Solution 3: only while the button is held
 
 If the elevator should go home whenever the driver lets go, hold the target while the button is held. The default command takes over on release.
+
+For example:
 
 ```java
 elevator.setDefaultCommand(elevator.hold(Meters.of(0)));
@@ -112,6 +118,8 @@ controller.a().whileTrue(elevator.hold(Meters.of(1.0)));
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 // In RobotContainer. elevator, arm and intake are subsystems with the command factories
 // elevator.moveTo(Distance), arm.moveTo(Angle) and intake.eject(), as on their pages.
@@ -130,6 +138,8 @@ A sequence requires every subsystem in it until the whole sequence ends, so no d
 {% endtab %}
 
 {% tab title="Commands v3" %}
+For example:
+
 ```java
 // In Robot. elevator, arm and intake are mechanisms with the command factories
 // elevator.moveTo(Distance), arm.moveTo(Angle) and intake.eject(), as on their pages.
@@ -149,11 +159,11 @@ public Command scoreHigh()
 {% endtab %}
 {% endtabs %}
 
-## Stopping the motor
+## Stop the motor
 
 To let the motor go, run [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories). It stops the closed loop and outputs zero.
 
-* It never ends by itself. So it makes a good default command for a mechanism that should rest, such as a flywheel that should coast, or [an arm with a brake](arms/brakes.md).
+* It never ends by itself. So it makes a good default command for a mechanism that should rest, such as a flywheel that should coast, or [an arm with a brake](../how-to-mechanisms/how-do-i-use-an-arm-with-a-brake.md).
 * When another command takes over, `set(0)` ends and starts the closed loop again, and the new command sets its own target.
 
 You can also call `setDutyCycleSetpoint(0)` at the end of your own command. The motor rests until the next closed loop command, which starts the closed loop when it begins.
@@ -162,7 +172,9 @@ You can also call `setDutyCycleSetpoint(0)` at the end of your own command. The 
 When [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) or [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control) ends, the closed loop starts again and drives toward the last closed loop target, if there was one. So [`set(0).withTimeout(1)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) on a flywheel that was at 4000 RPM spins it back up after a second, unless another command takes over. Use [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) as a default command, or follow it with the command you want next.
 {% endhint %}
 
-## Which one do I use?
+## Choose a command
+
+For example:
 
 ```
 Should the motor be off, or only get a voltage?
@@ -179,14 +191,24 @@ Should the command end by itself?
 
 ## Common pitfalls
 
-| Pitfall                                          | What you see                                        | Fix                                                                 |
-| ------------------------------------------------ | --------------------------------------------------- | ------------------------------------------------------------------- |
-| [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) with a default command                   | The mechanism reaches the goal, then goes back      | Solution 1, 2 or 3                                                  |
-| [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) as a step in a sequence                    | The sequence never gets past that step              | Use [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) for steps that must end                                 |
-| Expecting the motor to stop when a command ends  | The mechanism keeps holding, or keeps spinning      | Run [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) when you want it off                                   |
-| Tolerance smaller than the error that remains    | [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) never ends                                  | Widen the tolerance, or tune the mechanism so it settles closer     |
-| Tolerance too tight for a mechanism that wobbles | [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) never ends, or takes a long time            | Widen it: the 0.1 s only counts while the mechanism stays inside it |
-| `Command.noRequirements` sequence in Commands v3 | Each mechanism's default command runs between steps | Use `Command.requiring(...)` for the mechanisms the sequence moves  |
+* **[`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) with a default command**
+  * What you see: The mechanism reaches the goal, then goes back
+  * Fix: Solution 1, 2 or 3
+* **[`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) as a step in a sequence**
+  * What you see: The sequence never gets past that step
+  * Fix: Use [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) for steps that must end
+* **Expecting the motor to stop when a command ends**
+  * What you see: The mechanism keeps holding, or keeps spinning
+  * Fix: Run [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) when you want it off
+* **Tolerance smaller than the error that remains**
+  * What you see: [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) never ends
+  * Fix: Widen the tolerance, or tune the mechanism so it settles closer
+* **Tolerance too tight for a mechanism that wobbles**
+  * What you see: [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) never ends, or takes a long time
+  * Fix: Widen it: the 0.1 s only counts while the mechanism stays inside it
+* **`Command.noRequirements` sequence in Commands v3**
+  * What you see: Each mechanism's default command runs between steps
+  * Fix: Use `Command.requiring(...)` for the mechanisms the sequence moves
 
 ## Best practices
 
@@ -196,6 +218,6 @@ Should the command end by itself?
 4. For each [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), decide what should run after it, and check the default command does that.
 5. Test what happens when a command ends, not only while it runs.
 
-## Next
+## Read more
 
 To write a command that the built-in ones do not cover, see [How do I write my own mechanism command?](../how-to-mechanisms/how-do-i-write-my-own-mechanism-command.md)

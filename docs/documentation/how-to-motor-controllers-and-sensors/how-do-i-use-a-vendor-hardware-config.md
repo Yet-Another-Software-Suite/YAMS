@@ -6,9 +6,11 @@ icon: file-import
 
 **Goal:** use a motor controller option that YAMS does not have a method for, such as beep settings, peak voltages or status frame rates.
 
+**Before you begin:** you need a `SmartMotorControllerConfig` for your motor, such as the one from Step 1 of the [Arm tutorial](../tutorials/arm/README.md).
+
 YAMS configures your motor controller from your [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). For anything else, build the vendor's own config object and pass it to [`SmartMotorControllerConfig.withVendorConfig(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry). YAMS starts from it and applies its own settings on top, so anything you set in [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) wins, and everything else in the vendor object is kept.
 
-Each example below is a fragment for your subsystem's fields or constructor.
+Each example on this page is a fragment for your subsystem's fields or constructor.
 
 ## CTRE TalonFX
 
@@ -123,6 +125,8 @@ Motor controllers keep their settings in flash, across power cycles and code dep
 * A SPARK resets its parameters first (`ResetMode.kResetSafeParameters`).
 * A Nova is sent a factory reset first.
 * [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) ignores the option.
+
+For example:
 
 ```java
 // Keep what is already saved on the controller, and only change what this config sets.

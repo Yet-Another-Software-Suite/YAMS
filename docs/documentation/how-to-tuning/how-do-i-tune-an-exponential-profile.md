@@ -2,9 +2,11 @@
 icon: sliders
 ---
 
-# Tune an exponential profile
+# How do I tune an exponential profile?
 
-How to tune an [exponential profile](./) on a real mechanism: set its limits, give it a feedforward and starting values, then refine the profile live and tune the PID. Work through the steps in order, since each depends on the one before. [How do I use exponential profiles?](../../how-to-motor-controllers-and-sensors/how-do-i-use-exponential-profiles.md) is the short version.
+How to tune an [exponential profile](../understanding/exponential-profiles/README.md) on a real mechanism: set its limits, give it a feedforward and starting values, then refine the profile live and tune the PID. Work through the steps in order, since each depends on the one before. [How do I use exponential profiles?](../how-to-motor-controllers-and-sensors/how-do-i-use-exponential-profiles.md) is the short version.
+
+**Before you begin:** you need a mechanism with an exponential profile, as in [How do I use exponential profiles?](../how-to-motor-controllers-and-sensors/how-do-i-use-exponential-profiles.md).
 
 ## Set up the profile
 
@@ -32,6 +34,8 @@ The profile only plans the move. It does not drive the motor: the voltage that f
 * **kG** for gravity, on arms and elevators. The profile does not know about gravity.
 * **kV and kA** for the speed and acceleration the profile asks for.
 
+For example:
+
 ```java
 // For an arm
 .withFeedforward(new ArmFeedforward(
@@ -51,7 +55,7 @@ The profile only plans the move. It does not drive the motor: the voltage that f
 ```
 
 {% hint style="info" %}
-**The profile's kV and kA are not the feedforward's kV and kA.** The profile's pair only shape the plan. The feedforward's pair turn that plan into voltage. CTRE's Motion Magic Expo example sets both, the gain slot's `kV` and `kA` and the profile's `MotionMagicExpo_kV` and `MotionMagicExpo_kA`, and YAMS keeps them separate in the same way. [Feedforward](../../reference/editor/config/feedforward.md) covers finding the feedforward's values.
+**The profile's kV and kA are not the feedforward's kV and kA.** The profile's pair only shape the plan. The feedforward's pair turn that plan into voltage. CTRE's Motion Magic Expo example sets both, the gain slot's `kV` and `kA` and the profile's `MotionMagicExpo_kV` and `MotionMagicExpo_kA`, and YAMS keeps them separate in the same way. [Feedforward](../reference/editor/config/feedforward.md) covers finding the feedforward's values.
 {% endhint %}
 
 **Check it:** with the profile's gains at their starting values and `kP` at 0, the mechanism moves toward the target and, on an arm or elevator, holds itself up.
@@ -88,13 +92,13 @@ A description from the motor and the mass is theoretical. Real mechanisms have f
 
 This is another way to get starting values, from the real mechanism instead of from a calculation. It needs only a button binding and a graph, and it gives you both from one run.
 
-<figure><img src="../../.gitbook/assets/exponential-profile-step-test.png" alt="A graph of velocity after a constant 6 volts is applied. It levels off at 2.9 rotations per second, so kV is 6.0 minus kS, divided by 2.9, which is 2.0. It reaches 63 percent of that speed after 0.15 seconds, so kA is kV times 0.15, which is 0.30"><figcaption><p>One voltage step gives both constants. Example values.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/exponential-profile-step-test.png" alt="A graph of velocity after a constant 6 volts is applied. It levels off at 2.9 rotations per second, so kV is 6.0 minus kS, divided by 2.9, which is 2.0. It reaches 63 percent of that speed after 0.15 seconds, so kA is kV times 0.15, which is 0.30"><figcaption><p>One voltage step gives both constants. Example values.</p></figcaption></figure>
 
 {% stepper %}
 {% step %}
 ### Find kS
 
-Raise the voltage from zero in steps of about 0.05 V until the mechanism just starts to move. That voltage is kS. [Drive a motor at a voltage](../../how-to-tuning/live-tuning/#drive-a-motor-at-a-voltage) shows how to do it without writing code.
+Raise the voltage from zero in steps of about 0.05 V until the mechanism just starts to move. That voltage is kS. [Drive a motor at a voltage](live-tuning/README.md#drive-a-motor-at-a-voltage) shows how to do it without writing code.
 
 **Check it:** at kS the mechanism just creeps, and 0.05 V less does not move it.
 {% endstep %}
@@ -136,6 +140,8 @@ Find the moment the velocity reached 63% of the steady speed, and how long after
 {% step %}
 ### Put them in the config
 
+For example:
+
 ```java
 .withExponentialProfile(ExponentialProfile.Constraints.fromCharacteristics(
     10.0, // maximum voltage the profile may ask for
@@ -160,7 +166,7 @@ This is where the profile is actually tuned, by changing kV and kA directly. How
 {% step %}
 ### Turn on live tuning
 
-Give the motor `TelemetryVerbosity.HIGH` and start the `Live Tuning` command. [Live tuning](../../how-to-tuning/live-tuning/) covers both.
+Give the motor `TelemetryVerbosity.HIGH` and start the `Live Tuning` command. [Live tuning](live-tuning/README.md) covers both.
 
 **Check it:** `closedloop/motionprofile/kV`, `kA` and `maxInput` appear under `NT:/Tuning/<Mechanism>/<Motor>/`.
 {% endstep %}
@@ -229,7 +235,7 @@ Live values are lost when the robot code restarts, so copy them into the config:
 
 With a good feedforward and a profile the mechanism can follow, the PID only fixes what is left over.
 
-* **kP:** corrects position error. Start from the [starting values](../../reference/editor/config/closed-loop-control.md#withclosedloopcontroller), such as 10 V per meter on an elevator, and double it until the mechanism settles quickly on the setpoint without ringing.
+* **kP:** corrects position error. Start from the [starting values](../reference/editor/config/closed-loop-control.md#withclosedloopcontroller), such as 10 V per meter on an elevator, and double it until the mechanism settles quickly on the setpoint without ringing.
 * **kD:** damps oscillation. Add a little if the mechanism rings around the target.
 * **kI:** usually not needed with a good feedforward. Check `kG` and `kS` first if it stops short.
 

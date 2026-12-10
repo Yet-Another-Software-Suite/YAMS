@@ -4,15 +4,15 @@ icon: chart-line
 
 # Exponential profiles
 
-This page explains what an exponential profile is, when to use one, and how YAMS sets one up. [Tune an exponential profile](tune.md) tunes one on a real mechanism, and [How do I use exponential profiles?](../../how-to-motor-controllers-and-sensors/how-do-i-use-exponential-profiles.md) is the short version.
+This page explains what an exponential profile is, when to use one, and how YAMS sets one up. [How do I tune an exponential profile?](../../how-to-tuning/how-do-i-tune-an-exponential-profile.md) tunes one on a real mechanism, and [How do I use exponential profiles?](../../how-to-motor-controllers-and-sensors/how-do-i-use-exponential-profiles.md) is the short version.
 
-## What is a motion profile?
+## What a motion profile does
 
 A motion profile is a trajectory that defines how a mechanism should move from one position to another over time. Jumping to a target position instantly would take infinite acceleration. Instead, a motion profile makes a smooth path that respects your system's physical limits.
 
 Motion profiles output a series of intermediate setpoints (position and velocity) that your closed-loop controller tracks. This results in:
 
-* **Predictable motion:** you know how long a move will take.
+* **Predictable motion:** you know how long a move takes.
 * **Smooth transitions:** no jerky moves that stress the mechanism.
 * **Controlled acceleration:** no excessive current draw or brownouts.
 
@@ -115,7 +115,7 @@ The second row is the same relationship [CTRE's Motion Magic Expo documentation]
 
 CTRE's page is the best description of exponential profiles there is, and this page is meant to agree with it. If the two ever differ, CTRE's is right.
 
-From there you adjust kV and kA directly, either [live](tune.md#refine-the-profile-live) or by passing your own with `ExponentialProfile.Constraints.fromCharacteristics(maxVoltage, kV, kA)`.
+From there you adjust kV and kA directly, either [live](../../how-to-tuning/how-do-i-tune-an-exponential-profile.md#refine-the-profile-live) or by passing your own with `ExponentialProfile.Constraints.fromCharacteristics(maxVoltage, kV, kA)`.
 
 [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) takes all of these directly:
 
@@ -125,12 +125,14 @@ From there you adjust kV and kA directly, either [live](tune.md#refine-the-profi
 .withExponentialProfile(Volts.of(10), RotationsPerSecond.of(2), RotationsPerSecondPerSecond.of(8))
 ```
 
-### Creating constraints
+### Create the constraints
 
 YAMS provides factory methods to create exponential profile constraints for common mechanism types. These are fragments: `gearing` is your [`MechanismGearing`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/mechanism-gearing), the same one you give [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).
 
 {% tabs %}
 {% tab title="Elevator" %}
+For example:
+
 ```java
 ExponentialProfile.Constraints constraints = ExponentialProfilePIDController.createElevatorConstraints(
     Volts.of(12),        // Maximum voltage during profile
@@ -180,7 +182,9 @@ ExponentialProfile.Constraints constraints = ExponentialProfilePIDController.cre
 
 {% endtabs %}
 
-### Using with SmartMotorControllerConfig
+### Use it with SmartMotorControllerConfig
+
+For example:
 
 ```java
 SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
@@ -214,7 +218,7 @@ When exponential profiles run on the SystemCore, there's slightly more latency c
 
 ## More on exponential profiles
 
-* **[Tune an exponential profile](tune.md)**: Setting the maximum voltage, the feedforward and starting values. Then measuring kV and kA, refining the profile live, and tuning the PID, with what to try if it does not work.
+* **[How do I tune an exponential profile?](../../how-to-tuning/how-do-i-tune-an-exponential-profile.md)**: Setting the maximum voltage, the feedforward and starting values. Then measuring kV and kA, refining the profile live, and tuning the PID, with what to try if it does not work.
 * **[Example: an elevator](example.md)**: A complete Commands v2 elevator subsystem with an exponential profile.
 
 ## Further reading

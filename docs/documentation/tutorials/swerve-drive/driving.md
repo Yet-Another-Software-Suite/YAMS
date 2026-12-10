@@ -30,6 +30,8 @@ The command is called `driveFieldRelative`, not [`drive`](https://yams.yassrobot
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/SwerveSubsystem.java`:
+
 {% code title="subsystems/SwerveSubsystem.java" %}
 ```java
 /** Drive with field relative chassis speeds. */
@@ -59,6 +61,8 @@ public SwerveInputStream getChassisSpeedsSupplier(DoubleSupplier translationX, D
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/SwerveMechanism.java`:
+
 {% code title="mechanisms/SwerveMechanism.java" %}
 ```java
 /** Drive with field relative chassis speeds. */
@@ -92,6 +96,8 @@ public SwerveInputStream getChassisSpeedsSupplier(DoubleSupplier translationX, D
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/SwerveSubsystem.hpp`:
+
 {% code title="include/subsystems/SwerveSubsystem.hpp" %}
 ```cpp
 /** Drive field relative from three controller axes. */
@@ -103,6 +109,8 @@ wpi::cmd::CommandPtr DriveWithSticks(std::function<double()> translationX,
 std::optional<yams::mechanisms::swerve::utility::SwerveInputStream<4>> m_inputStream;
 ```
 {% endcode %}
+
+In `cpp/subsystems/SwerveSubsystem.cpp`:
 
 {% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
 ```cpp
@@ -158,6 +166,8 @@ This tutorial leaves out [`withAllianceRelativeControl()`](https://yams.yassrobo
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/SwerveSubsystem.java`:
+
 {% code title="subsystems/SwerveSubsystem.java" %}
 ```java
 /** Drive to a pose on the field. */
@@ -179,6 +189,8 @@ public Command zeroOdometryHeading() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/SwerveMechanism.java`:
+
 {% code title="mechanisms/SwerveMechanism.java" %}
 ```java
 /** Drive to a pose on the field. */
@@ -207,6 +219,8 @@ public Command zeroOdometryHeading() {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/SwerveSubsystem.hpp`:
+
 {% code title="include/subsystems/SwerveSubsystem.hpp" %}
 ```cpp
 /** Drive to a pose on the field. */
@@ -219,6 +233,8 @@ wpi::cmd::CommandPtr Lock();
 wpi::cmd::CommandPtr ZeroOdometryHeading();
 ```
 {% endcode %}
+
+In `cpp/subsystems/SwerveSubsystem.cpp`:
 
 {% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
 ```cpp
@@ -250,11 +266,15 @@ Pushing a stick forward or to the left reads **negative** on a controller, so ea
 {% tab title="Java, Commands v2" %}
 These are three fragments of `RobotContainer.java`. [The complete file](driving.md#the-complete-file) shows where each goes, with its imports.
 
+In `RobotContainer.java`, a field, next to the other subsystems:
+
 {% code title="RobotContainer.java: a field, next to the other subsystems" %}
 ```java
 private final SwerveSubsystem drive = new SwerveSubsystem();
 ```
 {% endcode %}
+
+In `RobotContainer.java`, in the constructor `RobotContainer()`:
 
 {% code title="RobotContainer.java: in the constructor, RobotContainer()" %}
 ```java
@@ -269,6 +289,8 @@ drive.setDefaultCommand(drive.driveFieldRelative(
 ```
 {% endcode %}
 
+In `RobotContainer.java`, in `configureBindings()`:
+
 {% code title="RobotContainer.java: in configureBindings()" %}
 ```java
 // Drive to a pose on the field while the left bumper is held.
@@ -282,6 +304,8 @@ driverController.faceUp().onTrue(drive.zeroOdometryHeading());
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `ExampleTeleop.java`, in the constructor `ExampleTeleop(Robot robot)`:
+
 {% code title="ExampleTeleop.java: in the constructor, ExampleTeleop(Robot robot)" %}
 ```java
 // The left stick translates and the right stick's X axis rotates.
@@ -304,11 +328,15 @@ robot.exampleController.faceUp().onTrue(robot.drive.zeroOdometryHeading());
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/RobotContainer.hpp`, a member, next to the other subsystems:
+
 {% code title="include/RobotContainer.hpp: a member, next to the other subsystems" %}
 ```cpp
 SwerveSubsystem drive;
 ```
 {% endcode %}
+
+In `cpp/RobotContainer.cpp`, in the constructor `RobotContainer::RobotContainer()`:
 
 {% code title="cpp/RobotContainer.cpp: in the constructor, RobotContainer::RobotContainer()" %}
 ```cpp
@@ -321,6 +349,8 @@ drive.SetDefaultCommand(drive.DriveWithSticks(
     [this] { return -driverController.GetRightX(); }));
 ```
 {% endcode %}
+
+In `cpp/RobotContainer.cpp`, in `ConfigureBindings()`:
 
 {% code title="cpp/RobotContainer.cpp: in ConfigureBindings()" %}
 ```cpp
@@ -346,6 +376,8 @@ driverController.FaceUp().OnTrue(drive.ZeroOdometryHeading());
 The highlighted lines are new in this step.
 
 Add the commands and the input stream to `SwerveSubsystem.java`, then create the subsystem, set its default command and bind the left bumper and the zero heading button in `RobotContainer.java`. The default command goes in the constructor, and the two buttons go in `configureBindings()`.
+
+The complete `subsystems/SwerveSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/SwerveSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
@@ -535,6 +567,8 @@ public class SwerveSubsystem extends SubsystemBase {
 }
 </code></pre>
 
+The complete `RobotContainer.java`:
+
 <pre class="language-java" data-title="RobotContainer.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import static org.wpilib.units.Units.Meters;
@@ -621,6 +655,8 @@ The highlighted lines are new in this step.
 Add the commands and the input stream to `SwerveMechanism.java`, then set the default command and bind the left bumper and the zero heading button in `ExampleTeleop.java`. Setting the drive's default command in the teleop op mode means an autonomous op mode never reads the sticks.
 
 [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) comes from `yams.commands3.swerve`.
+
+The complete `mechanisms/SwerveMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/SwerveMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
@@ -821,6 +857,8 @@ public class SwerveMechanism implements Mechanism {
 }
 </code></pre>
 
+The complete `ExampleTeleop.java`:
+
 <pre class="language-java" data-title="ExampleTeleop.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import static org.wpilib.units.Units.Meters;
@@ -859,6 +897,8 @@ public class ExampleTeleop implements OpMode {
 The highlighted lines are new in this step.
 
 In C++ the subsystem owns the [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream), because the drive command reads it every loop. `DriveWithSticks` builds the stream from three functions that read the controller and returns the command that drives with it.
+
+The complete `include/subsystems/SwerveSubsystem.hpp`:
 
 <pre class="language-cpp" data-title="include/subsystems/SwerveSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
@@ -951,6 +991,8 @@ class SwerveSubsystem : public wpi::cmd::SubsystemBase {
 </strong><strong>  std::optional&#x3C;yams::mechanisms::swerve::utility::SwerveInputStream&#x3C;4>> m_inputStream;
 </strong>};
 </code></pre>
+
+The complete `cpp/subsystems/SwerveSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/SwerveSubsystem.cpp" data-line-numbers><code class="lang-cpp">#include "subsystems/SwerveSubsystem.hpp"
 
@@ -1102,6 +1144,8 @@ void SwerveSubsystem::SimulationPeriodic() {
 }
 </code></pre>
 
+The complete `include/RobotContainer.hpp`:
+
 <pre class="language-cpp" data-title="include/RobotContainer.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
 #include "Constants.hpp"
@@ -1135,6 +1179,8 @@ class RobotContainer {
   void ConfigureBindings();
 };
 </code></pre>
+
+The complete `cpp/RobotContainer.cpp`:
 
 <pre class="language-cpp" data-title="cpp/RobotContainer.cpp" data-line-numbers><code class="lang-cpp">#include "RobotContainer.hpp"
 

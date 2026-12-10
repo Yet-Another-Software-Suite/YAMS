@@ -16,6 +16,8 @@ Two questions decide the config: how the motor moves the elevator, and how the s
 {% tab title="Drum" %}
 A rope, cable or strap winds onto a drum. Give the drum's radius, measured to the middle of the rope where it sits on the drum.
 
+For example:
+
 ```java
 .withGearing(new MechanismGearing(GearBox.fromReductionStages(5, 4)))
 .withDrumRadius(Inches.of(0.75))
@@ -27,6 +29,8 @@ If the rope winds over itself, the radius grows as the elevator rises and the he
 {% tab title="Chain driven" %}
 A sprocket drives a chain that carries the carriage. The chain moves one pitch for every tooth, so give the chain pitch and the sprocket's tooth count and YAMS works out the rest.
 
+For example:
+
 ```java
 .withGearing(new MechanismGearing(GearBox.fromReductionStages(5, 4)))
 .withDrumRadius(Inches.of(0.25), 22) // #25 chain is 0.25 in pitch, #35 is 0.375 in; 22 teeth
@@ -37,6 +41,8 @@ A timing belt on a pulley works the same way: give the belt pitch and the pulley
 
 {% tab title="Rack and pinion" %}
 A pinion gear on the motor runs along a toothed rack. One turn of the pinion moves the carriage the pinion's pitch circumference.
+
+For example:
 
 ```java
 .withGearing(new MechanismGearing(GearBox.fromReductionStages(5)))
@@ -67,6 +73,8 @@ The carriage rides directly on the fixed frame. There is nothing more to set.
 {% tab title="Cascading" %}
 Each stage lifts the next one, so the carriage moves further than the part the motor pulls: twice as far with two moving stages, three times with three. Tell YAMS how many, and it divides the gearing to match.
 
+For example:
+
 ```java
 .withGearing(new MechanismGearing(GearBox.fromReductionStages(5, 4)))
 .withDrumRadius(Inches.of(0.25), 22)
@@ -80,6 +88,8 @@ To show each stage on an AdvantageScope robot model, also give the [`ElevatorCon
 
 {% tab title="Continuous" %}
 One rope or belt runs through every stage. The stages may rise in any order, but the carriage always rises by the length of rope pulled. So a continuous elevator is configured like a single stage, with nothing extra to set.
+
+For example:
 
 ```java
 .withGearing(new MechanismGearing(GearBox.fromReductionStages(5, 4)))

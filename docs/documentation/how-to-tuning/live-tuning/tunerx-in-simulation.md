@@ -2,7 +2,7 @@
 icon: microchip
 ---
 
-# TunerX in simulation
+# How do I use Tuner X in simulation?
 
 Phoenix Tuner X can connect to your simulation, and show every simulated TalonFX and TalonFXS signal as it would on real hardware. That includes position, velocity, closed loop error, applied voltage and current draw. You can check gain behavior, confirm soft and hard limits trigger, and plot signals without a robot.
 
@@ -13,6 +13,8 @@ This works because YAMS feeds its physics simulation results back to the simulat
 {% hint style="warning" %}
 Changes you make in Tuner X are not YAMS [live tuning](./), and are not saved to your YAMS config. YAMS applies its config to the Talon each time the code starts, which replaces the settings YAMS manages. Use Tuner X to watch the signals, and change gains, profiles and limits with live tuning, then copy them into your code.
 {% endhint %}
+
+**Before you begin:** you need Phoenix Tuner X, and robot code with a TalonFX or TalonFXS running in simulation.
 
 {% stepper %}
 {% step %}

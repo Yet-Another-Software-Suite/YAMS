@@ -184,7 +184,7 @@ If the arm drifts, adjust `kG` a little: up if it sits low, down if it sits high
 
 1. Type `15` into `NT:/Tuning/Arm/ArmMotor/closedloop/setpoint/position`. The arm moves to 15 degrees.
 2. Type `-5`, then `15` again, and watch the position line each time.
-3. Compare the line with the picture below and change `NT:/Tuning/Arm/ArmMotor/closedloop/feedback/kP`:
+3. Compare the line with the following picture and change `NT:/Tuning/Arm/ArmMotor/closedloop/feedback/kP`:
    * It is slow, or stops short: double `kP`.
    * It overshoots and swings back and forth: lower `kP` by about a third.
 4. If it still overshoots a little at a `kP` that is quick enough, raise `closedloop/feedback/kD` a little at a time, starting at `1`.
@@ -207,7 +207,7 @@ The motion profile limits how fast the arm moves and speeds up: 90 degrees per s
 
 **Check it:** the measured velocity sits on top of the setpoint velocity, and the arm arrives without lagging behind.
 
-For more on each value, see [Tuning order](../../how-to-tuning/live-tuning/#tuning-order).
+For more on each value, see [Tune in this order](../../how-to-tuning/live-tuning/#tune-in-this-order).
 {% endstep %}
 {% endstepper %}
 {% endtab %}
@@ -219,6 +219,8 @@ Dashboard changes are lost when the code restarts. Write the numbers you ended u
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 // Before
@@ -235,6 +237,8 @@ Copy the motion profile limits into [`withTrapezoidalProfile`](https://yams.yass
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 // Before

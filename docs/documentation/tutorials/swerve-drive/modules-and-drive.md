@@ -17,13 +17,15 @@ Four [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference
 
 One helper builds a module from its two `SparkMax`, its `CANcoder`, a name and a location. It wraps each `SparkMax` in a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) using the configs from step 1, and describes the module with a [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config):
 
-* **[`withAbsoluteEncoder`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods)** gives the module the `CANcoder`'s angle, so that it knows which way it points as soon as the robot turns on.
+* **[`withAbsoluteEncoder`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods)** gives the module the `CANcoder`'s angle, so that it has the wheel's direction as soon as the robot turns on.
 * **[`withAbsoluteEncoderOffset`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods)** is the `CANcoder`'s reading when the wheel points straight forward with its bevel gear to the left. Every `CANcoder` is mounted at a different angle, so every module has its own offset. It is a parameter of the helper, and it is 0 until you measure it on the real robot in [Step 5](real-robot.md#set-the-absolute-encoder-offsets). Simulation does not need it.
 * **[`withLocation`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods)** says where the module is on the robot.
 * **[`withOptimization(true)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods)** lets the module reverse its wheel instead of turning more than 90 degrees.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/SwerveSubsystem.java`:
+
 {% code title="subsystems/SwerveSubsystem.java" %}
 ```java
 /** All four modules share their gearing and gains, so one method builds each of them. */
@@ -49,6 +51,8 @@ private SwerveModule createModule(SparkMax drive, SparkMax azimuth, CANcoder abs
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/SwerveMechanism.java`:
+
 {% code title="mechanisms/SwerveMechanism.java" %}
 ```java
 /** All four modules share their gearing and gains, so one method builds each of them. */
@@ -74,6 +78,8 @@ private SwerveModule createModule(SparkMax drive, SparkMax azimuth, CANcoder abs
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/SwerveSubsystem.hpp`:
+
 {% code title="include/subsystems/SwerveSubsystem.hpp" %}
 ```cpp
 // Everything one module is made of. YAMS keeps pointers to the configs and the
@@ -100,6 +106,8 @@ void SetupModule(Module& module, const std::string& name, wpi::math::Translation
                  wpi::units::degree_t encoderOffset);
 ```
 {% endcode %}
+
+In `cpp/subsystems/SwerveSubsystem.cpp`:
 
 {% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
 ```cpp
@@ -145,6 +153,8 @@ The drive needs a gyro for its heading.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/SwerveSubsystem.java`:
+
 {% code title="subsystems/SwerveSubsystem.java" %}
 ```java
 private final SwerveDrive drive;
@@ -156,6 +166,8 @@ private final Pigeon2 gyro = new Pigeon2(14, new CANBus(CANPort.CAN_S0));
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/SwerveMechanism.java`:
+
 {% code title="mechanisms/SwerveMechanism.java" %}
 ```java
 private final SwerveDrive drive;
@@ -167,6 +179,8 @@ private final Pigeon2 gyro = new Pigeon2(14, new CANBus(CANPort.CAN_S0));
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/SwerveSubsystem.hpp`:
+
 {% code title="include/subsystems/SwerveSubsystem.hpp" %}
 ```cpp
 // The gyro: a Pigeon2 with CAN ID 14.
@@ -197,6 +211,8 @@ Locations use WPILib's convention: **+X is toward the front of the robot and +Y 
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/SwerveSubsystem.java`:
+
 {% code title="subsystems/SwerveSubsystem.java" %}
 ```java
 public SwerveSubsystem() {
@@ -224,6 +240,8 @@ public SwerveSubsystem() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/SwerveMechanism.java`:
+
 {% code title="mechanisms/SwerveMechanism.java" %}
 ```java
 public SwerveMechanism() {
@@ -251,6 +269,8 @@ public SwerveMechanism() {
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/SwerveSubsystem.cpp`:
+
 {% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
 ```cpp
 // Each module is 24 inches forward or back and 24 inches left or right of the robot center.
@@ -274,12 +294,14 @@ SetupModule(m_backRight, "backright", wpi::math::Translation2d{-24_in, -24_in}, 
 
 [`withTelemetry("swerve", TelemetryVerbosity.HIGH)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) names the drive. Everything it publishes is under `NT:/Mechanisms/swerve`, and `HIGH` also publishes the keys that [live tuning](../../how-to-tuning/live-tuning/swerve-drive.md) uses in Step 4. `swerve` is also the default name, but setting it here makes it easy to find.
 
-The starting pose of `0` degrees means the robot thinks it faces away from the blue driver station when the code starts. For now, always turn the robot on facing away from you: [Step 3](driving.md#what-forward-means) explains why.
+The starting pose of `0` degrees means the robot's pose faces away from the blue driver station when the code starts. For now, always turn the robot on facing away from you: [Step 3](driving.md#what-forward-means) explains why.
 
 <figure><img src="../../.gitbook/assets/mech-swerve-how.png" alt="A flow diagram. You ask for a ChassisVelocities with vx, vy and omega. The kinematics, built from the module locations, turn it into four module states, a speed and an angle each. Odometry combines wheel travel and the gyro into the robot&#x27;s pose, which feeds field relative driving, auto-align and paths."><figcaption><p>From one chassis velocity to four wheels, and back to a pose.</p></figcaption></figure>
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/SwerveSubsystem.java`:
+
 {% code title="subsystems/SwerveSubsystem.java" %}
 ```java
   SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight)
@@ -299,6 +321,8 @@ The starting pose of `0` degrees means the robot thinks it faces away from the b
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/SwerveMechanism.java`:
+
 {% code title="mechanisms/SwerveMechanism.java" %}
 ```java
   SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight)
@@ -318,6 +342,8 @@ The starting pose of `0` degrees means the robot thinks it faces away from the b
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/SwerveSubsystem.cpp`:
+
 {% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
 ```cpp
 m_driveConfig
@@ -367,6 +393,8 @@ Two small changes tidy up the template while you're here:
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/SwerveSubsystem.java`:
+
 {% code title="subsystems/SwerveSubsystem.java" %}
 ```java
 @Override
@@ -388,6 +416,8 @@ public void simulationPeriodic() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/SwerveMechanism.java`:
+
 {% code title="mechanisms/SwerveMechanism.java" %}
 ```java
 /** Call this from Robot.robotPeriodic(), before the scheduler runs. */
@@ -406,6 +436,8 @@ public void simulationPeriodic() {
 }
 ```
 {% endcode %}
+
+In `Robot.java`:
 
 {% code title="Robot.java" %}
 ```java
@@ -457,12 +489,16 @@ public class Robot extends OpModeRobot {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/SwerveSubsystem.hpp`:
+
 {% code title="include/subsystems/SwerveSubsystem.hpp" %}
 ```cpp
 void Periodic() override;
 void SimulationPeriodic() override;
 ```
 {% endcode %}
+
+In `cpp/subsystems/SwerveSubsystem.cpp`:
 
 {% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
 ```cpp
@@ -492,6 +528,8 @@ void SwerveSubsystem::SimulationPeriodic() {
 The highlighted lines are new in this step.
 
 `SwerveSubsystem` extends `SubsystemBase`, so the scheduler calls `periodic()` and `simulationPeriodic()` for you.
+
+The complete `subsystems/SwerveSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/SwerveSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
@@ -642,6 +680,8 @@ The highlighted lines are new in this step.
 
 Nothing calls a periodic method on a Commands v3 `Mechanism`, so give the class its own `periodic()` and `simulationPeriodic()` and create the mechanism in `Robot.java`. Then call its `periodic()` from `Robot.robotPeriodic()`, before the scheduler runs, and start its `simulationPeriodic()` in its own `Notifier` from `Robot.simulationInit()`.
 
+The complete `mechanisms/SwerveMechanism.java`:
+
 <pre class="language-java" data-title="mechanisms/SwerveMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
 import static org.wpilib.units.Units.Amps;
@@ -785,6 +825,8 @@ public class SwerveMechanism implements Mechanism {
 </strong>}
 </code></pre>
 
+The complete `Robot.java`:
+
 <pre class="language-java" data-title="Robot.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import java.util.ArrayList;
@@ -843,6 +885,8 @@ public class Robot extends OpModeRobot {
 The highlighted lines are new in this step.
 
 In C++, everything a module is made of has to outlive the module. So a small `Module` struct holds the two `SparkMax`, the `CANcoder`, the two configs, the two [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s, and the [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) itself. `SetupModule` fills one in. The [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) is a template on the number of modules: `SwerveDrive<4>`.
+
+The complete `include/subsystems/SwerveSubsystem.hpp`:
 
 <pre class="language-cpp" data-title="include/subsystems/SwerveSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
@@ -914,6 +958,8 @@ class SwerveSubsystem : public wpi::cmd::SubsystemBase {
 </strong><strong>  std::optional&#x3C;yams::mechanisms::swerve::SwerveDrive&#x3C;4>> m_drive;
 </strong>};
 </code></pre>
+
+The complete `cpp/subsystems/SwerveSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/SwerveSubsystem.cpp" data-line-numbers><code class="lang-cpp">#include "subsystems/SwerveSubsystem.hpp"
 

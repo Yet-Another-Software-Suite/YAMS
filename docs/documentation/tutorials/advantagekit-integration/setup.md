@@ -58,6 +58,8 @@ This is the setup used by the YAMS AdvantageKit examples. AdvantageKit's own doc
 {% tab title="Java, Commands v2" %}
 `Robot` extends AdvantageKit's `LoggedRobot` instead of WPILib's `TimedRobot`. This is the whole file. It keeps the template's autonomous methods, so `RobotContainer.getAutonomousCommand()` is still used.
 
+The complete file:
+
 ```java
 package first.robot;
 
@@ -150,6 +152,8 @@ public class Robot extends LoggedRobot {
 `Robot` extends AdvantageKit's `LoggedOpModeRobot` instead of WPILib's `OpModeRobot`. It finds your `@Teleop` and `@Autonomous` op modes the same way, so `ExampleTeleop` and `ExampleAuto` keep working.
 
 The template creates `exampleMechanism` where the field is declared, which runs before the constructor. Here it is created in the constructor instead, after `Logger.start()`. This is the whole file.
+
+The complete file:
 
 ```java
 package first.robot;

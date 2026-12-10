@@ -14,6 +14,8 @@ The diameter of the wheel.
 
 <figure><img src="../../.gitbook/assets/mech-flywheel-diameter.png" alt="A flywheel with its diameter marked, spinning at 3000 RPM and throwing a game piece from its surface. For a 4 inch wheel the circumference is 0.319 meters, 3000 RPM is 50 rotations per second, and the surface speed is 16 meters per second. getLinearVelocity and getAngularVelocity on the config convert between the two."><figcaption><p>The diameter converts rotation speed to surface speed.</p></figcaption></figure>
 
+For example:
+
 ```java
 FlyWheelConfig config = new FlyWheelConfig().withDiameter(Inches.of(4));
 
@@ -30,6 +32,8 @@ It is used for the drawing, and to convert between how fast the wheel spins and 
 Draws the flywheel's speed as a needle instead of a line that spins with the wheel.
 
 <figure><img src="../../.gitbook/assets/mech-flywheel-speedometer.png" alt="Two Mechanism2d windows. Without the speedometer the flywheel&#x27;s line spins with the wheel and is a blur at speed. With withSpeedometerSimulation and a maximum of 6000 RPM, the line points at the speed like a dial: straight down at zero, to the left at half and straight up at the maximum. Here it shows 3720 RPM."><figcaption><p>The flywheel's Mechanism2d with and without the speedometer.</p></figcaption></figure>
+
+For example:
 
 ```java
 new FlyWheelConfig().withSpeedometerSimulation(RPM.of(6000)); // the speed at the top of the dial

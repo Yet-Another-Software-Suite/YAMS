@@ -8,6 +8,8 @@ Every mechanism is built from two configs: a mechanism config that says what the
 
 <figure><img src="../../.gitbook/assets/mech-two-configs.png" alt="A diagram. A mechanism config, which says what the mechanism is, such as its length, mass, hard stops and how it is drawn, and a SmartMotorControllerConfig, which says how its motor behaves, such as gearing, PID, feedforward, soft limits and current, both go into the mechanism class. The mechanism then drives the simulation&#x27;s physics and Mechanism2d, and the real robot&#x27;s commands and telemetry."><figcaption><p>Two configs go into one mechanism.</p></figcaption></figure>
 
+For example:
+
 ```java
 SmartMotorController motor  = new SparkWrapper(spark, DCMotor.getNEO(1), motorConfig); // how the motor behaves
 ArmConfig            config = new ArmConfig()                                          // what the arm is
@@ -57,12 +59,10 @@ Most mechanism config options describe the mechanism to the simulator, and do no
 Each option page says where the option is used.
 {% endhint %}
 
-| Mechanism  | Must be set for simulation to start                                                                                                                                                                                                                                                                                                                             |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Arm`](../../../api-reference/java-reference/mechanisms/arm.md)      | [`withLength`](arm-config.md#withlength), [`withHardLimits`](shared-options.md#withhardlimits), and a [starting position](../editor/config/encoders.md#withstartingposition) inside the hard limits.                                                                                                                                                            |
-| [`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md) | [`withCarriageWeight`](elevator-config.md#withcarriageweight), [`withHardLimits`](shared-options.md#withhardlimits) or [`withStages`](elevator-config.md#withstages), a [circumference](../editor/config/gearing-and-units.md#withmechanismcircumference), and a [starting position](../editor/config/encoders.md#withstartingposition) inside the hard limits. |
-| [`Pivot`](../../../api-reference/java-reference/mechanisms/pivot.md)    | [`withHardLimits`](shared-options.md#withhardlimits), and a [starting position](../editor/config/encoders.md#withstartingposition) inside the hard limits.                                                                                                                                                                                                      |
-| [`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md) | Nothing on the mechanism config. Its moment of inertia comes from the [motor config](../editor/config/simulation.md#withmomentofinertia).                                                                                                                                                                                                                       |
+* **[`Arm`](../../../api-reference/java-reference/mechanisms/arm.md):** [`withLength`](arm-config.md#withlength), [`withHardLimits`](shared-options.md#withhardlimits), and a [starting position](../editor/config/encoders.md#withstartingposition) inside the hard limits.
+* **[`Elevator`](../../../api-reference/java-reference/mechanisms/elevator.md):** [`withCarriageWeight`](elevator-config.md#withcarriageweight), [`withHardLimits`](shared-options.md#withhardlimits) or [`withStages`](elevator-config.md#withstages), a [circumference](../editor/config/gearing-and-units.md#withmechanismcircumference), and a [starting position](../editor/config/encoders.md#withstartingposition) inside the hard limits.
+* **[`Pivot`](../../../api-reference/java-reference/mechanisms/pivot.md):** [`withHardLimits`](shared-options.md#withhardlimits), and a [starting position](../editor/config/encoders.md#withstartingposition) inside the hard limits.
+* **[`FlyWheel`](../../../api-reference/java-reference/mechanisms/flywheel.md):** Nothing on the mechanism config. Its moment of inertia comes from the [motor config](../editor/config/simulation.md#withmomentofinertia).
 
 ## Options that live on the motor config
 

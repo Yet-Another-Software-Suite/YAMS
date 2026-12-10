@@ -47,7 +47,7 @@ Four options refine it: [`withAimLookahead`](../../reference/swerve-input-stream
 Even with all four, the stream on its own does **not** shoot on the move the way you might expect:
 
 * **The lookahead is one fixed time.** Aiming from where the robot will be in 0.3 seconds is the same as leading the target by 0.3 seconds of travel. That is only the right lead when the time of flight is 0.3 seconds, which is true at one distance. Use the lookahead for what the sources call latency: the short, constant delay before the game piece leaves the robot.
-* **It only turns the robot.** A lead changes the distance of the shot as well as its direction. The stream knows nothing about your flywheel, your hood or your tables, so it cannot change the shot to match.
+* **It only turns the robot.** A lead changes the distance of the shot as well as its direction. The stream has no information about your flywheel, your hood or your tables, so it cannot change the shot to match.
 * **It assumes a straight line.** The lookahead takes the robot's velocity right now and assumes it stays the same.
 * **Without a feedforward, the rotation lags.** The PID controller only reacts to error, so while the robot drives past the target it trails a little behind.
 

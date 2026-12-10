@@ -21,6 +21,8 @@ A single command sets both velocity setpoints every loop, so the two wheels alwa
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/DoubleFlywheelSubsystem.java`:
+
 {% code title="subsystems/DoubleFlywheelSubsystem.java" %}
 ```java
 /** Spin both flywheels. One command sets both speeds, so the two always change together. */
@@ -35,6 +37,8 @@ public Command setFlywheelSpeeds(AngularVelocity upperSpeed, AngularVelocity low
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/DoubleFlywheelMechanism.java`:
+
 {% code title="mechanisms/DoubleFlywheelMechanism.java" %}
 ```java
 /** Spin both flywheels. One command sets both speeds, so the two always change together. */
@@ -52,6 +56,8 @@ public Command setFlywheelSpeeds(AngularVelocity upperSpeed, AngularVelocity low
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/DoubleFlywheelSubsystem.hpp`:
+
 {% code title="include/subsystems/DoubleFlywheelSubsystem.hpp" %}
 ```cpp
 /** Spin both flywheels. One command sets both speeds, so the two always change together. */
@@ -59,6 +65,8 @@ wpi::cmd::CommandPtr SetFlywheelSpeeds(wpi::units::revolutions_per_minute_t uppe
                                        wpi::units::revolutions_per_minute_t lowerSpeed);
 ```
 {% endcode %}
+
+In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 {% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
 ```cpp
@@ -92,6 +100,8 @@ Each preset is that one command with two speeds filled in. Stop is different: it
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/DoubleFlywheelSubsystem.java`:
+
 {% code title="subsystems/DoubleFlywheelSubsystem.java" %}
 ```java
 /** Both flywheels at the same speed: no spin. */
@@ -122,6 +132,8 @@ public Command stopFlywheels() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/DoubleFlywheelMechanism.java`:
+
 {% code title="mechanisms/DoubleFlywheelMechanism.java" %}
 ```java
 /** Both flywheels at the same speed: no spin. */
@@ -152,6 +164,8 @@ public Command stopFlywheels() {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/DoubleFlywheelSubsystem.hpp`:
+
 {% code title="include/subsystems/DoubleFlywheelSubsystem.hpp" %}
 ```cpp
 /** Both flywheels at the same speed: no spin. */
@@ -167,6 +181,8 @@ wpi::cmd::CommandPtr TopspinShot();
 wpi::cmd::CommandPtr StopFlywheels();
 ```
 {% endcode %}
+
+In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 {% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
 ```cpp
@@ -200,10 +216,12 @@ wpi::cmd::CommandPtr DoubleFlywheelSubsystem::StopFlywheels() {
 {% step %}
 ### Know when it is ready
 
-This `Trigger` is true while both wheels are at their speeds, so that you can hold the feeder back until the shooter is ready. It works like `atSpeed` in [the shooter tutorial](../shooter-flywheels/commands.md#knowing-when-it-is-up-to-speed): bind a feeder command to it, or use it in a command sequence. Nothing in this tutorial uses it yet.
+This `Trigger` is true while both wheels are at their speeds, so that you can hold the feeder back until the shooter is ready. It works like `atSpeed` in [the shooter tutorial](../shooter-flywheels/commands.md#know-when-its-up-to-speed): bind a feeder command to it, or use it in a command sequence. Nothing in this tutorial uses it yet.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/DoubleFlywheelSubsystem.java`:
+
 {% code title="subsystems/DoubleFlywheelSubsystem.java" %}
 ```java
 /** A Trigger that is true while both flywheels are within the tolerance of their target speeds. */
@@ -216,6 +234,8 @@ public Trigger atTargetVelocity(AngularVelocity upperTarget, AngularVelocity low
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/DoubleFlywheelMechanism.java`:
+
 {% code title="mechanisms/DoubleFlywheelMechanism.java" %}
 ```java
 /** A Trigger that is true while both flywheels are within the tolerance of their target speeds. */
@@ -228,6 +248,8 @@ public Trigger atTargetVelocity(AngularVelocity upperTarget, AngularVelocity low
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/DoubleFlywheelSubsystem.hpp`:
+
 {% code title="include/subsystems/DoubleFlywheelSubsystem.hpp" %}
 ```cpp
 /** A Trigger that is true while both flywheels are within the tolerance of their target speeds. */
@@ -236,6 +258,8 @@ wpi::cmd::Trigger AtTargetVelocity(wpi::units::revolutions_per_minute_t upperTar
                                    wpi::units::revolutions_per_minute_t tolerance);
 ```
 {% endcode %}
+
+In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 {% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
 ```cpp
@@ -262,6 +286,8 @@ Want the details? [How do I shoot with a shooter?](../../how-to-mechanisms/how-t
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `RobotContainer.java`:
+
 {% code title="RobotContainer.java" %}
 ```java
 import first.robot.subsystems.DoubleFlywheelSubsystem;
@@ -278,6 +304,8 @@ driverController.faceUp().onTrue(doubleFlywheel.stopFlywheels());
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `ExampleTeleop.java`:
+
 {% code title="ExampleTeleop.java" %}
 ```java
 // Bottom (A): no spin. Right (B): backspin. Left (X): topspin. Top (Y): stop.
@@ -290,6 +318,8 @@ robot.exampleController.faceUp().onTrue(robot.doubleFlywheel.stopFlywheels());
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/RobotContainer.hpp`:
+
 {% code title="include/RobotContainer.hpp" %}
 ```cpp
 #include "subsystems/DoubleFlywheelSubsystem.hpp"
@@ -297,6 +327,8 @@ robot.exampleController.faceUp().onTrue(robot.doubleFlywheel.stopFlywheels());
 DoubleFlywheelSubsystem doubleFlywheel;
 ```
 {% endcode %}
+
+In `cpp/RobotContainer.cpp`:
 
 {% code title="cpp/RobotContainer.cpp" %}
 ```cpp
@@ -321,6 +353,8 @@ driverController.FaceUp().OnTrue(doubleFlywheel.StopFlywheels());
 The highlighted lines are new in this step.
 
 Add the commands to `DoubleFlywheelSubsystem.java`, then create the subsystem and bind the buttons in `RobotContainer.java`. The template bound the right face button to its example command; that binding is replaced.
+
+The complete `subsystems/DoubleFlywheelSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/DoubleFlywheelSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
@@ -450,6 +484,8 @@ public class DoubleFlywheelSubsystem extends SubsystemBase {
 }
 </code></pre>
 
+The complete `RobotContainer.java`:
+
 <pre class="language-java" data-title="RobotContainer.java" data-line-numbers><code class="lang-java">package first.robot;
 
 import org.wpilib.command2.Command;
@@ -516,6 +552,8 @@ public class RobotContainer {
 The highlighted lines are new in this step.
 
 Add the commands to `DoubleFlywheelMechanism.java` and bind the buttons in `ExampleTeleop.java`. A Commands v3 command is a coroutine: it sets both speeds, yields until the next loop, and repeats until something interrupts it.
+
+The complete `mechanisms/DoubleFlywheelMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/DoubleFlywheelMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
@@ -648,6 +686,8 @@ public class DoubleFlywheelMechanism implements Mechanism {
 }
 </code></pre>
 
+The complete `ExampleTeleop.java`:
+
 <pre class="language-java" data-title="ExampleTeleop.java" data-line-numbers><code class="lang-java">package first.robot;
 
 import org.wpilib.opmode.OpMode;
@@ -672,6 +712,8 @@ public class ExampleTeleop implements OpMode {
 The highlighted lines are new in this step.
 
 Declare the commands in `DoubleFlywheelSubsystem.hpp`, define them in `DoubleFlywheelSubsystem.cpp`, then create the subsystem and bind the buttons in `RobotContainer`. The template bound the right face button to its example command; that binding is replaced.
+
+The complete `include/subsystems/DoubleFlywheelSubsystem.hpp`:
 
 <pre class="language-cpp" data-title="include/subsystems/DoubleFlywheelSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
@@ -728,6 +770,8 @@ class DoubleFlywheelSubsystem : public wpi::cmd::SubsystemBase {
   std::optional&#x3C;yams::motorcontrollers::remote::TalonFXWrapper> m_lowerMotor;
 };
 </code></pre>
+
+The complete `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" data-line-numbers><code class="lang-cpp">#include "subsystems/DoubleFlywheelSubsystem.hpp"
 
@@ -845,6 +889,8 @@ void DoubleFlywheelSubsystem::SimulationPeriodic() {
 }
 </code></pre>
 
+The complete `include/RobotContainer.hpp`:
+
 <pre class="language-cpp" data-title="include/RobotContainer.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
 #include "Constants.hpp"
@@ -878,6 +924,8 @@ class RobotContainer {
   void ConfigureBindings();
 };
 </code></pre>
+
+The complete `cpp/RobotContainer.cpp`:
 
 <pre class="language-cpp" data-title="cpp/RobotContainer.cpp" data-line-numbers><code class="lang-cpp">#include "RobotContainer.hpp"
 

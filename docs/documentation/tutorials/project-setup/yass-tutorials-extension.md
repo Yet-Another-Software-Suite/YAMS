@@ -35,7 +35,7 @@ Install it in WPILib VS Code, the one the WPILib installer adds. The extension u
 
 Click the book icon. Under **Tutorials**, click the arrow beside a tutorial to see its steps, then click a step to open it beside your code.
 
-<figure><img src="../../.gitbook/assets/yass-tutorials-open-step.gif" alt="With RobotContainer.java open, the user clicks the book icon. The YASS tab shows Your Robot Project, with MyRobot, Java, Commands v2, YAMS and YAGSL all checked, and the YAMS and YAGSL tutorials below. The user clicks the arrow beside Arm, which lists its six steps, and clicks Step 1: The motor controller. The step opens to the right of RobotContainer.java."><figcaption><p>Opening the Arm tutorial's first step beside the code.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/yass-tutorials-open-step.gif" alt="With RobotContainer.java open, the user clicks the book icon. The YASS tab shows Your Robot Project, with MyRobot, Java, Commands v2, YAMS and YAGSL all checked, and the YAMS and YAGSL tutorials below. Clicking the arrow beside Arm lists its six steps, then Step 1: The motor controller is clicked. The step opens to the right of RobotContainer.java."><figcaption><p>Opening the Arm tutorial's first step beside the code.</p></figcaption></figure>
 {% endstep %}
 {% endstepper %}
 
@@ -45,7 +45,7 @@ Click the book icon. Under **Tutorials**, click the arrow beside a tutorial to s
 
 **Your Robot Project** shows the open project and whether it has YAMS and YAGSL. Click **YAMS** or **YAGSL** to install the vendordep that matches your project: Commands v2 or Commands v3, Java or C++. Then click **Build Robot Code** so that the library downloads.
 
-<figure><img src="../../.gitbook/assets/yass-tutorials-install-yams.gif" alt="The user clicks the book icon. Your Robot Project shows MyRobot, Java, Commands v2, with YAMS and YAGSL marked click to install and no vendor libraries yet. The user clicks YAMS. It changes to YAMS 2026.11.14 with a check mark, and a message says Installed YAMS for Java, Commands v2, Build the robot code once so it downloads, with a Build Robot Code button."><figcaption><p>Installing YAMS from Your Robot Project.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/yass-tutorials-install-yams.gif" alt="The book icon is clicked. Your Robot Project shows MyRobot, Java, Commands v2, with YAMS and YAGSL marked click to install and no vendor libraries yet. YAMS is clicked. It changes to YAMS 2026.11.14 with a check mark, and a message says Installed YAMS for Java, Commands v2, Build the robot code once so it downloads, with a Build Robot Code button."><figcaption><p>Installing YAMS from Your Robot Project.</p></figcaption></figure>
 
 When a tutorial's hardware needs a vendor library your project doesn't have, the step says so at the top. Click **Open vendor libraries**, find the library in WPILib's list and click **Install**.
 
@@ -57,7 +57,7 @@ When a step says to create a file, click its **Create** button. The extension wr
 
 Each code sample has **Copy** and **Insert**. Click where the code goes in your file, then click **Insert** to put the sample at the cursor.
 
-<figure><img src="../../.gitbook/assets/yass-tutorials-create-insert.gif" alt="On Arm, Step 1, the user clicks Create ArmSubsystem.java. ArmSubsystem.java opens to the right of the tutorial with its package, import and an empty ArmSubsystem class. The user clicks inside the class, scrolls the tutorial to the Start the config sample and clicks Insert. The sample&#x27;s SmartMotorControllerConfig lines appear inside the class."><figcaption><p>Creating ArmSubsystem.java, then inserting a sample into it.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/yass-tutorials-create-insert.gif" alt="On Arm, Step 1, the user clicks Create ArmSubsystem.java. ArmSubsystem.java opens to the right of the tutorial with its package, import and an empty ArmSubsystem class. Inside the class is clicked, the tutorial scrolls to the Start the config sample, and Insert is clicked. The sample&#x27;s SmartMotorControllerConfig lines appear inside the class."><figcaption><p>Creating ArmSubsystem.java, then inserting a sample into it.</p></figcaption></figure>
 
 ### Pick your code language
 
@@ -69,7 +69,7 @@ The **Code** list at the top of every step switches every sample to **Java, Comm
 
 Hover over a step in **Tutorials** and click its check mark when you finish it. Each tutorial counts the steps you have done. To find a topic, click the magnifying glass at the top of **Tutorials** and type what you are looking for, then click a result to open it.
 
-<figure><img src="../../.gitbook/assets/yass-tutorials-done-search.gif" alt="The user hovers over Arm, Step 1: The motor controller and clicks its check mark. The step gets a green check mark and Arm changes from 0/6 to 1/6. The user clicks the magnifying glass at the top of Tutorials and types flywheel speed. The result Step 2: Commands and buttons, with the line One command sets both flywheel speeds, appears. The user clicks it and the Double FlyWheel step opens."><figcaption><p>Marking a step as done, then searching for flywheel speed.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/yass-tutorials-done-search.gif" alt="The user hovers over Arm, Step 1: The motor controller and clicks its check mark. The step gets a green check mark and Arm changes from 0/6 to 1/6. The magnifying glass at the top of Tutorials is clicked, and flywheel speed is typed. The result Step 2: Commands and buttons, with the line One command sets both flywheel speeds, appears. Clicking it opens the Double FlyWheel step."><figcaption><p>Marking a step as done, then searching for flywheel speed.</p></figcaption></figure>
 
 ## Updates
 

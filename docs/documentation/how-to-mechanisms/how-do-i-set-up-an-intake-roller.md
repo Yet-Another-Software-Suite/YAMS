@@ -6,6 +6,8 @@ icon: arrow-right-to-bracket
 
 **Goal:** spin an intake, roller, feeder or indexer in and out from buttons, with YAMS telemetry and simulation.
 
+**Before you begin:** you need a robot project with YAMS installed, as in [Create a project and install YAMS](../tutorials/project-setup/README.md), and the roller's motor controller CAN ID.
+
 In YAMS a roller is a [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel), even when it only ever needs a fixed voltage. Using [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) gets you telemetry, simulation and live tuning for free, and lets you switch to speed control later without rewriting the subsystem. Put the motor in `ControlMode.OPEN_LOOP` and drive it with [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle) (duty cycle, -1 to 1) or [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#setvoltage-voltage-volts).
 
 Give each roller its own subsystem (Commands v2) or `Mechanism` (Commands v3): **one YAMS mechanism per subsystem**, so live tuning works and commands for the intake never block the shooter. If you are new to the parts used here, the [Shooter/FlyWheels tutorial](../tutorials/shooter-flywheels/) builds the same kind of class step by step.
@@ -16,6 +18,8 @@ This example uses a SPARK MAX with CAN ID 9 driving a NEO through a 3:1 reductio
 
 {% tabs %}
 {% tab title="Commands v2" %}
+In `subsystems/IntakeSubsystem.java`:
+
 {% code title="subsystems/IntakeSubsystem.java" lineNumbers="true" %}
 ```java
 package first.robot.subsystems;
@@ -108,6 +112,8 @@ m_driverController.rightBumper().whileTrue(intake.eject());
 {% endtab %}
 
 {% tab title="Commands v3" %}
+In `mechanisms/IntakeMechanism.java`:
+
 {% code title="mechanisms/IntakeMechanism.java" lineNumbers="true" %}
 ```java
 package first.robot.mechanisms;
@@ -213,6 +219,6 @@ controller.rightBumper().whileTrue(robot.intake.eject());
 * **The roller does nothing in teleop.** Another command is using the intake, or the default command was never set. In Commands v3, check that the bindings are in the opmode you selected.
 * **Something else.** See [Troubleshooting](../tutorials/troubleshooting.md).
 
-## Next
+## Read more
 
 Stop the intake by itself when a game piece is in: [How do I detect a game piece from motor current?](../how-to-motor-controllers-and-sensors/how-do-i-sense-activity-based-off-of-the-current.md)

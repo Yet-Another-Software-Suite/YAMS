@@ -16,11 +16,13 @@ It writes the same `NT:/Tuning` keys you would edit in AdvantageScope or Elastic
 The Live Tuner drives the motor at a voltage while it checks the inversion and the range of motion. That needs YAMS v2026.10.22 or newer, which adds `voltage/enabled` and `voltage/setpoint` to live tuning, and registers the `Live Tuning` command for mechanisms such as [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) and [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm).
 {% endhint %}
 
-The screenshots below come from the YAMS Commands v3 examples running in simulation: the BroncBotz 2025 elevator and coral arm, the BroncBotz 2026 turret and kicker, and the `double_flywheel` example. Each motor is set up with [`withTelemetry(name, TelemetryVerbosity.HIGH)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) and its mechanism with [`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) too, which is all live tuning needs.
+The screenshots on this page come from the YAMS Commands v3 examples running in simulation: the BroncBotz 2025 elevator and coral arm, the BroncBotz 2026 turret and kicker, and the `double_flywheel` example. Each motor is set up with [`withTelemetry(name, TelemetryVerbosity.HIGH)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) and its mechanism with [`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry) too, which is all live tuning needs.
 
 {% hint style="danger" %}
 Like all tuning, this can be **dangerous** on a real robot. Practice in simulation first. Press **Space** anywhere on the page, or the red **STOP** button at the top, to stop straight away, and keep a hand on the Driver Station's disable.
 {% endhint %}
+
+**Before you begin:** you need robot code with live tuning turned on, as in [Live tuning](README.md), and a computer on the robot's network or running the simulation.
 
 ## Connect
 
@@ -208,11 +210,9 @@ Turn on **Alternate setpoints** to switch between **Setpoint A** and **Setpoint 
 
 Values sent from the Live Tuner are lost when the robot code restarts, so copy them from the **Gains** tab into the motor's [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config):
 
-| On the Gains tab                         | Goes in                                                                                                                                                                                       |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| kP, kI, kD                               | [`withClosedLoopController(kP, kI, kD)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)                                                                                                                                                        |
-| kS, kV, kA, and kG on an arm or elevator | [`withFeedforward(new SimpleMotorFeedforward(kS, kV, kA))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) for a flywheel or pivot, `new ArmFeedforward(kS, kG, kV, kA)` for an arm, `new ElevatorFeedforward(kS, kG, kV, kA)` for an elevator |
-| Max velocity, max acceleration           | [`withTrapezoidalProfile(maxVelocity, maxAcceleration)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)                                                                                                                                        |
+* **kP, kI, kD:** [`withClosedLoopController(kP, kI, kD)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)
+* **kS, kV, kA, and kG on an arm or elevator:** [`withFeedforward(new SimpleMotorFeedforward(kS, kV, kA))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) for a flywheel or pivot, `new ArmFeedforward(kS, kG, kV, kA)` for an arm, `new ElevatorFeedforward(kS, kG, kV, kA)` for an elevator
+* **Max velocity, max acceleration:** [`withTrapezoidalProfile(maxVelocity, maxAcceleration)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)
 
 In simulation, you tuned the simulation's gains. If the config has [`withSimClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) and [`withSimFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides), the simulation uses those. So copy the values into those lines instead, and tune again on the real robot for the others.
 
@@ -251,7 +251,7 @@ The **Settings** card sits under the Live tune card. A line under its tabs says 
   * Where it lives: Only in this tuner.
   * What is on it: What happens when you let go of the voltage, and the gravity hold voltage. Only shown while the Live tune card is on its **Voltage** tab.
 
-Type a new value: it is applied when you press **Enter** or click away. **Esc** puts the old value back. [What to tune and what to watch](../../reference/keys-and-units.md#what-to-tune-and-what-to-watch) lists what each gain does.
+Type a new value: it is applied when you press **Enter** or click away. **Esc** puts the old value back. [What to tune and what to watch](what-to-tune-and-watch.md) lists what each gain does.
 
 * **was …:** under a setting you changed, **was** shows its value before the change. Press it to put that value back, and press it again to go one change further back. When more than one value is saved, the count is shown, as in **was 160 (2)**.
 * **Number fields:** a field only takes what fits it. Gains take up to 4 significant digits, and only kG can be negative. Current limits and the current trip are whole amps. A comma is read as a decimal point.

@@ -102,7 +102,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 {% step %}
 ### Fix the API changes
 
-Build again. The errors left are YAMS methods that changed. Most robots only hit the ones in [Every robot](#every-robot) below. The other groups only matter if your robot uses that feature.
+Build again. The errors left are YAMS methods that changed. Most robots only hit the ones in [Every robot](#every-robot). The other groups only matter if your robot uses that feature.
 
 **Check it:** the project builds.
 {% endstep %}
@@ -127,6 +127,8 @@ Run **WPILib: Simulate Robot Code**, enable the robot and run each mechanism onc
 #### Mechanisms take the `SmartMotorController` as a second argument
 
 `.withSmartMotorController(...)` on the mechanism config is gone. Pass the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) to the mechanism's constructor instead. This is the same for [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) and [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel).
+
+For example:
 
 ```java
 // Before (2026)

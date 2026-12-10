@@ -6,6 +6,8 @@ icon: compass-drafting
 
 **Goal:** have the arm know its angle the moment the robot turns on, with no homing, by closing its loop on an absolute encoder.
 
+**Before you begin:** you need an arm subsystem, such as the one from the [Arm tutorial](../tutorials/arm/README.md), and an absolute encoder on the arm's shaft or plugged into its motor controller.
+
 An absolute encoder keeps its reading through a power cycle, and YAMS maps that reading to your arm's angles with a zero offset and a wrapping range.
 
 ## Supported encoder types
@@ -20,7 +22,7 @@ Each [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-r
 | [`NovaWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/nova-wrapper) (Thrifty Nova)          | `FeedbackSensorType.ABS` (absolute encoder on the Nova's data port), Thrifty `CanEncoder` |
 | [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) (FIRST A301)            | The `A301` itself: its own absolute encoder, on its output shaft                          |
 
-Set the encoder up in this order, in your [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). The [complete examples](how-do-i-use-absolute-encoders-on-my-arm.md#complete-examples) below put every step together for each motor controller.
+Set the encoder up in this order, in your [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). The [complete examples](how-do-i-use-absolute-encoders-on-my-arm.md#complete-examples) put every step together for each motor controller.
 
 {% stepper %}
 {% step %}
@@ -63,6 +65,8 @@ An absolute encoder reads one rotation, and wraps at the ends of its range: its 
 * [`withWrapping(Rotations.of(0), Rotations.of(1))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement): the encoder reads **\[0, 1)** rotations, and wraps from 1 rotation back to 0
 * [`withWrapping(Rotations.of(-0.5), Rotations.of(0.5))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement): the encoder reads **\[-0.5, 0.5)** rotations, and wraps at ±0.5 rotations
 
+For example:
+
 ```java
 .withWrapping(Rotations.of(-0.5), Rotations.of(0.5))  // [-0.5, 0.5) range, for an arm either side of zero
 // or
@@ -81,7 +85,7 @@ Each motor controller only accepts the ranges its encoder can read: see [`withWr
 {% endhint %}
 
 {% hint style="warning" %}
-If the arm's physical range of motion crosses the wrap point, the position will jump mid-travel and break closed-loop control. If this happens, remove the encoder, rotate the bearing so the wrap point falls outside the arm's travel range, and remount.
+If the arm's physical range of motion crosses the wrap point, the position jumps mid-travel and break closed-loop control. If this happens, remove the encoder, rotate the bearing so the wrap point falls outside the arm's travel range, and remount.
 {% endhint %}
 
 <figure><img src="../.gitbook/assets/smc-encoder-wrapping-range.gif" alt="Animation of a 1:1 arm moving between hard stops at minus 40 and 110 degrees, with the two wrapping ranges. The absolute encoder is drawn with a white line on its casing and one on its bearing, which line up at the arm&#x27;s zero in both panels. Wrapping over 0 to 1 rotation, the wrap point is at the line on the casing, inside the travel, so the reading jumps by 360 degrees when the arm goes below zero. Wrapping over minus 0.5 to 0.5 rotations, the wrap point is 180 degrees from the line, where the arm never goes, and the reading follows the arm the whole way."><figcaption><p>Wrapping over [0, 1), the wrap point is at the line on the casing. Over [-0.5, 0.5) it is 180° from it, and the line has not moved.</p></figcaption></figure>
@@ -115,6 +119,8 @@ Negative offsets are automatically converted to their positive equivalent (1 rot
 
 Simulation has no physical encoder, so the absolute encoder reading is unavailable in sim. Use `.withSimStartingPosition()` to tell the simulator where the arm starts. On a real robot this value is ignored, the true encoder reading is always used.
 
+For example:
+
 ```java
 .withSimStartingPosition(Degrees.of(0))  // arm starts horizontal in sim
 ```
@@ -130,6 +136,8 @@ Simulation has no physical encoder, so the absolute encoder reading is unavailab
 The gains in these examples (`kP` of 4, and an `ArmFeedforward` of all zeros) are **placeholders**: with them the arm moves but sags below its setpoints. Find `kG` and then `kP` with the [Arm tutorial's Tune it step](../tutorials/arm/tune.md).
 
 ### SparkMax + SparkAbsoluteEncoder
+
+For example:
 
 ```java
 private final SparkMax armMotor = new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless);
@@ -155,6 +163,8 @@ private final SmartMotorController smc = new SparkWrapper(armMotor, DCMotor.getN
 ```
 
 ### TalonFX + CANcoder
+
+For example:
 
 ```java
 private final TalonFX armMotor = new TalonFX(1, new CANBus(CANPort.CAN_S0));
@@ -185,6 +195,8 @@ private final SmartMotorController smc = new TalonFXWrapper(armMotor, DCMotor.ge
 The absolute encoder plugs into one of the `CANdi`'s PWM inputs, and the TalonFXS reads the `CANdi` over CAN, so the encoder is not wired to the Talon at all. YAMS configures the `CANdi` the same way as a CANcoder.
 
 A `CANdi` has two PWM inputs, so tell the Talon which one the encoder is on with a vendor config. Without it, YAMS throws a `SmartMotorControllerConfigurationException` because no PWM input is selected. Use `SyncCANdiPWM1` for the PWM1 input or `SyncCANdiPWM2` for PWM2. YAMS sets the matching input on the `CANdi` from the other options here.
+
+For example:
 
 ```java
 private final TalonFXS armMotor = new TalonFXS(1, new CANBus(CANPort.CAN_S0));
@@ -232,6 +244,8 @@ Pass `FeedbackSensorType.ABS` as the external encoder, and tell the Nova which e
 * For an arm that crosses it, set another range with [`withWrapping`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement). Then the loop runs on the SystemCore instead.
 * A Thrifty `CanEncoder` on the same CAN bus works too: pass the `CanEncoder` object to `.withExternalEncoder(...)` instead.
 
+For example:
+
 ```java
 private final Nova armMotor = new Nova(0, 1, MotorType.NEO);
 
@@ -266,6 +280,8 @@ Here the A301's 135:1 gearbox drives the arm's shaft directly. So the encoder tu
 
 With a chain or gears after the A301, the encoder gearing is that ratio, such as `.withExternalEncoderGearing(3)` for a 3:1 chain. The arm's travel times that ratio must stay under one rotation: see [Check your gear ratio and mount](how-do-i-use-absolute-encoders-on-my-arm.md#check-your-gear-ratio-and-mount).
 
+For example:
+
 ```java
 private final A301 armMotor = new A301(CANPorts.fromBusId(1), 1);
 
@@ -296,9 +312,9 @@ Imports for these examples: [`SmartMotorControllerConfig`](https://yams.yassrobo
 
 ***
 
-## Using absolute encoders on a Pivot
+## Use absolute encoders on a pivot
 
-The exact same external encoder setup described above works identically for [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) mechanisms (turrets, wrists, and any other single-axis rotational mechanism). The configuration API and all five setup steps are unchanged, just substitute your [`PivotConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/pivot-config) and the appropriate wrapper.
+The external encoder setup on this page works the same for [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) mechanisms (turrets, wrists, and any other single-axis rotational mechanism). The configuration API and all five setup steps are unchanged, just substitute your [`PivotConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/pivot-config) and the appropriate wrapper.
 
 ## Code reference
 
@@ -314,7 +330,7 @@ The arm example demonstrates configuring an arm with a CANcoder as its external 
 
 ## If it did not work
 
-* **The angle reads about twice your offset, or the offset is the wrong way.** Check the units above, and that the client had no offset of its own set when you read the value.
+* **The angle reads about twice your offset, or the offset is the wrong way.** Check the units in [Find your zero offset](#find-your-zero-offset), and that the client had no offset of its own set when you read the value.
 * **The angle jumps by 360° partway through the travel.** The wrap point is inside the travel; see [Choose the wrapping range](how-do-i-use-absolute-encoders-on-my-arm.md#choose-the-wrapping-range).
 * **The angle goes the wrong way.** See [Check your inversion](how-do-i-use-absolute-encoders-on-my-arm.md#check-your-inversion), or [Troubleshooting](../tutorials/troubleshooting.md).
 

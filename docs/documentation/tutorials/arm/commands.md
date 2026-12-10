@@ -17,14 +17,23 @@ The [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanism
 
 The [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) makes the commands. Your class only hands them out, so that the rest of the robot code never touches the motor directly.
 
-| What it does                                                  | Java, Commands v2             | Java, Commands v3             | C++                              |
-| ------------------------------------------------------------- | ----------------------------- | ----------------------------- | -------------------------------- |
-| Go to an angle and hold it. It never ends on its own.         | [`arm.run(angle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)              | [`arm.setAngle(angle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)         | `m_arm->Run(angle)`              |
-| Go to an angle, and end when the arm is within the tolerance. | [`arm.runTo(angle, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) | [`arm.runTo(angle, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) | `m_arm->RunTo(angle, tolerance)` |
-| Drive at a duty cycle from -1 to 1, with the closed loop off. | [`arm.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)          | [`arm.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)          | `m_arm->Set(dutycycle)`          |
+* **Go to an angle and hold it. It never ends on its own.**
+  * Java, Commands v2: [`arm.run(angle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)
+  * Java, Commands v3: [`arm.setAngle(angle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)
+  * C++: `m_arm->Run(angle)`
+* **Go to an angle, and end when the arm is within the tolerance.**
+  * Java, Commands v2: [`arm.runTo(angle, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)
+  * Java, Commands v3: [`arm.runTo(angle, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)
+  * C++: `m_arm->RunTo(angle, tolerance)`
+* **Drive at a duty cycle from -1 to 1, with the closed loop off.**
+  * Java, Commands v2: [`arm.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)
+  * Java, Commands v3: [`arm.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)
+  * C++: `m_arm->Set(dutycycle)`
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 /** Go to an angle and hold it. This command does not end on its own. */
@@ -46,6 +55,8 @@ public Command set(double dutycycle) {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 /** Go to an angle and hold it. This command does not end on its own. */
@@ -67,6 +78,8 @@ public Command set(double dutycycle) {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ArmSubsystem.hpp`:
+
 {% code title="include/subsystems/ArmSubsystem.hpp" %}
 ```cpp
 /** Go to an angle and hold it. This command does not end on its own. */
@@ -79,6 +92,8 @@ wpi::cmd::CommandPtr RunTo(wpi::units::degree_t angle, wpi::units::degree_t tole
 wpi::cmd::CommandPtr Set(double dutycycle);
 ```
 {% endcode %}
+
+In `cpp/subsystems/ArmSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ArmSubsystem.cpp" %}
 ```cpp
@@ -110,6 +125,8 @@ The **default command** runs whenever no other command is using the arm. Here it
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `RobotContainer.java`:
+
 {% code title="RobotContainer.java" %}
 ```java
 import first.robot.subsystems.ArmSubsystem;
@@ -123,6 +140,8 @@ arm.setDefaultCommand(arm.run(Degrees.of(0)));
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ArmMechanism.java`:
+
 {% code title="mechanisms/ArmMechanism.java" %}
 ```java
 /** Hold an angle at the lowest priority, so that any other arm command can interrupt it. */
@@ -133,6 +152,8 @@ public Command hold(Angle angle) {
 }
 ```
 {% endcode %}
+
+In `Robot.java`:
 
 {% code title="Robot.java" %}
 ```java
@@ -151,6 +172,8 @@ public class Robot extends OpModeRobot {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/RobotContainer.hpp`:
+
 {% code title="include/RobotContainer.hpp" %}
 ```cpp
 #include "subsystems/ArmSubsystem.hpp"
@@ -158,6 +181,8 @@ public class Robot extends OpModeRobot {
 ArmSubsystem arm;
 ```
 {% endcode %}
+
+In `cpp/RobotContainer.cpp`:
 
 {% code title="cpp/RobotContainer.cpp" %}
 ```cpp
@@ -180,6 +205,8 @@ arm.SetDefaultCommand(arm.Run(0_deg));
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `RobotContainer.java`:
+
 {% code title="RobotContainer.java" %}
 ```java
 // Hold an angle while the bottom (A) or right (B) face button is held.
@@ -193,6 +220,8 @@ driverController.faceUp().whileTrue(arm.set(-0.3));
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `ExampleTeleop.java`:
+
 {% code title="ExampleTeleop.java" %}
 ```java
 // Hold an angle while the bottom (A) or right (B) face button is held.
@@ -206,6 +235,8 @@ robot.exampleController.faceUp().whileTrue(robot.arm.set(-0.3));
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/RobotContainer.cpp`:
+
 {% code title="cpp/RobotContainer.cpp" %}
 ```cpp
 // Hold an angle while the bottom (A) or right (B) face button is held.
@@ -230,6 +261,8 @@ driverController.FaceUp().WhileTrue(arm.Set(-0.3));
 The highlighted lines are new in this step.
 
 Add the commands to `ArmSubsystem.java`, then create the subsystem and bind the buttons in `RobotContainer.java`. The template bound the right face button to its example command; that binding is replaced.
+
+The complete `subsystems/ArmSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/ArmSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
@@ -329,6 +362,8 @@ public class ArmSubsystem extends SubsystemBase {
 }
 </code></pre>
 
+The complete `RobotContainer.java`:
+
 <pre class="language-java" data-title="RobotContainer.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import static org.wpilib.units.Units.Degrees;
@@ -403,6 +438,8 @@ The highlighted lines are new in this step.
 Add the commands to `ArmMechanism.java`, set the default command in `Robot.java`, and bind the buttons in `ExampleTeleop.java`.
 
 A `Mechanism` already has a [`run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) method that takes a coroutine, so the commands here have their own names. The default command is wrapped with `Command.LOWEST_PRIORITY`, so that any other command for the arm can interrupt it.
+
+The complete `mechanisms/ArmMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/ArmMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
@@ -509,6 +546,8 @@ public class ArmMechanism implements Mechanism {
 }
 </code></pre>
 
+The complete `Robot.java`:
+
 <pre class="language-java" data-title="Robot.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import static org.wpilib.units.Units.Degrees;
@@ -567,6 +606,8 @@ public class Robot extends OpModeRobot {
 }
 </code></pre>
 
+The complete `ExampleTeleop.java`:
+
 <pre class="language-java" data-title="ExampleTeleop.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import static org.wpilib.units.Units.Degrees;
@@ -594,6 +635,8 @@ public class ExampleTeleop implements OpMode {
 The highlighted lines are new in this step.
 
 Declare the commands in `ArmSubsystem.hpp`, define them in `ArmSubsystem.cpp`, then create the subsystem and bind the buttons in `RobotContainer`. The template bound the right face button to its example command; that binding is replaced.
+
+The complete `include/subsystems/ArmSubsystem.hpp`:
 
 <pre class="language-cpp" data-title="include/subsystems/ArmSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
@@ -641,6 +684,8 @@ class ArmSubsystem : public wpi::cmd::SubsystemBase {
   std::optional&#x3C;yams::mechanisms::positional::Arm> m_arm;
 };
 </code></pre>
+
+The complete `cpp/subsystems/ArmSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/ArmSubsystem.cpp" data-line-numbers><code class="lang-cpp">#include "subsystems/ArmSubsystem.hpp"
 
@@ -723,6 +768,8 @@ void ArmSubsystem::SimulationPeriodic() {
 }
 </code></pre>
 
+The complete `include/RobotContainer.hpp`:
+
 <pre class="language-cpp" data-title="include/RobotContainer.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
 #include "Constants.hpp"
@@ -756,6 +803,8 @@ class RobotContainer {
   void ConfigureBindings();
 };
 </code></pre>
+
+The complete `cpp/RobotContainer.cpp`:
 
 <pre class="language-cpp" data-title="cpp/RobotContainer.cpp" data-line-numbers><code class="lang-cpp">#include "RobotContainer.hpp"
 
@@ -802,7 +851,7 @@ wpi::cmd::CommandPtr RobotContainer::GetAutonomousCommand() {
 These commands are helpers that start and stop the closed loop for you. If you would rather set setpoints from your own command or state machine, see [How do I write my own mechanism command?](../../how-to-mechanisms/how-do-i-write-my-own-mechanism-command.md).
 {% endhint %}
 
-## run or runTo?
+## Choose run or runTo
 
 <figure><img src="../../.gitbook/assets/howto-arm-run-vs-runto.gif" alt="Animation of the same arm moving to 45 degrees with two commands, with a default command of run to 0 degrees. With run the command keeps running after the arm arrives, and the arm stays at 45 degrees. With runTo and a tolerance of 3 degrees the command ends once the arm has stayed inside the tolerance for 0.1 seconds, then the default command takes over and moves the arm back to 0 degrees."><figcaption><p><code>run()</code> keeps running until something interrupts it. <code>runTo()</code> ends at the setpoint, and the default command takes over.</p></figcaption></figure>
 

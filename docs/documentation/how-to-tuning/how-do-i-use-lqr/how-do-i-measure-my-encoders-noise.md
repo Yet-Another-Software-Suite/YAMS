@@ -12,7 +12,7 @@ An LQR's **encoder trust** is how noisy the encoder is, as a standard deviation.
 * A way to get its log into AdvantageScope, as in [How do I view my DataLog in AdvantageScope?](../../how-to-simulation-and-logging/how-do-i-view-my-datalog-in-advantagescope.md).
 * AdvantageScope 2027, from the WPILib installer.
 
-The screenshots below use an example log with encoder noise added. It has an arm resting at -20° on a NEO with a 60:1 reduction, and a flywheel held at 3,000 RPM. Your numbers will differ.
+The screenshots on this page use an example log with encoder noise added. It has an arm resting at -20° on a NEO with a 60:1 reduction, and a flywheel held at 3,000 RPM. Your numbers will differ.
 
 ## Measure it
 

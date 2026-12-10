@@ -8,6 +8,8 @@ An `ADRCConfig` holds the settings for one motor controller's [ADRC](../../under
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `ADRCArmSubsystem.java`:
+
 {% code title="ADRCArmSubsystem.java (fragment)" %}
 ```java
 .withADRCController(new ADRCConfig()
@@ -20,6 +22,8 @@ The class is `yams.core.math.ADRCConfig`.
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `ADRCArmSubsystem.cpp`:
+
 {% code title="ADRCArmSubsystem.cpp (fragment)" %}
 ```cpp
 yams::math::ADRCConfig adrc;
@@ -85,13 +89,15 @@ A motor's back-EMF brakes it in proportion to its speed. With it modeled, the ob
 
 Smooths a step setpoint with a [tracking differentiator](../../understanding/adrc-controllers/adrc-tracking-differentiators.md). Off by default; `withoutTrackingDifferentiator()` turns it off again.
 
+For example:
+
 ```java
 .withTrackingDifferentiator(TrackingDifferentiator.Method.LD, 0.08)
 ```
 
 Leave out the parameters for the method's defaults. They are checked when the controller is built, since some depend on the control period. Building throws a `SmartMotorControllerConfigurationException` when the motor config also has a motion profile, since both shape the setpoint.
 
-## Reading the config
+## Read the config
 
 * **[`getSystemOrder()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)**: The system order, if set.
 * **[`getSettlingTime()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters), `getInputDelay()`**: The time, if set.
@@ -100,7 +106,7 @@ Leave out the parameters for the method's defaults. They are checked when the co
 * **`isBackEmfModeled()`**: Whether the back-EMF may be modeled: true unless turned off.
 * **`getModeledBackEmfTimeConstant()`**: The back-EMF time constant the built controller models, or empty when it is lumped.
 * **`getTdMethod()`, `getTdParams()`**: The tracking differentiator method and parameters, if set.
-* **`resolveB0(motor, motorConfig)`**: The `b0` the controller will use: the one set, or the worked out one. Throws if it cannot be worked out.
+* **`resolveB0(motor, motorConfig)`**: The `b0` the controller uses: the one set, or the worked out one. Throws if it cannot be worked out.
 * **`clone()`**: A deep copy, settings and gains included. Give each motor controller its own config.
 
 ## `ADRCController` on its own
@@ -123,7 +129,7 @@ It does not limit or ramp its output: clamp it, and use a WPILib `SlewRateLimite
 * **[`initialize(b0, period)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#setup)**: Gives the config the `b0` and control period it needs, works out the gains, and starts at zero. Call it first.
 * **[`calculate(measurement, setpoint)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step)**: One control step. Returns the output.
 * **[`calculate(measurement, setpoint, appliedOutput)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step)**: One step, telling the observer what the actuator applied since the last one.
-* **[`calculate(measurement, now, next, appliedOutput)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step)**: One step on a moving setpoint, such as a motion profile's: [`ADRCController.Reference(value, rate)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller) for the setpoint now and one period ahead. `Reference.still(value)` is a setpoint standing still. See [ADRC and motion profiles](../../understanding/adrc-controllers/adrc-motion-profiles.md#feeding-the-profile).
+* **[`calculate(measurement, now, next, appliedOutput)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step)**: One step on a moving setpoint, such as a motion profile's: [`ADRCController.Reference(value, rate)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller) for the setpoint now and one period ahead. `Reference.still(value)` is a setpoint standing still. See [ADRC and motion profiles](../../understanding/adrc-controllers/adrc-motion-profiles.md#how-the-profile-reaches-the-adrc).
 * **[`reset(measurement)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#resetting)**: Starts the observer at a measurement.
 * **[`getEstimatedDisturbance()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)**: The estimated total disturbance. Divide by `b0` to see it in volts.
 * **[`getEstimatedStates()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)**: The observer's estimates: the measurement, its derivatives, then the disturbance.
@@ -132,6 +138,8 @@ It does not limit or ramp its output: clamp it, and use a WPILib `SlewRateLimite
 
 ## `TrackingDifferentiator` on its own
 
+For example:
+
 ```java
 TrackingDifferentiator td =
     new TrackingDifferentiator(TrackingDifferentiator.Method.LD, 0.02, Optional.of(new double[] {0.08}));
@@ -139,13 +147,11 @@ td.update(setpoint);
 double smoothSetpoint = td.getY();
 ```
 
-| Method                                               | What it does                                                                          |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `TrackingDifferentiator(method, sampleTime, params)` | A differentiator, with the sample time in seconds. Empty parameters use the defaults. |
-| `update(reference)`                                  | Advances one sample.                                                                  |
-| `getY()`, `getYd()`, `getYdd()`                      | The smooth setpoint and its first and second derivatives.                             |
-| [`reset(value)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#resetting)                                       | Starts at a value, at rest.                                                           |
-| `setParameters(params)`, `setSampleTime(sampleTime)` | Change them; an invalid value throws and keeps the old ones.                          |
+* **`TrackingDifferentiator(method, sampleTime, params)`:** A differentiator, with the sample time in seconds. Empty parameters use the defaults.
+* **`update(reference)`:** Advances one sample.
+* **`getY()`, `getYd()`, `getYdd()`:** The smooth setpoint and its first and second derivatives.
+* **[`reset(value)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#resetting):** Starts at a value, at rest.
+* **`setParameters(params)`, `setSampleTime(sampleTime)`:** Change them; an invalid value throws and keeps the old ones.
 
 ## Code reference
 

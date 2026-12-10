@@ -177,7 +177,7 @@ The flywheel's values are under two tables. Both use the names from [`withTeleme
 
 A flywheel needs no `kD` and no motion profile: the wheel may speed up as fast as the motor allows.
 
-For more on each value, see [Tuning order](../../how-to-tuning/live-tuning/#tuning-order).
+For more on each value, see [Tune in this order](../../how-to-tuning/live-tuning/#tune-in-this-order).
 {% endstep %}
 {% endstepper %}
 {% endtab %}
@@ -189,6 +189,8 @@ Dashboard changes are lost when the code restarts. Write the numbers you ended u
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" %}
 ```java
 // Before
@@ -203,6 +205,8 @@ Dashboard changes are lost when the code restarts. Write the numbers you ended u
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" %}
 ```java
 // Before
@@ -217,6 +221,8 @@ Dashboard changes are lost when the code restarts. Write the numbers you ended u
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ShooterSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ShooterSubsystem.cpp" %}
 ```cpp
 // Before
@@ -254,4 +260,4 @@ Step 6 puts the code on the real robot. Follow [the arm's step 6: Run it on the 
 * A flywheel has no starting position and no soft limits, so skip those parts.
 * For the direction check, positive should spin the wheel the way that throws a game piece **out**.
 * On the first enable, hold **A** (2000 RPM) before you try **B**.
-* Tune `kS`, then `kV`, then `kP` again on the robot, as in the kV and kP steps above. Friction means a real wheel needs some `kS`. Copy the robot's numbers into [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control).
+* Tune `kS`, then `kV`, then `kP` again on the robot, as in the kV and kP steps earlier on this page. Friction means a real wheel needs some `kS`. Copy the robot's numbers into [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control).

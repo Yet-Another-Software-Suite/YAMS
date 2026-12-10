@@ -8,19 +8,33 @@ Two ways to have more than one motor move one mechanism: **tightly coupled** fol
 
 <figure><img src="../../../.gitbook/assets/smc-followers.png" alt="Two panels. Tightly coupled, withFollowers: a leader and a follower are on one shaft or gearbox and the follower copies the leader&#x27;s output. The motors are mechanically locked, there is one closed loop and one config, the followers are the same vendor as the leader, and voltage and duty cycle reach every motor. Loosely coupled, withLooselyCoupledFollowers: two separate motors joined only by the mechanism get the same setpoint and each runs its own PID. They are not mechanically locked, each has its own closed loop and config, vendors can be mixed, and voltage and duty cycle are not forwarded, so the leader moves alone."><figcaption><p>Tightly coupled followers share a shaft. Loosely coupled followers are separate motors.</p></figcaption></figure>
 
-|                        | Tightly coupled: [`withFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry)                            | Loosely coupled: [`withLooselyCoupledFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry)                                   |
-| ---------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| The motors are         | Mechanically locked on one shaft or gearbox                 | Separate, joined only by the mechanism                                           |
-| Closed loop            | One, on the leader. Followers copy its output               | One on each motor, on its own encoder                                            |
-| Config                 | Only the leader has one                                     | Every motor has its own                                                          |
-| Vendors                | Same vendor as the leader                                   | Can be mixed                                                                     |
-| Voltage and duty cycle | Reach every motor                                           | **Not forwarded.** The leader moves alone, and the followers stop                |
-| Use it for             | Two motors on one gearbox, such as an elevator or a shooter | Two actuators that must arrive together, such as a cross bar lifted at both ends |
-| Mechanism classes      | Work with them                                              | Work with them: give the mechanism the leader                                    |
+* **The motors are**
+  * Tightly coupled: [`withFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): Mechanically locked on one shaft or gearbox
+  * Loosely coupled: [`withLooselyCoupledFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): Separate, joined only by the mechanism
+* **Closed loop**
+  * Tightly coupled: [`withFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): One, on the leader. Followers copy its output
+  * Loosely coupled: [`withLooselyCoupledFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): One on each motor, on its own encoder
+* **Config**
+  * Tightly coupled: [`withFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): Only the leader has one
+  * Loosely coupled: [`withLooselyCoupledFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): Every motor has its own
+* **Vendors**
+  * Tightly coupled: [`withFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): Same vendor as the leader
+  * Loosely coupled: [`withLooselyCoupledFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): Can be mixed
+* **Voltage and duty cycle**
+  * Tightly coupled: [`withFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): Reach every motor
+  * Loosely coupled: [`withLooselyCoupledFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): **Not forwarded.** The leader moves alone, and the followers stop
+* **Use it for**
+  * Tightly coupled: [`withFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): Two motors on one gearbox, such as an elevator or a shooter
+  * Loosely coupled: [`withLooselyCoupledFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): Two actuators that must arrive together, such as a cross bar lifted at both ends
+* **Mechanism classes**
+  * Tightly coupled: [`withFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): Work with them
+  * Loosely coupled: [`withLooselyCoupledFollowers`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry): Work with them: give the mechanism the leader
 
 ## `withFollowers`
 
 Tightly coupled followers, for motors on the same shaft or gearbox. Each follower copies the leader's output, so only the leader needs a config.
+
+For example:
 
 ```java
 .withFollowers(Pair.of(new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless), false),
@@ -59,6 +73,8 @@ A mechanism class such as [`Arm`](https://yams.yassrobotics.com/api-reference/ja
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/IntakeArmSubsystem.java`:
+
 {% code title="subsystems/IntakeArmSubsystem.java" %}
 ```java
 public class IntakeArmSubsystem extends SubsystemBase {
@@ -132,6 +148,8 @@ public class IntakeArmSubsystem extends SubsystemBase {
 
 {% tab title="Java, Commands v3" %}
 The same arm as a Commands v3 `Mechanism`, with [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) and [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) from `yams.commands3`. A `Mechanism` has no periodic hook of its own, so the class gets a `periodic()` and a `simulationPeriodic()` that update the arm and the follower, and `Robot.java` calls them.
+
+In `mechanisms/IntakeArmMechanism.java`:
 
 {% code title="mechanisms/IntakeArmMechanism.java" %}
 ```java

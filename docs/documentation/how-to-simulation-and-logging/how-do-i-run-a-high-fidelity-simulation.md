@@ -1,17 +1,21 @@
 ---
 description: >-
   Step the simulated physics every millisecond from a Notifier, so a closed loop
-  running on the motor controller sees a fresh measurement on every run.
+  running on the motor controller gets a fresh measurement on every run.
 icon: microscope
 ---
 
 # How do I run a high fidelity simulation?
 
+**Goal:** make a simulated TalonFX, TalonFXS or SPARK run its closed loop against a fresh measurement every millisecond, so stiff gains behave in simulation as they do on the robot.
+
+**Before you begin:** you need a mechanism on a TalonFX, TalonFXS or SPARK that runs its closed loop on the motor controller. [Where the closed loop runs](../understanding/where-the-closed-loop-runs.md) explains which do.
+
 A TalonFX, TalonFXS or SPARK can run its closed loop on the motor controller, once every millisecond (1 kHz). By default YAMS steps the simulated physics once every 20 ms. Between two steps, the simulated motor controller runs its loop 20 times against a measurement that has not changed. A real controller would do the same if its encoder only updated every 20 ms.
 
 For most robots that is close enough. It stops being close enough with stiff gains. A loop that holds steady on the robot can oscillate in simulation. Gains tuned in simulation come out softer than the robot can take.
 
-A high fidelity simulation steps the physics every 1 ms instead, from a `Notifier`, so every run of the motor controller's loop sees where the mechanism actually is.
+A high fidelity simulation steps the physics every 1 ms instead, from a `Notifier`, so every run of the motor controller's loop gets where the mechanism actually is.
 
 {% hint style="info" %}
 This only changes simulation. Nothing on this page has any effect on the real robot.
@@ -41,10 +45,12 @@ This only changes simulation. Nothing on this page has any effect on the real ro
 {% step %}
 #### Set the simulation period to 1 ms
 
-Add [`withSimulationPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) to the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) of every motor the `Notifier` will step. For a swerve drive that is the drive motor and the azimuth motor of every module.
+Add [`withSimulationPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) to the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) of every motor the `Notifier` steps. For a swerve drive that is the drive motor and the azimuth motor of every module.
 
 {% tabs %}
 {% tab title="Java" %}
+For example:
+
 ```java
 import static org.wpilib.units.Units.Milliseconds;
 
@@ -75,6 +81,8 @@ Keep [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-refe
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 import static org.wpilib.units.Units.Milliseconds;
@@ -111,6 +119,8 @@ public class ArmSubsystem extends SubsystemBase {
 {% tab title="Java, Commands v3" %}
 In Commands v3 the simulation already runs in a `Notifier` that `Robot.simulationInit()` starts for each mechanism (see [Step 4: Simulate it](../tutorials/arm/simulate.md)). Keep that pattern and only change the period: start the arm's `Notifier` every 1 ms instead of every robot loop.
 
+Part of `Robot.java`:
+
 {% code title="Robot.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.Milliseconds;
@@ -140,6 +150,8 @@ private void startSimulation(String name, Runnable simulationPeriodic, Time peri
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ArmSubsystem.hpp`:
+
 {% code title="include/subsystems/ArmSubsystem.hpp" %}
 ```cpp
 #include <wpi/system/Notifier.hpp>
@@ -153,6 +165,8 @@ class ArmSubsystem : public wpi::cmd::SubsystemBase {
 };
 ```
 {% endcode %}
+
+In `cpp/subsystems/ArmSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ArmSubsystem.cpp" %}
 ```cpp
@@ -210,6 +224,6 @@ Start the simulation and hold the arm at a setpoint. With stiff gains that oscil
 
 * Make the battery run down in simulation too: [How do I enable battery discharge simulation?](how-do-i-enable-battery-discharge-simulation.md)
 
-## Code Reference
+## Code reference
 
 * [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)

@@ -35,6 +35,8 @@ One [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/j
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/DoubleFlywheelSubsystem.java`:
+
 {% code title="subsystems/DoubleFlywheelSubsystem.java" %}
 ```java
 // Each flywheel gets its own config, so that each can be given its own speed.
@@ -60,6 +62,8 @@ private final SmartMotorControllerConfig upperConfig = new SmartMotorControllerC
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/DoubleFlywheelMechanism.java`:
+
 {% code title="mechanisms/DoubleFlywheelMechanism.java" %}
 ```java
 // Each flywheel gets its own config, so that each can be given its own speed.
@@ -85,6 +89,8 @@ private final SmartMotorControllerConfig upperConfig = new SmartMotorControllerC
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/DoubleFlywheelSubsystem.hpp`:
+
 {% code title="include/subsystems/DoubleFlywheelSubsystem.hpp" %}
 ```cpp
 // Each flywheel gets its own config, so that each can be given its own speed.
@@ -92,6 +98,8 @@ yams::motorcontrollers::SmartMotorControllerConfig m_upperConfig;
 yams::motorcontrollers::SmartMotorControllerConfig m_lowerConfig;
 ```
 {% endcode %}
+
+In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 {% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
 ```cpp
@@ -146,6 +154,8 @@ The same again for the lower flywheel, with its own telemetry name and the motor
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/DoubleFlywheelSubsystem.java`:
+
 {% code title="subsystems/DoubleFlywheelSubsystem.java" %}
 ```java
 // The lower flywheel is the same, except that its motor faces the other way.
@@ -166,6 +176,8 @@ private final SmartMotorControllerConfig lowerConfig = new SmartMotorControllerC
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/DoubleFlywheelMechanism.java`:
+
 {% code title="mechanisms/DoubleFlywheelMechanism.java" %}
 ```java
 // The lower flywheel is the same, except that its motor faces the other way.
@@ -186,6 +198,8 @@ private final SmartMotorControllerConfig lowerConfig = new SmartMotorControllerC
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
+
 {% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
 ```cpp
 // The lower flywheel is the same, except that its motor faces the other way.
@@ -217,6 +231,8 @@ These are the vendor's own objects, exactly as you would create them without YAM
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/DoubleFlywheelSubsystem.java`:
+
 {% code title="subsystems/DoubleFlywheelSubsystem.java" %}
 ```java
 // The vendor motor controller objects: two TalonFX, with CAN IDs 1 and 2.
@@ -227,6 +243,8 @@ private final TalonFX lowerTalon = new TalonFX(2, new CANBus(CANPort.CAN_S0));
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/DoubleFlywheelMechanism.java`:
+
 {% code title="mechanisms/DoubleFlywheelMechanism.java" %}
 ```java
 // The vendor motor controller objects: two TalonFX, with CAN IDs 1 and 2.
@@ -237,6 +255,8 @@ private final TalonFX lowerTalon = new TalonFX(2, new CANBus(CANPort.CAN_S0));
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/DoubleFlywheelSubsystem.hpp`:
+
 {% code title="include/subsystems/DoubleFlywheelSubsystem.hpp" %}
 ```cpp
 // The vendor motor controller objects: two TalonFX, with CAN IDs 1 and 2.
@@ -257,6 +277,8 @@ One wrapper for each flywheel brings together its motor controller object, its m
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/DoubleFlywheelSubsystem.java`:
+
 {% code title="subsystems/DoubleFlywheelSubsystem.java" %}
 ```java
 // One SmartMotorController for each flywheel, each driving one Kraken X60.
@@ -267,6 +289,8 @@ private final SmartMotorController lowerMotor = new TalonFXWrapper(lowerTalon, D
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/DoubleFlywheelMechanism.java`:
+
 {% code title="mechanisms/DoubleFlywheelMechanism.java" %}
 ```java
 // One SmartMotorController for each flywheel, each driving one Kraken X60.
@@ -277,6 +301,8 @@ private final SmartMotorController lowerMotor = new TalonFXWrapper(lowerTalon, D
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/DoubleFlywheelSubsystem.hpp`:
+
 {% code title="include/subsystems/DoubleFlywheelSubsystem.hpp" %}
 ```cpp
 // One SmartMotorController for each flywheel, created in the constructor.
@@ -284,6 +310,8 @@ std::optional<yams::motorcontrollers::remote::TalonFXWrapper> m_upperMotor;
 std::optional<yams::motorcontrollers::remote::TalonFXWrapper> m_lowerMotor;
 ```
 {% endcode %}
+
+In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 {% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
 ```cpp
@@ -307,6 +335,8 @@ A mechanism class would do this for you. Without one, call [`setupTelemetry()`](
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/DoubleFlywheelSubsystem.java`:
+
 {% code title="subsystems/DoubleFlywheelSubsystem.java" %}
 ```java
 public DoubleFlywheelSubsystem() {
@@ -320,6 +350,8 @@ public DoubleFlywheelSubsystem() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/DoubleFlywheelMechanism.java`:
+
 {% code title="mechanisms/DoubleFlywheelMechanism.java" %}
 ```java
 public DoubleFlywheelMechanism() {
@@ -333,6 +365,8 @@ public DoubleFlywheelMechanism() {
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
+
 {% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
 ```cpp
 // A mechanism class would do this for us. Without one, set up the telemetry
@@ -356,10 +390,12 @@ In Commands v2 and C++ the scheduler calls a subsystem's periodic methods for yo
 
 In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it, the same way as in [the arm tutorial's step 2](../arm/mechanism.md#update-it-every-loop), which explains each part. Every mechanism gets one line in `robotPeriodic()`, before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity), and one in `simulationInit()`.
 
-If your `Robot.java` already has `simulationInit()` and `startSimulation(...)` from the arm tutorial, add the lines below. If not, copy the whole `Robot.java` from the Commands v3 tab of [the complete file](motor-controllers.md#the-complete-file).
+If your `Robot.java` already has `simulationInit()` and `startSimulation(...)` from the arm tutorial, add the following lines. If not, copy the whole `Robot.java` from the Commands v3 tab of [the complete file](motor-controllers.md#the-complete-file).
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/DoubleFlywheelSubsystem.java`:
+
 {% code title="subsystems/DoubleFlywheelSubsystem.java" %}
 ```java
 @Override
@@ -380,6 +416,8 @@ public void simulationPeriodic() {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/DoubleFlywheelMechanism.java`:
+
 {% code title="mechanisms/DoubleFlywheelMechanism.java" %}
 ```java
 /** Call this from Robot.robotPeriodic(), before the scheduler runs. */
@@ -398,6 +436,8 @@ public void simulationPeriodic() {
 ```
 {% endcode %}
 
+In `Robot.java`:
+
 {% code title="Robot.java" %}
 ```java
 import first.robot.mechanisms.DoubleFlywheelMechanism;
@@ -415,12 +455,16 @@ startSimulation("Double Flywheel", doubleFlywheel::simulationPeriodic);
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/DoubleFlywheelSubsystem.hpp`:
+
 {% code title="include/subsystems/DoubleFlywheelSubsystem.hpp" %}
 ```cpp
 void Periodic() override;
 void SimulationPeriodic() override;
 ```
 {% endcode %}
+
+In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 {% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
 ```cpp
@@ -446,6 +490,8 @@ void DoubleFlywheelSubsystem::SimulationPeriodic() {
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/DoubleFlywheelSubsystem.java`:
+
 {% code title="subsystems/DoubleFlywheelSubsystem.java" lineNumbers="true" %}
 ```java
 package first.robot.subsystems;
@@ -537,6 +583,8 @@ public class DoubleFlywheelSubsystem extends SubsystemBase {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/DoubleFlywheelMechanism.java`:
+
 {% code title="mechanisms/DoubleFlywheelMechanism.java" lineNumbers="true" %}
 ```java
 package first.robot.mechanisms;
@@ -626,6 +674,8 @@ public class DoubleFlywheelMechanism implements Mechanism {
 ```
 {% endcode %}
 
+The complete `Robot.java`:
+
 <pre class="language-java" data-title="Robot.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import java.util.ArrayList;
@@ -681,6 +731,8 @@ public class Robot extends OpModeRobot {
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/DoubleFlywheelSubsystem.hpp`:
+
 {% code title="include/subsystems/DoubleFlywheelSubsystem.hpp" lineNumbers="true" %}
 ```cpp
 #pragma once
@@ -715,6 +767,8 @@ class DoubleFlywheelSubsystem : public wpi::cmd::SubsystemBase {
 };
 ```
 {% endcode %}
+
+In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 {% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" lineNumbers="true" %}
 ```cpp

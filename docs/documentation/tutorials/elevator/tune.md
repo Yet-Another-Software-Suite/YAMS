@@ -188,7 +188,7 @@ If the carriage drifts, adjust `kG` a little: up if it sits low, down if it sits
 `kP` is how hard the motor pushes for each meter of error. A `kP` of 4 is 4 volts per meter, only 0.04 volts for each centimeter, which is why the carriage sagged so far.
 
 1. Type `0.5` into `closedloop/setpoint/position`, then `1`, and watch the position line each time. Move between those two for the rest of this part.
-2. Compare the line with the picture below and change `NT:/Tuning/Elevator/ElevatorMotor/closedloop/feedback/kP`:
+2. Compare the line with the following picture and change `NT:/Tuning/Elevator/ElevatorMotor/closedloop/feedback/kP`:
    * It lags behind the setpoint, or stops a few centimeters short: double `kP` (8, then 16, and so on).
    * It overshoots and bounces: lower `kP` by about a third.
 3. If it still overshoots a little at a `kP` that is quick enough, raise `closedloop/feedback/kD` a little at a time, starting at `0.5`.
@@ -211,7 +211,7 @@ The motion profile limits how fast the carriage moves and speeds up: 0.5 m/s and
 
 **Check it:** the measured velocity sits on top of the setpoint velocity, and the carriage arrives without lagging behind.
 
-For more on each value, see [Tuning order](../../how-to-tuning/live-tuning/#tuning-order).
+For more on each value, see [Tune in this order](../../how-to-tuning/live-tuning/#tune-in-this-order).
 {% endstep %}
 {% endstepper %}
 {% endtab %}
@@ -223,6 +223,8 @@ Dashboard changes are lost when the code restarts. Write the numbers you ended u
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ElevatorSubsystem.java`:
+
 {% code title="subsystems/ElevatorSubsystem.java" %}
 ```java
 // Before
@@ -239,6 +241,8 @@ Copy the motion profile limits into [`withTrapezoidalProfile`](https://yams.yass
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
+In `mechanisms/ElevatorMechanism.java`:
+
 {% code title="mechanisms/ElevatorMechanism.java" %}
 ```java
 // Before
@@ -255,6 +259,8 @@ Copy the motion profile limits into [`withTrapezoidalProfile`](https://yams.yass
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/ElevatorSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
 ```cpp
 // Before

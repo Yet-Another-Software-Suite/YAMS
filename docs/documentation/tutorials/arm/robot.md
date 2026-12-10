@@ -9,7 +9,7 @@ The same code runs on the robot. Before you enable it, check a few things simula
 
 * the code talks to the right motor
 * it measures the arm the right way round
-* the arm starts where the code thinks it does
+* the arm starts where the code says it does
 
 {% hint style="danger" %}
 **Be ready to stop the arm.** Keep everyone clear of the arm, and keep a hand on the Driver Station. **Enter** disables the robot, and **Space** stops it until it is rebooted. Do every enable in this step with the arm free to move and nothing in its way.
@@ -35,7 +35,7 @@ The NEO's encoder only measures how far the motor turns, not where the arm is. W
 Before each time the robot code starts, rest the arm at that angle. Here that is 5 degrees below level.
 
 {% hint style="warning" %}
-If the arm starts somewhere else, every angle, setpoint and soft limit is off by the difference. An arm started 30 degrees too high thinks a hard stop is 30 degrees further away than it is.
+If the arm starts somewhere else, every angle, setpoint and soft limit is off by the difference. For an arm started 30 degrees too high, the code puts a hard stop 30 degrees further away than it is.
 {% endhint %}
 
 Change [`withStartingPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) to wherever your arm really rests, such as on a hard stop.
@@ -139,5 +139,5 @@ More problems and fixes: [Troubleshooting](../troubleshooting.md).
 
 Your arm works on the robot. From here:
 
-* Keep your constants tidy as the robot grows: [Organizing configs in constants](../../understanding/config-organization.md)
+* Keep your constants tidy as the robot grows: [How do I organize configs in constants?](../../how-to-mechanisms/how-do-i-organize-configs-in-constants.md)
 * Everything an arm can do: [Arms](../../understanding/arms/README.md)

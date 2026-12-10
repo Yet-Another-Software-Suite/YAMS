@@ -91,6 +91,8 @@ In Commands v3, `this` is your `Mechanism` instead of a `Subsystem`.
 
 A fragment for your subsystem's or mechanism's constructor, for the FTC robot above. `gyro` is your gyro, and the A301s are on the MotionCore's first CAN port, `CANPort.CAN_D0`. The gains were found in simulation: see [Gains from simulation](#gains-from-simulation).
 
+For example:
+
 ```java
 SmartMotorController frontLeft = new A301Wrapper(new A301(CANPort.CAN_D0, 1), wheelConfig("frontLeft"));
 SmartMotorController frontRight = new A301Wrapper(new A301(CANPort.CAN_D0, 2), wheelConfig("frontRight"));
@@ -104,7 +106,7 @@ MecanumDriveConfig config = MecanumDriveConfig.create(this,
         backLeft, new Translation2d(Inches.of(-7), Inches.of(7)),
         backRight, new Translation2d(Inches.of(-7), Inches.of(-7)))
     .withWheelDiameter(Millimeters.of(104))
-    .withGyro(gyro::getRotation3d) // e.g. the SystemCore's OnboardIMU
+    .withGyro(gyro::getRotation3d) // for example, the SystemCore's OnboardIMU
     .withMaximumWheelSpeed(MetersPerSecond.of(2.5))
     .withMaximumChassisSpeed(MetersPerSecond.of(2.5), DegreesPerSecond.of(360))
     .withTranslationController(new PIDController(4, 0, 0))
@@ -166,16 +168,14 @@ An A301 always runs its closed loop on the SystemCore, and a Thrifty Nova can to
 
 [`MecanumDrive`](../../api-reference/java-reference/mecanum/mecanum-drive.md) has the same commands in Commands v2 and Commands v3. [`drive`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands) and [`driveFieldRelative`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands) are closed loop when given `ChassisVelocities`, and open loop when given three axes.
 
-| Command or function                                    | What it does                                                                                                                                                  |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`drive(Supplier<ChassisVelocities>)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands)                   | Closed loop, **robot relative**, until interrupted.                                                                                                           |
-| [`driveFieldRelative(Supplier<ChassisVelocities>)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands)      | Closed loop, **field relative**, until interrupted.                                                                                                           |
-| [`drive(DoubleSupplier x, y, rotation)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands)                 | Open loop, robot relative: [`driveCartesian(x, y, rotation)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) every loop. Each axis is from -1 to 1.                                                            |
-| [`driveFieldRelative(DoubleSupplier x, y, rotation)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands)    | Open loop, field relative: [`driveCartesian(x, y, rotation, heading)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) every loop.                                                                              |
-| [`driveToPose(Pose2d)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands)                                  | Drives to a pose with the [drive to pose controllers](../reference/mechanism-configs/mecanum-drive-config.md#drive-to-pose-controllers) until interrupted, then stops. |
-| [`driveToPose(Pose2d, Distance, Angle)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands)                 | The same, ending once the robot is within the tolerances.                                                                                                     |
-| [`isNear(Pose2d, Distance, Angle)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#auto-align-drive-to-pose)                      | Whether the robot is within the tolerances of a pose.                                                                                                         |
-| [`stop()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop)                                               | Commands zero speed, closed loop.                                                                                                                             |
+* **[`drive(Supplier<ChassisVelocities>)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands):** Closed loop, **robot relative**, until interrupted.
+* **[`driveFieldRelative(Supplier<ChassisVelocities>)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands):** Closed loop, **field relative**, until interrupted.
+* **[`drive(DoubleSupplier x, y, rotation)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands):** Open loop, robot relative: [`driveCartesian(x, y, rotation)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) every loop. Each axis is from -1 to 1.
+* **[`driveFieldRelative(DoubleSupplier x, y, rotation)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands):** Open loop, field relative: [`driveCartesian(x, y, rotation, heading)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) every loop.
+* **[`driveToPose(Pose2d)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands):** Drives to a pose with the [drive to pose controllers](../reference/mechanism-configs/mecanum-drive-config.md#drive-to-pose-controllers) until interrupted, then stops.
+* **[`driveToPose(Pose2d, Distance, Angle)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands):** The same, ending once the robot is within the tolerances.
+* **[`isNear(Pose2d, Distance, Angle)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#auto-align-drive-to-pose):** Whether the robot is within the tolerances of a pose.
+* **[`stop()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop):** Commands zero speed, closed loop.
 
 A [`SwerveInputStream`](../reference/swerve-input-stream/) drives a [`MecanumDrive`](../../api-reference/java-reference/mecanum/mecanum-drive.md) too, with the same deadbands, scaling and heading modes as on a swerve drive: [`SwerveInputStream.of(drive, x, y, rotation)`](../../api-reference/java-reference/swerve/swerve-input-stream.md).
 
@@ -183,6 +183,8 @@ These are outlines of the class: `config` is the [`MecanumDriveConfig`](../../ap
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 public class MecanumSubsystem extends SubsystemBase {
   private final MecanumDrive drive = new MecanumDrive(config);
@@ -248,7 +250,7 @@ A joystick's forward is negative Y and its right is positive X, so the sticks ar
 * Pushing left strafes left.
 * Pushing the right stick left turns counterclockwise.
 
-## Driving the wheels yourself
+## Drive the wheels yourself
 
 For anything the commands don't cover, call the drive's functions from your own command. Closed loop: [`setRobotRelativeChassisSpeeds`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop), [`setFieldRelativeChassisSpeeds`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop) and [`setWheelVelocities`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop). Open loop: [`driveCartesian`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop), [`drivePolar`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop), [`setWheelDutyCycles`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) and [`setWheelVoltages`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop), as WPILib's [`MecanumDrive`](../../api-reference/java-reference/mecanum/mecanum-drive.md) does. [MecanumDrive](../../api-reference/java-reference/mecanum/mecanum-drive.md) in the API reference lists them all.
 
@@ -260,7 +262,7 @@ When a move asks a wheel to go faster than [`withMaximumWheelSpeed`](../referenc
 
 ## Gains from simulation
 
-The gains in the example were found by driving the drive in simulation and changing one gain at a time. [Tune a mecanum drive](../how-to-tuning/live-tuning/mecanum-drive.md) does the same on a real robot. The robot weighs 30 lb, with 104 mm wheels 14 inches apart each way. Each motor's moment of inertia is a quarter of the robot's mass at the wheel's radius.
+The gains in the example were found by driving the drive in simulation and changing one gain at a time. [How do I tune a mecanum drive?](../how-to-tuning/live-tuning/mecanum-drive.md) does the same on a real robot. The robot weighs 30 lb, with 104 mm wheels 14 inches apart each way. Each motor's moment of inertia is a quarter of the robot's mass at the wheel's radius.
 
 | Wheel motors                        | Wheel kV | Wheel kP | Translation P | Rotation P |
 | ----------------------------------- | -------- | -------- | ------------- | ---------- |
@@ -310,7 +312,7 @@ Each pod is a WPILib `Encoder` reading meters, plus where the pod touches the fl
 
 ## Telemetry
 
-The drive publishes its pose, the gyro's heading, its chassis and wheel speeds and a `Field2d` under `NT:/Mechanisms/<name>`, and each wheel motor's own telemetry under `motors/<motor>`. [Mecanum drive telemetry](telemetry.md#mecanum-drive-telemetry) lists every key and its verbosity. At `HIGH` verbosity the drive also publishes the live tuning keys: see [Tune a mecanum drive](../how-to-tuning/live-tuning/mecanum-drive.md).
+The drive publishes its pose, the gyro's heading, its chassis and wheel speeds and a `Field2d` under `NT:/Mechanisms/<name>`, and each wheel motor's own telemetry under `motors/<motor>`. [Mecanum drive telemetry](telemetry.md#mecanum-drive-telemetry) lists every key and its verbosity. At `HIGH` verbosity the drive also publishes the live tuning keys: see [How do I tune a mecanum drive?](../how-to-tuning/live-tuning/mecanum-drive.md).
 
 ## Code reference
 
