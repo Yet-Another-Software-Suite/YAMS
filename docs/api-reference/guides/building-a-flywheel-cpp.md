@@ -90,7 +90,7 @@ flywheelConfig
 ```
 
 {% hint style="info" %}
-Moment of inertia is set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) via `WithMOI()`, not on [`FlyWheelConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/FlyWheelConfig.html). [`FlyWheelConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/FlyWheelConfig.html) only holds the roller diameter, telemetry name, and sim color.
+Moment of inertia is set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) through `WithMOI()`, not on [`FlyWheelConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/FlyWheelConfig.html). [`FlyWheelConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/FlyWheelConfig.html) only holds the roller diameter, telemetry name, and sim color.
 {% endhint %}
 
 **Check it:** the project builds.

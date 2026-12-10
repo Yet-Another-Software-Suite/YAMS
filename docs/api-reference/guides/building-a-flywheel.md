@@ -37,7 +37,7 @@ SmartMotorController motor = new TalonFXWrapper(
 {% step %}
 #### Create a [`FlyWheelConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/FlyWheelConfig.html)
 
-Wheel diameter is used for linear velocity conversion. Moment of inertia (for simulation) is set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) via `withMomentOfInertia`.
+Wheel diameter is used for linear velocity conversion. Moment of inertia (for simulation) is set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) through `withMomentOfInertia`.
 
 ```java
 FlyWheelConfig flywheelConfig = new FlyWheelConfig()

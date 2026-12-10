@@ -176,7 +176,7 @@ A real SPARK MAX or SPARK FLEX closes its loop onboard every millisecond. [`Spar
 ## Notes
 
 {% hint style="info" %}
-The three sim suppliers YAMS provides internally are [`ArmSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/ArmSimSupplier.html), [`ElevatorSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/ElevatorSimSupplier.html), and [`DCMotorSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/DCMotorSimSupplier.html). For most use cases, you do not construct these directly; the mechanism instantiates them automatically from the physical parameters in the configs (arm length, carriage weight, MOI, etc.).
+The three sim suppliers YAMS provides internally are [`ArmSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/ArmSimSupplier.html), [`ElevatorSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/ElevatorSimSupplier.html), and [`DCMotorSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/DCMotorSimSupplier.html). For most use cases, you do not construct these directly; the mechanism instantiates them automatically from the physical parameters in the configs (arm length, carriage weight, MOI, and others).
 {% endhint %}
 
 {% hint style="warning" %}

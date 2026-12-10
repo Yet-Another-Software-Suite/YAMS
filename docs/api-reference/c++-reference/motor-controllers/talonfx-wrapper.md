@@ -27,7 +27,7 @@ TalonFXWrapper(ctre::phoenix6::hardware::TalonFX* talon,
 | Parameter | Type                                 | Description                                                                   |
 | --------- | ------------------------------------ | ----------------------------------------------------------------------------- |
 | `talon`   | `ctre::phoenix6::hardware::TalonFX*` | TalonFX hardware object. Must outlive this wrapper.                           |
-| `dcMotor` | `wpi::math::DCMotor`                 | DC motor model used for simulation (e.g. `wpi::math::DCMotor::KrakenX60(1)`). |
+| `dcMotor` | `wpi::math::DCMotor`                 | DC motor model used for simulation (for example, `wpi::math::DCMotor::KrakenX60(1)`). |
 | `config`  | `SmartMotorControllerConfig*`        | Initial configuration to apply. Must outlive this wrapper.                    |
 
 ### Key methods
@@ -70,7 +70,7 @@ The `TalonFXWrapper` implements the full [`SmartMotorController`](smart-motor-co
 | `GetExternalEncoderMechanismVelocity` | `std::optional<wpi::units::turns_per_second_t> GetExternalEncoderMechanismVelocity()` | External encoder velocity in mechanism turns per second, empty if no external encoder is configured. |
 
 {% hint style="info" %}
-`GetExternalEncoderPosition()` / `GetExternalEncoderVelocity()` no longer exist. Use `GetExternalEncoderMechanismPosition()` / `GetExternalEncoderMechanismVelocity()`.
+To read an external encoder, use `GetExternalEncoderMechanismPosition()` and `GetExternalEncoderMechanismVelocity()`.
 {% endhint %}
 
 #### Motor status
@@ -232,10 +232,10 @@ yams::motorcontrollers::remote::TalonFXWrapper motor{&talon, wpi::math::DCMotor:
 
 ### CANdi
 
-A `CANdi` can be passed via `WithExternalEncoder(&candi)` for both `TalonFXWrapper` and `TalonFXSWrapper`. Because a CANdi has two PWM inputs (PWM1 and PWM2), YAMS cannot determine which port the encoder is wired to automatically. You must supply a vendor config that sets the correct `FeedbackSensorSource` (TalonFX) or `ExternalFeedbackSensorSource` (TalonFXS). See the examples in [SmartMotorController](smart-motor-controller.md#candi-as-external-encoder-talonfxwrapper-talonfxswrapper).
+A `CANdi` can be passed through `WithExternalEncoder(&candi)` for both `TalonFXWrapper` and `TalonFXSWrapper`. Because a CANdi has two PWM inputs (PWM1 and PWM2), YAMS cannot determine which port the encoder is wired to automatically. You must supply a vendor config that sets the correct `FeedbackSensorSource` (TalonFX) or `ExternalFeedbackSensorSource` (TalonFXS). See the examples in [SmartMotorController](smart-motor-controller.md#candi-as-external-encoder-talonfxwrapper-talonfxswrapper).
 
 {% hint style="warning" %}
-Without a vendor config that explicitly sets the sensor source, YAMS has no way to know which of the two PWM ports the CANdi encoder is connected to and the feedback loop will not work.
+Without a vendor config that explicitly sets the sensor source, YAMS has no way to know which of the two PWM ports the CANdi encoder is connected to and the feedback loop doesn't work.
 {% endhint %}
 
 ***
@@ -338,13 +338,13 @@ m_smc.emplace(&m_talonFXS, wpi::math::DCMotor::NEO(1),
 
 **Phoenix 6 required.** YAMS only supports Phoenix 6 for TalonFX and TalonFXS. Phoenix 5 is not supported.
 
-**Motion Magic.** When a trapezoidal or exponential profile is configured via `WithTrapezoidProfile` or `WithExponentialProfile`, YAMS uses CTRE Motion Magic control requests internally (`MotionMagicVoltage`, `MotionMagicExpoVoltage`, or the appropriate FOC variant). Phoenix 6 has no [LQR](../math/lqr-controller.md), so when an LQR is configured the closed loop runs on the SystemCore instead and an alert reports it.
+**Motion Magic.** When a trapezoidal or exponential profile is configured through `WithTrapezoidProfile` or `WithExponentialProfile`, YAMS uses CTRE Motion Magic control requests internally (`MotionMagicVoltage`, `MotionMagicExpoVoltage`, or the appropriate FOC variant). Phoenix 6 has no [LQR](../math/lqr-controller.md), so when an LQR is configured the closed loop runs on the SystemCore instead and an alert reports it.
 
 **FOC support.** Both wrappers support Field-Oriented Control for Kraken X60 and other FOC-capable motors. Call `EnableFOC()` / `DisableFOC()` on the wrapper to toggle FOC for the position and velocity control requests. Unlicensed devices ignore it (CTRE requires a Phoenix Pro license for FOC).
 
 On a `TalonFXWrapper`, the `DCMotor` decides FOC. The FOC version of the Kraken X60, Kraken X44 or Falcon 500, such as `DCMotor::KrakenX60FOC(1)`, drives with FOC, and the non-FOC version, such as `DCMotor::KrakenX60(1)`, drives without. Any other motor drives with FOC, Phoenix's default. `EnableFOC()` and `DisableFOC()` also switch the `DCMotor` to the matching version, so `GetDCMotor()` and the simulation always model the motor as the Talon FX drives it.
 
-**Configuration retries.** `TalonFXConfiguration` and `TalonFXSConfiguration` are built from `SmartMotorControllerConfig` and applied via the Phoenix 6 configurator. YAMS retries configuration on failure (every 10 ms, up to 10 times); `ForceConfigApply()` re-applies the whole configuration and returns the last status.
+**Configuration retries.** `TalonFXConfiguration` and `TalonFXSConfiguration` are built from `SmartMotorControllerConfig` and applied through the Phoenix 6 configurator. YAMS retries configuration on failure (every 10 ms, up to 10 times); `ForceConfigApply()` re-applies the whole configuration and returns the last status.
 
 **Gain slots.** Both wrappers support three closed loop gain slots (`SLOT_0` through `SLOT_2`). Attempting to activate `SLOT_3` throws `std::invalid_argument`.
 

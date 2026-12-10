@@ -6,7 +6,7 @@
 
 Builder for a simulated sensor that bridges real hardware I/O and the YAMS simulation framework. This is the C++ equivalent of the Java [`SensorConfig`](../../java-reference/config/sensor-config.md).
 
-Register typed fields backed by live hardware suppliers, then inject override values during simulation by match-time window or an arbitrary trigger callable. The finished config resolves to a `Sensor` instance via `GetSensor()`, which performs real/simulated value arbitration at runtime.
+Register typed fields backed by live hardware suppliers, then inject override values during simulation by match-time window or an arbitrary trigger callable. The finished config resolves to a `Sensor` instance through `GetSensor()`, which performs real/simulated value arbitration at runtime.
 
 ## Constructor
 

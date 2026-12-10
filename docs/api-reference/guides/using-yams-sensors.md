@@ -6,7 +6,7 @@
 
 ## Why wrap a sensor
 
-In simulation there is no real sensor, so code that waits for a beam break or a limit switch never sees it change. A YAMS [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html) fixes that. Your code reads it with the same call everywhere, and:
+In simulation there is no real sensor, so code that waits for a beam break or a limit switch never reads it change. A YAMS [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html) fixes that. Your code reads it with the same call everywhere, and:
 
 * **On the robot**, it returns the real reading, from the supplier you give it.
 * **In simulation**, it returns the value shown in the Sim GUI, which starts at the default you give it and which you can change by hand. You can also script it: make it read a value while a condition is true, such as the arm being at the angle where it breaks the beam.

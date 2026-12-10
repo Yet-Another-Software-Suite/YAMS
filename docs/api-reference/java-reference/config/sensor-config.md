@@ -5,7 +5,7 @@
 
 Builder for a simulated sensor that bridges real hardware I/O and the YAMS simulation framework. Attach typed fields backed by live hardware suppliers, then inject override values during simulation by match-time window or an arbitrary trigger.
 
-The finished config is resolved to a [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html) instance via [`getSensor()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html#getSensor%28%29), which performs real/simulated value arbitration at runtime: the hardware value is used normally, and the injected value takes over whenever its trigger is active.
+The finished config is resolved to a [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html) instance through [`getSensor()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html#getSensor%28%29), which performs real/simulated value arbitration at runtime: the hardware value is used normally, and the injected value takes over whenever its trigger is active.
 
 ## Constructor
 

@@ -3,7 +3,7 @@
 Package: `yams.core.units`\
 Javadoc: [`EasyCRT`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html)
 
-[`EasyCRT`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html) finds the absolute angle of a gear that turns more than once, from two absolute encoders on pinions with different tooth counts that both mesh with it. Each encoder only knows its angle within one of its own rotations, but the two readings together are unique over [`getUniqueRange()`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html#getUniqueRange%28%29), which is `lcm(encoderATeeth, encoderBTeeth) / sharedGearTeeth` rotations of the shared gear.
+[`EasyCRT`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html) finds the absolute angle of a gear that turns more than once, from two absolute encoders on pinions with different tooth counts that both mesh with it. Each encoder only reads its angle within one of its own rotations, but the two readings together are unique over [`getUniqueRange()`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html#getUniqueRange%28%29), which is `lcm(encoderATeeth, encoderBTeeth) / sharedGearTeeth` rotations of the shared gear.
 
 There is no config class. The whole API is one constructor and three methods.
 

@@ -16,7 +16,7 @@ This class is entirely static and requires no setup for basic voltage sag under 
 {% endhint %}
 
 {% hint style="info" %}
-The current draw registered here comes directly out of each mechanism's physics simulation, which derives current from the torque needed to produce a given acceleration. An unrealistic moment of inertia understates that current, and therefore the voltage sag [`BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html) computes. Set a real MOI via [`SmartMotorControllerConfig.withMomentOfInertia(...)`](../motor-controllers/smart-motor-controller-config.md) for more realistic results.
+The current draw registered here comes directly out of each mechanism's physics simulation, which derives current from the torque needed to produce a given acceleration. An unrealistic moment of inertia understates that current, and therefore the voltage sag [`BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html) computes. Set a real MOI through [`SmartMotorControllerConfig.withMomentOfInertia(...)`](../motor-controllers/smart-motor-controller-config.md) for more realistic results.
 {% endhint %}
 
 By default, before [`enableDischarge(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#enableDischarge%28double,org.wpilib.units.measure.Voltage,org.wpilib.units.measure.Resistance%29) is called, [`BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html) holds a constant resting voltage of `12V` and internal resistance of `20 mΩ`. That models voltage sag under combined load, but not a battery weakening over a match.
@@ -90,7 +90,7 @@ BatterySim.enableDischarge(15.0, Volts.of(12.6), MilliOhms.of(28));
 ```
 
 {% hint style="info" %}
-Keys and values should span the full `[0, 1]` state-of-charge range; `InterpolatingDoubleTreeMap` clamps to the nearest defined endpoint outside that range, so a table missing the low or high end will not sag realistically there.
+Keys and values should span the full `[0, 1]` state-of-charge range; `InterpolatingDoubleTreeMap` clamps to the nearest defined endpoint outside that range, so a table missing the low or high end doesn't sag realistically there.
 {% endhint %}
 
 ## Capacity derating

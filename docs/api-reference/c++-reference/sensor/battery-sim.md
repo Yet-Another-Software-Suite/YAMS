@@ -17,7 +17,7 @@ This class is entirely static and requires no setup for basic voltage sag under 
 {% endhint %}
 
 {% hint style="info" %}
-The current draw registered here comes directly out of each mechanism's physics simulation, which derives current from the torque needed to produce a given acceleration. An unrealistic moment of inertia understates that current, and therefore the voltage sag `BatterySim` computes. Set a real MOI via [`SmartMotorControllerConfig::WithMOI(...)`](../motor-controllers/smart-motor-controller-config.md) for more realistic results.
+The current draw registered here comes directly out of each mechanism's physics simulation, which derives current from the torque needed to produce a given acceleration. An unrealistic moment of inertia understates that current, and therefore the voltage sag `BatterySim` computes. Set a real MOI through [`SmartMotorControllerConfig::WithMOI(...)`](../motor-controllers/smart-motor-controller-config.md) for more realistic results.
 {% endhint %}
 
 ## Static fields
@@ -47,7 +47,7 @@ static bool HasCurrent(const void* id);
 | --------------- | --------------------------------------------------------------------------------------------------------- |
 | `RemoveCurrent` | Stops counting the given consumer's draw. `SmartMotorController` calls this for itself when it is closed. |
 | `Reset`         | Clears every tracked draw and resets discharge simulation to a fresh, fully charged, disabled state.      |
-| `HasCurrent`    | Whether a draw is currently tracked for `id`.                                                             |
+| `HasCurrent`    | Whether a draw is tracked for `id`.                                                             |
 
 ## Discharge simulation
 
@@ -108,7 +108,7 @@ yams::motorcontrollers::simulation::BatterySim::EnableDischarge(
 ```
 
 {% hint style="info" %}
-Keys and values should span the full `[0, 1]` state-of-charge range. Querying outside the range you defined returns the nearest endpoint's voltage instead of extrapolating, so a table missing the low or high end will not sag realistically there.
+Keys and values should span the full `[0, 1]` state-of-charge range. Querying outside the range you defined returns the nearest endpoint's voltage instead of extrapolating, so a table missing the low or high end doesn't sag realistically there.
 {% endhint %}
 
 ## Capacity derating

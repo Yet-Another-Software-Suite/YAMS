@@ -20,7 +20,7 @@ NovaWrapper(thrifty::Nova* nova, wpi::math::DCMotor motor, SmartMotorControllerC
 | Parameter | Type                          | Description                                                             |
 | --------- | ----------------------------- | ----------------------------------------------------------------------- |
 | `nova`    | `thrifty::Nova*`              | Nova hardware object. Must outlive this wrapper.                        |
-| `motor`   | `wpi::math::DCMotor`          | DC motor model used for simulation (e.g. `wpi::math::DCMotor::NEO(1)`). |
+| `motor`   | `wpi::math::DCMotor`          | DC motor model used for simulation (for example, `wpi::math::DCMotor::NEO(1)`). |
 | `config`  | `SmartMotorControllerConfig*` | Configuration to apply. Must outlive this wrapper.                      |
 
 `thrifty::Nova` comes from `<thrifty/nova/Nova.h>` and is created with a CAN bus, a CAN ID and a motor type, for example `thrifty::Nova nova{0, 3, thrifty::Motor::NEO};`.

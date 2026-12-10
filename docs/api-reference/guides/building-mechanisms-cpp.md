@@ -237,7 +237,7 @@ motorConfig
 
 **Check it:** the project builds.
 
-> **Note:** Drum radius does NOT go on [`ElevatorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ElevatorConfig.html); it's set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) via `WithMechanismCircumference`, `WithMechanismDiameter`, or `WithMechanismRadius`.
+> **Note:** Drum radius does NOT go on [`ElevatorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ElevatorConfig.html); it's set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) through `WithMechanismCircumference`, `WithMechanismDiameter`, or `WithMechanismRadius`.
 {% endstep %}
 
 {% step %}
@@ -369,7 +369,7 @@ void SimulationPeriodic() override { pivot_->SimIterate(); }
 {% endhint %}
 
 {% hint style="warning" %}
-`WithSubsystem(this)` must be set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) before constructing the motor controller. Without it, command scheduling will not work correctly.
+`WithSubsystem(this)` must be set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) before constructing the motor controller. Without it, command scheduling doesn't work correctly.
 {% endhint %}
 
 {% hint style="warning" %}

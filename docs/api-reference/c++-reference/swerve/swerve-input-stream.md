@@ -90,7 +90,7 @@ A stream copies `SwerveDriveConfig::WithMaximumChassisSpeed(...)`'s value (if se
   * Signature: `WithHeadingControl(std::function<bool()> trigger)`
 * **`WithAim`**: Rotates the robot to face `aimTarget` while translating. Enables `AIM` mode when trigger is `true`.
   * Signature: `WithAim(std::function<wpi::math::Pose2d()> aimTarget, std::function<bool()> trigger)`
-* **`WithAimLookahead`**: Aims from where the robot will be after the lookahead time, moving the pose along its field relative velocity.
+* **`WithAimLookahead`**: Aims from where the robot is going to be after the lookahead time, moving the pose along its field relative velocity.
   * Signature: `WithAimLookahead(wpi::units::second_t lookahead)`
 * **`WithAimFeedforward`**: Adds a feedforward to the aim rotation so the robot keeps up with a target whose direction is changing.
   * Signature: `WithAimFeedforward(wpi::math::SimpleMotorFeedforward<wpi::units::radians> feedforward)`
@@ -145,7 +145,7 @@ A stream copies `SwerveDriveConfig::WithMaximumChassisSpeed(...)`'s value (if se
 `SwerveInputStream` automatically selects the active drive mode each loop based on which suppliers are configured and active.
 
 * **`ANGULAR_VELOCITY`**: Default. Rotates using the angular-velocity axis (`WithControllerRotationAxis`).
-* **`HEADING`**: Controls robot heading via right-stick X/Y angle (or `WithHeading`). Active when `WithHeadingControl()` trigger is `true` and a heading source is configured.
+* **`HEADING`**: Controls robot heading through right-stick X/Y angle (or `WithHeading`). Active when `WithHeadingControl()` trigger is `true` and a heading source is configured.
 * **`AIM`**: Rotates to face a target `wpi::math::Pose2d`. Active when `WithAim()` trigger is `true` and a target is set.
 * **`TRANSLATION_ONLY`**: Suppresses rotation and holds the current heading. Active when `WithTranslationOnly()` trigger is `true`, or when no rotation source is configured.
 

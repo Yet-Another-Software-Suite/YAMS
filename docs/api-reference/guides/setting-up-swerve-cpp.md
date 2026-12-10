@@ -341,7 +341,7 @@ At `TelemetryVerbosity::HIGH`, `SwerveDrive<N>` also publishes a live tuning com
 ## Notes
 
 {% hint style="warning" %}
-`WithSubsystem(this)` must be set on every [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) **and** on [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html) before construction. Without it, command scheduling will not work correctly.
+`WithSubsystem(this)` must be set on every [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) **and** on [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html) before construction. Without it, command scheduling doesn't work correctly.
 {% endhint %}
 
 {% hint style="info" %}

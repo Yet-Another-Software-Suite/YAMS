@@ -34,7 +34,7 @@ All methods return `ElevatorConfig&` for chaining.
 * **`WithAngle(wpi::units::degree_t angle)`**: Angle of the elevator in its movement plane, for Mechanism2d and `GetPose3d()` (default: `90_deg`, vertical)
 * **`WithMechanismPositionConfig(const MechanismPositionConfig& config)`**: Where the mechanism is on the robot, for `GetPose3d()`, and the plane it moves in. See [MechanismPositionConfig](mechanism-position-config.md)
 
-> **Note:** Drum or sprocket size is configured on `SmartMotorControllerConfig` via `.WithMechanismCircumference(circumference)` or `.WithMechanismCircumference(gearPitch, teeth)`, and the starting height via `.WithStartingPosition(wpi::units::meter_t)`. In simulation the `Elevator` constructor throws an `ElevatorConfigurationException` if the carriage mass, minimum height, maximum height, starting position or mechanism circumference is missing. Cascading elevator stages are configured via `SmartMotorControllerConfig::WithCascadingElevatorStages(int stages)`.
+> **Note:** Drum or sprocket size is configured on `SmartMotorControllerConfig` through `.WithMechanismCircumference(circumference)` or `.WithMechanismCircumference(gearPitch, teeth)`, and the starting height through `.WithStartingPosition(wpi::units::meter_t)`. In simulation the `Elevator` constructor throws an `ElevatorConfigurationException` if the carriage mass, minimum height, maximum height, starting position or mechanism circumference is missing. Cascading elevator stages are configured through `SmartMotorControllerConfig::WithCascadingElevatorStages(int stages)`.
 
 ***
 

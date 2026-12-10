@@ -10,7 +10,7 @@ The gains in this guide are placeholders, as [the overview](guides.md#the-gains-
 {% step %}
 #### Create and configure the [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)
 
-Follow [Configuring a Motor Controller](configuring-a-motor.md) to build the [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) for your arm joint. Use `ArmFeedforward` in the config and set soft limits that match your physical range of motion. The arm's moment of inertia (for simulation) and starting position are also set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html), via `withMomentOfInertia(length, mass)` and `withStartingPosition(angle)`.
+Follow [Configuring a Motor Controller](configuring-a-motor.md) to build the [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) for your arm joint. Use `ArmFeedforward` in the config and set soft limits that match your physical range of motion. The arm's moment of inertia (for simulation) and starting position are also set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html), through `withMomentOfInertia(length, mass)` and `withStartingPosition(angle)`.
 
 **Check it:** the project builds.
 {% endstep %}

@@ -45,8 +45,8 @@ All methods return `SwerveModuleConfig&` for chaining.
 * **`WithAbsoluteEncoderGearing`** (`const gearing::GearBox& gearing`): Gearing between the absolute encoder shaft and the azimuth mechanism.
 * **`WithAbsoluteEncoderOffset`** (`wpi::units::degree_t offset`): Offset so zero corresponds to the wheel pointing forward, bevel left.
 * **`WithLocation`** (`wpi::math::Translation2d location`): Module position from the robot center (X forward, Y left), in meters.
-* **`WithLocation`** (`wpi::units::meter_t front, wpi::units::meter_t left`): Module position via separate forward/left distances.
-* **`WithLocation`** (`wpi::units::meter_t distance, wpi::units::degree_t angle`): Module position via polar coordinates from the center of rotation.
+* **`WithLocation`** (`wpi::units::meter_t front, wpi::units::meter_t left`): Module position through separate forward/left distances.
+* **`WithLocation`** (`wpi::units::meter_t distance, wpi::units::degree_t angle`): Module position through polar coordinates from the center of rotation.
 * **`WithWheelRadius`** (`wpi::units::meter_t radius`): Wheel radius; derives the circumference used for linear-distance conversion and applies it to the drive motor's `SmartMotorControllerConfig::WithMechanismCircumference(...)`.
 * **`WithWheelDiameter`** (`wpi::units::meter_t diameter`): Wheel diameter; derives the circumference used for linear-distance conversion and applies it to the drive motor's `SmartMotorControllerConfig::WithMechanismCircumference(...)`.
 * **`WithVelocityDeadband`** (`wpi::units::meters_per_second_t speed`): Below this speed, the module holds its current azimuth instead of tracking.
@@ -62,7 +62,7 @@ All methods return `SwerveModuleConfig&` for chaining.
 
 ## DataLog telemetry
 
-`SwerveModuleConfig` has no `WithDataLogName(...)` method: DataLog output is configured on a [`telemetry::SwerveModuleTelemetryConfig`](swerve-module.md#telemetry-and-datalog) and wired in via `WithTelemetry(name, SwerveModuleTelemetryConfig)`:
+`SwerveModuleConfig` has no `WithDataLogName(...)` method: DataLog output is configured on a [`telemetry::SwerveModuleTelemetryConfig`](swerve-module.md#telemetry-and-datalog) and wired in through `WithTelemetry(name, SwerveModuleTelemetryConfig)`:
 
 ```cpp
 SwerveModuleConfig frontLeftConfig{&driveMotorFL, &azimuthMotorFL};
@@ -76,7 +76,7 @@ frontLeftConfig.WithWheelRadius(wpi::units::meter_t{0.0508})
 `SwerveModuleTelemetryConfig{TelemetryVerbosity}` is shorthand for `SwerveModuleTelemetryConfig{}.WithTelemetryVerbosity(verbosity)`.
 
 {% hint style="warning" %}
-This DataLog name is independent of the drive-level one configured via `SwerveDriveConfig::WithTelemetry(name, SwerveDriveTelemetryConfig)` (neither cascades to the other) and does **not** cascade to this module's drive/azimuth motors. To get field-level DataLog control (or a DataLog name) on the drive or azimuth motor itself, configure that motor's own `SmartMotorControllerConfig::WithTelemetry(name, SmartMotorControllerTelemetryConfig)` before constructing the `SwerveModule`; see [SmartMotorControllerTelemetryConfig](../motor-controllers/smart-motor-controller-telemetry-config.md).
+This DataLog name is independent of the drive-level one configured through `SwerveDriveConfig::WithTelemetry(name, SwerveDriveTelemetryConfig)` (neither cascades to the other) and does **not** cascade to this module's drive/azimuth motors. To get field-level DataLog control (or a DataLog name) on the drive or azimuth motor itself, configure that motor's own `SmartMotorControllerConfig::WithTelemetry(name, SmartMotorControllerTelemetryConfig)` before constructing the `SwerveModule`; see [SmartMotorControllerTelemetryConfig](../motor-controllers/smart-motor-controller-telemetry-config.md).
 {% endhint %}
 
 ***
@@ -99,7 +99,7 @@ This DataLog name is independent of the drive-level one configured via `SwerveDr
   * Signature: `wpi::units::degree_t GetAbsoluteEncoderAngle() const`
 * **`GetRawAbsoluteEncoderAngle`**: Absolute encoder angle supplier without offsets applied. Falls back to the azimuth motor's mechanism position (plus its external encoder zero offset, on a real robot) if no encoder supplier is set.
   * Signature: `std::function<wpi::units::degree_t()> GetRawAbsoluteEncoderAngle() const`
-* **`GetAbsoluteEncoderSupplier`**: The absolute encoder supplier, if configured via `WithAbsoluteEncoder()`.
+* **`GetAbsoluteEncoderSupplier`**: The absolute encoder supplier, if configured through `WithAbsoluteEncoder()`.
   * Signature: `std::optional<std::function<wpi::units::degree_t()>> GetAbsoluteEncoderSupplier() const`
 * **`GetSwerveModuleTelemetryConfig`**: The explicit config passed to `WithTelemetry(name, SwerveModuleTelemetryConfig)`, if any. Moves it out; intended to be called exactly once, by `SwerveModule` itself.
   * Signature: `std::optional<telemetry::SwerveModuleTelemetryConfig> GetSwerveModuleTelemetryConfig()`

@@ -42,7 +42,7 @@ All methods return `SwerveDriveConfig&` for chaining.
 * **`WithMaximumChassisSpeed`** (`wpi::units::meters_per_second_t speed, wpi::units::degrees_per_second_t angularVelocity`): Maximum chassis linear/angular speeds used for wheel-speed desaturation.
 * **`WithMaximumModuleSpeed`** (`wpi::units::meters_per_second_t speed`): Maximum module linear speed used for wheel-speed desaturation.
 * **`WithCenterOfRotation`** (`wpi::math::Translation2d center`): Overrides the chassis center of rotation (default is the robot center).
-* **`WithCenterOfRotation`** (`wpi::units::meter_t forward, wpi::units::meter_t left`): Overrides the center of rotation via forward/left distances.
+* **`WithCenterOfRotation`** (`wpi::units::meter_t forward, wpi::units::meter_t left`): Overrides the center of rotation through forward/left distances.
 * **`WithDiscretizationTime`** (`wpi::units::second_t dt`): Discretization timestep used to compensate for `ChassisVelocities` skew.
 * **`WithSimDiscretizationTime`** (`wpi::units::second_t dt`): Discretization timestep used only in simulation. Falls back to `WithDiscretizationTime` if unset.
 * **`WithGyroAngularVelocityScaleFactor`** (`double scaleFactor`): Scale factor `[0, 1]` applied to gyro angular velocity for skew correction on the real robot.
@@ -72,7 +72,7 @@ The [`SwerveDrive`](swerve-drive.md) calls the gyro supplier given to `WithRotat
 
 ## DataLog telemetry
 
-`SwerveDriveConfig` has no `WithDataLogName(...)` method: DataLog output is configured on a [`SwerveDriveTelemetryConfig`](swerve-drive.md#telemetry-and-datalog) and wired in via `WithTelemetry(name, SwerveDriveTelemetryConfig)`:
+`SwerveDriveConfig` has no `WithDataLogName(...)` method: DataLog output is configured on a [`SwerveDriveTelemetryConfig`](swerve-drive.md#telemetry-and-datalog) and wired in through `WithTelemetry(name, SwerveDriveTelemetryConfig)`:
 
 ```cpp
 SwerveDriveConfig driveConfig;

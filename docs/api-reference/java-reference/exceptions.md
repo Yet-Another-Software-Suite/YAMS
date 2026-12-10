@@ -21,7 +21,7 @@ Most exceptions are thrown during motor controller or mechanism construction if 
 | [`PivotConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/PivotConfigurationException.html)                 | Required [`PivotConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/PivotConfig.html) fields are missing                                              |
 | [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html)  | The [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) is invalid or missing required options                |
 | [`SwerveDriveConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SwerveDriveConfigurationException.html)           | Required [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html) fields are missing                                        |
-| [`MotorNotPresentException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/MotorNotPresentException.html)                    | A mechanism has no motor controller (defined, but not currently thrown by YAMS itself) |
+| [`MotorNotPresentException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/MotorNotPresentException.html)                    | A mechanism has no motor controller (defined, but not thrown by YAMS itself) |
 | [`InvalidStageGivenException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/InvalidStageGivenException.html)                  | A gear stage string is not in `"IN:OUT"` format                                        |
 | [`NoStagesGivenException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/NoStagesGivenException.html)                      | A [`GearBox`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/GearBox.html) or [`Sprocket`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/Sprocket.html) was constructed with an empty stage list                     |
 
@@ -38,7 +38,7 @@ SomeConfigurationException(String message, String result, String remedyFunction)
 | Parameter        | Description                                             |
 | ---------------- | ------------------------------------------------------- |
 | `message`        | Description of what is missing or invalid               |
-| `result`         | What behavior will be broken without this configuration |
+| `result`         | What behavior breaks without this configuration |
 | `remedyFunction` | The builder method to call to fix the problem           |
 
 The remaining exceptions take simpler arguments:

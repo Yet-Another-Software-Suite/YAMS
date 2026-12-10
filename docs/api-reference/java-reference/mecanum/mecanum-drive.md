@@ -98,7 +98,7 @@ A closed loop controller run on the SystemCore, such as a Nova's or an A301's, w
 ## Auto-align (drive to pose)
 
 * **`driveToPoseSetpoint(Pose2d targetPose)`** (returns `ChassisVelocities`): One loop's robot relative velocities toward `targetPose` from the configured PID controllers. Throws `MecanumDriveConfigurationException` if either is not configured.
-* **`driveToPoseSetpoint(Pose2d targetPose, Pose2d currentPose, Rotation2d heading)`** (returns `ChassisVelocities`): Same, from a given pose and heading (e.g. replayed from a log).
+* **`driveToPoseSetpoint(Pose2d targetPose, Pose2d currentPose, Rotation2d heading)`** (returns `ChassisVelocities`): Same, from a given pose and heading (for example, replayed from a log).
 * **`isNear(Pose2d pose, Distance translationTolerance, Angle rotationTolerance)`** (returns `boolean`): Whether the robot is within both tolerances of `pose`.
 * **`getDistanceFromPose(Pose2d pose)`** (returns `Distance`): Distance from `pose` to the robot.
 * **`getAngleDifferenceFromPose(Pose2d pose)`** (returns `Angle`): Heading difference between the robot and `pose`.
