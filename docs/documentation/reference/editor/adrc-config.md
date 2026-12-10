@@ -139,13 +139,11 @@ td.update(setpoint);
 double smoothSetpoint = td.getY();
 ```
 
-| Method                                               | What it does                                                                          |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `TrackingDifferentiator(method, sampleTime, params)` | A differentiator, with the sample time in seconds. Empty parameters use the defaults. |
-| `update(reference)`                                  | Advances one sample.                                                                  |
-| `getY()`, `getYd()`, `getYdd()`                      | The smooth setpoint and its first and second derivatives.                             |
-| [`reset(value)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#resetting)                                       | Starts at a value, at rest.                                                           |
-| `setParameters(params)`, `setSampleTime(sampleTime)` | Change them; an invalid value throws and keeps the old ones.                          |
+* **`TrackingDifferentiator(method, sampleTime, params)`:** A differentiator, with the sample time in seconds. Empty parameters use the defaults.
+* **`update(reference)`:** Advances one sample.
+* **`getY()`, `getYd()`, `getYdd()`:** The smooth setpoint and its first and second derivatives.
+* **[`reset(value)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#resetting):** Starts at a value, at rest.
+* **`setParameters(params)`, `setSampleTime(sampleTime)`:** Change them; an invalid value throws and keeps the old ones.
 
 ## Code reference
 

@@ -31,11 +31,18 @@ A wrong angle is more than a wrong number on the dashboard. An [`ArmFeedforward`
 
 <figure><img src="../../../.gitbook/assets/smc-starting-position-kg.gif" alt="Animation of the same arm with the same tuned kG of 0.60 volts, moving from straight up at 90 degrees down past level and back. The arm is straight up when the robot turns on. With no starting position YAMS thinks the arm is 90 degrees below where it really is, so kG gives its full voltage when the arm is straight up and needs none, gives almost none when the arm is level and needs the most, and pushes the arm down once it is below level. With withStartingPosition of 90 degrees, the voltage kG gives matches the voltage needed to hold the arm at every angle."><figcaption><p>The same tuned <code>kG</code>. Without the starting position it is applied at the wrong angles.</p></figcaption></figure>
 
-| The arm is really | Needed to hold it | `kG` gives, with no starting position | What happens                                                  |
-| ----------------- | ----------------- | ------------------------------------- | ------------------------------------------------------------- |
-| Straight up, 90°  | Nothing           | All of `kG`                           | The arm is pushed away from where it should rest              |
-| Level, 0°         | All of `kG`       | Nothing                               | The arm sags, and the PID has to make up the whole difference |
-| Below level, -20° | Most of `kG`      | A negative voltage                    | The arm is pushed down, the wrong way                         |
+* **Straight up, 90°**
+  * Needed to hold it: Nothing
+  * `kG` gives, with no starting position: All of `kG`
+  * What happens: The arm is pushed away from where it should rest
+* **Level, 0°**
+  * Needed to hold it: All of `kG`
+  * `kG` gives, with no starting position: Nothing
+  * What happens: The arm sags, and the PID has to make up the whole difference
+* **Below level, -20°**
+  * Needed to hold it: Most of `kG`
+  * `kG` gives, with no starting position: A negative voltage
+  * What happens: The arm is pushed down, the wrong way
 
 So set the starting position before you tune `kG`. A `kG` tuned on an arm with the wrong zero only looks right at the one angle it was tuned at.
 
@@ -89,9 +96,11 @@ The encoders each wrapper accepts are listed in the [feature matrix](../feature-
 
 **Supported on every motor controller.** Every controller accepts an external encoder, but only ones it can read itself. An encoder from another vendor cannot be used. An A301 only accepts its own absolute encoder, which is on its output shaft, after its gearbox: pass the `A301` itself, as in `.withExternalEncoder(a301)`. The A301 does not report that encoder's velocity, so YAMS takes it from the built in encoder.
 
-| TalonFX               | TalonFXS              | SPARK MAX / Flex                                                                                              | Thrifty Nova                                                    | A301                             |
-| --------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | -------------------------------- |
-| ✅ `CANcoder`, `CANdi` | ✅ `CANcoder`, `CANdi` | ✅ its absolute encoder, its alternate (MAX) or external (Flex) quadrature encoder, or a REV `DetachedEncoder` | ✅ data port absolute or quadrature encoder, Thrifty CAN encoder | ⚠️ its own absolute encoder only |
+* **TalonFX:** ✅ `CANcoder`, `CANdi`
+* **TalonFXS:** ✅ `CANcoder`, `CANdi`
+* **SPARK MAX / Flex:** ✅ its absolute encoder, its alternate (MAX) or external (Flex) quadrature encoder, or a REV `DetachedEncoder`
+* **Thrifty Nova:** ✅ data port absolute or quadrature encoder, Thrifty CAN encoder
+* **A301:** ⚠️ its own absolute encoder only
 
 ## `withExternalEncoderGearing`
 
@@ -158,9 +167,11 @@ The range is one rotation.
 
 **Not the same everywhere.** Each motor controller accepts only the ranges its encoder can read, and throws a `SmartMotorControllerConfigurationException` for any other. Without an absolute encoder, the range has no effect.
 
-| TalonFX                                                   | TalonFXS                                                  | SPARK MAX / Flex                                                                                          | Thrifty Nova                                                                                                                       | A301                                 |
-| --------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| ✅ `CANcoder`, `CANdi`: any range from \[-1, 0) to \[0, 1) | ✅ `CANcoder`, `CANdi`: any range from \[-1, 0) to \[0, 1) | ⚠️ its absolute encoder: any range from \[-1, 0) to \[0, 1). A `DetachedEncoder`: \[-0.5, 0.5) or \[0, 1) | ✅ any range. With the encoder closing the loop, \[0, 1) or continuous wrapping runs on the Nova, any other range on the SystemCore | ✅ any range from \[-1, 0) to \[0, 1) |
+* **TalonFX:** ✅ `CANcoder`, `CANdi`: any range from \[-1, 0) to \[0, 1)
+* **TalonFXS:** ✅ `CANcoder`, `CANdi`: any range from \[-1, 0) to \[0, 1)
+* **SPARK MAX / Flex:** ⚠️ its absolute encoder: any range from \[-1, 0) to \[0, 1). A `DetachedEncoder`: \[-0.5, 0.5) or \[0, 1)
+* **Thrifty Nova:** ✅ any range. With the encoder closing the loop, \[0, 1) or continuous wrapping runs on the Nova, any other range on the SystemCore
+* **A301:** ✅ any range from \[-1, 0) to \[0, 1)
 
 ## `withUseExternalFeedbackEncoder`
 

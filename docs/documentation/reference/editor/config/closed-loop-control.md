@@ -53,11 +53,18 @@ Replaces the slot's PID, LQR and feedforward with an ADRC, written by FRC Team 8
 
 These are only places to start, so the first move is gentle and you can see which way to go. Every mechanism ends up somewhere else. Tune the [feedforward](feedforward.md#withfeedforward) first, with these PID gains at 0.
 
-| Mechanism          | Start `kP` at | Which means                                                | Start `kI`, `kD` at |
-| ------------------ | ------------- | ---------------------------------------------------------- | ------------------- |
-| Arm, pivot, turret | `10`          | 10 V per rotation of error, about 0.3 V at 10° off         | `0`, `0`            |
-| Elevator           | `10`          | 10 V per meter of error, 1 V at 10 cm off                  | `0`, `0`            |
-| Flywheel, roller   | `0.1`         | 0.1 V per rotation per second of error, 1 V at 600 RPM off | `0`, `0`            |
+* **Arm, pivot, turret**
+  * Start `kP` at: `10`
+  * Which means: 10 V per rotation of error, about 0.3 V at 10° off
+  * Start `kI`, `kD` at: `0`, `0`
+* **Elevator**
+  * Start `kP` at: `10`
+  * Which means: 10 V per meter of error, 1 V at 10 cm off
+  * Start `kI`, `kD` at: `0`, `0`
+* **Flywheel, roller**
+  * Start `kP` at: `0.1`
+  * Which means: 0.1 V per rotation per second of error, 1 V at 600 RPM off
+  * Start `kI`, `kD` at: `0`, `0`
 
 Graph the position (or velocity) against the setpoint and make small moves:
 
@@ -131,9 +138,11 @@ A mechanism with ends, whose absolute encoder must read across zero (such as an 
 
 An encoder's own range has its own limits: see [`withWrapping`](encoders.md#withwrapping).
 
-| TalonFX | TalonFXS | SPARK MAX / Flex | Thrifty Nova                                                                                                               | A301 |
-| ------- | -------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------- | ---- |
-| ✅       | ✅        | ✅                | ✅ on the Nova; an absolute encoder geared to the mechanism [on the SystemCore](closed-loop-control.md#where-the-loop-runs) | ✅    |
+* **TalonFX:** ✅
+* **TalonFXS:** ✅
+* **SPARK MAX / Flex:** ✅
+* **Thrifty Nova:** ✅ on the Nova; an absolute encoder geared to the mechanism [on the SystemCore](closed-loop-control.md#where-the-loop-runs)
+* **A301:** ✅
 
 ## `withClosedLoopControllerMaximumVoltage`
 
@@ -147,9 +156,11 @@ Caps the voltage the closed loop controller may ask for.
 
 **Not supported everywhere.** On a TalonFX or TalonFXS it is applied as the peak forward and reverse voltage. On a SPARK or Thrifty Nova it throws a `SmartMotorControllerConfigurationException` unless the loop runs on the SystemCore. An A301's loop always runs on the SystemCore, so it always works there.
 
-| TalonFX | TalonFXS | SPARK MAX / Flex                                                                                                                                           | Thrifty Nova                                                                                                                                                                                                                             | A301 |
-| ------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
-| ✅       | ✅        | ⚠️ only with an exponential profile, an [LQR controller](../../../understanding/lqr-controllers.md) or an [ADRC](../../../understanding/adrc-controllers/) | ⚠️ only when the loop runs on the SystemCore, such as with an exponential profile, a velocity trapezoidal profile, an [LQR controller](../../../understanding/lqr-controllers.md) or an [ADRC](../../../understanding/adrc-controllers/) | ✅    |
+* **TalonFX:** ✅
+* **TalonFXS:** ✅
+* **SPARK MAX / Flex:** ⚠️ only with an exponential profile, an [LQR controller](../../../understanding/lqr-controllers.md) or an [ADRC](../../../understanding/adrc-controllers/)
+* **Thrifty Nova:** ⚠️ only when the loop runs on the SystemCore, such as with an exponential profile, a velocity trapezoidal profile, an [LQR controller](../../../understanding/lqr-controllers.md) or an [ADRC](../../../understanding/adrc-controllers/)
+* **A301:** ✅
 
 ## Where the loop runs
 
@@ -165,9 +176,11 @@ Changes how often the SystemCore loop runs. The default is 20 ms. It does not ch
 
 **Not supported everywhere.** Where it is not supported it throws an `IllegalArgumentException` on a TalonFX or TalonFXS, and a `SmartMotorControllerConfigurationException` on a SPARK or Thrifty Nova. Outside closed loop mode it throws an `IllegalArgumentException` on a Nova or an A301.
 
-| TalonFX | TalonFXS | SPARK MAX / Flex                                                                                      | Thrifty Nova                                                                                                                                                                        | A301                        |
-| ------- | -------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| ❌       | ❌        | ⚠️ only with an exponential profile or an [LQR controller](../../../understanding/lqr-controllers.md) | ⚠️ only when the loop runs on the SystemCore, such as with an exponential profile, a velocity trapezoidal profile or an [LQR controller](../../../understanding/lqr-controllers.md) | ⚠️ only in closed loop mode |
+* **TalonFX:** ❌
+* **TalonFXS:** ❌
+* **SPARK MAX / Flex:** ⚠️ only with an exponential profile or an [LQR controller](../../../understanding/lqr-controllers.md)
+* **Thrifty Nova:** ⚠️ only when the loop runs on the SystemCore, such as with an exponential profile, a velocity trapezoidal profile or an [LQR controller](../../../understanding/lqr-controllers.md)
+* **A301:** ⚠️ only in closed loop mode
 
 ## `withLinearClosedLoopController`
 

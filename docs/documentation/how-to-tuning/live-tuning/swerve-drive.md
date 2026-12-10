@@ -10,11 +10,15 @@ To learn these steps first, go through the [Swerve Drive tutorial's Tune it step
 
 [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) has its own tuning command and its own keys. It can tune three things, one at a time:
 
-| Mode                  | Turn it on with           | What it does                                                                       |
-| --------------------- | ------------------------- | ---------------------------------------------------------------------------------- |
-| Module azimuth motors | `modules/azimuth/enabled` | Turns every module to an angle you type.                                           |
-| Module drive motors   | `modules/drive/enabled`   | Runs every module's drive motor at a velocity you type.                            |
-| Auto-align            | `autoalign/enabled`       | Drives the robot to a pose you type, using the translation and rotation PID gains. |
+* **Module azimuth motors**
+  * Turn it on with: `modules/azimuth/enabled`
+  * What it does: Turns every module to an angle you type.
+* **Module drive motors**
+  * Turn it on with: `modules/drive/enabled`
+  * What it does: Runs every module's drive motor at a velocity you type.
+* **Auto-align**
+  * Turn it on with: `autoalign/enabled`
+  * What it does: Drives the robot to a pose you type, using the translation and rotation PID gains.
 
 | What                    | Where it is published           |
 | ----------------------- | ------------------------------- |
@@ -72,14 +76,24 @@ Always start on the real robot with it lifted on blocks, and every wheel clear o
 
 <figure><img src="../../.gitbook/assets/live-tuning-swerve-azimuth-kp-kd.gif" alt="A recording of AdvantageScope live tuning an MK4i L3 module's azimuth in simulation, with a SparkMax and a CANCoder, stepping the angle between 0 and 60 degrees. With kD at 0: kP 100000 oscillates about 10 degrees each way and never settles, kP 300 overshoots about 12 degrees then settles, kP 2 crawls and falls short, kP 1000 oscillates about 8 degrees each way, and kP 100 is fast with no overshoot. Then, with kP raised to 200: kD 15 wobbles about 8 degrees, kD 2.5 buzzes slightly, kD 0 overshoots about 6 degrees, and kD 1 is fast with no overshoot."><figcaption><p>Tuning kP, then kD, on an MK4i L3 azimuth in simulation. Sometimes kP is all you need. Optimal solutions (including power optimization) can involve feedforward, however.</p></figcaption></figure>
 
-| You type (`NT:/Tuning/<name>/`)           | Units             | What it is                                                                                                                                            |
-| ----------------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `modules/azimuth/enabled`                 | Boolean           | Hold the angle while `true`.                                                                                                                          |
-| `modules/azimuth/angle`                   | Degrees           | Target angle for every module.                                                                                                                        |
-| `modules/azimuth/feedback/p`, `i`, `d`    | PID gains         | Azimuth motor feedback gains.                                                                                                                         |
-| `modules/azimuth/feedforward/s`, `v`, `a` | Feedforward gains | Azimuth motor kS, kV, kA.                                                                                                                             |
-| `modules/azimuth/voltage/enabled`         | Boolean           | Turn the azimuth motors at `voltage/setpoint` instead of holding the angle. See [Characterize the modules](swerve-drive.md#characterize-the-modules). |
-| `modules/azimuth/voltage/setpoint`        | Volts             | Voltage for every azimuth motor.                                                                                                                      |
+* **`modules/azimuth/enabled`**
+  * Units: Boolean
+  * What it is: Hold the angle while `true`.
+* **`modules/azimuth/angle`**
+  * Units: Degrees
+  * What it is: Target angle for every module.
+* **`modules/azimuth/feedback/p`, `i`, `d`**
+  * Units: PID gains
+  * What it is: Azimuth motor feedback gains.
+* **`modules/azimuth/feedforward/s`, `v`, `a`**
+  * Units: Feedforward gains
+  * What it is: Azimuth motor kS, kV, kA.
+* **`modules/azimuth/voltage/enabled`**
+  * Units: Boolean
+  * What it is: Turn the azimuth motors at `voltage/setpoint` instead of holding the angle. See [Characterize the modules](swerve-drive.md#characterize-the-modules).
+* **`modules/azimuth/voltage/setpoint`**
+  * Units: Volts
+  * What it is: Voltage for every azimuth motor.
 
 Watch one azimuth motor's `mechanism/position` against its `closedloop/setpoint/position`, or the module arrows on the Swerve tab.
 

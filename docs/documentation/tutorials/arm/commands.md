@@ -17,11 +17,18 @@ The [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanism
 
 The [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) makes the commands. Your class only hands them out, so that the rest of the robot code never touches the motor directly.
 
-| What it does                                                  | Java, Commands v2             | Java, Commands v3             | C++                              |
-| ------------------------------------------------------------- | ----------------------------- | ----------------------------- | -------------------------------- |
-| Go to an angle and hold it. It never ends on its own.         | [`arm.run(angle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)              | [`arm.setAngle(angle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)         | `m_arm->Run(angle)`              |
-| Go to an angle, and end when the arm is within the tolerance. | [`arm.runTo(angle, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) | [`arm.runTo(angle, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) | `m_arm->RunTo(angle, tolerance)` |
-| Drive at a duty cycle from -1 to 1, with the closed loop off. | [`arm.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)          | [`arm.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)          | `m_arm->Set(dutycycle)`          |
+* **Go to an angle and hold it. It never ends on its own.**
+  * Java, Commands v2: [`arm.run(angle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)
+  * Java, Commands v3: [`arm.setAngle(angle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)
+  * C++: `m_arm->Run(angle)`
+* **Go to an angle, and end when the arm is within the tolerance.**
+  * Java, Commands v2: [`arm.runTo(angle, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)
+  * Java, Commands v3: [`arm.runTo(angle, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)
+  * C++: `m_arm->RunTo(angle, tolerance)`
+* **Drive at a duty cycle from -1 to 1, with the closed loop off.**
+  * Java, Commands v2: [`arm.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)
+  * Java, Commands v3: [`arm.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)
+  * C++: `m_arm->Set(dutycycle)`
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}

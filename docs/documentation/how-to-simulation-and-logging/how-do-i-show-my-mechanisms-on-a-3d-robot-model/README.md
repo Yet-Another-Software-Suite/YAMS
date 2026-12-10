@@ -224,22 +224,20 @@ Put them in a folder named `Robot_<name>`, such as `Robot_Dozer`, with a `config
 
 AdvantageScope moves each component from where its `zeroedRotations` and `zeroedPosition` put it, by the pose you publish. Set them so that each part sits at the origin as YAMS's pose for it at zero expects:
 
-| Component            | Zeroed at the origin                                                                       |
-| -------------------- | ------------------------------------------------------------------------------------------ |
-| An arm or pivot      | Its axis at the origin, pointing along +X at 0° (+Y in the YZ plane)                       |
-| An elevator carriage | The carriage's reference point, the point you gave as its relative position, at the origin |
-| A flywheel           | Its axle at the origin                                                                     |
-| A part on another    | As for its own kind: its relative position is from its parent, not the robot               |
+* **An arm or pivot:** Its axis at the origin, pointing along +X at 0° (+Y in the YZ plane)
+* **An elevator carriage:** The carriage's reference point, the point you gave as its relative position, at the origin
+* **A flywheel:** Its axle at the origin
+* **A part on another:** As for its own kind: its relative position is from its parent, not the robot
 
 To set them:
 
 1. Publish a zeroed robot pose every loop, such as `Telemetry.log("Robot/ZeroPose", Pose2d.ZERO, Pose2d.struct);`, select it as the robot's pose in AdvantageScope, and pick the "Axes" field, which shows the origin.
 2. Adjust the model's `rotations`, then its `position`, until the robot is upright, facing +X, with its center on the origin and its wheels on the floor.
 3. Publish an array of zeroed poses, one for each component, such as `Telemetry.log("Robot/ZeroComponents", new Pose3d[] {Pose3d.ZERO, Pose3d.ZERO, Pose3d.ZERO}, Pose3d.struct);`, and select it as the component poses.
-4. For each component, adjust its `zeroedRotations`, then its `zeroedPosition`, until it sits at the origin as the table above says.
+4. For each component, adjust its `zeroedRotations`, then its `zeroedPosition`, until it sits at the origin, as [Tell YAMS where each mechanism is](#tell-yams-where-each-mechanism-is) says.
 5. Publish the real poses, as in [Publish the poses](./#publish-the-poses). Each part now moves with its mechanism.
 
-**Check it:** with the zeroed poses, every part sits where the table above says.
+**Check it:** with the zeroed poses, every part sits where [Tell YAMS where each mechanism is](#tell-yams-where-each-mechanism-is) says.
 {% endstep %}
 {% endstepper %}
 

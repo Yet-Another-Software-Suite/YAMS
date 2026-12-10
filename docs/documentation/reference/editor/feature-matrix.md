@@ -195,7 +195,7 @@ This is every option against every motor controller. What each option does, with
 | -------------------- | -------------------------- | -------------------------- | -------------------------- | ------------------------------------------------------------------------------ | ------------------------------- |
 | Angle Soft Limits    | ⚠️ (closed loop mode only) | ⚠️ (closed loop mode only) | ⚠️ (closed loop mode only) | ⚠️ (closed loop mode only, both limits)                                        | ⚠️ (closed loop setpoints only) |
 | Distance Soft Limits | ⚠️ (closed loop mode only) | ⚠️ (closed loop mode only) | ⚠️ (closed loop mode only) | ⚠️ (closed loop mode only, both limits)                                        | ⚠️ (closed loop setpoints only) |
-| Continuous Wrapping  | ✅                          | ✅                          | ✅                          | ✅ (on the Nova; an absolute encoder geared to the mechanism on the SystemCore) | ✅                               |
+| Continuous Wrapping  | ✅                          | ✅                          | ✅                          | ✅ (see the note)                                                               | ✅                               |
 
 {% hint style="warning" %}
 **Soft limits** are only enforced in `ControlMode.CLOSED_LOOP`. They're set on the motor controller, and stop any output past them, voltage and duty cycle included.
@@ -203,6 +203,7 @@ This is every option against every motor controller. What each option does, with
 * A Thrifty Nova needs both an upper and a lower limit.
 * On an A301, whose loop runs on the SystemCore, a position setpoint past a limit is moved to the limit, but a voltage or duty cycle isn't stopped.
 * Soft limits can't be combined with continuous wrapping.
+* A Thrifty Nova wraps continuously on the Nova itself, except with an absolute encoder geared to the mechanism, which wraps on the SystemCore.
 
 See [`withSoftLimits`](config/limits-and-protection.md#withsoftlimits).
 {% endhint %}

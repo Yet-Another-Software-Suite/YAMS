@@ -14,10 +14,8 @@ A turret turns on top of the robot. Its angle is measured from the robot's front
 
 **Configure it** for how far it can turn:
 
-| The turret                                            | What to set                                                                                                                                                  |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Can spin forever (a slip ring, or nothing to wind up) | [`withContinuousWrapping`](../../reference/editor/config/closed-loop-control.md#withcontinuouswrapping) and no soft limits, so it takes the short way round.    |
-| Is limited by its wiring                              | [`withSoftLimits`](../../reference/editor/config/limits-and-protection.md#withsoftlimits), with hard limits a little wider. It may have to unwind the long way. |
+* **Can spin forever (a slip ring, or nothing to wind up):** [`withContinuousWrapping`](../../reference/editor/config/closed-loop-control.md#withcontinuouswrapping) and no soft limits, so it takes the short way round.
+* **Is limited by its wiring:** [`withSoftLimits`](../../reference/editor/config/limits-and-protection.md#withsoftlimits), with hard limits a little wider. It may have to unwind the long way.
 
 ```java
 // Fragment: a turret limited by its wiring to one and a bit turns. Placeholder gains.

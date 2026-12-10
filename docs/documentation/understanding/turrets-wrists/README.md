@@ -130,10 +130,8 @@ A [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanism
 
 ## More on the pivot
 
-| Page | What it covers |
-| --- | --- |
-| [Turret or wrist?](turret-or-wrist.md) | How a turret and a wrist differ in their angle, limits and moves. |
-| [How do I configure and tune a pivot?](../../how-to-mechanisms/how-do-i-configure-and-tune-a-pivot.md) | The configuration steps in order, and what is different about tuning a pivot. |
+* **[Turret or wrist?](turret-or-wrist.md):** How a turret and a wrist differ in their angle, limits and moves.
+* **[How do I configure and tune a pivot?](../../how-to-mechanisms/how-do-i-configure-and-tune-a-pivot.md):** The configuration steps in order, and what is different about tuning a pivot.
 
 ## Code reference
 

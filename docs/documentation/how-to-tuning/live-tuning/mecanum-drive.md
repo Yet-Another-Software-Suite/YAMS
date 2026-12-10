@@ -10,10 +10,12 @@ icon: car-side
 
 [`MecanumDrive`](../../../api-reference/java-reference/mecanum/mecanum-drive.md) has its own tuning command and its own keys. It can tune two things, one at a time:
 
-| Mode          | Turn it on with        | What it does                                                                       |
-| ------------- | ---------------------- | ---------------------------------------------------------------------------------- |
-| Wheel motors  | `wheels/drive/enabled` | Runs every wheel motor at a velocity you type.                                     |
-| Drive to pose | `autoalign/enabled`    | Drives the robot to a pose you type, using the translation and rotation PID gains. |
+* **Wheel motors**
+  * Turn it on with: `wheels/drive/enabled`
+  * What it does: Runs every wheel motor at a velocity you type.
+* **Drive to pose**
+  * Turn it on with: `autoalign/enabled`
+  * What it does: Drives the robot to a pose you type, using the translation and rotation PID gains.
 
 | What                    | Where it is published           |
 | ----------------------- | ------------------------------- |

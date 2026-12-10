@@ -203,11 +203,9 @@ A [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechan
 
 ## More on the flywheel
 
-| Page | What it covers |
-| --- | --- |
-| [Shooting on the move](shooting-on-the-move.md) | Leading the target while the robot drives, and what the Swerve Input Stream does. |
-| [Intakes, rollers and feeders](intakes-rollers-feeders.md) | Rollers that only need a voltage, as an open loop [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel). |
-| [How do I configure and tune a flywheel?](../../how-to-mechanisms/how-do-i-configure-and-tune-a-flywheel.md) | The configuration steps in order, and what is different about tuning a flywheel. |
+* **[Shooting on the move](shooting-on-the-move.md):** Leading the target while the robot drives, and what the Swerve Input Stream does.
+* **[Intakes, rollers and feeders](intakes-rollers-feeders.md):** Rollers that only need a voltage, as an open loop [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel).
+* **[How do I configure and tune a flywheel?](../../how-to-mechanisms/how-do-i-configure-and-tune-a-flywheel.md):** The configuration steps in order, and what is different about tuning a flywheel.
 
 ## Code reference
 

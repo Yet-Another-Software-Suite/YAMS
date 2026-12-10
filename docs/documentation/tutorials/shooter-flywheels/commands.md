@@ -17,11 +17,18 @@ The [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mech
 
 The [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) makes the commands. Your class only hands them out, so that the rest of the robot code never touches the motor directly.
 
-| What it does                                                  | Java, Commands v2                | Java, Commands v3                | C++                                   |
-| ------------------------------------------------------------- | -------------------------------- | -------------------------------- | ------------------------------------- |
-| Spin at a speed and hold it. It never ends on its own.        | [`shooter.run(speed)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity)             | [`shooter.run(speed)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity)             | `m_shooter->Run(speed)`               |
-| Drive at a duty cycle from -1 to 1, with the closed loop off. | [`shooter.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle)         | [`shooter.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle)         | `m_shooter->Set(dutycycle)`           |
-| A `Trigger` that is true while the flywheel is near a speed.  | [`shooter.near(speed, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#near-angularvelocity-speed-angularvelocity-within) | [`shooter.near(speed, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#near-angularvelocity-speed-angularvelocity-within) | `m_shooter->IsNear(speed, tolerance)` |
+* **Spin at a speed and hold it. It never ends on its own.**
+  * Java, Commands v2: [`shooter.run(speed)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity)
+  * Java, Commands v3: [`shooter.run(speed)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity)
+  * C++: `m_shooter->Run(speed)`
+* **Drive at a duty cycle from -1 to 1, with the closed loop off.**
+  * Java, Commands v2: [`shooter.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle)
+  * Java, Commands v3: [`shooter.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle)
+  * C++: `m_shooter->Set(dutycycle)`
+* **A `Trigger` that is true while the flywheel is near a speed.**
+  * Java, Commands v2: [`shooter.near(speed, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#near-angularvelocity-speed-angularvelocity-within)
+  * Java, Commands v3: [`shooter.near(speed, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#near-angularvelocity-speed-angularvelocity-within)
+  * C++: `m_shooter->IsNear(speed, tolerance)`
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}

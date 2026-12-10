@@ -40,13 +40,21 @@ A robot that never browns out in simulation can still brown out for these reason
 
 The battery voltage drops for two different reasons, and the simulation models them separately.
 
-|                  | Battery sag                                                                                                            | Battery drain                                                                                                                                         |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| What it is       | The voltage dropping **while current is being drawn**, because of the battery's internal resistance.                   | The battery **emptying** as amp-hours are used up over a match.                                                                                       |
-| How fast         | Instant. It follows the current loop by loop.                                                                          | Slow. It builds up over minutes.                                                                                                                      |
-| Does it recover? | Yes. The voltage comes back as soon as the load stops.                                                                 | No. It stays until the battery is recharged.                                                                                                          |
-| What it changes  | The loaded voltage only.                                                                                               | The resting voltage goes down and the internal resistance goes up.                                                                                    |
-| In YAMS          | Always on. See [How each mechanism affects the battery](battery-simulation.md#how-each-mechanism-affects-the-battery). | Off until you call [`BatterySim.enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation). See [Realistic discharge over a match](battery-simulation.md#realistic-discharge-over-a-match). |
+* **What it is**
+  * Battery sag: The voltage dropping **while current is being drawn**, because of the battery's internal resistance.
+  * Battery drain: The battery **emptying** as amp-hours are used up over a match.
+* **How fast**
+  * Battery sag: Instant. It follows the current loop by loop.
+  * Battery drain: Slow. It builds up over minutes.
+* **Does it recover?**
+  * Battery sag: Yes. The voltage comes back as soon as the load stops.
+  * Battery drain: No. It stays until the battery is recharged.
+* **What it changes**
+  * Battery sag: The loaded voltage only.
+  * Battery drain: The resting voltage goes down and the internal resistance goes up.
+* **In YAMS**
+  * Battery sag: Always on. See [How each mechanism affects the battery](battery-simulation.md#how-each-mechanism-affects-the-battery).
+  * Battery drain: Off until you call [`BatterySim.enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation). See [Realistic discharge over a match](battery-simulation.md#realistic-discharge-over-a-match).
 
 The two add up. A drained battery starts from a lower resting voltage and has more internal resistance, so the same current sags it further. That is why a move that is fine at the start of a match can brown out at the end of it.
 

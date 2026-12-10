@@ -92,9 +92,7 @@ The sources cover how to tune the shot itself. These are the YAMS settings that 
 
 The released WPILib documentation covers the classes the example uses. These pages are written for WPILib 2026. The ideas are the same in 2027, though some classes were renamed: `ChassisSpeeds`, for example, is `ChassisVelocities`.
 
-| Page                                                                                                                                                            | Why it matters here                                                            |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| [Coordinate System](https://docs.wpilib.org/en/stable/docs/software/basic-programming/coordinate-system.html)                                                   | Which way X, Y and a positive rotation point.                                  |
-| [Translation, Rotation, and Pose](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html)                                         | The classes that the distance and direction to the target are calculated with. |
-| [Transformations](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/transformations.html)                                              | Getting from the center of the robot to where the shooter really is.           |
-| [Introduction to Kinematics and The ChassisSpeeds Class](https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/intro-and-chassis-speeds.html) | Robot relative and field relative velocity.                                    |
+* **[Coordinate System](https://docs.wpilib.org/en/stable/docs/software/basic-programming/coordinate-system.html):** Which way X, Y and a positive rotation point.
+* **[Translation, Rotation, and Pose](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html):** The classes that the distance and direction to the target are calculated with.
+* **[Transformations](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/transformations.html):** Getting from the center of the robot to where the shooter really is.
+* **[Introduction to Kinematics and The ChassisSpeeds Class](https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/intro-and-chassis-speeds.html):** Robot relative and field relative velocity.

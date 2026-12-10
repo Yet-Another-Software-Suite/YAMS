@@ -15,14 +15,24 @@ How much changes depends on the mechanism: how heavy the game piece is next to t
 
 ## What changes, and what doesn't
 
-| Gain           | Depends on                                                   | With a game piece                                                         |
-| -------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| `kS`           | Friction in the gearbox and bearings                         | Barely changes                                                            |
-| `kV`           | The motor and the gearing                                    | **Does not change.** It is the voltage the motor needs to spin at a speed |
-| `kG`           | The weight, and for an arm how far out the center of mass is | **Goes up**, often a lot                                                  |
-| `kA`           | The mass, or for an arm the moment of inertia                | Goes up                                                                   |
-| `kP`, `kD`     | The mass or inertia they have to move                        | The same gains move a heavier mechanism more slowly, with more overshoot  |
-| Profile limits | How fast the motors can accelerate the mechanism             | A heavier mechanism may not keep up with the profile                      |
+* **`kS`**
+  * Depends on: Friction in the gearbox and bearings
+  * With a game piece: Barely changes
+* **`kV`**
+  * Depends on: The motor and the gearing
+  * With a game piece: **Does not change.** It is the voltage the motor needs to spin at a speed
+* **`kG`**
+  * Depends on: The weight, and for an arm how far out the center of mass is
+  * With a game piece: **Goes up**, often a lot
+* **`kA`**
+  * Depends on: The mass, or for an arm the moment of inertia
+  * With a game piece: Goes up
+* **`kP`, `kD`**
+  * Depends on: The mass or inertia they have to move
+  * With a game piece: The same gains move a heavier mechanism more slowly, with more overshoot
+* **Profile limits**
+  * Depends on: How fast the motors can accelerate the mechanism
+  * With a game piece: A heavier mechanism may not keep up with the profile
 
 `kG` is usually the one that matters. It holds the mechanism up, so a `kG` that is too small makes the mechanism sit below its setpoint, with `kP` pushing against the difference.
 
@@ -76,7 +86,7 @@ Raise `voltage/setpoint` until the mechanism just starts to move up, and note it
 
 `kG` is halfway between the two voltages. `kS` is half the difference between them. Turn `voltage/enabled` off and type the new `kG` into the loaded slot's feedforward.
 
-**Check it:** the loaded `kG` is larger than the empty one, by about what [the table above](how-do-i-control-a-mechanism-that-carries-a-game-piece.md#how-much-it-changes-by-mechanism) predicts.
+**Check it:** the loaded `kG` is larger than the empty one, by about what [How much it changes, by mechanism](#how-much-it-changes-by-mechanism) predicts.
 {% endstep %}
 
 {% step %}

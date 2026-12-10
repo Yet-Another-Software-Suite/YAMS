@@ -86,13 +86,26 @@ YAMS sets the Talon's `SensorToMechanismRatio` to your gear ratio, so the Talon 
 
 <figure><img src="../.gitbook/assets/smc-gain-units-talon.gif" alt="An animation of three unit conversions for an elevator on a Talon whose drum moves 0.2 meters per mechanism rotation. kP: 40 volts per meter times 0.2 meters per mechanism rotation; meters cancel, leaving 8 volts per mechanism rotation. kV: 8 volts per meter per second times 0.2 meters per mechanism rotation, leaving 1.6 volts per mechanism rotation per second. Motion Magic cruise velocity: 1.5 meters per second times 1 mechanism rotation over 0.2 meters, leaving 7.5 mechanism rotations per second."><figcaption><p>Converting an elevator's gains for a Talon, one unit at a time.</p></figcaption></figure>
 
-| Gain                                | YAMS units                                                                     | Talon units                             | YAMS does                                                                                       |
-| ----------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `kP`, `kI`, `kD`                    | V per mechanism rotation (or meter)                                            | V per mechanism rotation                | ÷ mechanism rotations per meter when distance based                                             |
-| `kS`, `kG`                          | V                                                                              | V                                       | nothing, and sets `GravityType` to `Arm_Cosine` for an arm or `Elevator_Static` for an elevator |
-| `kV`, `kA`                          | V per mechanism rotation (or meter) per second (²)                             | V per mechanism rotation per second (²) | ÷ mechanism rotations per meter when distance based                                             |
-| Motion Magic velocity, acceleration | mechanism rotations (or meters) per second (²)                                 | mechanism rotations per second (²)      | × mechanism rotations per meter when distance based                                             |
-| Motion Magic Expo `kV`, `kA`        | from the [exponential profile](exponential-profiles/README.md) | V per mechanism rotation per second (²) | ÷ mechanism rotations per meter when distance based                                             |
+* **`kP`, `kI`, `kD`**
+  * YAMS units: V per mechanism rotation (or meter)
+  * Talon units: V per mechanism rotation
+  * YAMS does: ÷ mechanism rotations per meter when distance based
+* **`kS`, `kG`**
+  * YAMS units: V
+  * Talon units: V
+  * YAMS does: nothing, and sets `GravityType` to `Arm_Cosine` for an arm or `Elevator_Static` for an elevator
+* **`kV`, `kA`**
+  * YAMS units: V per mechanism rotation (or meter) per second (²)
+  * Talon units: V per mechanism rotation per second (²)
+  * YAMS does: ÷ mechanism rotations per meter when distance based
+* **Motion Magic velocity, acceleration**
+  * YAMS units: mechanism rotations (or meters) per second (²)
+  * Talon units: mechanism rotations per second (²)
+  * YAMS does: × mechanism rotations per meter when distance based
+* **Motion Magic Expo `kV`, `kA`**
+  * YAMS units: from the [exponential profile](exponential-profiles/README.md)
+  * Talon units: V per mechanism rotation per second (²)
+  * YAMS does: ÷ mechanism rotations per meter when distance based
 
 With an [external encoder](../reference/editor/config/encoders.md#withexternalencoder), the `SensorToMechanismRatio` is the encoder's gearing and the `RotorToSensorRatio` is the rest of the gearing, so the gains are still per mechanism rotation.
 {% endtab %}

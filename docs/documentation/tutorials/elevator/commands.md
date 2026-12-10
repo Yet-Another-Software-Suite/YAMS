@@ -17,11 +17,18 @@ The [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mech
 
 The [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) makes the commands. Your class only hands them out, so that the rest of the robot code never touches the motor directly.
 
-| What it does                                                       | Java, Commands v2                   | Java, Commands v3                   | C++                                    |
-| ------------------------------------------------------------------ | ----------------------------------- | ----------------------------------- | -------------------------------------- |
-| Go to a height and hold it. It never ends on its own.              | [`elevator.run(height)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)              | [`elevator.setHeight(height)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)        | `m_elevator->Run(height)`              |
-| Go to a height, and end when the carriage is within the tolerance. | [`elevator.runTo(height, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) | [`elevator.runTo(height, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) | `m_elevator->RunTo(height, tolerance)` |
-| Drive at a duty cycle from -1 to 1, with the closed loop off.      | [`elevator.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)           | [`elevator.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)           | `m_elevator->Set(dutycycle)`           |
+* **Go to a height and hold it. It never ends on its own.**
+  * Java, Commands v2: [`elevator.run(height)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)
+  * Java, Commands v3: [`elevator.setHeight(height)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)
+  * C++: `m_elevator->Run(height)`
+* **Go to a height, and end when the carriage is within the tolerance.**
+  * Java, Commands v2: [`elevator.runTo(height, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)
+  * Java, Commands v3: [`elevator.runTo(height, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)
+  * C++: `m_elevator->RunTo(height, tolerance)`
+* **Drive at a duty cycle from -1 to 1, with the closed loop off.**
+  * Java, Commands v2: [`elevator.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)
+  * Java, Commands v3: [`elevator.set(dutycycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)
+  * C++: `m_elevator->Set(dutycycle)`
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}

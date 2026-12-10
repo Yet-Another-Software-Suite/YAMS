@@ -16,11 +16,15 @@ The gyro tells a [`SwerveDrive`](./) which way the robot faces, so it can drive 
 
 If the gyro isn't mounted flat, the robot turning shows up as the gyro's roll or pitch, instead of its yaw. [`withGyroHeadingAxis(GyroAxis)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) tells [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) which gyro axis points up through the robot. [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis) is in `yams.core.mechanisms.config.enums`, and has three values:
 
-| [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis) | Gyro axis pointing up | Use when                                                 |
-| ---------- | --------------------- | -------------------------------------------------------- |
-| `YAW`      | Z                     | The gyro is mounted flat. This is the default.           |
-| `ROLL`     | X                     | The gyro is on its side, with its Y axis to robot left.  |
-| `PITCH`    | Y                     | The gyro is on its side, with its X axis to robot front. |
+* **`YAW`**
+  * Gyro axis pointing up: Z
+  * Use when: The gyro is mounted flat. This is the default.
+* **`ROLL`**
+  * Gyro axis pointing up: X
+  * Use when: The gyro is on its side, with its Y axis to robot left.
+* **`PITCH`**
+  * Gyro axis pointing up: Y
+  * Use when: The gyro is on its side, with its X axis to robot front.
 
 ```java
 import yams.core.mechanisms.config.enums.GyroAxis;

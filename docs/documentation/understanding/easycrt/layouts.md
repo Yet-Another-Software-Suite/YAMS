@@ -14,11 +14,15 @@ There are four common places to put [EasyCRT](./)'s two encoder pinions on a tur
 
 When every gear between the pinions and the turret simply meshes with the next one, the gears in between cancel out. Each pinion turns `200 / 19` or `200 / 21` times per turret turn, whichever gear it touches. So in these three layouts you give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) the **turret** gear's tooth count, and `solve` returns the turret angle with no conversion:
 
-| Layout | Where the pinions mesh                                  | Encoder direction                                                            |
-| ------ | ------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| 1      | On the turret gear                                      | Pinions turn opposite to the turret, so both encoders usually need inverting |
-| 2      | On the motor's drive gear, which drives the turret gear | Two meshes away, so the pinions turn the same way as the turret              |
-| 3      | On a common gear that meshes with the turret gear       | Two meshes away, the same way as the turret                                  |
+* **1**
+  * Where the pinions mesh: On the turret gear
+  * Encoder direction: Pinions turn opposite to the turret, so both encoders usually need inverting
+* **2**
+  * Where the pinions mesh: On the motor's drive gear, which drives the turret gear
+  * Encoder direction: Two meshes away, so the pinions turn the same way as the turret
+* **3**
+  * Where the pinions mesh: On a common gear that meshes with the turret gear
+  * Encoder direction: Two meshes away, the same way as the turret
 
 <figure><img src="../../.gitbook/assets/easycrt-layout-1-motion.gif" alt="Animation of layout 1: the turret gear turns the drive gear and both encoder pinions, and solve returns the turret angle"><figcaption><p>Layout 1: the pinions mesh with the turret gear.</p></figcaption></figure>
 

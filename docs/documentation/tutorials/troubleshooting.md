@@ -175,12 +175,10 @@ An overworked motor heats up, and a hot motor is weaker. The first few moves loo
 
 <figure><img src="../.gitbook/assets/live-tuning-overheating.gif" alt="Animation of the same move repeated five times on an overworked motor. The time to reach the setpoint grows from 0.55 seconds to 1.40 seconds and on the fifth repeat it never arrives, while the stator current climbs from 28 amps to the 60 amp limit and the motor temperature rises to 225 degrees Fahrenheit"><figcaption><p>Five repeats of one move. Illustrative numbers.</p></figcaption></figure>
 
-| Watch (`NT:/Mechanisms`)                       | What you see                                                         |
-| ---------------------------------------------- | -------------------------------------------------------------------- |
-| `current/stator`                               | Higher on every repeat of the same move, until it sits on the limit. |
-| `motor/temperature`                            | Climbing steadily and not coming back down between moves.            |
-| `mechanism/velocity` or `measurement/velocity` | The peak speed of the same move dropping over time.                  |
-| `mechanism/position` or `measurement/position` | Arriving later each time, then stopping short.                       |
+* **`current/stator`:** Higher on every repeat of the same move, until it sits on the limit.
+* **`motor/temperature`:** Climbing steadily and not coming back down between moves.
+* **`mechanism/velocity` or `measurement/velocity`:** The peak speed of the same move dropping over time.
+* **`mechanism/position` or `measurement/position`:** Arriving later each time, then stopping short.
 
 {% hint style="danger" %}
 If the gains that worked ten minutes ago no longer work, check `motor/temperature` before you touch them. Retuning to a hot motor gives you gains that are wrong once it cools, and running it harder is how motors burn out. Stop, let it cool, and fix the load.

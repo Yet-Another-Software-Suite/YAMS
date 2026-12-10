@@ -179,14 +179,24 @@ Should the command end by itself?
 
 ## Common pitfalls
 
-| Pitfall                                          | What you see                                        | Fix                                                                 |
-| ------------------------------------------------ | --------------------------------------------------- | ------------------------------------------------------------------- |
-| [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) with a default command                   | The mechanism reaches the goal, then goes back      | Solution 1, 2 or 3                                                  |
-| [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) as a step in a sequence                    | The sequence never gets past that step              | Use [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) for steps that must end                                 |
-| Expecting the motor to stop when a command ends  | The mechanism keeps holding, or keeps spinning      | Run [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) when you want it off                                   |
-| Tolerance smaller than the error that remains    | [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) never ends                                  | Widen the tolerance, or tune the mechanism so it settles closer     |
-| Tolerance too tight for a mechanism that wobbles | [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) never ends, or takes a long time            | Widen it: the 0.1 s only counts while the mechanism stays inside it |
-| `Command.noRequirements` sequence in Commands v3 | Each mechanism's default command runs between steps | Use `Command.requiring(...)` for the mechanisms the sequence moves  |
+* **[`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) with a default command**
+  * What you see: The mechanism reaches the goal, then goes back
+  * Fix: Solution 1, 2 or 3
+* **[`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) as a step in a sequence**
+  * What you see: The sequence never gets past that step
+  * Fix: Use [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) for steps that must end
+* **Expecting the motor to stop when a command ends**
+  * What you see: The mechanism keeps holding, or keeps spinning
+  * Fix: Run [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) when you want it off
+* **Tolerance smaller than the error that remains**
+  * What you see: [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) never ends
+  * Fix: Widen the tolerance, or tune the mechanism so it settles closer
+* **Tolerance too tight for a mechanism that wobbles**
+  * What you see: [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) never ends, or takes a long time
+  * Fix: Widen it: the 0.1 s only counts while the mechanism stays inside it
+* **`Command.noRequirements` sequence in Commands v3**
+  * What you see: Each mechanism's default command runs between steps
+  * Fix: Use `Command.requiring(...)` for the mechanisms the sequence moves
 
 ## Best practices
 

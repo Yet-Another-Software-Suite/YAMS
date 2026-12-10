@@ -181,13 +181,21 @@ Every loop, [`get()`](../../../api-reference/java-reference/swerve/swerve-input-
 
 <figure><img src="../../.gitbook/assets/swerve-input-stream-pipeline.png" alt="A raw stick value of 0.60 goes through a 0.05 deadband to become 0.579, is scaled by 0.8 to 0.463, is cubed to 0.099, and is multiplied by a maximum velocity of 4.5 meters per second to give 0.45 meters per second"><figcaption><p>A 60% push, step by step.</p></figcaption></figure>
 
-| Step             | Method                                                                    | What it does                                                                    |
-| ---------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Deadband         | [`withDeadband(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration)                                                       | Ignores small values near the center, then rescales the rest to the full range. |
-| Scale            | [`withScaleTranslation(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration), [`withScaleRotation(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration)                     | Multiplies by a constant.                                                       |
-| Cube             | [`withCubeTranslationControllerAxis()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#input-curves), [`withCubeRotationControllerAxis()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#input-curves) | Raises to the third power for finer control near the center.                    |
-| Alliance flip    | [`withAllianceRelativeControl()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation)                                           | Turns translation and the heading stick 180 degrees on the red alliance.        |
-| Maximum velocity | [`withMaximumLinearVelocity(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits), [`withMaximumAngularVelocity(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits)       | Turns the result into meters per second and radians per second.                 |
+* **Deadband**
+  * Method: [`withDeadband(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration)
+  * What it does: Ignores small values near the center, then rescales the rest to the full range.
+* **Scale**
+  * Method: [`withScaleTranslation(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration), [`withScaleRotation(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration)
+  * What it does: Multiplies by a constant.
+* **Cube**
+  * Method: [`withCubeTranslationControllerAxis()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#input-curves), [`withCubeRotationControllerAxis()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#input-curves)
+  * What it does: Raises to the third power for finer control near the center.
+* **Alliance flip**
+  * Method: [`withAllianceRelativeControl()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation)
+  * What it does: Turns translation and the heading stick 180 degrees on the red alliance.
+* **Maximum velocity**
+  * Method: [`withMaximumLinearVelocity(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits), [`withMaximumAngularVelocity(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits)
+  * What it does: Turns the result into meters per second and radians per second.
 
 {% hint style="warning" %}
 The scale is applied **before** the cube. With [`withScaleTranslation(0.8)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration) and the cube enabled, a full stick gives `0.8³ = 0.512` of the maximum velocity, not `0.8`.

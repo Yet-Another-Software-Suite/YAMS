@@ -70,12 +70,18 @@ Graph velocity against the setpoint velocity during a long move. [Step 5 of the 
 
 An [exponential profile](../../../understanding/exponential-profiles/README.md) also has a `kV` and a `kA`. They share the names and the units, but they are separate settings that do different jobs, and changing one pair does not change the other.
 
-|              | Feedforward `kV` and `kA`                                                    | Exponential profile `kV` and `kA`                                                                                                |
-| ------------ | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Set with     | [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)                                                       | [`withExponentialProfile(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)                                                                                                    |
-| What they do | Turn the velocity and acceleration of the setpoint into volts for the motor. | Shape the plan. The maximum voltage divided by `kV` is the profile's top speed, and divided by `kA` is its maximum acceleration. |
-| Raising them | Sends the motor more voltage.                                                | Makes the profile slower. No extra voltage is sent.                                                                              |
-| Tuned by     | Watching how well the mechanism follows the setpoint.                        | Watching whether the mechanism can keep up with the profile.                                                                     |
+* **Set with**
+  * Feedforward `kV` and `kA`: [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)
+  * Exponential profile `kV` and `kA`: [`withExponentialProfile(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)
+* **What they do**
+  * Feedforward `kV` and `kA`: Turn the velocity and acceleration of the setpoint into volts for the motor.
+  * Exponential profile `kV` and `kA`: Shape the plan. The maximum voltage divided by `kV` is the profile's top speed, and divided by `kA` is its maximum acceleration.
+* **Raising them**
+  * Feedforward `kV` and `kA`: Sends the motor more voltage.
+  * Exponential profile `kV` and `kA`: Makes the profile slower. No extra voltage is sent.
+* **Tuned by**
+  * Feedforward `kV` and `kA`: Watching how well the mechanism follows the setpoint.
+  * Exponential profile `kV` and `kA`: Watching whether the mechanism can keep up with the profile.
 
 A mechanism with an exponential profile needs both pairs: the profile's to plan the move, and the feedforward's to follow it. Do not copy one pair into the other. The profile's values are often set higher than the feedforward's, so the plan asks for less than the motor can give and leaves voltage in reserve.
 

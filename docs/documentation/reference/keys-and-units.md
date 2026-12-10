@@ -225,15 +225,34 @@ A motor controller configured with an [LQR](../understanding/lqr-controllers.md)
 
 A motor controller configured with an [ADRC](../understanding/adrc-controllers/) publishes its values at `HIGH`, in place of kP, kI and kD. The first three are also **tunable** under `NT:/Tuning`; the rest are read-only, under `NT:/Mechanisms`. The applied voltage is `motor/outputVoltage`.
 
-| NetworkTables key                   | Unit                                                                 | Description                                                      | Tunable copy under `NT:/Tuning` |
-| ----------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------- |
-| `closedloop/adrc/b0`                | Mechanism rotations, or meters for an elevator, per s or s² per volt | How strongly a volt moves the mechanism                          | **Tunable**                     |
-| `closedloop/adrc/settlingTime`      | Seconds (s)                                                          | How quickly it reaches a setpoint                                | **Tunable**                     |
-| `closedloop/adrc/bandwidthScale`    | None                                                                 | Scales both bandwidths                                           | **Tunable**                     |
-| `closedloop/adrc/disturbance`       | The loop's units per s or s², like `b0`                              | The total disturbance the observer estimates                     | No                              |
-| `closedloop/adrc/bandwidth`         | Radians per second (rad/s)                                           | The feedback's bandwidth                                         | No                              |
-| `closedloop/adrc/observerBandwidth` | Radians per second (rad/s)                                           | The observer's bandwidth, 4 × the bandwidth                      | No                              |
-| `closedloop/adrc/systemOrder`       | None                                                                 | The order it runs: 1 or 2 for a position loop, chosen at startup | No                              |
+* **`closedloop/adrc/b0`**
+  * Unit: Mechanism rotations, or meters for an elevator, per s or s² per volt
+  * Description: How strongly a volt moves the mechanism
+  * Tunable copy under `NT:/Tuning`: **Tunable**
+* **`closedloop/adrc/settlingTime`**
+  * Unit: Seconds (s)
+  * Description: How quickly it reaches a setpoint
+  * Tunable copy under `NT:/Tuning`: **Tunable**
+* **`closedloop/adrc/bandwidthScale`**
+  * Unit: None
+  * Description: Scales both bandwidths
+  * Tunable copy under `NT:/Tuning`: **Tunable**
+* **`closedloop/adrc/disturbance`**
+  * Unit: The loop's units per s or s², like `b0`
+  * Description: The total disturbance the observer estimates
+  * Tunable copy under `NT:/Tuning`: No
+* **`closedloop/adrc/bandwidth`**
+  * Unit: Radians per second (rad/s)
+  * Description: The feedback's bandwidth
+  * Tunable copy under `NT:/Tuning`: No
+* **`closedloop/adrc/observerBandwidth`**
+  * Unit: Radians per second (rad/s)
+  * Description: The observer's bandwidth, 4 × the bandwidth
+  * Tunable copy under `NT:/Tuning`: No
+* **`closedloop/adrc/systemOrder`**
+  * Unit: None
+  * Description: The order it runs: 1 or 2 for a position loop, chosen at startup
+  * Tunable copy under `NT:/Tuning`: No
 
 ### Linear mechanism keys
 

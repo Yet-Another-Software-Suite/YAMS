@@ -167,12 +167,22 @@ See [Limits and protection](../../reference/editor/config/limits-and-protection.
 {% endtab %}
 
 {% tab title="Ramp rates and inversion" %}
-| You type (`NT:/Tuning`)         | Units              | Watch (`NT:/Mechanisms`)                        | Why                                                                          |
-| ------------------------------- | ------------------ | ----------------------------------------------- | ---------------------------------------------------------------------------- |
-| `ramprate/dutycycle/openloop`   | Seconds, 0 to 100% | `motor/outputVoltage` during open loop commands | Slows voltage changes in open loop. Reduces shock on [`set(dutyCycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories).       |
-| `ramprate/dutycycle/closedloop` | Seconds, 0 to 100% | `motor/outputVoltage` during closed loop moves  | The same for closed loop, when a setpoint step causes a big voltage jump.    |
-| `motor/inverted`                | Boolean            | `mechanism/velocity`                            | Flips the motor direction. Positive voltage should give a positive velocity. |
-| `encoder/inverted`              | Boolean            | `mechanism/position`                            | Flips the encoder direction.                                                 |
+* **`ramprate/dutycycle/openloop`**
+  * Units: Seconds, 0 to 100%
+  * Watch (`NT:/Mechanisms`): `motor/outputVoltage` during open loop commands
+  * Why: Slows voltage changes in open loop. Reduces shock on [`set(dutyCycle)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories).
+* **`ramprate/dutycycle/closedloop`**
+  * Units: Seconds, 0 to 100%
+  * Watch (`NT:/Mechanisms`): `motor/outputVoltage` during closed loop moves
+  * Why: The same for closed loop, when a setpoint step causes a big voltage jump.
+* **`motor/inverted`**
+  * Units: Boolean
+  * Watch (`NT:/Mechanisms`): `mechanism/velocity`
+  * Why: Flips the motor direction. Positive voltage should give a positive velocity.
+* **`encoder/inverted`**
+  * Units: Boolean
+  * Watch (`NT:/Mechanisms`): `mechanism/position`
+  * Why: Flips the encoder direction.
 {% endtab %}
 
 {% tab title="Voltage" %}

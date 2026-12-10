@@ -108,9 +108,11 @@ On a SPARK MAX, SPARK Flex or Thrifty Nova with a **trapezoidal** position profi
 
 **Not supported everywhere.** The cutoff is enforced by the closed loop running on the SystemCore, so it only works where the loop runs there. An [LQR controller](../../../understanding/lqr-controllers.md) always runs there, so the cutoff works with LQR on every motor controller. An A301's loop always runs there, so on an A301 it works in closed loop mode.
 
-| TalonFX                                                                     | TalonFXS                                                                    | SPARK MAX / Flex                                                                                      | Thrifty Nova                                                                                                                                                                        | A301                        |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| ⚠️ only with an [LQR controller](../../../understanding/lqr-controllers.md) | ⚠️ only with an [LQR controller](../../../understanding/lqr-controllers.md) | ⚠️ only with an exponential profile or an [LQR controller](../../../understanding/lqr-controllers.md) | ⚠️ only when the loop runs on the SystemCore, such as with an exponential profile, a velocity trapezoidal profile or an [LQR controller](../../../understanding/lqr-controllers.md) | ⚠️ only in closed loop mode |
+* **TalonFX:** ⚠️ only with an [LQR controller](../../../understanding/lqr-controllers.md)
+* **TalonFXS:** ⚠️ only with an [LQR controller](../../../understanding/lqr-controllers.md)
+* **SPARK MAX / Flex:** ⚠️ only with an exponential profile or an [LQR controller](../../../understanding/lqr-controllers.md)
+* **Thrifty Nova:** ⚠️ only when the loop runs on the SystemCore, such as with an exponential profile, a velocity trapezoidal profile or an [LQR controller](../../../understanding/lqr-controllers.md)
+* **A301:** ⚠️ only in closed loop mode
 
 ## Code reference
 
