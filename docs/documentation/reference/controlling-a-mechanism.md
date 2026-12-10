@@ -24,7 +24,7 @@ Each mechanism uses its own unit:
 
 A YAMS mechanism is a thin layer over one [`SmartMotorController`](editor/).
 
-* **The mechanism** knows what it is (its length, its hard stops, how to simulate it), and turns your commands into setpoints.
+* **The mechanism** holds what it is (its length, its hard stops, how to simulate it), and turns your commands into setpoints.
 * **The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)** does the closed loop control: the motion profile, PID and feedforward.
 
 That loop runs either on the motor controller itself or on the SystemCore, depending on the motor controller and your options. [Where the loop runs](editor/config/closed-loop-control.md#where-the-loop-runs) lists which.

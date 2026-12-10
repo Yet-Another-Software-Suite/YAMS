@@ -12,7 +12,7 @@ There are four common places to put [EasyCRT](./)'s two encoder pinions on a tur
 
 <figure><img src="../../.gitbook/assets/easycrt-shortcut.png" alt="Turret gear, drive gear and encoder pinion in a row: 200 over 40 times 40 over 19 is 200 over 19, so the drive gear cancels"><figcaption><p>A gear that only meshes passes teeth through one for one.</p></figcaption></figure>
 
-When every gear between the pinions and the turret simply meshes with the next one, the gears in between cancel out. Each pinion turns `200 / 19` or `200 / 21` times per turret turn, whichever gear it touches. So in these three layouts you give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) the **turret** gear's tooth count, and `solve` returns the turret angle with no conversion:
+When every gear between the pinions and the turret meshes with the next one, the gears in between cancel out. Each pinion turns `200 / 19` or `200 / 21` times per turret turn, whichever gear it touches. So in these three layouts you give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) the **turret** gear's tooth count, and `solve` returns the turret angle with no conversion:
 
 * **1**
   * Where the pinions mesh: On the turret gear

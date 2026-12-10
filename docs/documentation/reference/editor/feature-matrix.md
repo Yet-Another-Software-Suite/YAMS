@@ -22,7 +22,7 @@ The wrappers live in `yams.core`, but you build them with the [`SmartMotorContro
 
 ## Vendor configuration classes
 
-Each wrapper accepts a specific vendor configuration class through [`SmartMotorControllerConfig.withVendorConfig()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry). This allows you to pass through vendor-specific settings that YAMS doesn't directly expose.
+Each wrapper accepts a specific vendor configuration class through [`SmartMotorControllerConfig.withVendorConfig()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry). This lets you pass through vendor-specific settings that YAMS doesn't directly expose.
 
 | Wrapper                    | Accepted Vendor Config Class                   | Package                        |
 | -------------------------- | ---------------------------------------------- | ------------------------------ |

@@ -50,7 +50,7 @@ The conversion is dimensional analysis:
 1. A gain is a number with units, like 4 V per mechanism rotation.
 2. To change its units, multiply it by fractions that are each worth exactly 1, such as 1 mechanism rotation over 12 motor rotations on a 12:1 gearbox.
 3. A unit on both the top and the bottom cancels.
-4. Once only the units the motor controller wants are left, the number in front is its gain.
+4. When only the units the motor controller uses are left, the number in front is its gain.
 
 {% tabs %}
 {% tab title="SPARK MAX / Flex" %}

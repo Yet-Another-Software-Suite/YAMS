@@ -7,7 +7,7 @@ icon: chart-line
 A [motion profile](../../reference/editor/config/motion-profiles.md) turns a step into a trajectory: a setpoint that moves at a limited speed and acceleration. An [ADRC](./) follows one well only if two things are true:
 
 * it's fed the profile the right way
-* its observer knows about the motor's back-EMF
+* its observer models the motor's back-EMF
 
 This page explains both. You don't need to do anything: YAMS does this for you when a motor config has a motion profile and an ADRC. **ADRC in YAMS was written by FRC Team 8331.**
 
