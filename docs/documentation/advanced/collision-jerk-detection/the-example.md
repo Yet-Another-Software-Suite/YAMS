@@ -44,10 +44,10 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `S
   * Read about it in: [How the monitor works](./#how-the-monitor-works)
   * In the example: `CollisionJerkMonitor.update(...)`
 * **The thresholds and times**
-  * Read about it in: [Tune it for your robot](#tune-it-for-your-robot), below.
+  * Read about it in: [Tune it for your robot](#tune-it-for-your-robot).
   * In the example: `CollisionConstants` in `Constants`
 * **Feeding the gyro into the monitor every loop**
-  * Read about it in: [The monitor in the drive](#the-monitor-in-the-drive), below.
+  * Read about it in: [The monitor in the drive](#the-monitor-in-the-drive).
   * In the example: `periodic()` in `SwerveSubsystem` (in Commands v3, `SwerveMechanism.periodic()`, called from `Robot.robotPeriodic()`)
 * **Checking the math without a robot**
   * Read about it in: [Why checking the total acceleration fails](./#why-checking-the-total-acceleration-fails)
@@ -111,6 +111,8 @@ public void periodic() {
 {% tab title="Java, Commands v3" %}
 A Commands v3 `Mechanism` has no periodic hook, so `Robot.robotPeriodic()` calls `drive.periodic()` before it runs the scheduler.
 
+Part of `SwerveMechanism.java`:
+
 {% code title="SwerveMechanism.java (fragment)" %}
 ```java
 public void periodic() {
@@ -145,7 +147,7 @@ Every number in `CollisionConstants` stands in for a measurement from your robot
 
 With the robot sitting still and flat, graph `Collision/LinearAccelGs`.
 
-**Check it:** it reads close to 0 g. If it reads about 2 g, your IMU reports gravity as -1 g on Z: see [If it does not work](#if-it-does-not-work).
+**Check it:** it reads close to 0 g. If it reads about 2 g, your IMU reports gravity as -1 g on Z: see [If it did not work](#if-it-did-not-work).
 {% endstep %}
 
 {% step %}
@@ -174,7 +176,7 @@ Drive slowly into a padded wall, then a little faster. If a hit is not counted, 
 {% endstep %}
 {% endstepper %}
 
-## If it does not work
+## If it did not work
 
 * **`LinearAccelGs` reads about 2 g with the robot still on flat ground.** Your IMU reports gravity as -1 g on Z instead of +1 g, so subtracting +1 g doubles it. Negate the Z reading before passing it to `update(...)`.
 * **`LinearAccelGs` isn't near 0 after you swap in your own gyro.** Give `update(...)` the attitude and the accelerations from the same IMU, in the same axes.

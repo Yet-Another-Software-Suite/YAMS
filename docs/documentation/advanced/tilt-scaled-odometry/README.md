@@ -8,7 +8,7 @@ icon: gauge-high
 
 # Tilt-scaled odometry
 
-**The idea:** when the robot drives over a field bump, a cable protector, or up a ramp, its wheels count more distance than the robot really covers. A camera's position estimate can jump too. The gyro knows how far the robot is tilted. Use that to shrink the wheel distances, and to ignore the camera while the robot is tilted.
+**The idea:** when the robot drives over a field bump, a cable protector, or up a ramp, its wheels count more distance than the robot really covers. A camera's position estimate can jump too. The gyro measures how far the robot is tilted. Use that to shrink the wheel distances, and to ignore the camera while the robot is tilted.
 
 Odometry is the robot working out where it is by adding up how far each wheel has turned. It treats the field as flat.
 
@@ -33,7 +33,7 @@ None of this is part of YAMS itself: the scaling is plain robot code that reads 
 * **WPILib [Translation, Rotation, and Pose](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html)**: The `Rotation3d` class the gyro's attitude comes in: roll, pitch and yaw.
 * **[Spectrum 3847's `TiltState`](https://github.com/Spectrum3847/2026-FM-SystemCore/blob/main/src/main/java/frc/robot/subsystems/swerve/TiltState.java)**: A 2026 robot that tracks when it is crossing a field bump, to hold off vision and shots until it is level again.
 
-## How tilted is the robot?
+## How tilted the robot is
 
 The gyro reports roll (tipping sideways) and pitch (tipping nose up or down). The example combines them into one angle, how far the robot leans away from flat in any direction:
 
@@ -43,7 +43,7 @@ tilt = acos(cos(roll) × cos(pitch))
 
 With no roll, that is just the pitch. Both ways of shrinking the wheel distances start from this angle.
 
-## Choosing a scaling mode
+## Choose a scaling mode
 
 Each loop, the example multiplies how far each wheel moved since the last loop by a scale between 0 and 1. The two modes pick that scale differently:
 
@@ -54,7 +54,7 @@ Each loop, the example multiplies how far each wheel moved since the last loop b
 
 ![Left graph: wheel distance scale against tilt angle from 0 to 30 degrees. The green cos(tilt) line stays above 0.86 the whole way, while the dashed blue linear trust ramp falls from 1 at 2 degrees to 0 at 25 degrees. Right graph: tilt over three seconds while crossing a bump, rising to about 16 degrees, with the time spent above the 10 degree line shaded where vision is ignored.](../../.gitbook/assets/tilt-scaled-odometry-modes.png)
 
-## Ignoring the camera while tilted
+## Ignore the camera while tilted
 
 A camera that finds an AprilTag works out where the robot is on a flat field. Tilted, the camera points somewhere it does not expect, and the position it reports can jump by a long way. The example checks the tilt before it passes a vision measurement on, and drops it when the robot leans more than `MAX_VISION_TILT`, 10 degrees.
 
@@ -79,7 +79,7 @@ The example adds a second pose estimate beside the one YAMS keeps, so it needs n
   * Read about it in: [The tilt-scaled odometry example](the-example.md)
   * In YAMS: The example's `TiltOdometryScaler` and its own `SwerveDrivePoseEstimator`
 
-## Tuning the YAMS side
+## Tune the YAMS side
 
 | The advice | The setting in the example |
 | --- | --- |

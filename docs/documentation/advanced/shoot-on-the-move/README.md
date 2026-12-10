@@ -77,7 +77,7 @@ Each item is a concept from the sources, where to read about it, and the YAMS pi
   * Read about it in: Eeshwar's [part 2](https://blog.eeshwark.com/robotblog/shooting-on-the-fly-pt2), the hood variants, and the two team calculators.
   * In YAMS: An [Arm](../../understanding/arms/README.md) or a [Pivot](../../understanding/turrets-wrists/README.md), each in its own subsystem.
 
-## Tuning the YAMS side
+## Tune the YAMS side
 
 The sources cover how to tune the shot itself. These are the YAMS settings that go with their advice:
 

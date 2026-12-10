@@ -47,11 +47,11 @@ The file names are the Commands v2 ones. In Commands v3, the subsystems are mech
 | Where the robot is, and how fast it moves on the field | [Shoot on the move](./#how-the-sources-ideas-apply-to-yams) | [`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose) and [`getFieldRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose) in `SwerveSubsystem` |
 | A lookup table of shots that score, measured standing still | [Static Shooting via Look-Up Table](https://frc-docs--3242.org.readthedocs.build/en/3242/docs/software/advanced-controls/fire-control/static-shooting.html) | `FLYWHEEL_RPM` and `TIME_OF_FLIGHT` in `ShotCalculator`, with `timeOfFlight(Distance)` to read the second |
 | The lead, as a virtual target | [A primer: vector subtraction](../../understanding/flywheels-intakes/shooting-on-the-move.md#a-primer-vector-subtraction) | `ShotCalculator.recursive(...)` and `ShotCalculator.newton(...)` |
-| Picking a firing strategy | [The firing strategies](#the-firing-strategies), below | `shot()` in `RobotContainer`, one line |
+| Picking a firing strategy | [The firing strategies](#the-firing-strategies) | `shot()` in `RobotContainer`, one line |
 | Turning to face the aim point while the driver keeps driving | [Aim at a target](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target) | `withAim(() -> shot().target(), ...)` on the drive's [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) |
 | Aiming from where the robot will be when the game piece leaves | [Aim lookahead](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-lookahead) | [`withAimLookahead(AIM_LOOKAHEAD)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes), set in `Constants` |
 | A flywheel speed that changes every loop | [Shooting on the move](../../understanding/flywheels-intakes/shooting-on-the-move.md) | `track(Supplier)` in `ShooterSubsystem`, which uses [`FlyWheel.run(Supplier)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity) |
-| Only shooting when the shot is trustworthy | [When it shoots](#when-it-shoots-the-ready-trigger), below | The `ready` trigger in `RobotContainer` |
+| Only shooting when the shot is trustworthy | [When it shoots](#when-it-shoots-the-ready-trigger) | The `ready` trigger in `RobotContainer` |
 | A roller that pushes the game piece in | [How do I set up an intake roller?](../../how-to-mechanisms/how-do-i-set-up-an-intake-roller.md) | `FeederSubsystem`, a [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) run by voltage |
 | Seeing the lead | This page, [Run it first](#run-it-first) | `showShotOnField()` in `RobotContainer` (`Robot.robotPeriodic()` in Commands v3), on the drive's [`getField2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose) |
 
@@ -123,11 +123,11 @@ Every number in the example stands in for a measurement from your robot:
 1. **Measure the tables standing still:** the flywheel speed that scores from each distance, and how long that shot is in the air. Eeshwar's [part 2](https://blog.eeshwark.com/robotblog/shooting-on-the-fly-pt2) describes how, with a tape measure and a phone.
 2. **Set the field:** `TARGET` to your target's position, flipped for the red alliance, and `MIN_DISTANCE` and `MAX_DISTANCE` to the distances you measured.
 3. **Swap in your mechanisms:** your drive, shooter and feeder, keeping [`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), [`getFieldRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), `track(...)`, `atSpeed(...)` and `feed()`. Keep every table speed well below your shooter's top speed.
-4. **Tune, in this order:** the standing shot, then the rotation controller, then the lookahead (by driving straight across the front of the target), then the tolerances. [Tuning the YAMS side](./#tuning-the-yams-side) lists the settings that go with each piece of advice in the sources.
+4. **Tune, in this order:** the standing shot, then the rotation controller, then the lookahead (by driving straight across the front of the target), then the tolerances. [Tune the YAMS side](./#tune-the-yams-side) lists the settings that go with each piece of advice in the sources.
 
 If your shooter does not point out of the front of the robot, add [`withAimHeadingOffset`](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-heading-offset).
 
-## If it does not work
+## If it did not work
 
 * **The robot doesn't turn to face the target.** The aim isn't running. Check that:
   * the drive's default command uses the stream with [`withAim`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes)

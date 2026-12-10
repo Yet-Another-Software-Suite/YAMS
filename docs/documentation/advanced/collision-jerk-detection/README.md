@@ -22,7 +22,7 @@ None of this is part of YAMS itself: the monitor is plain robot code that reads 
 * **Attitude:** which way the robot is facing and tilted, as a WPILib `Rotation3d`. The gyro reports it.
 * **Linear acceleration:** how fast the robot's speed is changing, the acceleration you would expect from driving or a hit.
 * **Jerk:** how fast the acceleration is changing, in g per second. Driving changes acceleration smoothly, so its jerk is small. A hit changes it in a single loop, so its jerk is large.
-* **Latch:** a flag that turns on when a hit is detected, and stays on for a short time afterward. Code that checks it a few loops later still sees it. In the example it is `bumpedRecently`.
+* **Latch:** a flag that turns on when a hit is detected, and stays on for a short time afterward. Code that checks it a few loops later still finds it set. In the example it is `bumpedRecently`.
 
 ## Why checking the total acceleration fails
 

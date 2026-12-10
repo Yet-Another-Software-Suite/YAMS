@@ -16,7 +16,7 @@ This page is a reference: where to learn the math, why the gyro's turn rate matt
 ## Read these first
 
 {% hint style="info" %}
-The WPILib pages below are written for WPILib 2026. The ideas are the same in 2027, though some classes were renamed: `SwerveModuleState` is `SwerveModuleVelocity` (with `.velocity` instead of `.speed`), and `ChassisSpeeds` is `ChassisVelocities`.
+The WPILib pages in [WPILib building blocks](#wpilib-building-blocks) are written for WPILib 2026. The ideas are the same in 2027, though some classes were renamed: `SwerveModuleState` is `SwerveModuleVelocity` (with `.velocity` instead of `.speed`), and `ChassisSpeeds` is `ChassisVelocities`.
 {% endhint %}
 
 * **[Orbit 1690 Online Software Sessions](https://www.chiefdelphi.com/t/orbit-1690-online-software-sessions/467221) (Chief Delphi)**: Where this method comes from. Subtract the part of each wheel's velocity that comes from the robot turning. Then compare what is left across all four wheels.
@@ -60,7 +60,7 @@ Two traps catch first attempts:
   * Read about it in: [The swerve skid detection example](the-example.md)
   * In YAMS: A separate `SkidDetector` and `SwerveDrivePoseEstimator`. Each slipping wheel is counted as rolling as far as the gripping wheels say it did. Holding its distance still would not work: the estimator would read that wheel as stopped and count about a quarter less travel with four wheels.
 
-## Tuning the YAMS side
+## Tune the YAMS side
 
 These are the settings in the example that go with each piece of advice:
 

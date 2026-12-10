@@ -19,7 +19,7 @@ The [`swerve_skid_detection` example](https://github.com/Yet-Another-Software-Su
 **It builds on:** the [Swerve Drive](../../tutorials/swerve-drive/) tutorial, whose [`SwerveDrive`](../../../api-reference/java-reference/swerve/swerve-drive.md) setup and [`SwerveInputStream`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) it reuses unchanged.
 
 {% hint style="info" %}
-The example only uses public [`SwerveDrive`](../../../api-reference/java-reference/swerve/swerve-drive.md) getters ([`getModuleStates()`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose), [`getModulePositions()`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose), [`getGyroRotation3d()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro)), so YAMS itself does not change. The threshold and deadband are starting points, and the robot has only run in simulation. The C++ port of YAMS has the same getters (`GetModuleStates()`, `GetModulePositions()`, `GetGyroRotation3d()`), so the C++ tab below shows the same detector in C++. There is no C++ example robot.
+The example only uses public [`SwerveDrive`](../../../api-reference/java-reference/swerve/swerve-drive.md) getters ([`getModuleStates()`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose), [`getModulePositions()`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose), [`getGyroRotation3d()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro)), so YAMS itself does not change. The threshold and deadband are starting points, and the robot has only run in simulation. The C++ port of YAMS has the same getters (`GetModuleStates()`, `GetModulePositions()`, `GetGyroRotation3d()`), so the C++ tab in [Detect skids with the gyro's turn rate](#detect-skids-with-the-gyros-turn-rate) shows the same detector in C++. There is no C++ example robot.
 {% endhint %}
 
 ## Run it first
@@ -80,12 +80,12 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `m
 | Translational speed of each wheel, using the gyro's turn rate | [Why the gyro's turn rate and the slowest wheel matter](./#why-the-gyros-turn-rate-and-the-slowest-wheel-matter) | `SkidDetector.detect(SwerveModuleVelocity[], AngularVelocity)` |
 | The gyro's turn rate | [Why the gyro's turn rate and the slowest wheel matter](./#why-the-gyros-turn-rate-and-the-slowest-wheel-matter) | `getGyroYawRate()` in `SwerveSubsystem` |
 | The slowest-wheel deadband | [Why the gyro's turn rate and the slowest wheel matter](./#why-the-gyros-turn-rate-and-the-slowest-wheel-matter) | The `minSpeed < minTranslationalSpeedMps` check in `SkidDetector.detect(...)` |
-| Which wheels are slipping, so the gripping ones keep counting | [Tuning the YAMS side](./#tuning-the-yams-side) | The `medianSpeed` comparison in `detect(...)`, returned as `slippingModules()` in `SkidDetector.Result` |
+| Which wheels are slipping, so the gripping ones keep counting | [Tune the YAMS side](./#tune-the-yams-side) | The `medianSpeed` comparison in `detect(...)`, returned as `slippingModules()` in `SkidDetector.Result` |
 | Giving a slipping wheel the gripping wheels' travel | [How the sources' ideas apply to YAMS](./#how-the-sources-ideas-apply-to-yams) | `SkidDetector.correctSlippingDeltas(...)` |
 | The skid-filtered pose estimate | [How the sources' ideas apply to YAMS](./#how-the-sources-ideas-apply-to-yams) | `updateFilteredOdometry()` in `SwerveSubsystem`, read back with `getFilteredPose()` |
-| The numbers | [Tuning the YAMS side](./#tuning-the-yams-side) | `MODULE_LOCATIONS`, `SKID_RATIO_THRESHOLD` and `MIN_MODULE_TRANSLATIONAL_SPEED` in `Constants.SkidConstants` |
+| The numbers | [Tune the YAMS side](./#tune-the-yams-side) | `MODULE_LOCATIONS`, `SKID_RATIO_THRESHOLD` and `MIN_MODULE_TRANSLATIONAL_SPEED` in `Constants.SkidConstants` |
 
-## Detecting skids with the gyro's turn rate
+## Detect skids with the gyro's turn rate
 
 `detect(...)` works out each wheel's translational speed. It skips the check while the slowest wheel is under the deadband. Then it decides which wheels slip:
 
@@ -103,6 +103,8 @@ The filtered estimator gets the gyro's own angle, [`drive.getGyroRotation3d().to
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `SkidDetector.java`, the `detect` method:
+
 {% code title="SkidDetector.java (detect method)" %}
 ```java
 public Result detect(SwerveModuleVelocity[] moduleStates, AngularVelocity gyroYawRate) {
@@ -180,6 +182,8 @@ public Result detect(SwerveModuleVelocity[] moduleStates, AngularVelocity gyroYa
 ```
 {% endcode %}
 
+In `SkidDetector.java`, the `correctSlippingDeltas` method:
+
 {% code title="SkidDetector.java (correctSlippingDeltas method)" %}
 ```java
 public Distance[] correctSlippingDeltas(
@@ -238,6 +242,8 @@ public Distance[] correctSlippingDeltas(
 ```
 {% endcode %}
 
+In `SwerveSubsystem.java`, the `updateFilteredOdometry` method:
+
 {% code title="SwerveSubsystem.java (updateFilteredOdometry method)" %}
 ```java
 private void updateFilteredOdometry() {
@@ -276,6 +282,8 @@ private void updateFilteredOdometry() {
 {% tab title="Java, Commands v3" %}
 `SkidDetector.java` is the same file as in Commands v2, and `updateFilteredOdometry()` in `SwerveMechanism` is the same method as in `SwerveSubsystem`. Only the commands differ: `driveFieldRelative(...)` is a coroutine.
 
+Part of `SwerveMechanism.java`:
+
 {% code title="SwerveMechanism.java (fragment)" %}
 ```java
 public Command driveFieldRelative(Supplier<ChassisVelocities> speedsSupplier) {
@@ -292,6 +300,8 @@ public Command driveFieldRelative(Supplier<ChassisVelocities> speedsSupplier) {
 
 {% tab title="C++" %}
 This header is not part of the example robot: it is the `detect(...)` half of `SkidDetector.java`, for a C++ robot with four modules. Pass it `drive.GetModuleStates()` and your gyro's yaw rate. Port `correctSlippingDeltas(...)` from the Java tab the same way.
+
+In `SkidDetector.hpp`:
 
 {% code title="SkidDetector.hpp" %}
 ```cpp
@@ -428,7 +438,7 @@ The example only resets the heading (`zeroHeading()`, on the zero gyro button). 
 {% endstep %}
 {% endstepper %}
 
-## If it does not work
+## If it did not work
 
 * **`IsSkidding` turns true while the robot spins in place.** Your gyro's yaw rate has the wrong sign for WPILib (`+Z` up, counterclockwise positive). Negate the rate `getGyroYawRate()` returns.
 * **`IsSkidding` flickers true at crawling speed.** Raise `MIN_MODULE_TRANSLATIONAL_SPEED`, from `0.20 m/s` to `0.30 m/s` for example.
