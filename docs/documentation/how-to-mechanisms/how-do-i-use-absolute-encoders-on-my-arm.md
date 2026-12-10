@@ -63,6 +63,8 @@ An absolute encoder reads one rotation, and wraps at the ends of its range: its 
 * [`withWrapping(Rotations.of(0), Rotations.of(1))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement): the encoder reads **\[0, 1)** rotations, and wraps from 1 rotation back to 0
 * [`withWrapping(Rotations.of(-0.5), Rotations.of(0.5))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement): the encoder reads **\[-0.5, 0.5)** rotations, and wraps at ±0.5 rotations
 
+For example:
+
 ```java
 .withWrapping(Rotations.of(-0.5), Rotations.of(0.5))  // [-0.5, 0.5) range, for an arm either side of zero
 // or
@@ -115,6 +117,8 @@ Negative offsets are automatically converted to their positive equivalent (1 rot
 
 Simulation has no physical encoder, so the absolute encoder reading is unavailable in sim. Use `.withSimStartingPosition()` to tell the simulator where the arm starts. On a real robot this value is ignored, the true encoder reading is always used.
 
+For example:
+
 ```java
 .withSimStartingPosition(Degrees.of(0))  // arm starts horizontal in sim
 ```
@@ -130,6 +134,8 @@ Simulation has no physical encoder, so the absolute encoder reading is unavailab
 The gains in these examples (`kP` of 4, and an `ArmFeedforward` of all zeros) are **placeholders**: with them the arm moves but sags below its setpoints. Find `kG` and then `kP` with the [Arm tutorial's Tune it step](../tutorials/arm/tune.md).
 
 ### SparkMax + SparkAbsoluteEncoder
+
+For example:
 
 ```java
 private final SparkMax armMotor = new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless);
@@ -155,6 +161,8 @@ private final SmartMotorController smc = new SparkWrapper(armMotor, DCMotor.getN
 ```
 
 ### TalonFX + CANcoder
+
+For example:
 
 ```java
 private final TalonFX armMotor = new TalonFX(1, new CANBus(CANPort.CAN_S0));
@@ -185,6 +193,8 @@ private final SmartMotorController smc = new TalonFXWrapper(armMotor, DCMotor.ge
 The absolute encoder plugs into one of the `CANdi`'s PWM inputs, and the TalonFXS reads the `CANdi` over CAN, so the encoder is not wired to the Talon at all. YAMS configures the `CANdi` the same way as a CANcoder.
 
 A `CANdi` has two PWM inputs, so tell the Talon which one the encoder is on with a vendor config. Without it, YAMS throws a `SmartMotorControllerConfigurationException` because no PWM input is selected. Use `SyncCANdiPWM1` for the PWM1 input or `SyncCANdiPWM2` for PWM2. YAMS sets the matching input on the `CANdi` from the other options here.
+
+For example:
 
 ```java
 private final TalonFXS armMotor = new TalonFXS(1, new CANBus(CANPort.CAN_S0));
@@ -232,6 +242,8 @@ Pass `FeedbackSensorType.ABS` as the external encoder, and tell the Nova which e
 * For an arm that crosses it, set another range with [`withWrapping`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement). Then the loop runs on the SystemCore instead.
 * A Thrifty `CanEncoder` on the same CAN bus works too: pass the `CanEncoder` object to `.withExternalEncoder(...)` instead.
 
+For example:
+
 ```java
 private final Nova armMotor = new Nova(0, 1, MotorType.NEO);
 
@@ -266,6 +278,8 @@ Here the A301's 135:1 gearbox drives the arm's shaft directly. So the encoder tu
 
 With a chain or gears after the A301, the encoder gearing is that ratio, such as `.withExternalEncoderGearing(3)` for a 3:1 chain. The arm's travel times that ratio must stay under one rotation: see [Check your gear ratio and mount](how-do-i-use-absolute-encoders-on-my-arm.md#check-your-gear-ratio-and-mount).
 
+For example:
+
 ```java
 private final A301 armMotor = new A301(CANPorts.fromBusId(1), 1);
 
@@ -296,7 +310,7 @@ Imports for these examples: [`SmartMotorControllerConfig`](https://yams.yassrobo
 
 ***
 
-## Using absolute encoders on a Pivot
+## Use absolute encoders on a pivot
 
 The exact same external encoder setup described above works identically for [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) mechanisms (turrets, wrists, and any other single-axis rotational mechanism). The configuration API and all five setup steps are unchanged, just substitute your [`PivotConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/pivot-config) and the appropriate wrapper.
 

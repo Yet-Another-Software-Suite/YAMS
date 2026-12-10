@@ -11,7 +11,7 @@ icon: microchip
 
 The example is a shooter with a top wheel and a bottom wheel. Spinning the bottom wheel faster than the top one puts backspin on the game piece, so the two wheels need different speeds at the same time.
 
-## Do you need this page?
+## When to use this page
 
 YAMS mechanism classes ([`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator), [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) and so on) drive one motor and its followers with one setpoint. Use them when you can:
 
@@ -31,7 +31,7 @@ You still get YAMS's telemetry, live tuning, current limiting, closed loop contr
 
 You don't get the mechanism's drawing on the dashboard, or its ready-made commands and triggers.
 
-## Why not two `FlyWheel`s in one subsystem?
+## Why two `FlyWheel`s in one subsystem don't work
 
 Every YAMS-generated command (such as [`FlyWheel.run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity) or [`Arm.setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories)) requires the subsystem you passed to `new SmartMotorControllerConfig(this)`. A subsystem runs one command at a time. So if [`topWheel.run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity) and [`bottomWheel.run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity) both require the same subsystem, scheduling the second **cancels the first**, and only one wheel spins.
 
@@ -43,6 +43,8 @@ The code uses two SPARK MAXes (CAN IDs 4 and 5), each driving a NEO 1:1 to a 4 i
 
 {% tabs %}
 {% tab title="Commands v2" %}
+In `subsystems/ShooterSubsystem.java`:
+
 {% code title="subsystems/ShooterSubsystem.java" lineNumbers="true" %}
 ```java
 package first.robot.subsystems;
@@ -162,6 +164,8 @@ m_driverController.rightTrigger().whileTrue(shooter.spin(RPM.of(2500), RPM.of(35
 {% endtab %}
 
 {% tab title="Commands v3" %}
+In `mechanisms/ShooterMechanism.java`:
+
 {% code title="mechanisms/ShooterMechanism.java" lineNumbers="true" %}
 ```java
 package first.robot.mechanisms;
@@ -292,6 +296,6 @@ Each motor's simulation runs on its own, from the moment of inertia in its confi
 * **The wheels do not start again after `stop`.** `stop` turned the closed loop off. Call [`startClosedLoopController()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) when a velocity command starts, as `spin` does.
 * **The wheels settle well below their speeds.** `kV` is too low; see [How do I shoot with a shooter?](how-to-shoot-with-a-shooter.md)
 
-## Next
+## Read more
 
 Feed the game piece only once both wheels are at speed, with `atSpeed(...)` and a feeder: [How do I shoot with a shooter?](how-to-shoot-with-a-shooter.md)

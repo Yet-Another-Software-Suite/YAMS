@@ -22,6 +22,8 @@ Call [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-r
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `Robot.java`:
+
 {% code title="Robot.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.MilliOhms;
@@ -38,6 +40,8 @@ public Robot() {
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/Robot.cpp`:
+
 {% code title="cpp/Robot.cpp (fragment)" %}
 ```cpp
 #include <yams/motorcontrollers/simulation/BatterySim.hpp>
@@ -73,6 +77,8 @@ The simulated battery keeps its charge from one simulated match to the next, lik
 
 {% tabs %}
 {% tab title="Java" %}
+Part of a unit test:
+
 {% code title="A unit test (fragment)" %}
 ```java
 import org.junit.jupiter.api.BeforeEach;
@@ -87,6 +93,8 @@ void setup() {
 {% endtab %}
 
 {% tab title="C++" %}
+Part of a unit test:
+
 {% code title="A unit test (fragment)" %}
 ```cpp
 #include <yams/motorcontrollers/simulation/BatterySim.hpp>
@@ -104,6 +112,8 @@ yams::motorcontrollers::simulation::BatterySim::ResetDischarge();
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `Robot.java`:
+
 {% code title="Robot.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.Volts;
@@ -123,6 +133,8 @@ public void robotPeriodic() {
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/Robot.cpp`:
+
 {% code title="cpp/Robot.cpp (fragment)" %}
 ```cpp
 #include <wpi/system/RobotController.hpp>
@@ -146,6 +158,8 @@ void Robot::RobotPeriodic() {
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `Robot.java`:
+
 {% code title="Robot.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.MilliOhms;
@@ -174,6 +188,8 @@ BatterySim.enableDischarge(15.0, Volts.of(12.6), MilliOhms.of(28));
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/Robot.cpp`:
+
 {% code title="cpp/Robot.cpp (fragment)" %}
 ```cpp
 #include <map>
@@ -208,6 +224,8 @@ If you measured your own battery, call [`replaceCapacityDerating(...)`](https://
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `Robot.java`:
+
 {% code title="Robot.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.MilliOhms;
@@ -231,6 +249,8 @@ BatterySim.enableDischarge(18.0, Volts.of(12.9), MilliOhms.of(20));
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/Robot.cpp`:
+
 {% code title="cpp/Robot.cpp (fragment)" %}
 ```cpp
 #include <map>
@@ -260,7 +280,7 @@ See [Capacity derating](../understanding/battery-simulation.md#capacity-derating
 
 If the state of charge never moves, [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) was not called. If it barely moves, check the moments of inertia: see [Make sure your mechanisms report accurate current draw](how-do-i-enable-battery-discharge-simulation.md#make-sure-your-mechanisms-report-accurate-current-draw).
 
-## Related pages
+## Read more
 
 * [Battery Simulation](../understanding/battery-simulation.md), the full explanation of the shared battery model and why it matters
 * [MOI](../understanding/turrets-wrists/README.md#moment-of-inertia), accurate current draw starts with an accurate moment of inertia

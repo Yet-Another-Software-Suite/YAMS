@@ -2,7 +2,7 @@
 icon: car-side
 ---
 
-# Tune a mecanum drive
+# How do I tune a mecanum drive?
 
 **Goal:** tune the wheel motors on the real robot, lifted on blocks, and then its drive to pose, with the [`MecanumDrive`](../../../api-reference/java-reference/mecanum/mecanum-drive.md) tuning command.
 

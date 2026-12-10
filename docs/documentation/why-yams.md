@@ -67,7 +67,7 @@ Because the simulation uses accurate physics, the PID and feedforward gains you 
 
 For CTRE TalonFX and TalonFXS motors, YAMS feeds its physics results back into Phoenix's simulation, so Phoenix Tuner X can connect to your simulated robot. Every TalonFX signal (position, velocity, voltage and current) reads exactly as it would from real hardware.
 
-You can watch closed-loop error, plot signal graphs, and verify your gains in TunerX's familiar interface without touching a physical robot. The same workflow you use to diagnose real hardware works identically in simulation. [TunerX in simulation](how-to-tuning/live-tuning/tunerx-in-simulation.md) shows how to connect.
+You can watch closed-loop error, plot signal graphs, and verify your gains in TunerX's familiar interface without touching a physical robot. The same workflow you use to diagnose real hardware works identically in simulation. [How do I use Tuner X in simulation?](how-to-tuning/live-tuning/tunerx-in-simulation.md) shows how to connect.
 
 ## Live tuning without redeploying
 

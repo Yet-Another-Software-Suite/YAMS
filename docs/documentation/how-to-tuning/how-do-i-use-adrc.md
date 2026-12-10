@@ -25,6 +25,8 @@ On the motor config, swap [`withClosedLoopController(kP, kI, kD)`](https://yams.
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `ADRCArmSubsystem.java`:
+
 {% code title="ADRCArmSubsystem.java (fragment)" %}
 ```java
 new SmartMotorControllerConfig(this)
@@ -47,6 +49,8 @@ new SmartMotorControllerConfig(this)
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ADRCArmMechanism.java`:
+
 {% code title="ADRCArmMechanism.java (fragment)" %}
 ```java
 new SmartMotorControllerConfig(this)
@@ -69,6 +73,8 @@ new SmartMotorControllerConfig(this)
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `ADRCArmSubsystem.cpp`:
+
 {% code title="ADRCArmSubsystem.cpp (fragment)" %}
 ```cpp
 yams::math::ADRCConfig adrc;

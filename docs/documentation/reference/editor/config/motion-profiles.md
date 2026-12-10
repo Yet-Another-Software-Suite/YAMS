@@ -30,7 +30,7 @@ A place to start, not an answer. Add the profile after the feedforward and PID h
 * **Maximum velocity:** about half the mechanism's free speed, which is the motor's free speed divided by your gearing. A NEO (about 95 rotations per second) through 12:1 is about 7.9 rotations per second, so start near 4 rotations per second (about 1400°/s). A heavy arm may need much less.
 * **Maximum acceleration:** about twice the maximum velocity, per second, so the mechanism reaches full speed in half a second.
 
-Graph the mechanism's velocity against the setpoint velocity during a long move. If the measured line falls behind the flat top, lower the maximum velocity. If it lags on the ramps or the stator current spikes, lower the acceleration. If it follows easily with voltage to spare, raise them a step at a time. [Step 5 of the Arm tutorial](../../../tutorials/arm/tune.md) and [Tuning order](../../../how-to-tuning/live-tuning/#tuning-order) walk through it.
+Graph the mechanism's velocity against the setpoint velocity during a long move. If the measured line falls behind the flat top, lower the maximum velocity. If it lags on the ramps or the stator current spikes, lower the acceleration. If it follows easily with voltage to spare, raise them a step at a time. [Step 5 of the Arm tutorial](../../../tutorials/arm/tune.md) and [Tune in this order](../../../how-to-tuning/live-tuning/#tune-in-this-order) walk through it.
 
 ### Other ways to set it
 

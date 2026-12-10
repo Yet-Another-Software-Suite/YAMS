@@ -84,7 +84,7 @@ config.withTranslationController(new PIDController(4, 0, 0))
 
 They are used by [auto-align](../../understanding/swerve-drive/auto-align-and-paths.md#auto-align) and by the heading, aim and translation-only modes of a [`SwerveInputStream`](../swerve-input-stream/swerve-input-stream-aim.md#modes-are-chosen-automatically), which throw a `SwerveDriveConfigurationException` if no rotation controller is set. Normal stick driving does not use them.
 
-[`withSimTranslationController`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and [`withSimRotationController`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) give different gains for simulation only. [Tune a swerve drive](../../how-to-tuning/live-tuning/swerve-drive.md#tune-auto-align) shows how to find the values.
+[`withSimTranslationController`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and [`withSimRotationController`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) give different gains for simulation only. [How do I tune a swerve drive?](../../how-to-tuning/live-tuning/swerve-drive.md#tune-auto-align) shows how to find the values.
 
 ## Driving corrections
 
@@ -172,7 +172,7 @@ For example:
 config.withTelemetry("swerve", TelemetryVerbosity.HIGH);
 ```
 
-[Telemetry](../../understanding/swerve-drive/telemetry-and-tuning.md) lists what each level publishes, and [Tune a swerve drive](../../how-to-tuning/live-tuning/swerve-drive.md) needs `HIGH`.
+[Telemetry](../../understanding/swerve-drive/telemetry-and-tuning.md) lists what each level publishes, and [How do I tune a swerve drive?](../../how-to-tuning/live-tuning/swerve-drive.md) needs `HIGH`.
 
 ## Code reference
 

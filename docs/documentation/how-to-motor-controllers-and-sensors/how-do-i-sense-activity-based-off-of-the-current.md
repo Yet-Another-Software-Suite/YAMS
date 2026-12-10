@@ -36,6 +36,8 @@ Choose a threshold between the two, well clear of both: if it runs at 10 A empty
 
 Add a `Debouncer` and a method to the intake class. The `Debouncer` only reports `true` once the current has stayed over the threshold for 0.1 seconds. So the short spike when the motor starts does not count as a game piece. These lines are a fragment: they go in the `IntakeSubsystem` (or `IntakeMechanism`) class, next to the `motor` field.
 
+Part of `IntakeSubsystem.java`:
+
 {% code title="IntakeSubsystem.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.Amps;
@@ -66,6 +68,8 @@ Run the intake until it has a game piece, then stop.
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `IntakeSubsystem.java`:
+
 {% code title="IntakeSubsystem.java (fragment)" %}
 ```java
 /** Run the intake until a game piece is detected. */
@@ -79,6 +83,8 @@ To use it as a `Trigger` elsewhere (for example to rumble the controller), wrap 
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `IntakeMechanism.java`:
+
 {% code title="IntakeMechanism.java (fragment)" %}
 ```java
 /** Run the intake until a game piece is detected. */

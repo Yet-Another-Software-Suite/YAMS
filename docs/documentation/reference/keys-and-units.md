@@ -142,7 +142,7 @@ On the dashboard, the trapezoidal values are typed in RPM and RPM per second, as
 
 </details>
 
-Next: go back to [Live tuning](../how-to-tuning/live-tuning/) and follow the [Tuning order](../how-to-tuning/live-tuning/#tuning-order) for your mechanism.
+Next: go back to [Live tuning](../how-to-tuning/live-tuning/) and follow the [Tune in this order](../how-to-tuning/live-tuning/#tune-in-this-order) for your mechanism.
 
 ## Units of each key
 

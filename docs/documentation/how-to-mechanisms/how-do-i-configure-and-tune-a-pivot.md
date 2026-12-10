@@ -48,7 +48,7 @@ Set [`withMomentOfInertia`](../reference/editor/config/simulation.md#withmomento
 
 ## What is different when tuning a pivot
 
-A pivot is tuned like an arm without the kG step: follow [Step 5 of the Arm tutorial](../tutorials/arm/tune.md), and see [Tuning order](../how-to-tuning/live-tuning/README.md#tuning-order) for the keys to watch. What sets a pivot apart:
+A pivot is tuned like an arm without the kG step: follow [Step 5 of the Arm tutorial](../tutorials/arm/tune.md), and see [Tune in this order](../how-to-tuning/live-tuning/README.md#tune-in-this-order) for the keys to watch. What sets a pivot apart:
 
 * **There is no kG.** Start with kS: raise it until the pivot is just about to move, in each direction, and use the smaller value.
 * **Friction varies with direction and position.** Cables and hoses drag more one way, and more near the ends of the travel. Tune where the drag is worst.

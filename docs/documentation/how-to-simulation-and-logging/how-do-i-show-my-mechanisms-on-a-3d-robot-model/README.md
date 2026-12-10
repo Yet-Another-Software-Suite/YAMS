@@ -56,6 +56,8 @@ A [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanism
 {% tab title="Java" %}
 One YAMS mechanism per subsystem, so these are fragments of three subsystems. Each one exposes its mechanism's pose with a [`getPose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#visualization-and-simulation) method.
 
+Part of `ElevatorSubsystem.java`:
+
 {% code title="ElevatorSubsystem.java (fragment)" %}
 ```java
 import org.wpilib.math.geometry.Pose3d;
@@ -73,6 +75,8 @@ public Pose3d getPose3d() {
 }
 ```
 {% endcode %}
+
+Part of `ArmSubsystem.java`:
 
 {% code title="ArmSubsystem.java (fragment)" %}
 ```java
@@ -98,6 +102,8 @@ public Pose3d getPose3d() {
 ```
 {% endcode %}
 
+Part of `TurretSubsystem.java`:
+
 {% code title="TurretSubsystem.java (fragment)" %}
 ```java
 import org.wpilib.math.geometry.Pose3d;
@@ -122,6 +128,8 @@ public Pose3d getPose3d() {
 {% endtab %}
 
 {% tab title="C++" %}
+For example:
+
 ```cpp
 using yams::mechanisms::config::MechanismPositionConfig;
 
@@ -159,6 +167,8 @@ Publish every component's pose in one array, in the same order as the components
 {% tab title="Java" %}
 Commands v2: add a method to `RobotContainer`, where all three subsystems are, and call it from `Robot.robotPeriodic()`. Commands v3: put the call in `Robot.robotPeriodic()`.
 
+Part of `RobotContainer.java`:
+
 {% code title="RobotContainer.java (fragment)" %}
 ```java
 import org.wpilib.math.geometry.Pose3d;
@@ -175,6 +185,8 @@ public void publishComponents() {
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/RobotContainer.cpp`:
+
 {% code title="cpp/RobotContainer.cpp (fragment)" %}
 ```cpp
 #include <array>
@@ -201,6 +213,8 @@ With AdvantageKit, record the same array with `Logger.recordOutput("Robot/Compon
 Export the robot from CAD without the moving parts as `model.glb`. Export each moving part as its own file: `model_0.glb`, `model_1.glb`, and so on, in the order you publish their poses. Export every part where it is when the robot is at its starting position. [Converting Onshape & STEP Files to glTF](https://docs.advantagescope.org/more-features/custom-assets/gltf-convert) explains how.
 
 Put them in a folder named `Robot_<name>`, such as `Robot_Dozer`, with a `config.json`, in AdvantageScope's assets folder (`App`/`AdvantageScope` > `Show Assets Folder`). Or use `App`/`AdvantageScope` > `Use Custom Assets Folder` to load them from your robot project, so they're kept with your code.
+
+For example:
 
 ```json
 {

@@ -30,6 +30,8 @@ If you have to mount the gyro on its side (for example upright on a superstructu
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `SwerveSubsystem.java`:
+
 {% code title="SwerveSubsystem.java (fragment)" %}
 ```java
 import com.ctre.phoenix6.CANBus;
@@ -60,6 +62,8 @@ For Commands v3, import [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/subsystems/SwerveSubsystem.cpp`:
+
 {% code title="cpp/subsystems/SwerveSubsystem.cpp (fragment)" %}
 ```cpp
 #include <ctre/phoenix6/Pigeon2.hpp>
@@ -110,6 +114,6 @@ Put the robot on blocks or a cart, and graph `NT:/Mechanisms/<drive name>/gyro` 
 * **The heading barely changes:** the wrong axis is selected. Try the other of `ROLL` and `PITCH`.
 * **It changes in the wrong direction:** add `.withGyroInverted(true)`.
 
-## Related pages
+## Read more
 
 * [Swerve Drive](../tutorials/swerve-drive/)

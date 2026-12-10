@@ -207,7 +207,7 @@ The motion profile limits how fast the arm moves and speeds up: 90 degrees per s
 
 **Check it:** the measured velocity sits on top of the setpoint velocity, and the arm arrives without lagging behind.
 
-For more on each value, see [Tuning order](../../how-to-tuning/live-tuning/#tuning-order).
+For more on each value, see [Tune in this order](../../how-to-tuning/live-tuning/#tune-in-this-order).
 {% endstep %}
 {% endstepper %}
 {% endtab %}

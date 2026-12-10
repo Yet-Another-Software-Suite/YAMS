@@ -14,6 +14,8 @@ There are three ways to set it without a switch, from simplest to most automatic
 
 Pick a position the mechanism can always rest in when the robot is turned on, usually against its lower hard stop. Tell YAMS that position with [`withStartingPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) on the [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). A `Distance` starting position needs the drum size first, so it goes after [`withMechanismCircumference`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) (or [`withDrumRadius`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement)): without it, YAMS cannot turn meters into rotations and throws.
 
+Part of `ElevatorSubsystem.java`:
+
 {% code title="ElevatorSubsystem.java (fragment)" %}
 ```java
 SmartMotorControllerConfig smcConfig = new SmartMotorControllerConfig(this)
@@ -36,6 +38,8 @@ When the encoder is wrong, a person can push the mechanism to its hard stop and 
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `ElevatorSubsystem.java`:
+
 {% code title="ElevatorSubsystem.java (fragment)" %}
 ```java
 /** Tell the encoder the carriage is on its lower hard stop. Works while disabled. */
@@ -51,6 +55,8 @@ Bind it to a button the drive team will not press by accident, for example `m_op
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ElevatorMechanism.java`:
+
 {% code title="ElevatorMechanism.java (fragment)" %}
 ```java
 /** Tell the encoder the carriage is on its lower hard stop. */

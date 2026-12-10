@@ -39,6 +39,8 @@ You need four numbers, measured at a nominal voltage (usually 12 V): stall torqu
 
 The constructor takes the values in this order. Torque is in newton meters, current in amps and free speed in radians per second.
 
+For example:
+
 ```java
 public DCMotor(
     double nominalVoltage,  // volts the values were measured at

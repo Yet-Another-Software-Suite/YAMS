@@ -195,7 +195,7 @@ The drive publishes under `NT:/Mechanisms/<name>`:
   * Verbosity: the motor's own.
   * What it is: Each wheel motor's telemetry, by the name given to its [`withTelemetry(...)`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-subsystem-mechanism-and-telemetry).
 
-At `HIGH` verbosity the drive also publishes the live tuning keys: see [Tune a mecanum drive](../how-to-tuning/live-tuning/mecanum-drive.md). For a robot driven open loop, `wheels/desired` is the duty cycles times the maximum wheel speed, or 0 without one.
+At `HIGH` verbosity the drive also publishes the live tuning keys: see [How do I tune a mecanum drive?](../how-to-tuning/live-tuning/mecanum-drive.md). For a robot driven open loop, `wheels/desired` is the duty cycles times the maximum wheel speed, or 0 without one.
 
 To choose each field yourself, pass a `MecanumDriveTelemetryConfig` to [`withTelemetry(name, config)`](../../api-reference/java-reference/mecanum/mecanum-drive-config.md#telemetry). It has `withPose()`, `withRotation()`, `withGyro()`, `withCurrentWheelVelocities()`, `withDesiredWheelVelocities()`, `withWheelPositions()`, the chassis speed fields and `withDataLogName(...)`, and works the same way as the [swerve drive telemetry config](swerve-drive/telemetry-and-tuning.md#use-swervedrivetelemetryconfig-directly).
 

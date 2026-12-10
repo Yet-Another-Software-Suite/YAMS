@@ -45,6 +45,8 @@ Add [`withSimulationPeriod`](https://yams.yassrobotics.com/api-reference/java-re
 
 {% tabs %}
 {% tab title="Java" %}
+For example:
+
 ```java
 import static org.wpilib.units.Units.Milliseconds;
 
@@ -75,6 +77,8 @@ Keep [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-refe
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/ArmSubsystem.java`:
+
 {% code title="subsystems/ArmSubsystem.java" %}
 ```java
 import static org.wpilib.units.Units.Milliseconds;
@@ -111,6 +115,8 @@ public class ArmSubsystem extends SubsystemBase {
 {% tab title="Java, Commands v3" %}
 In Commands v3 the simulation already runs in a `Notifier` that `Robot.simulationInit()` starts for each mechanism (see [Step 4: Simulate it](../tutorials/arm/simulate.md)). Keep that pattern and only change the period: start the arm's `Notifier` every 1 ms instead of every robot loop.
 
+Part of `Robot.java`:
+
 {% code title="Robot.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.Milliseconds;
@@ -140,6 +146,8 @@ private void startSimulation(String name, Runnable simulationPeriodic, Time peri
 {% endtab %}
 
 {% tab title="C++" %}
+In `include/subsystems/ArmSubsystem.hpp`:
+
 {% code title="include/subsystems/ArmSubsystem.hpp" %}
 ```cpp
 #include <wpi/system/Notifier.hpp>
@@ -153,6 +161,8 @@ class ArmSubsystem : public wpi::cmd::SubsystemBase {
 };
 ```
 {% endcode %}
+
+In `cpp/subsystems/ArmSubsystem.cpp`:
 
 {% code title="cpp/subsystems/ArmSubsystem.cpp" %}
 ```cpp
@@ -210,6 +220,6 @@ Start the simulation and hold the arm at a setpoint. With stiff gains that oscil
 
 * Make the battery run down in simulation too: [How do I enable battery discharge simulation?](how-do-i-enable-battery-discharge-simulation.md)
 
-## Code Reference
+## Code reference
 
 * [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)

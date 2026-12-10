@@ -177,7 +177,7 @@ The flywheel's values are under two tables. Both use the names from [`withTeleme
 
 A flywheel needs no `kD` and no motion profile: the wheel may speed up as fast as the motor allows.
 
-For more on each value, see [Tuning order](../../how-to-tuning/live-tuning/#tuning-order).
+For more on each value, see [Tune in this order](../../how-to-tuning/live-tuning/#tune-in-this-order).
 {% endstep %}
 {% endstepper %}
 {% endtab %}

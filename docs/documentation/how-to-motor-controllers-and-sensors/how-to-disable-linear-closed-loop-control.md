@@ -6,7 +6,7 @@ icon: rotate
 
 **Goal:** keep the closed loop controller (its error, `kP` and profile limits) in rotations, while still reading positions and speeds in meters.
 
-## What is linear closed loop control?
+## What linear closed loop control does
 
 YAMS's closed loop controller can work in one of two units:
 
@@ -17,7 +17,7 @@ YAMS's closed loop controller can work in one of two units:
 
 The units change what your gains mean: a `kP` of 4 volts per meter is a very different controller from 4 volts per rotation.
 
-## When is it on?
+## When it's on
 
 It is **off by default**. Setting a circumference ([`withWheelDiameter`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), [`withDrumRadius`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) and so on) does not turn it on; that only lets YAMS report distances. These [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) calls turn it on:
 
@@ -28,7 +28,7 @@ It is **off by default**. Setting a circumference ([`withWheelDiameter`](https:/
 
 So a typical elevator config uses linear closed loop control without you asking for it.
 
-## When would I turn it off?
+## When to turn it off
 
 * You tuned an elevator in rotations and want to keep those gains.
 * You are copying gains from a tool or another robot that works in rotations.
@@ -41,6 +41,8 @@ Turning it off does not stop YAMS reporting distances. `getMeasurementPosition()
 ### Turn it off
 
 Add [`withLinearClosedLoopController(false)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) **after** every call in the list above. Those calls switch it back on, so if one comes later in the chain, your `false` is lost.
+
+Part of `ExampleSubsystem.java`:
 
 {% code title="ExampleSubsystem.java (fragment)" %}
 ```java

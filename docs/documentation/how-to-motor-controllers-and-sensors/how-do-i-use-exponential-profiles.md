@@ -12,6 +12,8 @@ An exponential profile plans a move the way a DC motor actually moves: hard acce
 
 Add [`withExponentialProfile(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) instead of [`withTrapezoidalProfile(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control). For an elevator, YAMS works out starting values from the motor, the carriage and the drum. This is a fragment of an elevator subsystem's fields; the rest of the config (feedforward, limits, telemetry) is as in the [Elevator tutorial](../tutorials/elevator/).
 
+Part of `ElevatorSubsystem.java`:
+
 {% code title="ElevatorSubsystem.java (fragment)" %}
 ```java
 private final Distance drumRadius = Inches.of(0.25).times(22).div(2 * Math.PI); // 22 tooth sprocket, #25 chain
@@ -35,7 +37,7 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
 
 There are helpers for arms, flywheels and custom limits too: see [creating constraints](../understanding/exponential-profiles/README.md#create-the-constraints).
 
-## When should I use one?
+## When to use one
 
 <figure><img src="../.gitbook/assets/exponential-profile-tracking.gif" alt="Animation of a 12 volt motor following each profile. With the trapezoidal profile the measured velocity falls behind the setpoint as the speed rises and the motor saturates at 12 volts. With the exponential profile the measured velocity stays on the setpoint"><figcaption><p>A simulated 12 V motor following each profile. The trapezoidal profile asks for more than the motor has left at speed.</p></figcaption></figure>
 

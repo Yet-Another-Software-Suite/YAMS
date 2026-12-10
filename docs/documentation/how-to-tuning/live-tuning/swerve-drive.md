@@ -2,7 +2,7 @@
 icon: car-side
 ---
 
-# Tune a swerve drive
+# How do I tune a swerve drive?
 
 **Goal:** tune the swerve modules on the real robot, lifted on blocks, and then its auto-align, with the [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) tuning command.
 

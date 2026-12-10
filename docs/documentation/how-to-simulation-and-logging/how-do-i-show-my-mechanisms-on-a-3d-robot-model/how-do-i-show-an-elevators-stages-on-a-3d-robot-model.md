@@ -77,6 +77,8 @@ public List<Pose3d> getContinuousPose3d(boolean carriageFirst) {
 
 `elevator` inside `ElevatorSubsystem` is the YAMS [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator). In Commands v3, put the two methods in your `ElevatorMechanism` instead.
 
+Part of `RobotContainer.java`:
+
 {% code title="RobotContainer.java (fragment)" %}
 ```java
 import java.util.ArrayList;
@@ -97,6 +99,8 @@ Telemetry.log("Robot/Components", components.toArray(Pose3d[]::new), Pose3d.stru
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/subsystems/ElevatorSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ElevatorSubsystem.cpp (fragment)" %}
 ```cpp
 #include <span>

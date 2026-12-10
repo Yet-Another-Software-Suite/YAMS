@@ -120,7 +120,7 @@ arm.setDefaultCommand(arm.rest());                     // then the motor rests
 {% endtabs %}
 
 {% hint style="info" %}
-Resting the motor with [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) or `arm.setDutyCycleSetpoint(0)` stops a closed loop that runs on the SystemCore. The next move, with a command such as [`runTo(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) or a function such as `arm.setMechanismPositionSetpoint(...)`, starts it again for you. Only when you call [`arm.getMotorController()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) directly do you start and stop it yourself: see [Driving the motor controller yourself](how-do-i-write-my-own-mechanism-command.md#driving-the-motor-controller-yourself).
+Resting the motor with [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) or `arm.setDutyCycleSetpoint(0)` stops a closed loop that runs on the SystemCore. The next move, with a command such as [`runTo(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) or a function such as `arm.setMechanismPositionSetpoint(...)`, starts it again for you. Only when you call [`arm.getMotorController()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) directly do you start and stop it yourself: see [Drive the motor controller yourself](how-do-i-write-my-own-mechanism-command.md#drive-the-motor-controller-yourself).
 {% endhint %}
 
 Soft limits still apply while the arm moves, with either kind of brake. The brake does not replace them.

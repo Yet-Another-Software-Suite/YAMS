@@ -16,6 +16,8 @@ This example uses a SPARK MAX with CAN ID 9 driving a NEO through a 3:1 reductio
 
 {% tabs %}
 {% tab title="Commands v2" %}
+In `subsystems/IntakeSubsystem.java`:
+
 {% code title="subsystems/IntakeSubsystem.java" lineNumbers="true" %}
 ```java
 package first.robot.subsystems;
@@ -108,6 +110,8 @@ m_driverController.rightBumper().whileTrue(intake.eject());
 {% endtab %}
 
 {% tab title="Commands v3" %}
+In `mechanisms/IntakeMechanism.java`:
+
 {% code title="mechanisms/IntakeMechanism.java" lineNumbers="true" %}
 ```java
 package first.robot.mechanisms;
@@ -213,6 +217,6 @@ controller.rightBumper().whileTrue(robot.intake.eject());
 * **The roller does nothing in teleop.** Another command is using the intake, or the default command was never set. In Commands v3, check that the bindings are in the opmode you selected.
 * **Something else.** See [Troubleshooting](../tutorials/troubleshooting.md).
 
-## Next
+## Read more
 
 Stop the intake by itself when a game piece is in: [How do I detect a game piece from motor current?](../how-to-motor-controllers-and-sensors/how-do-i-sense-activity-based-off-of-the-current.md)

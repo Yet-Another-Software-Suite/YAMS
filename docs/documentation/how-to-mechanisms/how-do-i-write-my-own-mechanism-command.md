@@ -32,6 +32,8 @@ This command follows a target from a supplier, and adds 5 degrees while the arm 
 
 {% tabs %}
 {% tab title="Commands v2" %}
+The complete file:
+
 ```java
 package first.robot.commands;
 
@@ -133,6 +135,8 @@ public class ArmIOYAMS implements ArmIO
 
 WPILib's Commands v3 has a state machine built in, `org.wpilib.command3.StateMachine`. Each state runs one command, and transitions say when to move to another state. The state machine cancels the current state's command and starts the next one for you.
 
+For example:
+
 ```java
 // Fragment of ArmMechanism. motorConfig, motor and armConfig are built as in the Arm tutorial.
 private static final Angle STOW_ANGLE   = Degrees.of(0);
@@ -190,7 +194,7 @@ How it behaves:
 * **The state machine itself requires nothing; each state's command requires the arm.** Another command that takes the arm cancels the running state. If that state has no `whenComplete()` transition, the state machine exits.
 * **A state whose command ends by itself, with no `whenComplete()` transition, also ends the state machine.** These `holdAt` commands never end, so this one runs until it is canceled.
 
-## Driving the motor controller yourself
+## Drive the motor controller yourself
 
 You can skip the mechanism and call the [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) from [`arm.getMotorController()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries), with [`setPosition(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control), [`setVelocity(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control), [`setVoltage(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control) or [`setDutyCycle(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control). Unlike the setpoint functions, these calls do not start or stop the closed loop, so your command calls [`startClosedLoopController()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) or [`stopClosedLoopController()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) once when it starts. [How do I control a mechanism without a mechanism class?](how-do-i-control-a-mechanism-without-a-mechanism-class.md) shows this in full.
 

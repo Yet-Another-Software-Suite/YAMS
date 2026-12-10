@@ -124,6 +124,8 @@ Motor controllers keep their settings in flash, across power cycles and code dep
 * A Nova is sent a factory reset first.
 * [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) ignores the option.
 
+For example:
+
 ```java
 // Keep what is already saved on the controller, and only change what this config sets.
 .withResetPreviousConfig(false)

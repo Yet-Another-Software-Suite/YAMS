@@ -76,7 +76,7 @@ Graph the position (or velocity) against the setpoint and make small moves:
 * **It overshoots and rings:** `kP` is too high. Go back about a third, then add `kD`, starting around a tenth of `kP`, until the overshoot goes.
 * **It stops a little short every time, even with a good `kP`:** check `kG` and `kS` in the [feedforward](feedforward.md) before reaching for `kI`.
 
-The Arm tutorial starts its light, simulated arm at a `kP` of 50; either is a fine place to start because you double or cut it from there. [Step 5 of the Arm tutorial](../../../tutorials/arm/tune.md) walks through this, and [Tuning order](../../../how-to-tuning/live-tuning/#tuning-order) has the order for each mechanism.
+The Arm tutorial starts its light, simulated arm at a `kP` of 50; either is a fine place to start because you double or cut it from there. [Step 5 of the Arm tutorial](../../../tutorials/arm/tune.md) walks through this, and [Tune in this order](../../../how-to-tuning/live-tuning/#tune-in-this-order) has the order for each mechanism.
 
 ### Slots
 

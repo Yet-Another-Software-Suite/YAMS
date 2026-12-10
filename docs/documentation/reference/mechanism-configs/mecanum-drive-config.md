@@ -206,7 +206,7 @@ For example:
 config.withTelemetry("mecanum", TelemetryVerbosity.HIGH);
 ```
 
-[`withTelemetry(name, MecanumDriveTelemetryConfig)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#telemetry) chooses each field yourself. [Mecanum drive telemetry](../../understanding/telemetry.md#mecanum-drive-telemetry) lists what each level publishes, and [Tune a mecanum drive](../../how-to-tuning/live-tuning/mecanum-drive.md) needs `HIGH`.
+[`withTelemetry(name, MecanumDriveTelemetryConfig)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#telemetry) chooses each field yourself. [Mecanum drive telemetry](../../understanding/telemetry.md#mecanum-drive-telemetry) lists what each level publishes, and [How do I tune a mecanum drive?](../../how-to-tuning/live-tuning/mecanum-drive.md) needs `HIGH`.
 
 ## Code reference
 

@@ -16,6 +16,8 @@ Plug the switch into a SystemCore Smart IO port and read it with a `DigitalInput
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `ArmSubsystem.java`:
+
 {% code title="ArmSubsystem.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.Degrees;
@@ -54,6 +56,8 @@ public boolean isLowerSwitchPressed() {
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ArmMechanism.java`:
+
 {% code title="ArmMechanism.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.Degrees;
@@ -107,6 +111,8 @@ The trigger above homes the arm whenever it happens to press the switch. To home
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `ArmSubsystem.java`:
+
 {% code title="ArmSubsystem.java (fragment)" %}
 ```java
 /** Drive down slowly until the lower switch is pressed, then set the encoder to the hard stop. */
@@ -125,6 +131,8 @@ public Command home() {
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ArmMechanism.java`:
+
 {% code title="ArmMechanism.java (fragment)" %}
 ```java
 /** Drive down slowly until the lower switch is pressed, then set the encoder to the hard stop. */

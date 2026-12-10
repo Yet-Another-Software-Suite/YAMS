@@ -2,7 +2,7 @@
 icon: microchip
 ---
 
-# TunerX in simulation
+# How do I use Tuner X in simulation?
 
 Phoenix Tuner X can connect to your simulation, and show every simulated TalonFX and TalonFXS signal as it would on real hardware. That includes position, velocity, closed loop error, applied voltage and current draw. You can check gain behavior, confirm soft and hard limits trigger, and plot signals without a robot.
 

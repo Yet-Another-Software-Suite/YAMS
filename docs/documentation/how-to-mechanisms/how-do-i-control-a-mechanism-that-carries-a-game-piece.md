@@ -104,6 +104,8 @@ A motor controller holds up to four [slots](../reference/editor/config/closed-lo
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `ArmSubsystem.java`:
+
 {% code title="ArmSubsystem.java (fragment)" %}
 ```java
 import org.wpilib.command2.Commands;
@@ -133,6 +135,8 @@ public ArmSubsystem() {
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ArmMechanism.java`:
+
 {% code title="ArmMechanism.java (fragment)" %}
 ```java
 import org.wpilib.command3.Command;

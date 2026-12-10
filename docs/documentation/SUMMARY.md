@@ -96,11 +96,11 @@
 ## How-to: Tuning
 
 * [Live tuning](how-to-tuning/live-tuning/README.md)
-  * [Tune a swerve drive](how-to-tuning/live-tuning/swerve-drive.md)
-  * [Tune a mecanum drive](how-to-tuning/live-tuning/mecanum-drive.md)
+  * [How do I tune a swerve drive?](how-to-tuning/live-tuning/swerve-drive.md)
+  * [How do I tune a mecanum drive?](how-to-tuning/live-tuning/mecanum-drive.md)
   * [YAMS Live Tuner](how-to-tuning/live-tuning/live-tuner.md)
   * [What to tune and what to watch](how-to-tuning/live-tuning/what-to-tune-and-watch.md)
-  * [TunerX in simulation](how-to-tuning/live-tuning/tunerx-in-simulation.md)
+  * [How do I use Tuner X in simulation?](how-to-tuning/live-tuning/tunerx-in-simulation.md)
 * [How do I use LQR instead of PID?](how-to-tuning/how-do-i-use-lqr/README.md)
   * [How do I measure my encoder's noise?](how-to-tuning/how-do-i-use-lqr/how-do-i-measure-my-encoders-noise.md)
 * [How do I use ADRC instead of PID?](how-to-tuning/how-do-i-use-adrc.md)

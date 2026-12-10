@@ -92,7 +92,7 @@ See [Tune it live](../how-do-i-use-lqr#tune-it-live) for the order to change the
   * Why: Improves tracking while a motion profile accelerates.
 * **`closedloop/feedforward/kG` (arms, elevators)**
   * Watch (`NT:/Mechanisms`): `mechanism/position`, `motor/outputVoltage`
-  * Why: The voltage that holds the mechanism against gravity. Hold an arm level (an elevator mid travel) with kP and read the steady `motor/outputVoltage`: that is kG. See [Tuning order](.#tuning-order).
+  * Why: The voltage that holds the mechanism against gravity. Hold an arm level (an elevator mid travel) with kP and read the steady `motor/outputVoltage`: that is kG. See [Tune in this order](.#tune-in-this-order).
 
 {% hint style="info" %}
 For arms, `kG * cos(angle)` is applied: full kG when level (0°), none when vertical (±90°). YAMS handles the cosine for you.

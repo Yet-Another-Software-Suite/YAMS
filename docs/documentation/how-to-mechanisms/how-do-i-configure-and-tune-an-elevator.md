@@ -66,7 +66,7 @@ Set [`withCarriageWeight`](../reference/mechanism-configs/elevator-config.md#wit
 
 ## What is different when tuning an elevator
 
-The [Elevator tutorial](../tutorials/elevator/tune.md) walks through tuning an elevator, and [Tuning order](../how-to-tuning/live-tuning/README.md#tuning-order) lists the order with the keys to watch. What sets an elevator apart:
+The [Elevator tutorial](../tutorials/elevator/tune.md) walks through tuning an elevator, and [Tune in this order](../how-to-tuning/live-tuning/README.md#tune-in-this-order) lists the order with the keys to watch. What sets an elevator apart:
 
 * **kG is the same at every height.** Gravity pulls the carriage with the same force wherever it is, unlike an arm.
 * **Find kG and kS together from two voltages.** Set kP, kI, kD and kS to 0. Raise kG until the carriage just creeps up, then lower it until it just creeps down. kG is the average of the two, and kS is half the difference.

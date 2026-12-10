@@ -30,6 +30,8 @@ These methods go in the subsystem (Commands v2) or mechanism (Commands v3) that 
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `ExampleSubsystem.java`:
+
 {% code title="ExampleSubsystem.java (fragment)" %}
 ```java
 /** Go to an angle and hold it. Never ends on its own. */
@@ -51,6 +53,8 @@ public void setAngleSetpoint(Angle angle) {
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ExampleMechanism.java`:
+
 {% code title="ExampleMechanism.java (fragment)" %}
 ```java
 /** Go to an angle and hold it. Never ends on its own. */
@@ -79,6 +83,8 @@ public void setAngleSetpoint(Angle angle) {
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/subsystems/ArmSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ArmSubsystem.cpp (fragment)" %}
 ```cpp
 // Go to an angle and hold it. Never ends on its own.
@@ -108,6 +114,8 @@ Every target must be inside your soft limits. The [Arm tutorial](../tutorials/ar
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `RobotContainer.java`:
+
 {% code title="RobotContainer.java (fragment)" %}
 ```java
 // Hold the arm at 0 degrees when nothing else is using it.
@@ -126,6 +134,8 @@ m_driverController.x().onTrue(
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ExampleTeleop.java`:
+
 {% code title="ExampleTeleop.java (fragment)" %}
 ```java
 // In Robot(): hold the arm at 0 degrees when nothing else is using it.
@@ -143,6 +153,8 @@ controller.x().onTrue(robot.exampleMechanism.moveTo(Degrees.of(25), Degrees.of(2
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/RobotContainer.cpp`:
+
 {% code title="cpp/RobotContainer.cpp (fragment)" %}
 ```cpp
 // Hold the arm at 0 degrees when nothing else is using it.

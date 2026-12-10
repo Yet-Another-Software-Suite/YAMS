@@ -211,7 +211,7 @@ The motion profile limits how fast the carriage moves and speeds up: 0.5 m/s and
 
 **Check it:** the measured velocity sits on top of the setpoint velocity, and the carriage arrives without lagging behind.
 
-For more on each value, see [Tuning order](../../how-to-tuning/live-tuning/#tuning-order).
+For more on each value, see [Tune in this order](../../how-to-tuning/live-tuning/#tune-in-this-order).
 {% endstep %}
 {% endstepper %}
 {% endtab %}

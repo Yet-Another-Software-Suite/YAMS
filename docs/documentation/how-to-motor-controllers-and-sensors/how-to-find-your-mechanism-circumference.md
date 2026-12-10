@@ -23,6 +23,8 @@ The circumference belongs to the last part that turns: the drum, sprocket, pulle
 
 Use **exactly one** of these methods in your [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). They all set the same value, so if you call more than one, the last call wins. Pick the one that matches what you can measure. Each line below is a fragment that goes in the config chain.
 
+For example:
+
 ```java
 // A sprocket on chain: pass the chain pitch and the tooth count.
 .withDrumRadius(Inches.of(0.25), 22)        // 0.25 in × 22 = 5.5 in per rotation
@@ -61,6 +63,8 @@ SmartMotorControllerConfig smcConfig = new SmartMotorControllerConfig(this)
 ### A cascading elevator
 
 In a cascading elevator each stage pulls the next, so the carriage moves faster than the chain or cable: with two moving stages, twice as fast. Tell the motor config with [`withCascadingElevatorStages(2)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement), called **after** [`withGearing(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement): it divides the gearing already set by the number of stages, so a [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) call after it replaces the result. See [`withCascadingElevatorStages`](../reference/editor/config/gearing-and-units.md#withcascadingelevatorstages).
+
+Part of `ExampleSubsystem.java`:
 
 {% code title="ExampleSubsystem.java (fragment)" %}
 ```java

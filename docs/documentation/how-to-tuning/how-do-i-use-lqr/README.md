@@ -22,6 +22,8 @@ Make an [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference
 
 {% tabs %}
 {% tab title="Arm" %}
+Part of `LQRArmSubsystem.java`:
+
 {% code title="LQRArmSubsystem.java (fragment)" %}
 ```java
 LQRConfig lqrConfig = new LQRConfig(
@@ -56,6 +58,8 @@ lqrConfig.WithArmSystem(wpi::math::DCMotor::NEO(1), 0.25, 60.0)  // motor, kg·m
 {% endtab %}
 
 {% tab title="Elevator" %}
+Part of `LQRElevatorSubsystem.java`:
+
 {% code title="LQRElevatorSubsystem.java (fragment)" %}
 ```java
 LQRConfig lqrConfig = new LQRConfig(
@@ -92,6 +96,8 @@ lqrConfig.WithElevatorSystem(wpi::math::DCMotor::KrakenX60(2), 5.0, 0.0254, 10.0
 {% endtab %}
 
 {% tab title="Flywheel" %}
+Part of `LQRFlyWheelSubsystem.java`:
+
 {% code title="LQRFlyWheelSubsystem.java (fragment)" %}
 ```java
 LQRConfig lqrConfig = new LQRConfig(
@@ -131,6 +137,8 @@ lqrConfig.WithFlywheelSystem(wpi::math::DCMotor::NEO(1), 0.000585, 1.0)  // moto
 ### Give it to the motor config, with a feedforward
 
 Replace the PID gains with the [`LQRController`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller). Keep a feedforward: the LQR's model has no gravity, friction or battery sag, so an arm or elevator needs its kG, and a flywheel its kS, as with a PID. [What the model leaves out](../../understanding/lqr-controllers.md#what-the-model-leaves-out-gravity) shows why.
+
+Part of `LQRArmSubsystem.java`:
 
 {% code title="LQRArmSubsystem.java (fragment)" %}
 ```java
@@ -231,7 +239,7 @@ Stop when `motor/outputVoltage` starts to chatter while the mechanism holds stil
 
 With `HIGH` telemetry, the LQR's values are tunable under `NT:/Tuning/<Mechanism>/<Motor>/closedloop/lqr/`, in place of kP, kI and kD. Start the [Live Tuning command](../live-tuning/), type a value, and the LQR is rebuilt with it on the next loop, starting from its current estimate so the output does not jump. Change one value at a time, in this order:
 
-1. **The feedforward first.** kG, kS, kV and kA are still added to the LQR's output and tuned as in [Tuning order](../live-tuning/#tuning-order). With a wrong kG, an arm or elevator ends up short whatever the LQR does.
+1. **The feedforward first.** kG, kS, kV and kA are still added to the LQR's output and tuned as in [Tune in this order](../live-tuning/#tune-in-this-order). With a wrong kG, an arm or elevator ends up short whatever the LQR does.
 2. **The response, with the qelms and control effort.**
    * Too slow: lower `qelms/position` (on a flywheel, `qelms/velocity`), or raise `relms` up to 12 V.
    * Overshoots or rings: lower `qelms/velocity` on an arm or elevator, or lower `relms`.

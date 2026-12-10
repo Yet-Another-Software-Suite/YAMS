@@ -48,7 +48,7 @@ Set [`withMomentOfInertia`](../reference/editor/config/simulation.md#withmomento
 
 ## What is different when tuning a flywheel
 
-The [Shooter/FlyWheels tutorial](../tutorials/shooter-flywheels/tune.md) walks through tuning a flywheel, and [Tuning order](../how-to-tuning/live-tuning/README.md#tuning-order) lists the order with the keys to watch. What sets a flywheel apart:
+The [Shooter/FlyWheels tutorial](../tutorials/shooter-flywheels/tune.md) walks through tuning a flywheel, and [Tune in this order](../how-to-tuning/live-tuning/README.md#tune-in-this-order) lists the order with the keys to watch. What sets a flywheel apart:
 
 * **kV does most of the work.** It is the voltage the speed needs. Find kS, then raise kV until `mechanism/velocity` settles on the setpoint with no help from kP, and check it at a low and a high speed.
 * **kP only needs to be small.** Its job is to bring the wheel back after a game piece slows it. Too much makes the speed ripple.

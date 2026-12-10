@@ -66,7 +66,7 @@ These are only places to start, so you can see which way to go. Tune `kS` and `k
 
 The mechanism's free speed is the motor's free speed divided by your gearing. A NEO (about 95 rotations per second) through 12:1 gives about 7.9 rotations per second, so `kV` starts near 12 / 7.9 = 1.5. A Kraken X60 (about 100 rotations per second) driving a flywheel 1:1 starts near 0.12. For an elevator, multiply the mechanism's free speed by the [circumference](gearing-and-units.md#withmechanismcircumference) to get meters per second first.
 
-Graph velocity against the setpoint velocity during a long move. [Step 5 of the Arm tutorial](../../../tutorials/arm/tune.md) walks through it, and [Tuning order](../../../how-to-tuning/live-tuning/#tuning-order) has the order for each mechanism.
+Graph velocity against the setpoint velocity during a long move. [Step 5 of the Arm tutorial](../../../tutorials/arm/tune.md) walks through it, and [Tune in this order](../../../how-to-tuning/live-tuning/#tune-in-this-order) has the order for each mechanism.
 
 ### These are not an exponential profile's `kV` and `kA`
 

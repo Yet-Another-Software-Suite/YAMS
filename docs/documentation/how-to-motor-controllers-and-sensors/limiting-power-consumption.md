@@ -44,6 +44,8 @@ public void robotPeriodic() {
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/Robot.cpp`:
+
 {% code title="cpp/Robot.cpp (fragment)" %}
 ```cpp
 #include <wpi/system/RobotController.hpp>

@@ -59,6 +59,8 @@ public Trigger ready(AngularVelocity speed) {
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ShooterMechanism.java`:
+
 {% code title="ShooterMechanism.java (fragment)" %}
 ```java
 import static org.wpilib.units.Units.RPM;
@@ -82,6 +84,8 @@ public Trigger ready(AngularVelocity speed) {
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/subsystems/ShooterSubsystem.cpp`:
+
 {% code title="cpp/subsystems/ShooterSubsystem.cpp (fragment)" %}
 ```cpp
 // Spin at a speed and hold it. Runs until interrupted.
@@ -126,6 +130,8 @@ Bind both to the same button. The shooter spins up as soon as the button is held
 
 {% tabs %}
 {% tab title="Commands v2" %}
+Part of `RobotContainer.java`:
+
 {% code title="RobotContainer.java (fragment)" %}
 ```java
 private static final AngularVelocity SHOT_SPEED = RPM.of(3000);
@@ -147,6 +153,8 @@ private void configureBindings() {
 {% endtab %}
 
 {% tab title="Commands v3" %}
+Part of `ExampleTeleop.java`:
+
 {% code title="ExampleTeleop.java (fragment)" %}
 ```java
 // In the opmode constructor. SHOT_SPEED is RPM.of(3000).
@@ -162,6 +170,8 @@ shoot.and(robot.shooter.ready(SHOT_SPEED)).whileTrue(robot.feeder.feed());
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `cpp/RobotContainer.cpp`:
+
 {% code title="cpp/RobotContainer.cpp (fragment)" %}
 ```cpp
 // Hold the right trigger: spin up.

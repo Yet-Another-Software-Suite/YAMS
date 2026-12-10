@@ -262,7 +262,7 @@ When a move asks a wheel to go faster than [`withMaximumWheelSpeed`](../referenc
 
 ## Gains from simulation
 
-The gains in the example were found by driving the drive in simulation and changing one gain at a time. [Tune a mecanum drive](../how-to-tuning/live-tuning/mecanum-drive.md) does the same on a real robot. The robot weighs 30 lb, with 104 mm wheels 14 inches apart each way. Each motor's moment of inertia is a quarter of the robot's mass at the wheel's radius.
+The gains in the example were found by driving the drive in simulation and changing one gain at a time. [How do I tune a mecanum drive?](../how-to-tuning/live-tuning/mecanum-drive.md) does the same on a real robot. The robot weighs 30 lb, with 104 mm wheels 14 inches apart each way. Each motor's moment of inertia is a quarter of the robot's mass at the wheel's radius.
 
 | Wheel motors                        | Wheel kV | Wheel kP | Translation P | Rotation P |
 | ----------------------------------- | -------- | -------- | ------------- | ---------- |
@@ -312,7 +312,7 @@ Each pod is a WPILib `Encoder` reading meters, plus where the pod touches the fl
 
 ## Telemetry
 
-The drive publishes its pose, the gyro's heading, its chassis and wheel speeds and a `Field2d` under `NT:/Mechanisms/<name>`, and each wheel motor's own telemetry under `motors/<motor>`. [Mecanum drive telemetry](telemetry.md#mecanum-drive-telemetry) lists every key and its verbosity. At `HIGH` verbosity the drive also publishes the live tuning keys: see [Tune a mecanum drive](../how-to-tuning/live-tuning/mecanum-drive.md).
+The drive publishes its pose, the gyro's heading, its chassis and wheel speeds and a `Field2d` under `NT:/Mechanisms/<name>`, and each wheel motor's own telemetry under `motors/<motor>`. [Mecanum drive telemetry](telemetry.md#mecanum-drive-telemetry) lists every key and its verbosity. At `HIGH` verbosity the drive also publishes the live tuning keys: see [How do I tune a mecanum drive?](../how-to-tuning/live-tuning/mecanum-drive.md).
 
 ## Code reference
 
