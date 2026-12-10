@@ -184,7 +184,7 @@ If the arm drifts, adjust `kG` a little: up if it sits low, down if it sits high
 
 1. Type `15` into `NT:/Tuning/Arm/ArmMotor/closedloop/setpoint/position`. The arm moves to 15 degrees.
 2. Type `-5`, then `15` again, and watch the position line each time.
-3. Compare the line with the picture below and change `NT:/Tuning/Arm/ArmMotor/closedloop/feedback/kP`:
+3. Compare the line with the following picture and change `NT:/Tuning/Arm/ArmMotor/closedloop/feedback/kP`:
    * It is slow, or stops short: double `kP`.
    * It overshoots and swings back and forth: lower `kP` by about a third.
 4. If it still overshoots a little at a `kP` that is quick enough, raise `closedloop/feedback/kD` a little at a time, starting at `1`.

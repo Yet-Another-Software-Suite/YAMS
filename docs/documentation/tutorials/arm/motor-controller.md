@@ -499,7 +499,7 @@ Want the details? [Smart motor controllers](../../reference/editor/)
 
 ## The complete file
 
-Every part above, in one file, with its imports.
+Every part from this step, in one file, with its imports.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}

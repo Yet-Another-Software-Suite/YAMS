@@ -143,6 +143,8 @@ driverController.RightBumper().OnTrue(doubleFlywheel.SetSpinShot(3000_rpm, 0.5))
 {% tab title="Java, Commands v2" %}
 The highlighted lines are new in this step.
 
+The complete `subsystems/DoubleFlywheelSubsystem.java`:
+
 <pre class="language-java" data-title="subsystems/DoubleFlywheelSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
 import static org.wpilib.units.Units.Amps;
@@ -288,6 +290,8 @@ public class DoubleFlywheelSubsystem extends SubsystemBase {
 
 {% tab title="Java, Commands v3" %}
 The highlighted lines are new in this step.
+
+The complete `mechanisms/DoubleFlywheelMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/DoubleFlywheelMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
@@ -438,6 +442,8 @@ public class DoubleFlywheelMechanism implements Mechanism {
 {% tab title="C++" %}
 The highlighted lines are new in this step.
 
+The complete `include/subsystems/DoubleFlywheelSubsystem.hpp`:
+
 <pre class="language-cpp" data-title="include/subsystems/DoubleFlywheelSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
 #include &#x3C;optional>
@@ -501,6 +507,8 @@ class DoubleFlywheelSubsystem : public wpi::cmd::SubsystemBase {
   std::optional&#x3C;yams::motorcontrollers::remote::TalonFXWrapper> m_lowerMotor;
 };
 </code></pre>
+
+The complete `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" data-line-numbers><code class="lang-cpp">#include "subsystems/DoubleFlywheelSubsystem.hpp"
 
@@ -674,11 +682,11 @@ m_upperConfig
 {% endtab %}
 {% endtabs %}
 
-`Pair` is `org.wpilib.util.Pair`. Change the `DCMotor` in that wheel's [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) to two motors, `DCMotor.getKrakenX60(2)`, so the simulation knows. The follower must be the same vendor as the leader. [Followers](../../reference/editor/config/followers.md#withfollowers) has the details.
+`Pair` is `org.wpilib.util.Pair`. Change the `DCMotor` in that wheel's [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) to two motors, `DCMotor.getKrakenX60(2)`, so the simulation models both. The follower must be the same vendor as the leader. [Followers](../../reference/editor/config/followers.md#withfollowers) has the details.
 
 ## Both wheels at the same speed
 
-If you want both wheels to always get the **same** setpoint, you do not need to command each one yourself. Make one a **loosely coupled follower** of the other, and command only the leader. Unlike a follower above, it keeps its own config and runs its own closed loop, because it is on a different shaft:
+If you want both wheels to always get the **same** setpoint, you do not need to command each one yourself. Make one a **loosely coupled follower** of the other, and command only the leader. Unlike a follower in [Two motors on one wheel](#two-motors-on-one-wheel), it keeps its own config and runs its own closed loop, because it is on a different shaft:
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}

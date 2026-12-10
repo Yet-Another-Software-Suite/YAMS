@@ -168,7 +168,7 @@ In `cpp/subsystems/ShooterSubsystem.cpp`:
 
 These gains are **placeholders**, worked out from the motor rather than tuned:
 
-* A NEO turns at most about 5676 RPM on 12 volts. Through the 1.5:1 gearing below, that's about 3784 RPM, or 63 rotations per second, at the wheel.
+* A NEO turns at most about 5676 RPM on 12 volts. Through the 1.5:1 gearing in the following code, that's about 3784 RPM, or 63 rotations per second, at the wheel.
 * 12 volts divided by 63 rotations per second is about `0.19` volts for each rotation per second. That's the `kV` here.
 * `kP` of `0.2` adds 0.2 volts for each rotation per second (60 RPM) the wheel is too slow.
 
@@ -434,7 +434,7 @@ Want the details? [Smart motor controllers](../../reference/editor/)
 
 ## The complete file
 
-Every part above, in one file, with its imports.
+Every part from this step, in one file, with its imports.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}

@@ -262,6 +262,8 @@ The highlighted lines are new in this step.
 
 Add the commands to `ElevatorSubsystem.java`, then create the subsystem and bind the buttons in `RobotContainer.java`. The template bound the right face button to its example command; that binding is replaced.
 
+The complete `subsystems/ElevatorSubsystem.java`:
+
 <pre class="language-java" data-title="subsystems/ElevatorSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
 import static org.wpilib.units.Units.Amps;
@@ -365,6 +367,8 @@ public class ElevatorSubsystem extends SubsystemBase {
 }
 </code></pre>
 
+The complete `RobotContainer.java`:
+
 <pre class="language-java" data-title="RobotContainer.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import static org.wpilib.units.Units.Meters;
@@ -439,6 +443,8 @@ The highlighted lines are new in this step.
 Add the commands to `ElevatorMechanism.java`, set the default command in `Robot.java`, and bind the buttons in `ExampleTeleop.java`.
 
 A `Mechanism` already has a [`run(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) method that takes a coroutine, so the commands here have their own names. The default command is wrapped with `Command.LOWEST_PRIORITY`, so that any other command for the elevator can interrupt it.
+
+The complete `mechanisms/ElevatorMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/ElevatorMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
@@ -550,6 +556,8 @@ public class ElevatorMechanism implements Mechanism {
 }
 </code></pre>
 
+The complete `Robot.java`:
+
 <pre class="language-java" data-title="Robot.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import static org.wpilib.units.Units.Meters;
@@ -608,6 +616,8 @@ public class Robot extends OpModeRobot {
 }
 </code></pre>
 
+The complete `ExampleTeleop.java`:
+
 <pre class="language-java" data-title="ExampleTeleop.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import static org.wpilib.units.Units.Meters;
@@ -635,6 +645,8 @@ public class ExampleTeleop implements OpMode {
 The highlighted lines are new in this step.
 
 Declare the commands in `ElevatorSubsystem.hpp`, define them in `ElevatorSubsystem.cpp`, then create the subsystem and bind the buttons in `RobotContainer`. The template bound the right face button to its example command; that binding is replaced.
+
+The complete `include/subsystems/ElevatorSubsystem.hpp`:
 
 <pre class="language-cpp" data-title="include/subsystems/ElevatorSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
@@ -682,6 +694,8 @@ class ElevatorSubsystem : public wpi::cmd::SubsystemBase {
   std::optional&#x3C;yams::mechanisms::positional::Elevator> m_elevator;
 };
 </code></pre>
+
+The complete `cpp/subsystems/ElevatorSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/ElevatorSubsystem.cpp" data-line-numbers><code class="lang-cpp">#include "subsystems/ElevatorSubsystem.hpp"
 
@@ -770,6 +784,8 @@ void ElevatorSubsystem::SimulationPeriodic() {
 }
 </code></pre>
 
+The complete `include/RobotContainer.hpp`:
+
 <pre class="language-cpp" data-title="include/RobotContainer.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
 #include "Constants.hpp"
@@ -803,6 +819,8 @@ class RobotContainer {
   void ConfigureBindings();
 };
 </code></pre>
+
+The complete `cpp/RobotContainer.cpp`:
 
 <pre class="language-cpp" data-title="cpp/RobotContainer.cpp" data-line-numbers><code class="lang-cpp">#include "RobotContainer.hpp"
 

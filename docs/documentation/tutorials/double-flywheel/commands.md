@@ -354,6 +354,8 @@ The highlighted lines are new in this step.
 
 Add the commands to `DoubleFlywheelSubsystem.java`, then create the subsystem and bind the buttons in `RobotContainer.java`. The template bound the right face button to its example command; that binding is replaced.
 
+The complete `subsystems/DoubleFlywheelSubsystem.java`:
+
 <pre class="language-java" data-title="subsystems/DoubleFlywheelSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
 import static org.wpilib.units.Units.Amps;
@@ -482,6 +484,8 @@ public class DoubleFlywheelSubsystem extends SubsystemBase {
 }
 </code></pre>
 
+The complete `RobotContainer.java`:
+
 <pre class="language-java" data-title="RobotContainer.java" data-line-numbers><code class="lang-java">package first.robot;
 
 import org.wpilib.command2.Command;
@@ -548,6 +552,8 @@ public class RobotContainer {
 The highlighted lines are new in this step.
 
 Add the commands to `DoubleFlywheelMechanism.java` and bind the buttons in `ExampleTeleop.java`. A Commands v3 command is a coroutine: it sets both speeds, yields until the next loop, and repeats until something interrupts it.
+
+The complete `mechanisms/DoubleFlywheelMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/DoubleFlywheelMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
@@ -680,6 +686,8 @@ public class DoubleFlywheelMechanism implements Mechanism {
 }
 </code></pre>
 
+The complete `ExampleTeleop.java`:
+
 <pre class="language-java" data-title="ExampleTeleop.java" data-line-numbers><code class="lang-java">package first.robot;
 
 import org.wpilib.opmode.OpMode;
@@ -704,6 +712,8 @@ public class ExampleTeleop implements OpMode {
 The highlighted lines are new in this step.
 
 Declare the commands in `DoubleFlywheelSubsystem.hpp`, define them in `DoubleFlywheelSubsystem.cpp`, then create the subsystem and bind the buttons in `RobotContainer`. The template bound the right face button to its example command; that binding is replaced.
+
+The complete `include/subsystems/DoubleFlywheelSubsystem.hpp`:
 
 <pre class="language-cpp" data-title="include/subsystems/DoubleFlywheelSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
@@ -760,6 +770,8 @@ class DoubleFlywheelSubsystem : public wpi::cmd::SubsystemBase {
   std::optional&#x3C;yams::motorcontrollers::remote::TalonFXWrapper> m_lowerMotor;
 };
 </code></pre>
+
+The complete `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" data-line-numbers><code class="lang-cpp">#include "subsystems/DoubleFlywheelSubsystem.hpp"
 
@@ -877,6 +889,8 @@ void DoubleFlywheelSubsystem::SimulationPeriodic() {
 }
 </code></pre>
 
+The complete `include/RobotContainer.hpp`:
+
 <pre class="language-cpp" data-title="include/RobotContainer.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
 #include "Constants.hpp"
@@ -910,6 +924,8 @@ class RobotContainer {
   void ConfigureBindings();
 };
 </code></pre>
+
+The complete `cpp/RobotContainer.cpp`:
 
 <pre class="language-cpp" data-title="cpp/RobotContainer.cpp" data-line-numbers><code class="lang-cpp">#include "RobotContainer.hpp"
 

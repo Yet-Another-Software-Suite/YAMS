@@ -377,6 +377,8 @@ The highlighted lines are new in this step.
 
 Add the commands and the input stream to `SwerveSubsystem.java`, then create the subsystem, set its default command and bind the left bumper and the zero heading button in `RobotContainer.java`. The default command goes in the constructor, and the two buttons go in `configureBindings()`.
 
+The complete `subsystems/SwerveSubsystem.java`:
+
 <pre class="language-java" data-title="subsystems/SwerveSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
 import static org.wpilib.units.Units.Amps;
@@ -565,6 +567,8 @@ public class SwerveSubsystem extends SubsystemBase {
 }
 </code></pre>
 
+The complete `RobotContainer.java`:
+
 <pre class="language-java" data-title="RobotContainer.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import static org.wpilib.units.Units.Meters;
@@ -651,6 +655,8 @@ The highlighted lines are new in this step.
 Add the commands and the input stream to `SwerveMechanism.java`, then set the default command and bind the left bumper and the zero heading button in `ExampleTeleop.java`. Setting the drive's default command in the teleop op mode means an autonomous op mode never reads the sticks.
 
 [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) comes from `yams.commands3.swerve`.
+
+The complete `mechanisms/SwerveMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/SwerveMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
@@ -851,6 +857,8 @@ public class SwerveMechanism implements Mechanism {
 }
 </code></pre>
 
+The complete `ExampleTeleop.java`:
+
 <pre class="language-java" data-title="ExampleTeleop.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import static org.wpilib.units.Units.Meters;
@@ -889,6 +897,8 @@ public class ExampleTeleop implements OpMode {
 The highlighted lines are new in this step.
 
 In C++ the subsystem owns the [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream), because the drive command reads it every loop. `DriveWithSticks` builds the stream from three functions that read the controller and returns the command that drives with it.
+
+The complete `include/subsystems/SwerveSubsystem.hpp`:
 
 <pre class="language-cpp" data-title="include/subsystems/SwerveSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
@@ -981,6 +991,8 @@ class SwerveSubsystem : public wpi::cmd::SubsystemBase {
 </strong><strong>  std::optional&#x3C;yams::mechanisms::swerve::utility::SwerveInputStream&#x3C;4>> m_inputStream;
 </strong>};
 </code></pre>
+
+The complete `cpp/subsystems/SwerveSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/SwerveSubsystem.cpp" data-line-numbers><code class="lang-cpp">#include "subsystems/SwerveSubsystem.hpp"
 
@@ -1132,6 +1144,8 @@ void SwerveSubsystem::SimulationPeriodic() {
 }
 </code></pre>
 
+The complete `include/RobotContainer.hpp`:
+
 <pre class="language-cpp" data-title="include/RobotContainer.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
 #include "Constants.hpp"
@@ -1165,6 +1179,8 @@ class RobotContainer {
   void ConfigureBindings();
 };
 </code></pre>
+
+The complete `cpp/RobotContainer.cpp`:
 
 <pre class="language-cpp" data-title="cpp/RobotContainer.cpp" data-line-numbers><code class="lang-cpp">#include "RobotContainer.hpp"
 

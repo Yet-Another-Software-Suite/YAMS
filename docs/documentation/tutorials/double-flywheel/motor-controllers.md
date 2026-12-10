@@ -390,7 +390,7 @@ In Commands v2 and C++ the scheduler calls a subsystem's periodic methods for yo
 
 In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it, the same way as in [the arm tutorial's step 2](../arm/mechanism.md#update-it-every-loop), which explains each part. Every mechanism gets one line in `robotPeriodic()`, before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity), and one in `simulationInit()`.
 
-If your `Robot.java` already has `simulationInit()` and `startSimulation(...)` from the arm tutorial, add the lines below. If not, copy the whole `Robot.java` from the Commands v3 tab of [the complete file](motor-controllers.md#the-complete-file).
+If your `Robot.java` already has `simulationInit()` and `startSimulation(...)` from the arm tutorial, add the following lines. If not, copy the whole `Robot.java` from the Commands v3 tab of [the complete file](motor-controllers.md#the-complete-file).
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -673,6 +673,8 @@ public class DoubleFlywheelMechanism implements Mechanism {
 }
 ```
 {% endcode %}
+
+The complete `Robot.java`:
 
 <pre class="language-java" data-title="Robot.java" data-line-numbers><code class="lang-java">package first.robot;
 

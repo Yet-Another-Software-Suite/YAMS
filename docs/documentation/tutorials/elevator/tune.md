@@ -188,7 +188,7 @@ If the carriage drifts, adjust `kG` a little: up if it sits low, down if it sits
 `kP` is how hard the motor pushes for each meter of error. A `kP` of 4 is 4 volts per meter, only 0.04 volts for each centimeter, which is why the carriage sagged so far.
 
 1. Type `0.5` into `closedloop/setpoint/position`, then `1`, and watch the position line each time. Move between those two for the rest of this part.
-2. Compare the line with the picture below and change `NT:/Tuning/Elevator/ElevatorMotor/closedloop/feedback/kP`:
+2. Compare the line with the following picture and change `NT:/Tuning/Elevator/ElevatorMotor/closedloop/feedback/kP`:
    * It lags behind the setpoint, or stops a few centimeters short: double `kP` (8, then 16, and so on).
    * It overshoots and bounces: lower `kP` by about a third.
 3. If it still overshoots a little at a `kP` that is quick enough, raise `closedloop/feedback/kD` a little at a time, starting at `0.5`.

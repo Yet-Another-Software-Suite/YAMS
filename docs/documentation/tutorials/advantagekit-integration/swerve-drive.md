@@ -302,7 +302,7 @@ robot.drive.setDefaultCommand(robot.drive.driveInputStream());
 {% hint style="warning" %}
 **Important: Replay Data Scope**
 
-During AdvantageKit log replay, **only data inside the `@AutoLog` inputs classes is mutated**. YAMS's built-in telemetry (published via [`withTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)) is NOT affected by replay: it will show live simulation values, not replayed values.
+During AdvantageKit log replay, **only data inside the `@AutoLog` inputs classes is mutated**. YAMS's built-in telemetry (published through [`withTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)) isn't affected by replay: it shows live simulation values, not replayed values.
 
 This means:
 

@@ -102,7 +102,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 {% step %}
 ### Fix the API changes
 
-Build again. The errors left are YAMS methods that changed. Most robots only hit the ones in [Every robot](#every-robot) below. The other groups only matter if your robot uses that feature.
+Build again. The errors left are YAMS methods that changed. Most robots only hit the ones in [Every robot](#every-robot). The other groups only matter if your robot uses that feature.
 
 **Check it:** the project builds.
 {% endstep %}

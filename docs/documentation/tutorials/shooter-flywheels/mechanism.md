@@ -130,7 +130,7 @@ In Commands v2 and C++ the scheduler calls a subsystem's periodic methods for yo
 
 In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it, the same way as in [the arm tutorial's step 2](../arm/mechanism.md#update-it-every-loop), which explains each part. Every mechanism gets one line in `robotPeriodic()`, before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity), and one in `simulationInit()`.
 
-If your `Robot.java` already has `simulationInit()` and `startSimulation(...)` from the arm tutorial, add the lines below. If not, copy the whole `Robot.java` from the Commands v3 tab of [the complete file](mechanism.md#the-complete-file).
+If your `Robot.java` already has `simulationInit()` and `startSimulation(...)` from the arm tutorial, add the following lines. If not, copy the whole `Robot.java` from the Commands v3 tab of [the complete file](mechanism.md#the-complete-file).
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -228,6 +228,8 @@ The highlighted lines are new in this step.
 
 `ShooterSubsystem` extends `SubsystemBase`, so the scheduler calls `periodic()` and `simulationPeriodic()` for you.
 
+The complete `subsystems/ShooterSubsystem.java`:
+
 <pre class="language-java" data-title="subsystems/ShooterSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
 import static org.wpilib.units.Units.Amps;
@@ -310,6 +312,8 @@ The highlighted lines are new in this step.
 
 Nothing calls a periodic method on a Commands v3 `Mechanism`, so give the class its own `periodic()` and `simulationPeriodic()` and create the mechanism in `Robot.java`. Then call its `periodic()` from `Robot.robotPeriodic()`, before the scheduler runs, and start its `simulationPeriodic()` in its own `Notifier` from `Robot.simulationInit()`.
 
+The complete `mechanisms/ShooterMechanism.java`:
+
 <pre class="language-java" data-title="mechanisms/ShooterMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
 import static org.wpilib.units.Units.Amps;
@@ -386,6 +390,8 @@ public class ShooterMechanism implements Mechanism {
 </strong>}
 </code></pre>
 
+The complete `Robot.java`:
+
 <pre class="language-java" data-title="Robot.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import java.util.ArrayList;
@@ -445,6 +451,8 @@ The highlighted lines are new in this step.
 
 `WithRollerDiameter` is the C++ name of [`withDiameter`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config#builder-methods). The C++ mechanism configs take a telemetry name only.
 
+The complete `include/subsystems/ShooterSubsystem.hpp`:
+
 <pre class="language-cpp" data-title="include/subsystems/ShooterSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
 #include &#x3C;optional>
@@ -480,6 +488,8 @@ class ShooterSubsystem : public wpi::cmd::SubsystemBase {
 </strong><strong>  std::optional&#x3C;yams::mechanisms::velocity::FlyWheel> m_shooter;
 </strong>};
 </code></pre>
+
+The complete `cpp/subsystems/ShooterSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/ShooterSubsystem.cpp" data-line-numbers><code class="lang-cpp">#include "subsystems/ShooterSubsystem.hpp"
 

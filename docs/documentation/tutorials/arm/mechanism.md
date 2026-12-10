@@ -19,7 +19,7 @@ The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-re
 
 [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config) describes the arm itself: its length and its hard limits. The simulation uses both. The hard limits are where the arm physically stops, which is different from the soft limits you set in step 1.
 
-<figure><img src="../../.gitbook/assets/tutorial-arm-angles.png" alt="A side view of the arm and the angles used in this tutorial. The hard limits are minus 30 and 40 degrees: where the arm physically stops, set on ArmConfig and used by the simulation. The soft limits are minus 20 and 30 degrees: as far as the closed loop will go, set on SmartMotorControllerConfig. Inside them are the setpoints: minus 5 degrees for the A button, which is also where the arm starts, 15 degrees for the B button, and 0 degrees for the default command."><figcaption><p>The soft limits from step 1 sit inside the hard limits from this step.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/tutorial-arm-angles.png" alt="A side view of the arm and the angles used in this tutorial. The hard limits are minus 30 and 40 degrees: where the arm physically stops, set on ArmConfig and used by the simulation. The soft limits are minus 20 and 30 degrees: as far as the closed loop goes, set on SmartMotorControllerConfig. Inside them are the setpoints: minus 5 degrees for the A button, which is also where the arm starts, 15 degrees for the B button, and 0 degrees for the default command."><figcaption><p>The soft limits from step 1 sit inside the hard limits from this step.</p></figcaption></figure>
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -276,6 +276,8 @@ The highlighted lines are new in this step.
 
 `ArmSubsystem` extends `SubsystemBase`, so the scheduler calls `periodic()` and `simulationPeriodic()` for you.
 
+The complete `subsystems/ArmSubsystem.java`:
+
 <pre class="language-java" data-title="subsystems/ArmSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
 import static org.wpilib.units.Units.Amps;
@@ -363,6 +365,8 @@ The highlighted lines are new in this step.
 
 Nothing calls a periodic method on a Commands v3 `Mechanism`, so give the class its own `periodic()` and `simulationPeriodic()` and create the mechanism in `Robot.java`. Then call its `periodic()` from `Robot.robotPeriodic()`, before the scheduler runs, and start its `simulationPeriodic()` in its own `Notifier` from `Robot.simulationInit()`.
 
+The complete `mechanisms/ArmMechanism.java`:
+
 <pre class="language-java" data-title="mechanisms/ArmMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
 import static org.wpilib.units.Units.Amps;
@@ -444,6 +448,8 @@ public class ArmMechanism implements Mechanism {
 </strong>}
 </code></pre>
 
+The complete `Robot.java`:
+
 <pre class="language-java" data-title="Robot.java" data-line-numbers><code class="lang-java">package first.robot;
 
 <strong>import java.util.ArrayList;
@@ -503,6 +509,8 @@ The highlighted lines are new in this step.
 
 [`ArmConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config) in C++ takes the two hard limits separately, with `WithMinAngle` and `WithMaxAngle`, and `WithArmLength` is the C++ name of [`withLength`](https://yams.yassrobotics.com/api-reference/java-reference/config/arm-config#builder-methods). The C++ mechanism configs take a telemetry name only.
 
+The complete `include/subsystems/ArmSubsystem.hpp`:
+
 <pre class="language-cpp" data-title="include/subsystems/ArmSubsystem.hpp" data-line-numbers><code class="lang-cpp">#pragma once
 
 #include &#x3C;optional>
@@ -538,6 +546,8 @@ class ArmSubsystem : public wpi::cmd::SubsystemBase {
 </strong><strong>  std::optional&#x3C;yams::mechanisms::positional::Arm> m_arm;
 </strong>};
 </code></pre>
+
+The complete `cpp/subsystems/ArmSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/ArmSubsystem.cpp" data-line-numbers><code class="lang-cpp">#include "subsystems/ArmSubsystem.hpp"
 
