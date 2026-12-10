@@ -78,7 +78,7 @@ turretAngle.ifPresent(motor::setEncoderPosition);
 The pinions can mesh with the turret gear, the motor drive gear, their own common gear, or a second gear on the drive shaft. See [Gear layouts](https://yams.yassrobotics.com/documentation/understanding/easycrt/layouts) in the EasyCRT guide for a drawing and an example of each.
 {% endhint %}
 
-### Seeding a [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) with [`MechanismGearing`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html)
+### Seed a [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) with [`MechanismGearing`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html)
 
 The motor's relative encoder counts rotor rotations, which is the turret angle multiplied by the reduction between the motor and the turret. Put that reduction in a [`MechanismGearing`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html), give it to the [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) config, and [`setEncoderPosition(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html#setEncoderPosition%28org.wpilib.units.measure.Angle%29) does the multiplication for you. This is the usual layout when three gears mesh with the turret gear: the two encoder pinions and the motor's pinion.
 

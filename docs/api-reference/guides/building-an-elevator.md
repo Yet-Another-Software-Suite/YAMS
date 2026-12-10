@@ -1,8 +1,8 @@
-# Building an elevator subsystem
+# Build an elevator subsystem
 
 **Goal:** Create an [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html) subsystem with height-based position control and physics simulation.
 
-The gains in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains. The setup matches [Building an arm subsystem](building-an-arm.md) apart from the linear units, the drum and the carriage, so this guide spends its words on those.
+The gains in this guide are placeholders, as [the overview](guides.md#the-gains-in-these-guides) explains. The setup matches [Build an arm subsystem](building-an-arm.md) apart from the linear units, the drum and the carriage, so this guide spends its words on those.
 
 ***
 
@@ -254,7 +254,7 @@ public class ElevatorMechanism implements Mechanism {
 }
 ```
 
-In `Robot`, set the default command with `elevator.setDefaultCommand(elevator.stow())`, call `elevator.periodic()` from `robotPeriodic()` before `scheduler.run()`, and start the simulation in `simulationInit()` with `startSimulation("Elevator", elevator::simulationPeriodic)`, as in [Building an arm subsystem](building-an-arm.md#integrate-into-a-subsystem).
+In `Robot`, set the default command with `elevator.setDefaultCommand(elevator.stow())`, call `elevator.periodic()` from `robotPeriodic()` before `scheduler.run()`, and start the simulation in `simulationInit()` with `startSimulation("Elevator", elevator::simulationPeriodic)`, as in [Build an arm subsystem](building-an-arm.md#integrate-into-a-subsystem).
 {% endtab %}
 {% endtabs %}
 

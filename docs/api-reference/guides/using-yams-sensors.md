@@ -1,4 +1,4 @@
-# Using YAMS sensors
+# Use YAMS sensors
 
 **Goal:** wrap a sensor, such as a beam break or a limit switch, in a YAMS [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html). Then your code reads it the same way on the robot and in simulation, and you can say what it reads in simulation.
 

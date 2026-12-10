@@ -1,4 +1,4 @@
-# Building an arm subsystem
+# Build an arm subsystem
 
 **Goal:** Create an [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) subsystem with position control and physics simulation.
 

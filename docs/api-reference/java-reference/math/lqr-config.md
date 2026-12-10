@@ -34,7 +34,7 @@ All builder methods return the [`LQRConfig`](https://javadocs.yassrobotics.com/y
 | [`withElevator(Distance qelmsPosition, LinearVelocity qelmsVelocity, Distance modelPositionTrust, LinearVelocity modelVelocityTrust, Distance encoderPositionTrust, Mass mass, Distance drumRadius)`](https://javadocs.yassrobotics.com/yams/yams/core/math/LQRConfig.html#withElevator%28org.wpilib.units.measure.Distance,org.wpilib.units.measure.LinearVelocity,org.wpilib.units.measure.Distance,org.wpilib.units.measure.LinearVelocity,org.wpilib.units.measure.Distance,org.wpilib.units.measure.Mass,org.wpilib.units.measure.Distance%29) | N/A                        | Full elevator configuration with state costs and noise parameters.               |
 | [`withArm(Angle qelmsPosition, AngularVelocity qelmsVelocity, Angle modelPositionTrust, AngularVelocity modelVelocityTrust, Angle encoderPositionTrust)`](https://javadocs.yassrobotics.com/yams/yams/core/math/LQRConfig.html#withArm%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.AngularVelocity,org.wpilib.units.measure.Angle,org.wpilib.units.measure.AngularVelocity,org.wpilib.units.measure.Angle%29)                                             | N/A                        | Arm configuration with state costs and noise parameters.                         |
 
-### Setting the values on their own
+### Set the values on their own
 
 These replace the values `withFlyWheel`, `withArm` or `withElevator` set, so call them after it. They take SI units, as the getters below return them: rad/s for a flywheel, rad and rad/s for an arm, m and m/s for an elevator. Live tuning uses them to change one LQR value at a time.
 

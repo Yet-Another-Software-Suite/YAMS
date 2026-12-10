@@ -35,7 +35,7 @@ static wpi::units::volt_t CalculateVoltage(const void* id, wpi::units::ampere_t 
 
 Registers `current` under `id`, and returns the resulting loaded battery voltage across every registered id. `id` should be a stable identity for the calling mechanism. YAMS's built-in sim suppliers and hardware wrappers pass the address of the owning `SmartMotorController`, so each motor controller counts once.
 
-## Managing registered draws
+## Manage registered draws
 
 ```cpp
 static void RemoveCurrent(const void* id);

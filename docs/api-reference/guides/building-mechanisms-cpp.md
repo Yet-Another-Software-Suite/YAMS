@@ -1,4 +1,4 @@
-# Building positional mechanisms (C++)
+# Build positional mechanisms (C++)
 
 **Goal:** Create [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html), [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html), and [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) subsystems in C++ with position control and physics simulation.
 
@@ -49,7 +49,7 @@ WPILib 2027 C++ types live in the `wpi::` namespaces (`wpi::units`, `wpi::math`,
 
 ***
 
-## Building an Arm
+## Build an arm
 
 {% stepper %}
 {% step %}
@@ -210,7 +210,7 @@ In C++ the `Trigger` factory is `IsNear(...)`. The Java equivalent is `near(...)
 
 ***
 
-## Building an Elevator
+## Build an elevator
 
 {% stepper %}
 {% step %}
@@ -293,7 +293,7 @@ void SimulationPeriodic() override { elevator_->SimIterate(); }
 
 ***
 
-## Building a Pivot
+## Build a pivot
 
 A [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) is a single-jointed rotational mechanism, like [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html), but without gravity acting on it. Use it for turrets, wrists, and other joints that turn in a level plane. It takes no arm length: give its moment of inertia directly with `WithMOI` on the motor config.
 
@@ -410,5 +410,5 @@ Complete C++ implementations from the `cpptest` reference project:
 * [ArmConfig (C++)](../c++-reference/config/arm-config.md)
 * [ElevatorConfig (C++)](../c++-reference/config/elevator-config.md)
 * [SmartMotorControllerConfig (C++)](../c++-reference/motor-controllers/smart-motor-controller-config.md)
-* [Java equivalent: Building an Arm](building-an-arm.md)
-* [Java equivalent: Building an Elevator](building-an-elevator.md)
+* [Java equivalent: Build an arm subsystem](building-an-arm.md)
+* [Java equivalent: Build an elevator subsystem](building-an-elevator.md)

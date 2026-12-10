@@ -50,7 +50,7 @@ The constructor throws `IllegalArgumentException` unless the config has four whe
 
 ***
 
-## Driving closed loop
+## Drive closed loop
 
 * **`setRobotRelativeChassisSpeeds(ChassisVelocities speeds)`**: Sets robot relative velocities. Call from `periodic()` or a command.
 * **`setRobotRelativeChassisSpeeds(ChassisVelocities speeds, Force[] feedforwardForces)`**: Same, plus a drive wheel feedforward `Force` per wheel, FL/FR/BL/BR order. Pass an empty array for no feedforward; any other length but four throws `IllegalArgumentException`.
@@ -65,7 +65,7 @@ Every closed loop command starts a wheel's closed loop controller again if open 
 
 ***
 
-## Driving open loop
+## Drive open loop
 
 These work like WPILib's `org.wpilib.drive.MecanumDrive`: the same clamping to [-1, 1], gyro compensation, scaling down only when a wheel would exceed 1, deadband (default 0.02) and maximum output (default 1). The wheel signs follow WPILib's `MecanumDriveKinematics`, so a positive `ySpeed` drives left and a positive `zRotation` turns counterclockwise, and odometry agrees with the motion.
 

@@ -89,7 +89,7 @@ auto offCenter = crt.Solve(encoderA.GetAbsolutePosition().GetValue(),
 The pinions can mesh with the turret gear, the motor drive gear, their own common gear, or a second gear on the drive shaft. See [Gear layouts](https://yams.yassrobotics.com/documentation/understanding/easycrt/layouts) in the EasyCRT guide for a drawing and an example of each.
 {% endhint %}
 
-### Seeding a `SmartMotorController` with `MechanismGearing`
+### Seed a `SmartMotorController` with `MechanismGearing`
 
 The motor's relative encoder counts rotor rotations, which is the turret angle multiplied by the reduction between the motor and the turret. Put that reduction in a `MechanismGearing`, give it to the `SmartMotorController` config, and `SetEncoderPosition(...)` does the multiplication for you. This is the usual layout when three gears mesh with the turret gear: the two encoder pinions and the motor's pinion.
 

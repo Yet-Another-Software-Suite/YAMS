@@ -28,7 +28,7 @@ By default, before [`enableDischarge(...)`](https://javadocs.yassrobotics.com/ya
 
 `id` should be a stable identity for the calling mechanism; YAMS uses each [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)'s `m_batterySimUUID` field internally, generated once per controller instance.
 
-## Managing registered draws
+## Manage registered draws
 
 * **[`removeCurrent(UUID id)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#removeCurrent%28java.util.UUID%29)**: Stops counting `id`'s draw toward the shared load. [`SmartMotorController.close()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html#close%28%29) calls this automatically.
 * **[`reset()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#reset%28%29)**: Clears every registered draw and resets discharge simulation to a fresh, fully-charged, disabled state. Useful between unit tests.

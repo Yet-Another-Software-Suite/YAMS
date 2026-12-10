@@ -112,15 +112,15 @@
 ## Guides
 
 * [Overview](guides/guides.md)
-* [Configuring a motor controller](guides/configuring-a-motor.md)
-* [Building an arm subsystem](guides/building-an-arm.md)
-* [Building an elevator subsystem](guides/building-an-elevator.md)
-* [Building a flywheel subsystem](guides/building-a-flywheel.md)
-* [Setting up swerve drive](guides/setting-up-swerve.md)
-* [Building positional mechanisms (C++)](guides/building-mechanisms-cpp.md)
-* [Building a flywheel subsystem (C++)](guides/building-a-flywheel-cpp.md)
-* [Setting up swerve drive (C++)](guides/setting-up-swerve-cpp.md)
-* [Using YAMS sensors](guides/using-yams-sensors.md)
+* [Configure a motor controller](guides/configuring-a-motor.md)
+* [Build an arm subsystem](guides/building-an-arm.md)
+* [Build an elevator subsystem](guides/building-an-elevator.md)
+* [Build a flywheel subsystem](guides/building-a-flywheel.md)
+* [Set up swerve drive](guides/setting-up-swerve.md)
+* [Build positional mechanisms (C++)](guides/building-mechanisms-cpp.md)
+* [Build a flywheel subsystem (C++)](guides/building-a-flywheel-cpp.md)
+* [Set up swerve drive (C++)](guides/setting-up-swerve-cpp.md)
+* [Use YAMS sensors](guides/using-yams-sensors.md)
 * [Simulation](guides/simulation.md)
 
 ## Unit tests

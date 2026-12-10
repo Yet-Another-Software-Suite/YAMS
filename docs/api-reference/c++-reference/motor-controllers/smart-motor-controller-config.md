@@ -79,7 +79,7 @@ See [SmartMotorControllerTelemetryConfig](smart-motor-controller-telemetry-confi
 
 ***
 
-## Gearing & measurement methods
+## Gearing and measurement methods
 
 | Method                                                                 | Description                                                     |
 | ---------------------------------------------------------------------- | --------------------------------------------------------------- |

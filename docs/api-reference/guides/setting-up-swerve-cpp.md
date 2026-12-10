@@ -1,4 +1,4 @@
-# Setting up swerve drive (C++)
+# Set up swerve drive (C++)
 
 **Goal:** Create a fully functional [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html) subsystem in C++ with field-relative driving, odometry, and simulation.
 

@@ -47,7 +47,7 @@ The command factories differ between the two frameworks.
 
 ***
 
-## Driving
+## Drive the robot
 
 * **[`setRobotRelativeChassisSpeeds(ChassisVelocities speeds)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#setRobotRelativeChassisSpeeds%28org.wpilib.math.kinematics.ChassisVelocities%29)**: Directly sets robot-relative velocities. Call from `periodic()` or a command.
 * **[`setRobotRelativeChassisSpeeds(ChassisVelocities speeds, Force[] feedforwardForces)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#setRobotRelativeChassisSpeeds%28org.wpilib.math.kinematics.ChassisVelocities,org.wpilib.units.measure.Force[]%29)**: Same, plus a per-module drive-wheel feedforward `Force`, FL/FR/BL/BR order (matching module order). Pass an empty array for no feedforward; any other length that does not match the module count throws `IllegalArgumentException`. Designed to plug PathPlanner's `AutoBuilder.configure(...)` `driveRobotRelative` consumer straight in: `(speeds, ff) -> drive.setRobotRelativeChassisSpeeds(speeds, ff.linearForces())`.

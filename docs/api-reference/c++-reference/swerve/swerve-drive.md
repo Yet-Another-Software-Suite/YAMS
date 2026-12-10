@@ -22,7 +22,7 @@ explicit SwerveDrive(SwerveDriveConfig* config)
 
 ***
 
-## Driving
+## Drive the robot
 
 * **`Drive`**: Continuously sets robot-relative speeds from a supplier. Runs indefinitely.
   * Signature: `wpi::cmd::CommandPtr Drive(std::function<wpi::math::ChassisVelocities()> robotRelativeSpeeds)`

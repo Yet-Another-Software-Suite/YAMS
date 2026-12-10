@@ -1,4 +1,4 @@
-# Building a flywheel subsystem
+# Build a flywheel subsystem
 
 **Goal:** Create a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) subsystem with velocity control and physics simulation.
 
@@ -228,7 +228,7 @@ public class ShooterMechanism implements Mechanism {
 }
 ```
 
-In `Robot`, set the default command with `shooter.setDefaultCommand(shooter.stop())`, call `shooter.periodic()` from `robotPeriodic()` before `scheduler.run()`, and start the simulation in `simulationInit()` with `startSimulation("Shooter", shooter::simulationPeriodic)`, as in [Building an arm subsystem](building-an-arm.md#integrate-into-a-subsystem).
+In `Robot`, set the default command with `shooter.setDefaultCommand(shooter.stop())`, call `shooter.periodic()` from `robotPeriodic()` before `scheduler.run()`, and start the simulation in `simulationInit()` with `startSimulation("Shooter", shooter::simulationPeriodic)`, as in [Build an arm subsystem](building-an-arm.md#integrate-into-a-subsystem).
 {% endtab %}
 {% endtabs %}
 

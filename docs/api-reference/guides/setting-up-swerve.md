@@ -1,4 +1,4 @@
-# Setting up swerve drive
+# Set up swerve drive
 
 **Goal:** Create a fully functional [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html) subsystem with field-relative driving, odometry, and simulation.
 
@@ -265,7 +265,7 @@ public class DriveMechanism implements Mechanism {
 }
 ```
 
-In `Robot`, call `drive.periodic()` from `robotPeriodic()` before `scheduler.run()`, and start the simulation in `simulationInit()` with `startSimulation("Drive", drive::simulationPeriodic)`, as in [Building an arm subsystem](building-an-arm.md#integrate-into-a-subsystem).
+In `Robot`, call `drive.periodic()` from `robotPeriodic()` before `scheduler.run()`, and start the simulation in `simulationInit()` with `startSimulation("Drive", drive::simulationPeriodic)`, as in [Build an arm subsystem](building-an-arm.md#integrate-into-a-subsystem).
 {% endtab %}
 {% endtabs %}
 

@@ -41,7 +41,7 @@ C++, one group (copy the Catch2 filter from the group's page):
 
 Test results are written to `build/test-results/test` (Java) and `build/test-results/catch2` (C++).
 
-## Adding a test
+## Add a test
 
 * **Java:** add the class to a group's `--tests` filter in `select_test_groups.py`. Gradle's `--tests` cannot exclude classes, so a class that no group lists never runs in CI.
 * **C++:** tag each `TEST_CASE`. A tag no group names runs in the `other` group. To give a tag its own group, add the group and add the tag to the exclusions of `other`.

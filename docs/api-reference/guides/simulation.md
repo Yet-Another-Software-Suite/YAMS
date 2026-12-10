@@ -197,7 +197,7 @@ public class ShoulderSubsystem extends SubsystemBase {
 
     private final Arm arm;
 
-    // ... constructor omitted, see Building an Arm
+    // ... constructor omitted, see Build an arm subsystem
 
     @Override
     public void periodic() {
@@ -230,6 +230,6 @@ The elevator in the same project shows the same pattern for linear mechanisms:
 * [ArmConfig](../java-reference/config/arm-config.md)
 * [ElevatorConfig](../java-reference/config/elevator-config.md)
 * [FlyWheelConfig](../java-reference/config/flywheel-config.md)
-* [Building an Arm](building-an-arm.md)
-* [Building an Elevator](building-an-elevator.md)
-* [Building a FlyWheel](building-a-flywheel.md)
+* [Build an arm subsystem](building-an-arm.md)
+* [Build an elevator subsystem](building-an-elevator.md)
+* [Build a flywheel subsystem](building-a-flywheel.md)

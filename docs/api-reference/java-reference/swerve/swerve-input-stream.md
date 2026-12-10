@@ -9,7 +9,7 @@ The API is the same in both packages; they differ only in the type of the `Live 
 
 ***
 
-## Creating a stream
+## Create a stream
 
 ```java
 // Translation only; add rotation later with withControllerRotationAxis() or withControllerHeadingAxis()

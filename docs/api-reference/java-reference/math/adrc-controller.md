@@ -47,7 +47,7 @@ The controller keeps only its running state: the observer's estimate, its last o
 
 Every method below throws `IllegalStateException` if the controller has not been initialized.
 
-## Running a step
+## Run a step
 
 * **[`calculate(double measurement, double setpoint)`](https://javadocs.yassrobotics.com/yams/yams/core/math/ADRCController.html#calculate%28double,double%29)** (returns `double`): One control step. Returns the output, in the units of `b0`'s input, usually volts.
 * **[`calculate(double measurement, double setpoint, double appliedOutput)`](https://javadocs.yassrobotics.com/yams/yams/core/math/ADRCController.html#calculate%28double,double,double%29)** (returns `double`): One step, telling the observer what the actuator applied since the last one, such as the motor controller's measured voltage. A current limit, a low battery or a clamp can apply less than was asked for, and without this the observer takes the shortfall for a disturbance and winds up. A non-finite `appliedOutput` is ignored.
@@ -63,7 +63,7 @@ static Reference still(double value)
 
 A setpoint and how fast it's changing, in the loop's units and units per second: a position and its velocity, or for a velocity loop, a velocity and its acceleration. [`Reference.still(value)`](https://javadocs.yassrobotics.com/yams/yams/core/math/ADRCController.Reference.html#still%28double%29) is a setpoint standing still. When the config turns on a tracking differentiator, it replaces the rates with its own.
 
-## Resetting
+## Reset
 
 * **[`reset(double measurement)`](https://javadocs.yassrobotics.com/yams/yams/core/math/ADRCController.html#reset%28double%29)**: Starts the observer at a measurement, so enabling the controller does not look like a step from zero. The other states, the disturbance estimate and the output history start at zero. Throws `IllegalArgumentException` if `measurement` is not finite.
 * **[`reset(double[] xhatInit, double uInit)`](https://javadocs.yassrobotics.com/yams/yams/core/math/ADRCController.html#reset%28double[],double%29)**: Starts the observer at a full state, `getSystemOrder() + 1` long, or at zero for `null`, and the output history at `uInit`. Throws `IllegalArgumentException` if `xhatInit` has the wrong length or `uInit` is not finite.

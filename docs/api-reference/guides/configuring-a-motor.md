@@ -1,4 +1,4 @@
-# Configuring a motor controller
+# Configure a motor controller
 
 **Goal:** Build and instantiate a [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) ready for use in a mechanism or standalone.
 

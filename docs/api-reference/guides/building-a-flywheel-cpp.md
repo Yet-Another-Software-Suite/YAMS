@@ -1,4 +1,4 @@
-# Building a flywheel subsystem (C++)
+# Build a flywheel subsystem (C++)
 
 **Goal:** Create a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) subsystem in C++ with velocity control and physics simulation.
 
@@ -188,7 +188,7 @@ private:
 {% endstep %}
 
 {% step %}
-#### Sequencing shooter commands
+#### Sequence shooter commands
 
 Use `RunTo` to block until the wheel is at speed before feeding. The indexer is its own subsystem with its own YAMS [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) (rollers, feeders, and indexers are flywheels too, even when run open loop).
 
@@ -241,4 +241,4 @@ Complete C++ implementations from the `cpptest` reference project:
 * [FlyWheelConfig (C++)](../c++-reference/config/flywheel-config.md)
 * [SmartMotorControllerConfig (C++)](../c++-reference/motor-controllers/smart-motor-controller-config.md)
 * [TalonFXWrapper (C++)](../c++-reference/motor-controllers/talonfx-wrapper.md)
-* [Java equivalent: Building a Flywheel](building-a-flywheel.md)
+* [Java equivalent: Build a flywheel subsystem](building-a-flywheel.md)

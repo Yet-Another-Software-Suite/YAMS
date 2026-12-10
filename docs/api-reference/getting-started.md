@@ -275,6 +275,6 @@ private:
 ## Next steps
 
 * [Configuring a Motor Controller](guides/configuring-a-motor.md): CAN IDs, inversion, current limits, and encoder configuration
-* [Building an Arm Subsystem](guides/building-an-arm.md): full arm setup with motion profiling and simulation
-* [Building an Elevator Subsystem](guides/building-an-elevator.md)
+* [Build an arm subsystem](guides/building-an-arm.md): full arm setup with motion profiling and simulation
+* [Build an elevator subsystem](guides/building-an-elevator.md)
 * [Setting Up Swerve Drive](guides/setting-up-swerve.md)

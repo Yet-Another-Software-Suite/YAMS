@@ -93,7 +93,7 @@ SmartMotorControllerConfig(Mechanism mechanism)
 | [`withControlMode(ControlMode mode)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withControlMode%28yams.core.motorcontrollers.enums.ControlMode%29)             | `mode`          | Selects `OPEN_LOOP` or `CLOSED_LOOP`.                                                                        |
 | [`withResetPreviousConfig(boolean reset)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withResetPreviousConfig%28boolean%29)        | `reset`         | When `true` (default), clears any previously burned configuration before applying this one.                  |
 
-## Builder methods: Gearing & measurement
+## Builder methods: Gearing and measurement
 
 * **[`withGearing(MechanismGearing gearing)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withGearing%28yams.core.gearing.MechanismGearing%29)** (`gearing`): Sets the motor-to-mechanism gear ratio. Affects all position and velocity scaling.
 * **[`withGearing(double reductionRatio)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withGearing%28double%29)** (`ratio`): Shorthand for a single-stage reduction. A ratio of `3.0` means 3 motor rotations per mechanism rotation.
