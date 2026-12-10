@@ -20,6 +20,8 @@ This is the shape of an arm class, not a complete file: the imports and the moto
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.Arm;
@@ -63,6 +65,8 @@ public class ArmSubsystem extends SubsystemBase
 {% endtab %}
 
 {% tab title="Commands v3" %}
+For example:
+
 ```java
 import yams.commands3.config.SmartMotorControllerConfig;
 import yams.commands3.mechanisms.Arm;

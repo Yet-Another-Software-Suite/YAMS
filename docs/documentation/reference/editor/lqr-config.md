@@ -8,6 +8,8 @@ An [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference/math
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `LQRArmSubsystem.java`:
+
 {% code title="LQRArmSubsystem.java (fragment)" %}
 ```java
 LQRController lqr = new LQRController(new LQRConfig(
@@ -24,6 +26,8 @@ The classes are `yams.core.math.LQRConfig` and `yams.core.math.LQRController`.
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `LQRArmSubsystem.cpp`:
+
 {% code title="LQRArmSubsystem.cpp (fragment)" %}
 ```cpp
 yams::math::LQRConfig lqrConfig;
@@ -54,6 +58,8 @@ In C++ the model comes with the type: `WithFlywheelSystem(motor, moi, reduction)
 
 An arm: a two-state model, position and velocity, in radians.
 
+For example:
+
 ```java
 .withArm(
     Radians.of(0.1),          // qelms position: the position error you accept
@@ -82,6 +88,8 @@ The model has no gravity: give the motor config an `ArmFeedforward` with a kG. I
 
 An elevator: a two-state model, position and velocity, in meters.
 
+For example:
+
 ```java
 .withElevator(
     Meters.of(0.02),         // qelms position
@@ -98,6 +106,8 @@ The tolerances and trusts mean the same as an arm's, in meters. `mass` is the ca
 ## `withFlyWheel`
 
 A flywheel: a one-state model, velocity, in radians per second.
+
+For example:
 
 ```java
 .withFlyWheel(
@@ -154,6 +164,8 @@ The qelms and trusts have no defaults: [`withFlyWheel`](https://yams.yassrobotic
 ## Simulation only
 
 [`withSimClosedLoopController(lqrController)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-overrides) on the motor config uses the LQR only in simulation, with the real robot keeping its PID. Use it to try LQR, or to compare it with the PID, before deploying.
+
+For example:
 
 ```java
 config.withClosedLoopController(5.0, 0, 0.5)       // the robot runs this PID

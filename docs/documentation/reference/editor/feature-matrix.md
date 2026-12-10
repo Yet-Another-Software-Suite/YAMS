@@ -366,6 +366,8 @@ These are fragments: each goes inside a subsystem, which is the `this` passed to
 
 ### TalonFX with CANcoder
 
+For example:
+
 ```java
 TalonFX motor = new TalonFX(1, new CANBus(CANPort.CAN_S0));
 CANcoder encoder = new CANcoder(2, new CANBus(CANPort.CAN_S0));
@@ -386,6 +388,8 @@ SmartMotorController smc = new TalonFXWrapper(motor, DCMotor.getKrakenX60(1), co
 
 ### TalonFXS with NEO
 
+For example:
+
 ```java
 TalonFXS motor = new TalonFXS(1, new CANBus(CANPort.CAN_S0));
 
@@ -402,6 +406,8 @@ SmartMotorController smc = new TalonFXSWrapper(motor, DCMotor.getNEO(1), config)
 ```
 
 ### SparkMax with absolute encoder
+
+For example:
 
 ```java
 SparkMax spark = new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless);
@@ -423,6 +429,8 @@ SmartMotorController smc = new SparkWrapper(spark, DCMotor.getNEO(1), config);
 
 ### Thrifty Nova with a CAN encoder
 
+For example:
+
 ```java
 Nova nova = new Nova(0, 3, MotorType.NEO);   // CAN bus 0, CAN ID 3
 CanEncoder encoder = new CanEncoder(0, 4);   // CAN bus 0, CAN ID 4
@@ -442,6 +450,8 @@ SmartMotorController smc = new NovaWrapper(nova, DCMotor.getNEO(1), config);
 ```
 
 ### A301 arm with its absolute encoder
+
+For example:
 
 ```java
 A301 a301 = new A301(CANPorts.fromBusId(1), 20);   // CAN bus 1, CAN ID 20

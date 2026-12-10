@@ -32,6 +32,8 @@ The profile only plans the move. It does not drive the motor: the voltage that f
 * **kG** for gravity, on arms and elevators. The profile does not know about gravity.
 * **kV and kA** for the speed and acceleration the profile asks for.
 
+For example:
+
 ```java
 // For an arm
 .withFeedforward(new ArmFeedforward(
@@ -135,6 +137,8 @@ Find the moment the velocity reached 63% of the steady speed, and how long after
 
 {% step %}
 ### Put them in the config
+
+For example:
 
 ```java
 .withExponentialProfile(ExponentialProfile.Constraints.fromCharacteristics(

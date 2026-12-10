@@ -14,6 +14,8 @@ A second set of gains used only in simulation. They take the same arguments, inc
 
 <figure><img src="../../../.gitbook/assets/smc-sim-gains.png" alt="A diagram. On the real robot the closed loop controller uses the gains from withClosedLoopController and withFeedforward to drive the real mechanism, which has friction, backlash and flex. In simulation it uses the gains from withSimClosedLoopController and withSimFeedforward to drive a simulated mechanism, an ideal motor and load."><figcaption><p>Real gains for the real mechanism, simulation gains for the simulated one.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withClosedLoopController(4, 0, 0.2)
 .withSimClosedLoopController(12, 0, 0)
@@ -27,6 +29,8 @@ A second set of gains used only in simulation. They take the same arguments, inc
 
 Where the simulated mechanism starts, when that should differ from the real [starting position](encoders.md#withstartingposition).
 
+For example:
+
 ```java
 .withSimStartingPosition(Degrees.of(45))
 ```
@@ -36,6 +40,8 @@ It is most useful with an absolute encoder: the real robot reads its position fr
 ## `withMomentOfInertia`
 
 How hard the simulated load is to spin up. An [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) and [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) simulate with this value, and so does a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) simulated on its own. The default is 0.02 kg·m², so set it for anything heavier than a small roller. An [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) uses its carriage mass instead.
+
+For example:
 
 ```java
 .withMomentOfInertia(KilogramSquareMeters.of(0.02))          // from CAD
@@ -54,6 +60,8 @@ Set it once, with one of these.
 ## `withSimulationPeriod`
 
 How often the simulated physics are stepped. The default is 20 ms, and it is independent of [`withClosedLoopControlPeriod`](closed-loop-control.md#withclosedloopcontrolperiod).
+
+For example:
 
 ```java
 .withSimulationPeriod(Milliseconds.of(5))

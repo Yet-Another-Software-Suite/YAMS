@@ -30,6 +30,8 @@ A stream is always in exactly one of four modes: `ANGULAR_VELOCITY` (the default
 
 <figure><img src="../../.gitbook/assets/sis-heading.gif" alt="Animation of the right stick moving in an arc around its edge, from straight up round to the left, back through the top and round to the right. The robot turns with it, always facing the direction the stick points, a moment behind"><figcaption><p><code>HEADING</code> mode: as the right stick moves around, the robot turns to face where it points.</p></figcaption></figure>
 
+For example:
+
 ```java
 SwerveInputStream headingStream = input.clone()
     .withControllerHeadingAxis(() -> -driverController.getRightX(), () -> -driverController.getRightY())
@@ -42,6 +44,8 @@ SwerveInputStream headingStream = input.clone()
 
 <figure><img src="../../.gitbook/assets/sis-with-heading.gif" alt="Animation of a robot facing away from the driver station with both sticks at rest. While the A button is held the robot turns to face 90 degrees and holds it"><figcaption><p>A heading from code, enabled while A is held.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withHeading(() -> Degrees.of(90))
      .withHeadingControl(driverController.faceDown());
@@ -52,6 +56,8 @@ input.withHeading(() -> Degrees.of(90))
 [`withAim(Supplier<Pose2d> targetPose, BooleanSupplier trigger)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes) enables `AIM` while `trigger` reports true, rotating to face `targetPose` while translation keeps working normally. See [Mutations apply immediately](./#mutations-apply-immediately) for an example that retargets it live.
 
 <figure><img src="../../.gitbook/assets/sis-aim.gif" alt="Animation of a robot driven left and right by the left stick while it stays facing a target on the field"><figcaption><p><code>AIM</code> mode: the left stick drives, the robot keeps facing the target.</p></figcaption></figure>
+
+For example:
 
 ```java
 // The target on the field. Use your game's real position.
@@ -73,6 +79,8 @@ Aiming at a target is not the same as shooting on the move. The stream turns the
 
 A game piece leaves the robot a moment after the aim was calculated. The camera, the loop, the motors and the feed all take time, and the robot keeps moving through all of it. Add those delays together for a starting value, then tune it. It is often 100 to 200 milliseconds.
 
+For example:
+
 ```java
 input.withAimLookahead(Milliseconds.of(150));
 ```
@@ -84,6 +92,8 @@ The lookahead assumes the robot keeps its current velocity, so it works best whi
 [`withAimFeedforward(SimpleMotorFeedforward)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes) adds a feedforward to the aim rotation. The rotation controller only reacts to heading error, so while the robot drives past a target it trails a little behind. The feedforward is calculated from the robot's current angular velocity to the angular velocity the controller asks for, and its result is added to that angular velocity.
 
 <figure><img src="../../.gitbook/assets/sis-aim-feedforward.gif" alt="Animation of two robots driving back and forth past a target. A grey dashed line shows the direction to the target and an orange arrow shows where each robot faces. The robot with only the rotation controller trails the target by about 20 degrees as it passes in front of it. The robot with an aim feedforward trails by about 9 degrees."><figcaption><p>The lag is largest as the robot passes in front of the target. A feedforward shrinks it.</p></figcaption></figure>
+
+For example:
 
 ```java
 input.withAimFeedforward(new SimpleMotorFeedforward(0, 0.1));
@@ -103,6 +113,8 @@ The feedforward does not remove the lag completely, and it is no substitute for 
 
 <figure><img src="../../.gitbook/assets/sis-aim-heading-offset.gif" alt="Animation of two robots driving left and right in front of a target. Each has a shooter on its back, drawn in orange. With no offset the front of the robot faces the target and the shooter faces away from it. With an offset of 180 degrees the robot is turned around, so the shooter faces the target."><figcaption><p><code>withAim</code> points the front of the robot at the target. The offset turns the side with the shooter to it instead.</p></figcaption></figure>
 
+For example:
+
 ```java
 // The shooter points out of the back of the robot.
 input.withAimHeadingOffset(Rotation2d.fromDegrees(180));
@@ -115,6 +127,8 @@ The version with a `BooleanSupplier` lets one stream serve two mechanisms. Aim t
 ### Aim lock
 
 [`aimLock(Angle)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes) returns a `Trigger` that is true while the robot is aiming and its heading is within the tolerance of the aim heading. [`isAimLocked(Angle)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes) gives the same answer as a plain `boolean`. Use them to decide when to feed a game piece.
+
+For example:
 
 ```java
 Trigger aimed = input.aimLock(Degrees.of(2));
@@ -134,6 +148,8 @@ Two methods expose the pieces the aim mode is made of:
 [`withTranslationOnly(trigger)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes) enables `TRANSLATION_ONLY` while `trigger` reports true, locking the current heading and suppressing rotation entirely:
 
 <figure><img src="../../.gitbook/assets/sis-translation-only.gif" alt="Animation of a robot driving across the field while the right stick is wiggled. The robot&#x27;s heading stays at 30 degrees the whole time"><figcaption><p><code>TRANSLATION_ONLY</code> mode: the right stick is ignored and the heading is held.</p></figcaption></figure>
+
+For example:
 
 ```java
 input.withTranslationOnly(driverController.leftStick()); // while the left stick is pressed in

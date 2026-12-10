@@ -14,6 +14,8 @@ The length of the arm, from the pivot to its end.
 
 <figure><img src="../../.gitbook/assets/mech-arm.png" alt="An arm drawn at 40 degrees above a level dashed line marked 0 degrees, with straight up marked 90 degrees. Its length, set by withLength, runs from the pivot to the end of the arm, and gravity pulls down on the end. Level is zero because gravity pulls hardest on a level arm and ArmFeedforward uses kG times the cosine of the angle."><figcaption><p>An arm's angle is measured from level, and its length sets how hard it is to move.</p></figcaption></figure>
 
+For example:
+
 ```java
 new ArmConfig().withLength(Feet.of(3));
 ```

@@ -88,6 +88,8 @@ Two gearings are involved, and they are not the same thing:
 
 {% tabs %}
 {% tab title="Java" %}
+For example:
+
 ```java
 // Motor: 10:1 gearbox, then the 40 tooth drive gear on the 200 tooth turret gear (5:1).
 MechanismGearing motorToTurret = new MechanismGearing(GearBox.fromReductionStages(10, 200.0 / 40));

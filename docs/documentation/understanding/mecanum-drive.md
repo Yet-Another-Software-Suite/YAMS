@@ -91,6 +91,8 @@ In Commands v3, `this` is your `Mechanism` instead of a `Subsystem`.
 
 A fragment for your subsystem's or mechanism's constructor, for the FTC robot above. `gyro` is your gyro, and the A301s are on the MotionCore's first CAN port, `CANPort.CAN_D0`. The gains were found in simulation: see [Gains from simulation](#gains-from-simulation).
 
+For example:
+
 ```java
 SmartMotorController frontLeft = new A301Wrapper(new A301(CANPort.CAN_D0, 1), wheelConfig("frontLeft"));
 SmartMotorController frontRight = new A301Wrapper(new A301(CANPort.CAN_D0, 2), wheelConfig("frontRight"));
@@ -181,6 +183,8 @@ These are outlines of the class: `config` is the [`MecanumDriveConfig`](../../ap
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 public class MecanumSubsystem extends SubsystemBase {
   private final MecanumDrive drive = new MecanumDrive(config);

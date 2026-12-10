@@ -18,6 +18,8 @@ What the built in encoder is set to when the robot turns on.
 
 <figure><img src="../../../.gitbook/assets/smc-starting-position.png" alt="Two panels with an arm that really is at 90 degrees when the robot turns on. With no starting position the encoder says 0 degrees and every angle is 90 degrees wrong. With withStartingPosition(Degrees.of(90)) the encoder says 90 degrees and angles match the real arm."><figcaption><p>An arm that starts at 90°, with and without a starting position.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withStartingPosition(Degrees.of(90))
 .withStartingPosition(Meters.of(0))    // needs a circumference
@@ -54,6 +56,8 @@ Inverts the motor's built in encoder.
 
 <figure><img src="../../../.gitbook/assets/smc-encoder-inverted.png" alt="Two panels. When the encoder reading goes up as the motor output is positive, the PID pushes toward the setpoint. When the encoder reading goes down instead, the PID pushes away from the setpoint and the mechanism runs off."><figcaption><p>What a backwards encoder does to closed loop control.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withEncoderInverted(true)
 ```
@@ -70,6 +74,8 @@ Most built in encoders are fixed to the rotor and follow [`withMotorInverted`](m
 
 Inverts the [external encoder](encoders.md#withexternalencoder). Use it when the external encoder counts down while the mechanism moves in the positive direction.
 
+For example:
+
 ```java
 .withExternalEncoder(cancoder)
 .withExternalEncoderInverted(true)
@@ -82,6 +88,8 @@ It throws a `SmartMotorControllerConfigurationException` if no external encoder 
 ## `withExternalEncoder`
 
 Attaches an external encoder. It must be one the motor controller can read directly.
+
+For example:
 
 ```java
 .withExternalEncoder(spark.getAbsoluteEncoder())
@@ -107,6 +115,8 @@ The encoders each wrapper accepts are listed in the [feature matrix](../feature-
 The reduction between the mechanism and the external encoder, for an encoder that is not mounted 1:1 on the mechanism's output. The default is 1:1.
 
 The number is how many times the encoder turns for one turn of the mechanism. It appears on the right of the diagram at the top of this page.
+
+For example:
 
 ```java
 // The encoder is on an earlier stage and turns 2 times for each mechanism turn.
@@ -137,6 +147,8 @@ Moves an absolute encoder's zero to the mechanism's zero.
 
 <figure><img src="../../../.gitbook/assets/smc-zero-offset.png" alt="Two dials. The encoder reads 37 degrees when the mechanism is at its zero. Subtracting a zero offset of 37 degrees makes YAMS report 0 degrees. To find it, move the mechanism to where you want zero, read the external encoder, and use that reading as the offset."><figcaption><p>The offset is what the encoder reads when the mechanism is at zero.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withExternalEncoderZeroOffset(Degrees.of(37))
 ```
@@ -154,6 +166,8 @@ To find it, move the mechanism to where you want zero and read the external enco
 Chooses the range an absolute encoder reads, and so where its reading wraps. The closed loop does not wrap: it never takes the mechanism the other way round to a setpoint, so it can be used together with [soft limits](limits-and-protection.md#withsoftlimits).
 
 <figure><img src="../../../.gitbook/assets/smc-wrapping.png" alt="Two number lines. Wrapping over 0 to 1 rotation, the encoder reads 0 to 360 degrees, for mechanisms that only use positive angles. Wrapping over minus 0.5 to 0.5 rotations, it reads minus 180 to 180 degrees, for mechanisms that move either side of zero. The reading jumps from one end to the other at the ends of the range."><figcaption><p>The two ranges an absolute encoder usually reads.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withWrapping(Rotations.of(-0.5), Rotations.of(0.5)) // reads -180° to 180°
@@ -179,6 +193,8 @@ Chooses which encoder the closed loop controller follows. The default is `true`:
 
 <figure><img src="../../../.gitbook/assets/smc-external-feedback.png" alt="Two panels. With the option on, the default, the PID follows the external encoder. With it off, the PID follows the built in encoder and the external encoder only sets the built in encoder&#x27;s starting position."><figcaption><p>The external encoder as the feedback sensor, or only as the starting point.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withUseExternalFeedbackEncoder(false)
 ```
@@ -194,6 +210,8 @@ Chooses which encoder the closed loop controller follows. The default is `true`:
 When the loop follows the built in encoder, re-seeds it from the external encoder whenever the two disagree by more than this.
 
 <figure><img src="../../../.gitbook/assets/smc-feedback-sync.png" alt="A graph of position against time. The built in encoder slowly drifts away from the external absolute encoder. When the difference passes the threshold the built in encoder is re-seeded and the two lines meet again."><figcaption><p>The built in encoder is re-seeded when it drifts past the threshold.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withUseExternalFeedbackEncoder(false)

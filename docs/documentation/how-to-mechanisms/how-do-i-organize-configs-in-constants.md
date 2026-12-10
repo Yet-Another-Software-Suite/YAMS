@@ -58,6 +58,8 @@ YAMS configs can be created **without** a subsystem reference, then bound later 
 This page uses Commands v2 (`yams.commands2.config.SmartMotorControllerConfig`). With Commands v3, import `yams.commands3.config.SmartMotorControllerConfig` and bind it with `.withMechanism(this)` from your `Mechanism` class instead of `.withSubsystem(this)`. Everything else is the same.
 {% endhint %}
 
+For example:
+
 ```java
 // Constants.java - ALL configs in one place
 public final class Constants {

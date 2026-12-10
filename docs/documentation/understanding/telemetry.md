@@ -134,6 +134,8 @@ SmartMotorControllerConfig smcConfig = new SmartMotorControllerConfig(this)
 {% endtab %}
 
 {% tab title="C++" %}
+For example:
+
 ```cpp
 // What the arm motor publishes: the MID fields, live and to a DataLog.
 yams::telemetry::SmartMotorControllerTelemetryConfig armMotorTelemetry;

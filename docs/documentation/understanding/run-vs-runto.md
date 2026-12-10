@@ -83,6 +83,8 @@ You press A. The elevator rises to 1 meter, [`runTo`](https://yams.yassrobotics.
 
 If the elevator should stay at the target until another button moves it, use the command that never ends. The default command only comes back once nothing else is running.
 
+For example:
+
 ```java
 controller.a().onTrue(elevator.hold(Meters.of(1.0)));
 ```
@@ -90,6 +92,8 @@ controller.a().onTrue(elevator.hold(Meters.of(1.0)));
 ### Solution 2: no default command
 
 If the elevator should hold wherever it was last sent, do not give it a default command. When [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) ends nothing else runs, and the motor keeps holding the last target.
+
+For example:
 
 ```java
 // No setDefaultCommand for the elevator
@@ -100,6 +104,8 @@ controller.b().onTrue(elevator.moveTo(Meters.of(1.0)));
 ### Solution 3: only while the button is held
 
 If the elevator should go home whenever the driver lets go, hold the target while the button is held. The default command takes over on release.
+
+For example:
 
 ```java
 elevator.setDefaultCommand(elevator.hold(Meters.of(0)));
@@ -112,6 +118,8 @@ controller.a().whileTrue(elevator.hold(Meters.of(1.0)));
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 // In RobotContainer. elevator, arm and intake are subsystems with the command factories
 // elevator.moveTo(Distance), arm.moveTo(Angle) and intake.eject(), as on their pages.
@@ -130,6 +138,8 @@ A sequence requires every subsystem in it until the whole sequence ends, so no d
 {% endtab %}
 
 {% tab title="Commands v3" %}
+For example:
+
 ```java
 // In Robot. elevator, arm and intake are mechanisms with the command factories
 // elevator.moveTo(Distance), arm.moveTo(Angle) and intake.eject(), as on their pages.
@@ -163,6 +173,8 @@ When [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanis
 {% endhint %}
 
 ## Choose a command
+
+For example:
 
 ```
 Should the motor be off, or only get a voltage?

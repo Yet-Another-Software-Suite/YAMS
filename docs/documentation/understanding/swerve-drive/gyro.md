@@ -26,6 +26,8 @@ If the gyro isn't mounted flat, the robot turning shows up as the gyro's roll or
   * Gyro axis pointing up: Y
   * Use when: The gyro is on its side, with its X axis to robot front.
 
+For example:
+
 ```java
 import yams.core.mechanisms.config.enums.GyroAxis;
 
@@ -38,6 +40,8 @@ The gyro's attitude is rotated into the robot's frame first, then [`withGyroInve
 ## Read the heading
 
 [`SwerveDrive.getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) (and [`SwerveDriveConfig.getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#gyro) returns the robot's attitude after the heading axis and inversion are applied. Its yaw (`getZ()`, or `toRotation2d()`) is the heading, wrapped to +/-180 degrees, and its roll and pitch are the robot's tilt. In simulation, [`SwerveDrive.getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) returns the simulated heading with no tilt.
+
+For example:
 
 ```java
 Rotation2d heading = drive.getGyroRotation3d().toRotation2d();

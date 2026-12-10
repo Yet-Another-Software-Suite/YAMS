@@ -23,6 +23,8 @@ This is the shape of a shooter class, not a complete file: the imports and the m
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.FlyWheel;
@@ -62,6 +64,8 @@ public class ShooterSubsystem extends SubsystemBase
 {% endtab %}
 
 {% tab title="Commands v3" %}
+For example:
+
 ```java
 import yams.commands3.config.SmartMotorControllerConfig;
 import yams.commands3.mechanisms.FlyWheel;

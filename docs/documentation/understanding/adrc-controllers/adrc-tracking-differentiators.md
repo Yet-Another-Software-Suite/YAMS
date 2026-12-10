@@ -17,6 +17,8 @@ It also works out `ydd`, the second derivative, which the ADRC does not use. It 
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `ADRCArmSubsystem.java`:
+
 {% code title="ADRCArmSubsystem.java (fragment)" %}
 ```java
 new ADRCConfig()
@@ -29,6 +31,8 @@ new ADRCConfig()
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `ADRCArmSubsystem.cpp`:
+
 {% code title="ADRCArmSubsystem.cpp (fragment)" %}
 ```cpp
 adrc.WithSystemOrder(yams::math::ADRCConfig::SystemOrder::ARM)
@@ -103,6 +107,8 @@ Measured on the TD alone at the 20 ms default period, stepping an arm 90° (a qu
 ## Use one on its own
 
 `TrackingDifferentiator` also works without an ADRC, to smooth any setpoint. Give it the method, the sample time in seconds and the parameters, then update it each loop. [ADRCConfig](../../reference/editor/adrc-config.md#trackingdifferentiator-on-its-own) lists its methods.
+
+For example:
 
 ```java
 TrackingDifferentiator td =

@@ -33,6 +33,8 @@ These examples follow the [Swerve Drive tutorial](../../tutorials/swerve-drive/)
 
 {% tabs %}
 {% tab title="Commands v2" %}
+In `subsystems/SwerveSubsystem.java`:
+
 {% code title="subsystems/SwerveSubsystem.java" %}
 ```java
 /** Turn three controller axes into field relative chassis speeds. */
@@ -56,6 +58,8 @@ public Command driveFieldRelative(Supplier<ChassisVelocities> speedsSupplier) {
 ```
 {% endcode %}
 
+In `RobotContainer.java`, in the constructor:
+
 {% code title="RobotContainer.java: in the constructor" %}
 ```java
 // SwerveInputStream output is field relative.
@@ -69,6 +73,8 @@ drive.setDefaultCommand(drive.driveFieldRelative(
 {% endtab %}
 
 {% tab title="Commands v3" %}
+In `mechanisms/SwerveMechanism.java`:
+
 {% code title="mechanisms/SwerveMechanism.java" %}
 ```java
 /** Turn three controller axes into field relative chassis speeds. */
@@ -96,6 +102,8 @@ public Command driveFieldRelative(Supplier<ChassisVelocities> speedsSupplier) {
 ```
 {% endcode %}
 
+In `ExampleTeleop.java`, in the constructor:
+
 {% code title="ExampleTeleop.java: in the constructor" %}
 ```java
 // SwerveInputStream output is field relative.
@@ -109,6 +117,8 @@ robot.drive.setDefaultCommand(robot.drive.driveFieldRelative(
 {% endtab %}
 
 {% tab title="C++" %}
+In `cpp/subsystems/SwerveSubsystem.cpp`:
+
 {% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
 ```cpp
 // m_inputStream is a std::optional<SwerveInputStream<4>> member of the subsystem,
@@ -128,6 +138,8 @@ wpi::cmd::CommandPtr SwerveSubsystem::DriveWithSticks(std::function<double()> tr
 }
 ```
 {% endcode %}
+
+In `cpp/RobotContainer.cpp`, in the constructor:
 
 {% code title="cpp/RobotContainer.cpp: in the constructor" %}
 ```cpp
@@ -213,6 +225,8 @@ The maximum velocities are what a fully pushed stick produces.
 
 <figure><img src="../../.gitbook/assets/sis-velocity-limits.gif" alt="Animation of two robots with the stick fully pushed. With a maximum of 2.0 meters per second the robot moves slowly, with 4.5 meters per second it moves more than twice as fast"><figcaption><p>The same full stick with two maximum velocities.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withMaximumLinearVelocity(MetersPerSecond.of(4.5));
 ```
@@ -222,6 +236,8 @@ input.withMaximumLinearVelocity(MetersPerSecond.of(4.5));
 [`withMaximumAngularVelocity(AngularVelocity)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits) sets the top turn rate.
 
 <figure><img src="../../.gitbook/assets/sis-max-angular-velocity.gif" alt="Animation of two robots with the right stick fully pushed. With a maximum of 180 degrees per second the robot turns slowly, with 360 degrees per second it turns twice as fast"><figcaption><p>The same full stick with two maximum angular velocities.</p></figcaption></figure>
+
+For example:
 
 ```java
 input.withMaximumAngularVelocity(DegreesPerSecond.of(360));
@@ -241,6 +257,8 @@ Both methods set or replace a rotation source after construction. That is useful
 
 <figure><img src="../../.gitbook/assets/sis-rotation-axis.gif" alt="Animation of the right stick pushed left and then right. Pushed left the robot turns counter-clockwise, pushed right it turns clockwise"><figcaption><p>One axis sets a turn rate.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withControllerRotationAxis(() -> -driverController.getRightX());
 ```
@@ -255,6 +273,8 @@ The heading axes only replace rotation. The left stick keeps driving the robot, 
 
 <figure><img src="../../.gitbook/assets/sis-heading-axis-driving.gif" alt="Animation of a robot driving across the field along a curved path set by the left stick. While it drives, the right stick swings from left to right and the robot turns to face where the right stick points, without changing the path it drives"><figcaption><p>Driving with the left stick while the right stick sets the heading.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withControllerHeadingAxis(() -> -driverController.getRightX(), () -> -driverController.getRightY());
 ```
@@ -264,6 +284,8 @@ input.withControllerHeadingAxis(() -> -driverController.getRightX(), () -> -driv
 [`withDeadband(double)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration) (an alias for [`deadband(double)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration)) applies the same deadband to every axis before any scaling or cubing happens. `0` clears it.
 
 <figure><img src="../../.gitbook/assets/sis-deadband.gif" alt="Animation of a stick at rest reading small non-zero values. Without a deadband the robot creeps across the field. With a 0.1 deadband it stays still"><figcaption><p>Stick drift with and without a deadband.</p></figcaption></figure>
+
+For example:
 
 ```java
 input.withDeadband(0.05);
@@ -279,6 +301,8 @@ The scale methods multiply the stick output by a constant in `(0, 1]`, useful fo
 
 <figure><img src="../../.gitbook/assets/sis-scaling.gif" alt="Animation of two robots with the left stick fully pushed. With no scale the robot moves at full speed, with a scale of 0.5 it moves at half speed"><figcaption><p>A translation scale of 0.5.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withScaleTranslation(0.5); // for example, bound to a "slow mode" trigger
 ```
@@ -288,6 +312,8 @@ input.withScaleTranslation(0.5); // for example, bound to a "slow mode" trigger
 [`withScaleRotation(double)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration) scales the turn rate.
 
 <figure><img src="../../.gitbook/assets/sis-scale-rotation.gif" alt="Animation of two robots with the right stick fully pushed. With no scale the robot turns at the full rate, with a scale of 0.5 it turns at half the rate"><figcaption><p>A rotation scale of 0.5.</p></figcaption></figure>
+
+For example:
 
 ```java
 input.withScaleRotation(0.5);
@@ -303,6 +329,8 @@ Cubing gives finer control near the center of the stick without sacrificing full
 
 <figure><img src="../../.gitbook/assets/sis-cube.gif" alt="Animation of a stick sweeping from center to full and back, with two bars and a graph. The linear output follows the stick. The cubed output stays very small until the stick is pushed far, then rises to the same maximum"><figcaption><p>Linear and cubed response to the same stick.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withCubeTranslationControllerAxis();
 ```
@@ -312,6 +340,8 @@ input.withCubeTranslationControllerAxis();
 [`withCubeRotationControllerAxis()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#input-curves) cubes the rotation axis.
 
 <figure><img src="../../.gitbook/assets/sis-cube-rotation.gif" alt="Animation of the right stick sweeping from center to full and back, with two bars and a graph. The linear turn rate follows the stick. The cubed turn rate stays very small until the stick is pushed far, then rises to the same maximum"><figcaption><p>Linear and cubed turn rate from the same stick.</p></figcaption></figure>
+
+For example:
 
 ```java
 input.withCubeRotationControllerAxis(driverController.faceRight()); // only while the right face button is held
@@ -325,6 +355,8 @@ By default the translation axes are field relative. [`withRobotRelative()`](../.
 
 <figure><img src="../../.gitbook/assets/sis-robot-relative.gif" alt="Animation of two robots facing up and to the left with the stick pushed forward. Field relative, the robot moves straight away from the driver station. Robot relative, it moves toward its own front"><figcaption><p>Stick forward, field relative and robot relative.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withRobotRelative(driverController.faceLeft()); // robot-relative while the left face button is held
 ```
@@ -334,6 +366,8 @@ input.withRobotRelative(driverController.faceLeft()); // robot-relative while th
 [`withAllianceRelativeControl()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) flips the field-relative translation 180 degrees on the Red alliance, so "forward" always means away from your own driver station regardless of which side you're on. It flips the heading from [`withControllerHeadingAxis`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) too, so pushing the heading stick up always faces away from your driver station. A heading from `withHeading(...)` is field relative and isn't flipped. [`withAllianceRelativeControl(BooleanSupplier)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) toggles it live.
 
 <figure><img src="../../.gitbook/assets/sis-alliance-relative.gif" alt="Animation of a blue alliance robot and a red alliance robot, both with the stick pushed forward. Each one drives away from its own driver station, which are at opposite ends of the field"><figcaption><p>Stick forward on each alliance.</p></figcaption></figure>
+
+For example:
 
 ```java
 input.withAllianceRelativeControl();
@@ -355,6 +389,8 @@ If the robot starts at a pose of 0 degrees on red (the default starting pose, or
 
 <figure><img src="../../.gitbook/assets/sis-heading-offset.gif" alt="Animation of two robots with the stick pushed forward. With no offset the robot moves forward. With a 90 degree offset it moves to the left"><figcaption><p>A 90° offset turns forward into left.</p></figcaption></figure>
 
+For example:
+
 ```java
 input.withTranslationHeadingOffset(Rotation2d.fromDegrees(90));
 ```
@@ -364,6 +400,8 @@ input.withTranslationHeadingOffset(Rotation2d.fromDegrees(90));
 The stream outputs a rotation rate, and the drive decides which point the robot rotates around. That point is not part of the stream: it is [`SwerveDriveConfig.withCenterOfRotation(...)`](../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods). The default is the center of the robot.
 
 <figure><img src="../../.gitbook/assets/swerve-center-of-rotation.gif" alt="Animation of two robots spinning with the same right stick input. The first spins around its own center. The second spins around its front left corner, so the rest of the robot swings around that corner"><figcaption><p>The same turn around two different points.</p></figcaption></figure>
+
+For example:
 
 ```java
 // 0, 0 is the center of the robot. X is forward and Y is left.
@@ -382,6 +420,8 @@ driverController.leftBumper()
 ## Copy a stream
 
 [`clone()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#utility) is the only method on this page that doesn't mutate the original; it returns an independent copy that shares the base stream's configuration at the moment it was called. Changing the copy afterward, or changing the original, doesn't affect the other. A clone has no [telemetry](swerve-input-stream-telemetry.md); call [`withTelemetry`](../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods) on it if it needs its own.
+
+For example:
 
 ```java
 SwerveInputStream headingStream = input.clone();

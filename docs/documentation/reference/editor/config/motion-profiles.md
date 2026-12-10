@@ -12,6 +12,8 @@ A maximum velocity and a maximum acceleration.
 
 <figure><img src="../../../.gitbook/assets/smc-trapezoidal-profile.png" alt="Two graphs. Position: the goal is a flat line and the setpoint the PID follows rises to it in a smooth S shape. Velocity: the setpoint&#x27;s velocity ramps up at the maximum acceleration, holds at the maximum velocity, and ramps back down, making a trapezoid."><figcaption><p>The setpoint glides to the goal, and its velocity makes a trapezoid.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withTrapezoidalProfile(DegreesPerSecond.of(180), DegreesPerSecondPerSecond.of(360)) // arms, pivots
 .withTrapezoidalProfile(MetersPerSecond.of(1.5), MetersPerSecondPerSecond.of(3))     // elevators
@@ -41,6 +43,8 @@ For mechanisms that hold a speed, such as a flywheel, the same method takes a ma
 
 <figure><img src="../../../.gitbook/assets/smc-velocity-profile.png" alt="A graph of velocity against time. The requested speed jumps up in a step. The setpoint rises to it in a smooth curve limited by a maximum acceleration and a maximum jerk, which is how quickly acceleration changes."><figcaption><p>A velocity setpoint limited by acceleration and jerk.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withTrapezoidalProfile(RotationsPerSecondPerSecond.of(200),
                         RotationsPerSecondPerSecond.per(Second).of(2000))
@@ -53,6 +57,8 @@ For mechanisms that hold a speed, such as a flywheel, the same method takes a ma
 An exponential profile follows what a DC motor can actually do: hard acceleration at first, easing off as it speeds up.
 
 <figure><img src="../../../.gitbook/assets/exponential-profile-compare.png" alt="A comparison of a trapezoidal profile, which accelerates at a constant rate, and an exponential profile, which accelerates hard at first and eases off as the motor speeds up"><figcaption><p>Trapezoidal and exponential profiles.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withExponentialProfile(Volts.of(10), DCMotor.getKrakenX60(1), KilogramSquareMeters.of(0.5)) // arm or flywheel; also sets the moment of inertia

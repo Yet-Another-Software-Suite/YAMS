@@ -16,6 +16,8 @@ Chooses whether the motor controller runs a closed loop controller. The default 
 
 <figure><img src="../../../.gitbook/assets/smc-control-mode.png" alt="Two panels. In OPEN_LOOP your code sends volts or duty cycle straight to the motor and no PID, feedforward or profile runs. In CLOSED_LOOP, the default, your code sends a setpoint to the PID, feedforward and profile, which drive the motor using the encoder position and velocity."><figcaption><p>Open loop sends an output straight to the motor. Closed loop drives to a setpoint.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withControlMode(ControlMode.OPEN_LOOP)   // a roller that only ever gets a voltage
 .withControlMode(ControlMode.CLOSED_LOOP) // anything that goes to a position or a speed
@@ -30,6 +32,8 @@ In `OPEN_LOOP` the closed loop options on the other pages have nothing to act on
 Chooses which way the motor turns for a positive output.
 
 <figure><img src="../../../.gitbook/assets/smc-motor-inverted.png" alt="Two motors given the same positive 6 volts. Without inversion the motor turns one way and the position counts up in that direction. With inversion it turns the other way and the position counts up that way instead."><figcaption><p>The same positive voltage, not inverted and inverted.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withMotorInverted(true)
@@ -47,6 +51,8 @@ Chooses what the motor does when the output is zero: `MotorMode.BRAKE` or `Motor
 * **`MotorMode.COAST`**: a motor that is not powered moves freely. It keeps going until friction stops it, and it turns easily by hand.
 
 <figure><img src="../../../.gitbook/assets/smc-zero-power.png" alt="A graph of speed against time. When the output goes to zero, a motor in BRAKE mode stops quickly and then resists being moved, and a motor in COAST mode keeps moving and is free to be moved. Either mode is your choice. BRAKE resists movement but does not hold an arm or elevator up, and COAST suits flywheels."><figcaption><p>Brake and coast after the output goes to zero.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withZeroPower(MotorMode.BRAKE)
@@ -84,6 +90,8 @@ By default YAMS resets the motor controller to factory defaults before applying 
 
 <figure><img src="../../../.gitbook/assets/smc-config-layers.png" alt="Two stacks of layers applied top to bottom. With the reset on, the default, the controller starts from factory defaults, then your vendor config if you gave one, then your SmartMotorControllerConfig options. With the reset off it starts from whatever is already saved on the controller, so old settings you did not set stay."><figcaption><p>What the controller ends up with, with and without the reset.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withResetPreviousConfig(false) // keep what is already saved on the controller
 ```
@@ -93,6 +101,8 @@ By default YAMS resets the motor controller to factory defaults before applying 
 ## `withVendorConfig`
 
 Gives YAMS a vendor config to start from, for settings YAMS has no option for. Your [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) options are applied on top of it and win where both set the same thing.
+
+For example:
 
 ```java
 .withVendorConfig(new TalonFXConfiguration()
@@ -120,6 +130,8 @@ By default YAMS picks the request for you: a plain position or velocity request,
 ### How to use it
 
 Build the request once and give it to the config. YAMS keeps your object and fills in the setpoint every time it commands the motor, so every other setting on it stays as you made it. The value you construct it with is a placeholder: `0` is fine.
+
+In `ArmSubsystem.java`:
 
 {% code title="ArmSubsystem.java" %}
 ```java
@@ -164,6 +176,8 @@ On a SPARK, YAMS chooses the REV `ControlType` itself: MAXMotion when the config
 Names the motor and chooses how much it publishes.
 
 <figure><img src="../../../.gitbook/assets/telemetry-verbosity.png" alt="Three nested boxes. The outer box is HIGH, which contains MID, which contains LOW. LOW publishes positions and velocities, MID adds power, and HIGH adds everything tunable"><figcaption><p>Each verbosity level includes the one below it.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH)

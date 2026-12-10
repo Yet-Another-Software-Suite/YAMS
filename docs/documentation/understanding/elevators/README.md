@@ -20,6 +20,8 @@ This is the shape of an elevator class, not a complete file: the imports and the
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.Elevator;
@@ -63,6 +65,8 @@ public class ElevatorSubsystem extends SubsystemBase
 {% endtab %}
 
 {% tab title="Commands v3" %}
+For example:
+
 ```java
 import yams.commands3.config.SmartMotorControllerConfig;
 import yams.commands3.mechanisms.Elevator;

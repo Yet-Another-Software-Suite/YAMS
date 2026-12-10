@@ -10,6 +10,8 @@ A pivot is a rotating mechanism such as a turret or a wrist. It is different fro
 
 [`PivotConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/pivot-config) has only the [shared options](shared-options.md): telemetry, hard limits, color and position. Everything else about a pivot is on its motor config.
 
+For example:
+
 ```java
 new PivotConfig()
     .withHardLimits(Degrees.of(-200), Degrees.of(200)) // wiring stops it spinning forever

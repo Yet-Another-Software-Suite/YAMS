@@ -18,6 +18,8 @@ Sets the PID gains.
 
 <figure><img src="../../../.gitbook/assets/smc-pid.png" alt="A graph of position against time moving to a setpoint with three sets of gains: a low kP that is slow, a high kP that overshoots, and kP with kD that is quick and settled. kP pushes harder the further away, kI pushes harder the longer it is off, kD eases off as it gets close. The input is rotations, or meters for a distance mechanism, and the output is volts."><figcaption><p>What the gains do to a move.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withClosedLoopController(4, 0, 0.2)                 // kP, kI, kD
 .withClosedLoopController(new PIDController(4, 0, 0.2))
@@ -36,6 +38,8 @@ Passing an [`LQRController`](https://yams.yassrobotics.com/api-reference/java-re
 ## `withADRCController`
 
 Replaces the slot's PID, LQR and feedforward with an ADRC, written by FRC Team 8331. You give it the kind of mechanism and a settling time; it works out the rest from the motor, the gearing and the moment of inertia. See [ADRC controllers](../../../understanding/adrc-controllers/) for how it works, [ADRCConfig](../adrc-config.md) for every setting, and [How do I use ADRC instead of PID?](../../../how-to-tuning/how-do-i-use-adrc.md) to set one up.
+
+For example:
 
 ```java
 .withADRCController(new ADRCConfig()
@@ -80,6 +84,8 @@ Each call can name a slot, so one motor can hold several sets of gains and switc
 
 <figure><img src="../../../.gitbook/assets/smc-slots.png" alt="Four slots, SLOT_0 to SLOT_3, each holding its own PID gains and feedforward, for example one for holding nothing, one for holding a game piece and one for climbing. SLOT_0 is in use. SLOT_3 is not available on TalonFX or TalonFXS. motor.setClosedLoopSlot switches slot at once."><figcaption><p>Four slots, each with its own gains and feedforward.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withClosedLoopController(4, 0, 0, ClosedLoopControllerSlot.SLOT_0)
 .withClosedLoopController(6, 0, 0, ClosedLoopControllerSlot.SLOT_1)
@@ -99,6 +105,8 @@ How close to the setpoint counts as being there.
 
 <figure><img src="../../../.gitbook/assets/smc-tolerance.png" alt="A graph of position moving to a setpoint with a shaded band of plus and minus the tolerance around it. Once the position stays inside the band the mechanism counts as at the setpoint."><figcaption><p>The tolerance is a band around the setpoint.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withClosedLoopController(4, 0, 0)
 .withClosedLoopTolerance(Degrees.of(1))
@@ -117,6 +125,8 @@ Call it after [`withClosedLoopController`](https://yams.yassrobotics.com/api-ref
 Tells the controller that the two ends of the range are the same place, so it takes the short way round.
 
 <figure><img src="../../../.gitbook/assets/smc-continuous-wrapping.png" alt="Two dials going from 170 degrees to minus 170 degrees. Without continuous wrapping the mechanism goes 340 degrees the long way round. With continuous wrapping from minus 180 to 180 degrees it goes 20 degrees across the seam, the short way."><figcaption><p>From 170° to -170°, without and with continuous wrapping.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withClosedLoopController(50, 0, 0.5)
@@ -150,6 +160,8 @@ Caps the voltage the closed loop controller may ask for.
 
 <figure><img src="../../../.gitbook/assets/smc-max-voltage.png" alt="A graph of closed loop output against time. The controller asks for nearly 12 volts at the start of a move, but the motor only gets the 6 volt maximum until the request drops below it."><figcaption><p>A 6 V maximum on a move that asked for more.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withClosedLoopControllerMaximumVoltage(Volts.of(6))
 ```
@@ -170,6 +182,8 @@ Some loops run on the motor controller at 1 kHz, and some on the SystemCore, eve
 
 Changes how often the SystemCore loop runs. The default is 20 ms. It does not change a loop that runs on the motor controller: that period is fixed at 1 ms (1 kHz).
 
+For example:
+
 ```java
 .withClosedLoopControlPeriod(Milliseconds.of(10))
 ```
@@ -187,6 +201,8 @@ Changes how often the SystemCore loop runs. The default is 20 ms. It does not ch
 Chooses whether the controller works in rotations or in meters.
 
 <figure><img src="../../../.gitbook/assets/smc-linear-units.png" alt="Two panels. Angle based, the default: error is measured in rotations, kP is in volts per rotation and profile limits are in rotations per second, for arms, pivots, turrets and flywheels. Distance based: error in meters, kP in volts per meter and profile limits in meters per second, for elevators and other linear mechanisms."><figcaption><p>The units the gains and limits are in.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withLinearClosedLoopController(true)  // gains and limits in meters

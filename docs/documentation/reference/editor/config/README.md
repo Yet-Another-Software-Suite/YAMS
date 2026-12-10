@@ -24,6 +24,8 @@ A [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/jav
 
 <figure><img src="../../../.gitbook/assets/smc-config-flow.png" alt="A flow diagram. Your SmartMotorControllerConfig goes to a wrapper such as TalonFXWrapper, SparkWrapper or NovaWrapper, which translates each option into the vendor&#x27;s own config, which is sent once at startup to the motor controller. An option the controller cannot do throws an exception at startup that names the method to change."><figcaption><p>The same config works for every supported motor controller.</p></figcaption></figure>
 
+For example:
+
 ```java
 SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
     .withControlMode(ControlMode.CLOSED_LOOP)

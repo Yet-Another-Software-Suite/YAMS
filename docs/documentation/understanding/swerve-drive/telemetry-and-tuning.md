@@ -23,6 +23,8 @@ Like every other mechanism, [`SwerveDriveConfig.withTelemetry(name, TelemetryVer
 
 Whenever NetworkTables output is on, `.type` reads [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive), so a dashboard can recognize the drive's table.
 
+For example:
+
 ```java
 config.withTelemetry("swerve", TelemetryVerbosity.HIGH);
 ```
@@ -93,6 +95,8 @@ Each field also has its own `with*()` method. The drive's and the module's telem
 | ----------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
 | [`SwerveDriveTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config)  | [`SwerveDriveConfig.withTelemetry(name, config)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods)  | [`withPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`withRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`withGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`withCurrentModuleStates()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`withDesiredModuleStates()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields), [`withMaximumModuleVelocity()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config#builder-methods-fields) |
 | [`SwerveModuleTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config) | [`SwerveModuleConfig.withTelemetry(name, config)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) | [`withAbsoluteEncoder()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config#builder-methods), [`withState()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config#builder-methods)                                                                                                |
+
+For example:
 
 ```java
 SwerveDriveTelemetryConfig driveTelemetryConfig = new SwerveDriveTelemetryConfig()

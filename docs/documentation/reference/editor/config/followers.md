@@ -34,6 +34,8 @@ Two ways to have more than one motor move one mechanism: **tightly coupled** fol
 
 Tightly coupled followers, for motors on the same shaft or gearbox. Each follower copies the leader's output, so only the leader needs a config.
 
+For example:
+
 ```java
 .withFollowers(Pair.of(new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless), false),
                Pair.of(new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless), true))
@@ -71,6 +73,8 @@ A mechanism class such as [`Arm`](https://yams.yassrobotics.com/api-reference/ja
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
+In `subsystems/IntakeArmSubsystem.java`:
+
 {% code title="subsystems/IntakeArmSubsystem.java" %}
 ```java
 public class IntakeArmSubsystem extends SubsystemBase {
@@ -144,6 +148,8 @@ public class IntakeArmSubsystem extends SubsystemBase {
 
 {% tab title="Java, Commands v3" %}
 The same arm as a Commands v3 `Mechanism`, with [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) and [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) from `yams.commands3`. A `Mechanism` has no periodic hook of its own, so the class gets a `periodic()` and a `simulationPeriodic()` that update the arm and the follower, and `Robot.java` calls them.
+
+In `mechanisms/IntakeArmMechanism.java`:
 
 {% code title="mechanisms/IntakeArmMechanism.java" %}
 ```java

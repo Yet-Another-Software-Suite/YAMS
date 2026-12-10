@@ -16,6 +16,8 @@ The range the mechanism is allowed to move through.
 
 <figure><img src="../../../.gitbook/assets/smc-soft-limits.png" alt="A bar showing a mechanism&#x27;s travel between two hard stops, with a lower and an upper soft limit a little inside them. The mechanism may move between the soft limits. A setpoint asked for beyond the upper limit is moved back to the limit."><figcaption><p>Soft limits sit a little inside the hard stops.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withSoftLimits(Degrees.of(-20), Degrees.of(100))
 .withSoftLimits(Meters.of(0), Meters.of(1.2))     // needs a circumference
@@ -40,6 +42,8 @@ Soft limits rely on the encoder being right. If the mechanism doesn't start wher
 
 <figure><img src="../../../.gitbook/assets/power-supply-stator.png" alt="Supply current flows from the battery to the motor controller, and stator current flows from the motor controller through the motor. A supply limit protects the battery and breaker, a stator limit protects the motor and limits torque"><figcaption><p>Supply current and stator current.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withStatorCurrentLimit(Amps.of(40))
 .withSupplyCurrentLimit(Amps.of(30))
@@ -61,6 +65,8 @@ Soft limits rely on the encoder being right. If the mechanism doesn't start wher
 
 <figure><img src="../../../.gitbook/assets/power-ramp-rate.png" alt="A graph of output against time. Without a ramp rate the output jumps to full at once. With a ramp rate it rises in a straight line over the ramp time"><figcaption><p>The output with and without a ramp rate.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withOpenLoopRampRate(Seconds.of(0.25))
 .withClosedLoopRampRate(Seconds.of(0.1))
@@ -80,6 +86,8 @@ Scales the output so a duty cycle means the same voltage whatever the battery vo
 
 <figure><img src="../../../.gitbook/assets/smc-voltage-compensation.png" alt="Two panels comparing a 50 percent output at a 12.6 volt and a 10.5 volt battery. Without voltage compensation the motor gets 6.3 volts and then 5.25 volts, so the mechanism slows as the battery drains. With compensation to 12 volts it gets 6 volts both times."><figcaption><p>A 50% output at two battery voltages.</p></figcaption></figure>
 
+For example:
+
 ```java
 .withVoltageCompensation(Volts.of(12))
 ```
@@ -95,6 +103,8 @@ Scales the output so a duty cycle means the same voltage whatever the battery vo
 Stops the closed loop controller driving the motor once it reaches a temperature.
 
 <figure><img src="../../../.gitbook/assets/smc-temperature-cutoff.png" alt="A graph against time. The motor temperature climbs until it reaches the cutoff temperature. At that moment the closed loop output drops to zero volts, the motor stops driving, and the temperature falls."><figcaption><p>The output drops to zero at the cutoff temperature.</p></figcaption></figure>
+
+For example:
 
 ```java
 .withTemperatureCutoff(Celsius.of(80))

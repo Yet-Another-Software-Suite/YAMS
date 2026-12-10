@@ -131,6 +131,8 @@ YAMS provides factory methods to create exponential profile constraints for comm
 
 {% tabs %}
 {% tab title="Elevator" %}
+For example:
+
 ```java
 ExponentialProfile.Constraints constraints = ExponentialProfilePIDController.createElevatorConstraints(
     Volts.of(12),        // Maximum voltage during profile
@@ -181,6 +183,8 @@ ExponentialProfile.Constraints constraints = ExponentialProfilePIDController.cre
 {% endtabs %}
 
 ### Use it with SmartMotorControllerConfig
+
+For example:
 
 ```java
 SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)

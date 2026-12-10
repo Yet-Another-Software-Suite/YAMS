@@ -46,6 +46,8 @@ The constructor of [`MecanumDrive`](../../../api-reference/java-reference/mecanu
 
 The wheel size, set as the mechanism circumference of all four motors, so their positions and velocities are the distance and speed of the wheel's rim. [`withWheelRadius`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds) takes the radius instead.
 
+For example:
+
 ```java
 config.withWheelDiameter(Millimeters.of(104));
 ```
@@ -59,6 +61,8 @@ Without it, or a [circumference](../editor/config/gearing-and-units.md#withmecha
 * **[`withGyroInverted(boolean)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro)**: Flips the heading, for a gyro that reads clockwise as positive.
 * **[`withGyroHeadingAxis(GyroAxis)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro)**: Chooses which axis is the heading, for a gyro mounted on its side.
 * **[`withGyroVelocity(Supplier<AngularVelocity>)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro)**: Supplies the turn rate, used by [`withGyroAngularVelocityScaleFactor`](mecanum-drive-config.md#withgyroangularvelocityscalefactor). Without it the turn rate is estimated from the heading.
+
+For example:
 
 ```java
 // The SystemCore's built in IMU, mounted flat.
@@ -83,6 +87,8 @@ Tracks the pose with odometry pods instead of the mecanum wheels. Odometry pods 
 | [`OdometryPods.twoPods(xEncoder, xLocation, yEncoder, yLocation)`](../../../api-reference/java-reference/mecanum/odometry-pods.md#factories)           | The gyro set with [`withGyro`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro). |
 | [`OdometryPods.threePods(leftEncoder, leftLocation, rightEncoder, rightLocation, yEncoder, yLocation)`](../../../api-reference/java-reference/mecanum/odometry-pods.md#factories) | The pods. |
 
+For example:
+
 ```java
 config.withOdometryPods(OdometryPods.twoPods(
     xEncoder, new Translation2d(Inches.of(0), Inches.of(3)),
@@ -94,6 +100,8 @@ config.withOdometryPods(OdometryPods.twoPods(
 ## Speed limits
 
 <figure><img src="../../.gitbook/assets/mech-mecanum-desaturation.png" alt="Two bar charts of the four wheel speeds for driving forward at 2 meters per second, left at 0.5 and turning at 1.5 radians per second. As asked for, the front right wheel needs 3.03 meters per second, above the 2.5 maximum. With withMaximumWheelSpeed of 2.5 all four are slowed by the same factor, so the front right is at 2.5."><figcaption><p>Wheel speeds before and after they are limited.</p></figcaption></figure>
+
+For example:
 
 ```java
 config.withMaximumWheelSpeed(MetersPerSecond.of(2.5))
@@ -110,6 +118,8 @@ These limit closed loop driving. Open loop driving is limited by the duty cycle 
 [`withMaximumChassisSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds) is also the starting value for a [`SwerveInputStream`](../swerve-input-stream/#velocity-limits)'s maximum velocities.
 
 ## Drive to pose controllers
+
+For example:
 
 ```java
 config.withTranslationController(new PIDController(4, 0, 0))
@@ -130,6 +140,8 @@ These change the speed asked for before it goes to the wheels, for closed loop d
 
 Corrects the path of a robot that is driving and turning at the same time, which otherwise drifts to one side.
 
+For example:
+
 ```java
 config.withDiscretizationTime(Milliseconds.of(20)); // the robot's loop time
 ```
@@ -139,6 +151,8 @@ config.withDiscretizationTime(Milliseconds.of(20)); // the robot's loop time
 ### `withGyroAngularVelocityScaleFactor`
 
 A second correction for the same drift, using how fast the gyro says the robot is turning. It is a number from 0 to 1, found by experiment: drive in a straight line while spinning and adjust it until the drift is smallest.
+
+For example:
 
 ```java
 config.withGyroVelocity(() -> RadiansPerSecond.of(gyro.getGyroRateZ()))
@@ -151,6 +165,8 @@ It needs a gyro: without [`withGyroVelocity(...)`](../../../api-reference/java-r
 
 Drives the robot back under itself when it starts to tip.
 
+For example:
+
 ```java
 config.withAntiTipping(MetersPerSecond.of(2), Degrees.of(8), MetersPerSecond.of(1));
 //                     kP                     threshold      maximum correction
@@ -162,6 +178,8 @@ Set the threshold a few degrees above the most the robot tilts in normal driving
 
 The point the robot spins around. The default is the center of the robot.
 
+For example:
+
 ```java
 config.withCenterOfRotation(Inches.of(7), Inches.of(7)); // forward, left: spin around the front left wheel
 ```
@@ -172,6 +190,8 @@ config.withCenterOfRotation(Inches.of(7), Inches.of(7)); // forward, left: spin 
 
 Where on the field the robot starts. The default is `new Pose2d()`. An autonomous routine or a vision measurement usually replaces it.
 
+For example:
+
 ```java
 config.withStartingPose(new Pose2d(2, 4, Rotation2d.fromDegrees(180)));
 ```
@@ -179,6 +199,8 @@ config.withStartingPose(new Pose2d(2, 4, Rotation2d.fromDegrees(180)));
 ### `withTelemetry`
 
 Names the drive and chooses what it publishes. The default name is `mecanum`.
+
+For example:
 
 ```java
 config.withTelemetry("mecanum", TelemetryVerbosity.HIGH);

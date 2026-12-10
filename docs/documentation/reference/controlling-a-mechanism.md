@@ -148,6 +148,8 @@ To read the value itself:
 | [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator)     | [`getHeight()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries), and [`getVelocity()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries) for its speed              |
 | [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel)     | [`getSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#state-queries), and [`getLinearVelocity()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#state-queries) for the surface speed |
 
+For example:
+
 ```java
 // Fragment: arm and intake are fields of your RobotContainer (Commands v2)
 arm.near(Degrees.of(80), Degrees.of(2)).onTrue(intake.eject());

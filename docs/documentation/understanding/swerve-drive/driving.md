@@ -29,6 +29,8 @@ Field relative driving from a controller is a command you write around a [`Swerv
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 public class SwerveSubsystem extends SubsystemBase
 {
@@ -108,6 +110,8 @@ Inside, [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-referen
 * [`setFieldRelativeChassisSpeeds`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) turns the requested speeds into the robot's frame with [`getRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro): the robot's rotation from odometry (the heading of [`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)). Then it uses the same code as robot-relative callers.
 * [`getFieldRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), driving to a pose, and [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream)'s heading control use the same rotation. So a vision correction to the pose's heading also corrects which way "forward" is. Without vision, it's the gyro's heading.
 * [`resetOdometry(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose) and [`zeroOdometryHeading()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) reset that rotation and leave the gyro alone. The pose estimator keeps the offset between the two.
+
+For example:
 
 ```java
 drive.setFieldRelativeChassisSpeeds(new ChassisVelocities(1.0, 0, 0));

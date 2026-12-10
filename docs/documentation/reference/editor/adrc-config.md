@@ -8,6 +8,8 @@ An `ADRCConfig` holds the settings for one motor controller's [ADRC](../../under
 
 {% tabs %}
 {% tab title="Java" %}
+Part of `ADRCArmSubsystem.java`:
+
 {% code title="ADRCArmSubsystem.java (fragment)" %}
 ```java
 .withADRCController(new ADRCConfig()
@@ -20,6 +22,8 @@ The class is `yams.core.math.ADRCConfig`.
 {% endtab %}
 
 {% tab title="C++" %}
+Part of `ADRCArmSubsystem.cpp`:
+
 {% code title="ADRCArmSubsystem.cpp (fragment)" %}
 ```cpp
 yams::math::ADRCConfig adrc;
@@ -85,6 +89,8 @@ A motor's back-EMF brakes it in proportion to its speed. With it modeled, the ob
 
 Smooths a step setpoint with a [tracking differentiator](../../understanding/adrc-controllers/adrc-tracking-differentiators.md). Off by default; `withoutTrackingDifferentiator()` turns it off again.
 
+For example:
+
 ```java
 .withTrackingDifferentiator(TrackingDifferentiator.Method.LD, 0.08)
 ```
@@ -131,6 +137,8 @@ It does not limit or ramp its output: clamp it, and use a WPILib `SlewRateLimite
 * **[`getSystemOrder()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)**: The plant order, including the one a position loop chose.
 
 ## `TrackingDifferentiator` on its own
+
+For example:
 
 ```java
 TrackingDifferentiator td =
