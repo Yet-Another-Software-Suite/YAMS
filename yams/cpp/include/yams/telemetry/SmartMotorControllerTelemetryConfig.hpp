@@ -67,6 +67,19 @@ class SmartMotorControllerTelemetryConfig {
   using TelemetryVerbosity = motorcontrollers::SmartMotorControllerConfig::TelemetryVerbosity;
 
   /**
+   * Create a config with the fields of a verbosity level turned on. The same as
+   * `SmartMotorControllerTelemetryConfig{}.WithTelemetryVerbosity(verbosity)`, so it can be written
+   * inline:
+   *
+   * @code{.cpp}
+   * cfg.WithTelemetry("ArmMotor", TelCfg{Cfg::TelemetryVerbosity::MID}.WithDataLogName("Arm/ArmMotor"));
+   * @endcode
+   *
+   * @param verbosity Verbosity level whose fields to turn on.
+   */
+  explicit SmartMotorControllerTelemetryConfig(TelemetryVerbosity verbosity);
+
+  /**
    * Set the DataLog prefix for offline recording.
    *
    * @param dataLogName Prefix path inside the log.

@@ -9,6 +9,7 @@
 
 #include <cmath>
 #include <numbers>
+#include <set>
 #include <string>
 #include <thread>
 #include <utility>
@@ -502,6 +503,34 @@ TEST_CASE("SMCParity.TelemetryConfigFromConfig", "[SMCParity]") {
   CHECK(data->GetEntry("rotor/velocity").GetDouble(-1.0) == Catch::Approx(2.0));
   CHECK_FALSE(data->ContainsKey("motor/outputVoltage"));
   smc.Close();
+}
+
+// The constructor that takes a verbosity turns on the same fields as WithTelemetryVerbosity, so it
+// can be written inline: each config publishes the same topics.
+TEST_CASE("SMCParity.TelemetryConfigVerbosityConstructor", "[SMCParity]") {
+  auto topicsOf = [](telemetry::SmartMotorControllerTelemetryConfig telemetryConfig) {
+    auto name = UniqueName("VerbosityConstructor");
+    SmartMotorControllerConfig cfg;
+    cfg.WithTelemetry(name, std::move(telemetryConfig));
+    FakeSmartMotorController smc{&cfg};
+    smc.SetupTelemetry(DataRoot(), TuningRoot());
+    std::set<std::string> topics;
+    for (const auto& root : {std::string{"/SMCParity/Data/"}, std::string{"/SMCParity/Tuning/"}}) {
+      auto prefix = root + name + "/";
+      for (const auto& topic : wpi::nt::NetworkTableInstance::GetDefault().GetTopics(prefix))
+        topics.insert(root + topic.GetName().substr(prefix.size()));
+    }
+    smc.Close();
+    return topics;
+  };
+  for (auto verbosity : {Verbosity::LOW, Verbosity::MID, Verbosity::HIGH}) {
+    CAPTURE(static_cast<int>(verbosity));
+    telemetry::SmartMotorControllerTelemetryConfig chained;
+    chained.WithTelemetryVerbosity(verbosity);
+    auto fromConstructor = topicsOf(telemetry::SmartMotorControllerTelemetryConfig{verbosity});
+    CHECK_FALSE(fromConstructor.empty());
+    CHECK(fromConstructor == topicsOf(std::move(chained)));
+  }
 }
 
 TEST_CASE("SMCParity.ApplyTuningValues", "[SMCParity]") {

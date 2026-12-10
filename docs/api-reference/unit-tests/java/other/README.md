@@ -1,6 +1,6 @@
 # other
 
-Everything else: swerve config, mechanism poses, the battery simulation and the standalone math tests.
+Everything else: swerve config, mechanism poses, the battery simulation, the standalone math tests and the motor controller telemetry config.
 
 ## Test classes
 
@@ -13,6 +13,7 @@ Everything else: swerve config, mechanism poses, the battery simulation and the 
 * **[MechanismBatterySimTest](mechanism-battery-sim-test.md)** (1 test): Checks that an idle Arm, Elevator, Pivot or FlyWheel simIterate does not wipe out battery sag from the rest of the robot.
 * **[ChineseRemainderTheoremTest](chinese-remainder-theorem-test.md)** (9 tests): Checks EasyCRT solving a position over several rotations from two absolute encoders, including backlash, bad readings and invalid setups.
 * **[RunToSupplierTest](run-to-supplier-test.md)** (2 tests): Checks that runTo with a supplier follows a changing target and ends only near the current one.
+* **[SmartMotorControllerTelemetryConfigTest](smart-motor-controller-telemetry-config-test.md)** (3 tests): Checks that the constructor that takes a verbosity turns on the same fields as withTelemetryVerbosity.
 
 ## Run the group
 
@@ -22,5 +23,5 @@ From the `vendordep` folder:
 ./gradlew test --tests "yams.core.mechanisms.*" \
   --tests "yams.core.motorcontrollers.simulation.*" \
   --tests "yams.ChineseRemainderTheoremTest" \
-  --tests "yams.commands2.mechanisms.RunToSupplierTest"
+  --tests "yams.commands2.mechanisms.RunToSupplierTest" \n  --tests "yams.core.telemetry.SmartMotorControllerTelemetryConfigTest"
 ```
