@@ -14,6 +14,8 @@
 
 ## Example
 
+A typical use:
+
 ```java
 // A three-stage gearbox: 10:1, then 3:1, then 2:1 = 60:1 total
 double ratio = SmartMath.sensorToMechanismRatio(10.0, 3.0, 2.0); // returns 60.0

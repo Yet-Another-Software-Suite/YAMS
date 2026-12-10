@@ -66,6 +66,8 @@ Reach for this when:
 * **You're using a different chemistry.** Lithium chemistries like LiFePO4 hold a much flatter voltage curve than lead-acid until they're nearly empty, then fall off a cliff: a shape the default curve doesn't capture.
 * **You measured a real curve.** If you've put a battery on a load tester and have actual voltage-vs-state-of-charge data, feeding that in directly gives the most accurate brownout predictions for _your_ battery.
 
+For example:
+
 ```java
 import org.wpilib.math.interpolation.InterpolatingDoubleTreeMap;
 import yams.core.motorcontrollers.simulation.BatterySim;
@@ -117,6 +119,8 @@ The default table is averaged from discharge testing across five FRC battery man
 
 Reach for [`replaceCapacityDerating(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#replaceCapacityDerating%28org.wpilib.math.interpolation.InterpolatingDoubleTreeMap%29) if you have measured discharge-rate-vs-capacity data for your specific battery rather than the averaged multi-manufacturer defaults. Call it before [`enableDischarge(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#enableDischarge%28double,org.wpilib.units.measure.Voltage,org.wpilib.units.measure.Resistance%29) so discharge simulation uses the new curve from the start.
 
+For example:
+
 ```java
 import org.wpilib.math.interpolation.InterpolatingDoubleTreeMap;
 import yams.core.motorcontrollers.simulation.BatterySim;
@@ -138,6 +142,8 @@ Discharge currents outside the range you define clamp to the nearest endpoint's 
 {% endhint %}
 
 ## Example
+
+A typical use:
 
 ```java
 import yams.core.motorcontrollers.simulation.BatterySim;

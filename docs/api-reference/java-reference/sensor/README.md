@@ -108,6 +108,8 @@ Registers a conditional override on this field directly. Triggers are evaluated 
 
 ## Example
 
+A typical use:
+
 ```java
 import yams.core.mechanisms.config.SensorConfig;
 import yams.core.motorcontrollers.simulation.Sensor;

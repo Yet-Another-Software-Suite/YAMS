@@ -10,6 +10,8 @@ The gains in this guide are placeholders, as [the overview](guides.md#the-gains-
 
 Install the Commands v2 YAMS vendordep (`https://cdn.yassrobotics.com/yams_commands2.json`). `YAMS.hpp` does not pull in the vendor wrappers, so include the wrapper for your motor controller explicitly.
 
+The complete file:
+
 ```cpp
 #include <yams/YAMS.hpp>
 
@@ -39,6 +41,8 @@ Install the Commands v2 YAMS vendordep (`https://cdn.yassrobotics.com/yams_comma
 
 Use `WithFeedback` for velocity PID and `WithFeedforward(const wpi::math::SimpleMotorFeedforward<wpi::units::turns>&)` for steady-state tracking. Set the zero power mode to `COAST` so the wheel decelerates freely.
 
+For example:
+
 ```cpp
 yams::motorcontrollers::SmartMotorControllerConfig motorConfig;
 motorConfig
@@ -64,6 +68,8 @@ motorConfig
 
 The wrapper takes pointers to the vendor hardware object and to the config. Both must outlive the wrapper, so keep them as subsystem members. The wrapper applies the config when it is constructed, so finish configuring `motorConfig` first.
 
+For example:
+
 ```cpp
 ctre::phoenix6::hardware::TalonFX talon{3, ctre::phoenix6::CANBus{}};
 
@@ -82,6 +88,8 @@ yams::motorcontrollers::remote::TalonFXWrapper motor{
 
 `WithRollerDiameter` enables surface speed calculations. All fields are optional.
 
+For example:
+
 ```cpp
 yams::mechanisms::config::FlyWheelConfig flywheelConfig;
 flywheelConfig
@@ -99,6 +107,8 @@ Moment of inertia is set on [`SmartMotorControllerConfig`](https://javadocs.yass
 {% step %}
 #### Construct the [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html)
 
+To construct the [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html):
+
 ```cpp
 yams::mechanisms::velocity::FlyWheel flyWheel{&flywheelConfig, &motor};
 ```
@@ -110,6 +120,8 @@ yams::mechanisms::velocity::FlyWheel flyWheel{&flywheelConfig, &motor};
 #### Integrate into a subsystem
 
 The wrapper and the mechanism are held in `std::optional` members and built with `emplace` at the end of the constructor, after the configs are filled in.
+
+For example:
 
 ```cpp
 class ShooterSubsystem : public wpi::cmd::SubsystemBase {
@@ -191,6 +203,8 @@ private:
 #### Sequence shooter commands
 
 Use `RunTo` to block until the wheel is at speed before feeding. The indexer is its own subsystem with its own YAMS [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) (rollers, feeders, and indexers are flywheels too, even when run open loop).
+
+For example:
 
 ```cpp
 wpi::cmd::CommandPtr shoot = shooter_->SpinUpAndWait(ShooterSubsystem::kShootSpeed)

@@ -39,6 +39,8 @@ SimSensorConfig& WithField(const std::string& name, std::function<int64_t()> sup
 
 Override a field's value during a match-time window. Overloads exist for `double`, `int`, `int64_t`, and `bool`.
 
+For example:
+
 ```cpp
 SimSensorConfig& WithSimulatedValue(const std::string& fieldName,
                                     wpi::units::second_t start, wpi::units::second_t end,
@@ -54,6 +56,8 @@ SimSensorConfig& WithSimulatedValue(const std::string& fieldName,
 | `value`     | Value to inject while active.                           |
 
 ## Builder methods: Trigger-based simulated value injection
+
+For example:
 
 ```cpp
 SimSensorConfig& WithSimulatedValue(const std::string& fieldName,
@@ -75,6 +79,8 @@ SimSensorConfig& WithSimulatedValue(const std::string& fieldName,
 | `GetFields()` | `std::vector<SensorData>` | The registered field list (used internally by `Sensor`). |
 
 ## Example
+
+The complete file:
 
 ```cpp
 #include <yams/mechanisms/config/SimSensorConfig.hpp>

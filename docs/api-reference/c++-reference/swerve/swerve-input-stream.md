@@ -16,6 +16,8 @@ The stream keeps a pointer to the `SwerveDrive<N>` it was built from, so the dri
 
 ## Factory method
 
+For example:
+
 ```cpp
 static SwerveInputStream Of(SwerveDrive<NumModules>& drive,
                             std::function<double()> x,
@@ -210,6 +212,8 @@ The C++ API is WPILib Commands v2 only: the `Live Tuning` command is a `wpi::cmd
 ***
 
 ## Example
+
+The complete file:
 
 ```cpp
 #include <yams/mechanisms/swerve/utility/SwerveInputStream.hpp>

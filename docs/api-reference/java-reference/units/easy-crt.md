@@ -58,6 +58,8 @@ Throws `IllegalArgumentException` if any tooth count is zero or negative.
 
 ## Example
 
+A typical use:
+
 ```java
 // 100 tooth turret gear, 19 tooth pinion on encoder A, 21 tooth pinion on encoder B.
 EasyCRT crt = new EasyCRT(100, 19, 21);
@@ -81,6 +83,8 @@ The pinions can mesh with the turret gear, the motor drive gear, their own commo
 ### Seed a [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) with [`MechanismGearing`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html)
 
 The motor's relative encoder counts rotor rotations, which is the turret angle multiplied by the reduction between the motor and the turret. Put that reduction in a [`MechanismGearing`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html), give it to the [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) config, and [`setEncoderPosition(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html#setEncoderPosition%28org.wpilib.units.measure.Angle%29) does the multiplication for you. This is the usual layout when three gears mesh with the turret gear: the two encoder pinions and the motor's pinion.
+
+For example:
 
 ```java
 // Three gears mesh with the 200 tooth turret gear: the two encoder pinions and the motor's

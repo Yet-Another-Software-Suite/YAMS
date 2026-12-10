@@ -48,6 +48,8 @@ ArmConfig clone()  // Deep copy
 
 ## Example
 
+A typical use:
+
 ```java
 ArmConfig config = new ArmConfig()
     .withLength(Meters.of(0.6))

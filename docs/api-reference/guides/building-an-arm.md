@@ -20,6 +20,8 @@ Follow [Configuring a Motor Controller](configuring-a-motor.md) to build the [`S
 
 [`ArmConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html) ([`yams.core.mechanisms.config.ArmConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html)) describes the physical arm and its telemetry. Arm length is required for simulation.
 
+For example:
+
 ```java
 ArmConfig armConfig = new ArmConfig()
     .withLength(Meters.of(0.6))
@@ -49,6 +51,8 @@ Expose command factories and triggers from the subsystem. `setAngle` moves to a 
 
 {% tabs %}
 {% tab title="Commands v2" %}
+The complete file:
+
 ```java
 package first.robot.subsystems;
 
@@ -143,6 +147,8 @@ public class ShoulderSubsystem extends SubsystemBase {
 {% tab title="Commands v3" %}
 The configuration is identical. The class implements `Mechanism` instead of extending `SubsystemBase`, and the YAMS imports come from `yams.commands3`.
 
+The complete file:
+
 ```java
 package first.robot.mechanisms;
 
@@ -236,6 +242,8 @@ In `Robot`:
 #### Wire up triggers
 
 [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) exposes `near(angle, tolerance)`, `gte(angle)`, `lte(angle)`, `between(start, end)`, `max()`, and `min()` as `Trigger` factories. Bind them in your `RobotContainer` or use them to gate commands.
+
+For example:
 
 ```java
 // In RobotContainer:

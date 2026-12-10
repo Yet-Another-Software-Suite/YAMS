@@ -135,6 +135,8 @@ Call `updateTelemetry()` every loop, from `periodic()`, and `simIterate()` from 
 * Getters read the latest value without the lock.
 * The gyro supplier and the odometry pods' encoders are read while the lock is held, so they must never wait on another thread. See [Gyro](mecanum-drive-config.md#gyro).
 
+For example:
+
 ```java
 // Every motor's config: new SmartMotorControllerConfig(...).withSimulationPeriod(Milliseconds.of(1))
 Notifier simulation = new Notifier(drive::simIterate);

@@ -60,6 +60,8 @@ wpi::units::turn_t GetUniqueRange() const;
 
 ## Example
 
+The complete file:
+
 ```cpp
 #include <optional>
 
@@ -92,6 +94,8 @@ The pinions can mesh with the turret gear, the motor drive gear, their own commo
 ### Seed a `SmartMotorController` with `MechanismGearing`
 
 The motor's relative encoder counts rotor rotations, which is the turret angle multiplied by the reduction between the motor and the turret. Put that reduction in a `MechanismGearing`, give it to the `SmartMotorController` config, and `SetEncoderPosition(...)` does the multiplication for you. This is the usual layout when three gears mesh with the turret gear: the two encoder pinions and the motor's pinion.
+
+The complete file:
 
 ```cpp
 #include <yams/gearing/GearBox.hpp>

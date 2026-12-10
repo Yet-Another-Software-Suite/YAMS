@@ -135,6 +135,8 @@ Alerts are published in the `YAMS` alert group and cleared when the wrapper is d
 
 ## Example
 
+The complete file:
+
 ```cpp
 #include <thrifty/nova/Nova.h>
 #include <wpi/commands2/SubsystemBase.hpp>

@@ -114,6 +114,8 @@ Alerts are published in the `YAMS` alert group and cleared when the wrapper is d
 
 ## Example
 
+The complete file:
+
 ```cpp
 #include <rev/SparkMax.h>
 #include <wpi/commands2/SubsystemBase.hpp>

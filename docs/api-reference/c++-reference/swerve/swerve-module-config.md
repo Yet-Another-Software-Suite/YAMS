@@ -110,6 +110,8 @@ This DataLog name is independent of the drive-level one configured through `Swer
 
 ## Example
 
+A typical use:
+
 ```cpp
 SwerveModuleConfig frontLeftConfig{&driveSMC, &azimuthSMC};
 frontLeftConfig

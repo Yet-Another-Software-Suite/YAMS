@@ -55,6 +55,8 @@ static GearBox FromTeeth(std::initializer_list<int> teeth)  // alternating drive
 
 ## Example
 
+A typical use:
+
 ```cpp
 using namespace yams::gearing;
 

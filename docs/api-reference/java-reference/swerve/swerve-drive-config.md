@@ -11,6 +11,8 @@ Configures a complete swerve drivetrain. Takes the owning `Subsystem` (Commands 
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 import yams.commands2.config.SwerveDriveConfig;
 
@@ -26,6 +28,8 @@ Use the no-arg constructor plus [`withSubsystem(Subsystem)`](https://javadocs.ya
 {% endtab %}
 
 {% tab title="Commands v3" %}
+For example:
+
 ```java
 import yams.commands3.config.SwerveDriveConfig;
 
@@ -107,6 +111,8 @@ The [`SwerveDrive`](swerve-drive.md) calls the gyro supplier while holding its l
 `getGyroAngle()` was removed. Use [`getGyroRotation3d()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html#getGyroRotation3d%28%29) (on the config or on [`SwerveDrive`](swerve-drive.md#gyro), which also handles simulation), for example, [`getGyroRotation3d().toRotation2d()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html#getGyroRotation3d%28%29) for a `Rotation2d` heading. `withGyro` now takes a `Supplier<Rotation3d>` instead of a `Supplier<Angle>`.
 {% endhint %}
 
+For example:
+
 ```java
 // Pigeon 2 mounted on its side, so the robot turning is the gyro's pitch.
 SwerveDriveConfig config = new SwerveDriveConfig(this, fl, fr, bl, br)
@@ -144,6 +150,8 @@ This DataLog name **doesn't** pass down to the modules, or to their drive and az
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 import yams.commands2.config.SwerveDriveConfig;
 import yams.commands2.swerve.SwerveDrive;

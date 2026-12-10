@@ -27,6 +27,8 @@ The examples use a beam break that detects a game piece. A beam break usually re
 
 Give the sensor a name, and add one field for each reading: a field name, a supplier for the real reading, and the default it starts at in simulation.
 
+For example:
+
 ```java
 import org.wpilib.hardware.discrete.DigitalInput;
 import yams.core.mechanisms.config.SensorConfig;
@@ -48,6 +50,8 @@ Sensor intakeSensor = new SensorConfig("IntakeSensor")
 {% step %}
 ### Read it
 
+Read the field by its name:
+
 ```java
 boolean hasNote = intakeSensor.getAsBoolean("NotePresent");
 ```
@@ -59,6 +63,8 @@ Read a field with the getter for its type: `getAsBoolean`, `getAsDouble`, `getAs
 {% endstepper %}
 
 ### The complete subsystem
+
+The complete file:
 
 ```java
 package first.robot.subsystems;
@@ -98,6 +104,8 @@ In a Commands v3 project the sensor code is the same: the class implements `org.
 
 Give the sensor a name, and add one field for each reading: a field name, a supplier for the real reading, and the default it starts at in simulation. Keep the `SimSensorConfig` and the hardware as members: the sensor reads them for as long as it is used.
 
+The complete file:
+
 ```cpp
 #include <wpi/hardware/discrete/DigitalInput.hpp>
 #include <yams/mechanisms/config/SimSensorConfig.hpp>
@@ -119,6 +127,8 @@ intakeSensor
 {% step %}
 ### Read it
 
+Read the field by its name:
+
 ```cpp
 bool hasNote = intakeSensor.GetSensor().GetAsBoolean("NotePresent");
 ```
@@ -130,6 +140,8 @@ Read a field with the getter for its type: `GetAsBoolean`, `GetAsDouble`, `GetAs
 {% endstepper %}
 
 ### The complete subsystem
+
+The complete file:
 
 ```cpp
 #include <wpi/commands2/SubsystemBase.hpp>
@@ -175,6 +187,8 @@ This is the one to use most of the time. The condition is any `BooleanSupplier` 
 
 {% tabs %}
 {% tab title="Java" %}
+For example:
+
 ```java
 Sensor intakeSensor = new SensorConfig("IntakeSensor")
     .withField("NotePresent", () -> !noteDetector.get(), false)
@@ -208,6 +222,8 @@ When nothing is running a match timer, match time reads -1 and a time window nev
 
 {% tabs %}
 {% tab title="Java" %}
+For example:
+
 ```java
 import static org.wpilib.units.Units.Seconds;
 

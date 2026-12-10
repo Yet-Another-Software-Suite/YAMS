@@ -29,6 +29,8 @@ Each [GitHub release](https://github.com/Yet-Another-Software-Suite/YAMS/release
 
 {% tabs %}
 {% tab title="Windows" %}
+For example:
+
 ```powershell
 Expand-Archive -Path "$HOME\Downloads\<version>-YAMS-Offline.zip" -DestinationPath "C:\Users\Public\wpilib\2027_alpha7" -Force
 ```
@@ -62,6 +64,8 @@ The snippet below creates a single-motor arm using YAMS.
 
 {% tabs %}
 {% tab title="Commands v2" %}
+The complete file:
+
 ```java
 package first.robot.subsystems;
 
@@ -211,6 +215,8 @@ In the Commands v3 examples, each mechanism's `periodic()` and `simulationPeriod
 ## Minimal example: C++
 
 C++ supports WPILib Commands v2. WPILib C++ types live in the `wpi::` namespaces (`wpi::units`, `wpi::math`, `wpi::cmd`).
+
+The complete file:
 
 ```cpp
 #include <optional>

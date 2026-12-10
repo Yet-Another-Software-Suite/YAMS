@@ -40,6 +40,8 @@ MechanismGearing(GearBox gearBox, Sprocket sprockets)
 
 ## Usage
 
+A typical use:
+
 ```java
 // A gearbox with a chain stage
 MechanismGearing gearing = new MechanismGearing(

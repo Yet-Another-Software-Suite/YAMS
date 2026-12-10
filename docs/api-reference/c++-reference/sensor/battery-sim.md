@@ -59,6 +59,8 @@ Turn on discharge modeling to add state-of-charge tracking on top:
 * The resting voltage droops along a fixed discharge curve: flat through most of the charge, sagging quickly near empty.
 * The internal resistance rises as the battery empties.
 
+For example:
+
 ```cpp
 static void EnableDischarge(double batteryCapacityAmpHours, wpi::units::volt_t nominalVoltage,
                             wpi::units::ohm_t nominalResistance);
@@ -90,6 +92,8 @@ Reach for this when:
 
 * **You're modeling a well-used competition battery.** An old battery sags earlier and harder than a fresh one; a flatter, lower curve reproduces that instead of assuming every match starts with a fresh battery.
 * **You measured a real curve.** If you've put a battery on a load tester and have actual voltage-vs-state-of-charge data, feeding that in directly gives the most accurate brownout predictions possible.
+
+The complete file:
 
 ```cpp
 #include <map>
@@ -139,6 +143,8 @@ The default table is averaged from discharge testing across five FRC battery man
 
 Reach for `ReplaceCapacityDerating(...)` if you have measured discharge-rate-vs-capacity data for your specific battery rather than the averaged multi-manufacturer defaults. Call it before `EnableDischarge(...)` so discharge simulation uses the new curve from the start.
 
+The complete file:
+
 ```cpp
 #include <map>
 #include <yams/motorcontrollers/simulation/BatterySim.hpp>
@@ -157,6 +163,8 @@ Discharge currents outside the range you define clamp to the nearest endpoint's 
 {% endhint %}
 
 ## Example
+
+The complete file:
 
 ```cpp
 #include <yams/motorcontrollers/simulation/BatterySim.hpp>

@@ -9,6 +9,8 @@ Controls rotation around a vertical axis, suitable for shooter hoods, turrets, o
 
 Robot code imports [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Pivot.html) from `yams.commands2.mechanisms` (or `yams.commands3.mechanisms`). The base class [`yams.core.mechanisms.positional.Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) holds the state, simulation and telemetry. Its constructor is protected, so it is not constructed directly.
 
+For example:
+
 ```java
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.Pivot;
@@ -135,6 +137,8 @@ Returns `Command`.
 {% hint style="info" %}
 The [`isNear(...)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isNear%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) Trigger factory was renamed to [`near(...)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Pivot.html#near%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29). [`isNear(...)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isNear%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) still exists, but returns a `boolean` (see [State Queries](pivot.md#state-queries)).
 {% endhint %}
+
+For example:
 
 ```java
 turret.near(Degrees.of(80), Degrees.of(2)).onTrue(shooter.run(RPM.of(3000)));

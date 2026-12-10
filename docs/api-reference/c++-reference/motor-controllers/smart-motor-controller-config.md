@@ -235,6 +235,8 @@ Every option has a getter, for example `GetKp(slot)`, `GetSlotGains(slot)`, `Get
 
 ## Example
 
+The complete file:
+
 ```cpp
 #include <yams/gearing/GearBox.hpp>
 #include <yams/gearing/MechanismGearing.hpp>

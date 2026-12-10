@@ -5,6 +5,8 @@
 
 Configures a [`MecanumDrive`](mecanum-drive.md): its four wheel motors and their locations, gyro, speed limits, drive to pose controllers and telemetry. Every `with...` method returns the config, for chaining.
 
+For example:
+
 ```java
 MecanumDriveConfig config = MecanumDriveConfig.create(this,
         frontLeftMotor, new Translation2d(Inches.of(7), Inches.of(7)),

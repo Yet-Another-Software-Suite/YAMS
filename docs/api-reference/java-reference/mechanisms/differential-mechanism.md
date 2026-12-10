@@ -10,6 +10,8 @@ Unlike other mechanisms, [`DifferentialMechanism`](https://javadocs.yassrobotics
 
 Robot code imports [`DifferentialMechanism`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/DifferentialMechanism.html) from `yams.commands2.mechanisms` (or `yams.commands3.mechanisms`). The base class [`yams.core.mechanisms.positional.DifferentialMechanism`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html) holds the state, simulation and telemetry. Its constructor is protected, so it is not constructed directly.
 
+For example:
+
 ```java
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.DifferentialMechanism;

@@ -151,6 +151,8 @@ That makes it a handy "known truth" pose for a simulated vision system (for exam
 * Getters read the latest value without the lock.
 * The gyro supplier runs while the lock is held, so it must never wait on another thread. See [Gyro](swerve-drive-config.md#gyro).
 
+For example:
+
 ```java
 // Every motor's config: new SmartMotorControllerConfig(...).withSimulationPeriod(Milliseconds.of(1))
 Notifier simulation = new Notifier(drive::simIterate);
@@ -191,6 +193,8 @@ The module tuning fields apply to every module on the drive at once, not to one 
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 import org.wpilib.command2.Command;
 import org.wpilib.command2.SubsystemBase;

@@ -180,6 +180,8 @@ The module tuning fields apply to every module on the drive at once, not to one 
 
 ## Example
 
+A typical use:
+
 ```cpp
 yams::mechanisms::swerve::SwerveDriveConfig config;
 config.WithSubsystem(this);

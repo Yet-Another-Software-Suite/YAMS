@@ -62,6 +62,8 @@ These static methods produce `ExponentialProfile.Constraints` suited to specific
 
 ## Example
 
+A typical use:
+
 ```java
 ExponentialProfile.Constraints constraints =
     ExponentialProfilePIDController.createArmConstraints(

@@ -26,6 +26,8 @@ ThriftyLib also defines `MotorType.MINION`, `MotorType.PULSAR` and `MotorType.BR
 
 ## Example
 
+A typical use:
+
 ```java
 import com.thrifty.core.Motor.MotorType;
 import com.thrifty.nova.Nova;

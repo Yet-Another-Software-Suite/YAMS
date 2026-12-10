@@ -51,6 +51,8 @@ The module reads the fields with [`getDoubleFields()`](https://javadocs.yassrobo
 
 ## Example
 
+A typical use:
+
 ```java
 SwerveModuleTelemetryConfig telemetryConfig = new SwerveModuleTelemetryConfig(TelemetryVerbosity.HIGH)
     .withDataLogName("swerve/modules/frontleft");

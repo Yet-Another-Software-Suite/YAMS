@@ -34,6 +34,8 @@ using Loop2 = wpi::math::LinearSystemLoop<2, 1, 1>;  // Used for ARM and ELEVATO
 
 A `LinearSystemLoop` together with everything it points to. WPILib's `LinearSystemLoop` keeps raw pointers to its LQR and Kalman filter, and `KalmanFilter` keeps a raw pointer to its plant, so `GetLoop()` builds all four together on the heap. A `LoopBundle` can be neither copied nor moved, so those pointers never dangle.
 
+For example:
+
 ```cpp
 template <int States>  // 1 for a flywheel, 2 for an arm or elevator
 struct LoopBundle {
@@ -104,6 +106,8 @@ Keep the bundle alive as long as you use its `loop`, which points at the bundle'
 ***
 
 ## Example
+
+A typical use:
 
 ```cpp
 yams::math::LQRConfig cfg;

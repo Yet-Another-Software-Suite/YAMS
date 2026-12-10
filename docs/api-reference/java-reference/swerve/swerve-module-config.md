@@ -84,6 +84,8 @@ This DataLog name is independent of the drive-level one configured through [`Swe
 
 ## Example
 
+A typical use:
+
 ```java
 SwerveModuleConfig frontLeft = new SwerveModuleConfig(driveMotor, azimuthMotor)
     .withWheelRadius(Inches.of(2))

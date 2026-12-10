@@ -67,6 +67,8 @@ Getters for optional fields return `std::nullopt` if the corresponding setter wa
 
 ## Example
 
+A typical use:
+
 ```cpp
 config::ArmConfig armConfig;
 armConfig.WithMinAngle(-90_deg)

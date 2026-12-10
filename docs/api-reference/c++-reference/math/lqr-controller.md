@@ -50,6 +50,8 @@ explicit LQRController(LQRConfig config)
 
 ## Example
 
+A typical use:
+
 ```cpp
 yams::math::LQRConfig cfg;
 cfg.WithType(yams::math::LQRConfig::LQRType::ARM)

@@ -52,6 +52,8 @@ static Sprocket FromStages(std::initializer_list<std::string_view> stages)  // "
 
 ## Example
 
+A typical use:
+
 ```cpp
 // 18T driving sprocket, 36T driven sprocket = 2:1
 auto s = yams::gearing::Sprocket::FromStages({"36:18"});

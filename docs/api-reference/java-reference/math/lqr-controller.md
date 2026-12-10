@@ -39,6 +39,8 @@ LQRController(LQRType type, LinearSystemLoop<?, ?, ?> loop, Time period)
 
 Pass the controller to [`SmartMotorControllerConfig.withClosedLoopController(LQRController)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withClosedLoopController%28yams.core.math.LQRController%29) (this clears any configured PID). [`withSimClosedLoopController(LQRController)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withSimClosedLoopController%28yams.core.math.LQRController%29) sets one for simulation only.
 
+For example:
+
 ```java
 LQRConfig lqrCfg = new LQRConfig(DCMotor.getNEO(1), gearing, moi)
     .withArm(Degrees.of(5), DegreesPerSecond.of(10),

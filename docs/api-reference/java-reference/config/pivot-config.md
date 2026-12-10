@@ -47,6 +47,8 @@ PivotConfig clone()           // Deep copy
 
 ## Example
 
+A typical use:
+
 ```java
 PivotConfig config = new PivotConfig()
     .withHardLimits(Degrees.of(-180), Degrees.of(180))

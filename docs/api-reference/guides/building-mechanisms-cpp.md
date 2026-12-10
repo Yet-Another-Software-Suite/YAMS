@@ -10,6 +10,8 @@ The gains in this guide are placeholders, as [the overview](guides.md#the-gains-
 
 Install the Commands v2 YAMS vendordep (`https://cdn.yassrobotics.com/yams_commands2.json`); C++ is not part of the Commands v3 vendordep. Then include the main YAMS header or the specific mechanism headers. `YAMS.hpp` does not pull in the vendor wrappers, so include the wrapper for your motor controller explicitly.
 
+The complete file:
+
 ```cpp
 #include <yams/YAMS.hpp>
 
@@ -57,6 +59,8 @@ WPILib 2027 C++ types live in the `wpi::` namespaces (`wpi::units`, `wpi::math`,
 
 Use `WithFeedforward(const wpi::math::ArmFeedforward&)` and angular position limits. The motor config must know the gear ratio for accurate position tracking.
 
+For example:
+
 ```cpp
 yams::motorcontrollers::SmartMotorControllerConfig motorConfig;
 motorConfig
@@ -83,6 +87,8 @@ motorConfig
 
 The wrapper takes pointers to the vendor hardware object and to the config. Both must outlive the wrapper, so keep them as subsystem members.
 
+For example:
+
 ```cpp
 rev::spark::SparkMax spark{wpi::CANPort::CAN_S0, 1, rev::spark::SparkMax::MotorType::kBrushless};
 
@@ -103,6 +109,8 @@ The wrapper applies the config when it is constructed, so finish configuring `mo
 
 `WithArmLength`, `WithMinAngle`, and `WithMaxAngle` are required for simulation. All other fields are optional.
 
+For example:
+
 ```cpp
 yams::mechanisms::config::ArmConfig armConfig;
 armConfig
@@ -118,6 +126,8 @@ armConfig
 {% step %}
 #### Construct the [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html)
 
+To construct the [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html):
+
 ```cpp
 yams::mechanisms::positional::Arm arm{&armConfig, &motor};
 ```
@@ -129,6 +139,8 @@ yams::mechanisms::positional::Arm arm{&armConfig, &motor};
 #### Integrate into a subsystem
 
 The wrapper and the mechanism are held in `std::optional` members and built with `emplace` at the end of the constructor, after the configs are filled in.
+
+For example:
 
 ```cpp
 class ShoulderSubsystem : public wpi::cmd::SubsystemBase {
@@ -218,6 +230,8 @@ In C++ the `Trigger` factory is `IsNear(...)`. The Java equivalent is `near(...)
 
 Drum circumference converts rotations to linear distance. Set it on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html), before the linear limits and starting position that depend on it.
 
+For example:
+
 ```cpp
 yams::motorcontrollers::SmartMotorControllerConfig motorConfig;
 motorConfig
@@ -244,6 +258,8 @@ motorConfig
 #### Create an [`ElevatorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ElevatorConfig.html)
 
 `WithCarriageMass`, `WithMinimumHeight`, and `WithMaximumHeight` are required for simulation.
+
+For example:
 
 ```cpp
 yams::mechanisms::config::ElevatorConfig elevatorConfig;
@@ -281,6 +297,8 @@ yams::mechanisms::positional::Elevator elevator{&elevatorConfig, &motor};
 | `Lte(meter_t height)`                      | `Trigger`    | True when current height <= threshold        |
 | `Between(meter_t start, meter_t end)`      | `Trigger`    | True while between the two heights           |
 
+For example:
+
 ```cpp
 // In periodic:
 void Periodic() override { elevator_->UpdateTelemetry(); }
@@ -300,6 +318,8 @@ A [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/position
 {% stepper %}
 {% step %}
 #### Configure the motor
+
+To configure the motor:
 
 ```cpp
 yams::motorcontrollers::SmartMotorControllerConfig motorConfig;
@@ -325,6 +345,8 @@ motorConfig
 
 `WithMinAngle` and `WithMaxAngle` are required for simulation.
 
+For example:
+
 ```cpp
 yams::mechanisms::config::PivotConfig pivotConfig;
 pivotConfig
@@ -339,6 +361,8 @@ pivotConfig
 {% step %}
 #### Construct the [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html)
 
+To construct the [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html):
+
 ```cpp
 yams::mechanisms::positional::Pivot pivot{&pivotConfig, &motor};
 ```
@@ -350,6 +374,8 @@ yams::mechanisms::positional::Pivot pivot{&pivotConfig, &motor};
 #### Command factories and triggers
 
 Same interface as [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html): `Run()`, `RunTo()`, `IsNear()`, `Gte()`, `Lte()`, `Between()`, `Max()`, `Min()`.
+
+For example:
 
 ```cpp
 void Periodic() override { pivot_->UpdateTelemetry(); }

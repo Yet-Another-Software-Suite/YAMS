@@ -56,6 +56,8 @@ ElevatorConfig clone()  // Deep copy
 
 ## Example
 
+A typical use:
+
 ```java
 ElevatorConfig config = new ElevatorConfig()
     .withCarriageWeight(Kilograms.of(4.5))

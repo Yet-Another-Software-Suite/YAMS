@@ -77,6 +77,8 @@ SensorConfig withSimulatedValue(String fieldName, BooleanSupplier trigger, boole
 
 ## Example
 
+A typical use:
+
 ```java
 import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Seconds;

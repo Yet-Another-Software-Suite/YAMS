@@ -97,6 +97,8 @@ Each method enables a single numeric (double) field.
 | [`withCustom(BooleanTelemetryField[] fields, boolean value)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withCustom%28yams.core.telemetry.SmartMotorControllerTelemetry.BooleanTelemetryField[],boolean%29) | Enables or disables every boolean field in the array with one call. |
 | [`withCustom(DoubleTelemetryField[] fields, boolean value)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withCustom%28yams.core.telemetry.SmartMotorControllerTelemetry.DoubleTelemetryField[],boolean%29)  | Enables or disables every numeric field in the array with one call. |
 
+For example:
+
 ```java
 import yams.core.telemetry.SmartMotorControllerTelemetry.BooleanTelemetryField;
 import yams.core.telemetry.SmartMotorControllerTelemetry.DoubleTelemetryField;
@@ -114,6 +116,8 @@ SmartMotorControllerTelemetryConfig telemetryCfg =
 ```
 
 ## Example
+
+A typical use:
 
 ```java
 import yams.core.telemetry.SmartMotorControllerTelemetryConfig;

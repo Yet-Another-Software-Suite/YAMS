@@ -108,6 +108,8 @@ Registers a conditional override directly on this field. Triggers are evaluated 
 
 ## Example
 
+The complete file:
+
 ```cpp
 #include <yams/mechanisms/config/SimSensorConfig.hpp>
 #include <yams/motorcontrollers/simulation/Sensor.hpp>

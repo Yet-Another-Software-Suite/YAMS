@@ -10,6 +10,8 @@ The gains and encoder offsets in this guide are placeholders, as [the overview](
 
 Install the Commands v2 YAMS vendordep (`https://cdn.yassrobotics.com/yams_commands2.json`). `YAMS.hpp` does not pull in the vendor wrappers, so include the wrapper for your motor controller explicitly.
 
+The complete file:
+
 ```cpp
 #include <yams/YAMS.hpp>
 
@@ -45,6 +47,8 @@ WPILib 2027 renamed `ChassisSpeeds` to `wpi::math::ChassisVelocities` and `Swerv
 #### Configure drive and azimuth motor controllers
 
 Each swerve module needs two [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) instances: one for the drive wheel (velocity control) and one for the azimuth (steering angle, position control).
+
+For example:
 
 ```cpp
 // Drive motor config: velocity PID + feedforward
@@ -82,6 +86,8 @@ Repeat for each module (FR, BL, BR), adjusting the telemetry name and CAN IDs.
 
 The wrapper takes pointers to the vendor hardware object and to the config. Both must outlive the wrapper, so keep them as subsystem members.
 
+For example:
+
 ```cpp
 ctre::phoenix6::hardware::TalonFX driveTalonFL{10, ctre::phoenix6::CANBus{}};
 ctre::phoenix6::hardware::TalonFX azimuthTalonFL{11, ctre::phoenix6::CANBus{}};
@@ -107,6 +113,8 @@ yams::motorcontrollers::remote::TalonFXWrapper azimuthMotorFL{
 #### Create a [`SwerveModuleConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveModuleConfig.html) for each module
 
 Pass drive and azimuth motor controllers, then set the wheel radius, the module location (relative to robot center), the absolute encoder supplier, and its offset.
+
+For example:
 
 ```cpp
 yams::mechanisms::config::SwerveModuleConfig frontLeftModuleConfig{
@@ -140,6 +148,8 @@ Repeat for `FrontRight`, `BackLeft`, `BackRight` with their positions and offset
 {% step %}
 #### Construct [`SwerveModule`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html) instances
 
+To construct [`SwerveModule`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html) instances:
+
 ```cpp
 yams::mechanisms::swerve::SwerveModule frontLeft{&frontLeftModuleConfig};
 yams::mechanisms::swerve::SwerveModule frontRight{&frontRightModuleConfig};
@@ -154,6 +164,8 @@ yams::mechanisms::swerve::SwerveModule backRight{&backRightModuleConfig};
 #### Create a [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html)
 
 Collect the four modules, set kinematic limits, and provide a gyro supplier. `WithGyro` takes either the yaw as a `wpi::units::degree_t`, as here, or the gyro's full attitude as a `wpi::math::Rotation3d`.
+
+For example:
 
 ```cpp
 yams::mechanisms::swerve::SwerveDriveConfig driveConfig;
@@ -190,6 +202,8 @@ yams::mechanisms::swerve::SwerveDrive<4> swerveDrive{&driveConfig};
 #### Integrate into a subsystem
 
 The subsystem owns the [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html) so it lives as long as the drive command that reads it. The constructor and the members are left out here: they are the pieces from the previous steps.
+
+For example:
 
 ```cpp
 class DriveSubsystem : public wpi::cmd::SubsystemBase {
@@ -233,6 +247,8 @@ private:
 
 `SwerveInputStream<4>` translates raw joystick axes into field-relative `wpi::math::ChassisVelocities`. Pass the [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html) reference as the first argument, then set a rotation axis with `WithControllerRotationAxis`.
 
+For example:
+
 ```cpp
 // In RobotContainer or a drive command factory:
 using InputStream = yams::mechanisms::swerve::utility::SwerveInputStream<4>;
@@ -266,6 +282,8 @@ driveSubsystem_.SetDefaultCommand(
 #### Heading-snap mode (optional)
 
 Clone the input stream to add heading control without affecting the base stream. A `Clone()` has no telemetry, so give it its own name if you want it published.
+
+For example:
 
 ```cpp
 InputStream headingInput =

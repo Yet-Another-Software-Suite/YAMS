@@ -108,6 +108,8 @@ Every mechanism also exposes the helpers declared in `yams::mechanisms::SmartMec
 
 ## Example
 
+A typical use:
+
 ```cpp
 config::ArmConfig armConfig;
 armConfig.WithMinAngle(-90_deg)

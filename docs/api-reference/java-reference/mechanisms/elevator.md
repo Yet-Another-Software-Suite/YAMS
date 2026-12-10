@@ -9,6 +9,8 @@ Controls a linear elevator mechanism. Position is expressed as carriage height a
 
 Robot code imports [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Elevator.html) from `yams.commands2.mechanisms` (or `yams.commands3.mechanisms`). The base class [`yams.core.mechanisms.positional.Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html) holds the state, simulation and telemetry. Its constructor is protected, so it is not constructed directly.
 
+For example:
+
 ```java
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.Elevator;
@@ -136,6 +138,8 @@ Returns `Command`.
 {% hint style="info" %}
 The [`isNear(...)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html#isNear%28org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance%29) Trigger factory was renamed to [`near(...)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Elevator.html#near%28org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance%29). [`isNear(...)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html#isNear%28org.wpilib.units.measure.Distance,org.wpilib.units.measure.Distance%29) still exists, but returns a `boolean` (see [State Queries](elevator.md#state-queries)).
 {% endhint %}
+
+For example:
 
 ```java
 elevator.near(Meters.of(1.2), Inches.of(1)).onTrue(arm.setAngle(Degrees.of(45)));

@@ -66,6 +66,8 @@ Getters for optional fields return `std::nullopt` if the corresponding setter wa
 
 ## Example
 
+A typical use:
+
 ```cpp
 config::ElevatorConfig elevConfig;
 elevConfig.WithMinimumHeight(0.0_m)

@@ -11,6 +11,8 @@
 
 ## Constants
 
+For example:
+
 ```cpp
 static const MechanismGearing kOne;  // 1:1 direct drive
 ```
@@ -38,6 +40,8 @@ MechanismGearing(const GearBox& gearBox, const Sprocket& sprockets)
 ***
 
 ## Example
+
+A typical use:
 
 ```cpp
 using namespace yams::gearing;

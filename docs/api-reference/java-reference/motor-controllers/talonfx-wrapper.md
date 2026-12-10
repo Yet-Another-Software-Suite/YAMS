@@ -29,6 +29,8 @@ TalonFXSWrapper(TalonFXS talonFXS, DCMotor motor, SmartMotorControllerConfig<?> 
 
 ## Example
 
+A typical use:
+
 ```java
 SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
     .withMotorInverted(false)
@@ -53,6 +55,8 @@ SmartMotorController motor = new TalonFXWrapper(
 
 **TalonFX + CANdi:**
 
+For example:
+
 ```java
 TalonFXConfiguration talonConfig = new TalonFXConfiguration();
 // Choose SyncCANdiPWM1 or SyncCANdiPWM2 depending on which port the encoder is wired to.
@@ -73,6 +77,8 @@ SmartMotorController motor = new TalonFXWrapper(
 ```
 
 **TalonFXS + CANdi:**
+
+For example:
 
 ```java
 TalonFXSConfiguration talonSConfig = new TalonFXSConfiguration();

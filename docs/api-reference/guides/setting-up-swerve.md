@@ -22,6 +22,8 @@ Drive controllers use velocity PID and a `SimpleMotorFeedforward`. Azimuth contr
 
 Pass the drive and azimuth motor controllers into the [`SwerveModuleConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveModuleConfig.html) constructor. Then set the wheel radius, the module's location relative to the robot center, and the absolute encoder.
 
+For example:
+
 ```java
 SwerveModuleConfig frontLeftConfig = new SwerveModuleConfig(driveMotorFL, azimuthMotorFL)
     .withWheelRadius(Meters.of(0.0508))
@@ -42,6 +44,8 @@ Repeat for `FrontRight`, `BackLeft`, and `BackRight`, adjusting the `Translation
 Wrap each [`SwerveModuleConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveModuleConfig.html) in a [`SwerveModule`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html), then collect the four modules into a [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html). Pass the subsystem (Commands v2) or mechanism (Commands v3) and all four modules in the constructor, then set kinematic limits and the gyro supplier.
 
 [`SwerveModuleConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveModuleConfig.html) and [`SwerveModule`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveModule.html) come from `yams.core`. [`SwerveDriveConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html), [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html), and [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html) come from `yams.commands2` or `yams.commands3`.
+
+For example:
 
 ```java
 SwerveModule frontLeft  = new SwerveModule(frontLeftConfig);
@@ -71,6 +75,8 @@ SwerveDriveConfig driveConfig = new SwerveDriveConfig(this, frontLeft, frontRigh
 
 {% tabs %}
 {% tab title="Commands v2" %}
+The complete file:
+
 ```java
 package first.robot.subsystems;
 
@@ -209,6 +215,8 @@ public class DriveSubsystem extends SubsystemBase {
 {% tab title="Commands v3" %}
 The hardware and config code is identical. The class implements `Mechanism`, the YAMS command-layer imports come from `yams.commands3`, and the command factories are coroutines.
 
+The complete file:
+
 ```java
 package first.robot.mechanisms;
 
@@ -280,6 +288,8 @@ In `Robot`, call `drive.periodic()` from `robotPeriodic()` before `scheduler.run
 #### Set up driver input with [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html)
 
 [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html) translates raw joystick axes into field-relative `ChassisVelocities` (WPILib 2027's name for `ChassisSpeeds`), applying deadbands and scaling. Pass the [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html) instance as the first argument to `SwerveInputStream.of()`. Rotation is set with `.withControllerRotationAxis()`, or as a fourth argument to `of()`.
+
+For example:
 
 ```java
 SwerveInputStream driverInput = SwerveInputStream.of(

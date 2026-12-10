@@ -53,6 +53,8 @@ Other methods:
 
 ## Example
 
+A typical use:
+
 ```java
 SmartMotorController leftSMC = new SparkWrapper(
     new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless),

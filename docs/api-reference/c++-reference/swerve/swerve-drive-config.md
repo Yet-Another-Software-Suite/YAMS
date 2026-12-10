@@ -136,6 +136,8 @@ driveConfig.WithSubsystem(this)
 
 ## Example
 
+A typical use:
+
 ```cpp
 SwerveDriveConfig config;
 config.WithSubsystem(this)

@@ -59,6 +59,8 @@ virtual wpi::units::volt_t GetVoltage() = 0;
 
 ### Closed loop setpoints
 
+For example:
+
 ```cpp
 virtual void SetPosition(wpi::units::turn_t angle) = 0;
 virtual void SetPosition(wpi::units::meter_t distance) = 0;
@@ -198,6 +200,8 @@ While the robot is disabled, `IterateClosedLoopController()` sends no voltage. I
 
 ### Telemetry and live tuning
 
+For example:
+
 ```cpp
 void SetupTelemetry(std::shared_ptr<wpi::nt::NetworkTable> dataTable,
                     std::shared_ptr<wpi::nt::NetworkTable> tuningTable);
@@ -274,6 +278,8 @@ A `CANdi` can be passed through `WithExternalEncoder(&candi)` for both `TalonFXW
 
 **TalonFXWrapper + CANdi:**
 
+For example:
+
 ```cpp
 ctre::phoenix6::configs::TalonFXConfiguration talonConfig{};
 // Choose SyncCANdiPWM1 or SyncCANdiPWM2 depending on which port the encoder is wired to.
@@ -292,6 +298,8 @@ yams::motorcontrollers::remote::TalonFXWrapper motor{&talon, wpi::math::DCMotor:
 ```
 
 **TalonFXSWrapper + CANdi:**
+
+For example:
 
 ```cpp
 ctre::phoenix6::configs::TalonFXSConfiguration talonSConfig{};

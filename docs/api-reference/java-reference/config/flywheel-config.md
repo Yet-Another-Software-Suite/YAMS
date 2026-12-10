@@ -55,6 +55,8 @@ FlyWheelConfig clone()  // Deep copy
 
 ## Example
 
+A typical use:
+
 ```java
 FlyWheelConfig config = new FlyWheelConfig()
     .withDiameter(Inches.of(4))

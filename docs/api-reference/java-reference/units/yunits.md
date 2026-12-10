@@ -68,6 +68,8 @@ Javadoc: [`YUnits`](https://javadocs.yassrobotics.com/yams/yams/core/units/YUnit
 
 ## Usage
 
+A typical use:
+
 ```java
 import static yams.core.units.YUnits.*;
 

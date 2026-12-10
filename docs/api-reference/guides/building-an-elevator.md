@@ -17,6 +17,8 @@ The motor config must account for how rotations convert to linear distance. Eith
 
 Set the circumference before calling `.withSoftLimits(Distance, Distance)`, because the linear limits are converted to rotations using it.
 
+For example:
+
 ```java
 // "this" is the Subsystem (Commands v2) or Mechanism (Commands v3) that owns the motor.
 SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
@@ -46,6 +48,8 @@ SmartMotorController motor = new TalonFXWrapper(
 #### Create an [`ElevatorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ElevatorConfig.html)
 
 Carriage weight is required for simulation to model gravity correctly. Drum radius and cascade stage count are configured on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html), as in [Configure the motor for linear travel](building-an-elevator.md#configure-the-motor-for-linear-travel).
+
+For example:
 
 ```java
 ElevatorConfig elevatorConfig = new ElevatorConfig()
@@ -78,6 +82,8 @@ Elevator elevator = new Elevator(elevatorConfig, motor);
 
 {% tabs %}
 {% tab title="Commands v2" %}
+The complete file:
+
 ```java
 package first.robot.subsystems;
 
@@ -177,6 +183,8 @@ public class ElevatorSubsystem extends SubsystemBase {
 {% tab title="Commands v3" %}
 The configuration is identical. The class implements `Mechanism`, the YAMS imports come from `yams.commands3`, and the command factories use coroutines.
 
+The complete file:
+
 ```java
 package first.robot.mechanisms;
 
@@ -265,6 +273,8 @@ In `Robot`, set the default command with `elevator.setDefaultCommand(elevator.st
 #### Wire up triggers
 
 [`Elevator`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Elevator.html) exposes `gte(height)`, `lte(height)`, `between(start, end)`, `near(height, tolerance)`, `max()`, and `min()` triggers. Use them to gate game piece actions.
+
+For example:
 
 ```java
 Trigger atBottom = elevatorSubsystem.lte(Meters.of(0.05));

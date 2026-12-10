@@ -121,6 +121,8 @@ SmartMotorControllerTelemetryConfig& WithCustom(const std::vector<BooleanTelemet
 
 ## Example
 
+The complete file:
+
 ```cpp
 #include <yams/telemetry/SmartMotorControllerTelemetryConfig.hpp>
 #include <yams/motorcontrollers/SmartMotorControllerConfig.hpp>

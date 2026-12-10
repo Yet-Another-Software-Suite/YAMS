@@ -122,6 +122,8 @@ Every mechanism also exposes the helpers declared in `yams::mechanisms::SmartMec
 
 ## Example
 
+A typical use:
+
 ```cpp
 config::FlyWheelConfig flywheelConfig;
 flywheelConfig.WithRollerDiameter(0.1_m)        // required for surface speed overloads

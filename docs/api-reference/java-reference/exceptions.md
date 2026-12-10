@@ -53,6 +53,8 @@ NoStagesGivenException()
 
 ## Example error handling
 
+For example:
+
 ```java
 try {
     SmartMotorController motor = new SparkWrapper(

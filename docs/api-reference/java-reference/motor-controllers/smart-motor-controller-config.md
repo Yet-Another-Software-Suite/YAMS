@@ -10,6 +10,8 @@ Robot code imports the config from the command framework package it uses. Both c
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 import yams.commands2.config.SmartMotorControllerConfig;
 ```
@@ -176,6 +178,8 @@ These methods set values used only when running in simulation. If no sim-specifi
 ## Wrapping
 
 [`withWrapping(min, max)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withWrapping%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) and [`withContinuousWrapping(min, max)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withContinuousWrapping%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) both set the range an absolute external encoder reads, one rotation from `min` up to `max`. Only `withContinuousWrapping` makes the closed loop wrap (PID continuous input, Talon `ClosedLoopGeneral.ContinuousWrap`, SPARK position wrapping, Nova `absWrapping`). Use `withWrapping` on an arm whose encoder must read across zero, and `withContinuousWrapping` on a mechanism that can turn all the way round.
+
+For example:
 
 ```java
 // Arm: the encoder reads [-0.5, 0.5) rotations, soft limits still apply

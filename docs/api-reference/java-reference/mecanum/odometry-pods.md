@@ -6,6 +6,8 @@ The odometry pods a [`MecanumDrive`](mecanum-drive.md) tracks its pose with, in 
 
 Each pod is its WPILib `Encoder` and where it touches the floor, from the robot's center (X forward, Y left). Set up each `Encoder` before giving it to the pods: its distance per pulse in meters, and its rate window, direction and encoding type as needed. [How do I set up odometry pods?](../../../documentation/how-to-motor-controllers-and-sensors/how-do-i-set-up-odometry-pods.md) walks through each.
 
+For example:
+
 ```java
 Encoder xEncoder = new Encoder(0, 1); // A on DIO 0, B on DIO 1
 Encoder yEncoder = new Encoder(2, 3);

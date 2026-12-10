@@ -139,6 +139,8 @@ void* GetMotorControllerConfig();
 
 The TalonFXS drives third-party motors through an external motor port. You must specify which motor type is connected.
 
+For example:
+
 ```cpp
 enum class MotorArrangement {
     Minion,
@@ -214,6 +216,8 @@ Pass a pointer to the `CANcoder` with `WithExternalEncoder(&cancoder)` in the `S
 * Without one, the encoder keeps its own range.
 * Only `WithContinuousWrapping` turns on `ClosedLoopGeneral.ContinuousWrap`.
 
+For example:
+
 ```cpp
 ctre::phoenix6::hardware::CANcoder cancoder{9};
 
@@ -243,6 +247,8 @@ Without a vendor config that explicitly sets the sensor source, YAMS has no way 
 ## Code examples
 
 ### TalonFX with CANcoder
+
+The complete file:
 
 ```cpp
 #include <yams/motorcontrollers/remote/TalonFXWrapper.hpp>
@@ -285,6 +291,8 @@ m_smc.emplace(&m_talon, wpi::math::DCMotor::KrakenX60(1), &m_cfg);
 ```
 
 ### TalonFXS with CANdi
+
+The complete file:
 
 ```cpp
 #include <yams/motorcontrollers/remote/TalonFXSWrapper.hpp>

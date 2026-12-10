@@ -31,6 +31,8 @@ In Java, import [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.core.gearing.GearBox;
@@ -53,6 +55,8 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 
 **Java: SPARK MAX with arm control**
 
+For example:
+
 ```java
 // "this" is the Subsystem (Commands v2) or Mechanism (Commands v3) that owns the motor.
 SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
@@ -67,6 +71,8 @@ SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
 ```
 
 **C++: TalonFX with arm control**
+
+The complete file:
 
 ```cpp
 #include "yams/gearing/GearBox.hpp"
@@ -101,6 +107,8 @@ Pass the vendor hardware object, the WPILib `DCMotor` model, and the config to t
 
 **Java (REV SPARK):**
 
+For example:
+
 ```java
 SmartMotorController motor = new SparkWrapper(
     new SparkMax(CANPorts.fromBusId(1), 1, MotorType.kBrushless),
@@ -111,6 +119,8 @@ SmartMotorController motor = new SparkWrapper(
 
 **Java (CTRE TalonFX):**
 
+For example:
+
 ```java
 SmartMotorController motor = new TalonFXWrapper(
     new TalonFX(1, new CANBus(CANPort.CAN_S0)),
@@ -120,6 +130,8 @@ SmartMotorController motor = new TalonFXWrapper(
 ```
 
 **Java (Thrifty Nova):**
+
+For example:
 
 ```java
 // Nova driving a NEO on CAN bus 0, CAN ID 3
@@ -132,6 +144,8 @@ SmartMotorController motor = new NovaWrapper(
 
 **Java (FIRST A301):**
 
+For example:
+
 ```java
 // A301 on CAN bus 1, CAN ID 20. Every A301 has the same motor, so there is no DCMotor.
 SmartMotorController motor = new A301Wrapper(
@@ -142,6 +156,8 @@ SmartMotorController motor = new A301Wrapper(
 
 **C++ (REV SPARK):**
 
+The complete file:
+
 ```cpp
 #include "yams/motorcontrollers/local/SparkWrapper.hpp"
 
@@ -151,6 +167,8 @@ yams::motorcontrollers::local::SparkWrapper motor{&spark, wpi::math::DCMotor::NE
 
 **C++ (CTRE TalonFX):**
 
+The complete file:
+
 ```cpp
 #include "yams/motorcontrollers/remote/TalonFXWrapper.hpp"
 
@@ -159,6 +177,8 @@ yams::motorcontrollers::remote::TalonFXWrapper motor{&talon, wpi::math::DCMotor:
 ```
 
 **C++ (CTRE TalonFXS driving a NEO):**
+
+The complete file:
 
 ```cpp
 #include "yams/motorcontrollers/remote/TalonFXSWrapper.hpp"
@@ -171,6 +191,8 @@ TalonFXSWrapper motor{&talonFXS, wpi::math::DCMotor::NEO(1), TalonFXSWrapper::Mo
 
 **C++ (Thrifty Nova):**
 
+The complete file:
+
 ```cpp
 #include "yams/motorcontrollers/local/NovaWrapper.hpp"
 
@@ -179,6 +201,8 @@ yams::motorcontrollers::local::NovaWrapper motor{&nova, wpi::math::DCMotor::NEO(
 ```
 
 **C++ (FIRST A301):**
+
+The complete file:
 
 ```cpp
 #include "yams/motorcontrollers/local/A301Wrapper.hpp"

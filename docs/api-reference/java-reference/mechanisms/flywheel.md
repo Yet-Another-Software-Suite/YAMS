@@ -9,6 +9,8 @@
 
 Robot code imports [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/FlyWheel.html) from `yams.commands2.mechanisms` (or `yams.commands3.mechanisms`). The base class [`yams.core.mechanisms.velocity.FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) holds the state, simulation and telemetry. Its constructor is protected, so it is not constructed directly.
 
+For example:
+
 ```java
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.FlyWheel;
@@ -176,6 +178,8 @@ Active when the current wheel speed is within `within` of `speed`.
 {% hint style="info" %}
 The [`isNear(...)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html#isNear%28org.wpilib.units.measure.AngularVelocity,org.wpilib.units.measure.AngularVelocity%29) Trigger factory was renamed to [`near(...)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/FlyWheel.html#near%28org.wpilib.units.measure.AngularVelocity,org.wpilib.units.measure.AngularVelocity%29). [`isNear(...)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html#isNear%28org.wpilib.units.measure.AngularVelocity,org.wpilib.units.measure.AngularVelocity%29) still exists, but returns a `boolean`. There is no `atSpeed()` trigger; use [`near(...)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/FlyWheel.html#near%28org.wpilib.units.measure.AngularVelocity,org.wpilib.units.measure.AngularVelocity%29) with your target speed.
 {% endhint %}
+
+For example:
 
 ```java
 shooter.near(RPM.of(3000), RPM.of(50)).onTrue(feeder.set(0.8));

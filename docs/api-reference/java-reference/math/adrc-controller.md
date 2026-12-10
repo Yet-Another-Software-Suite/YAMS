@@ -7,6 +7,8 @@
 
 Most teams don't construct one: they describe it with an [`ADRCConfig`](https://javadocs.yassrobotics.com/yams/yams/core/math/ADRCConfig.html), pass that to [`SmartMotorControllerConfig.withADRCController(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withADRCController%28yams.core.math.ADRCConfig%29), and the motor controller builds and runs it. Construct one yourself to run it in your own loop, like a WPILib `PIDController`. [ADRC controllers](https://yams.yassrobotics.com/documentation/understanding/adrc-controllers) explains how it works, and [ADRCConfig](https://yams.yassrobotics.com/documentation/reference/editor/adrc-config) lists every setting.
 
+For example:
+
 ```java
 ADRCController adrc = new ADRCController(new ADRCConfig()
     .withSystemOrder(SystemOrder.FIRST)

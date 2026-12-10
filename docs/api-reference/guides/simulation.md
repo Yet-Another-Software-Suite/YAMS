@@ -47,6 +47,8 @@ For most use cases these are not needed.
 
 `updateTelemetry()` publishes current state (both real and simulated) to NetworkTables so your dashboard reflects simulated values, and applies anything you change through live tuning.
 
+For example:
+
 ```java
 @Override
 public void periodic() {
@@ -66,6 +68,8 @@ In Commands v3, call the mechanism's `periodic()` from `Robot.robotPeriodic()`, 
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 @Override
 public void simulationPeriodic() {
@@ -191,6 +195,8 @@ The starting position must also be inside the hard limits.
 ***
 
 ## Complete periodic example
+
+For example:
 
 ```java
 public class ShoulderSubsystem extends SubsystemBase {

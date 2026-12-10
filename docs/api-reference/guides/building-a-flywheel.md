@@ -12,6 +12,8 @@ The gains in this guide are placeholders, as [the overview](guides.md#the-gains-
 
 Use `withClosedLoopController` for the closed loop PID and `withFeedforward(SimpleMotorFeedforward)` to reduce steady-state error. Optionally add an exponential profile for smooth spin-up.
 
+For example:
+
 ```java
 // "this" is the Subsystem (Commands v2) or Mechanism (Commands v3) that owns the motor.
 SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
@@ -39,6 +41,8 @@ SmartMotorController motor = new TalonFXWrapper(
 
 Wheel diameter is used for linear velocity conversion. Moment of inertia (for simulation) is set on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) through `withMomentOfInertia`.
 
+For example:
+
 ```java
 FlyWheelConfig flywheelConfig = new FlyWheelConfig()
     .withDiameter(Meters.of(0.1016))
@@ -65,6 +69,8 @@ FlyWheel flyWheel = new FlyWheel(flywheelConfig, motor);
 
 {% tabs %}
 {% tab title="Commands v2" %}
+The complete file:
+
 ```java
 package first.robot.subsystems;
 
@@ -155,6 +161,8 @@ public class ShooterSubsystem extends SubsystemBase {
 {% tab title="Commands v3" %}
 The configuration is identical. The class implements `Mechanism`, the YAMS imports come from `yams.commands3`, and the command factories use coroutines.
 
+The complete file:
+
 ```java
 package first.robot.mechanisms;
 
@@ -242,6 +250,8 @@ Use `runTo` to block until the wheel is at speed before feeding a game piece. Th
 
 {% tabs %}
 {% tab title="Commands v2" %}
+For example:
+
 ```java
 Command shoot = shooter.spinUpAndWait(SHOOT_SPEED)
     .andThen(indexer.feedCommand());

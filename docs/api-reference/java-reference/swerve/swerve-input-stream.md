@@ -11,6 +11,8 @@ The API is the same in both packages; they differ only in the type of the `Live 
 
 ## Create a stream
 
+To create a stream:
+
 ```java
 // Translation only; add rotation later with withControllerRotationAxis() or withControllerHeadingAxis()
 SwerveInputStream.of(SwerveDrive drive, DoubleSupplier x, DoubleSupplier y)
@@ -151,6 +153,8 @@ While the `Live Tuning` command runs, dashboard edits are applied to the stream 
 {% tab title="Commands v2" %}
 In Commands v2 the `Live Tuning` command is a regular `Command`, published directly to the dashboard.
 
+For example:
+
 ```java
 import yams.commands2.swerve.SwerveInputStream;
 
@@ -170,6 +174,8 @@ Commands v3 `Command`s don't implement WPILib's `ComplexTunable`. So YAMS wraps 
 
 * [`CommandTunable(Command command)`](https://javadocs.yassrobotics.com/yams/yams/commands3/telemetry/CommandTunable.html#%3Cinit%3E%28org.wpilib.command3.Command%29) shows a `running` boolean on the dashboard. Setting it `true` schedules the command, and `false` cancels it.
 * YAMS uses the same wrapper for the v3 mechanism and swerve tuning commands. You only need it to publish your own v3 commands with `Tunables.publish(...)`.
+
+For example:
 
 ```java
 import yams.commands3.swerve.SwerveInputStream;
@@ -211,6 +217,8 @@ public void setInputStream(SwerveInputStream inputStream) {
 ***
 
 ## Example
+
+A typical use:
 
 ```java
 NiDsXboxController driver = new NiDsXboxController(0);

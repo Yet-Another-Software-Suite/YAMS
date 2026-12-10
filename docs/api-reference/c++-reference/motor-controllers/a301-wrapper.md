@@ -105,6 +105,8 @@ When no starting position is configured and the absolute encoder is attached, th
 
 The A301 has no follower mode, so the wrapper follows in software. Wrap each other A301 on the mechanism in its own `A301Wrapper`, and give them to the main A301's `WithFollowers` as `(A301Wrapper*, inverted)` pairs. Only an `A301Wrapper` can follow an A301; anything else throws `SmartMotorControllerConfigurationException`.
 
+For example:
+
 ```cpp
 // The right side of the arm: create it before the main A301, and destroy it after.
 m_rightConfig.WithMotorGearing(yams::gearing::MechanismGearing{64.0 * 3.0});
@@ -152,6 +154,8 @@ Alerts are published in the `YAMS` alert group and cleared when the wrapper is d
 ***
 
 ## Example
+
+The complete file:
 
 ```cpp
 #include <first/A301.h>

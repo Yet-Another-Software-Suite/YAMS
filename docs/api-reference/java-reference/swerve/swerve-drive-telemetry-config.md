@@ -85,6 +85,8 @@ The drive reads the fields with [`getStructFields()`](https://javadocs.yassrobot
 
 ## Example
 
+A typical use:
+
 ```java
 SwerveDriveTelemetryConfig telemetryConfig = new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH)
     // HIGH turns on auto-align tuning; turn it back off.

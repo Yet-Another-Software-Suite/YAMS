@@ -24,6 +24,8 @@ SparkWrapper(SparkBase spark, DCMotor motor, SmartMotorControllerConfig<?> confi
 
 ## Example
 
+A typical use:
+
 ```java
 SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
     .withMotorInverted(false)
