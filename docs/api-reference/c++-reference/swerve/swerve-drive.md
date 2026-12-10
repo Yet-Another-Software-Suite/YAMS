@@ -83,7 +83,7 @@ explicit SwerveDrive(SwerveDriveConfig* config)
   * Signature: `wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> GetDesiredModuleStates()`
 * **`GetRobotRelativeChassisSpeedsFromState`**: Converts an arbitrary set of module states back into robot-relative chassis speeds.
   * Signature: `wpi::math::ChassisVelocities GetRobotRelativeChassisSpeedsFromState(const wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules>&)`
-* **`GetSimPose`**: Returns the simulated ground-truth pose. See below.
+* **`GetSimPose`**: Returns the simulated ground-truth pose. See [Telemetry & DataLog](#telemetry-and-datalog).
   * Signature: `wpi::math::Pose2d GetSimPose()`
 * **`GetField2d`**: Returns the `Field2d` the drive already publishes at `Mechanisms/<name>/field`. Use it instead of creating your own `Field2d`.
   * Signature: `wpi::Field2d& GetField2d()`
@@ -124,12 +124,12 @@ That makes it a handy "known truth" pose for a simulated vision system (for exam
   * Signature: `void ResetTranslationPID()`
 
 {% hint style="info" %}
-When both a translation and a rotation controller are set, `SwerveDrive` also publishes a live tuning command through WPILib tunables, at `Mechanisms/<name>/tuning` (see [Telemetry & DataLog](swerve-drive.md#telemetry-and-datalog) below).
+When both a translation and a rotation controller are set, `SwerveDrive` also publishes a live tuning command through WPILib tunables, at `Mechanisms/<name>/tuning` (see [Telemetry & DataLog](swerve-drive.md#telemetry-and-datalog)).
 
 * Running it resets both PID controllers.
 * Then, every loop, while a tunable `AutoAlignEnabled` boolean is `true`, it calls `DriveToPoseSetpoint(...)` toward a tunable target pose: `autoalign/setpoint/x`, `autoalign/setpoint/y` and `autoalign/setpoint/rot`, under `Tuning/<name>/` in NetworkTables.
 * Use it to tune the `WithTranslationController` and `WithRotationController` gains (or drive to any pose) without redeploying.
-* The same command also runs the shared module drive and azimuth tuning fields (`modules/drive/*`, `modules/azimuth/*`). See [Telemetry & DataLog](swerve-drive.md#telemetry-and-datalog) below.
+* The same command also runs the shared module drive and azimuth tuning fields (`modules/drive/*`, `modules/azimuth/*`). See [Telemetry & DataLog](swerve-drive.md#telemetry-and-datalog).
 
 `ApplyTuningValues()` applies the tuning values once, as the command does every loop, for running them from your own loop.
 {% endhint %}

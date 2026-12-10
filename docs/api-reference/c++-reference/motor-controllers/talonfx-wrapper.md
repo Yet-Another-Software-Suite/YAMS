@@ -32,7 +32,7 @@ TalonFXWrapper(ctre::phoenix6::hardware::TalonFX* talon,
 
 ### Key methods
 
-The `TalonFXWrapper` implements the full [`SmartMotorController`](smart-motor-controller.md) interface. The methods most commonly used directly are below.
+The `TalonFXWrapper` implements the full [`SmartMotorController`](smart-motor-controller.md) interface. These are the methods most commonly used directly.
 
 #### Open loop outputs
 
@@ -357,7 +357,7 @@ On a `TalonFXWrapper`, the `DCMotor` decides FOC. The FOC version of the Kraken 
 
 **Alerts.** Both wrappers raise alerts in the `YAMS` group: `closed loop controller is running on the SystemCore` ([LQR](../math/lqr-controller.md) configured), `starting position is not applied because an external encoder is used`, and `zero offset is not supported without an external encoder`.
 
-**No rotor offset.** `WithExternalEncoderZeroOffset` applies to the external encoder only. The TalonFX rotor is not offset; without an external encoder a zero offset raises the alert above.
+**No rotor offset.** `WithExternalEncoderZeroOffset` applies to the external encoder only. The TalonFX rotor is not offset; without an external encoder a zero offset raises the `zero offset is not supported without an external encoder` alert.
 
 **Lifetime requirements.** The TalonFX/TalonFXS hardware object and the `SmartMotorControllerConfig` must both outlive the wrapper. The recommended pattern is to declare all three as subsystem members (or use `std::optional` for the wrapper) so that construction order and lifetimes are managed correctly by the subsystem.
 

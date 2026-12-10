@@ -3,7 +3,7 @@
 **Package:** `yams.core.telemetry`\
 **Javadoc:** [`SwerveModuleTelemetryConfig`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html)
 
-Chooses what a [SwerveModule](swerve-module.md) publishes, and where. Every field is **off by default**: turn fields on with [`withTelemetryVerbosity(...)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29) or one at a time with the `with*()` methods below. Pass the config to [`SwerveModuleConfig`](swerve-module-config.md)`.withTelemetry(String name, SwerveModuleTelemetryConfig config)`.
+Chooses what a [SwerveModule](swerve-module.md) publishes, and where. Every field is **off by default**: turn fields on with [`withTelemetryVerbosity(...)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29) or one at a time with the `with*()` methods on this page. Pass the config to [`SwerveModuleConfig`](swerve-module-config.md)`.withTelemetry(String name, SwerveModuleTelemetryConfig config)`.
 
 The module publishes under its drive's table, at `NT:/Mechanisms/<drive name>/modules/<module name>`. The drive sets that up, so a module's telemetry appears once its drive is created. The drive itself has [SwerveDriveTelemetryConfig](swerve-drive-telemetry-config.md), and the module's drive and azimuth motors each have their own [SmartMotorControllerTelemetryConfig](../motor-controllers/smart-motor-controller-telemetry-config.md).
 
@@ -36,7 +36,7 @@ SwerveModuleTelemetryConfig(TelemetryVerbosity verbosity)   // same as new Swerv
 * **[`withoutNetworkTables()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withoutNetworkTables%28%29)**
   * Description: Turns NetworkTables publishing off.
 * **[`withTelemetryVerbosity(TelemetryVerbosity verbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29)**
-  * Description: Turns on a verbosity level's fields, as above.
+  * Description: Turns on a verbosity level's fields.
 * **[`withCustom(field, boolean value)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveModuleTelemetryConfig.html#withCustom%28yams.core.telemetry.SwerveModuleTelemetry.DoubleTelemetryField,boolean%29)**
   * Description: Turns a `SwerveModuleTelemetry.DoubleTelemetryField` (`AbsoluteEncoder`) or `SwerveModuleTelemetry.StructTelemetryField` (`State`), or an array of either, on or off.
 

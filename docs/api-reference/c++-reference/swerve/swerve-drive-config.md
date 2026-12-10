@@ -61,7 +61,7 @@ All methods return `SwerveDriveConfig&` for chaining.
 {% hint style="info" %}
 `WithRotation` (or `WithGyro`, which calls it) is required. Omitting it causes `GetGyroAngle()` to throw a `std::runtime_error` and prevents field-relative control and odometry from functioning correctly.
 
-Both `WithTelemetry` overloads require a name; there is no name-less `WithTelemetry(...)` or standalone `WithTelemetryName(...)` on `SwerveDriveConfig` (unlike, say, `SmartMotorControllerConfig`). `SwerveDriveConfig` also has no `WithDataLogName(...)`/`GetDataLogName()` of its own: DataLog output is configured on a `SwerveDriveTelemetryConfig` instead. See below.
+Both `WithTelemetry` overloads require a name; there is no name-less `WithTelemetry(...)` or standalone `WithTelemetryName(...)` on `SwerveDriveConfig` (unlike, say, `SmartMotorControllerConfig`). `SwerveDriveConfig` also has no `WithDataLogName(...)`/`GetDataLogName()` of its own: DataLog output is configured on a `SwerveDriveTelemetryConfig` instead. See [DataLog telemetry](#datalog-telemetry).
 {% endhint %}
 
 {% hint style="warning" %}

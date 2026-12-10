@@ -60,7 +60,7 @@ All builder methods return `LQRConfig&` for chaining.
 | `WithRElems(std::initializer_list<double> rElems)`                                                                         | Control effort cost weights (R matrix diagonal)    |
 | `WithStateStdDevs(std::initializer_list<double> stateStdDevs)`                                                             | Model noise standard deviations (Kalman Q)         |
 | `WithMeasurementStdDevs(std::initializer_list<double> measStdDevs)`                                                        | Sensor noise standard deviations (Kalman R)        |
-| `WithQElems(const std::vector<double>& qElems)`, `WithRElems(...)`, `WithStateStdDevs(...)`, `WithMeasurementStdDevs(...)` | The same, from a `std::vector`, checked: see below |
+| `WithQElems(const std::vector<double>& qElems)`, `WithRElems(...)`, `WithStateStdDevs(...)`, `WithMeasurementStdDevs(...)` | The same, from a `std::vector`, checked: see [Getters](#getters) |
 | `WithMaxVoltage(wpi::units::volt_t maxVoltage)`                                                                            | Saturate output at this voltage                    |
 | `WithPeriod(wpi::units::second_t period)`                                                                                  | Control loop period (default: 20 ms)               |
 

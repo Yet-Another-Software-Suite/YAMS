@@ -39,7 +39,7 @@ explicit SwerveModule(config::SwerveModuleConfig* config)
   * Signature: `wpi::math::SwerveModuleVelocity SetAzimuthAngle(wpi::math::Rotation2d angle)`
 * **`GetCouplingVelocity`**: The wheel velocity the drive encoder reads because the azimuth is turning, which a drive held still must be commanded to.
   * Signature: `wpi::units::meters_per_second_t GetCouplingVelocity() const`
-* **`SetupTelemetry`**: Wires up telemetry under `Mechanisms/<mechName>/modules/<moduleName>`. Called by `SwerveDrive<N>`; see below.
+* **`SetupTelemetry`**: Wires up telemetry under `Mechanisms/<mechName>/modules/<moduleName>`. Called by `SwerveDrive<N>`; see [Telemetry & DataLog](#telemetry-and-datalog).
   * Signature: `void SetupTelemetry(const std::string& mechName)`
 * **`SeedAzimuthEncoder`**: Reads the absolute encoder and seeds the azimuth motor's relative encoder (skipped in simulation and when the azimuth uses an external feedback encoder). The constructor already calls it once.
   * Signature: `void SeedAzimuthEncoder()`

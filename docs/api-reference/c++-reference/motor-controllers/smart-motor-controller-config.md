@@ -128,7 +128,7 @@ See [SmartMotorControllerTelemetryConfig](smart-motor-controller-telemetry-confi
 
 | Method                                                                 | Description                                                 |
 | ---------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `WithExternalEncoder(std::any encoder)`                                | Attach an external encoder, passed as a pointer (see below) |
+| `WithExternalEncoder(std::any encoder)`                                | Attach an external encoder, passed as a pointer (see the accepted types after this table) |
 | `WithUseExternalFeedbackEncoder(bool use)`                             | Use the external encoder as the closed loop feedback source |
 | `WithExternalEncoderInverted(bool inverted)`                           | Invert the external encoder reading                         |
 | `WithExternalEncoderConversionFactor(double factor)`                   | Override the conversion factor (prefer the gearing methods) |
@@ -148,7 +148,7 @@ Accepted external encoder types per wrapper:
 | `NovaWrapper`                       | `thrifty::Motor::FeedbackSensorType::ABS`, `thrifty::Motor::FeedbackSensorType::QUAD`, `thrifty::CanEncoder*`                                                                             |
 | `A301Wrapper`                       | The wrapper's own `first::a301::A301*`, for its absolute encoder (see [A301Wrapper](a301-wrapper.md#external-encoders))                                                                   |
 
-The range an absolute external encoder reads is set by `WithWrapping(min, max)` or `WithContinuousWrapping(min, max)` (listed above). Each vendor limits it, and any other range throws `SmartMotorControllerConfigurationException`:
+The range an absolute external encoder reads is set by `WithWrapping(min, max)` or `WithContinuousWrapping(min, max)` (see [Control behavior methods](#control-behavior-methods)). Each vendor limits it, and any other range throws `SmartMotorControllerConfigurationException`:
 
 * **CANcoder, CANdi PWM**
   * Accepted wrapping range: A maximum from 0 to 1 rotation, sent as the encoder's `AbsoluteSensorDiscontinuityPoint`

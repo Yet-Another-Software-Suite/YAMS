@@ -337,7 +337,7 @@ For the robot's heading, use `swerveDrive.getGyroRotation3d().toRotation2d()`. T
 {% endhint %}
 
 {% hint style="info" %}
-`lockPose()` turns each wheel toward the robot center (an X pattern) without driving it. Call it every loop from a command, as in `lock()` above.
+`lockPose()` turns each wheel toward the robot center (an X pattern) without driving it. Call it every loop from a command, as in the `lock()` example.
 {% endhint %}
 
 {% hint style="info" %}

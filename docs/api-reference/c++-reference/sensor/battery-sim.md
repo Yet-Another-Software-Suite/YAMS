@@ -55,7 +55,7 @@ By default, `BatterySim` holds a constant voltage and resistance. That models sa
 
 Turn on discharge modeling to add state-of-charge tracking on top:
 
-* Current draw is added up into amp-hours used over time (with `wpi::Timer::GetTimestamp()`), derated by discharge rate. See [Capacity Derating](battery-sim.md#capacity-derating) below.
+* Current draw is added up into amp-hours used over time (with `wpi::Timer::GetTimestamp()`), derated by discharge rate. See [Capacity Derating](battery-sim.md#capacity-derating).
 * The resting voltage droops along a fixed discharge curve: flat through most of the charge, sagging quickly near empty.
 * The internal resistance rises as the battery empties.
 

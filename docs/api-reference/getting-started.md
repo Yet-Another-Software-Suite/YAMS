@@ -19,7 +19,7 @@ The Commands v3 vendordep is Java only, because WPILib does not publish a C++ Co
 
 1. In VS Code, open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
 2. Run **WPILib: Manage Vendor Libraries**, then **Install new libraries (online)**.
-3. Paste the URL for the command framework your project uses (see the table above) and press Enter.
+3. Paste the URL for the command framework your project uses (see the previous table) and press Enter.
 
 YAMS wraps vendor hardware, so also install the vendordeps for the motor controllers you use: REVLib 2027 (SPARK MAX, SPARK FLEX), Phoenix 6 (TalonFX, TalonFXS), or ThriftyLib 2027 (Nova).
 

@@ -24,7 +24,7 @@ By default, before [`enableDischarge(...)`](https://javadocs.yassrobotics.com/ya
 ## Voltage calculation
 
 * **[`calculateVoltage(UUID id, double current)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#calculateVoltage%28java.util.UUID,double%29)** (returns `double`): Registers `current` (amps) under `id` and returns the resulting loaded battery voltage across every registered id.
-* **[`calculateVoltage(UUID id, Current current)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#calculateVoltage%28java.util.UUID,org.wpilib.units.measure.Current%29)** (returns `double`): `Current`-typed overload of the above.
+* **[`calculateVoltage(UUID id, Current current)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/BatterySim.html#calculateVoltage%28java.util.UUID,org.wpilib.units.measure.Current%29)** (returns `double`): `Current`-typed overload of the previous method.
 
 `id` should be a stable identity for the calling mechanism; YAMS uses each [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)'s `m_batterySimUUID` field internally, generated once per controller instance.
 
@@ -37,8 +37,8 @@ By default, before [`enableDischarge(...)`](https://javadocs.yassrobotics.com/ya
 
 Turn on discharge modeling to add state-of-charge tracking on top of the constant voltage and resistance:
 
-* Current draw is added up into amp-hours used over time, derated by discharge rate. See [Capacity Derating](battery-sim.md#capacity-derating) below.
-* The resting voltage droops along a lookup table: flat through most of the charge, sagging quickly near empty. See [Custom Discharge Curves](battery-sim.md#custom-discharge-curves) below.
+* Current draw is added up into amp-hours used over time, derated by discharge rate. See [Capacity Derating](battery-sim.md#capacity-derating).
+* The resting voltage droops along a lookup table: flat through most of the charge, sagging quickly near empty. See [Custom Discharge Curves](battery-sim.md#custom-discharge-curves).
 * The internal resistance rises as the battery empties.
 
 | Method                                                                                          | Returns  | Description                                                                                        |

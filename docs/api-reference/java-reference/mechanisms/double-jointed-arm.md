@@ -156,7 +156,7 @@ new Trigger(() -> jointedArm.isNear(new Translation2d(0.5, 0.8), Inches.of(1)))
 
 ## Commands v2 and Commands v3
 
-Both packages have the same method names and parameters. Commands v2 returns `org.wpilib.command2.Command` and requires the shared `Subsystem` ([`getSubsystem()`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/DoubleJointedArm.html#getSubsystem%28%29)); Commands v3 returns `org.wpilib.command3.Command` and requires the shared `Mechanism` ([`getMechanism()`](https://javadocs.yassrobotics.com/yams/yams/commands3/mechanisms/DoubleJointedArm.html#getMechanism%28%29)). In Commands v3, `setPosition` is a requirement-free command that `await`s `setAngle`, and the `Trigger` in the example above is `org.wpilib.command3.Trigger`.
+Both packages have the same method names and parameters. Commands v2 returns `org.wpilib.command2.Command` and requires the shared `Subsystem` ([`getSubsystem()`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/DoubleJointedArm.html#getSubsystem%28%29)); Commands v3 returns `org.wpilib.command3.Command` and requires the shared `Mechanism` ([`getMechanism()`](https://javadocs.yassrobotics.com/yams/yams/commands3/mechanisms/DoubleJointedArm.html#getMechanism%28%29)). In Commands v3, `setPosition` is a requirement-free command that `await`s `setAngle`, and the `Trigger` in the previous example is `org.wpilib.command3.Trigger`.
 
 ***
 

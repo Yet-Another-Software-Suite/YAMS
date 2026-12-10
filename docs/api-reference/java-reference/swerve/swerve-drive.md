@@ -86,7 +86,7 @@ The command factories differ between the two frameworks.
 * **[`resetRotationPID()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#resetRotationPID%28%29)**: Resets the rotation controller's internal state.
 
 {% hint style="info" %}
-When both a translation and a rotation controller are set, [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveDrive.html) publishes a live tuning command at `Mechanisms/<name>/tuning`. In v2 it's a Commands v2 `Command`. In v3 it's a Commands v3 `Command` wrapped in a [`CommandTunable`](https://javadocs.yassrobotics.com/yams/yams/commands3/telemetry/CommandTunable.html). See [Telemetry & DataLog](swerve-drive.md#telemetry-and-datalog) below.
+When both a translation and a rotation controller are set, [`SwerveDrive`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveDrive.html) publishes a live tuning command at `Mechanisms/<name>/tuning`. In v2 it's a Commands v2 `Command`. In v3 it's a Commands v3 `Command` wrapped in a [`CommandTunable`](https://javadocs.yassrobotics.com/yams/yams/commands3/telemetry/CommandTunable.html). See [Telemetry & DataLog](swerve-drive.md#telemetry-and-datalog).
 
 * Running it resets both PID controllers.
 * Then, every loop, while a tunable `AutoAlignEnabled` boolean is `true`, it drives toward a tunable target pose (`autoalign/setpoint/x`, `/y`, `/rot`).
@@ -111,7 +111,7 @@ When both a translation and a rotation controller are set, [`SwerveDrive`](https
 * **[`getDesiredModuleStates()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#getDesiredModuleStates%28%29)** (returns `SwerveModuleVelocity[]`): Returns the last-commanded module states (not a measurement).
 * **[`getRobotRelativeChassisSpeedsFromState(SwerveModuleVelocity[])`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#getRobotRelativeChassisSpeedsFromState%28org.wpilib.math.kinematics.SwerveModuleVelocity[]%29)** (returns `ChassisVelocities`): Converts an arbitrary set of module states back into robot-relative chassis velocities.
 * **[`getKinematics()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#getKinematics%28%29)** (returns `SwerveDriveKinematics`): Builds a `SwerveDriveKinematics` from the module locations.
-* **[`getSimPose()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#getSimPose%28%29)** (returns `Pose2d`): Returns the simulated ground-truth pose. See below.
+* **[`getSimPose()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#getSimPose%28%29)** (returns `Pose2d`): Returns the simulated ground-truth pose. See [Telemetry and DataLog](#telemetry-and-datalog).
 * **[`getField2d()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#getField2d%28%29)** (returns `Field2d`): Returns the `Field2d` the drive already publishes (at `Mechanisms/<name>/field`). Add your own `FieldObject2d`s to it instead of creating another `Field2d`.
 * **[`getModule(String moduleName)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#getModule%28java.lang.String%29)** (returns `Optional<SwerveModule>`): The module with the given name, if any.
 * **[`getModules()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/swerve/SwerveDrive.html#getModules%28%29)** (returns `SwerveModule[]`): All modules of the drive.

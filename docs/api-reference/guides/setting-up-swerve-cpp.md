@@ -189,7 +189,7 @@ yams::mechanisms::swerve::SwerveDrive<4> swerveDrive{&driveConfig};
 {% step %}
 #### Integrate into a subsystem
 
-The subsystem owns the [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html) so it lives as long as the drive command that reads it. The constructor and the members are left out here: they are the pieces above.
+The subsystem owns the [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html) so it lives as long as the drive command that reads it. The constructor and the members are left out here: they are the pieces from the previous steps.
 
 ```cpp
 class DriveSubsystem : public wpi::cmd::SubsystemBase {
