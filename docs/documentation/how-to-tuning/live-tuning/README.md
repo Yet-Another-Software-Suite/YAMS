@@ -226,7 +226,7 @@ Tune the feedforward first, then the feedback, then the motion profile last, one
 * [Swerve Drive: Tune it](../../tutorials/swerve-drive/tune.md), then [Tune a swerve drive](swerve-drive.md) on the real robot
 * [Tune a mecanum drive](mecanum-drive.md)
 
-[What to tune and what to watch](../../reference/keys-and-units.md#what-to-tune-and-what-to-watch) lists the key to watch for each value. The WPILib docs explain what each gain does, with interactive simulations to practice on: [Introduction to PID](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html) and [introduction to feedforward](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-feedforward.html).
+[What to tune and what to watch](what-to-tune-and-watch.md) lists the key to watch for each value. The WPILib docs explain what each gain does, with interactive simulations to practice on: [Introduction to PID](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html) and [introduction to feedforward](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-feedforward.html).
 
 ### What is different on a real robot
 
