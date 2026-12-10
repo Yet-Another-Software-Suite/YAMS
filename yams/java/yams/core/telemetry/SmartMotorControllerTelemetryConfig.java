@@ -28,7 +28,8 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  *
  * <p>Use this builder to select exactly which fields are published to NetworkTables and/or DataLog.
  * Every field is disabled by default; call the individual {@code with*()} methods to opt in, or use
- * {@link #withTelemetryVerbosity} to enable a predefined set.
+ * {@link #withTelemetryVerbosity} (or the constructor that takes a {@link TelemetryVerbosity}) to
+ * enable a predefined set.
  *
  * <h2>Example</h2>
  *
@@ -75,6 +76,22 @@ public class SmartMotorControllerTelemetryConfig {
 
   /** Create a {@link SmartMotorControllerTelemetryConfig} with the default fields. */
   public SmartMotorControllerTelemetryConfig() {}
+
+  /**
+   * Create a {@link SmartMotorControllerTelemetryConfig} with the fields of a verbosity level turned
+   * on. The same as {@code new SmartMotorControllerTelemetryConfig().withTelemetryVerbosity(verbosity)},
+   * so it can be written inline:
+   *
+   * <pre>{@code
+   * .withTelemetry("ArmMotor", new SmartMotorControllerTelemetryConfig(TelemetryVerbosity.MID)
+   *     .withDataLogName("Arm/ArmMotor"))
+   * }</pre>
+   *
+   * @param verbosity Verbosity level whose fields to turn on.
+   */
+  public SmartMotorControllerTelemetryConfig(TelemetryVerbosity verbosity) {
+    withTelemetryVerbosity(verbosity);
+  }
 
   /**
    * Set up a DataLog entry for this {@link SmartMotorController}

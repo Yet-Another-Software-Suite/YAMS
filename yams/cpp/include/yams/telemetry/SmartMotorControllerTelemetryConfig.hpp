@@ -25,7 +25,7 @@ namespace yams::telemetry {
  * // This enables HIGH-verbosity telemetry automatically.
  * SmartMotorControllerConfig cfg;
  * cfg.WithTelemetry("ArmMotor");                       // HIGH verbosity (default)
- * cfg.WithTelemetry("ArmMotor", Cfg::TelemetryVerbosity::MID);  // or choose a level
+ * cfg.WithTelemetry("ArmMotor", Cfg::TelemetryVerbosity::MEDIUM);  // or choose a level
  * @endcode
  *
  * ### Fine-grained override via SmartMotorController::WithTelemetry()
@@ -40,7 +40,7 @@ namespace yams::telemetry {
  *
  * smc.WithTelemetry(
  *     TelCfg{}
- *         .WithTelemetryVerbosity(Cfg::TelemetryVerbosity::MID)
+ *         .WithTelemetryVerbosity(Cfg::TelemetryVerbosity::MEDIUM)
  *         .WithMechanismPosition()
  *         .WithMechanismVelocity()
  *         .WithStatorCurrent()
@@ -67,6 +67,19 @@ class SmartMotorControllerTelemetryConfig {
   using TelemetryVerbosity = motorcontrollers::SmartMotorControllerConfig::TelemetryVerbosity;
 
   /**
+   * Create a config with the fields of a verbosity level turned on. The same as
+   * `SmartMotorControllerTelemetryConfig{}.WithTelemetryVerbosity(verbosity)`, so it can be written
+   * inline:
+   *
+   * @code{.cpp}
+   * cfg.WithTelemetry("ArmMotor", TelCfg{Cfg::TelemetryVerbosity::MEDIUM}.WithDataLogName("Arm/ArmMotor"));
+   * @endcode
+   *
+   * @param verbosity Verbosity level whose fields to turn on.
+   */
+  explicit SmartMotorControllerTelemetryConfig(TelemetryVerbosity verbosity);
+
+  /**
    * Set the DataLog prefix for offline recording.
    *
    * @param dataLogName Prefix path inside the log.
@@ -88,8 +101,8 @@ class SmartMotorControllerTelemetryConfig {
   /**
    * Enable a preset bundle of fields based on verbosity level.
    *
-   * HIGH includes all MID and LOW fields plus tunable gain entries.
-   * MID adds voltage and current fields.
+   * HIGH includes all MEDIUM and LOW fields plus tunable gain entries.
+   * MEDIUM adds voltage and current fields.
    * LOW enables the core position/velocity/setpoint fields.
    *
    * @param verbosity Verbosity level to apply.

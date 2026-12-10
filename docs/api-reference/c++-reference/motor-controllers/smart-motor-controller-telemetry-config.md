@@ -15,10 +15,21 @@ using TelemetryVerbosity =
     yams::motorcontrollers::SmartMotorControllerConfig::TelemetryVerbosity;
 ```
 
-## Constructor
+## Constructors
 
 ```cpp
 SmartMotorControllerTelemetryConfig()
+explicit SmartMotorControllerTelemetryConfig(TelemetryVerbosity verbosity)
+```
+
+* **`SmartMotorControllerTelemetryConfig()`**: Every field off.
+* **`SmartMotorControllerTelemetryConfig(TelemetryVerbosity verbosity)`**: The fields of that [verbosity preset](#verbosity-presets) on, the same as `SmartMotorControllerTelemetryConfig{}.WithTelemetryVerbosity(verbosity)`. Use it to write the config inline:
+
+```cpp
+cfg.WithTelemetry("ArmMotor",
+                  yams::telemetry::SmartMotorControllerTelemetryConfig{
+                      yams::motorcontrollers::SmartMotorControllerConfig::TelemetryVerbosity::MEDIUM}
+                      .WithDataLogName("Arm/ArmMotor"));
 ```
 
 ## Verbosity presets

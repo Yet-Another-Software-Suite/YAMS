@@ -7,10 +7,19 @@ Fine-grained telemetry configuration for a [SmartMotorController](smart-motor-co
 
 For most use-cases, passing a name and verbosity to [`SmartMotorControllerConfig.withTelemetry(String, TelemetryVerbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withTelemetry%28java.lang.String,yams.core.telemetry.SmartMotorControllerTelemetryConfig%29) is sufficient. Pass a [`SmartMotorControllerTelemetryConfig`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html) with [`SmartMotorControllerConfig.withTelemetry(String, SmartMotorControllerTelemetryConfig)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withTelemetry%28java.lang.String,yams.core.telemetry.SmartMotorControllerTelemetryConfig%29); this sets the verbosity to `HIGH`, so live tuning is registered for the motor. Use this class only when you need to override which specific fields are published or to route telemetry to DataLog instead of NetworkTables.
 
-## Constructor
+## Constructors
 
 ```java
 SmartMotorControllerTelemetryConfig()
+SmartMotorControllerTelemetryConfig(TelemetryVerbosity verbosity)
+```
+
+* **`SmartMotorControllerTelemetryConfig()`**: Every field off.
+* **`SmartMotorControllerTelemetryConfig(TelemetryVerbosity verbosity)`**: The fields of that [verbosity preset](#verbosity-presets) on, the same as `new SmartMotorControllerTelemetryConfig().withTelemetryVerbosity(verbosity)`. Use it to write the config inline:
+
+```java
+.withTelemetry("ArmMotor", new SmartMotorControllerTelemetryConfig(TelemetryVerbosity.MID)
+    .withDataLogName("Arm/ArmMotor"))
 ```
 
 ## Verbosity presets

@@ -187,6 +187,7 @@
     * [MechanismBatterySimTest](unit-tests/java/other/mechanism-battery-sim-test.md)
     * [ChineseRemainderTheoremTest](unit-tests/java/other/chinese-remainder-theorem-test.md)
     * [RunToSupplierTest](unit-tests/java/other/run-to-supplier-test.md)
+    * [SmartMotorControllerTelemetryConfigTest](unit-tests/java/other/smart-motor-controller-telemetry-config-test.md)
 * [C++ groups](unit-tests/cpp/README.md)
   * [arm](unit-tests/cpp/arm/README.md)
     * [ArmTest](unit-tests/cpp/arm/arm-test.md)

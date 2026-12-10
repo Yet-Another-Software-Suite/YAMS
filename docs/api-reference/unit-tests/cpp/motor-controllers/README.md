@@ -4,7 +4,7 @@ The parity and regression tests of each vendor's wrapper. Parity tests check the
 
 ## Test files
 
-* **[SmartMotorControllerParityTest](smart-motor-controller-parity-test.md)** (20 tests): Checks that the C++ SmartMotorController, its config and the sim suppliers match Java for sim stepping, battery sim, wrapping, velocity profiles, feedforward force, conversions, config builders and telemetry.
+* **[SmartMotorControllerParityTest](smart-motor-controller-parity-test.md)** (21 tests): Checks that the C++ SmartMotorController, its config and the sim suppliers match Java for sim stepping, battery sim, wrapping, velocity profiles, feedforward force, conversions, config builders and telemetry.
 * **[SmartMotorControllerRegressionTest](smart-motor-controller-regression-test.md)** (21 tests): Regression tests for SmartMotorController behavior that used to differ from Java, covering telemetry, Live Tuning, linear mode, feedforwards, wrapping, limits, profiles and config validation.
 * **[SparkWrapperParityTest](spark-wrapper-parity-test.md)** (26 tests): the C++ SparkWrapper sends a SPARK MAX the same values as the Java wrapper, converted to motor rotations and RPM: gains, setpoints, profile limits, soft limits, tolerances, wrapping and encoder values.
 * **[NovaWrapperParityTest](nova-wrapper-parity-test.md)** (11 tests): the C++ NovaWrapper works like Java's. It accepts and rejects the same options, reads encoders the same way, and runs the closed loop, gains, soft limits and wrapping on the Nova in the same cases.

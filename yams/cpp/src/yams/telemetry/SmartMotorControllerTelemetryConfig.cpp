@@ -281,6 +281,11 @@ SmartMotorControllerTelemetryConfig& SmartMotorControllerTelemetryConfig::Withou
   return *this;
 }
 
+SmartMotorControllerTelemetryConfig::SmartMotorControllerTelemetryConfig(TelemetryVerbosity verbosity)
+    : SmartMotorControllerTelemetryConfig() {
+  WithTelemetryVerbosity(verbosity);
+}
+
 SmartMotorControllerTelemetryConfig& SmartMotorControllerTelemetryConfig::WithTelemetryVerbosity(
     TelemetryVerbosity verbosity) {
   using V = SmartMotorControllerConfig::TelemetryVerbosity;

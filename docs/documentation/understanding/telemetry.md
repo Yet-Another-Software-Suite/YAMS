@@ -120,32 +120,26 @@ To record the arm from the [Arm tutorial](../tutorials/arm/), give its motor a t
 {% tabs %}
 {% tab title="Java" %}
 ```java
-// What the arm motor publishes: the MID fields, live and to a DataLog.
-SmartMotorControllerTelemetryConfig armMotorTelemetry = new SmartMotorControllerTelemetryConfig()
-    .withTelemetryVerbosity(TelemetryVerbosity.MID)
-    .withDataLogName("Arm/ArmMotor");
-
 SmartMotorControllerConfig smcConfig = new SmartMotorControllerConfig(this)
     // ... the rest of the config from the tutorial
-    .withTelemetry("ArmMotor", armMotorTelemetry);
+    // What the arm motor publishes: the MID fields, live and to a DataLog.
+    .withTelemetry("ArmMotor", new SmartMotorControllerTelemetryConfig(TelemetryVerbosity.MID)
+        .withDataLogName("Arm/ArmMotor"));
 ```
 
 [`SmartMotorControllerTelemetryConfig`](../../api-reference/java-reference/motor-controllers/smart-motor-controller-telemetry-config.md) is in `yams.core.telemetry`.
 {% endtab %}
 
 {% tab title="C++" %}
-For example:
+In the subsystem's constructor:
 
 ```cpp
-// What the arm motor publishes: the MID fields, live and to a DataLog.
-yams::telemetry::SmartMotorControllerTelemetryConfig armMotorTelemetry;
-armMotorTelemetry
-    .WithTelemetryVerbosity(Cfg::TelemetryVerbosity::MID)
-    .WithDataLogName("Arm/ArmMotor");
-
 m_smcConfig
     // ... the rest of the config from the tutorial
-    .WithTelemetry("ArmMotor", armMotorTelemetry);
+    // What the arm motor publishes: the MEDIUM fields, live and to a DataLog.
+    .WithTelemetry("ArmMotor",
+                   yams::telemetry::SmartMotorControllerTelemetryConfig{Cfg::TelemetryVerbosity::MEDIUM}
+                       .WithDataLogName("Arm/ArmMotor"));
 ```
 {% endtab %}
 {% endtabs %}

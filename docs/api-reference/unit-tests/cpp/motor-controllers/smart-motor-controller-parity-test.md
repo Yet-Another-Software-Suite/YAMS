@@ -41,6 +41,7 @@ Checks that the C++ [`SmartMotorController`](https://javadocs.yassrobotics.com/y
   * clearing followers
   * new options are tracked for validation
 * **`SMCParity.TelemetryConfigFromConfig`**: A custom [`SmartMotorControllerTelemetryConfig`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html) publishes only the fields it enables (mechanism position and rotor velocity), and the verbosity becomes `HIGH`.
+* **`SMCParity.TelemetryConfigVerbosityConstructor`**: For `LOW`, `MEDIUM` and `HIGH`, a `SmartMotorControllerTelemetryConfig` made with the verbosity in its constructor publishes the same topics as one given `WithTelemetryVerbosity`.
 * **`SMCParity.ApplyTuningValues`**: Changing the tuned `kP` in NetworkTables and calling `ApplyTuningValues()` sets kP on the motor controller once.
 * **`SMCParity.CloseHooksRunOnce`**: A close hook runs once, even when `Close()` is called twice and the destructor runs.
 * **`SMCParity.SetMechanismGearingAndCircumference`**: `SetMechanismGearing` and `SetMechanismCircumference` update the motor controller's config.
