@@ -19,7 +19,7 @@ Checks that a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mech
 ## Tests
 
 * **`testSMCDutyCycle`**: Commanding the motor controller to a 0.5 duty cycle for 1 s raises the velocity or the position, or the reported duty cycle is not zero.
-* **`testSMCVelocityPID`**: commanding the motor controller to 2000 RPM either changes the velocity by more than 0.05°/s, or makes the reported duty cycle non-zero while it runs (1 s for a Talon, 2 s for the others).
+* **`testSMCVelocityPID`**: the motor controller is commanded to 2000 RPM for 1 s on a Talon, or 2 s on the others. Either the velocity changes by more than 0.05°/s, or the reported duty cycle is non-zero while it runs.
 * **`testShooterDutyCycle`**: The duty cycle check, through the shooter's own `set(0.5)` command.
 * **`testShooterVelocityPID`**: The velocity check, through the shooter's `run(80 RPM)` command.
 

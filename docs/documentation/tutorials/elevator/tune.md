@@ -26,7 +26,7 @@ Then tune with the YAMS Live Tuner, or by typing the values in AdvantageScope an
 
 {% tabs %}
 {% tab title="YAMS Live Tuner" %}
-The [YAMS Live Tuner](../../how-to-tuning/live-tuning/live-tuner.md) is a web page that walks you through it: it checks the elevator before anything moves, then you send setpoints and change gains while watching a graph.
+The [YAMS Live Tuner](../../how-to-tuning/live-tuning/live-tuner.md) is a web page that walks you through it. It checks the elevator before anything moves. Then you send setpoints and change gains while watching a graph.
 
 {% stepper %}
 {% step %}
@@ -58,7 +58,7 @@ Open [tuning.yassrobotics.com](https://tuning.yassrobotics.com/), pick **Simulat
 1. Tick every item on the pre-motion checklist, leave **Current trip (A)** at 40, and press **Continue**.
 2. Tick the confirmation and press **Start voltage control**.
 3. Drag the voltage slider all the way to the right and hold it. The carriage rises. Let go once **Positive voltage moves up** is ticked: the slider goes back to 0 V.
-4. If the carriage does not move with the slider all the way to the right, select the number at the slider's right end, 1.00 V to start with, and raise it a little. The number at the left end sets how far the slider goes the other way. Gravity pulls the carriage down, so it can need more voltage to rise than to fall.
+4. If the carriage does not move with the slider all the way to the right, raise the number at the slider's right end a little. It starts at 1.00 V. The number at the left end sets how far the slider goes the other way. Gravity pulls the carriage down, so it can need more voltage to rise than to fall.
 5. Press **Finish check**.
 
 <figure><img src="../../.gitbook/assets/live-tuner-tutorial-elevator-inversions.png" alt="Holding 1 V: Positive voltage moves up is ticked and Finish check is enabled"><figcaption><p>At 1 V the carriage rises, so <strong>Positive voltage moves up</strong> is ticked.</p></figcaption></figure>

@@ -25,7 +25,7 @@ Call [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-referenc
 
 Both are `NaN` on reads in `ANGULAR_VELOCITY`, which doesn't use the controller, so a graph shows a gap rather than a stale value.
 
-Graph the two together while you hold the aim or heading button. The gap between them is the controller's error: a measurement that is slow to reach the setpoint needs more `kP`, and one that overshoots and wobbles needs less `kP` or some `kD`. Tune the gains in [`SwerveDriveConfig`](../mechanism-configs/swerve-drive-config.md#auto-align-controllers).
+Graph the two together while you hold the aim or heading button. The gap between them is the controller's error. A measurement that is slow to reach the setpoint needs more `kP`. One that overshoots and wobbles needs less `kP`, or some `kD`. Tune the gains in [`SwerveDriveConfig`](../mechanism-configs/swerve-drive-config.md#auto-align-controllers).
 
 [`getRotationControllerMeasurement()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) and [`getRotationControllerSetpoint()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) return the same values as `Optional<Angle>`s, empty when the last [`get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) didn't use the controller. C++ has `GetRotationControllerMeasurement()` and `GetRotationControllerSetpoint()`, returning `std::optional<wpi::units::radian_t>`.
 

@@ -257,7 +257,7 @@ Type a new value: it is applied when you press **Enter** or click away. **Esc** 
 * **Number fields:** a field only takes what fits it. Gains take up to 4 significant digits, and only kG can be negative. Current limits and the current trip are whole amps. A comma is read as a decimal point.
 * **Values read from the robot** are shown as the robot sends them, so they can have more than 4 significant digits, such as kP 33.966.
 * **±:** a phone's number keypad has no minus key. So on a touch screen, a field that takes negative numbers (such as kG or a soft limit) shows a **±** button to its left while you're typing in it.
-* **LQR mechanisms:** a mechanism with an [LQR](../../understanding/lqr-controllers.md) shows the LQR's values on the **Gains** tab, in place of kP, kI and kD: its tolerances, voltage effort, how much to trust the model and the encoder, and its maximum voltage. Each change rebuilds the LQR on the robot.
+* **LQR mechanisms:** a mechanism with an [LQR](../../understanding/lqr-controllers.md) shows the LQR's values on the **Gains** tab, in place of kP, kI and kD. They are its tolerances, voltage effort, how much to trust the model and the encoder, and its maximum voltage. Each change rebuilds the LQR on the robot.
 
 <figure><img src="../../.gitbook/assets/live-tuner-settings-limits.png" alt="The Limits tab: On the robot. A stator limit of 40 A, soft limits of 0 m and 0 m, and a closed-loop ramp of 0 s"><figcaption><p>The <strong>Limits</strong> tab, for the elevator.</p></figcaption></figure>
 
@@ -267,7 +267,7 @@ On the **Tuner** tab, **Range of motion** changes the range set in the [Range of
 
 ## Drive with voltage
 
-The Live tune card's **Voltage** tab moves the mechanism with voltage instead of the closed loop, for example to feel how much voltage it takes, or to bring it somewhere by hand.
+The Live tune card's **Voltage** tab moves the mechanism with voltage instead of the closed loop. Use it to feel how much voltage it takes, or to bring it somewhere by hand.
 
 Hold **Hold: drive up** or **Hold: drive down**, or drag the **Voltage** slider. The buttons drive at the slider's ends, ±2 V to start with; select either end to change it. The drive stops at the ends of the range of motion, or the soft limits if there is none.
 

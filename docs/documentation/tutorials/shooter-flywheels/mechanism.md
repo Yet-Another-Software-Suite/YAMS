@@ -17,7 +17,7 @@ The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-re
 {% step %}
 ### Describe the flywheel
 
-[`FlyWheelConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config) describes the flywheel itself. Its diameter sets the size of the drawing on your dashboard, and it is what lets you ask for a surface speed in meters per second as well as a rotation speed. The simulation does not use the diameter to spin the wheel: it uses the moment of inertia you gave the motor controller config in step 1.
+[`FlyWheelConfig`](https://yams.yassrobotics.com/api-reference/java-reference/config/flywheel-config) describes the flywheel itself. Its diameter sets the size of the drawing on your dashboard. It also lets you ask for a surface speed in meters per second, as well as a rotation speed. The simulation does not use the diameter to spin the wheel: it uses the moment of inertia you gave the motor controller config in step 1.
 
 <figure><img src="../../.gitbook/assets/mech-flywheel-diameter.png" alt="A flywheel with its diameter marked, spinning at 3000 RPM and throwing a game piece from its surface. For a 4 inch wheel the circumference is 0.319 meters, 3000 RPM is 50 rotations per second, and the surface speed is 16 meters per second. getLinearVelocity and getAngularVelocity on the config convert between the two."><figcaption><p>The diameter converts rotation speed to surface speed.</p></figcaption></figure>
 

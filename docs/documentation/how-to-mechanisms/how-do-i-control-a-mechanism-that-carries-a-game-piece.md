@@ -156,7 +156,7 @@ public ArmMechanism() {
 
 The gains in this code are **placeholders** to show the shape of the change; use the ones you measured above.
 
-`hasGamePiece()` is whatever tells you the mechanism has a game piece: a beam break, a distance sensor, or the intake's current, as in [How do I detect a game piece from motor current?](../how-to-motor-controllers-and-sensors/how-do-i-sense-activity-based-off-of-the-current.md). The slot takes effect with the next setpoint, and a mechanism's commands send a setpoint every loop.
+`hasGamePiece()` is whatever tells you the mechanism has a game piece. That can be a beam break, a distance sensor, or the intake's current, as in [How do I detect a game piece from motor current?](../how-to-motor-controllers-and-sensors/how-do-i-sense-activity-based-off-of-the-current.md). The slot takes effect with the next setpoint, and a mechanism's commands send a setpoint every loop.
 
 [Loosely coupled followers](../reference/editor/config/followers.md#withlooselycoupledfollowers) are switched to the same slot, on every motor controller (SPARK MAX, SPARK Flex, TalonFX, TalonFXS, Thrifty Nova and A301). Give each follower the same slots in its own config.
 

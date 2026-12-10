@@ -1210,7 +1210,10 @@ In simulation, [`drive.getSimPose()`](https://yams.yassrobotics.com/api-referenc
 
 **If not:**
 
-* **The robot does not move.** The controller is not on **Joystick\[0]** (**Joystick\[1]** for Commands v3), the robot is not in Teleoperated, or (Commands v3) `ExampleTeleop` is not the selected op mode.
+* **The robot does not move.** Check each of these:
+  * The controller is on **Joystick\[0]** (**Joystick\[1]** for Commands v3).
+  * The robot is in Teleoperated.
+  * On Commands v3, `ExampleTeleop` is the selected op mode.
 * **Forward on the stick drives the wrong way, or the sticks are swapped.** An axis is missing its minus sign in the default command. Each axis must be negated.
 
 More fixes are on [Troubleshooting](../troubleshooting.md).

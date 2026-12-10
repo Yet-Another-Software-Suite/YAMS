@@ -44,7 +44,7 @@ Every field is off by default. [`withTelemetryVerbosity()`](https://yams.yassrob
 
 A few guidelines:
 
-* **Don't just reach for `HIGH` everywhere.** `HIGH` includes PID gains, feedforward gains, current limits, and every boolean status flag, useful while tuning, but mostly redundant once a mechanism is dialed in. Prefer `LOW` or `MID` plus the handful of fields you actually watch (current, temperature, setpoint and position) for a competition build.
+* **Don't just reach for `HIGH` everywhere.** `HIGH` includes PID gains, feedforward gains, current limits, and every boolean status flag. That's useful while tuning, but mostly redundant once a mechanism is dialed in. For a competition build, prefer `LOW` or `MID`, plus the few fields you actually watch: current, temperature, setpoint and position.
 * **Prune before you log, not after.** DataLog files only grow, there's no way to selectively remove a field after the fact without re-recording. Decide what you need before the match, not while reviewing the log afterward.
 * **DataLog is not a substitute for NetworkTables during development.** Live tools (Elastic, Shuffleboard, AdvantageScope in live mode) read NT4, not DataLog. Keep NetworkTables on while you're actively tuning, and consider disabling it only for fields you truly don't need live, once you're locking in a competition build.
 
@@ -115,7 +115,7 @@ Neither the drive's nor a module's DataLog name cascades to the drive/azimuth mo
 
 ### Getting granular fields out of a swerve module's motors
 
-The drive and azimuth motors of a [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) are still ordinary [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s inside. For field-level control (or a DataLog name) on just the drive motor or just the azimuth motor, set it on that motor's own [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config), before you build the `SwerveModule`, just like a standalone motor:
+The drive and azimuth motors of a [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) are still ordinary [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s inside. For field-level control or a DataLog name on just the drive or azimuth motor, set it on that motor's own [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config). Do it before you build the `SwerveModule`, just like a standalone motor:
 
 ```java
 SmartMotorControllerTelemetryConfig driveTelemetry = new SmartMotorControllerTelemetryConfig()
@@ -131,7 +131,7 @@ SmartMotorControllerConfig driveMotorConfig = new SmartMotorControllerConfig(thi
 SmartMotorController driveMotorFL = new TalonFXWrapper(new TalonFX(10, new CANBus(CANPort.CAN_S0)), DCMotor.getKrakenX60(1), driveMotorConfig);
 ```
 
-This gives you the same fine-grained control (and independent DataLog name) on that one motor that you'd get on any other mechanism's motor, it's only the swerve-level pose/gyro/chassis-speed/encoder fields that are all-or-nothing per verbosity level.
+This gives that one motor the same fine-grained control and its own DataLog name, as on any other mechanism's motor. Only the swerve-level fields (pose, gyro, chassis speeds and encoders) are all or nothing per verbosity level.
 
 ## Related pages
 

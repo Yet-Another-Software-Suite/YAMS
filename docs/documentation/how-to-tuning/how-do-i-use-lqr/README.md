@@ -221,7 +221,7 @@ Start the model trust at the [starting values](../../reference/editor/lqr-config
     It helps, but a kG fixes the cause, and even at 100 times the arm still ended 1.2° short. So add the feedforward first, and raise the model trust only for what is left.
 * **Lower it** when the output is noisy and the model is good: the filter then smooths the encoder's noise out more.
 
-Stop when `motor/outputVoltage` starts to chatter while the mechanism holds still: the filter is passing the encoder's noise straight to the motor. A model that is only a little off barely needs any of this: with the arm's real inertia 1.5 times the model's, the estimate stayed within about 0.3° of the truth at every setting.
+Stop when `motor/outputVoltage` starts to chatter while the mechanism holds still: the filter is passing the encoder's noise straight to the motor. A model that is only a little off barely needs any of this. With the arm's real inertia 1.5 times the model's, the estimate stayed within about 0.3° of the truth at every setting.
 
 **Check it:** holding still, `motor/outputVoltage` is steady, and the mechanism holds its setpoint.
 {% endstep %}
@@ -236,7 +236,7 @@ With `HIGH` telemetry, the LQR's values are tunable under `NT:/Tuning/<Mechanism
    * Too slow: lower `qelms/position` (on a flywheel, `qelms/velocity`), or raise `relms` up to 12 V.
    * Overshoots or rings: lower `qelms/velocity` on an arm or elevator, or lower `relms`.
    * `motor/outputVoltage` pinned at the limit: the LQR asks for more than the motor has, so raise the qelms or lower `relms`.
-3. **The trust values last, if at all,** as in [Find the encoder and model trust](./#find-the-encoder-and-model-trust). If the output is noisy, raise `encoder/position` (on a flywheel, `encoder/velocity`) or lower the model trust; if the mechanism is pushed by something the model does not know, raise `model/position` and `model/velocity`.
+3. **The trust values last, if at all,** as in [Find the encoder and model trust](./#find-the-encoder-and-model-trust). If the output is noisy, raise `encoder/position` (on a flywheel, `encoder/velocity`), or lower the model trust. If something the model does not know pushes the mechanism, raise `model/position` and `model/velocity`.
 
 Every value must be above 0; one the LQR cannot use leaves it as it was, with a warning on the Driver Station. [LQRConfig](../../reference/editor/lqr-config.md#live-tuning-keys) lists the keys and their units.
 

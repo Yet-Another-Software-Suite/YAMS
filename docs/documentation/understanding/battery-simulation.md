@@ -121,8 +121,8 @@ Discharge only affects simulation. On a real robot [`BatterySim`](https://yams.y
 
 Reach for this when:
 
-* **You're simulating a well-used competition battery**, which sags earlier and harder than a fresh one, a flatter, lower curve reproduces "that one tired battery" instead of assuming every match starts fresh.
-* **You have measured data**, e.g. from putting a real battery on a load tester, feeding in the actual voltage-vs-state-of-charge points gives the most accurate brownout predictions for that specific battery.
+* **You're simulating a well-used competition battery.** It sags earlier and harder than a fresh one. A flatter, lower curve reproduces "that one tired battery", instead of assuming every match starts fresh.
+* **You have measured data**, such as from a real battery on a load tester. Feeding in its voltage against state of charge gives the most accurate brownout predictions for that battery.
 
 The code is in [How do I enable battery discharge simulation?](../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md#replace-the-state-of-charge-curve-optional).
 
@@ -134,7 +134,7 @@ Keys and values should span the full `[0, 1]` state-of-charge range. Querying ou
 
 Sealed lead-acid batteries are much less [coulombically efficient](https://en.wikipedia.org/wiki/Coulombic_efficiency) than lithium batteries at high discharge rates. Coulombic efficiency is how much of the stored charge you actually get back out.
 
-This is the [Peukert effect](https://en.wikipedia.org/wiki/Peukert's_law): the faster you drain a lead-acid battery, the fewer total amp-hours it delivers before it's empty. A battery rated for 18 Ah at a light 0.9 A (the 20-hour rate on its label) might only deliver \~11 Ah at a sustained 54 A, well within normal FRC match currents.
+This is the [Peukert effect](https://en.wikipedia.org/wiki/Peukert's_law): the faster you drain a lead-acid battery, the fewer total amp-hours it delivers before it's empty. A battery rated for 18 Ah at a light 0.9 A (the 20-hour rate on its label) might only deliver \~11 Ah at a sustained 54 A. That's well within normal FRC match currents.
 
 [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) accounts for this with a curve from discharge current to the fraction of capacity you get. So a match spent at high, sustained current drains the modeled charge faster than the same amp-hours drawn gently.
 

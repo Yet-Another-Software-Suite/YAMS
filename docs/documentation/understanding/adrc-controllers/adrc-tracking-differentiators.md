@@ -98,7 +98,7 @@ Measured on the TD alone at the 20 ms default period, stepping an arm 90° (a qu
   * Set `gamma` to 4 × `beta`, which lands without overshoot. A smaller `gamma` lands faster but overshoots: at `gamma` = `beta`, by about 16%.
   * Raise `r` to land faster.
 * **Avoid `EULER` on a position loop.** It smooths `y`, but its `yd` still jumps on every step, which is what a TD is meant to prevent.
-* **Avoid `TOD` and `RED` at the default period.** They switch direction every loop near the setpoint, so their `yd` chatters at rest and the ADRC passes the chatter to the motor. A large `TOD` `r` never settles.
+* **Avoid `TOD` and `RED` at the default period.** They switch direction every loop near the setpoint. So their `yd` chatters at rest, and the ADRC passes the chatter to the motor. A large `TOD` `r` never settles.
 
 ## Using one on its own
 

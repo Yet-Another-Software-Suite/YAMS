@@ -8,7 +8,7 @@ This page explains what an exponential profile is, when to use one, and how YAMS
 
 ## What is a motion profile?
 
-A motion profile is a trajectory that defines how a mechanism should move from one position to another over time. Instead of commanding a mechanism to instantly jump to a target position (which would require infinite acceleration), motion profiles generate a smooth path that respects the physical limitations of your system.
+A motion profile is a trajectory that defines how a mechanism should move from one position to another over time. Jumping to a target position instantly would take infinite acceleration. Instead, a motion profile makes a smooth path that respects your system's physical limits.
 
 Motion profiles output a series of intermediate setpoints (position and velocity) that your closed-loop controller tracks. This results in:
 
@@ -214,7 +214,7 @@ When exponential profiles run on the SystemCore, there's slightly more latency c
 
 ## More on exponential profiles
 
-* **[Tune an exponential profile](tune.md)**: Setting the maximum voltage, the feedforward and starting values, measuring kV and kA, refining the profile live, and tuning the PID, with what to try if it does not work.
+* **[Tune an exponential profile](tune.md)**: Setting the maximum voltage, the feedforward and starting values. Then measuring kV and kA, refining the profile live, and tuning the PID, with what to try if it does not work.
 * **[Example: an elevator](example.md)**: A complete Commands v2 elevator subsystem with an exponential profile.
 
 ## Further reading

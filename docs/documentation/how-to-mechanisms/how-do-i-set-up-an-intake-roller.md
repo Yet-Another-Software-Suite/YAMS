@@ -199,7 +199,7 @@ controller.rightBumper().whileTrue(robot.intake.eject());
 {% endtab %}
 {% endtabs %}
 
-[`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#setvoltage-voltage-volts) is usually better than [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle) for a roller: 8 volts is 8 volts whether the battery is at 12.5 or 11.5 volts, so the intake behaves the same all match.
+[`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#setvoltage-voltage-volts) is usually better than [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle) for a roller. 8 volts is 8 volts whether the battery is at 12.5 or 11.5 volts, so the intake behaves the same all match.
 
 ## Check it
 

@@ -8,7 +8,7 @@ icon: elevator
 
 This page assumes you already have an [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) in a subsystem. If you do not, build one with the [Elevator tutorial](../tutorials/elevator/) first; it ends with complete files you can copy.
 
-An elevator works the same way as an arm: [How do I set an arm's target angle?](how-to-set-an-arms-target-angle.md) explains [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) and the setpoint method, the default command and the Commands v3 names. This page covers only what differs.
+An elevator works the same way as an arm. [How do I set an arm's target angle?](how-to-set-an-arms-target-angle.md) explains [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) and the setpoint method, the default command and the Commands v3 names. This page covers only what differs.
 
 ## What differs from an arm
 

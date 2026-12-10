@@ -64,7 +64,7 @@ wpi::units::turn_t range = yams::units::EasyCRT{200, 19, 21}.GetUniqueRange(); /
 [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) takes the two readings as they are, so the encoders have to be set up first:
 
 * **Zero both encoders with the mechanism at zero.** Use the vendor tool to set each encoder's offset. If an encoder cannot store an offset, subtract it yourself: [`crt.solve(encoderA.get().minus(offsetA), encoderB.get().minus(offsetB))`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods).
-* **Both encoders must count up when the mechanism moves in its positive direction.** A pinion turns the opposite way to the gear it meshes with, so the direction depends on the layout (see [Gear layouts](layouts.md)). Set the direction on the encoder, or negate the reading before passing it in.
+* **Both encoders must count up when the mechanism moves in its positive direction.** A pinion turns the opposite way to the gear it meshes with. So the direction depends on the layout (see [Gear layouts](layouts.md)). Set the direction on the encoder, or negate the reading before passing it in.
 * **Read while the mechanism is still.** The two readings are taken one after the other, so any motion between them looks like disagreement.
 
 {% hint style="warning" %}

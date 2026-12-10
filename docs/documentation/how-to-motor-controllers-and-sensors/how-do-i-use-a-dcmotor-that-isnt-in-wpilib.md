@@ -11,7 +11,9 @@ Every YAMS wrapper but one ([`SparkWrapper`](https://yams.yassrobotics.com/api-r
 First look for a ready-made one:
 
 * **WPILib's factories** cover the motors it knows: `getNEO`, `getNeo550`, `getNeoVortex`, `getFalcon500`, `getKrakenX60`, `getKrakenX44`, `getMinion` and more.
-* **`YMotors`** (`yams.core.motorcontrollers.YMotors`, Java) adds the motors WPILib does not have yet: `YMotors.getThriftyPulsar(1)` for a Thrifty Pulsar 775, and `YMotors.getA301(1)` for the motor inside a FIRST A301 (in C++, `YMotors::A301()` from `yams/motorcontrollers/YMotors.hpp`).
+* **`YMotors`** (`yams.core.motorcontrollers.YMotors`, Java) adds the motors WPILib does not have yet:
+  * `YMotors.getThriftyPulsar(1)` for a Thrifty Pulsar 775
+  * `YMotors.getA301(1)` for the motor inside a FIRST A301. In C++, use `YMotors::A301()` from `yams/motorcontrollers/YMotors.hpp`.
 
 {% hint style="info" %}
 [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) takes no `DCMotor`. Every A301 has the same motor, so the wrapper always uses `YMotors.getA301(1)`: 13,500 RPM free and 0.078 N·m stalled at 12 V, before the A301's gearbox. FIRST does not publish its currents, so it uses the NEO 550's for now (100 A stalled, 1.4 A free).

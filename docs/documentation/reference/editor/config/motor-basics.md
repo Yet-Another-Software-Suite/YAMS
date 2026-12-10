@@ -142,7 +142,7 @@ Nothing else changes. [`arm.run(Degrees.of(45))`](https://yams.yassrobotics.com/
 ### Rules
 
 * **One request per config.** A position request replaces the one used for positions, and a velocity request replaces the one used for velocities. The other kind keeps YAMS's default.
-* **Match it to your profile.** YAMS only sets up Motion Magic when the config has a motion profile, so use a `MotionMagic` request with a profile and a `Position` or `Velocity` request without one.
+* **Match it to your profile.** YAMS only sets up Motion Magic when the config has a motion profile. So use a `MotionMagic` request with a profile, and a `Position` or `Velocity` request without one.
 * **A `TorqueCurrentFOC` request changes what your gains mean.** The closed loop output is current in amps, not volts, so gains tuned for a voltage request do not carry over. Tune them again from the start.
 * **A `TorqueCurrentFOC` request cannot have FOC switched on or off.** It is always FOC, so the FOC toggles on the wrapper throw a `SmartMotorControllerConfigurationException` with one.
 

@@ -12,7 +12,7 @@ The same code runs on the robot. Before you enable it, check a few things simula
 * the arm starts where the code thinks it does
 
 {% hint style="danger" %}
-**Be ready to stop the arm.** Keep everyone clear of the arm, and keep a hand on the Driver Station: **Enter** disables the robot and **Space** stops it until it is rebooted. Do every enable in this step with the arm free to move and nothing in its way.
+**Be ready to stop the arm.** Keep everyone clear of the arm, and keep a hand on the Driver Station. **Enter** disables the robot, and **Space** stops it until it is rebooted. Do every enable in this step with the arm free to move and nothing in its way.
 {% endhint %}
 
 {% stepper %}

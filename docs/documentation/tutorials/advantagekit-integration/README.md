@@ -29,7 +29,7 @@ AdvantageKit uses an [IO interface pattern](https://docs.advantagekit.org/data-f
 
 ## YAMS simplification: one IO class for real and sim
 
-**With YAMS, you don't need separate Real and Sim IO classes.** Every [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) wrapper (TalonFXWrapper, SparkWrapper, and so on) and every mechanism class (Arm, Elevator, FlyWheel, SwerveModule, SwerveDrive, and so on) simulates itself automatically when `Robot.isSimulation()` is true.
+**With YAMS, you don't need separate Real and Sim IO classes.** Every [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) wrapper simulates itself when `Robot.isSimulation()` is true, such as TalonFXWrapper and SparkWrapper. So does every mechanism class, such as Arm, Elevator, FlyWheel, SwerveModule and SwerveDrive.
 
 The YAMS mechanism under the IO class picks real hardware or its own simulation by itself, based on `Robot.isSimulation()`.
 

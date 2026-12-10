@@ -20,7 +20,7 @@ The [`power_health_monitoring` example](https://github.com/Yet-Another-Software-
 ## Words this page uses
 
 * **Brownout:** the battery voltage falling so low that the SystemCore turns the motor outputs off to keep itself running. The robot stops until the voltage recovers.
-* **Hysteresis:** using one voltage to turn a warning on and a slightly higher one to turn it off, so a voltage that bounces around one number cannot flicker the warning. [Why a simple voltage check is not enough](#why-a-simple-voltage-check-is-not-enough) shows why it matters.
+* **Hysteresis:** using one voltage to turn a warning on, and a slightly higher one to turn it off. Then a voltage that bounces around one number cannot flicker the warning. [Why a simple voltage check is not enough](#why-a-simple-voltage-check-is-not-enough) shows why it matters.
 * **Debounce:** waiting until a condition has lasted a set time, such as 0.25 seconds, before acting on it, so a dip that lasts one loop changes nothing.
 * **State of charge (SoC):** how full the battery is, from 1 (full) to 0 (empty).
 * **Supply current and stator current:** supply current is what a motor controller draws from the battery. Stator current is what flows through the motor's windings, which is higher than the supply current at low speed. The battery voltage sags with the supply current.
@@ -37,8 +37,8 @@ The [`power_health_monitoring` example](https://github.com/Yet-Another-Software-
 The obvious version is one line: `if (voltage < 10.5) { slowDown(); }`. On a real robot it goes wrong in three ways:
 
 * **A bad reading looks like a brownout.** Say a read briefly returns `NaN` (not a number) and the code treats it as 0 V. The robot slams its drive to the slowest speed for no reason. Skip bad readings, and keep the last good one.
-* **The voltage bounces.** Under load, the battery voltage jumps up and down by a few tenths of a volt every loop. A check that turns on below 10.5 V and off above it flickers on and off, and a voltage hovering near the brownout point counts dozens of brownouts in one second.
-* **Not every robot or battery is the same.** You can change the voltage the SystemCore browns out at with `RobotController.setBrownoutVoltages(...)`, and a practice battery may start the match half empty. Both belong in your configuration, not in the code.
+* **The voltage bounces.** Under load, the battery voltage jumps up and down by a few tenths of a volt every loop. A check that turns on below 10.5 V and off above it flickers on and off. A voltage hovering near the brownout point counts dozens of brownouts in one second.
+* **Not every robot or battery is the same.** You can change the voltage the SystemCore browns out at with `RobotController.setBrownoutVoltages(...)`. A practice battery may start the match half empty. Both belong in your configuration, not in the code.
 
 The example fixes the bouncing with **hysteresis**: the voltage that turns a warning on is lower than the voltage that turns it off again. Electronics calls this a Schmitt trigger. Between the two voltages, nothing changes, so a voltage that bounces around one threshold cannot flicker.
 

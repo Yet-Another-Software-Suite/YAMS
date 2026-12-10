@@ -17,7 +17,14 @@ Checks that a loosely coupled follower goes where its leader goes and stops when
   2. The leader is sent back to 0° and stopped partway with a 0 duty cycle command. The follower's duty cycle stays under 0.01 for the next second, instead of driving on to 0°.
   3. Sent to 45° again, the follower follows again.
 
-  Runs over six pairs: a SPARK MAX following a SPARK Flex, a Nova following a SPARK MAX, a SPARK MAX with an exponential profile following a TalonFX, a SPARK MAX with an LQR following a Nova, an A301 following a SPARK MAX, and a SPARK MAX following an A301.
+  Runs over six pairs:
+
+  * a SPARK MAX following a SPARK Flex
+  * a Nova following a SPARK MAX
+  * a SPARK MAX with an exponential profile following a TalonFX
+  * a SPARK MAX with an LQR following a Nova
+  * an A301 following a SPARK MAX
+  * a SPARK MAX following an A301
 * **`followerSwitchesSlotWithItsLeader`**: When the leader is switched to slot 1, slot 2 and back to slot 0, a SPARK MAX follower is on the same slot each time. Runs with a leader of each of SPARK MAX, SPARK Flex, TalonFX, TalonFXS, Nova and A301.
 
 ## Run it

@@ -7,9 +7,9 @@ icon: microscope
 
 # How do I run a high fidelity simulation?
 
-A TalonFX, TalonFXS or SPARK can run its closed loop on the motor controller, once every millisecond (1 kHz). By default YAMS steps the simulated physics once every 20 ms. Between two steps the simulated motor controller runs its loop 20 times against a measurement that has not changed, the way a real controller would if its encoder only updated every 20 ms.
+A TalonFX, TalonFXS or SPARK can run its closed loop on the motor controller, once every millisecond (1 kHz). By default YAMS steps the simulated physics once every 20 ms. Between two steps, the simulated motor controller runs its loop 20 times against a measurement that has not changed. A real controller would do the same if its encoder only updated every 20 ms.
 
-For most robots that is close enough. It stops being close enough with stiff gains: a loop that holds steady on the robot can oscillate in simulation, and gains tuned in simulation come out softer than the robot can take.
+For most robots that is close enough. It stops being close enough with stiff gains. A loop that holds steady on the robot can oscillate in simulation. Gains tuned in simulation come out softer than the robot can take.
 
 A high fidelity simulation steps the physics every 1 ms instead, from a `Notifier`, so every run of the motor controller's loop sees where the mechanism actually is.
 
@@ -33,7 +33,7 @@ This only changes simulation. Nothing on this page has any effect on the real ro
 
 * **TalonFX and TalonFXS.** PID and motion profiles run on the motor controller. Phoenix simulates the motor controller's own loop, and YAMS gives it the rotor position and velocity on every [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation). YAMS also raises the update rate of the motor's status signals to match the simulation period, in simulation only, so the values you read keep up with the physics.
 * **SPARK MAX and SPARK Flex.** PID and trapezoidal profiles run on the motor controller. YAMS already runs the SPARK's simulated loop once per millisecond inside every step, but the mechanism's velocity is frozen for the whole step. At 1 ms every run of the loop gets a fresh one.
-* **Loops that run on the SystemCore:** exponential profiles or [**LQR**](../understanding/lqr-controllers.md) on any motor controller, velocity trapezoidal profiles and other loops a Thrifty Nova can't run, and every loop on an A301. They run every closed loop control period. A faster simulation period only gives them smoother physics.
+* **Loops that run on the SystemCore:** exponential profiles or [**LQR**](../understanding/lqr-controllers.md) on any motor controller, plus velocity trapezoidal profiles and other loops a Thrifty Nova can't run. Every loop on an A301 runs there too. They run every closed loop control period. A faster simulation period only gives them smoother physics.
 
 ## Set it up
 

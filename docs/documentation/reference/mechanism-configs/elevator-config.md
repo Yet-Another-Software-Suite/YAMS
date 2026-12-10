@@ -64,7 +64,7 @@ new ElevatorConfig()
 
 1 stage, an elevator with only a carriage, is valid, but has no stage poses: both methods need 2 or more stages. [`withStages`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#builder-methods) throws for no heights, or a height that is not positive.
 
-The stages carry the carriage from the bottom to the top, so they also give the elevator's height: without [`withHardLimits`](shared-options.md#withhardlimits), the elevator goes from 0 to the stage heights' total, which [`getStageHeightTotal()`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#getters) returns. With hard limits as well, the stage heights must add up to the maximum height, or the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) throws an `ElevatorConfigurationException` saying how far apart they are.
+The stages carry the carriage from the bottom to the top, so they also give the elevator's height. Without [`withHardLimits`](shared-options.md#withhardlimits), the elevator goes from 0 to the stage heights' total, which [`getStageHeightTotal()`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#getters) returns. With hard limits as well, the stage heights must add up to the maximum height, or the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) throws an `ElevatorConfigurationException` saying how far apart they are.
 
 ```java
 new ElevatorConfig()
@@ -76,7 +76,7 @@ new ElevatorConfig()
 [`withStages`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#builder-methods) does not change the gearing. A cascading elevator also needs [`withCascadingElevatorStages`](../editor/config/gearing-and-units.md#withcascadingelevatorstages) on its motor config, so the carriage's height is right: see [how the stages are rigged](../../understanding/elevators/kinds.md#how-the-stages-are-rigged).
 {% endhint %}
 
-**Used in:** the stage poses, and, when there are no hard limits, the elevator's height range: in simulation, and on the real robot for [`max()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#triggers), [`min()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#triggers), [`isAtMax()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries) and [`isAtMin()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries) when no soft limit is set.
+**Used in:** the stage poses. With no hard limits, also the elevator's height range: in simulation, and on the real robot for [`max()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#triggers), [`min()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#triggers), [`isAtMax()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries) and [`isAtMin()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries) when no soft limit is set.
 
 ## What else an elevator needs
 

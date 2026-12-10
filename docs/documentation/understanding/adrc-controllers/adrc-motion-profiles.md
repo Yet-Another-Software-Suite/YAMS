@@ -58,11 +58,11 @@ Lumped into the disturbance, the back-EMF changes as fast as the mechanism's spe
 * While it slows down at the end of the profile, it overestimates it, and keeps pushing. The pivot runs past the goal.
 * On the SPARK MAX and SPARK Flex, the push was enough to make it oscillate around the goal after the profile ended.
 
-A kV feedforward does not help. The observer has already lumped the back-EMF into the disturbance and cancels it, so a feedforward cancels it a second time: in testing, that made the overshoot worse, up to 15°.
+A kV feedforward does not help. The observer has already lumped the back-EMF into the disturbance and cancels it. So a feedforward cancels it a second time. In testing, that made the overshoot worse, up to 15°.
 
 ### What YAMS does
 
-A second order position loop's observer includes the back-EMF in its model. It works out how strong the back-EMF is from the same motor, gearing and moment of inertia that choose the loop's form, and the control law supplies the voltage to overcome it. The disturbance then only holds what the model misses, such as gravity and friction.
+A second order position loop's observer includes the back-EMF in its model. It works out how strong the back-EMF is from the motor, gearing and moment of inertia, the same ones that choose the loop's form. The control law supplies the voltage to overcome it. The disturbance then only holds what the model misses, such as gravity and friction.
 
 `withBackEmfModel(false)` on the `ADRCConfig` turns it off. A first order position loop does not need it, since its input gain already includes the back-EMF.
 
@@ -104,4 +104,4 @@ So a `FLYWHEEL` still lumps the back-EMF, and keeps a short settling time.
 
 ## Tracking differentiators
 
-A [tracking differentiator](adrc-tracking-differentiators.md) smooths a step setpoint without a motion profile. It hands the ADRC its smoothed setpoint and that setpoint's speed from the same moment, so it has no timing lead, and a second order loop models the back-EMF with one too. YAMS refuses a tracking differentiator together with a motion profile.
+A [tracking differentiator](adrc-tracking-differentiators.md) smooths a step setpoint without a motion profile. It hands the ADRC its smoothed setpoint and that setpoint's speed from the same moment, so it has no timing lead. A second order loop models the back-EMF with one too. YAMS refuses a tracking differentiator together with a motion profile.

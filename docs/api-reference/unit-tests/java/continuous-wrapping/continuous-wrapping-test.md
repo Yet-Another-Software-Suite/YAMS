@@ -32,8 +32,13 @@ Checks continuous wrapping: how [`SmartMotorControllerConfig`](https://javadocs.
   Runs with no external encoder, with the absolute encoder set but not used for feedback, and with it used for feedback.
 * **`sparkDoesNotWrapWithoutContinuousWrapping`**: A SPARK MAX that starts with position wrapping on has it turned off by YAMS when the config has no continuous wrapping. Runs over the same three encoder setups.
 * **`crossesTheWrappingPointTheShortWay`**: each mechanism moves to 170°, then to -170°. It must reach both within 5°, and never come within 90° of 0° on the second move. So it went through the wrapping point, not the long way round.
-  * Runs under all four closed loop controllers, for SPARK MAX, SPARK Flex, TalonFX, TalonFXS, Nova and A301, each with and without an attached encoder (a SPARK's or A301's absolute encoder, a CANcoder on a Talon, a Nova's absolute encoder).
-  * Also runs a Through Bore Encoder on each SPARK (quadrature and over CAN), a CANdi on each Talon, a Nova with a Thrifty CAN Encoder, and (for the exponential profile and LQR only) a Nova with a quadrature encoder.
+  * Runs under all four closed loop controllers, for SPARK MAX, SPARK Flex, TalonFX, TalonFXS, Nova and A301.
+  * Each runs with and without an attached encoder: a SPARK's or A301's absolute encoder, a CANcoder on a Talon, or a Nova's absolute encoder.
+  * Also runs:
+    * a Through Bore Encoder on each SPARK, quadrature and over CAN
+    * a CANdi on each Talon
+    * a Nova with a Thrifty CAN Encoder
+    * a Nova with a quadrature encoder, for the exponential profile and LQR only
   * Nova cases with an absolute encoder wrap over 0 to 1 rotation.
 
 ## Run it

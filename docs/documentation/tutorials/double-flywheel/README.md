@@ -35,7 +35,7 @@ By running them at different speeds, you can:
 This double flywheel uses the following hardware and controls:
 
 * Two `TalonFX` (Kraken X60), one for each flywheel
-* No gearbox: each wheel is driven 1:1 from its motor. **Top speed = motor free speed / reduction**, so each wheel can reach about 6000 RPM (a Kraken X60's free speed) / 1 = 6000 RPM, comfortably above the 3500 RPM fastest preset. A 3:1 gearbox would cap it at 2000 RPM, too slow for these presets.
+* No gearbox: each wheel is driven 1:1 from its motor. **Top speed = motor free speed / reduction**. A Kraken X60's free speed is about 6000 RPM, so each wheel can reach 6000 / 1 = 6000 RPM. That's comfortably above the 3500 RPM fastest preset. A 3:1 gearbox would cap it at 2000 RPM, too slow for these presets.
 * 4 inch diameter, 1 pound flywheels
 * Pressing the bottom face button (`A` on an Xbox controller) sets both flywheels to 3000 RPM (no spin)
 * Pressing the right face button (`B` on an Xbox controller) sets the upper to 2500 RPM and the lower to 3500 RPM (backspin)

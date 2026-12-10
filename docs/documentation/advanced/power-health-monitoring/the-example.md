@@ -233,7 +233,7 @@ With a freshly charged battery, drive as hard as you would in a match for a minu
 {% step %}
 ### Set the warning and the emergency
 
-`WARNING_VOLTAGE` (10.5 V in the example) and `EMERGENCY_VOLTAGE` (9.5 V) only change `PowerHealth/State`, which your code can use to warn the driver or turn off a mechanism that is not needed. Keep the warning between the lowest voltage from the hard run and the emergency voltage. If the state flickers between two values, raise `HYSTERESIS_VOLTAGE` (0.30 V) a little.
+`WARNING_VOLTAGE` (10.5 V in the example) and `EMERGENCY_VOLTAGE` (9.5 V) only change `PowerHealth/State`. Your code can use it to warn the driver, or to turn off a mechanism that is not needed. Keep the warning between the lowest voltage from the hard run and the emergency voltage. If the state flickers between two values, raise `HYSTERESIS_VOLTAGE` (0.30 V) a little.
 
 **Check it:** on a well used practice battery, hard driving moves `PowerHealth/State` to `LOW_VOLTAGE_WARNING`, and it does not flicker back and forth.
 {% endstep %}
@@ -257,7 +257,7 @@ With a freshly charged battery, drive as hard as you would in a match for a minu
 
 ## If it does not work
 
-* **The voltage never drops in simulation.** Check that [`BatterySim.enableDischarge(...)`](../../../api-reference/java-reference/sensor/battery-sim.md#discharge-simulation) runs in the `Robot` constructor, and that the drive's simulation runs: [`drive.simIterate()`](../../../api-reference/java-reference/swerve/swerve-drive.md#lifecycle) in `simulationPeriodic()` (in Commands v3, the `Notifier` that `simulationInit()` starts).
+* **The voltage never drops in simulation.** Check that [`BatterySim.enableDischarge(...)`](../../../api-reference/java-reference/sensor/battery-sim.md#discharge-simulation) runs in the `Robot` constructor. Check that the drive's simulation runs too: [`drive.simIterate()`](../../../api-reference/java-reference/swerve/swerve-drive.md#lifecycle) in `simulationPeriodic()`, or in Commands v3, the `Notifier` that `simulationInit()` starts.
 * **The state of charge falls faster than the battery really drains, on SPARK MAX or SPARK Flex.** SPARKs don't report supply current ([`getSupplyCurrent()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#electrical) is empty). So the example uses the stator current, which is higher than the battery's current at low speed. For a true count on a real robot, give the monitor the power distribution board's total instead: `Amps.of(powerDistribution.getTotalCurrent())`.
 * **The robot feels slow on a fresh battery.** The throttle starts dropping below `THROTTLE_START_VOLTAGE` (11.0 V). If your battery sags below that during normal hard driving, lower it as in [Record a hard run on a fresh battery](#record-a-hard-run-on-a-fresh-battery).
 * **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).

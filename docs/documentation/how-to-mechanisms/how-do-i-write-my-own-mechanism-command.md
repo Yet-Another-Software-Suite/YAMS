@@ -187,7 +187,7 @@ How it behaves:
 * **`setInitialState(state)` is required.** Without it the state machine throws when it starts.
 * **`when(condition)` fires when the condition turns from false to true while that state is active.** A button already held when the state starts does not count until it is released and pressed again.
 * **If two transitions fire in the same loop, the first one declared wins.**
-* **The state machine itself requires nothing; each state's command requires the arm.** Another command that takes the arm cancels the running state, and with no `whenComplete()` transition from that state, the state machine exits.
+* **The state machine itself requires nothing; each state's command requires the arm.** Another command that takes the arm cancels the running state. If that state has no `whenComplete()` transition, the state machine exits.
 * **A state whose command ends by itself, with no `whenComplete()` transition, also ends the state machine.** These `holdAt` commands never end, so this one runs until it is canceled.
 
 ## Driving the motor controller yourself

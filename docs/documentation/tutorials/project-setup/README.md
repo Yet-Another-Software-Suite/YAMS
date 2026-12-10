@@ -155,7 +155,7 @@ private void startSimulation(String name, Runnable simulationPeriodic) {
 Forget the first and the mechanism publishes no telemetry and ignores live tuning. Forget the second and it never moves in simulation.
 
 {% hint style="success" %}
-Run each mechanism's simulation in its own `Notifier`, as above, instead of calling it from `Robot.simulationPeriodic()`. The simulation then runs on its own thread, so it does not add to the time each robot loop takes, and every mechanism keeps stepping at a steady rate even when a loop runs long.
+Run each mechanism's simulation in its own `Notifier`, as above, instead of calling it from `Robot.simulationPeriodic()`. The simulation then runs on its own thread, so it does not add to the time each robot loop takes. Every mechanism keeps stepping at a steady rate, even when a loop runs long.
 
 The shared battery simulation is safe to use from several threads, so each mechanism can have its own `Notifier`.
 

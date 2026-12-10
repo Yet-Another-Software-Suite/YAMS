@@ -10,7 +10,7 @@ Every [`SwerveModuleConfig`](https://yams.yassrobotics.com/api-reference/java-re
 
 <figure><img src="../../.gitbook/assets/mech-module-how.png" alt="A swerve module seen from above, with its speed along the wheel and its angle. The drive motor uses velocity control to set how fast the wheel rolls. The azimuth motor uses position control with wrapping to set which way the wheel points. An absolute encoder tells the azimuth where the wheel is at startup. The module&#x27;s state is a SwerveModuleVelocity, a speed and an angle."><figcaption><p>One module is a drive motor, an azimuth motor and an absolute encoder.</p></figcaption></figure>
 
-A module has one job: make its wheel roll at a speed, pointing at an angle. The drive motor runs velocity control for the speed, and the azimuth motor runs position control for the angle. An absolute encoder tells the azimuth which way the wheel points when the robot turns on, because the azimuth motor's own encoder starts at zero wherever the wheel happens to be.
+A module has one job: make its wheel roll at a speed, pointing at an angle. The drive motor runs velocity control for the speed, and the azimuth motor runs position control for the angle. The azimuth motor's own encoder starts at zero wherever the wheel happens to be. So an absolute encoder tells the azimuth which way the wheel points when the robot turns on.
 
 Both motors are ordinary [`SmartMotorController`s](../../reference/editor/), each with its own [`SmartMotorControllerConfig`](../../reference/editor/config/), so everything about gearing, gains and current limits applies to them unchanged.
 
@@ -43,7 +43,7 @@ Module states are WPILib 2027 `SwerveModuleVelocity`s (the 2027 name for `Swerve
 
 ## Setting up a module on a real robot
 
-Finding each module's absolute encoder offset, checking which way the motors turn and tuning the azimuth and drive motors are steps in a tutorial now: see [Step 5: On the real robot](../../tutorials/swerve-drive/real-robot.md).
+These are steps in a tutorial now: finding each module's absolute encoder offset, checking which way the motors turn, and tuning the azimuth and drive motors. See [Step 5: On the real robot](../../tutorials/swerve-drive/real-robot.md).
 
 ## A fully configured module
 
@@ -206,7 +206,7 @@ If the robot stops short or will not creep, lower the deadband. If the wheels tw
 moduleConfig.withVelocityDeadband(MetersPerSecond.of(0.05));
 ```
 
-The deadband does not apply when the drive locks its wheels with [`lockPose()`](driving.md#locking-the-wheels-x-pattern): [`SwerveModule.setAzimuthAngle(Rotation2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control) uses [`SwerveModuleConfig.getLockedState(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#state-helpers), which turns the wheel to the lock angle at zero speed instead of holding it where it is. Azimuth [live tuning](../../how-to-tuning/live-tuning/swerve-drive.md) turns the wheels the same way, through [`SwerveDrive.setAzimuthAngles(Rotation2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving).
+The deadband does not apply when the drive locks its wheels with [`lockPose()`](driving.md#locking-the-wheels-x-pattern): [`SwerveModule.setAzimuthAngle(Rotation2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control) uses [`SwerveModuleConfig.getLockedState(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#state-helpers). It turns the wheel to the lock angle at zero speed, instead of holding it where it is. Azimuth [live tuning](../../how-to-tuning/live-tuning/swerve-drive.md) skips the deadband too: it sends forced states with [`SwerveDrive.setSwerveModuleStates(states, true)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving).
 
 ## Steer to drive coupling
 
@@ -226,7 +226,7 @@ Each module publishes its raw absolute encoder angle and its state under the dri
 
 ## How SwerveDrive uses each module
 
-[`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) computes one `SwerveModuleVelocity[]` per loop from the requested `ChassisVelocities` via kinematics, then calls [`setSwerveModuleState(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control) on each module. That call is also where [optimization and cosine compensation](swerve-module.md#optimization-and-cosine-compensation) are actually applied, so the state [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) asked for and the state a module actually drives to can differ slightly by design.
+[`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) computes one `SwerveModuleVelocity[]` per loop from the requested `ChassisVelocities` via kinematics, then calls [`setSwerveModuleState(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control) on each module. That call is also where [optimization and cosine compensation](swerve-module.md#optimization-and-cosine-compensation) are applied. So the state [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) asked for and the state a module actually drives to can differ slightly by design.
 
 ## Code reference
 

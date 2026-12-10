@@ -193,7 +193,7 @@ While the trigger is held the shooter holds 3000 RPM, and the feeder only runs w
 
 ## When a flywheel will not reach its speed
 
-A flywheel that reaches low speeds but not high ones, or that slows down more with every shot, is usually short of power and not badly tuned: see [when tuning does not help](../../tutorials/troubleshooting.md#when-tuning-does-not-help).
+A flywheel that reaches low speeds but not high ones, or slows down more with every shot, is usually short of power. It's probably not badly tuned: see [when tuning does not help](../../tutorials/troubleshooting.md#when-tuning-does-not-help).
 
 ## FlyWheelConfig options
 

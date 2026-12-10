@@ -14,7 +14,7 @@ Every option on this page is used on the real robot and in simulation unless it 
 
 <figure><img src="../../.gitbook/assets/mech-mecanum-locations.png" alt="A robot seen from above with X forward and Y left from its center. The front left wheel is at 7, 7 inches, the front right at 7, minus 7, the back left at minus 7, 7 and the back right at minus 7, minus 7. Beside it, MecanumDriveConfig.create takes each wheel&#x27;s motor followed by a Translation2d of its location."><figcaption><p>Each wheel's motor and its location, on an FTC drive with its wheels 14 inches apart.</p></figcaption></figure>
 
-Each wheel is given to the config as its motor and where it is from the center of the robot, X forward and Y left, in front left, front right, back left, back right order. The drive's kinematics are built from the locations.
+Each wheel is given to the config as its motor, and where it is from the center of the robot, X forward and Y left. Give them in front left, front right, back left, back right order. The drive's kinematics are built from the locations.
 
 [`MecanumDriveConfig.create`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#constructors) takes each motor followed by its location:
 
@@ -103,7 +103,7 @@ config.withMaximumWheelSpeed(MetersPerSecond.of(2.5))
 * **[`withMaximumWheelSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds)**: The fastest a wheel can go. When a move needs more, every wheel is slowed by the same factor.
 * **[`withMaximumChassisSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds)**: The fastest the robot should drive and turn. With both set, the slowdown also keeps the mix of driving and turning.
 
-Without [`withMaximumWheelSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds) nothing is limited, and wheels asked to go too fast each fall short by a different amount, which bends the robot's path. A wheel's top speed is its motor's free speed divided by the gear ratio, times the wheel's circumference: an A301 through its 27:1 gearbox on a 104 mm wheel tops out at about 2.7 m/s.
+Without [`withMaximumWheelSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds) nothing is limited. Wheels asked to go too fast each fall short by a different amount, which bends the robot's path. A wheel's top speed is its motor's free speed divided by the gear ratio, times the wheel's circumference. An A301 through its 27:1 gearbox on a 104 mm wheel tops out at about 2.7 m/s.
 
 These limit closed loop driving. Open loop driving is limited by the duty cycle instead, with [`setMaxOutput`](../../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop). The maximum wheel speed is also what turns open loop duty cycles into the `wheels/desired` telemetry.
 

@@ -114,7 +114,7 @@ The number is how many times the encoder turns for one turn of the mechanism. It
 
 Leave it out when the encoder is mounted 1:1 on the mechanism's output, which is the safest place for an absolute encoder. It throws a `SmartMotorControllerConfigurationException` if no external encoder is configured.
 
-On an A301 it is the gearing from the A301's output shaft, where its absolute encoder is, to the mechanism: for example, 3 for a 3:1 chain after the A301's gearbox.
+On an A301 it is the gearing from the A301's output shaft, where its absolute encoder is, to the mechanism. For example, 3 for a 3:1 chain after the A301's gearbox.
 
 {% hint style="warning" %}
 A number above 1 makes the encoder turn further than the mechanism, so it reaches its wrap point sooner. YAMS prints a warning for it. It's safe to ignore **only** if the travel between the hard stops, times the gearing, is less than one turn: see [Only gear an absolute encoder if it cannot wrap](encoders.md#only-gear-an-absolute-encoder-if-it-cannot-wrap).
@@ -172,7 +172,7 @@ Chooses which encoder the closed loop controller follows. The default is `true`:
 .withUseExternalFeedbackEncoder(false)
 ```
 
-**Not the same everywhere.** On a SPARK, Thrifty Nova or A301, `false` still uses an absolute external encoder for the starting position, as in the picture. On a TalonFX or TalonFXS, `false` stops YAMS using the external encoder at all: the built in encoder starts from [`withStartingPosition`](encoders.md#withstartingposition), and setting the external encoder's inversion or gearing then throws a `SmartMotorControllerConfigurationException`.
+**Not the same everywhere.** On a SPARK, Thrifty Nova or A301, `false` still uses an absolute external encoder for the starting position, as in the picture. On a TalonFX or TalonFXS, `false` stops YAMS using the external encoder at all. The built in encoder starts from [`withStartingPosition`](encoders.md#withstartingposition). Setting the external encoder's inversion or gearing then throws a `SmartMotorControllerConfigurationException`.
 
 | TalonFX                                 | TalonFXS                                | SPARK MAX / Flex | Thrifty Nova | A301 |
 | --------------------------------------- | --------------------------------------- | ---------------- | ------------ | ---- |
@@ -259,7 +259,7 @@ The zero offset and the wrapping range work together, and the order matters: **t
 What this means in practice:
 
 * **The white lines tell you where the wrap is only when there is no zero offset.** Once an offset is set, work from the mechanism's zero instead.
-* **Set the zero offset first, then choose the range.** With the offset at the mechanism's zero and wrapping over \[-0.5, 0.5), a 1:1 encoder wraps as far from zero as it can, however it was installed.
+* **Set the zero offset first, then choose the range.** Put the offset at the mechanism's zero, and wrap over \[-0.5, 0.5). Then a 1:1 encoder wraps as far from zero as it can, however it was installed.
 * **A geared encoder is still limited to one turn.** The same rule applies to the encoder's own shaft: 180° of the encoder is `180° / gearing` of the mechanism. See [Only gear an absolute encoder if it cannot wrap](encoders.md#only-gear-an-absolute-encoder-if-it-cannot-wrap).
 
 #### Where each motor controller applies them
@@ -274,7 +274,7 @@ The wrap point only moves with the zero offset because the offset is applied fir
 | A301 absolute encoder                                | By YAMS                     | By YAMS, after the offset                             |
 
 {% hint style="warning" %}
-**Gearing does not move the wrap point.** The zero offset is given in mechanism angle and converted for you, but the wrapping range is always one rotation of the **encoder's own shaft**. On a geared encoder, wrapping over \[-0.5, 0.5) wraps `180° / gearing` of the mechanism from zero, not 180°. See [Only gear an absolute encoder if it cannot wrap](encoders.md#only-gear-an-absolute-encoder-if-it-cannot-wrap).
+**Gearing does not move the wrap point.** The zero offset is given in mechanism angle and converted for you. But the wrapping range is always one rotation of the **encoder's own shaft**. On a geared encoder, wrapping over \[-0.5, 0.5) wraps `180° / gearing` of the mechanism from zero, not 180°. See [Only gear an absolute encoder if it cannot wrap](encoders.md#only-gear-an-absolute-encoder-if-it-cannot-wrap).
 {% endhint %}
 
 {% hint style="info" %}

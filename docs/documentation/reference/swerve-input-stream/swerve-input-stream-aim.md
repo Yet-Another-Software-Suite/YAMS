@@ -71,7 +71,7 @@ Aiming at a target is not the same as shooting on the move. The stream turns the
 
 <figure><img src="../../.gitbook/assets/sis-aim-lookahead.gif" alt="Animation of a robot driving to the right with a faded copy of itself a short way ahead along its velocity. A grey dashed line runs from the robot to the target, and an orange dashed line runs from the faded copy to the target. The robot turns to the direction of the orange line."><figcaption><p>The robot turns to the direction it will need a moment from now.</p></figcaption></figure>
 
-A game piece leaves the robot a moment after the aim was calculated: the camera, the loop, the motors and the feed all take time, and the robot keeps moving through all of it. Add those delays together for a starting value, then tune it. It is often 100 to 200 milliseconds.
+A game piece leaves the robot a moment after the aim was calculated. The camera, the loop, the motors and the feed all take time, and the robot keeps moving through all of it. Add those delays together for a starting value, then tune it. It is often 100 to 200 milliseconds.
 
 ```java
 input.withAimLookahead(Milliseconds.of(150));
@@ -110,7 +110,7 @@ input.withAimHeadingOffset(Rotation2d.fromDegrees(180));
 
 **How to use it:** the offset is the angle from the front of the robot to the direction the shooter points, counter-clockwise positive. A shooter out of the back is 180 degrees, out of the left side is 90 degrees, and out of the right side is -90 degrees. A small offset, such as 2 degrees, also works as a trim for a shooter that throws slightly to one side.
 
-The version with a `BooleanSupplier` lets one stream serve two mechanisms: aim the front at a target for an intake, and turn the offset on while a shooter on the back is in use.
+The version with a `BooleanSupplier` lets one stream serve two mechanisms. Aim the front at a target for an intake, and turn the offset on while a shooter on the back is in use.
 
 ### Aim lock
 

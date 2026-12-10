@@ -15,7 +15,7 @@ Checks the drive wheel feedforward `Force` you can pass to `setVelocity(velocity
 * **`testConvertToVoltageMatchesDCMotorPhysics`**: `convertToVoltage` for 10 N on a NEO equals `DCMotor.getVoltage` of the matching rotor torque at zero speed: only the resistive voltage, with no back EMF.
 * **`testConvertToCurrentMatchesDCMotorPhysics`**: `convertToCurrent` for 25 N on a Kraken X60 equals `DCMotor.getCurrent` of the matching rotor torque.
 * **`testSetpointFeedforwardForceOptionalTracking`**: `setVelocity(500 RPM, 5 N)` records a feedforward force of 5 N. `setVelocity(500 RPM)` clears it, and so does `setVelocity(500 RPM, null)`. Runs on each motor controller.
-* **`testFeedforwardForceProducesMotorOutput`**: with a zero velocity setpoint and zero PID gains, a 0 N force gives a duty cycle of 0, and an 8 N force gives a duty cycle above 0.01 after one second of simulation. Runs on each motor controller.
+* **`testFeedforwardForceProducesMotorOutput`**: with a zero velocity setpoint and zero PID gains, a 0 N force gives a duty cycle of 0. An 8 N force gives a duty cycle above 0.01 after one second of simulation. Runs on each motor controller.
 
 ## Run it
 

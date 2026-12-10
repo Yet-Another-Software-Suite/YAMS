@@ -57,6 +57,6 @@ Set [`withLength`](../../reference/mechanism-configs/arm-config.md#withlength) a
 [Step 5 of the Arm tutorial](../../tutorials/arm/tune.md) walks through tuning an arm, and [Tuning order](../../how-to-tuning/live-tuning/#tuning-order) lists the order with the keys to watch. What sets an arm apart:
 
 * **kG comes first, found with the arm level.** Gravity pulls hardest on a level arm. `ArmFeedforward` scales kG by the cosine of the angle, so a kG that holds the arm level holds it everywhere.
-* **Zero must really be level.** If the encoder is a few degrees off, kG is applied at the wrong strength and the arm sags at some angles and drifts up at others.
+* **Zero must really be level.** If the encoder is a few degrees off, kG is applied at the wrong strength. The arm sags at some angles and drifts up at others.
 * **Straight up needs no kG.** Check the arm near vertical too, where kP alone holds it.
 * **A game piece changes the gains.** Test it loaded. If it needs different gains, put them in a second [slot](../../reference/editor/config/closed-loop-control.md#slots): [How do I control a mechanism that carries a game piece?](../../how-to-mechanisms/how-do-i-control-a-mechanism-that-carries-a-game-piece.md) shows how.

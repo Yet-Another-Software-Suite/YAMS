@@ -61,7 +61,7 @@ A pivot is tuned like an arm without the kG step: follow [Step 5 of the Arm tuto
 * **Check both directions.** Cables and hoses drag more one way than the other, and more near the end of the travel. Tune kS and kP where the drag is worst.
 * **Tune it while tracking.** A turret that aims at a target has a setpoint that never stops moving. Drive and spin the robot while it tracks, and raise kV and kP until it stays on target.
 * **Check the seam.** With continuous wrapping, command a move across the wrapping point and check it takes the short way.
-* **Check the unwind.** With soft limits, command an angle just past a limit and check the turret goes the long way round to reach it, or stops at the limit.
+* **Check the unwind.** With soft limits, command an angle just past a limit. Check the turret goes the long way round to reach it, or stops at the limit.
 {% endtab %}
 
 {% tab title="Wrist" %}

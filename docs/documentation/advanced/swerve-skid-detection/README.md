@@ -19,7 +19,7 @@ This page is a reference: where to learn the math, why the gyro's turn rate matt
 The WPILib pages below are written for WPILib 2026. The ideas are the same in 2027, though some classes were renamed: `SwerveModuleState` is `SwerveModuleVelocity` (with `.velocity` instead of `.speed`), and `ChassisSpeeds` is `ChassisVelocities`.
 {% endhint %}
 
-* **[Orbit 1690 Online Software Sessions](https://www.chiefdelphi.com/t/orbit-1690-online-software-sessions/467221) (Chief Delphi)**: Where this method comes from: subtract the part of each wheel's velocity that comes from the robot turning, then compare what is left across all four wheels.
+* **[Orbit 1690 Online Software Sessions](https://www.chiefdelphi.com/t/orbit-1690-online-software-sessions/467221) (Chief Delphi)**: Where this method comes from. Subtract the part of each wheel's velocity that comes from the robot turning. Then compare what is left across all four wheels.
 * **WPILib [Swerve Drive Kinematics](https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/swerve-drive-kinematics.html)**: How module positions `(x, y)` and `SwerveModuleVelocity` vectors relate to chassis linear and angular velocity.
 * **WPILib [Pose Estimators](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html)**: How `SwerveDrivePoseEstimator` fuses wheel odometry with vision and why bad wheel deltas shift the pose estimate until vision corrects it.
 
@@ -38,7 +38,7 @@ Two traps catch first attempts:
 * **Never work out `ω` from the same wheels you're checking.** If you pass `kinematics.toChassisVelocities(states).omega` into the skid check, the slipping wheels bend the turn rate it calculates.
   * Example: a 0.6 m square chassis drives straight at 1.0 m/s, with both left wheels slipping to 1.6 m/s. The wheels report a turn of `−0.50 rad/s` that isn't happening. The ratio drops to `1.26`, below a `1.35` threshold, so the skid is missed.
   * The gyro's real rate (`0 rad/s`) gives the true ratio of `1.60`.
-* **Apply the low-speed cutoff (a deadband) to the slowest wheel, not the fastest.** The ratio divides by the slowest wheel's speed, so near zero a little encoder noise makes it huge. If you only check that the fastest wheel is above `0.10 m/s`, wheels at `0.12` and `0.08 m/s` give a false `1.50` ratio. Skipping the check until the slowest wheel is above `0.20 m/s` removes those false skids.
+* **Apply the low-speed cutoff (a deadband) to the slowest wheel, not the fastest.** The ratio divides by the slowest wheel's speed, so near zero a little encoder noise makes it huge. Say you only check that the fastest wheel is above `0.10 m/s`. Then wheels at `0.12` and `0.08 m/s` give a false `1.50` ratio. Skipping the check until the slowest wheel is above `0.20 m/s` removes those false skids.
 
 <figure><img src="../../.gitbook/assets/swerve-skid-detection-gyro-vs-wheels.png" alt="Left: the skid ratio for a slipping left pair, a solid green line from the gyro that crosses the 1.35 threshold and reaches 1.60, and a dashed red line from the wheel fit that stays under it at 1.26. Right: an illustrated skid ratio over 4 seconds that sits near 1.0, rises above 1.35 during a shove and falls back, with the deadband shaded at the start."><figcaption><p>Left: a 0.6 m square chassis at 1.0 m/s with its left wheels slipping. The wheel fit hides the skid below 1.35, while the gyro catches it at 1.60. Right: an illustration, not a recording from the example, of the skid ratio during a 4 second drive with a defensive shove. The slowest-wheel deadband hides the start, and while the ratio is above the threshold the slipping wheel's travel comes from the gripping wheels.</p></figcaption></figure>
 
@@ -66,7 +66,7 @@ These are the settings in the example that go with each piece of advice:
 
 * **Start with a high threshold, so normal acceleration does not look like a skid**: `SKID_RATIO_THRESHOLD = 1.35` in `Constants.SkidConstants`
 * **Do not let encoder noise at crawling speeds divide by almost zero**: `MIN_MODULE_TRANSLATIONAL_SPEED = MetersPerSecond.of(0.20)` (applied to the **slowest** module)
-* **Keep odometry moving when only one wheel slips**: `SkidDetector.detect(...)` returns a `Result` whose `slippingModules()` says which wheels slip, and `correctSlippingDeltas(...)` gives each slipping wheel the travel the gripping wheels measured.
+* **Keep odometry moving when only one wheel slips**: `SkidDetector.detect(...)` returns a `Result`, whose `slippingModules()` says which wheels slip. `correctSlippingDeltas(...)` gives each slipping wheel the travel the gripping wheels measured.
 * **Check your gyro's sign before trusting skid ratios**: The yaw rate you pass to `detect(...)`: counterclockwise positive (`+Z` up), as in WPILib's [Coordinate System](https://docs.wpilib.org/en/stable/docs/software/basic-programming/coordinate-system.html)
 
 ## WPILib building blocks

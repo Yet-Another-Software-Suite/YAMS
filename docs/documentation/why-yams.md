@@ -77,7 +77,7 @@ Changing `kP` from 4 to 6 and seeing the mechanism respond takes seconds, not th
 
 ## Loop overruns
 
-Heavy subsystems whose telemetry, simulation, and visualization code is created from scratch can push the 20 ms robot loop toward or past its budget, especially when multiple mechanisms run simultaneously. YAMS's telemetry and simulation paths are tightly optimized and only run the work that the verbosity level requires; `LOW` publishes only the fields you actually need for competition, keeping loop time predictable.
+Telemetry, simulation and visualization code written from scratch can be heavy. It can push the 20 ms robot loop toward or past its budget, especially with several mechanisms running at once. YAMS's telemetry and simulation are tightly optimized, and only do the work the verbosity level asks for. `LOW` publishes only the fields you need for competition, which keeps loop time predictable.
 
 The SystemCore, which YAMS 2027 runs on, has plenty of processing headroom, so running `TelemetryVerbosity.HIGH` with multiple mechanisms active is not a practical loop time concern.
 
@@ -87,7 +87,7 @@ YAMS enforces mechanism safety automatically:
 
 * **Hard limits** are enforced in simulation as physical stops: the mechanism cannot travel past them.
 * **Soft limits** are pushed to the motor controller, so the closed-loop controller respects them independent of your command logic.
-* **Misconfigured limits** throw an exception when the code starts (for example, a lower limit greater than the upper limit), so the mistake shows up in testing rather than during a match.
+* **Misconfigured limits** throw an exception when the code starts, such as a lower limit greater than the upper limit. So the mistake shows up in testing, not during a match.
 
 You can also set a **temperature cutoff** with [`withTemperatureCutoff`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings), which stops the motor if it overheats.
 

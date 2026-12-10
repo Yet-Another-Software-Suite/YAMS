@@ -33,7 +33,7 @@ Checks that a pivot moves in simulation on every supported motor controller, sta
 
   Sections: SPARK MAX following a SPARK Flex; Nova (trapezoidal profile) following a SPARK MAX; SPARK MAX with an exponential profile following a SPARK Flex; A301 following a SPARK MAX; SPARK MAX following an A301.
 * **`PivotTest.SimStartsAtStartingPosition`**: A SPARK MAX pivot with a 45 degree starting position has its simulation at 45 degrees as soon as the [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) is built, without calling `SetupSimulation()`.
-* **`PivotTest.ContinuousTurnsPastWhereItWraps`**: a SPARK MAX pivot with continuous wrapping over 0 to 1 rotation, starting at 0.9 rotations and driven at 0.5 duty cycle for 1 s, turns past 1.05 rotations instead of stopping where it wraps.
+* **`PivotTest.ContinuousTurnsPastWhereItWraps`**: a SPARK MAX pivot wraps continuously over 0 to 1 rotation. Started at 0.9 rotations and driven at 0.5 duty cycle for 1 s, it turns past 1.05 rotations instead of stopping where it wraps.
 * **`PivotTest.PivotNeverLocksUpWithASimulationThread`**: On a SPARK MAX, a `Pivot`'s `SimIterate()` runs on its own thread every millisecond while the robot loop drives the motor and runs `UpdateTelemetry()` 300 times. That loop finishes within 30 s and the simulation keeps stepping. A lockup ends the test run with a failure instead of hanging it.
 
 ## Run it

@@ -11,7 +11,7 @@ Checks `SwerveDriveConfig.withGyroHeadingAxis(GyroAxis)`, for a gyro mounted on 
 
 ## Tests
 
-* **`yawHeadingFollowsGyroZ`**: with `YAW`, turning the gyro around its Z axis through 0, 45, 89, 91, 135, 179, 181, 270 and 359°, then back through 181, 90, 0, -90 and -179°, gives that heading, wrapped to ±180°.
+* **`yawHeadingFollowsGyroZ`**: with `YAW`, turning the gyro around its Z axis gives that heading, wrapped to ±180°. The gyro turns through 0, 45, 89, 91, 135, 179, 181, 270 and 359°, then back through 181, 90, 0, -90 and -179°.
 * **`rollHeadingFollowsGyroX`**: With `ROLL`, turning the gyro about its X axis through the same angles gives the same headings.
 * **`pitchHeadingFollowsGyroYPastAQuarterRotation`**: With `PITCH`, turning the gyro about its Y axis through the same angles gives the same headings, past a quarter rotation, which a `Rotation3d`'s pitch alone cannot reach.
 * **`inversionAppliesToTheChosenAxis`**: With `ROLL` and inverted, a 30° gyro roll gives a heading of -30°.
