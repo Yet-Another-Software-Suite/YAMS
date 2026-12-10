@@ -4,7 +4,7 @@ icon: sliders
 
 # How do I configure and tune an arm?
 
-The steps to set up an [arm](../understanding/arms/README.md), in the order to do them, and what is different about tuning one. An arm with a brake has more to check after these: see [How do I use an arm with a brake?](how-do-i-use-an-arm-with-a-brake.md#tuning-an-arm-with-a-brake).
+The steps to set up an [arm](../understanding/arms/README.md), in the order to do them, and what is different about tuning one. An arm with a brake has more to check after these: see [How do I use an arm with a brake?](how-do-i-use-an-arm-with-a-brake.md#check-the-arm-with-its-brake).
 
 Do the configuration steps first, in simulation, then tune the real arm with [live tuning](../how-to-tuning/live-tuning/README.md). Tuning something that is configured wrong wastes the time.
 

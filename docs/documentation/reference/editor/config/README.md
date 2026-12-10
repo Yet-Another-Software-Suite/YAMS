@@ -64,7 +64,7 @@ Every option on the following pages has a table showing where it works. The [mot
 
 Many of these depend on where the closed loop runs, which is explained in [where the loop runs](closed-loop-control.md#where-the-loop-runs).
 
-## Changing a config later
+## Change a config later
 
 Most options can be changed while the robot runs through [live tuning](../../../how-to-tuning/live-tuning/), which is the quickest way to find gains and limits. Once you have them, put the numbers back in the config so they survive a restart.
 

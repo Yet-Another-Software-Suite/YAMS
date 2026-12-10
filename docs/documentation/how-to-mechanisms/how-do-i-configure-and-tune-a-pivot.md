@@ -4,7 +4,7 @@ icon: sliders
 
 # How do I configure and tune a pivot?
 
-The steps to set up a [pivot](../understanding/turrets-wrists/README.md), in the order to do them, and what is different about tuning one. [Turret or wrist?](../understanding/turrets-wrists/turret-or-wrist.md) covers what changes for each.
+The steps to set up a [pivot](../understanding/turrets-wrists/README.md), in the order to do them, and what is different about tuning one. [Turrets and wrists compared](../understanding/turrets-wrists/turret-or-wrist.md) covers what changes for each.
 
 Do the configuration steps first, in simulation, then tune the real pivot with [live tuning](../how-to-tuning/live-tuning/README.md). Tuning something that is configured wrong wastes the time.
 

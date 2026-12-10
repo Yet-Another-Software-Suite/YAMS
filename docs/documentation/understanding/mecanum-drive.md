@@ -246,7 +246,7 @@ A joystick's forward is negative Y and its right is positive X, so the sticks ar
 * Pushing left strafes left.
 * Pushing the right stick left turns counterclockwise.
 
-## Driving the wheels yourself
+## Drive the wheels yourself
 
 For anything the commands don't cover, call the drive's functions from your own command. Closed loop: [`setRobotRelativeChassisSpeeds`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop), [`setFieldRelativeChassisSpeeds`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop) and [`setWheelVelocities`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop). Open loop: [`driveCartesian`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop), [`drivePolar`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop), [`setWheelDutyCycles`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) and [`setWheelVoltages`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop), as WPILib's [`MecanumDrive`](../../api-reference/java-reference/mecanum/mecanum-drive.md) does. [MecanumDrive](../../api-reference/java-reference/mecanum/mecanum-drive.md) in the API reference lists them all.
 

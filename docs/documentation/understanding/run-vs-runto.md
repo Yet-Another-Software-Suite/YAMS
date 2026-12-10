@@ -7,7 +7,7 @@ icon: play
 
 # When mechanism commands end
 
-Every YAMS mechanism gives you three kinds of command: [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) (also called [`setAngle`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) or [`setHeight`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), and [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) with [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control). They differ in one way that matters a lot: when they end. This page explains that, and what happens to the motor and to your default command afterwards. The full list of commands for each mechanism is in [Controlling a mechanism](../reference/controlling-a-mechanism.md).
+Every YAMS mechanism gives you three kinds of command: [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) (also called [`setAngle`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) or [`setHeight`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories)), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), and [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) with [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control). They differ in one way that matters a lot: when they end. This page explains that, and what happens to the motor and to your default command afterwards. The full list of commands for each mechanism is in [Mechanism commands and setpoints](../reference/controlling-a-mechanism.md).
 
 You need to know what a command and a default command are. [WPILib's command-based docs](https://docs.wpilib.org/en/stable/docs/software/commandbased/index.html) cover both.
 
@@ -149,7 +149,7 @@ public Command scoreHigh()
 {% endtab %}
 {% endtabs %}
 
-## Stopping the motor
+## Stop the motor
 
 To let the motor go, run [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories). It stops the closed loop and outputs zero.
 
@@ -162,7 +162,7 @@ You can also call `setDutyCycleSetpoint(0)` at the end of your own command. The 
 When [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) or [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control) ends, the closed loop starts again and drives toward the last closed loop target, if there was one. So [`set(0).withTimeout(1)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) on a flywheel that was at 4000 RPM spins it back up after a second, unless another command takes over. Use [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) as a default command, or follow it with the command you want next.
 {% endhint %}
 
-## Which one do I use?
+## Choose a command
 
 ```
 Should the motor be off, or only get a voltage?

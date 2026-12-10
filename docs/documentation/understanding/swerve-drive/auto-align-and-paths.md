@@ -33,7 +33,7 @@ Use the version with tolerances whenever something has to happen after the robot
 The auto-align gains, and the drive and azimuth motor gains, can be tuned from a dashboard without redeploying. See [Tune a swerve drive](../../how-to-tuning/live-tuning/swerve-drive.md).
 {% endhint %}
 
-## Following PathPlanner paths
+## Follow PathPlanner paths
 
 [`setRobotRelativeChassisSpeeds`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) has an overload that accepts a per-module drive-wheel feedforward `Force[]` (FL, FR, BL, BR order, matching module order) alongside the `ChassisVelocities`:
 

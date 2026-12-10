@@ -6,7 +6,7 @@ icon: compass
 
 The gyro tells a [`SwerveDrive`](./) which way the robot faces, so it can drive field relative and keep its pose. This page covers giving the drive its gyro, inverting it, gyros mounted on their side, and reading the heading back. [Field relative and robot relative speeds](driving.md#field-relative-and-robot-relative-speeds) explains how the drive uses the heading.
 
-## Giving the drive its gyro
+## Give the drive its gyro
 
 [`SwerveDriveConfig.withRotation(Supplier<Rotation3d>)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), or [`withGyro`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), which is the same method, gives [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) the gyro. The supplier returns the gyro's full attitude, such as `pigeon::getRotation3d` or `imu::getRotation3d`: its yaw is the robot's heading, and its roll and pitch are the robot's tilt. Odometry starts from the gyro's heading, and vision measurements can correct it.
 
@@ -35,7 +35,7 @@ config.withGyro(pigeon::getRotation3d)
 
 The gyro's attitude is rotated into the robot's frame first, then [`withGyroInverted`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) is applied to the resulting heading.
 
-## Reading the heading
+## Read the heading
 
 [`SwerveDrive.getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) (and [`SwerveDriveConfig.getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#gyro) returns the robot's attitude after the heading axis and inversion are applied. Its yaw (`getZ()`, or `toRotation2d()`) is the heading, wrapped to +/-180 degrees, and its roll and pitch are the robot's tilt. In simulation, [`SwerveDrive.getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) returns the simulated heading with no tilt.
 
@@ -47,6 +47,6 @@ Rotation2d heading = drive.getGyroRotation3d().toRotation2d();
 [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis), [`withGyroHeadingAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and [`getGyroRotation3d`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) are Java only. C++ takes a heading with `WithGyro(std::function<wpi::units::degree_t()>)` and reads it back with `GetGyroAngle()`.
 {% endhint %}
 
-## Correcting drift while turning
+## Correct drift while turning
 
 [`withGyroVelocity`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and [`withGyroAngularVelocityScaleFactor`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) correct the path of a robot that drives and turns at the same time, using how fast the gyro says the robot is turning. [`withGyroAngularVelocityScaleFactor`](../../reference/mechanism-configs/swerve-drive-config.md#withgyroangularvelocityscalefactor) explains how to find the value.

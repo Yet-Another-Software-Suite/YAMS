@@ -91,7 +91,7 @@ Smooths a step setpoint with a [tracking differentiator](../../understanding/adr
 
 Leave out the parameters for the method's defaults. They are checked when the controller is built, since some depend on the control period. Building throws a `SmartMotorControllerConfigurationException` when the motor config also has a motion profile, since both shape the setpoint.
 
-## Reading the config
+## Read the config
 
 * **[`getSystemOrder()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)**: The system order, if set.
 * **[`getSettlingTime()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters), `getInputDelay()`**: The time, if set.
@@ -123,7 +123,7 @@ It does not limit or ramp its output: clamp it, and use a WPILib `SlewRateLimite
 * **[`initialize(b0, period)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#setup)**: Gives the config the `b0` and control period it needs, works out the gains, and starts at zero. Call it first.
 * **[`calculate(measurement, setpoint)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step)**: One control step. Returns the output.
 * **[`calculate(measurement, setpoint, appliedOutput)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step)**: One step, telling the observer what the actuator applied since the last one.
-* **[`calculate(measurement, now, next, appliedOutput)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step)**: One step on a moving setpoint, such as a motion profile's: [`ADRCController.Reference(value, rate)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller) for the setpoint now and one period ahead. `Reference.still(value)` is a setpoint standing still. See [ADRC and motion profiles](../../understanding/adrc-controllers/adrc-motion-profiles.md#feeding-the-profile).
+* **[`calculate(measurement, now, next, appliedOutput)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#running-a-step)**: One step on a moving setpoint, such as a motion profile's: [`ADRCController.Reference(value, rate)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller) for the setpoint now and one period ahead. `Reference.still(value)` is a setpoint standing still. See [ADRC and motion profiles](../../understanding/adrc-controllers/adrc-motion-profiles.md#how-the-profile-reaches-the-adrc).
 * **[`reset(measurement)`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#resetting)**: Starts the observer at a measurement.
 * **[`getEstimatedDisturbance()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)**: The estimated total disturbance. Divide by `b0` to see it in volts.
 * **[`getEstimatedStates()`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller#getters)**: The observer's estimates: the measurement, its derivatives, then the disturbance.

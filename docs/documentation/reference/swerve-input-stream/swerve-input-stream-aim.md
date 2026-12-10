@@ -4,7 +4,7 @@ icon: crosshairs
 
 # Heading and aim modes
 
-A [`SwerveInputStream`](./) normally turns the robot at the rate the rotation stick asks for. This page covers the other ways it can turn the robot: facing a heading, aiming at a target, and holding the heading while it drives. Build the stream first, as [Building a stream](./#building-a-stream) shows.
+A [`SwerveInputStream`](./) normally turns the robot at the rate the rotation stick asks for. This page covers the other ways it can turn the robot: facing a heading, aiming at a target, and holding the heading while it drives. Build the stream first, as [Build a stream](./#build-a-stream) shows.
 
 In the examples, `input` is your stream and `driverController` is the `CommandGamepad` from the [Swerve Drive tutorial](../../tutorials/swerve-drive/). Its buttons are `Trigger`s, which can be passed wherever a `BooleanSupplier` is expected. The methods are the same in Commands v2 and Commands v3, and C++ has each one in PascalCase.
 
@@ -122,7 +122,7 @@ Trigger aimed = input.aimLock(Degrees.of(2));
 
 The lock only updates while the stream is being read, and it is false whenever aiming is not enabled. C++ has `IsAimLocked(tolerance)` and no trigger version.
 
-### Building your own aim
+### Build your own aim
 
 Two methods expose the pieces the aim mode is made of:
 

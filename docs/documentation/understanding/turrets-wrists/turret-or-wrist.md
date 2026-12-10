@@ -2,7 +2,7 @@
 icon: rotate
 ---
 
-# Turret or wrist?
+# Turrets and wrists compared
 
 A turret and a wrist are both a [`Pivot`](./), but they are measured, limited and moved differently.
 

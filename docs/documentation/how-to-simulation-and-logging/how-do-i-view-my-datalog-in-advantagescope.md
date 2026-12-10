@@ -93,7 +93,7 @@ The same three changes, with `WithDataLogName`. From the [C++ swerve example](ht
     .WithDataLogName("Swerve/" + moduleName))
 ```
 
-The azimuth motor takes a `yams::telemetry::SmartMotorControllerTelemetryConfig` with `.WithDataLogName(...)`, as on the [Telemetry](../understanding/telemetry.md#recording-a-match-to-a-datalog) page.
+The azimuth motor takes a `yams::telemetry::SmartMotorControllerTelemetryConfig` with `.WithDataLogName(...)`, as on the [Telemetry](../understanding/telemetry.md#record-a-match-to-a-datalog) page.
 {% endtab %}
 {% endtabs %}
 

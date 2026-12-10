@@ -70,7 +70,7 @@ No motor controller runs an LQR itself: it needs a model, matrix math and a Kalm
 
 For most arms, elevators and flywheels, 50 Hz is enough.
 
-## LQR or PID?
+## Choose between LQR and PID
 
 |                  | PID                                    | LQR                                                 |
 | ---------------- | -------------------------------------- | --------------------------------------------------- |

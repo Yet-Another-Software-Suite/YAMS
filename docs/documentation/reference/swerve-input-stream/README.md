@@ -25,7 +25,7 @@ This page covers building a stream and shaping the sticks. Two more pages cover 
 * [Heading and aim modes](swerve-input-stream-aim.md): facing a heading, aiming at a target, and driving without turning.
 * [Input stream telemetry and live tuning](swerve-input-stream-telemetry.md): what a stream publishes, and changing it from a dashboard.
 
-## Building a stream
+## Build a stream
 
 [`SwerveInputStream.of(drive, x, y)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) is the base factory, translation axes only. [`SwerveInputStream.of(drive, x, y, rot)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) (or the matching constructor) adds an angular velocity axis, and the `new SwerveInputStream(drive, x, y, headingX, headingY)` constructor adds heading axes for point-and-hold control instead. [`drive`](../../../api-reference/java-reference/swerve/swerve-drive.md#commands) is your YAMS [`SwerveDrive`](../../../api-reference/java-reference/swerve/swerve-drive.md). From there, `with*()` methods layer on deadbanding, scaling and a non-linear response.
 
@@ -172,7 +172,7 @@ driverController.leftBumper().onTrue(Commands.runOnce(() ->
 Pressing the left bumper swaps the aim target from the speaker to the amp. The default command keeps reading the exact same `input` instance; it just starts computing `ChassisVelocities` toward a different pose the moment the mutation happens.
 
 {% hint style="info" %}
-[`clone()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#utility) is the one method here that doesn't change the stream. It returns an independent copy. Use it to make a second variant of a stream from a shared base, without one affecting the other. See [Copying a stream](./#copying-a-stream) below.
+[`clone()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#utility) is the one method here that doesn't change the stream. It returns an independent copy. Use it to make a second variant of a stream from a shared base, without one affecting the other. See [Copy a stream](./#copy-a-stream) below.
 {% endhint %}
 
 ## From stick to velocity
@@ -379,7 +379,7 @@ driverController.leftBumper()
     .onFalse(Commands.runOnce(() -> drive.getConfig().withCenterOfRotation(Meters.of(0), Meters.of(0))));
 ```
 
-## Copying a stream
+## Copy a stream
 
 [`clone()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#utility) is the only method on this page that doesn't mutate the original; it returns an independent copy that shares the base stream's configuration at the moment it was called. Changing the copy afterward, or changing the original, doesn't affect the other. A clone has no [telemetry](swerve-input-stream-telemetry.md); call [`withTelemetry`](../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods) on it if it needs its own.
 
@@ -387,7 +387,7 @@ driverController.leftBumper()
 SwerveInputStream headingStream = input.clone();
 ```
 
-## Turning to a heading, aiming, and telemetry
+## Heading, aim and telemetry
 
 * [Heading and aim modes](swerve-input-stream-aim.md): [`withHeadingControl`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#drive-modes), [`withHeading`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration), [`withAim`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#drive-modes) and its options, and [`withTranslationOnly`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#drive-modes).
 * [Input stream telemetry and live tuning](swerve-input-stream-telemetry.md): [`withTelemetry`](../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods), the rotation controller's inputs, and the `Live Tuning` command.

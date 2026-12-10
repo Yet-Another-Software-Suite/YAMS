@@ -41,7 +41,7 @@ import yams.core.mechanisms.swerve.SwerveModule;
 
 Module states are WPILib 2027 `SwerveModuleVelocity`s (the 2027 name for `SwerveModuleState`).
 
-## Setting up a module on a real robot
+## Set up a module on a real robot
 
 These are steps in a tutorial now: finding each module's absolute encoder offset, checking which way the motors turn, and tuning the azimuth and drive motors. See [Step 5: On the real robot](../../tutorials/swerve-drive/real-robot.md).
 
@@ -206,7 +206,7 @@ If the robot stops short or will not creep, lower the deadband. If the wheels tw
 moduleConfig.withVelocityDeadband(MetersPerSecond.of(0.05));
 ```
 
-The deadband does not apply when the drive locks its wheels with [`lockPose()`](driving.md#locking-the-wheels-x-pattern): [`SwerveModule.setAzimuthAngle(Rotation2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control) uses [`SwerveModuleConfig.getLockedState(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#state-helpers). It turns the wheel to the lock angle at zero speed, instead of holding it where it is. Azimuth [live tuning](../../how-to-tuning/live-tuning/swerve-drive.md) skips the deadband too: it sends forced states with [`SwerveDrive.setSwerveModuleStates(states, true)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving).
+The deadband does not apply when the drive locks its wheels with [`lockPose()`](driving.md#lock-the-wheels-x-pattern): [`SwerveModule.setAzimuthAngle(Rotation2d)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control) uses [`SwerveModuleConfig.getLockedState(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#state-helpers). It turns the wheel to the lock angle at zero speed, instead of holding it where it is. Azimuth [live tuning](../../how-to-tuning/live-tuning/swerve-drive.md) skips the deadband too: it sends forced states with [`SwerveDrive.setSwerveModuleStates(states, true)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving).
 
 ## Steer to drive coupling
 

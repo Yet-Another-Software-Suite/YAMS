@@ -2,7 +2,7 @@
 icon: steering-wheel
 ---
 
-# Driving
+# Drive commands and functions
 
 This page covers how to drive a [`SwerveDrive`](./):
 
@@ -89,7 +89,7 @@ public class SwerveMechanism implements Mechanism
 [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#lifecycle) is what updates the pose estimate, so it must be called every loop even if you do not look at the telemetry.
 {% endhint %}
 
-## Driving functions
+## Drive functions
 
 These set what the drive does and return at once. They are what the commands above are built on.
 
@@ -127,7 +127,7 @@ SwerveInputStream input =
 setDefaultCommand(run(() -> drive.setFieldRelativeChassisSpeeds(input.get())));
 ```
 
-## Locking the wheels (X pattern)
+## Lock the wheels (X pattern)
 
 [`SwerveDrive.lockPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) turns every wheel to point at the robot center (each module's angle from its [`withLocation(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) without driving it. On a rectangular chassis the four wheels form an X, so the robot resists being pushed. Call it every loop for as long as the lock should hold:
 
@@ -166,7 +166,7 @@ To turn every module to exactly one angle without driving, as the azimuth live t
 [`lockPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) is not compatible with AdvantageKit, like the other [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) methods that command the modules directly.
 {% endhint %}
 
-## Asking where it is
+## Where the robot is
 
 * **[`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)**: The estimated position and heading on the field.
 * **[`getRobotRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), [`getFieldRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)**: How the robot is moving now.

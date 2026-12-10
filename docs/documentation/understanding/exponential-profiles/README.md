@@ -6,7 +6,7 @@ icon: chart-line
 
 This page explains what an exponential profile is, when to use one, and how YAMS sets one up. [How do I tune an exponential profile?](../../how-to-tuning/how-do-i-tune-an-exponential-profile.md) tunes one on a real mechanism, and [How do I use exponential profiles?](../../how-to-motor-controllers-and-sensors/how-do-i-use-exponential-profiles.md) is the short version.
 
-## What is a motion profile?
+## What a motion profile does
 
 A motion profile is a trajectory that defines how a mechanism should move from one position to another over time. Jumping to a target position instantly would take infinite acceleration. Instead, a motion profile makes a smooth path that respects your system's physical limits.
 
@@ -125,7 +125,7 @@ From there you adjust kV and kA directly, either [live](../../how-to-tuning/how-
 .withExponentialProfile(Volts.of(10), RotationsPerSecond.of(2), RotationsPerSecondPerSecond.of(8))
 ```
 
-### Creating constraints
+### Create the constraints
 
 YAMS provides factory methods to create exponential profile constraints for common mechanism types. These are fragments: `gearing` is your [`MechanismGearing`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/mechanism-gearing), the same one you give [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).
 
@@ -180,7 +180,7 @@ ExponentialProfile.Constraints constraints = ExponentialProfilePIDController.cre
 
 {% endtabs %}
 
-### Using with SmartMotorControllerConfig
+### Use it with SmartMotorControllerConfig
 
 ```java
 SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)

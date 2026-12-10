@@ -15,7 +15,7 @@ The built-in commands, [`run`](https://yams.yassrobotics.com/api-reference/java-
 
 This page shows each case.
 
-[Controlling a mechanism](../reference/controlling-a-mechanism.md#setpoint-functions) lists every setpoint function for each mechanism.
+[Mechanism commands and setpoints](../reference/controlling-a-mechanism.md#setpoint-functions) lists every setpoint function for each mechanism.
 
 <figure><img src="../.gitbook/assets/setpoint-two-ways.png" alt="Two paths to the same SmartMotorController. A command helper such as arm.run returns a Command that requires the subsystem; a button binding or auto sequence schedules it, and the scheduler stops it when another command needs the mechanism. A direct setpoint method such as arm.setMechanismPositionSetpoint returns nothing and sets the target at once; it is called from your own code, such as a custom command, an IO class or a state machine, and nothing is scheduled."><figcaption><p>A built-in command and a setpoint function end at the same motor controller.</p></figcaption></figure>
 

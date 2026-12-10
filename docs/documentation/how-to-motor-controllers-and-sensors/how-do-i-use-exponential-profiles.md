@@ -33,7 +33,7 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
 
 [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) must come **before** [`withExponentialProfile`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), because the profile is calculated from the gearing at that moment. This form also makes the closed loop work in meters (see [How do I tune my elevator in rotations instead of meters?](how-to-disable-linear-closed-loop-control.md)).
 
-There are helpers for arms, flywheels and custom limits too: see [creating constraints](../understanding/exponential-profiles/README.md#creating-constraints).
+There are helpers for arms, flywheels and custom limits too: see [creating constraints](../understanding/exponential-profiles/README.md#create-the-constraints).
 
 ## When should I use one?
 

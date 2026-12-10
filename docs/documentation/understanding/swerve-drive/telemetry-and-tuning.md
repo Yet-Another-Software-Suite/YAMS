@@ -66,7 +66,7 @@ config.withTelemetry("swerve", TelemetryVerbosity.HIGH);
 The `modules/drive/*` and `modules/azimuth/*` fields are **shared across every module**, not per-module. You can't tune one module's PID or setpoint on its own this way. It applies the same gains and setpoint to every module on the drive at once.
 {% endhint %}
 
-### Using `SwerveDriveTelemetryConfig` directly
+### Use `SwerveDriveTelemetryConfig` directly
 
 Pass a [`SwerveDriveTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-telemetry-config) instead of a verbosity level when you need more control than a preset. For example, to turn off the auto-align tuning fields, or to send telemetry to a DataLog instead of NetworkTables during competition:
 
@@ -158,7 +158,7 @@ At `HIGH` verbosity the drive publishes a tuning command, `NT:/Tuning/<name>/Liv
 | SwerveModuleVelocity                                 | `state`                                               |       |       |    ✓   |
 | Absolute encoder offset, in degrees (tunable)        | `absoluteEncoderOffset`, under `Tuning/<driveName>/modules/<moduleName>` |       |       |    ✓   |
 
-### Changing the absolute encoder offset on the robot
+### Change the absolute encoder offset on the robot
 
 Each module's tuning table has `absoluteEncoderOffset`, which starts at the module's offset. Write a new one there, or call [`SwerveModule.setAbsoluteEncoderOffset(Angle)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module) (C++ `SetAbsoluteEncoderOffset`), and the module uses it right away, robot enabled or not:
 
@@ -168,7 +168,7 @@ Each module's tuning table has `absoluteEncoderOffset`, which starts at the modu
 
 See [Telemetry](../telemetry.md) for how struct-encoded fields and verbosity presets work across YAMS generally.
 
-### Using `SwerveModuleTelemetryConfig` directly
+### Use `SwerveModuleTelemetryConfig` directly
 
 Pass a [`SwerveModuleTelemetryConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-telemetry-config) instead of a verbosity level to send one module's telemetry somewhere specific. For example, to nest its DataLog entries under the parent drive's prefix:
 

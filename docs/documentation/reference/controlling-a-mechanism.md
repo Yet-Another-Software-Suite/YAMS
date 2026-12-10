@@ -5,7 +5,7 @@ description: >-
 icon: gamepad
 ---
 
-# Controlling a mechanism
+# Mechanism commands and setpoints
 
 An [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), a [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot), an [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) and a [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) are controlled the same way. This page lists what each one gives you, in one table per job, so the mechanism pages do not have to repeat it. If you have not built a mechanism yet, start with the [Arm tutorial](../tutorials/arm/).
 
@@ -115,7 +115,7 @@ A position or velocity setpoint function starts the closed loop if it was stoppe
 The setpoint functions do not require the subsystem, so nothing stops two callers fighting over the target. Prefer the commands unless you need these.
 {% endhint %}
 
-## Asking where it is
+## Where the mechanism is
 
 <figure><img src="../.gitbook/assets/mech-triggers.png" alt="A number line from minus 30 to 120 degrees with a mechanism at 72 degrees. near 80 within 10 is true. between 0 and 60 is false. gte 45 is true. lte 45 is false. max and min, at the ends of the travel, are false. Each is a Trigger, and the is functions such as isNear give the same answers as booleans."><figcaption><p>The same questions as Triggers or as booleans.</p></figcaption></figure>
 

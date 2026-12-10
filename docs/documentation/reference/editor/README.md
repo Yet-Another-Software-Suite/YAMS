@@ -62,7 +62,7 @@ A mechanism config such as [`ArmConfig`](https://yams.yassrobotics.com/api-refer
 
 ## Simulation without a mechanism
 
-A mechanism class simulates its motor for you. A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) used on its own needs [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) and [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) called every loop: see [Running the simulation](config/simulation.md#running-the-simulation).
+A mechanism class simulates its motor for you. A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) used on its own needs [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) and [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) called every loop: see [Run the simulation](config/simulation.md#run-the-simulation).
 
 ## Learn more about motors
 

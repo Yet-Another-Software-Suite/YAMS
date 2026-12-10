@@ -14,7 +14,7 @@ Following WPILib, an arm is at 0° when it is parallel to the ground and 90° wh
 
 If your mechanism does not need gravity accounted for, because it turns about a vertical axis or is balanced, use a [Pivot](../turrets-wrists/README.md) instead.
 
-## Creating an arm
+## Create an arm
 
 This is the shape of an arm class, not a complete file: the imports and the motor controller object (`spark`, a `SparkMax`) are left out. [Step 2 of the Arm tutorial](../../tutorials/arm/mechanism.md) builds the complete file. The code is the same for Commands v2 and Commands v3 except for the package you import from and the class that owns the mechanism.
 
@@ -110,9 +110,9 @@ The options in `motorConfig` are explained in [SmartMotorControllerConfig](../..
 The gains (`kP` of 4, `kG` of 0.3, `kV` of 1.2) and the profile are placeholders. In simulation the arm should move to its target and hold there, perhaps with some overshoot or sag. On your robot they will be wrong: [Step 5 of the Arm tutorial](../../tutorials/arm/tune.md) finds the real ones.
 {% endhint %}
 
-## Controlling an arm
+## Control an arm
 
-An arm takes `Angle` targets: [`arm.setAngle(Degrees.of(45))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) goes to 45° and holds it, [`arm.runTo(Degrees.of(45), Degrees.of(2))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) ends when it gets there, and [`arm.getAngle()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) reads where it is. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
+An arm takes `Angle` targets: [`arm.setAngle(Degrees.of(45))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) goes to 45° and holds it, [`arm.runTo(Degrees.of(45), Degrees.of(2))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) ends when it gets there, and [`arm.getAngle()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#state-queries) reads where it is. [Mechanism commands and setpoints](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
 
 ## Absolute encoders
 

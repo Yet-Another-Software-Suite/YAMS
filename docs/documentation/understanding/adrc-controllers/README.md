@@ -6,7 +6,7 @@ icon: wave-square
 
 **ADRC in YAMS was written by FRC Team 8331**, who contributed it to YAMS. This page explains how it works and how it compares to PID and LQR. To set one up, see [How do I use ADRC instead of PID?](../../how-to-tuning/how-do-i-use-adrc.md).
 
-## What is ADRC?
+## The idea behind ADRC
 
 **Active disturbance rejection control (ADRC)** treats everything that pushes a mechanism off course as one unknown: gravity, friction, back-EMF, a game piece, a wrong model. It estimates that unknown every loop and cancels it, so the rest of the controller only has to drive a simple, ideal mechanism.
 
@@ -89,13 +89,13 @@ The observer absorbs a `b0` that is off by up to a factor of two: whatever the m
 
 <figure><img src="../../.gitbook/assets/adrc-shooter-graph.png" alt="An AdvantageScope graph of the ADRC shooter stepping from 0 to 50, down to 25 and up to 75 rotations per second. The yellow measured speed reaches each blue setpoint step within about half a second. The red motor voltage spikes on each step, then holds at about 6.5 volts at 50 rotations per second, 3 volts at 25 and 9.3 volts at 75, the voltage each speed needs, with no kV."><figcaption><p>The shooter finds the voltage each speed needs without a kV.</p></figcaption></figure>
 
-## Following a motion profile
+## Follow a motion profile
 
 With a [motion profile](../exponential-profiles/README.md) on the motor config, YAMS gives the ADRC the profile's state now, and its state one loop ahead. A second order position loop's observer also models the motor's back-EMF.
 
 Together, they let a mechanism follow the profile closely and stop on its goal. A 12:1 pivot stayed within 1.5° of its profile and overshot by at most 1.1°. Fed only the profile's position, it trailed by up to 32°. [ADRC and motion profiles](adrc-motion-profiles.md) explains why both are needed.
 
-## Smoothing the setpoint without a profile
+## Smooth the setpoint without a profile
 
 A **tracking differentiator** is a filter in front of the ADRC that turns a step setpoint into a glide, for a mechanism with no motion profile. Start with the `LD` method and one parameter, a time constant in seconds:
 
@@ -109,7 +109,7 @@ new ADRCConfig()
 
 YAMS refuses a tracking differentiator and a motion profile together, since both shape the setpoint. [Tracking differentiators](adrc-tracking-differentiators.md) covers every method, its parameters, how they compare and how to tune one.
 
-## ADRC, PID or LQR?
+## Choose between ADRC, PID and LQR
 
 |                      | PID + feedforward                    | LQR                                 | ADRC                             |
 | -------------------- | ------------------------------------ | ----------------------------------- | -------------------------------- |
@@ -125,7 +125,7 @@ Reach for ADRC when a mechanism's load changes, or its gravity and friction are 
 
 At `HIGH` verbosity, the ADRC publishes under the motor's `closedloop/adrc/` entry. `b0`, `settlingTime` and `bandwidthScale` are also tunable under `NT:/Tuning`. See [ADRC keys](../../reference/keys-and-units.md#adrc-keys).
 
-## Using it without a mechanism
+## Use it without a mechanism
 
 [`ADRCController`](https://yams.yassrobotics.com/api-reference/java-reference/math/adrc-controller) also runs on its own, like a WPILib `PIDController`:
 

@@ -14,7 +14,7 @@ The motor turns a drum or sprocket through a gearbox, and the drum pulls the car
 
 A vertical elevator has to hold its carriage up, which is what the `kG` term of [`ElevatorFeedforward`](../../reference/editor/config/feedforward.md#withfeedforward) is for.
 
-## Creating an elevator
+## Create an elevator
 
 This is the shape of an elevator class, not a complete file: the imports and the motor controller object (`spark`, a `SparkMax`) are left out. [Step 2 of the Elevator tutorial](../../tutorials/elevator/mechanism.md) builds the complete file. The code is the same for Commands v2 and Commands v3 except for the package you import from and the class that owns the mechanism.
 
@@ -110,9 +110,9 @@ The options in `motorConfig` are explained in [SmartMotorControllerConfig](../..
 The gains (`kP` of 4, `kG` of 0.4, `kV` of 3.5) and the profile are placeholders. In simulation the carriage should rise to its target and hold there, perhaps with some overshoot or sag. On your robot they will be wrong: the [Elevator tutorial](../../tutorials/elevator/) finds the real ones.
 {% endhint %}
 
-## Controlling an elevator
+## Control an elevator
 
-An elevator takes `Distance` targets: [`elevator.setHeight(Meters.of(1.2))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) goes to 1.2 m and holds it, [`elevator.runTo(Meters.of(1.2), Centimeters.of(2))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) ends when it gets there, and [`elevator.getHeight()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries) reads where it is. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
+An elevator takes `Distance` targets: [`elevator.setHeight(Meters.of(1.2))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) goes to 1.2 m and holds it, [`elevator.runTo(Meters.of(1.2), Centimeters.of(2))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) ends when it gets there, and [`elevator.getHeight()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#state-queries) reads where it is. [Mechanism commands and setpoints](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
 
 ## Hard limits and soft limits
 

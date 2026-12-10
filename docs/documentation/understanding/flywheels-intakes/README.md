@@ -17,7 +17,7 @@ An arm or an elevator goes to a position. A flywheel goes to a speed.
 
 A roller that only ever needs a voltage is still a [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel): put its motor in [`ControlMode.OPEN_LOOP`](../../reference/editor/config/motor-basics.md#withcontrolmode) and drive it with [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle) or [`setVoltage`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#setvoltage-voltage-volts), as in [Intakes, rollers and feeders](intakes-rollers-feeders.md).
 
-## Creating a flywheel
+## Create a flywheel
 
 This is the shape of a shooter class, not a complete file: the imports and the motor controller object (`spark`, a `SparkMax`) are left out. [Step 2 of the Shooter/FlyWheels tutorial](../../tutorials/shooter-flywheels/mechanism.md) builds the complete file. The code is the same for Commands v2 and Commands v3 except for the package you import from and the class that owns the mechanism.
 
@@ -107,9 +107,9 @@ In the rest of your code, `shooter` is the `ShooterSubsystem` (or `ShooterMechan
 The gains (`kP` of 0.1, `kS` of 0.1, `kV` of 0.12) are placeholders. In simulation the wheel should spin up close to the speed you ask for, perhaps settling a little under or over it. On your robot they will be wrong: the [Shooter/FlyWheels tutorial](../../tutorials/shooter-flywheels/tune.md) finds the real ones.
 {% endhint %}
 
-## Controlling a flywheel
+## Control a flywheel
 
-A flywheel takes speed targets: [`flywheel.run(RPM.of(3000))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity) spins at 3000 RPM until interrupted, [`flywheel.runTo(RPM.of(3000), RPM.of(100))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#runto-angularvelocity-velocity-angularvelocity-tolerance) ends once it is at speed, and [`flywheel.getSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#state-queries) reads how fast it is going. [Controlling a mechanism](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
+A flywheel takes speed targets: [`flywheel.run(RPM.of(3000))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity) spins at 3000 RPM until interrupted, [`flywheel.runTo(RPM.of(3000), RPM.of(100))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#runto-angularvelocity-velocity-angularvelocity-tolerance) ends once it is at speed, and [`flywheel.getSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#state-queries) reads how fast it is going. [Mechanism commands and setpoints](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
 
 A shooter subsystem usually wraps them in a few command factories:
 
@@ -178,7 +178,7 @@ Make [`set(0)`](https://yams.yassrobotics.com/api-reference/java-reference/mecha
 * A speed of zero is a closed loop target. So the motor would brake the wheel to a stop against its momentum, drawing current to do it.
 * `set(0)` turns the closed loop off and lets the wheel coast down, with `MotorMode.COAST`.
 
-## Shooting
+## Shoot game pieces
 
 A shot is two flywheels working together: the shooter spins up, and a feeder pushes the game piece in once the shooter is at speed. Gate the feeder on the shooter's `atSpeed` trigger:
 

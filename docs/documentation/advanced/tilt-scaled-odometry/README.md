@@ -73,7 +73,7 @@ The example adds a second pose estimate beside the one YAMS keeps, so it needs n
   * Read about it in: [Pose Estimators](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html)
   * In YAMS: [`drive.getModulePositions()`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose)
 * **The robot's heading**
-  * Read about it in: [Reading the heading](../../understanding/swerve-drive/gyro.md#reading-the-heading)
+  * Read about it in: [Read the heading](../../understanding/swerve-drive/gyro.md#read-the-heading)
   * In YAMS: [`drive.getGyroRotation3d().toRotation2d()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro), the gyro's own heading. Not [`drive.getRotation()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro): that is YAMS's estimated heading, which vision and [`zeroOdometryHeading()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) change.
 * **A pose estimate from the scaled wheel distances**
   * Read about it in: [The tilt-scaled odometry example](the-example.md)
