@@ -11,7 +11,7 @@ icon: simplybuilt
 
 [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) finds the absolute angle of a mechanism that turns more than once, usually a turret, from two absolute encoders. Each encoder sits on a pinion with a different tooth count, and both pinions mesh with the same gear. Neither encoder knows the angle on its own, but the pair of readings is unique over a much longer travel than either one.
 
-This page explains how it works and what to know before you choose it. The pages under it set it up step by step and fix it when it misbehaves.
+This page explains how it works and what to know before you choose it. To set it up, see [How do I set up EasyCRT?](../../how-to-motor-controllers-and-sensors/how-do-i-set-up-easycrt.md). To fix it when it misbehaves, see [How do I troubleshoot EasyCRT?](../../how-to-motor-controllers-and-sensors/how-do-i-troubleshoot-easycrt.md).
 
 ## How it works
 
@@ -54,10 +54,10 @@ CRT is not the only way to find the absolute angle of your turret. Choose whatev
 | [`solve(a, b, min, max)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods)     | `Solve(a, b, min, max)` | The same, for travel that is not centered on zero.           |
 | [`getUniqueRange()`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods)          | `GetUniqueRange()`      | How far the shared gear can turn before the readings repeat. |
 
-`solve` returns an empty `Optional` (`std::nullopt` in C++) when the two readings do not agree on one angle. Everything else (choosing gears, zeroing, inversion, gear trains, checking your margin) is something you do yourself, with [Set up EasyCRT](setup.md).
+`solve` returns an empty `Optional` (`std::nullopt` in C++) when the two readings do not agree on one angle. Everything else (choosing gears, zeroing, inversion, gear trains, checking your margin) is something you do yourself, with [How do I set up EasyCRT?](../../how-to-motor-controllers-and-sensors/how-do-i-set-up-easycrt.md).
 
 ## More on EasyCRT
 
-* **[Set up EasyCRT](setup.md)**: Choosing tooth counts, zeroing the encoders, solving once at startup and seeding the motor, and checking the margin.
+* **[How do I set up EasyCRT?](../../how-to-motor-controllers-and-sensors/how-do-i-set-up-easycrt.md)**: Choosing tooth counts, zeroing the encoders, solving once at startup and seeding the motor, and checking the margin.
 * **[Gear layouts](layouts.md)**: The four places to put the pinions, layout 4's conversion, and travel that is not centered on zero.
-* **[Troubleshooting EasyCRT](troubleshooting.md)**: Why `solve` comes back empty or wrong, and a checklist.
+* **[How do I troubleshoot EasyCRT?](../../how-to-motor-controllers-and-sensors/how-do-i-troubleshoot-easycrt.md)**: Why `solve` comes back empty or wrong, and a checklist.

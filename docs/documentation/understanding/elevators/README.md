@@ -129,7 +129,7 @@ An [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mecha
 | Page | What it covers |
 | --- | --- |
 | [Kinds of elevator](kinds.md) | How the motor moves it, how the stages are rigged, and constant force springs. |
-| [Configure and tune an elevator](configure-and-tune.md) | The configuration steps in order, and what is different about tuning an elevator. |
+| [How do I configure and tune an elevator?](../../how-to-mechanisms/how-do-i-configure-and-tune-an-elevator.md) | The configuration steps in order, and what is different about tuning an elevator. |
 
 ## Code reference
 

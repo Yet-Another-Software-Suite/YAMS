@@ -4,7 +4,7 @@ icon: gears
 
 # Gear layouts
 
-There are four common places to put [EasyCRT](./)'s two encoder pinions on a turret. In every one, the gear both pinions mesh with is the shared gear, and its tooth count is what you give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt). [Set up EasyCRT](setup.md) has the code for layouts 1, 2 and 3.
+There are four common places to put [EasyCRT](./)'s two encoder pinions on a turret. In every one, the gear both pinions mesh with is the shared gear, and its tooth count is what you give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt). [How do I set up EasyCRT?](../../how-to-motor-controllers-and-sensors/how-do-i-set-up-easycrt.md) has the code for layouts 1, 2 and 3.
 
 <figure><img src="../../.gitbook/assets/easycrt-layouts.png" alt="Four EasyCRT gear layouts: pinions on the turret gear, on the drive gear, on a common gear, or on a second gear on the drive shaft"><figcaption><p>The four places to put the CRT pinions. Not to scale.</p></figcaption></figure>
 
@@ -34,7 +34,7 @@ You can also give [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-r
 
 </details>
 
-The code is in [Solve once at startup and seed the motor](setup.md#solve-once-at-startup-and-seed-the-motor).
+The code is in [Solve once at startup and seed the motor](../../how-to-motor-controllers-and-sensors/how-do-i-set-up-easycrt.md#solve-once-at-startup-and-seed-the-motor).
 
 ## Layout 4: CRT gears on the drive shaft
 

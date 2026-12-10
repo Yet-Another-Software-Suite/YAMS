@@ -2,11 +2,11 @@
 icon: sliders
 ---
 
-# Configure and tune a pivot
+# How do I configure and tune a pivot?
 
-The steps to set up a [pivot](./), in the order to do them, and what is different about tuning one. [Turret or wrist?](turret-or-wrist.md) covers what changes for each.
+The steps to set up a [pivot](../understanding/turrets-wrists/README.md), in the order to do them, and what is different about tuning one. [Turret or wrist?](../understanding/turrets-wrists/turret-or-wrist.md) covers what changes for each.
 
-Do the configuration steps first, in simulation, then tune the real pivot with [live tuning](../../how-to-tuning/live-tuning/). Tuning something that is configured wrong wastes the time.
+Do the configuration steps first, in simulation, then tune the real pivot with [live tuning](../how-to-tuning/live-tuning/README.md). Tuning something that is configured wrong wastes the time.
 
 {% hint style="danger" %}
 Like all tuning, this can be dangerous. Keep clear of the mechanism, start with low current limits and small moves, and practice in simulation first.
@@ -18,37 +18,37 @@ Like all tuning, this can be dangerous. Keep clear of the mechanism, start with 
 {% step %}
 ### Set the gearing
 
-Give the reduction from the motor to the pivot with [`withGearing`](../../reference/editor/config/gearing-and-units.md#withgearing).
+Give the reduction from the motor to the pivot with [`withGearing`](../reference/editor/config/gearing-and-units.md#withgearing).
 {% endstep %}
 
 {% step %}
 ### Choose the positive direction
 
-For a turret, counter-clockwise seen from above is positive, to match the robot's heading. Apply a small positive voltage and flip [`withMotorInverted`](../../reference/editor/config/motor-basics.md#withmotorinverted) if it turns the other way.
+For a turret, counter-clockwise seen from above is positive, to match the robot's heading. Apply a small positive voltage and flip [`withMotorInverted`](../reference/editor/config/motor-basics.md#withmotorinverted) if it turns the other way.
 {% endstep %}
 
 {% step %}
 ### Choose where zero is
 
-A turret's zero is usually pointing at the robot's front. A wrist's zero is usually in line with its arm. Set an absolute encoder's [zero offset](../../reference/editor/config/encoders.md#withexternalencoderzerooffset), or a [starting position](../../reference/editor/config/encoders.md#withstartingposition).
+A turret's zero is usually pointing at the robot's front. A wrist's zero is usually in line with its arm. Set an absolute encoder's [zero offset](../reference/editor/config/encoders.md#withexternalencoderzerooffset), or a [starting position](../reference/editor/config/encoders.md#withstartingposition).
 {% endstep %}
 
 {% step %}
 ### Wrap it or limit it
 
-A turret that can spin forever gets [`withContinuousWrapping`](../../reference/editor/config/closed-loop-control.md#withcontinuouswrapping) and no soft limits. Everything else gets [`withSoftLimits`](../../reference/editor/config/limits-and-protection.md#withsoftlimits), inside [`withHardLimits`](../../reference/mechanism-configs/shared-options.md#withhardlimits). If its absolute encoder must read across zero, add [`withWrapping`](../../reference/editor/config/encoders.md#withwrapping): it sets the encoder's range without the closed loop wrapping, so it works with soft limits.
+A turret that can spin forever gets [`withContinuousWrapping`](../reference/editor/config/closed-loop-control.md#withcontinuouswrapping) and no soft limits. Everything else gets [`withSoftLimits`](../reference/editor/config/limits-and-protection.md#withsoftlimits), inside [`withHardLimits`](../reference/mechanism-configs/shared-options.md#withhardlimits). If its absolute encoder must read across zero, add [`withWrapping`](../reference/editor/config/encoders.md#withwrapping): it sets the encoder's range without the closed loop wrapping, so it works with soft limits.
 {% endstep %}
 
 {% step %}
 ### Describe it to the simulator
 
-Set [`withMomentOfInertia`](../../reference/editor/config/simulation.md#withmomentofinertia) on the motor config.
+Set [`withMomentOfInertia`](../reference/editor/config/simulation.md#withmomentofinertia) on the motor config.
 {% endstep %}
 {% endstepper %}
 
 ## What is different when tuning a pivot
 
-A pivot is tuned like an arm without the kG step: follow [Step 5 of the Arm tutorial](../../tutorials/arm/tune.md), and see [Tuning order](../../how-to-tuning/live-tuning/#tuning-order) for the keys to watch. What sets a pivot apart:
+A pivot is tuned like an arm without the kG step: follow [Step 5 of the Arm tutorial](../tutorials/arm/tune.md), and see [Tuning order](../how-to-tuning/live-tuning/README.md#tuning-order) for the keys to watch. What sets a pivot apart:
 
 * **There is no kG.** Start with kS: raise it until the pivot is just about to move, in each direction, and use the smaller value.
 * **Friction varies with direction and position.** Cables and hoses drag more one way, and more near the ends of the travel. Tune where the drag is worst.

@@ -2,7 +2,7 @@
 icon: folder-tree
 ---
 
-# Organizing configs in constants
+# How do I organize configs in constants?
 
 As your robot grows, managing configuration across multiple subsystems can become unwieldy. YAMS supports a clean pattern where you define all your configs in a centralized Constants file, then bind them to subsystems at construction time using `.withSubsystem()`.
 
@@ -305,7 +305,7 @@ public class ArmSubsystem extends SubsystemBase {
 
 ## After live tuning: copy the values into Constants
 
-[Live tuning](../how-to-tuning/live-tuning/) changes gains while the robot runs, but the values are lost when the code restarts. With this pattern the gains live in `Constants`, so that is where you copy them:
+[Live tuning](../how-to-tuning/live-tuning/README.md) changes gains while the robot runs, but the values are lost when the code restarts. With this pattern the gains live in `Constants`, so that is where you copy them:
 
 ```java
 // Before

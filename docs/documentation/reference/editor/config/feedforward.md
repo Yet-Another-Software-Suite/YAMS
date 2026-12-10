@@ -79,7 +79,7 @@ An [exponential profile](../../../understanding/exponential-profiles/README.md) 
 
 A mechanism with an exponential profile needs both pairs: the profile's to plan the move, and the feedforward's to follow it. Do not copy one pair into the other. The profile's values are often set higher than the feedforward's, so the plan asks for less than the motor can give and leaves voltage in reserve.
 
-[Measuring kV and kA](../../../understanding/exponential-profiles/tune.md#measure-kv-and-ka) on the exponential profiles page measures the profile's pair, and [refining the profile live](../../../understanding/exponential-profiles/tune.md#refine-the-profile-live) tunes them.
+[Measuring kV and kA](../../../how-to-tuning/how-do-i-tune-an-exponential-profile.md#measure-kv-and-ka) on the exponential profiles page measures the profile's pair, and [refining the profile live](../../../how-to-tuning/how-do-i-tune-an-exponential-profile.md#refine-the-profile-live) tunes them.
 
 ### Slots
 

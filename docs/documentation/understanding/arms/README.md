@@ -134,8 +134,8 @@ An [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms
 
 | Page | What it covers |
 | --- | --- |
-| [Arms with a brake](brakes.md) | Resting the motor on a brake module, automatic or manual, and tuning with one. |
-| [Configure and tune an arm](configure-and-tune.md) | The configuration steps in order, and what is different about tuning an arm. |
+| [How do I use an arm with a brake?](../../how-to-mechanisms/how-do-i-use-an-arm-with-a-brake.md) | Resting the motor on a brake module, automatic or manual, and tuning with one. |
+| [How do I configure and tune an arm?](../../how-to-mechanisms/how-do-i-configure-and-tune-an-arm.md) | The configuration steps in order, and what is different about tuning an arm. |
 
 ## Code reference
 

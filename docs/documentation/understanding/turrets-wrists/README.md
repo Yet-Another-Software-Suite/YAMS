@@ -109,7 +109,7 @@ The options in `motorConfig` are explained in [SmartMotorControllerConfig](../..
 In the rest of your code, `turret` is the `TurretSubsystem` (or `TurretMechanism`), and `pivot` is the YAMS [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) inside it.
 
 {% hint style="info" %}
-The gains (`kP` of 4, `kS` of 0.1, `kV` of 0.5) and the profile are placeholders. In simulation the turret should turn to its target and stop there, perhaps with some overshoot. On your robot they will be wrong: tune them with [Configure and tune a pivot](configure-and-tune.md).
+The gains (`kP` of 4, `kS` of 0.1, `kV` of 0.5) and the profile are placeholders. In simulation the turret should turn to its target and stop there, perhaps with some overshoot. On your robot they will be wrong: tune them with [How do I configure and tune a pivot?](../../how-to-mechanisms/how-do-i-configure-and-tune-a-pivot.md).
 {% endhint %}
 
 ## Controlling a pivot
@@ -133,7 +133,7 @@ A [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanism
 | Page | What it covers |
 | --- | --- |
 | [Turret or wrist?](turret-or-wrist.md) | How a turret and a wrist differ in their angle, limits and moves. |
-| [Configure and tune a pivot](configure-and-tune.md) | The configuration steps in order, and what is different about tuning a pivot. |
+| [How do I configure and tune a pivot?](../../how-to-mechanisms/how-do-i-configure-and-tune-a-pivot.md) | The configuration steps in order, and what is different about tuning a pivot. |
 
 ## Code reference
 

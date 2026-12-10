@@ -5,7 +5,7 @@ description: >-
 icon: lightbulb-exclamation-on
 ---
 
-# Sensors
+# How do I use a sensor?
 
 YAMS simulates your mechanisms well, but most sensors have no simulation of their own: in simulation a beam break never breaks and a limit switch is never pressed. A YAMS `Sensor` fixes that.
 

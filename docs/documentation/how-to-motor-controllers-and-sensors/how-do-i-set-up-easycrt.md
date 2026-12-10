@@ -2,15 +2,15 @@
 icon: list-check
 ---
 
-# Set up EasyCRT
+# How do I set up EasyCRT?
 
-How to set up [EasyCRT](./) on a turret: choose the pinions, zero the encoders, solve once at startup, and check the margin. [Gear layouts](layouts.md) covers where the pinions can go, and [Troubleshooting EasyCRT](troubleshooting.md) what to do when `solve` comes back empty.
+How to set up [EasyCRT](../understanding/easycrt/README.md) on a turret: choose the pinions, zero the encoders, solve once at startup, and check the margin. [Gear layouts](../understanding/easycrt/layouts.md) covers where the pinions can go, and [How do I troubleshoot EasyCRT?](how-do-i-troubleshoot-easycrt.md) what to do when `solve` comes back empty.
 
 {% hint style="info" %}
-Coming from the 2026 `EasyCRTConfig` API? See [Upgrading from 2026 to 2027](../../upgrading/upgrading-from-2026-to-2027.md#easycrt) for the before and after.
+Coming from the 2026 `EasyCRTConfig` API? See [Upgrading from 2026 to 2027](../upgrading/upgrading-from-2026-to-2027.md#easycrt) for the before and after.
 {% endhint %}
 
-The API is on [EasyCRT](./#the-api). `solve` returns an empty `Optional` (`std::nullopt` in C++) when the two readings do not agree on one angle, so your code has to handle that.
+The API is on [EasyCRT](../understanding/easycrt/README.md#the-api). `solve` returns an empty `Optional` (`std::nullopt` in C++) when the two readings do not agree on one angle, so your code has to handle that.
 
 {% stepper %}
 {% step %}
@@ -57,14 +57,14 @@ wpi::units::turn_t range = yams::units::EasyCRT{200, 19, 21}.GetUniqueRange(); /
 {% step %}
 ### Zero the encoders and check their direction
 
-<figure><img src="../../.gitbook/assets/easycrt-zeroing.gif" alt="Animation: the turret is moved to the middle of its travel, both absolute encoders are zeroed there, and solve then reports angles either side of zero"><figcaption><p>Center the turret, zero both encoders there, then check both directions.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/easycrt-zeroing.gif" alt="Animation: the turret is moved to the middle of its travel, both absolute encoders are zeroed there, and solve then reports angles either side of zero"><figcaption><p>Center the turret, zero both encoders there, then check both directions.</p></figcaption></figure>
 
-<figure><img src="../../.gitbook/assets/easycrt-encoder-direction.gif" alt="Animation: with encoder B counting down, solve returns empty; after inverting encoder B so both count up, solve returns the turret angle"><figcaption><p>Both encoders have to count up when the turret turns in its positive direction.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/easycrt-encoder-direction.gif" alt="Animation: with encoder B counting down, solve returns empty; after inverting encoder B so both count up, solve returns the turret angle"><figcaption><p>Both encoders have to count up when the turret turns in its positive direction.</p></figcaption></figure>
 
 [`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) takes the two readings as they are, so the encoders have to be set up first:
 
 * **Zero both encoders with the mechanism at zero.** Use the vendor tool to set each encoder's offset. If an encoder cannot store an offset, subtract it yourself: [`crt.solve(encoderA.get().minus(offsetA), encoderB.get().minus(offsetB))`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods).
-* **Both encoders must count up when the mechanism moves in its positive direction.** A pinion turns the opposite way to the gear it meshes with. So the direction depends on the layout (see [Gear layouts](layouts.md)). Set the direction on the encoder, or negate the reading before passing it in.
+* **Both encoders must count up when the mechanism moves in its positive direction.** A pinion turns the opposite way to the gear it meshes with. So the direction depends on the layout (see [Gear layouts](../understanding/easycrt/layouts.md)). Set the direction on the encoder, or negate the reading before passing it in.
 * **Read while the mechanism is still.** The two readings are taken one after the other, so any motion between them looks like disagreement.
 
 {% hint style="warning" %}
@@ -77,7 +77,7 @@ Set each offset and inversion in one place only: on the encoder, or in your code
 {% step %}
 ### Solve once at startup and seed the motor
 
-Where the pinions mesh decides which tooth count to give EasyCRT. This is the code for layouts 1, 2 and 3, where the pinions mesh with the turret gear, or with a gear that only meshes with it. Give EasyCRT the turret gear's tooth count, and `solve` returns the turret angle. For layout 4, or travel that isn't centered on zero, see [Gear layouts](layouts.md).
+Where the pinions mesh decides which tooth count to give EasyCRT. This is the code for layouts 1, 2 and 3, where the pinions mesh with the turret gear, or with a gear that only meshes with it. Give EasyCRT the turret gear's tooth count, and `solve` returns the turret angle. For layout 4, or travel that isn't centered on zero, see [Gear layouts](../understanding/easycrt/layouts.md).
 
 Two gearings are involved, and they are not the same thing:
 

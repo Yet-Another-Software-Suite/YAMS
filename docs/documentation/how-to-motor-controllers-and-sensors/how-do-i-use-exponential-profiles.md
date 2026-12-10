@@ -47,7 +47,7 @@ See [when to use each profile type](../understanding/exponential-profiles/README
 
 ## Tune it
 
-Start from the helper's values and [refine the profile live](../understanding/exponential-profiles/tune.md#refine-the-profile-live). The profile only plans the move, so it still needs a feedforward, and the profile's `kV` and `kA` are [not the feedforward's](../reference/editor/config/feedforward.md#these-are-not-an-exponential-profiles-kv-and-ka).
+Start from the helper's values and [refine the profile live](../how-to-tuning/how-do-i-tune-an-exponential-profile.md#refine-the-profile-live). The profile only plans the move, so it still needs a feedforward, and the profile's `kV` and `kA` are [not the feedforward's](../reference/editor/config/feedforward.md#these-are-not-an-exponential-profiles-kv-and-ka).
 
 ## Check it
 

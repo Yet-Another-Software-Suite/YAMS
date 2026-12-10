@@ -12,7 +12,7 @@ A relative encoder only knows how far the mechanism has moved since the robot tu
 
 ## Wrap the switch in a `Sensor`
 
-Plug the switch into a SystemCore Smart IO port and read it with a `DigitalInput`. Wrap it in a [`Sensor`](../understanding/sensors.md), so that the simulation can press it at the hard stop, as the mechanism presses the real one.
+Plug the switch into a SystemCore Smart IO port and read it with a `DigitalInput`. Wrap it in a [`Sensor`](../how-to-motor-controllers-and-sensors/how-do-i-use-a-sensor.md), so that the simulation can press it at the hard stop, as the mechanism presses the real one.
 
 {% tabs %}
 {% tab title="Commands v2" %}
