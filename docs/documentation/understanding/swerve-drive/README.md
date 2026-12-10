@@ -94,7 +94,7 @@ SwerveModule fl = new SwerveModule(moduleConfig);
 // ...repeat for fr, bl, br with their own locations...
 
 SwerveDriveConfig config = new SwerveDriveConfig(this, fl, fr, bl, br)
-      .withGyro(gyro::getRotation3d) // e.g. a Pigeon2 or the SystemCore's OnboardIMU
+      .withGyro(gyro::getRotation3d) // for example, a Pigeon2 or the SystemCore's OnboardIMU
       .withMaximumChassisSpeed(MetersPerSecond.of(4.5), DegreesPerSecond.of(360))
       .withTranslationController(new PIDController(1.0, 0, 0))
       .withRotationController(new PIDController(1.0, 0, 0))

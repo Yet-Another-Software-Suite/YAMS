@@ -22,7 +22,7 @@ The wrappers live in `yams.core`, but you build them with the [`SmartMotorContro
 
 ## Vendor configuration classes
 
-Each wrapper accepts a specific vendor configuration class via [`SmartMotorControllerConfig.withVendorConfig()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry). This allows you to pass through vendor-specific settings that YAMS doesn't directly expose.
+Each wrapper accepts a specific vendor configuration class through [`SmartMotorControllerConfig.withVendorConfig()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-subsystem-mechanism-and-telemetry). This allows you to pass through vendor-specific settings that YAMS doesn't directly expose.
 
 | Wrapper                    | Accepted Vendor Config Class                   | Package                        |
 | -------------------------- | ---------------------------------------------- | ------------------------------ |
@@ -34,7 +34,7 @@ Each wrapper accepts a specific vendor configuration class via [`SmartMotorContr
 | [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper)              | None: the A301 has no vendor config            |                                |
 
 {% hint style="warning" %}
-**SparkWrapper Note**: The vendor config class must match the actual hardware. Use `SparkMaxConfig` for `SparkMax` controllers and `SparkFlexConfig` for `SparkFlex` controllers. Using the wrong config type will throw a `SmartMotorControllerConfigurationException`.
+**SparkWrapper Note**: The vendor config class must match the actual hardware. Use `SparkMaxConfig` for `SparkMax` controllers and `SparkFlexConfig` for `SparkFlex` controllers. Using the wrong config type throws a `SmartMotorControllerConfigurationException`.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -333,10 +333,10 @@ With PID or a profile that runs on the motor controller, it doesn't work.
 
 ### TalonFXSWrapper
 
-* NEO (via JST connector)
-* NEO 550 (via JST connector)
-* NEO Vortex (via JST connector)
-* Minion (via JST connector, with Advanced Hall Support)
+* NEO (through the JST connector)
+* NEO 550 (through the JST connector)
+* NEO Vortex (through the JST connector)
+* Minion (through the JST connector, with Advanced Hall Support)
 
 ### SparkWrapper
 

@@ -20,7 +20,7 @@ A Thrifty Nova also runs the loop on the SystemCore when the Nova can't run it:
 
 ## PID gains do not carry over between the two
 
-PID gains tuned with the loop on the motor controller will never be the same as gains tuned with the loop on the SystemCore, even on the same mechanism. The reason is the closed loop control period:
+PID gains tuned with the loop on the motor controller are never the same as gains tuned with the loop on the SystemCore, even on the same mechanism. The reason is the closed loop control period:
 
 * **On the motor controller** the loop runs at 1 kHz, once every millisecond, right next to the motor and its encoder. That is 20 runs for every one run of the SystemCore loop at its default period. This period is fixed by the motor controller and cannot be changed.
 * **On the SystemCore** the loop runs once every control period, 20 ms by default, and each measurement and each output also has to cross the CAN bus.
@@ -39,7 +39,7 @@ You do not need this section to use YAMS. It explains what YAMS does with your g
 
 ### How your gains reach the motor controller
 
-You write every gain once, in mechanism units: volts per mechanism rotation, or per meter for a [distance based controller](../reference/editor/config/closed-loop-control.md#withlinearclosedloopcontroller). Every [feedforward](../reference/editor/config/feedforward.md) uses the same units, including an `ArmFeedforward`. Each motor controller wants its gains in its own units, so YAMS converts them when it applies the config, and again every time you change a gain while [live tuning](../how-to-tuning/live-tuning).
+You write every gain once, in mechanism units: volts per mechanism rotation, or per meter for a [distance based controller](../reference/editor/config/closed-loop-control.md#withlinearclosedloopcontroller). Every [feedforward](../reference/editor/config/feedforward.md) uses the same units, including an `ArmFeedforward`. Each motor controller takes its gains in its own units, so YAMS converts them when it applies the config, and again every time you change a gain while [live tuning](../how-to-tuning/live-tuning).
 
 <figure><img src="../.gitbook/assets/smc-gain-overview.png" alt="Your gains, in YAMS units of volts per mechanism rotation or meter, go to three motor controllers. TalonFX and TalonFXS: the sensor to mechanism ratio is the gear ratio, so the Talon already works in mechanism rotations; a linear mechanism&#x27;s gains are divided by the rotations per meter; kS and kG are volts and do not change; Motion Magic limits go from meters to rotations; gravity is Arm_Cosine or Elevator_Static. SPARK MAX and Flex: gains are per rotation of its encoder and output a duty cycle, so they are divided by 12 V and the gear ratio, velocity gains by 60 more for RPM, kI is multiplied by 1 ms and kD divided by 1 ms, kV and kA are volts per RPM of its encoder, and an arm&#x27;s kG becomes kCos with a kCosRatio of 1 over the ratio. Thrifty Nova: the sensor to mechanism ratio is the gear ratio, so it already works in mechanism rotations; a linear mechanism&#x27;s gains are divided by the rotations per meter; the feedforward goes in its motion profile, with cosine gravity for an arm; exponential profiles and LQR run on the SystemCore."><figcaption><p>Where your gains go.</p></figcaption></figure>
 

@@ -200,7 +200,7 @@ That matters whenever the robot is meant to creep:
 * **The end of auto-align or a path.** As a PID closes in on its target it asks for smaller and smaller speeds. Once they drop inside the deadband the wheels stop, and the robot can settle a little short of the target.
 * **Slow turns.** Wheels closer to the center of rotation move slower, so they can fall inside the deadband while the others keep driving.
 
-If the robot stops short or will not creep, lower the deadband. If the wheels twitch at rest, raise it. Pass `null` to turn it off and always steer.
+If the robot stops short or doesn't creep, lower the deadband. If the wheels twitch at rest, raise it. Pass `null` to turn it off and always steer.
 
 ```java
 moduleConfig.withVelocityDeadband(MetersPerSecond.of(0.05));
@@ -215,7 +215,7 @@ On most modules, the drive gearing turns the wheel when the azimuth rotates, eve
 [`withCouplingRatio(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) makes up for this, the same way the CTRE swerve API does. The drive setpoint includes the motion steering causes, and that motion is taken out of the measured wheel speed and distance.
 
 ```java
-moduleConfig.withCouplingRatio(3.5); // drive motor rotations per azimuth rotation, e.g. kCoupleRatio from CTRE Tuner X
+moduleConfig.withCouplingRatio(3.5); // drive motor rotations per azimuth rotation, for example kCoupleRatio from CTRE Tuner X
 ```
 
 [`withCouplingRatio(GearBox)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods) takes the same ratio as a [`GearBox`](https://yams.yassrobotics.com/api-reference/java-reference/gearing/gearbox) from the drive motor (input) to the azimuth (output). A ratio of `0` disables compensation.
@@ -226,7 +226,7 @@ Each module publishes its raw absolute encoder angle and its state under the dri
 
 ## How SwerveDrive uses each module
 
-[`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) computes one `SwerveModuleVelocity[]` per loop from the requested `ChassisVelocities` via kinematics, then calls [`setSwerveModuleState(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control) on each module. That call is also where [optimization and cosine compensation](swerve-module.md#optimization-and-cosine-compensation) are applied. So the state [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) asked for and the state a module actually drives to can differ slightly by design.
+[`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) computes one `SwerveModuleVelocity[]` per loop from the requested `ChassisVelocities` with kinematics, then calls [`setSwerveModuleState(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module#control) on each module. That call is also where [optimization and cosine compensation](swerve-module.md#optimization-and-cosine-compensation) are applied. So the state [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive) asked for and the state a module actually drives to can differ slightly by design.
 
 ## Code reference
 

@@ -4,7 +4,7 @@ icon: compass-drafting
 
 # Encoders
 
-Every motor has a built in encoder. Many mechanisms add an external one that knows where the mechanism is when the robot turns on.
+Every motor has a built in encoder. Many mechanisms add an external one that reads where the mechanism is when the robot turns on.
 
 {% hint style="warning" %}
 Not every option on this page is supported on every motor controller. Each option has a table showing where it works, and an option a controller cannot do throws a `SmartMotorControllerConfigurationException` or an `IllegalArgumentException` at startup. Each option says which. The [config overview](./#not-every-option-works-on-every-motor-controller) lists them all together.
@@ -27,9 +27,9 @@ Without it, wherever the mechanism happens to be at startup is called zero. [`wi
 
 ### Why it matters for an arm with `kG`
 
-A wrong angle is more than a wrong number on the dashboard. An [`ArmFeedforward`](feedforward.md) multiplies `kG` by the cosine of the arm's angle: the most voltage when the arm is level, none when it's straight up. It uses the angle YAMS *thinks* the arm is at. If the arm doesn't start at 0° and you don't say so, that angle is wrong, and a `kG` you tuned carefully is applied in the wrong places.
+A wrong angle is more than a wrong number on the dashboard. An [`ArmFeedforward`](feedforward.md) multiplies `kG` by the cosine of the arm's angle: the most voltage when the arm is level, none when it's straight up. It uses the angle YAMS *reads* for the arm. If the arm doesn't start at 0° and you don't say so, that angle is wrong, and a `kG` you tuned carefully is applied in the wrong places.
 
-<figure><img src="../../../.gitbook/assets/smc-starting-position-kg.gif" alt="Animation of the same arm with the same tuned kG of 0.60 volts, moving from straight up at 90 degrees down past level and back. The arm is straight up when the robot turns on. With no starting position YAMS thinks the arm is 90 degrees below where it really is, so kG gives its full voltage when the arm is straight up and needs none, gives almost none when the arm is level and needs the most, and pushes the arm down once it is below level. With withStartingPosition of 90 degrees, the voltage kG gives matches the voltage needed to hold the arm at every angle."><figcaption><p>The same tuned <code>kG</code>. Without the starting position it is applied at the wrong angles.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/smc-starting-position-kg.gif" alt="Animation of the same arm with the same tuned kG of 0.60 volts, moving from straight up at 90 degrees down past level and back. The arm is straight up when the robot turns on. With no starting position YAMS reads the arm as 90 degrees below where it really is, so kG gives its full voltage when the arm is straight up and needs none, gives almost none when the arm is level and needs the most, and pushes the arm down once it is below level. With withStartingPosition of 90 degrees, the voltage kG gives matches the voltage needed to hold the arm at every angle."><figcaption><p>The same tuned <code>kG</code>. Without the starting position it is applied at the wrong angles.</p></figcaption></figure>
 
 * **Straight up, 90°**
   * Needed to hold it: Nothing

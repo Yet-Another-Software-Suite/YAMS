@@ -104,7 +104,7 @@ MecanumDriveConfig config = MecanumDriveConfig.create(this,
         backLeft, new Translation2d(Inches.of(-7), Inches.of(7)),
         backRight, new Translation2d(Inches.of(-7), Inches.of(-7)))
     .withWheelDiameter(Millimeters.of(104))
-    .withGyro(gyro::getRotation3d) // e.g. the SystemCore's OnboardIMU
+    .withGyro(gyro::getRotation3d) // for example, the SystemCore's OnboardIMU
     .withMaximumWheelSpeed(MetersPerSecond.of(2.5))
     .withMaximumChassisSpeed(MetersPerSecond.of(2.5), DegreesPerSecond.of(360))
     .withTranslationController(new PIDController(4, 0, 0))

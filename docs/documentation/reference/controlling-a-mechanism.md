@@ -154,6 +154,6 @@ arm.near(Degrees.of(80), Degrees.of(2)).onTrue(intake.eject());
 if (arm.isNear(Degrees.of(0), Degrees.of(2))) { /* stowed */ }
 ```
 
-## Next
+## Read more
 
 [When mechanism commands end](../understanding/run-vs-runto.md) explains how to choose between [`run`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories) and [`set`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), and how they work with a default command.

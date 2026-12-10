@@ -81,7 +81,7 @@ A level rack and pinion slide has no weight to hold, so it tunes differently:
 
 * **kG is 0.** Skip the two voltage test for kG. Find kS on its own: the voltage at which the slide just starts to move, in either direction.
 * **kS matters more.** A slide's resistance is nearly all friction, so a good kS does most of the work at low speed.
-* **Expect backlash.** The gap between the pinion and the rack means the carriage can move a little with the motor still. Do not raise kP to chase it, or the slide will buzz back and forth across the gap. Use a [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) tolerance wider than the backlash.
+* **Expect backlash.** The gap between the pinion and the rack means the carriage can move a little with the motor still. Do not raise kP to chase it, or the slide buzzes back and forth across the gap. Use a [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) tolerance wider than the backlash.
 * **Simulate it level.** Use [`withHorizontalElevator()`](https://yams.yassrobotics.com/api-reference/java-reference/config/elevator-config#builder-methods), and give it [its own simulation gains](../understanding/simulation-only-pid-+-feedforward.md), because the simulation has no friction or backlash.
 
 A rack and pinion that lifts vertically is tuned like any other elevator, with kG.
@@ -108,7 +108,7 @@ A constant force spring does part of the motor's job, so kG is whatever is left 
 
 * **Measure kG, do not calculate it.** Use the two voltage test in the tuning steps. With a spring, the voltage that just moves the carriage down is often negative.
 * **Check the hold at the bottom, middle and top.** The springs are not perfectly constant.
-* **Give it simulation gains.** The simulation knows nothing about the spring, so the real gains will not hold the simulated carriage. Set [simulation only gains](../understanding/simulation-only-pid-+-feedforward.md) for it.
+* **Give it simulation gains.** The simulation doesn't model the spring, so the real gains don't hold the simulated carriage. Set [simulation only gains](../understanding/simulation-only-pid-+-feedforward.md) for it.
 * **The spring does not change kV, kP or kD.**
 
 [Elevators with a constant force spring](../how-to-tuning/live-tuning/README.md#elevators-with-a-constant-force-spring) walks through the measurement with graphics.

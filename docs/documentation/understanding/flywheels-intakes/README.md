@@ -104,7 +104,7 @@ The options in `motorConfig` are explained in [SmartMotorControllerConfig](../..
 In the rest of your code, `shooter` is the `ShooterSubsystem` (or `ShooterMechanism`), and `flywheel` is the YAMS [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) inside it.
 
 {% hint style="info" %}
-The gains (`kP` of 0.1, `kS` of 0.1, `kV` of 0.12) are placeholders. In simulation the wheel should spin up close to the speed you ask for, perhaps settling a little under or over it. On your robot they will be wrong: the [Shooter/FlyWheels tutorial](../../tutorials/shooter-flywheels/tune.md) finds the real ones.
+The gains (`kP` of 0.1, `kS` of 0.1, `kV` of 0.12) are placeholders. In simulation the wheel should spin up close to the speed you ask for, perhaps settling a little under or over it. On your robot they need tuning: the [Shooter/FlyWheels tutorial](../../tutorials/shooter-flywheels/tune.md) finds the real ones.
 {% endhint %}
 
 ## Control a flywheel

@@ -13,7 +13,7 @@ If `solve` comes back empty near the ends of travel, your turret is probably sit
 
 For example, instead of [`solve(a, b, Rotations.of(0), Rotations.of(2))`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods), use [`solve(a, b, Rotations.of(-0.1), Rotations.of(2.1))`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods), as long as the range is still shorter than [`getUniqueRange()`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods). [`solve(a, b)`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt#methods) already does this for travel centered on zero: it allows half the unique range on each side of zero.
 
-If your turret is outside the unique range, your CRT reading will be very **VERY** off.
+If your turret is outside the unique range, the CRT reading is far off.
 {% endhint %}
 
 Two failures are worth seeing in motion.

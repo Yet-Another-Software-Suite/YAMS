@@ -23,7 +23,7 @@ The range the mechanism is allowed to move through.
 
 The lower limit must be below the upper limit. Soft limits cannot be combined with [continuous wrapping](closed-loop-control.md#withcontinuouswrapping): setting both throws a `SmartMotorControllerConfigurationException`, in either order. They can be combined with [`withWrapping`](encoders.md#withwrapping), which only sets the range an absolute encoder reads.
 
-Soft limits rely on the encoder being right. If the mechanism does not start where the encoder thinks it does, the limits are in the wrong place: see [starting position](encoders.md#withstartingposition).
+Soft limits rely on the encoder being right. If the mechanism doesn't start where the encoder reads, the limits are in the wrong place: see [starting position](encoders.md#withstartingposition).
 
 **Only in closed loop mode.** Soft limits are only enforced with [`withControlMode(ControlMode.CLOSED_LOOP)`](motor-basics.md#withcontrolmode), the default. They're set on the motor controller, and stop any output that would go past them, including a voltage or duty cycle.
 
@@ -100,7 +100,7 @@ Stops the closed loop controller driving the motor once it reaches a temperature
 .withTemperatureCutoff(Celsius.of(80))
 ```
 
-While the motor is at or above the cutoff, the closed loop output is zero, so a mechanism that was being held up will drop. Treat it as a last resort and fix the cause with [current limits](../../../how-to-motor-controllers-and-sensors/limiting-power-consumption.md) or gearing.
+While the motor is at or above the cutoff, the closed loop output is zero, so a mechanism that was being held up drops. Treat it as a last resort and fix the cause with [current limits](../../../how-to-motor-controllers-and-sensors/limiting-power-consumption.md) or gearing.
 
 {% hint style="danger" %}
 On a SPARK MAX, SPARK Flex or Thrifty Nova with a **trapezoidal** position profile, or a PID alone, the cutoff is rejected. The loop runs on the motor controller, but only the loop on the SystemCore checks the cutoff. Use an exponential profile if you rely on the cutoff.

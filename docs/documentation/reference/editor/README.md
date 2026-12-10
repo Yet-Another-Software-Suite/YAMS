@@ -28,7 +28,7 @@ A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-refe
 
 New to YAMS? Read [How YAMS drives a motor](../../tutorials/how-yams-drives-a-motor.md) first. It explains the three layers (motor controller, mechanism, subsystem), the words rotor, mechanism and measurement, open and closed loop, and the units your gains are in.
 
-## Where to go next
+## Find the right page
 
 | You want to                                             | Read                                                                                                                            |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |

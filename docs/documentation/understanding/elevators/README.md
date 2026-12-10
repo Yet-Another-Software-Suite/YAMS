@@ -10,7 +10,7 @@ An [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mecha
 
 <figure><img src="../../.gitbook/assets/mech-elevator-how.png" alt="A motor drives a gearbox, set by withGearing, which turns a drum or sprocket, set by withDrumRadius, which pulls a carriage up a rail. One drum rotation lifts the carriage one circumference, so the height is the drum rotations times the circumference and you work in meters."><figcaption><p>A rotating motor becomes a distance.</p></figcaption></figure>
 
-The motor turns a drum or sprocket through a gearbox, and the drum pulls the carriage. One rotation of the drum moves the carriage one circumference, so once YAMS knows the [drum size](../../reference/editor/config/gearing-and-units.md#withmechanismcircumference) you can work in meters and never think about rotations. [How do I find my mechanism's circumference?](../../how-to-motor-controllers-and-sensors/how-to-find-your-mechanism-circumference.md) covers measuring it.
+The motor turns a drum or sprocket through a gearbox, and the drum pulls the carriage. One rotation of the drum moves the carriage one circumference, so once YAMS has the [drum size](../../reference/editor/config/gearing-and-units.md#withmechanismcircumference) you can work in meters and never think about rotations. [How do I find my mechanism's circumference?](../../how-to-motor-controllers-and-sensors/how-to-find-your-mechanism-circumference.md) covers measuring it.
 
 A vertical elevator has to hold its carriage up, which is what the `kG` term of [`ElevatorFeedforward`](../../reference/editor/config/feedforward.md#withfeedforward) is for.
 
@@ -107,7 +107,7 @@ public class ElevatorMechanism implements Mechanism
 The options in `motorConfig` are explained in [SmartMotorControllerConfig](../../reference/editor/config/), and the options in `config` in [ElevatorConfig](../../reference/mechanism-configs/elevator-config.md).
 
 {% hint style="info" %}
-The gains (`kP` of 4, `kG` of 0.4, `kV` of 3.5) and the profile are placeholders. In simulation the carriage should rise to its target and hold there, perhaps with some overshoot or sag. On your robot they will be wrong: the [Elevator tutorial](../../tutorials/elevator/) finds the real ones.
+The gains (`kP` of 4, `kG` of 0.4, `kV` of 3.5) and the profile are placeholders. In simulation the carriage should rise to its target and hold there, perhaps with some overshoot or sag. On your robot they need tuning: the [Elevator tutorial](../../tutorials/elevator/) finds the real ones.
 {% endhint %}
 
 ## Control an elevator

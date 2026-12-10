@@ -100,7 +100,7 @@ Leave out the parameters for the method's defaults. They are checked when the co
 * **`isBackEmfModeled()`**: Whether the back-EMF may be modeled: true unless turned off.
 * **`getModeledBackEmfTimeConstant()`**: The back-EMF time constant the built controller models, or empty when it is lumped.
 * **`getTdMethod()`, `getTdParams()`**: The tracking differentiator method and parameters, if set.
-* **`resolveB0(motor, motorConfig)`**: The `b0` the controller will use: the one set, or the worked out one. Throws if it cannot be worked out.
+* **`resolveB0(motor, motorConfig)`**: The `b0` the controller uses: the one set, or the worked out one. Throws if it cannot be worked out.
 * **`clone()`**: A deep copy, settings and gains included. Give each motor controller its own config.
 
 ## `ADRCController` on its own

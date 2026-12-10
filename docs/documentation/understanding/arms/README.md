@@ -107,7 +107,7 @@ public class ArmMechanism implements Mechanism
 The options in `motorConfig` are explained in [SmartMotorControllerConfig](../../reference/editor/config/), and the options in `config` in [ArmConfig](../../reference/mechanism-configs/arm-config.md). The hard limits are the arm's physical stops, and the soft limits sit 5° inside them.
 
 {% hint style="info" %}
-The gains (`kP` of 4, `kG` of 0.3, `kV` of 1.2) and the profile are placeholders. In simulation the arm should move to its target and hold there, perhaps with some overshoot or sag. On your robot they will be wrong: [Step 5 of the Arm tutorial](../../tutorials/arm/tune.md) finds the real ones.
+The gains (`kP` of 4, `kG` of 0.3, `kV` of 1.2) and the profile are placeholders. In simulation the arm should move to its target and hold there, perhaps with some overshoot or sag. On your robot they need tuning: [Step 5 of the Arm tutorial](../../tutorials/arm/tune.md) finds the real ones.
 {% endhint %}
 
 ## Control an arm

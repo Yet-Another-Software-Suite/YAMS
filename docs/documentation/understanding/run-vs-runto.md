@@ -206,6 +206,6 @@ Should the command end by itself?
 4. For each [`runTo`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), decide what should run after it, and check the default command does that.
 5. Test what happens when a command ends, not only while it runs.
 
-## Next
+## Read more
 
 To write a command that the built-in ones do not cover, see [How do I write my own mechanism command?](../how-to-mechanisms/how-do-i-write-my-own-mechanism-command.md)

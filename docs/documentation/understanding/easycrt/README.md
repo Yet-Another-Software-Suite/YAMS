@@ -5,7 +5,7 @@ icon: simplybuilt
 
 # EasyCRT
 
-[`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) finds the absolute angle of a mechanism that turns more than once, usually a turret, from two absolute encoders. Each encoder sits on a pinion with a different tooth count, and both pinions mesh with the same gear. Neither encoder knows the angle on its own, but the pair of readings is unique over a much longer travel than either one.
+[`EasyCRT`](https://yams.yassrobotics.com/api-reference/java-reference/units/easy-crt) finds the absolute angle of a mechanism that turns more than once, usually a turret, from two absolute encoders. Each encoder sits on a pinion with a different tooth count, and both pinions mesh with the same gear. Neither encoder gives the angle on its own, but the pair of readings is unique over a much longer travel than either one.
 
 This page explains how it works and what to know before you choose it. To set it up, see [How do I set up EasyCRT?](../../how-to-motor-controllers-and-sensors/how-do-i-set-up-easycrt.md). To fix it when it misbehaves, see [How do I troubleshoot EasyCRT?](../../how-to-motor-controllers-and-sensors/how-do-i-troubleshoot-easycrt.md).
 

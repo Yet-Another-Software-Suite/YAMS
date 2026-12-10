@@ -26,7 +26,7 @@ Gains are in volts per rotation of error (per meter for linear mechanisms). See 
 {% endtab %}
 
 {% tab title="LQR" %}
-An [LQR](../../understanding/lqr-controllers.md) (linear quadratic regulator) is a controller that works out its own feedback gains from a model of the mechanism and the errors you will accept. A motor controller configured with one has no kP, kI or kD fields. It publishes the LQR's own values in their place, under `closedloop/lqr/`. They only appear when the config has an LQR, and only the ones its type uses.
+An [LQR](../../understanding/lqr-controllers.md) (linear quadratic regulator) is a controller that works out its own feedback gains from a model of the mechanism and the errors you accept. A motor controller configured with one has no kP, kI or kD fields. It publishes the LQR's own values in their place, under `closedloop/lqr/`. They only appear when the config has an LQR, and only the ones its type uses.
 
 * **`closedloop/lqr/qelms/position`**
   * Arm: Degrees.
@@ -121,7 +121,7 @@ All of these keys start with `closedloop/motionprofile/`.
 * **`maxInput`**
   * Units: Volts.
   * Watch (`NT:/Mechanisms`): `motor/outputVoltage`
-  * Why: The most voltage the exponential profile will ask for.
+  * Why: The most voltage the exponential profile asks for.
 {% endtab %}
 
 {% tab title="Setpoints" %}

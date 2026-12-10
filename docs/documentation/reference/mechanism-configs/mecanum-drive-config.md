@@ -38,7 +38,7 @@ MecanumDriveConfig config = new MecanumDriveConfig(this,
 
 `this` is your `Subsystem` in Commands v2, or your `Mechanism` in Commands v3. On a rectangular drive the locations are half the wheelbase forward or back, and half the track width left or right.
 
-Each wheel is one [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md). If a wheel's gearbox has two motors, add the second as a [follower](../editor/config/followers.md) of the first. Configure each motor for closed loop velocity control, with a PID and a feedforward, if you will drive closed loop. Open loop driving needs neither.
+Each wheel is one [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md). If a wheel's gearbox has two motors, add the second as a [follower](../editor/config/followers.md) of the first. Configure each motor for closed loop velocity control, with a PID and a feedforward, if you drive closed loop. Open loop driving needs neither.
 
 The constructor of [`MecanumDrive`](../../../api-reference/java-reference/mecanum/mecanum-drive.md) throws an `IllegalArgumentException` if a wheel has no motor or no location. The wheels can't be changed once the config is made, and `clone()` keeps them.
 

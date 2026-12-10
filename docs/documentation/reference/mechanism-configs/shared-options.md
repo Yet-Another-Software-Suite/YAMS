@@ -26,7 +26,7 @@ The name is the `<Mechanism>` part of every NetworkTables path, and the name [li
 
 Where the mechanism physically cannot go any further.
 
-<figure><img src="../../.gitbook/assets/mech-hard-limits.png" alt="A bar of a mechanism&#x27;s travel. The hard limits at each end are physical stops. The soft limits sit a little inside them and are where the motor controller keeps the mechanism. withHardLimits is set on the mechanism config and the simulated mechanism cannot pass them. withSoftLimits is set on the motor config and the real motor controller will not drive past them."><figcaption><p>Hard limits are physical stops. Soft limits sit inside them.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/mech-hard-limits.png" alt="A bar of a mechanism&#x27;s travel. The hard limits at each end are physical stops. The soft limits sit a little inside them and are where the motor controller keeps the mechanism. withHardLimits is set on the mechanism config and the simulated mechanism cannot pass them. withSoftLimits is set on the motor config and the real motor controller doesn't drive past them."><figcaption><p>Hard limits are physical stops. Soft limits sit inside them.</p></figcaption></figure>
 
 ```java
 new ArmConfig().withHardLimits(Degrees.of(-30), Degrees.of(110));

@@ -12,7 +12,7 @@ A motion profile is a trajectory that defines how a mechanism should move from o
 
 Motion profiles output a series of intermediate setpoints (position and velocity) that your closed-loop controller tracks. This results in:
 
-* **Predictable motion:** you know how long a move will take.
+* **Predictable motion:** you know how long a move takes.
 * **Smooth transitions:** no jerky moves that stress the mechanism.
 * **Controlled acceleration:** no excessive current draw or brownouts.
 

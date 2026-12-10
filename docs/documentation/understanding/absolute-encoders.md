@@ -4,13 +4,13 @@ icon: compass
 
 # Absolute encoders and where they wrap
 
-An absolute encoder knows its angle the moment the robot turns on, but only within one turn of its own shaft. This page explains where its reading wraps, and how to keep the wrap out of your mechanism's travel. The rule under [`withExternalEncoder`](../reference/editor/config/encoders.md#withexternalencoder) is all you need to set an encoder up.
+An absolute encoder reads its angle as soon as the robot turns on, but only within one turn of its own shaft. This page explains where its reading wraps, and how to keep the wrap out of your mechanism's travel. The rule under [`withExternalEncoder`](../reference/editor/config/encoders.md#withexternalencoder) is all you need to set an encoder up.
 
 ## Keep the wrap point outside the travel
 
 This applies to **every absolute encoder, whether it is geared or mounted 1:1**.
 
-An absolute encoder only knows where it is within one turn of its own shaft. The place where its reading wraps is its **wrap point**.
+An absolute encoder only reads its position within one turn of its own shaft. The place where its reading wraps is its **wrap point**.
 
 * It's clearly marked on the encoder, usually a white line on the casing and another on the bearing. When the two lines line up, the encoder reads zero.
 * With [`withWrapping`](../reference/editor/config/encoders.md#withwrapping) over \[0, 1) and no zero offset, that's also where it wraps.

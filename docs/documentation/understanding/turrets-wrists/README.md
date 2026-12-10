@@ -109,7 +109,7 @@ The options in `motorConfig` are explained in [SmartMotorControllerConfig](../..
 In the rest of your code, `turret` is the `TurretSubsystem` (or `TurretMechanism`), and `pivot` is the YAMS [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) inside it.
 
 {% hint style="info" %}
-The gains (`kP` of 4, `kS` of 0.1, `kV` of 0.5) and the profile are placeholders. In simulation the turret should turn to its target and stop there, perhaps with some overshoot. On your robot they will be wrong: tune them with [How do I configure and tune a pivot?](../../how-to-mechanisms/how-do-i-configure-and-tune-a-pivot.md).
+The gains (`kP` of 4, `kS` of 0.1, `kV` of 0.5) and the profile are placeholders. In simulation the turret should turn to its target and stop there, perhaps with some overshoot. On your robot they need tuning: tune them with [How do I configure and tune a pivot?](../../how-to-mechanisms/how-do-i-configure-and-tune-a-pivot.md).
 {% endhint %}
 
 ## Control a pivot

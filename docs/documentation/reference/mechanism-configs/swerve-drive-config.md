@@ -102,7 +102,7 @@ config.withGyroVelocity(() -> pigeon.getAngularVelocityZWorld().getValue())
 It needs a gyro: without [`withGyroVelocity(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) it reads the gyro set with [`withGyro(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), and throws an `IllegalStateException` if that is not set either. [`withSimGyroAngularVelocityScaleFactor`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) sets a different value for simulation.
 
 {% hint style="info" %}
-This option has no graphic of its own: it corrects the same drift shown above for [`withDiscretizationTime`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods).
+This option has no graphic of its own: it corrects the same drift shown in [`withDiscretizationTime`](#withdiscretizationtime).
 {% endhint %}
 
 ### `withAntiTipping`

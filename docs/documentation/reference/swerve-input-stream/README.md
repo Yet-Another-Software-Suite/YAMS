@@ -280,7 +280,7 @@ The scale methods multiply the stick output by a constant in `(0, 1]`, useful fo
 <figure><img src="../../.gitbook/assets/sis-scaling.gif" alt="Animation of two robots with the left stick fully pushed. With no scale the robot moves at full speed, with a scale of 0.5 it moves at half speed"><figcaption><p>A translation scale of 0.5.</p></figcaption></figure>
 
 ```java
-input.withScaleTranslation(0.5); // e.g. bound to a "slow mode" trigger
+input.withScaleTranslation(0.5); // for example, bound to a "slow mode" trigger
 ```
 
 ### `withScaleRotation`
@@ -319,7 +319,7 @@ input.withCubeRotationControllerAxis(driverController.faceRight()); // only whil
 
 ## Robot-relative control
 
-By default the translation axes are field relative. [`withRobotRelative()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) treats them as robot relative instead, so pushing the stick forward drives toward the robot's front. The stream still outputs **field-relative** `ChassisVelocities` (it converts using the current heading), so the drive command does not change. The [`withRobotRelative(BooleanSupplier)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) overload toggles it live, e.g. while a button is held.
+By default the translation axes are field relative. [`withRobotRelative()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) treats them as robot relative instead, so pushing the stick forward drives toward the robot's front. The stream still outputs **field-relative** `ChassisVelocities` (it converts using the current heading), so the drive command does not change. The [`withRobotRelative(BooleanSupplier)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) overload toggles it live, for example while a button is held.
 
 <figure><img src="../../.gitbook/assets/swerve-input-stream-frames.png" alt="Three drawings of a robot facing up and to the left with the left stick pushed forward. Field relative: it moves away from your driver station. Robot relative: it moves toward its own front. On the red alliance with alliance relative control: translation is flipped 180 degrees and it still moves away from you"><figcaption><p>Field relative, robot relative and alliance relative control.</p></figcaption></figure>
 

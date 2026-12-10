@@ -46,7 +46,7 @@ new ElevatorConfig()
     .withHorizontalElevator();
 ```
 
-A slide with no gravity needs no `kG`, so it will want [different simulation gains](../editor/config/simulation.md#withsimclosedloopcontroller-and-withsimfeedforward) from a vertical elevator.
+A slide with no gravity needs no `kG`, so it needs [different simulation gains](../editor/config/simulation.md#withsimclosedloopcontroller-and-withsimfeedforward) from a vertical elevator.
 
 **Used in:** simulation only.
 

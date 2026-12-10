@@ -142,7 +142,7 @@ Both behave like `DoubleTelemetry`: they can be enabled per field, sent to Netwo
 
 ## Live tuning
 
-At `HIGH` verbosity the drive publishes a tuning command, `NT:/Tuning/<name>/Live Tuning`, and the tunable keys in the table above. While the command runs it can tune three things, one at a time: the drive motors, the azimuth motors, and auto-align. The module keys apply the same gains and setpoint to every module.
+At `HIGH` verbosity the drive publishes a tuning command, `NT:/Tuning/<name>/Live Tuning`, and the tunable keys listed in [Drive telemetry](#drive-telemetry). While the command runs it can tune three things, one at a time: the drive motors, the azimuth motors, and auto-align. The module keys apply the same gains and setpoint to every module.
 
 [Tune a swerve drive](../../how-to-tuning/live-tuning/swerve-drive.md) walks through each, in the order to do them.
 
