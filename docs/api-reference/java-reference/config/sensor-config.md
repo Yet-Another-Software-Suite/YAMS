@@ -5,7 +5,7 @@
 
 Builder for a simulated sensor that bridges real hardware I/O and the YAMS simulation framework. Attach typed fields backed by live hardware suppliers, then inject override values during simulation by match-time window or an arbitrary trigger.
 
-The finished config is resolved to a [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html) instance via [`getSensor()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html#getSensor%28%29), which performs real/simulated value arbitration at runtime: the hardware value is used normally, and the injected value takes over whenever its trigger is active.
+The finished config is resolved to a [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html) instance through [`getSensor()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html#getSensor%28%29), which performs real/simulated value arbitration at runtime: the hardware value is used normally, and the injected value takes over whenever its trigger is active.
 
 ## Constructor
 
@@ -69,13 +69,13 @@ SensorConfig withSimulatedValue(String fieldName, BooleanSupplier trigger, boole
 
 ## Accessors
 
-| Method        | Returns            | Description                                                                          |
-| ------------- | ------------------ | ------------------------------------------------------------------------------------ |
-| [`getSensor()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html#getSensor%28%29) | [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html)           | Lazily constructs and returns the [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html) instance. Call once and cache the result. |
-| [`getName()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html#getName%28%29)   | `String`           | The display name passed to the constructor.                                          |
-| [`getFields()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html#getFields%28%29) | `List<SensorData>` | The registered field list (used internally by [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html)).                             |
+* **[`getSensor()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html#getSensor%28%29)** (returns [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html)): Lazily constructs and returns the [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html) instance. Call once and cache the result.
+* **[`getName()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html#getName%28%29)** (returns `String`): The display name passed to the constructor.
+* **[`getFields()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html#getFields%28%29)** (returns `List<SensorData>`): The registered field list (used internally by [`Sensor`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/Sensor.html)).
 
 ## Example
+
+A typical use:
 
 ```java
 import static org.wpilib.units.Units.Degrees;

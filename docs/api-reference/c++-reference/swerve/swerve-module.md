@@ -19,13 +19,11 @@ explicit SwerveModule(config::SwerveModuleConfig* config)
 
 ## State
 
-| Method                       | Signature                                                 | Description                                                                              |
-| ---------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `GetState`                   | `wpi::math::SwerveModuleVelocity GetState() const`        | Current drive velocity and azimuth angle.                                                |
-| `GetPosition`                | `wpi::math::SwerveModulePosition GetPosition() const`     | Integrated drive distance and azimuth angle.                                             |
-| `GetName`                    | `std::string GetName() const`                             | Module name from config.                                                                 |
-| `GetConfig`                  | `const config::SwerveModuleConfig& GetConfig() const`     | Module configuration.                                                                    |
-| `GetRawAbsoluteEncoderAngle` | `wpi::units::degree_t GetRawAbsoluteEncoderAngle() const` | Absolute encoder angle with no offset applied: the raw reading captured at construction. |
+* **`GetState`** (signature `wpi::math::SwerveModuleVelocity GetState() const`): Current drive velocity and azimuth angle.
+* **`GetPosition`** (signature `wpi::math::SwerveModulePosition GetPosition() const`): Integrated drive distance and azimuth angle.
+* **`GetName`** (signature `std::string GetName() const`): Module name from config.
+* **`GetConfig`** (signature `const config::SwerveModuleConfig& GetConfig() const`): Module configuration.
+* **`GetRawAbsoluteEncoderAngle`** (signature `wpi::units::degree_t GetRawAbsoluteEncoderAngle() const`): Absolute encoder angle with no offset applied: the raw reading captured at construction.
 
 ***
 
@@ -39,7 +37,7 @@ explicit SwerveModule(config::SwerveModuleConfig* config)
   * Signature: `wpi::math::SwerveModuleVelocity SetAzimuthAngle(wpi::math::Rotation2d angle)`
 * **`GetCouplingVelocity`**: The wheel velocity the drive encoder reads because the azimuth is turning, which a drive held still must be commanded to.
   * Signature: `wpi::units::meters_per_second_t GetCouplingVelocity() const`
-* **`SetupTelemetry`**: Wires up telemetry under `Mechanisms/<mechName>/modules/<moduleName>`. Called by `SwerveDrive<N>`; see below.
+* **`SetupTelemetry`**: Wires up telemetry under `Mechanisms/<mechName>/modules/<moduleName>`. Called by `SwerveDrive<N>`; see [Telemetry & DataLog](#telemetry-and-datalog).
   * Signature: `void SetupTelemetry(const std::string& mechName)`
 * **`SeedAzimuthEncoder`**: Reads the absolute encoder and seeds the azimuth motor's relative encoder (skipped in simulation and when the azimuth uses an external feedback encoder). The constructor already calls it once.
   * Signature: `void SeedAzimuthEncoder()`

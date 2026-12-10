@@ -20,7 +20,7 @@ NovaWrapper(thrifty::Nova* nova, wpi::math::DCMotor motor, SmartMotorControllerC
 | Parameter | Type                          | Description                                                             |
 | --------- | ----------------------------- | ----------------------------------------------------------------------- |
 | `nova`    | `thrifty::Nova*`              | Nova hardware object. Must outlive this wrapper.                        |
-| `motor`   | `wpi::math::DCMotor`          | DC motor model used for simulation (e.g. `wpi::math::DCMotor::NEO(1)`). |
+| `motor`   | `wpi::math::DCMotor`          | DC motor model used for simulation (for example, `wpi::math::DCMotor::NEO(1)`). |
 | `config`  | `SmartMotorControllerConfig*` | Configuration to apply. Must outlive this wrapper.                      |
 
 `thrifty::Nova` comes from `<thrifty/nova/Nova.h>` and is created with a CAN bus, a CAN ID and a motor type, for example `thrifty::Nova nova{0, 3, thrifty::Motor::NEO};`.
@@ -46,8 +46,8 @@ Where the closed loop runs depends on the controller (ThriftyLib 2027.0.0-alpha-
 * **[LQR](../math/lqr-controller.md), exponential profile or velocity trapezoidal profile**: On the SystemCore. YAMS runs the loop in a notifier, commands the Nova with voltage, and raises an alert (see [Alerts](nova-wrapper.md#alerts)).
 * **Continuous wrapping over any one rotation range of an absolute encoder closing the loop with 1:1 external encoder gearing**: On the Nova. The Nova wraps it itself (`AbsWrapping`), and YAMS sends each position target folded into `[0, 1)`. Positions are still reported in the configured range.
 * **Continuous wrapping of the motor's own encoder or a quadrature encoder, such as a swerve azimuth seeded from a CANcoder**: on the Nova. YAMS sends each target as the equivalent nearest the mechanism (at 3.2 rotations, a target of 0.25 is sent as 3.25). So the Nova's position loop takes the short way, like a SPARK MAX with a CANcoder.
-* **An absolute encoder closing the loop read over a range other than `[0, 1)` without continuous wrapping, such as `WithWrapping(-0.5_tr, 0.5_tr)` on an arm**: On the SystemCore, as above. The Nova's `[0, 1)` wrapping point would fall inside the range.
-* **Continuous wrapping of an absolute encoder geared to the mechanism (external encoder gearing other than 1:1)**: On the SystemCore, as above. It wraps once per encoder rotation, inside the mechanism's range.
+* **An absolute encoder closing the loop read over a range other than `[0, 1)` without continuous wrapping, such as `WithWrapping(-0.5_tr, 0.5_tr)` on an arm**: On the SystemCore, for the same reason as the previous item. The Nova's `[0, 1)` wrapping point would fall inside the range.
+* **Continuous wrapping of an absolute encoder geared to the mechanism (external encoder gearing other than 1:1)**: On the SystemCore, for the same reason as the previous item. It wraps once per encoder rotation, inside the mechanism's range.
 
 The SystemCore wraps any range on any sensor. `GetClosedLoopControllerPeriod()` shows where the loop runs: 1 ms on the Nova, the closed loop control period (20 ms by default) on the SystemCore.
 
@@ -134,6 +134,8 @@ Alerts are published in the `YAMS` alert group and cleared when the wrapper is d
 ***
 
 ## Example
+
+The complete file:
 
 ```cpp
 #include <thrifty/nova/Nova.h>

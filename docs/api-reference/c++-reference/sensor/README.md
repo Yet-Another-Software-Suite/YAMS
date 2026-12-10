@@ -108,6 +108,8 @@ Registers a conditional override directly on this field. Triggers are evaluated 
 
 ## Example
 
+The complete file:
+
 ```cpp
 #include <yams/mechanisms/config/SimSensorConfig.hpp>
 #include <yams/motorcontrollers/simulation/Sensor.hpp>
@@ -150,4 +152,4 @@ The typed `GetAs*` accessors throw a `std::logic_error` if the field was registe
 
 * [SimSensorConfig (C++)](../config/sim-sensor-config.md)
 * [Sensor (Java)](../../java-reference/sensor/)
-* [Tutorial: Using YAMS Sensors](../../guides/using-yams-sensors.md)
+* [How do I use a sensor?](../../../documentation/how-to-motor-controllers-and-sensors/how-do-i-use-a-sensor.md)

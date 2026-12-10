@@ -23,7 +23,7 @@ SparkWrapper(rev::spark::SparkFlex* spark, wpi::math::DCMotor motor,
 | Parameter | Type                                               | Description                                                             |
 | --------- | -------------------------------------------------- | ----------------------------------------------------------------------- |
 | `spark`   | `rev::spark::SparkMax*` / `rev::spark::SparkFlex*` | SPARK hardware object. Must outlive this wrapper.                       |
-| `motor`   | `wpi::math::DCMotor`                               | DC motor model used for simulation (e.g. `wpi::math::DCMotor::NEO(1)`). |
+| `motor`   | `wpi::math::DCMotor`                               | DC motor model used for simulation (for example, `wpi::math::DCMotor::NEO(1)`). |
 | `config`  | `SmartMotorControllerConfig*`                      | Configuration to apply. Must outlive this wrapper.                      |
 
 The constructor applies the config, sets up simulation (in simulation only) and, when a telemetry verbosity is configured, publishes telemetry on the next `UpdateTelemetry()` call.
@@ -69,11 +69,9 @@ The SPARK runs in the raw units of its feedback sensor (rotations and RPM of the
 
 Pass a pointer to the encoder with `WithExternalEncoder(...)`:
 
-| Encoder type                                                                      | Notes                                                                                                       |
-| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `rev::spark::SparkAbsoluteEncoder*`                                               | Absolute encoder on the SPARK data port. Supports zero offset and a wrapping range.                         |
-| `rev::spark::SparkMaxAlternateEncoder*` / `rev::spark::SparkFlexExternalEncoder*` | Quadrature encoder. Zero offset is not available and throws a `SmartMotorControllerConfigurationException`. |
-| `rev::detached::DetachedEncoder*` / `rev::detached::SplineEncoder*`               | Encoder read over CAN.                                                                                      |
+* **`rev::spark::SparkAbsoluteEncoder*`:** Absolute encoder on the SPARK data port. Supports zero offset and a wrapping range.
+* **`rev::spark::SparkMaxAlternateEncoder*` / `rev::spark::SparkFlexExternalEncoder*`:** Quadrature encoder. Zero offset is not available and throws a `SmartMotorControllerConfigurationException`.
+* **`rev::detached::DetachedEncoder*` / `rev::detached::SplineEncoder*`:** Encoder read over CAN.
 
 An absolute or detached encoder reads `[0, 1)` unless a wrapping range is set with `WithWrapping(min, max)` or `WithContinuousWrapping(min, max)`.
 
@@ -106,13 +104,13 @@ In simulation, the wrapper drives a `rev::spark::SparkSim` together with a YAMS 
 
 Alerts are published in the `YAMS` alert group and cleared when the wrapper is destroyed.
 
-| Alert                                                         | When                                                                                                          |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `<name> closed loop controller is running on the SystemCore.` | An exponential profile or [LQR](../math/lqr-controller.md) is configured, so the loop runs on the SystemCore. |
+* **`<name> closed loop controller is running on the SystemCore.`:** An exponential profile or [LQR](../math/lqr-controller.md) is configured, so the loop runs on the SystemCore.
 
 ***
 
 ## Example
+
+The complete file:
 
 ```cpp
 #include <rev/SparkMax.h>

@@ -3,7 +3,7 @@
 **Package:** `yams.core.telemetry`\
 **Javadoc:** [`SwerveDriveTelemetryConfig`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html)
 
-Chooses what a [SwerveDrive](swerve-drive.md) publishes, and where. Every field is **off by default**: turn fields on with [`withTelemetryVerbosity(...)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29) or one at a time with the `with*()` methods below. Pass the config to [`SwerveDriveConfig`](swerve-drive-config.md)`.withTelemetry(String name, SwerveDriveTelemetryConfig config)`.
+Chooses what a [SwerveDrive](swerve-drive.md) publishes, and where. Every field is **off by default**: turn fields on with [`withTelemetryVerbosity(...)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29) or one at a time with the `with*()` methods on this page. Pass the config to [`SwerveDriveConfig`](swerve-drive-config.md)`.withTelemetry(String name, SwerveDriveTelemetryConfig config)`.
 
 For most robots, [`SwerveDriveConfig.withTelemetry(String name, TelemetryVerbosity verbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SwerveDriveConfig.html#withTelemetry%28java.lang.String,yams.core.telemetry.enums.TelemetryVerbosity%29) is enough. Use this config to choose fields yourself, turn the tuning keys off, or send the telemetry to a DataLog instead of NetworkTables. The drive's modules have their own [SwerveModuleTelemetryConfig](swerve-module-telemetry-config.md), and each drive and azimuth motor its own [SmartMotorControllerTelemetryConfig](../motor-controllers/smart-motor-controller-telemetry-config.md).
 
@@ -28,12 +28,10 @@ The auto-align gains are only published for a controller the drive has, and the 
 
 ## Builder methods: output channels
 
-| Method                                                 | Description                                                                                          |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| [`withDataLogName(String dataLogName)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withDataLogName%28java.lang.String%29)                  | Records the drive's telemetry to a DataLog entry with this name.                                     |
-| [`withNetworkTables(boolean NT4Telemetry)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withNetworkTables%28boolean%29)              | Turns NetworkTables publishing on or off. On by default.                                             |
-| [`withoutNetworkTables()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withoutNetworkTables%28%29)                               | Turns NetworkTables publishing off, such as during a competition match, when a DataLog is enough.    |
-| [`withTelemetryVerbosity(TelemetryVerbosity verbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29) | Turns on a verbosity level's fields, as above.                                                       |
+* **[`withDataLogName(String dataLogName)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withDataLogName%28java.lang.String%29):** Records the drive's telemetry to a DataLog entry with this name.
+* **[`withNetworkTables(boolean NT4Telemetry)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withNetworkTables%28boolean%29):** Turns NetworkTables publishing on or off. On by default.
+* **[`withoutNetworkTables()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withoutNetworkTables%28%29):** Turns NetworkTables publishing off, such as during a competition match, when a DataLog is enough.
+* **[`withTelemetryVerbosity(TelemetryVerbosity verbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29):** Turns on a verbosity level's fields.
 
 ## Builder methods: fields
 
@@ -84,6 +82,8 @@ The auto-align gains are only published for a controller the drive has, and the 
 The drive reads the fields with [`getStructFields()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#getStructFields%28%29), [`getStructArrayFields()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#getStructArrayFields%28%29), [`getDoubleFields(SwerveDrive drive)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#getDoubleFields%28yams.core.mechanisms.swerve.SwerveDrive%29) and [`getBoolFields()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SwerveDriveTelemetryConfig.html#getBoolFields%28%29). Robot code doesn't need them.
 
 ## Example
+
+A typical use:
 
 ```java
 SwerveDriveTelemetryConfig telemetryConfig = new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH)

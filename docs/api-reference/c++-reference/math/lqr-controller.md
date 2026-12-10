@@ -50,6 +50,8 @@ explicit LQRController(LQRConfig config)
 
 ## Example
 
+A typical use:
+
 ```cpp
 yams::math::LQRConfig cfg;
 cfg.WithType(yams::math::LQRConfig::LQRType::ARM)
@@ -73,7 +75,7 @@ motor.SetVoltage(output);
 ```
 
 {% hint style="info" %}
-Call `Reset` whenever the mechanism is re-enabled or its state is known (e.g., at initialization) to prevent the Kalman filter from tracking stale state.
+Call `Reset` whenever the mechanism is re-enabled or its state is known (for example, at initialization) to prevent the Kalman filter from tracking stale state.
 {% endhint %}
 
 ***

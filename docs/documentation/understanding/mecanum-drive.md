@@ -152,13 +152,13 @@ The drive can run its wheels two ways, and switches between them on its own:
 
 Closed loop is what you want for autonomous, paths, drive to pose and anything that needs a known speed. Open loop is a good way to drive a new robot before its motors are tuned.
 
-Open loop works the same way as WPILib's [`MecanumDrive.driveCartesian`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop):
+Open loop works the same way as WPILib's [`MecanumDrive.driveCartesian`](../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-open-loop):
 
 1. x and y are clamped to \[-1, 1], with a 0.02 deadband.
 2. If any duty cycle is above 1, they're all scaled down together.
 3. Then they're multiplied by the maximum output.
 
-[`setDeadband`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) and [`setMaxOutput`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) change those. Y is positive to the left, and counterclockwise rotation is positive, the same as closed loop driving.
+[`setDeadband`](../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-open-loop) and [`setMaxOutput`](../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-open-loop) change those. Y is positive to the left, and counterclockwise rotation is positive, the same as closed loop driving.
 
 {% hint style="info" %}
 An A301 always runs its closed loop on the SystemCore, and a Thrifty Nova can too, instead of on the motor controller. Before driving open loop, the drive stops those closed loops, so they can't overwrite the duty cycle on their next loop. The next closed loop command starts them again. You don't need to do anything for this.
@@ -170,12 +170,12 @@ An A301 always runs its closed loop on the SystemCore, and a Thrifty Nova can to
 
 * **[`drive(Supplier<ChassisVelocities>)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands):** Closed loop, **robot relative**, until interrupted.
 * **[`driveFieldRelative(Supplier<ChassisVelocities>)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands):** Closed loop, **field relative**, until interrupted.
-* **[`drive(DoubleSupplier x, y, rotation)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands):** Open loop, robot relative: [`driveCartesian(x, y, rotation)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) every loop. Each axis is from -1 to 1.
-* **[`driveFieldRelative(DoubleSupplier x, y, rotation)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands):** Open loop, field relative: [`driveCartesian(x, y, rotation, heading)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) every loop.
+* **[`drive(DoubleSupplier x, y, rotation)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands):** Open loop, robot relative: [`driveCartesian(x, y, rotation)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-open-loop) every loop. Each axis is from -1 to 1.
+* **[`driveFieldRelative(DoubleSupplier x, y, rotation)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands):** Open loop, field relative: [`driveCartesian(x, y, rotation, heading)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-open-loop) every loop.
 * **[`driveToPose(Pose2d)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands):** Drives to a pose with the [drive to pose controllers](../reference/mechanism-configs/mecanum-drive-config.md#drive-to-pose-controllers) until interrupted, then stops.
 * **[`driveToPose(Pose2d, Distance, Angle)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#commands):** The same, ending once the robot is within the tolerances.
 * **[`isNear(Pose2d, Distance, Angle)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#auto-align-drive-to-pose):** Whether the robot is within the tolerances of a pose.
-* **[`stop()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop):** Commands zero speed, closed loop.
+* **[`stop()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-closed-loop):** Commands zero speed, closed loop.
 
 A [`SwerveInputStream`](../reference/swerve-input-stream/) drives a [`MecanumDrive`](../../api-reference/java-reference/mecanum/mecanum-drive.md) too, with the same deadbands, scaling and heading modes as on a swerve drive: [`SwerveInputStream.of(drive, x, y, rotation)`](../../api-reference/java-reference/swerve/swerve-input-stream.md).
 
@@ -252,7 +252,7 @@ A joystick's forward is negative Y and its right is positive X, so the sticks ar
 
 ## Drive the wheels yourself
 
-For anything the commands don't cover, call the drive's functions from your own command. Closed loop: [`setRobotRelativeChassisSpeeds`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop), [`setFieldRelativeChassisSpeeds`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop) and [`setWheelVelocities`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-closed-loop). Open loop: [`driveCartesian`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop), [`drivePolar`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop), [`setWheelDutyCycles`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop) and [`setWheelVoltages`](../../api-reference/java-reference/mecanum/mecanum-drive.md#driving-open-loop), as WPILib's [`MecanumDrive`](../../api-reference/java-reference/mecanum/mecanum-drive.md) does. [MecanumDrive](../../api-reference/java-reference/mecanum/mecanum-drive.md) in the API reference lists them all.
+For anything the commands don't cover, call the drive's functions from your own command. Closed loop: [`setRobotRelativeChassisSpeeds`](../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-closed-loop), [`setFieldRelativeChassisSpeeds`](../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-closed-loop) and [`setWheelVelocities`](../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-closed-loop). Open loop: [`driveCartesian`](../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-open-loop), [`drivePolar`](../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-open-loop), [`setWheelDutyCycles`](../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-open-loop) and [`setWheelVoltages`](../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-open-loop), as WPILib's [`MecanumDrive`](../../api-reference/java-reference/mecanum/mecanum-drive.md) does. [MecanumDrive](../../api-reference/java-reference/mecanum/mecanum-drive.md) in the API reference lists them all.
 
 ## Speed limits
 

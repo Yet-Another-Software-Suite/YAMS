@@ -8,7 +8,7 @@
 `FlyWheelConfig` holds physical and simulation parameters for a `FlyWheel` mechanism.
 
 {% hint style="info" %}
-**Simulation Note:** Moment of inertia is not configured on `FlyWheelConfig`. Set it via `SmartMotorControllerConfig::WithMOI()`.
+**Simulation Note:** Moment of inertia is not configured on `FlyWheelConfig`. Set it through `SmartMotorControllerConfig::WithMOI()`.
 {% endhint %}
 
 ***
@@ -46,6 +46,8 @@ Getters for optional fields return `std::nullopt` if the corresponding setter wa
 ***
 
 ## Example
+
+A typical use:
 
 ```cpp
 config::FlyWheelConfig flywheelConfig;

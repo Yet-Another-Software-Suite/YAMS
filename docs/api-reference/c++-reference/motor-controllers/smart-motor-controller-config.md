@@ -28,20 +28,16 @@
 
 ### `TelemetryVerbosity`
 
-| Value    | Description                                                                                                                                                    |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NONE`   | No telemetry                                                                                                                                                   |
-| `LOW`    | Setpoints, positions, velocities and accelerations, active slot                                                                                                |
-| `MEDIUM` | Adds output voltage, stator and supply current                                                                                                                 |
-| `HIGH`   | Full state, tunable values and gains. Also registers the live tuning command (see [SmartMotorController](smart-motor-controller.md#telemetry-and-live-tuning)) |
+* **`NONE`:** No telemetry
+* **`LOW`:** Setpoints, positions, velocities and accelerations, active slot
+* **`MEDIUM`:** Adds output voltage, stator and supply current
+* **`HIGH`:** Full state, tunable values and gains. Also registers the live tuning command (see [SmartMotorController](smart-motor-controller.md#telemetry-and-live-tuning))
 
 See [SmartMotorControllerTelemetryConfig](smart-motor-controller-telemetry-config.md#verbosity-presets) for the exact fields.
 
 ### `ClosedLoopControllerSlot`
 
-| Value                     | Description                                                                                  |
-| ------------------------- | -------------------------------------------------------------------------------------------- |
-| `SLOT_0` through `SLOT_3` | PID/FF gain sets. SPARKs support all four; TalonFX and TalonFXS support `SLOT_0` to `SLOT_2` |
+* **`SLOT_0` through `SLOT_3`:** PID/FF gain sets. SPARKs support all four; TalonFX and TalonFXS support `SLOT_0` to `SLOT_2`
 
 ***
 
@@ -62,24 +58,22 @@ See [SmartMotorControllerTelemetryConfig](smart-motor-controller-telemetry-confi
 
 ## Motion profile methods
 
-| Method                                                                                                                                                    | Description                                                                                    |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `WithTrapezoidProfile(wpi::units::turns_per_second_t maxVelocity, wpi::units::turns_per_second_squared_t maxAcceleration)`                                | Trapezoidal profile for angular position control                                               |
-| `WithLinearTrapezoidProfile(wpi::units::meters_per_second_t maxVelocity, wpi::units::meters_per_second_squared_t maxAcceleration)`                        | Trapezoidal profile for linear position control                                                |
-| `WithVelocityTrapezoidProfile(wpi::units::turns_per_second_squared_t maxAcceleration, wpi::units::angular_jerk::turns_per_second_cubed_t maxJerk)`        | Profiles an angular velocity setpoint (acceleration and jerk limits)                           |
-| `WithVelocityTrapezoidProfile(wpi::units::meters_per_second_squared_t maxAcceleration, meters_per_second_cubed_t maxJerk)`                                | Profiles a linear velocity setpoint; switches to linear closed loop                            |
-| `WithExponentialProfile(double kV, double kA, wpi::units::volt_t maxInput)`                                                                               | Exponential profile from system ID gains                                                       |
-| `WithExponentialProfile(wpi::units::volt_t maxVolts, wpi::math::DCMotor motor, wpi::units::kilogram_square_meter_t moi)`                                  | Exponential profile from motor model (flywheel or arm)                                         |
-| `WithExponentialProfile(wpi::units::volt_t maxVolts, wpi::math::DCMotor motor, wpi::units::kilogram_t mass, wpi::units::meter_t drumRadius)`              | Exponential profile from motor model (elevator); sets the circumference and linear closed loop |
-| `WithExponentialProfile(wpi::units::volt_t maxVolts, wpi::units::turns_per_second_t maxVelocity, wpi::units::turns_per_second_squared_t maxAcceleration)` | Exponential profile from measured physical limits                                              |
-| `WithExponentialProfile(wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>::Constraints constraints)`                                    | Exponential profile from prebuilt constraints                                                  |
-| `WithLinearExponentialProfile(double kV, double kA, wpi::units::volt_t maxInput)`                                                                         | Meters based exponential profile (needs a circumference)                                       |
+* **`WithTrapezoidProfile(wpi::units::turns_per_second_t maxVelocity, wpi::units::turns_per_second_squared_t maxAcceleration)`:** Trapezoidal profile for angular position control
+* **`WithLinearTrapezoidProfile(wpi::units::meters_per_second_t maxVelocity, wpi::units::meters_per_second_squared_t maxAcceleration)`:** Trapezoidal profile for linear position control
+* **`WithVelocityTrapezoidProfile(wpi::units::turns_per_second_squared_t maxAcceleration, wpi::units::angular_jerk::turns_per_second_cubed_t maxJerk)`:** Profiles an angular velocity setpoint (acceleration and jerk limits)
+* **`WithVelocityTrapezoidProfile(wpi::units::meters_per_second_squared_t maxAcceleration, meters_per_second_cubed_t maxJerk)`:** Profiles a linear velocity setpoint; switches to linear closed loop
+* **`WithExponentialProfile(double kV, double kA, wpi::units::volt_t maxInput)`:** Exponential profile from system ID gains
+* **`WithExponentialProfile(wpi::units::volt_t maxVolts, wpi::math::DCMotor motor, wpi::units::kilogram_square_meter_t moi)`:** Exponential profile from motor model (flywheel or arm)
+* **`WithExponentialProfile(wpi::units::volt_t maxVolts, wpi::math::DCMotor motor, wpi::units::kilogram_t mass, wpi::units::meter_t drumRadius)`:** Exponential profile from motor model (elevator); sets the circumference and linear closed loop
+* **`WithExponentialProfile(wpi::units::volt_t maxVolts, wpi::units::turns_per_second_t maxVelocity, wpi::units::turns_per_second_squared_t maxAcceleration)`:** Exponential profile from measured physical limits
+* **`WithExponentialProfile(wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>::Constraints constraints)`:** Exponential profile from prebuilt constraints
+* **`WithLinearExponentialProfile(double kV, double kA, wpi::units::volt_t maxInput)`:** Meters based exponential profile (needs a circumference)
 
 `meters_per_second_cubed_t` is a type alias declared in `yams::motorcontrollers`.
 
 ***
 
-## Gearing & measurement methods
+## Gearing and measurement methods
 
 | Method                                                                 | Description                                                     |
 | ---------------------------------------------------------------------- | --------------------------------------------------------------- |
@@ -126,16 +120,14 @@ See [SmartMotorControllerTelemetryConfig](smart-motor-controller-telemetry-confi
 
 ## External encoder methods
 
-| Method                                                                 | Description                                                 |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `WithExternalEncoder(std::any encoder)`                                | Attach an external encoder, passed as a pointer (see below) |
-| `WithUseExternalFeedbackEncoder(bool use)`                             | Use the external encoder as the closed loop feedback source |
-| `WithExternalEncoderInverted(bool inverted)`                           | Invert the external encoder reading                         |
-| `WithExternalEncoderConversionFactor(double factor)`                   | Override the conversion factor (prefer the gearing methods) |
-| `WithExternalEncoderZeroOffset(wpi::units::turn_t zeroOffset)`         | Zero offset for the external encoder                        |
-| `WithExternalEncoderZeroOffset(wpi::units::meter_t zeroOffset)`        | Zero offset as a distance (needs a circumference)           |
-| `WithExternalEncoderGearing(const gearing::MechanismGearing& gearing)` | Gearing between the external encoder and the mechanism      |
-| `WithExternalEncoderGearing(double reductionRatio)`                    | Same, as a number                                           |
+* **`WithExternalEncoder(std::any encoder)`:** Attach an external encoder, passed as a pointer (see the accepted types later in this section)
+* **`WithUseExternalFeedbackEncoder(bool use)`:** Use the external encoder as the closed loop feedback source
+* **`WithExternalEncoderInverted(bool inverted)`:** Invert the external encoder reading
+* **`WithExternalEncoderConversionFactor(double factor)`:** Override the conversion factor (prefer the gearing methods)
+* **`WithExternalEncoderZeroOffset(wpi::units::turn_t zeroOffset)`:** Zero offset for the external encoder
+* **`WithExternalEncoderZeroOffset(wpi::units::meter_t zeroOffset)`:** Zero offset as a distance (needs a circumference)
+* **`WithExternalEncoderGearing(const gearing::MechanismGearing& gearing)`:** Gearing between the external encoder and the mechanism
+* **`WithExternalEncoderGearing(double reductionRatio)`:** Same, as a number
 
 The zero offset is read back with `GetExternalEncoderZeroOffset()`.
 
@@ -148,7 +140,7 @@ Accepted external encoder types per wrapper:
 | `NovaWrapper`                       | `thrifty::Motor::FeedbackSensorType::ABS`, `thrifty::Motor::FeedbackSensorType::QUAD`, `thrifty::CanEncoder*`                                                                             |
 | `A301Wrapper`                       | The wrapper's own `first::a301::A301*`, for its absolute encoder (see [A301Wrapper](a301-wrapper.md#external-encoders))                                                                   |
 
-The range an absolute external encoder reads is set by `WithWrapping(min, max)` or `WithContinuousWrapping(min, max)` (listed above). Each vendor limits it, and any other range throws `SmartMotorControllerConfigurationException`:
+The range an absolute external encoder reads is set by `WithWrapping(min, max)` or `WithContinuousWrapping(min, max)` (see [Control behavior methods](#control-behavior-methods)). Each vendor limits it, and any other range throws `SmartMotorControllerConfigurationException`:
 
 * **CANcoder, CANdi PWM**
   * Accepted wrapping range: A maximum from 0 to 1 rotation, sent as the encoder's `AbsoluteSensorDiscontinuityPoint`
@@ -234,6 +226,8 @@ Every option has a getter, for example `GetKp(slot)`, `GetSlotGains(slot)`, `Get
 ***
 
 ## Example
+
+The complete file:
 
 ```cpp
 #include <yams/gearing/GearBox.hpp>

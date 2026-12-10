@@ -119,6 +119,8 @@ Every mechanism also exposes the helpers declared in `yams::mechanisms::SmartMec
 
 ## Example
 
+A typical use:
+
 ```cpp
 config::PivotConfig pivotConfig;
 pivotConfig.WithMinAngle(-180_deg)

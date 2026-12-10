@@ -9,7 +9,9 @@ The API is the same in both packages; they differ only in the type of the `Live 
 
 ***
 
-## Creating a stream
+## Create a stream
+
+To create a stream:
 
 ```java
 // Translation only; add rotation later with withControllerRotationAxis() or withControllerHeadingAxis()
@@ -59,12 +61,10 @@ A stream copies [`SwerveDriveConfig.withMaximumChassisSpeed(...)`](https://javad
 
 ### Input curves
 
-| Method                                                       | Parameters | Description                                                                                 |
-| ------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------- |
-| [`withCubeTranslationControllerAxis()`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeTranslationControllerAxis%28%29)                        | N/A        | Applies a cubic curve to translation magnitude for finer low-speed control. Always enabled. |
-| [`withCubeTranslationControllerAxis(BooleanSupplier enabled)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeTranslationControllerAxis%28java.util.function.BooleanSupplier%29) | `enabled`  | Applies a cubic curve to translation magnitude when supplier returns `true`.                |
-| [`withCubeRotationControllerAxis()`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeRotationControllerAxis%28%29)                           | N/A        | Applies a cubic curve to the rotation axis. Always enabled.                                 |
-| [`withCubeRotationControllerAxis(BooleanSupplier enabled)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeRotationControllerAxis%28java.util.function.BooleanSupplier%29)    | `enabled`  | Applies a cubic curve to the rotation axis when supplier returns `true`.                    |
+* **[`withCubeTranslationControllerAxis()`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeTranslationControllerAxis%28%29)** (parameters N/A): Applies a cubic curve to translation magnitude for finer low-speed control. Always enabled.
+* **[`withCubeTranslationControllerAxis(BooleanSupplier enabled)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeTranslationControllerAxis%28java.util.function.BooleanSupplier%29)** (parameters `enabled`): Applies a cubic curve to translation magnitude when supplier returns `true`.
+* **[`withCubeRotationControllerAxis()`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeRotationControllerAxis%28%29)** (parameters N/A): Applies a cubic curve to the rotation axis. Always enabled.
+* **[`withCubeRotationControllerAxis(BooleanSupplier enabled)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withCubeRotationControllerAxis%28java.util.function.BooleanSupplier%29)** (parameters `enabled`): Applies a cubic curve to the rotation axis when supplier returns `true`.
 
 ### Drive modes
 
@@ -72,7 +72,7 @@ Heading, aim and translation-only control need a rotation controller on the driv
 
 * **[`withHeadingControl(BooleanSupplier trigger)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withHeadingControl%28java.util.function.BooleanSupplier%29)** (`trigger`): Enables heading-angle control mode while trigger returns `true`. Requires [`withControllerHeadingAxis()`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withControllerHeadingAxis%28java.util.function.DoubleSupplier,java.util.function.DoubleSupplier%29) or [`withHeading()`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withHeading%28java.util.function.Supplier%29).
 * **[`withAim(Supplier<Pose2d> target, BooleanSupplier trigger)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withAim%28java.util.function.Supplier,java.util.function.BooleanSupplier%29)** (`target`, `trigger`): Rotates the robot to face the target pose while translating. Enables AIM mode while trigger is `true`.
-* **[`withAimLookahead(Time lookahead)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withAimLookahead%28org.wpilib.units.measure.Time%29)** (`lookahead`): Aims from where the robot will be after the lookahead time, moving the pose along its field relative velocity.
+* **[`withAimLookahead(Time lookahead)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withAimLookahead%28org.wpilib.units.measure.Time%29)** (`lookahead`): Aims from where the robot is going to be after the lookahead time, moving the pose along its field relative velocity.
 * **[`withAimFeedforward(SimpleMotorFeedforward feedforward)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withAimFeedforward%28org.wpilib.math.controller.SimpleMotorFeedforward%29)** (`feedforward`): Adds a feedforward to the aim rotation so the robot keeps up with a target whose direction is changing.
 * **[`withAimHeadingOffset(Rotation2d offset)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withAimHeadingOffset%28org.wpilib.math.geometry.Rotation2d%29)** (`offset`): Rotates the aim heading, for a shooter that does not point out of the front of the robot.
 * **[`withAimHeadingOffset(Rotation2d offset, BooleanSupplier enabled)`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html#withAimHeadingOffset%28org.wpilib.math.geometry.Rotation2d,java.util.function.BooleanSupplier%29)** (`offset`, `enabled`): Rotates the aim heading while `enabled` is `true`.
@@ -151,6 +151,8 @@ While the `Live Tuning` command runs, dashboard edits are applied to the stream 
 {% tab title="Commands v2" %}
 In Commands v2 the `Live Tuning` command is a regular `Command`, published directly to the dashboard.
 
+For example:
+
 ```java
 import yams.commands2.swerve.SwerveInputStream;
 
@@ -170,6 +172,8 @@ Commands v3 `Command`s don't implement WPILib's `ComplexTunable`. So YAMS wraps 
 
 * [`CommandTunable(Command command)`](https://javadocs.yassrobotics.com/yams/yams/commands3/telemetry/CommandTunable.html#%3Cinit%3E%28org.wpilib.command3.Command%29) shows a `running` boolean on the dashboard. Setting it `true` schedules the command, and `false` cancels it.
 * YAMS uses the same wrapper for the v3 mechanism and swerve tuning commands. You only need it to publish your own v3 commands with `Tunables.publish(...)`.
+
+For example:
 
 ```java
 import yams.commands3.swerve.SwerveInputStream;
@@ -211,6 +215,8 @@ public void setInputStream(SwerveInputStream inputStream) {
 ***
 
 ## Example
+
+A typical use:
 
 ```java
 NiDsXboxController driver = new NiDsXboxController(0);

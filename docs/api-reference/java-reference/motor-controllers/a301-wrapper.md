@@ -34,6 +34,8 @@ The A301's peak power is about 28 W, much less than a NEO, so an arm needs a lar
 
 ## Example
 
+A typical use:
+
 ```java
 import static org.wpilib.units.Units.DegreesPerSecond;
 import static org.wpilib.units.Units.DegreesPerSecondPerSecond;
@@ -67,6 +69,8 @@ The [A301 arm example](../../../../examples/commands2/a301_arm) (Commands v2) is
 ## Several A301s on one mechanism
 
 The A301 has no follower mode, so the wrapper follows in software. Wrap each other A301 on the mechanism in its own [`A301Wrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/A301Wrapper.html), and give them to the main A301's `withFollowers`, with whether each is inverted from it. Only an [`A301Wrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/A301Wrapper.html) can follow an A301.
+
+For example:
 
 ```java
 // The right side of the arm: its own A301Wrapper, declared before the main A301, which names it.

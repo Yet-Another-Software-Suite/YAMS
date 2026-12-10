@@ -12,6 +12,8 @@ Every tag no other group names: the math tests and mechanism poses. A new tag ru
 
 From the `vendordep` folder: A `~` before a tag means "not": this group runs every test case without those tags.
 
+For example:
+
 ```bash
 ./gradlew catchTests "-PcatchFilter=~[ArmTest]~[ElevatorTest]~[PivotTest]~[ShooterTest]~[SwerveDriveTest]~[SwerveInputStreamAimTest]~[SwerveInputStreamTelemetryTest]~[SMCParity]~[SMCRegression]~[SparkParity]~[NovaParity]~[A301Parity]~[TalonApi]~[TalonParity]~[FollowerSimulation]"
 ```

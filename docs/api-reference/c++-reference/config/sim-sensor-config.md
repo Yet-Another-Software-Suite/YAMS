@@ -6,7 +6,7 @@
 
 Builder for a simulated sensor that bridges real hardware I/O and the YAMS simulation framework. This is the C++ equivalent of the Java [`SensorConfig`](../../java-reference/config/sensor-config.md).
 
-Register typed fields backed by live hardware suppliers, then inject override values during simulation by match-time window or an arbitrary trigger callable. The finished config resolves to a `Sensor` instance via `GetSensor()`, which performs real/simulated value arbitration at runtime.
+Register typed fields backed by live hardware suppliers, then inject override values during simulation by match-time window or an arbitrary trigger callable. The finished config resolves to a `Sensor` instance through `GetSensor()`, which performs real/simulated value arbitration at runtime.
 
 ## Constructor
 
@@ -39,6 +39,8 @@ SimSensorConfig& WithField(const std::string& name, std::function<int64_t()> sup
 
 Override a field's value during a match-time window. Overloads exist for `double`, `int`, `int64_t`, and `bool`.
 
+For example:
+
 ```cpp
 SimSensorConfig& WithSimulatedValue(const std::string& fieldName,
                                     wpi::units::second_t start, wpi::units::second_t end,
@@ -54,6 +56,8 @@ SimSensorConfig& WithSimulatedValue(const std::string& fieldName,
 | `value`     | Value to inject while active.                           |
 
 ## Builder methods: Trigger-based simulated value injection
+
+For example:
 
 ```cpp
 SimSensorConfig& WithSimulatedValue(const std::string& fieldName,
@@ -75,6 +79,8 @@ SimSensorConfig& WithSimulatedValue(const std::string& fieldName,
 | `GetFields()` | `std::vector<SensorData>` | The registered field list (used internally by `Sensor`). |
 
 ## Example
+
+The complete file:
 
 ```cpp
 #include <yams/mechanisms/config/SimSensorConfig.hpp>

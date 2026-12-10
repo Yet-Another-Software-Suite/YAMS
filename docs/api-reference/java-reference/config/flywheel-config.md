@@ -10,7 +10,7 @@ All builder methods return the [`FlyWheelConfig`](https://javadocs.yassrobotics.
 See also: [FlyWheel](../mechanisms/flywheel.md)
 
 {% hint style="info" %}
-**Simulation Note:** Moment of inertia is not configured on [`FlyWheelConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/FlyWheelConfig.html). Set it via [`SmartMotorControllerConfig.withMomentOfInertia(Distance length, Mass mass)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withMomentOfInertia%28org.wpilib.units.measure.Distance,org.wpilib.units.measure.Mass%29).
+**Simulation Note:** Moment of inertia is not configured on [`FlyWheelConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/FlyWheelConfig.html). Set it through [`SmartMotorControllerConfig.withMomentOfInertia(Distance length, Mass mass)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withMomentOfInertia%28org.wpilib.units.measure.Distance,org.wpilib.units.measure.Mass%29).
 {% endhint %}
 
 ***
@@ -54,6 +54,8 @@ FlyWheelConfig clone()  // Deep copy
 ***
 
 ## Example
+
+A typical use:
 
 ```java
 FlyWheelConfig config = new FlyWheelConfig()

@@ -5,7 +5,7 @@
 **Java equivalent:** [Java EasyCRT](../../java-reference/units/easy-crt.md)\
 **Doxygen:** [`EasyCRT`](https://doxygen.yassrobotics.com/yams/classyams_1_1units_1_1EasyCRT.html)
 
-`EasyCRT` finds the absolute angle of a gear that turns more than once, from two absolute encoders on pinions with different tooth counts that both mesh with it. Each encoder only knows its angle within one of its own rotations, but the two readings together are unique over `GetUniqueRange()`, which is `lcm(encoderATeeth, encoderBTeeth) / sharedGearTeeth` rotations of the shared gear.
+`EasyCRT` finds the absolute angle of a gear that turns more than once, from two absolute encoders on pinions with different tooth counts that both mesh with it. Each encoder only reads its angle within one of its own rotations, but the two readings together are unique over `GetUniqueRange()`, which is `lcm(encoderATeeth, encoderBTeeth) / sharedGearTeeth` rotations of the shared gear.
 
 There is no config struct. The whole API is one constructor and three methods, the same as Java. `EasyCRT.hpp` is not pulled in by `yams/YAMS.hpp`; include it directly.
 
@@ -60,6 +60,8 @@ wpi::units::turn_t GetUniqueRange() const;
 
 ## Example
 
+The complete file:
+
 ```cpp
 #include <optional>
 
@@ -89,9 +91,11 @@ auto offCenter = crt.Solve(encoderA.GetAbsolutePosition().GetValue(),
 The pinions can mesh with the turret gear, the motor drive gear, their own common gear, or a second gear on the drive shaft. See [Gear layouts](https://yams.yassrobotics.com/documentation/understanding/easycrt/layouts) in the EasyCRT guide for a drawing and an example of each.
 {% endhint %}
 
-### Seeding a `SmartMotorController` with `MechanismGearing`
+### Seed a `SmartMotorController` with `MechanismGearing`
 
 The motor's relative encoder counts rotor rotations, which is the turret angle multiplied by the reduction between the motor and the turret. Put that reduction in a `MechanismGearing`, give it to the `SmartMotorController` config, and `SetEncoderPosition(...)` does the multiplication for you. This is the usual layout when three gears mesh with the turret gear: the two encoder pinions and the motor's pinion.
+
+The complete file:
 
 ```cpp
 #include <yams/gearing/GearBox.hpp>

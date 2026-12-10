@@ -115,6 +115,8 @@ Every mechanism also exposes the helpers declared in `yams::mechanisms::SmartMec
 
 ## Example
 
+A typical use:
+
 ```cpp
 config::ElevatorConfig elevatorConfig;
 elevatorConfig.WithMinimumHeight(0.0_m)

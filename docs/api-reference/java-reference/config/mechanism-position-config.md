@@ -70,6 +70,8 @@ These do the math for each mechanism's [`getPose3d()`](https://javadocs.yassrobo
 
 ## Example
 
+A typical use:
+
 ```java
 // An elevator 0.1 m behind the robot's center, its carriage 0.15 m off the floor at zero height.
 Elevator elevator = new Elevator(new ElevatorConfig()

@@ -24,6 +24,8 @@ SparkWrapper(SparkBase spark, DCMotor motor, SmartMotorControllerConfig<?> confi
 
 ## Example
 
+A typical use:
+
 ```java
 SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
     .withMotorInverted(false)
@@ -64,7 +66,7 @@ Set the wrapping range when the mechanism must read across the point where `[0, 
 
 **MAXMotion.** When a trapezoidal profile is configured and the onboard SPARK closed loop controller is used, YAMS translates the profile to MAXMotion position and velocity control. When the closed loop runs on the SystemCore instead (for example with an exponential profile or an [LQR controller](../math/lqr-controller.md)), YAMS raises a `closed loop controller is running on the SystemCore` alert.
 
-**Simulation.** Uses `DCMotorSim` with the configured moment of inertia. The simulated SPARK closes its loop every 1 ms (1 kHz), like the real SPARK, stepping through each `withSimulationPeriod` period. Because REVLib's MAXMotion simulation does not follow the profile, YAMS runs the trapezoidal profile in [`simIterate()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/SparkWrapper.html#simIterate%28%29) and has the simulated SPARK hold each point with position control. The [`SimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SimSupplier.html) can be replaced at runtime via `setSimSupplier`.
+**Simulation.** Uses `DCMotorSim` with the configured moment of inertia. The simulated SPARK closes its loop every 1 ms (1 kHz), like the real SPARK, stepping through each `withSimulationPeriod` period. Because REVLib's MAXMotion simulation does not follow the profile, YAMS runs the trapezoidal profile in [`simIterate()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/SparkWrapper.html#simIterate%28%29) and has the simulated SPARK hold each point with position control. The [`SimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SimSupplier.html) can be replaced at runtime through `setSimSupplier`.
 
 ## See also
 

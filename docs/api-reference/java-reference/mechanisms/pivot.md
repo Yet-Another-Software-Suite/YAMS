@@ -9,6 +9,8 @@ Controls rotation around a vertical axis, suitable for shooter hoods, turrets, o
 
 Robot code imports [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Pivot.html) from `yams.commands2.mechanisms` (or `yams.commands3.mechanisms`). The base class [`yams.core.mechanisms.positional.Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) holds the state, simulation and telemetry. Its constructor is protected, so it is not constructed directly.
 
+For example:
+
 ```java
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.Pivot;
@@ -34,18 +36,16 @@ In simulation the constructor throws [`PivotConfigurationException`](https://jav
 
 These come from [`yams.core.mechanisms.positional.Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) and work outside of commands.
 
-| Method                              | Returns                | Description                                                                    |
-| ----------------------------------- | ---------------------- | ------------------------------------------------------------------------------ |
-| [`getAngle()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#getAngle%28%29)                        | `Angle`                | Current mechanism angle from the encoder                                       |
-| [`isNear(Angle angle, Angle within)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isNear%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) | `boolean`              | `true` when the current angle is within `within` of `angle`                    |
-| [`isGte(Angle angle)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isGte%28org.wpilib.units.measure.Angle%29)                | `boolean`              | `true` when the current angle is greater than or equal to `angle`              |
-| [`isLte(Angle angle)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isLte%28org.wpilib.units.measure.Angle%29)                | `boolean`              | `true` when the current angle is less than or equal to `angle`                 |
-| [`isBetween(Angle start, Angle end)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isBetween%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) | `boolean`              | `true` when the current angle is in `[start, end]`                             |
-| [`isAtMax()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isAtMax%28%29)                         | `boolean`              | `true` at or above the upper soft limit if set, otherwise the upper hard limit |
-| [`isAtMin()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isAtMin%28%29)                         | `boolean`              | `true` at or below the lower soft limit if set, otherwise the lower hard limit |
-| [`getPivotConfig()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#getPivotConfig%28%29)                  | [`PivotConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/PivotConfig.html)          | The [`PivotConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/PivotConfig.html) used to build this pivot                                     |
-| [`getMotorController()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/SmartMechanism.html#getMotorController%28%29)              | [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) | The underlying motor controller                                                |
-| [`getMechanismSetpoint()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/SmartMechanism.html#getMechanismSetpoint%28%29)            | `Optional<Angle>`      | The current closed loop position setpoint, if any                              |
+* **[`getAngle()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#getAngle%28%29)** (returns `Angle`): Current mechanism angle from the encoder
+* **[`isNear(Angle angle, Angle within)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isNear%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29)** (returns `boolean`): `true` when the current angle is within `within` of `angle`
+* **[`isGte(Angle angle)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isGte%28org.wpilib.units.measure.Angle%29)** (returns `boolean`): `true` when the current angle is greater than or equal to `angle`
+* **[`isLte(Angle angle)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isLte%28org.wpilib.units.measure.Angle%29)** (returns `boolean`): `true` when the current angle is less than or equal to `angle`
+* **[`isBetween(Angle start, Angle end)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isBetween%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29)** (returns `boolean`): `true` when the current angle is in `[start, end]`
+* **[`isAtMax()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isAtMax%28%29)** (returns `boolean`): `true` at or above the upper soft limit if set, otherwise the upper hard limit
+* **[`isAtMin()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isAtMin%28%29)** (returns `boolean`): `true` at or below the lower soft limit if set, otherwise the lower hard limit
+* **[`getPivotConfig()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#getPivotConfig%28%29)** (returns [`PivotConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/PivotConfig.html)): The [`PivotConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/PivotConfig.html) used to build this pivot
+* **[`getMotorController()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/SmartMechanism.html#getMotorController%28%29)** (returns [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)): The underlying motor controller
+* **[`getMechanismSetpoint()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/SmartMechanism.html#getMechanismSetpoint%28%29)** (returns `Optional<Angle>`): The current closed loop position setpoint, if any
 
 [`isAtMax()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isAtMax%28%29) and [`isAtMin()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isAtMin%28%29) throw [`PivotConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/PivotConfigurationException.html) when neither a soft limit nor a hard limit is configured.
 
@@ -135,6 +135,8 @@ Returns `Command`.
 {% hint style="info" %}
 The [`isNear(...)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isNear%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) Trigger factory was renamed to [`near(...)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Pivot.html#near%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29). [`isNear(...)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html#isNear%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) still exists, but returns a `boolean` (see [State Queries](pivot.md#state-queries)).
 {% endhint %}
+
+For example:
 
 ```java
 turret.near(Degrees.of(80), Degrees.of(2)).onTrue(shooter.run(RPM.of(3000)));

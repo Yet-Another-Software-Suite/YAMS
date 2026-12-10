@@ -10,6 +10,8 @@ Unlike other mechanisms, [`DifferentialMechanism`](https://javadocs.yassrobotics
 
 Robot code imports [`DifferentialMechanism`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/DifferentialMechanism.html) from `yams.commands2.mechanisms` (or `yams.commands3.mechanisms`). The base class [`yams.core.mechanisms.positional.DifferentialMechanism`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html) holds the state, simulation and telemetry. Its constructor is protected, so it is not constructed directly.
 
+For example:
+
 ```java
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.DifferentialMechanism;
@@ -26,9 +28,7 @@ import yams.core.mechanisms.config.DifferentialMechanismConfig;
 DifferentialMechanism(DifferentialMechanismConfig diffConfig)
 ```
 
-| Parameter    | Type                          | Description                                                                                                  |
-| ------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `diffConfig` | [`DifferentialMechanismConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/DifferentialMechanismConfig.html) | Configuration containing both motor controllers, gearing, and starting positions for the tilt and twist axes |
+* **`diffConfig`** ([`DifferentialMechanismConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/DifferentialMechanismConfig.html)): Configuration containing both motor controllers, gearing, and starting positions for the tilt and twist axes
 
 Throws [`DifferentialMechanismConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/DifferentialMechanismConfigurationException.html) if:
 
@@ -42,13 +42,11 @@ Throws [`DifferentialMechanismConfigurationException`](https://javadocs.yassrobo
 
 These come from [`yams.core.mechanisms.positional.DifferentialMechanism`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html) and work outside of commands.
 
-| Method                             | Returns                       | Description                                                                                          |
-| ---------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------- |
-| [`getTiltPosition()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#getTiltPosition%28%29)                | `Angle`                       | Current tilt angle (from the configured tilt supplier if set, otherwise computed from both motors)   |
-| [`getTwistPosition()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#getTwistPosition%28%29)               | `Angle`                       | Current twist angle (from the configured twist supplier if set, otherwise computed from both motors) |
-| [`getLeftMotorController()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#getLeftMotorController%28%29)         | [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)        | Left motor controller                                                                                |
-| [`getRightMotorController()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#getRightMotorController%28%29)        | [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)        | Right motor controller                                                                               |
-| [`getDifferentialMechanismConfig()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#getDifferentialMechanismConfig%28%29) | [`DifferentialMechanismConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/DifferentialMechanismConfig.html) | The config used to build this mechanism                                                              |
+* **[`getTiltPosition()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#getTiltPosition%28%29)** (returns `Angle`): Current tilt angle (from the configured tilt supplier if set, otherwise computed from both motors)
+* **[`getTwistPosition()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#getTwistPosition%28%29)** (returns `Angle`): Current twist angle (from the configured twist supplier if set, otherwise computed from both motors)
+* **[`getLeftMotorController()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#getLeftMotorController%28%29)** (returns [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)): Left motor controller
+* **[`getRightMotorController()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#getRightMotorController%28%29)** (returns [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)): Right motor controller
+* **[`getDifferentialMechanismConfig()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#getDifferentialMechanismConfig%28%29)** (returns [`DifferentialMechanismConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/DifferentialMechanismConfig.html)): The config used to build this mechanism
 
 [`isAtMax()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#isAtMax%28%29) and [`isAtMin()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html#isAtMin%28%29) are not supported and always throw a `RuntimeException`.
 
@@ -117,7 +115,7 @@ new Trigger(() -> diffy.getTiltPosition().isNear(Degrees.of(45), Degrees.of(2)))
 
 ## Commands v2 and Commands v3
 
-Both packages have the same method names and parameters. Commands v2 returns `org.wpilib.command2.Command` and requires the shared `Subsystem` ([`getSubsystem()`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/DifferentialMechanism.html#getSubsystem%28%29)); Commands v3 returns `org.wpilib.command3.Command` and requires the shared `Mechanism` ([`getMechanism()`](https://javadocs.yassrobotics.com/yams/yams/commands3/mechanisms/DifferentialMechanism.html#getMechanism%28%29)). In Commands v3, use `org.wpilib.command3.Trigger` in the example above.
+Both packages have the same method names and parameters. Commands v2 returns `org.wpilib.command2.Command` and requires the shared `Subsystem` ([`getSubsystem()`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/DifferentialMechanism.html#getSubsystem%28%29)); Commands v3 returns `org.wpilib.command3.Command` and requires the shared `Mechanism` ([`getMechanism()`](https://javadocs.yassrobotics.com/yams/yams/commands3/mechanisms/DifferentialMechanism.html#getMechanism%28%29)). In Commands v3, use `org.wpilib.command3.Trigger` in the previous example.
 
 ***
 

@@ -8,6 +8,8 @@
 
 Robot code imports [`DoubleJointedArm`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/DoubleJointedArm.html) from `yams.commands2.mechanisms` (or `yams.commands3.mechanisms`). The base class [`yams.core.mechanisms.positional.DoubleJointedArm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DoubleJointedArm.html) holds the state, kinematics, simulation and telemetry. Its constructor is protected, so it is not constructed directly.
 
+For example:
+
 ```java
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.DoubleJointedArm;
@@ -121,11 +123,9 @@ public Command runTo(Supplier<Translation2d> translation, Supplier<Boolean> inve
 
 Moves to the target with inverse kinematics, ending when the end-effector is within `tolerance` of the target position. If the subsystem has a default command it takes over afterwards.
 
-| Name          | Type                                        | Description                                                                            |
-| ------------- | ------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `translation` | `Translation2d` / `Supplier<Translation2d>` | Desired end-effector position                                                          |
-| `invert`      | `boolean` / `Supplier<Boolean>`             | Invert the elbow direction                                                             |
-| `tolerance`   | `Distance`                                  | Maximum acceptable distance between current and target position for the command to end |
+* **`translation`** (type `Translation2d` / `Supplier<Translation2d>`): Desired end-effector position
+* **`invert`** (type `boolean` / `Supplier<Boolean>`): Invert the elbow direction
+* **`tolerance`** (type `Distance`): Maximum acceptable distance between current and target position for the command to end
 
 **Returns:** `Command`: ends when within tolerance.
 
@@ -156,7 +156,7 @@ new Trigger(() -> jointedArm.isNear(new Translation2d(0.5, 0.8), Inches.of(1)))
 
 ## Commands v2 and Commands v3
 
-Both packages have the same method names and parameters. Commands v2 returns `org.wpilib.command2.Command` and requires the shared `Subsystem` ([`getSubsystem()`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/DoubleJointedArm.html#getSubsystem%28%29)); Commands v3 returns `org.wpilib.command3.Command` and requires the shared `Mechanism` ([`getMechanism()`](https://javadocs.yassrobotics.com/yams/yams/commands3/mechanisms/DoubleJointedArm.html#getMechanism%28%29)). In Commands v3, `setPosition` is a requirement-free command that `await`s `setAngle`, and the `Trigger` in the example above is `org.wpilib.command3.Trigger`.
+Both packages have the same method names and parameters. Commands v2 returns `org.wpilib.command2.Command` and requires the shared `Subsystem` ([`getSubsystem()`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/DoubleJointedArm.html#getSubsystem%28%29)); Commands v3 returns `org.wpilib.command3.Command` and requires the shared `Mechanism` ([`getMechanism()`](https://javadocs.yassrobotics.com/yams/yams/commands3/mechanisms/DoubleJointedArm.html#getMechanism%28%29)). In Commands v3, `setPosition` is a requirement-free command that `await`s `setAngle`, and the `Trigger` in the previous example is `org.wpilib.command3.Trigger`.
 
 ***
 

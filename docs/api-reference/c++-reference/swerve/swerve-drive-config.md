@@ -42,7 +42,7 @@ All methods return `SwerveDriveConfig&` for chaining.
 * **`WithMaximumChassisSpeed`** (`wpi::units::meters_per_second_t speed, wpi::units::degrees_per_second_t angularVelocity`): Maximum chassis linear/angular speeds used for wheel-speed desaturation.
 * **`WithMaximumModuleSpeed`** (`wpi::units::meters_per_second_t speed`): Maximum module linear speed used for wheel-speed desaturation.
 * **`WithCenterOfRotation`** (`wpi::math::Translation2d center`): Overrides the chassis center of rotation (default is the robot center).
-* **`WithCenterOfRotation`** (`wpi::units::meter_t forward, wpi::units::meter_t left`): Overrides the center of rotation via forward/left distances.
+* **`WithCenterOfRotation`** (`wpi::units::meter_t forward, wpi::units::meter_t left`): Overrides the center of rotation through forward/left distances.
 * **`WithDiscretizationTime`** (`wpi::units::second_t dt`): Discretization timestep used to compensate for `ChassisVelocities` skew.
 * **`WithSimDiscretizationTime`** (`wpi::units::second_t dt`): Discretization timestep used only in simulation. Falls back to `WithDiscretizationTime` if unset.
 * **`WithGyroAngularVelocityScaleFactor`** (`double scaleFactor`): Scale factor `[0, 1]` applied to gyro angular velocity for skew correction on the real robot.
@@ -61,7 +61,7 @@ All methods return `SwerveDriveConfig&` for chaining.
 {% hint style="info" %}
 `WithRotation` (or `WithGyro`, which calls it) is required. Omitting it causes `GetGyroAngle()` to throw a `std::runtime_error` and prevents field-relative control and odometry from functioning correctly.
 
-Both `WithTelemetry` overloads require a name; there is no name-less `WithTelemetry(...)` or standalone `WithTelemetryName(...)` on `SwerveDriveConfig` (unlike, say, `SmartMotorControllerConfig`). `SwerveDriveConfig` also has no `WithDataLogName(...)`/`GetDataLogName()` of its own: DataLog output is configured on a `SwerveDriveTelemetryConfig` instead. See below.
+Both `WithTelemetry` overloads require a name; there is no name-less `WithTelemetry(...)` or standalone `WithTelemetryName(...)` on `SwerveDriveConfig` (unlike, say, `SmartMotorControllerConfig`). `SwerveDriveConfig` also has no `WithDataLogName(...)`/`GetDataLogName()` of its own: DataLog output is configured on a `SwerveDriveTelemetryConfig` instead. See [DataLog telemetry](#datalog-telemetry).
 {% endhint %}
 
 {% hint style="warning" %}
@@ -72,7 +72,7 @@ The [`SwerveDrive`](swerve-drive.md) calls the gyro supplier given to `WithRotat
 
 ## DataLog telemetry
 
-`SwerveDriveConfig` has no `WithDataLogName(...)` method: DataLog output is configured on a [`SwerveDriveTelemetryConfig`](swerve-drive.md#telemetry-and-datalog) and wired in via `WithTelemetry(name, SwerveDriveTelemetryConfig)`:
+`SwerveDriveConfig` has no `WithDataLogName(...)` method: DataLog output is configured on a [`SwerveDriveTelemetryConfig`](swerve-drive.md#telemetry-and-datalog) and wired in through `WithTelemetry(name, SwerveDriveTelemetryConfig)`:
 
 ```cpp
 SwerveDriveConfig driveConfig;
@@ -127,14 +127,14 @@ driveConfig.WithSubsystem(this)
 
 ## Static helpers
 
-| Method             | Signature                                                                                               | Description                                                                                                    |
-| ------------------ | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `CubeTranslation`  | `static wpi::math::Translation2d CubeTranslation(wpi::math::Translation2d translation)`                 | Cubes the translation's magnitude and keeps its direction. Near-zero input is returned unchanged.              |
-| `ScaleTranslation` | `static wpi::math::Translation2d ScaleTranslation(wpi::math::Translation2d translation, double scalar)` | Scales the translation's magnitude by `scalar` and keeps its direction. Near-zero input is returned unchanged. |
+* **`CubeTranslation`** (signature `static wpi::math::Translation2d CubeTranslation(wpi::math::Translation2d translation)`): Cubes the translation's magnitude and keeps its direction. Near-zero input is returned unchanged.
+* **`ScaleTranslation`** (signature `static wpi::math::Translation2d ScaleTranslation(wpi::math::Translation2d translation, double scalar)`): Scales the translation's magnitude by `scalar` and keeps its direction. Near-zero input is returned unchanged.
 
 ***
 
 ## Example
+
+A typical use:
 
 ```cpp
 SwerveDriveConfig config;

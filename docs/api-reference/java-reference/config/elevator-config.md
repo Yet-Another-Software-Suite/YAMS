@@ -33,7 +33,7 @@ ElevatorConfig clone()  // Deep copy
 * **[`withSimColor(Color8Bit color)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ElevatorConfig.html#withSimColor%28org.wpilib.util.Color8Bit%29)** (`color`: RGB color): Sets the Mechanism2d visualization color. Optional; defaults to orange.
 * **[`withMechanismPositionConfig(MechanismPositionConfig config)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ElevatorConfig.html#withMechanismPositionConfig%28yams.core.mechanisms.config.MechanismPositionConfig%29)** (`config`: position config): Where the mechanism is on the robot, for [`getPose3d()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/SmartMechanism.html#getPose3d%28%29), and the plane it moves in. See [MechanismPositionConfig](mechanism-position-config.md). Optional.
 
-> **Note:** Drum radius (spool size) is configured on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) via `.withDrumRadius(Distance radius)`, `.withDrumRadius(Distance chainPitch, int teeth)` or `.withMechanismCircumference(Distance)`. Cascading elevator stages are configured via [`SmartMotorControllerConfig.withCascadingElevatorStages(int stages)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withCascadingElevatorStages%28int%29). The starting height is set with [`SmartMotorControllerConfig.withStartingPosition(Distance)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withStartingPosition%28org.wpilib.units.measure.Angle%29) and must lie within the hard limits in simulation.
+> **Note:** Drum radius (spool size) is configured on [`SmartMotorControllerConfig`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html) through `.withDrumRadius(Distance radius)`, `.withDrumRadius(Distance chainPitch, int teeth)` or `.withMechanismCircumference(Distance)`. Cascading elevator stages are configured through [`SmartMotorControllerConfig.withCascadingElevatorStages(int stages)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withCascadingElevatorStages%28int%29). The starting height is set with [`SmartMotorControllerConfig.withStartingPosition(Distance)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withStartingPosition%28org.wpilib.units.measure.Angle%29) and must lie within the hard limits in simulation.
 
 ***
 
@@ -55,6 +55,8 @@ ElevatorConfig clone()  // Deep copy
 ***
 
 ## Example
+
+A typical use:
 
 ```java
 ElevatorConfig config = new ElevatorConfig()

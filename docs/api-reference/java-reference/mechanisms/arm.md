@@ -9,6 +9,8 @@ Controls a single-jointed arm rotating in the XZ plane (gravity-affected rotatio
 
 Robot code imports [`Arm`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Arm.html) from `yams.commands2.mechanisms` (or `yams.commands3.mechanisms`). The base class [`yams.core.mechanisms.positional.Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) holds the state, simulation and telemetry. Its constructor is protected, so it is not constructed directly.
 
+For example:
+
 ```java
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.Arm;
@@ -34,18 +36,16 @@ In simulation the constructor throws [`ArmConfigurationException`](https://javad
 
 These come from [`yams.core.mechanisms.positional.Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) and work outside of commands.
 
-| Method                              | Returns                | Description                                                                    |
-| ----------------------------------- | ---------------------- | ------------------------------------------------------------------------------ |
-| [`getAngle()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#getAngle%28%29)                        | `Angle`                | Current mechanism angle from the encoder                                       |
-| [`isNear(Angle angle, Angle within)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isNear%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) | `boolean`              | `true` when the current angle is within `within` of `angle`                    |
-| [`isGte(Angle angle)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isGte%28org.wpilib.units.measure.Angle%29)                | `boolean`              | `true` when the current angle is greater than or equal to `angle`              |
-| [`isLte(Angle angle)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isLte%28org.wpilib.units.measure.Angle%29)                | `boolean`              | `true` when the current angle is less than or equal to `angle`                 |
-| [`isBetween(Angle start, Angle end)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isBetween%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) | `boolean`              | `true` when the current angle is in `[start, end]`                             |
-| [`isAtMax()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isAtMax%28%29)                         | `boolean`              | `true` at or above the upper soft limit if set, otherwise the upper hard limit |
-| [`isAtMin()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isAtMin%28%29)                         | `boolean`              | `true` at or below the lower soft limit if set, otherwise the lower hard limit |
-| [`getArmConfig()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#getArmConfig%28%29)                    | [`ArmConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html)            | The [`ArmConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html) used to build this arm                                         |
-| [`getMotorController()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/SmartMechanism.html#getMotorController%28%29)              | [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) | The underlying motor controller                                                |
-| [`getMechanismSetpoint()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/SmartMechanism.html#getMechanismSetpoint%28%29)            | `Optional<Angle>`      | The current closed loop position setpoint, if any                              |
+* **[`getAngle()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#getAngle%28%29)** (returns `Angle`): Current mechanism angle from the encoder
+* **[`isNear(Angle angle, Angle within)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isNear%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29)** (returns `boolean`): `true` when the current angle is within `within` of `angle`
+* **[`isGte(Angle angle)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isGte%28org.wpilib.units.measure.Angle%29)** (returns `boolean`): `true` when the current angle is greater than or equal to `angle`
+* **[`isLte(Angle angle)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isLte%28org.wpilib.units.measure.Angle%29)** (returns `boolean`): `true` when the current angle is less than or equal to `angle`
+* **[`isBetween(Angle start, Angle end)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isBetween%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29)** (returns `boolean`): `true` when the current angle is in `[start, end]`
+* **[`isAtMax()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isAtMax%28%29)** (returns `boolean`): `true` at or above the upper soft limit if set, otherwise the upper hard limit
+* **[`isAtMin()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isAtMin%28%29)** (returns `boolean`): `true` at or below the lower soft limit if set, otherwise the lower hard limit
+* **[`getArmConfig()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#getArmConfig%28%29)** (returns [`ArmConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html)): The [`ArmConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html) used to build this arm
+* **[`getMotorController()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/SmartMechanism.html#getMotorController%28%29)** (returns [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)): The underlying motor controller
+* **[`getMechanismSetpoint()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/SmartMechanism.html#getMechanismSetpoint%28%29)** (returns `Optional<Angle>`): The current closed loop position setpoint, if any
 
 [`isAtMax()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isAtMax%28%29) and [`isAtMin()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isAtMin%28%29) throw [`ArmConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ArmConfigurationException.html) when neither a soft limit nor a hard limit is configured.
 
@@ -135,6 +135,8 @@ Returns `Command`.
 {% hint style="info" %}
 The [`isNear(...)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isNear%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) Trigger factory was renamed to [`near(...)`](https://javadocs.yassrobotics.com/yams/yams/commands2/mechanisms/Arm.html#near%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29). [`isNear(...)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html#isNear%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) still exists, but returns a `boolean` (see [State Queries](arm.md#state-queries)).
 {% endhint %}
+
+For example:
 
 ```java
 arm.near(Degrees.of(80), Degrees.of(2)).onTrue(shooter.run(RPM.of(3000)));

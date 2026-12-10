@@ -5,6 +5,8 @@
 
 The gyro axis that points up through the robot, so the robot turning shows up as rotation about it. A gyro mounted flat reports the robot turning as its yaw. One mounted on its side reports it as its roll or pitch, and [`GyroAxis`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/enums/GyroAxis.html) tells the drive which. Pass it to [`SwerveDriveConfig`](swerve-drive-config.md)`.withGyroHeadingAxis(GyroAxis axis)`.
 
+For example:
+
 ```java
 import yams.core.mechanisms.config.enums.GyroAxis;
 

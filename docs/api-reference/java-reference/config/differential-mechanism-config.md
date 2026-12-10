@@ -19,10 +19,8 @@ DifferentialMechanismConfig()  // call withSmartMotorControllers(...) before use
 DifferentialMechanismConfig clone()  // Copy
 ```
 
-| Parameter | Type                   | Description                                                                        |
-| --------- | ---------------------- | ---------------------------------------------------------------------------------- |
-| `left`    | [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) | The "left" motor. Its output mixes with the right motor to produce tilt and twist. |
-| `right`   | [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) | The "right" motor.                                                                 |
+* **`left`** (type [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)): The "left" motor. Its output mixes with the right motor to produce tilt and twist.
+* **`right`** (type [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html)): The "right" motor.
 
 Both motor controllers, a starting tilt and twist, and a length are **required** before the config is used by a [`DifferentialMechanism`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/DifferentialMechanism.html); it throws [`DifferentialMechanismConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/DifferentialMechanismConfigurationException.html) otherwise. The default movement plane is XY.
 
@@ -31,7 +29,7 @@ Both motor controllers, a starting tilt and twist, and a length are **required**
 ## Builder methods
 
 * **[`withSmartMotorControllers(SmartMotorController left, SmartMotorController right)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/DifferentialMechanismConfig.html#withSmartMotorControllers%28yams.core.motorcontrollers.SmartMotorController,yams.core.motorcontrollers.SmartMotorController%29)** (`left`, `right`: motor controllers): Sets the motor controllers when the no-argument constructor was used. Throws [`DifferentialMechanismConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/DifferentialMechanismConfigurationException.html) if they are already set.
-* **[`withStartingPosition(Angle tilt, Angle twist)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/DifferentialMechanismConfig.html#withStartingPosition%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29)** (`tilt`, `twist`: starting angles): **Required** (or set both individually below). Seeds both encoders with an initial tilt and twist.
+* **[`withStartingPosition(Angle tilt, Angle twist)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/DifferentialMechanismConfig.html#withStartingPosition%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29)** (`tilt`, `twist`: starting angles): **Required** (or set each one with its own method). Seeds both encoders with an initial tilt and twist.
 * **[`withTiltStartingPosition(Angle startingPosition)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/DifferentialMechanismConfig.html#withTiltStartingPosition%28org.wpilib.units.measure.Angle%29)** (`startingPosition`: starting tilt angle): Seeds the tilt encoder with an initial position. A tilt starting position is required.
 * **[`withTwistStartingPosition(Angle startingPosition)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/DifferentialMechanismConfig.html#withTwistStartingPosition%28org.wpilib.units.measure.Angle%29)** (`startingPosition`: starting twist angle): Seeds the twist encoder with an initial position. A twist starting position is required.
 * **[`withAngleSuppliers(Supplier<Angle> twistSupplier, Supplier<Angle> tiltSupplier)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/DifferentialMechanismConfig.html#withAngleSuppliers%28java.util.function.Supplier,java.util.function.Supplier%29)** (absolute angle suppliers): Supplies absolute encoder readings for twist and tilt. Optional.
@@ -52,6 +50,8 @@ Other methods:
 ***
 
 ## Example
+
+A typical use:
 
 ```java
 SmartMotorController leftSMC = new SparkWrapper(

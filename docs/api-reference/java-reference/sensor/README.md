@@ -27,11 +27,9 @@ Both constructors throw `IllegalStateException` if two fields share the same nam
 
 The [`SensorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html) overload is the preferred way to create sensors; see [SensorConfig](../config/sensor-config.md).
 
-| Parameter      | Description                                                                |
-| -------------- | -------------------------------------------------------------------------- |
-| `sensorName`   | Display name shown in the Glass simulation window under `Sensor[name]`.    |
-| `sensorFields` | Fields to register. Each field must have a unique name within this sensor. |
-| `cfg`          | A completed [`SensorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html) builder.                                        |
+* **`sensorName`:** Display name shown in the Glass simulation window under `Sensor[name]`.
+* **`sensorFields`:** Fields to register. Each field must have a unique name within this sensor.
+* **`cfg`:** A completed [`SensorConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/SensorConfig.html) builder.
 
 ## Field access methods
 
@@ -108,6 +106,8 @@ Registers a conditional override on this field directly. Triggers are evaluated 
 
 ## Example
 
+A typical use:
+
 ```java
 import yams.core.mechanisms.config.SensorConfig;
 import yams.core.motorcontrollers.simulation.Sensor;
@@ -148,4 +148,4 @@ The typed `getAs*` methods throw `IllegalStateException` if the field was regist
 
 * [SensorConfig](../config/sensor-config.md)
 * [Sensor (C++)](../../c++-reference/sensor/)
-* [Tutorial: Using YAMS Sensors](../../guides/using-yams-sensors.md)
+* [How do I use a sensor?](../../../documentation/how-to-motor-controllers-and-sensors/how-do-i-use-a-sensor.md)

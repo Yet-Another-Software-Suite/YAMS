@@ -21,6 +21,8 @@ DerivativeTimeFilter(Time debouncerPeriod)   // Initial value = 0
 
 ## Example
 
+A typical use:
+
 ```java
 DerivativeTimeFilter filter = new DerivativeTimeFilter(Seconds.of(0.02));
 

@@ -58,6 +58,8 @@ Plane GetMovementPlane() const;
 
 ## Example
 
+A typical use:
+
 ```cpp
 using yams::mechanisms::config::MechanismPositionConfig;
 

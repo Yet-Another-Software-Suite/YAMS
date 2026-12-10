@@ -17,7 +17,7 @@ This class is entirely static and requires no setup for basic voltage sag under 
 {% endhint %}
 
 {% hint style="info" %}
-The current draw registered here comes directly out of each mechanism's physics simulation, which derives current from the torque needed to produce a given acceleration. An unrealistic moment of inertia understates that current, and therefore the voltage sag `BatterySim` computes. Set a real MOI via [`SmartMotorControllerConfig::WithMOI(...)`](../motor-controllers/smart-motor-controller-config.md) for more realistic results.
+The current draw registered here comes directly out of each mechanism's physics simulation, which derives current from the torque needed to produce a given acceleration. An unrealistic moment of inertia understates that current, and therefore the voltage sag `BatterySim` computes. Set a real MOI through [`SmartMotorControllerConfig::WithMOI(...)`](../motor-controllers/smart-motor-controller-config.md) for more realistic results.
 {% endhint %}
 
 ## Static fields
@@ -35,7 +35,7 @@ static wpi::units::volt_t CalculateVoltage(const void* id, wpi::units::ampere_t 
 
 Registers `current` under `id`, and returns the resulting loaded battery voltage across every registered id. `id` should be a stable identity for the calling mechanism. YAMS's built-in sim suppliers and hardware wrappers pass the address of the owning `SmartMotorController`, so each motor controller counts once.
 
-## Managing registered draws
+## Manage registered draws
 
 ```cpp
 static void RemoveCurrent(const void* id);
@@ -43,11 +43,9 @@ static void Reset();
 static bool HasCurrent(const void* id);
 ```
 
-| Method          | Description                                                                                               |
-| --------------- | --------------------------------------------------------------------------------------------------------- |
-| `RemoveCurrent` | Stops counting the given consumer's draw. `SmartMotorController` calls this for itself when it is closed. |
-| `Reset`         | Clears every tracked draw and resets discharge simulation to a fresh, fully charged, disabled state.      |
-| `HasCurrent`    | Whether a draw is currently tracked for `id`.                                                             |
+* **`RemoveCurrent`:** Stops counting the given consumer's draw. `SmartMotorController` calls this for itself when it is closed.
+* **`Reset`:** Clears every tracked draw and resets discharge simulation to a fresh, fully charged, disabled state.
+* **`HasCurrent`:** Whether a draw is tracked for `id`.
 
 ## Discharge simulation
 
@@ -55,9 +53,11 @@ By default, `BatterySim` holds a constant voltage and resistance. That models sa
 
 Turn on discharge modeling to add state-of-charge tracking on top:
 
-* Current draw is added up into amp-hours used over time (with `wpi::Timer::GetTimestamp()`), derated by discharge rate. See [Capacity Derating](battery-sim.md#capacity-derating) below.
+* Current draw is added up into amp-hours used over time (with `wpi::Timer::GetTimestamp()`), derated by discharge rate. See [Capacity Derating](battery-sim.md#capacity-derating).
 * The resting voltage droops along a fixed discharge curve: flat through most of the charge, sagging quickly near empty.
 * The internal resistance rises as the battery empties.
+
+For example:
 
 ```cpp
 static void EnableDischarge(double batteryCapacityAmpHours, wpi::units::volt_t nominalVoltage,
@@ -67,12 +67,10 @@ static void ResetDischarge();
 static double GetStateOfCharge();
 ```
 
-| Method             | Description                                                                                        |
-| ------------------ | -------------------------------------------------------------------------------------------------- |
-| `EnableDischarge`  | Enables discharge modeling with the given capacity and nominal (fully-charged) voltage/resistance. |
-| `DisableDischarge` | Disables discharge modeling; reverts to a constant `BatteryVoltage`/`BatteryResistance`.           |
-| `ResetDischarge`   | Resets the simulated battery back to a full charge and clears the discharge-integration timestamp. |
-| `GetStateOfCharge` | Current state of charge, from `0` (empty) to `1` (full).                                           |
+* **`EnableDischarge`:** Enables discharge modeling with the given capacity and nominal (fully-charged) voltage/resistance.
+* **`DisableDischarge`:** Disables discharge modeling; reverts to a constant `BatteryVoltage`/`BatteryResistance`.
+* **`ResetDischarge`:** Resets the simulated battery back to a full charge and clears the discharge-integration timestamp.
+* **`GetStateOfCharge`:** Current state of charge, from `0` (empty) to `1` (full).
 
 {% hint style="warning" %}
 Discharge simulation only affects `CalculateVoltage(...)`. It has no effect on a real robot, where the SystemCore's measured battery voltage reflects actual hardware.
@@ -91,6 +89,8 @@ Reach for this when:
 * **You're modeling a well-used competition battery.** An old battery sags earlier and harder than a fresh one; a flatter, lower curve reproduces that instead of assuming every match starts with a fresh battery.
 * **You measured a real curve.** If you've put a battery on a load tester and have actual voltage-vs-state-of-charge data, feeding that in directly gives the most accurate brownout predictions possible.
 
+The complete file:
+
 ```cpp
 #include <map>
 #include <yams/motorcontrollers/simulation/BatterySim.hpp>
@@ -108,7 +108,7 @@ yams::motorcontrollers::simulation::BatterySim::EnableDischarge(
 ```
 
 {% hint style="info" %}
-Keys and values should span the full `[0, 1]` state-of-charge range. Querying outside the range you defined returns the nearest endpoint's voltage instead of extrapolating, so a table missing the low or high end will not sag realistically there.
+Keys and values should span the full `[0, 1]` state-of-charge range. Querying outside the range you defined returns the nearest endpoint's voltage instead of extrapolating, so a table missing the low or high end doesn't sag realistically there.
 {% endhint %}
 
 ## Capacity derating
@@ -122,9 +122,7 @@ Sealed lead-acid batteries deliver fewer amp-hours the faster they're drained (t
 static void ReplaceCapacityDerating(const std::map<double, double>& currentToCapacityFraction);
 ```
 
-| Method                    | Description                                                                                                 |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `ReplaceCapacityDerating` | Replaces the discharge-current (Amps) → capacity-fraction `[0, 1]` table used to derate amp-hours consumed. |
+* **`ReplaceCapacityDerating`:** Replaces the discharge-current (Amps) → capacity-fraction `[0, 1]` table used to derate amp-hours consumed.
 
 The default table is averaged from discharge testing across five FRC battery manufacturers, see [Detailed FRC Battery Comparison for 2026](https://www.chiefdelphi.com/t/detailed-frc-battery-comparison-for-2026/508077):
 
@@ -138,6 +136,8 @@ The default table is averaged from discharge testing across five FRC battery man
 | 54 A              | 0.599             |
 
 Reach for `ReplaceCapacityDerating(...)` if you have measured discharge-rate-vs-capacity data for your specific battery rather than the averaged multi-manufacturer defaults. Call it before `EnableDischarge(...)` so discharge simulation uses the new curve from the start.
+
+The complete file:
 
 ```cpp
 #include <map>
@@ -158,6 +158,8 @@ Discharge currents outside the range you define clamp to the nearest endpoint's 
 
 ## Example
 
+The complete file:
+
 ```cpp
 #include <yams/motorcontrollers/simulation/BatterySim.hpp>
 
@@ -177,4 +179,4 @@ void Robot::UtilityInit() {
 
 * [SmartMotorController](../motor-controllers/smart-motor-controller.md)
 * [BatterySim (Java)](../../java-reference/sensor/battery-sim.md)
-* [Simulation](../../guides/simulation.md)
+* [How do I enable battery discharge simulation?](../../../documentation/how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md)

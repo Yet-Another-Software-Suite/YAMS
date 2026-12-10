@@ -11,6 +11,8 @@ All YAMS C++ exceptions extend `yams::exceptions::YamsException`, which extends 
 
 ## Base exception
 
+For example:
+
 ```cpp
 class YamsException : public std::runtime_error {
 public:
@@ -70,6 +72,8 @@ explicit InvalidStageGivenException(const std::string& stage)
 ***
 
 ## Example
+
+A typical use:
 
 ```cpp
 try {

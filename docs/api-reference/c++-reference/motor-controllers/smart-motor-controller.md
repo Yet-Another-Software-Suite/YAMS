@@ -59,6 +59,8 @@ virtual wpi::units::volt_t GetVoltage() = 0;
 
 ### Closed loop setpoints
 
+For example:
+
 ```cpp
 virtual void SetPosition(wpi::units::turn_t angle) = 0;
 virtual void SetPosition(wpi::units::meter_t distance) = 0;
@@ -104,7 +106,7 @@ virtual std::optional<wpi::units::turns_per_second_t> GetExternalEncoderMechanis
 * **`GetExternalEncoderMechanismPosition` / `GetExternalEncoderMechanismVelocity`**: The external encoder with the external encoder gearing applied, whether or not it is used for feedback. Empty when no external encoder is attached.
 
 {% hint style="info" %}
-`GetExternalEncoderPosition()` / `GetExternalEncoderVelocity()` (which returned `degree_t` / `degrees_per_second_t`) no longer exist. Use `GetExternalEncoderMechanismPosition()` / `GetExternalEncoderMechanismVelocity()`, which return mechanism turns and turns per second.
+To read an external encoder, use `GetExternalEncoderMechanismPosition()` and `GetExternalEncoderMechanismVelocity()`. They return mechanism turns and turns per second.
 {% endhint %}
 
 ### Motor status
@@ -198,6 +200,8 @@ While the robot is disabled, `IterateClosedLoopController()` sends no voltage. I
 
 ### Telemetry and live tuning
 
+For example:
+
 ```cpp
 void SetupTelemetry(std::shared_ptr<wpi::nt::NetworkTable> dataTable,
                     std::shared_ptr<wpi::nt::NetworkTable> tuningTable);
@@ -270,9 +274,11 @@ Each wrapper (`SparkWrapper`, `NovaWrapper`, `A301Wrapper`, `TalonFXWrapper`, `T
 
 ### CANdi as external encoder (TalonFXWrapper / TalonFXSWrapper)
 
-A `CANdi` can be passed via `WithExternalEncoder(&candi)` for both `TalonFXWrapper` and `TalonFXSWrapper` (external encoders are passed as pointers). Because a CANdi has two PWM inputs (PWM1 and PWM2), YAMS cannot determine which port the encoder is wired to automatically. You must pass a vendor config that sets the sensor source to one of `SyncCANdiPWM1`, `RemoteCANdiPWM1`, `SyncCANdiPWM2` or `RemoteCANdiPWM2`; otherwise offset, inversion and wrapping settings are not applied to either channel.
+A `CANdi` can be passed through `WithExternalEncoder(&candi)` for both `TalonFXWrapper` and `TalonFXSWrapper` (external encoders are passed as pointers). Because a CANdi has two PWM inputs (PWM1 and PWM2), YAMS cannot determine which port the encoder is wired to automatically. You must pass a vendor config that sets the sensor source to one of `SyncCANdiPWM1`, `RemoteCANdiPWM1`, `SyncCANdiPWM2` or `RemoteCANdiPWM2`; otherwise offset, inversion and wrapping settings are not applied to either channel.
 
 **TalonFXWrapper + CANdi:**
+
+For example:
 
 ```cpp
 ctre::phoenix6::configs::TalonFXConfiguration talonConfig{};
@@ -293,6 +299,8 @@ yams::motorcontrollers::remote::TalonFXWrapper motor{&talon, wpi::math::DCMotor:
 
 **TalonFXSWrapper + CANdi:**
 
+For example:
+
 ```cpp
 ctre::phoenix6::configs::TalonFXSConfiguration talonSConfig{};
 // Choose SyncCANdiPWM1 or SyncCANdiPWM2 depending on which port the encoder is wired to.
@@ -312,7 +320,7 @@ yams::motorcontrollers::remote::TalonFXSWrapper motor{
 ```
 
 {% hint style="warning" %}
-Without a vendor config that explicitly sets the sensor source, YAMS has no way to know which of the two PWM ports the CANdi encoder is connected to and the feedback loop will not work.
+Without a vendor config that explicitly sets the sensor source, YAMS has no way to know which of the two PWM ports the CANdi encoder is connected to and the feedback loop doesn't work.
 {% endhint %}
 
 ***

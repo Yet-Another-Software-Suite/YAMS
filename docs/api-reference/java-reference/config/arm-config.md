@@ -22,7 +22,7 @@ ArmConfig clone()  // Deep copy
 
 > **Required for simulation:** [`withLength()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html#withLength%28org.wpilib.units.measure.Distance%29) and [`withHardLimits()`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html#withHardLimits%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) must be set; [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Arm.html) throws [`ArmConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/ArmConfigurationException.html) in simulation without them. All other methods are optional.
 >
-> The moment of inertia and starting position are no longer part of [`ArmConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html). Set them on the motor controller config with [`SmartMotorControllerConfig.withMomentOfInertia(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withMomentOfInertia%28org.wpilib.units.measure.Distance,org.wpilib.units.measure.Mass%29) and [`SmartMotorControllerConfig.withStartingPosition(Angle)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withStartingPosition%28org.wpilib.units.measure.Angle%29).
+> Set the moment of inertia and starting position on the motor controller config with [`SmartMotorControllerConfig.withMomentOfInertia(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withMomentOfInertia%28org.wpilib.units.measure.Distance,org.wpilib.units.measure.Mass%29) and [`SmartMotorControllerConfig.withStartingPosition(Angle)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withStartingPosition%28org.wpilib.units.measure.Angle%29).
 
 * **[`withLength(Distance distance)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html#withLength%28org.wpilib.units.measure.Distance%29)** (`distance`: arm link length): **Required for simulation.** Sets the physical length of the arm link. Used by `SingleJointedArmSim`. Without this, the physics simulation cannot model the arm.
 * **[`withHardLimits(Angle min, Angle max)`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/ArmConfig.html#withHardLimits%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29)** (`min`: lower bound, `max`: upper bound): **Required for simulation.** Sets the physical rotation limits used by `SingleJointedArmSim` and the Mechanism2d visualization. For limits enforced by the motor controller, use [`SmartMotorControllerConfig.withSoftLimits(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withSoftLimits%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29).
@@ -47,6 +47,8 @@ ArmConfig clone()  // Deep copy
 ***
 
 ## Example
+
+A typical use:
 
 ```java
 ArmConfig config = new ArmConfig()

@@ -3,7 +3,7 @@
 Package: `yams.core.units`\
 Javadoc: [`EasyCRT`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html)
 
-[`EasyCRT`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html) finds the absolute angle of a gear that turns more than once, from two absolute encoders on pinions with different tooth counts that both mesh with it. Each encoder only knows its angle within one of its own rotations, but the two readings together are unique over [`getUniqueRange()`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html#getUniqueRange%28%29), which is `lcm(encoderATeeth, encoderBTeeth) / sharedGearTeeth` rotations of the shared gear.
+[`EasyCRT`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html) finds the absolute angle of a gear that turns more than once, from two absolute encoders on pinions with different tooth counts that both mesh with it. Each encoder only reads its angle within one of its own rotations, but the two readings together are unique over [`getUniqueRange()`](https://javadocs.yassrobotics.com/yams/yams/core/units/EasyCRT.html#getUniqueRange%28%29), which is `lcm(encoderATeeth, encoderBTeeth) / sharedGearTeeth` rotations of the shared gear.
 
 There is no config class. The whole API is one constructor and three methods.
 
@@ -58,6 +58,8 @@ Throws `IllegalArgumentException` if any tooth count is zero or negative.
 
 ## Example
 
+A typical use:
+
 ```java
 // 100 tooth turret gear, 19 tooth pinion on encoder A, 21 tooth pinion on encoder B.
 EasyCRT crt = new EasyCRT(100, 19, 21);
@@ -78,9 +80,11 @@ turretAngle.ifPresent(motor::setEncoderPosition);
 The pinions can mesh with the turret gear, the motor drive gear, their own common gear, or a second gear on the drive shaft. See [Gear layouts](https://yams.yassrobotics.com/documentation/understanding/easycrt/layouts) in the EasyCRT guide for a drawing and an example of each.
 {% endhint %}
 
-### Seeding a [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) with [`MechanismGearing`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html)
+### Seed a [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) with [`MechanismGearing`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html)
 
 The motor's relative encoder counts rotor rotations, which is the turret angle multiplied by the reduction between the motor and the turret. Put that reduction in a [`MechanismGearing`](https://javadocs.yassrobotics.com/yams/yams/core/gearing/MechanismGearing.html), give it to the [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) config, and [`setEncoderPosition(...)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html#setEncoderPosition%28org.wpilib.units.measure.Angle%29) does the multiplication for you. This is the usual layout when three gears mesh with the turret gear: the two encoder pinions and the motor's pinion.
+
+For example:
 
 ```java
 // Three gears mesh with the 200 tooth turret gear: the two encoder pinions and the motor's

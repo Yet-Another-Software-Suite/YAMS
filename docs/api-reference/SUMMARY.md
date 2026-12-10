@@ -1,7 +1,6 @@
 # Table of contents
 
 * [Overview](README.md)
-* [Getting started](getting-started.md)
 
 ## API
 
@@ -108,20 +107,6 @@
 * [Sensor and simulation](c++-reference/sensor/README.md)
   * [BatterySim](c++-reference/sensor/battery-sim.md)
 * [Exceptions](c++-reference/exceptions.md)
-
-## Guides
-
-* [Overview](guides/guides.md)
-* [Configuring a motor controller](guides/configuring-a-motor.md)
-* [Building an arm subsystem](guides/building-an-arm.md)
-* [Building an elevator subsystem](guides/building-an-elevator.md)
-* [Building a flywheel subsystem](guides/building-a-flywheel.md)
-* [Setting up swerve drive](guides/setting-up-swerve.md)
-* [Building positional mechanisms (C++)](guides/building-mechanisms-cpp.md)
-* [Building a flywheel subsystem (C++)](guides/building-a-flywheel-cpp.md)
-* [Setting up swerve drive (C++)](guides/setting-up-swerve-cpp.md)
-* [Using YAMS sensors](guides/using-yams-sensors.md)
-* [Simulation](guides/simulation.md)
 
 ## Unit tests
 

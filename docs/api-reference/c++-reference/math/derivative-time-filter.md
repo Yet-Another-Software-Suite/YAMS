@@ -39,6 +39,8 @@ Returns the filtered derivative value.
 
 ## Example
 
+A typical use:
+
 ```cpp
 yams::math::DerivativeTimeFilter filter{20_ms};
 

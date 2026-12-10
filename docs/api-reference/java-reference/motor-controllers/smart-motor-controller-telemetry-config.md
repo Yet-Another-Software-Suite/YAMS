@@ -46,12 +46,10 @@ They start at the values in the [`LQRConfig`](https://javadocs.yassrobotics.com/
 
 ## Builder methods: Output channels
 
-| Method                                                 | Description                                                                                         |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| [`withDataLogName(String dataLogName)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withDataLogName%28java.lang.String%29)                  | Enables DataLog recording; writes all enabled fields to this prefix path (e.g. `"motors/shooter"`). |
-| [`withNetworkTables(boolean enabled)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withNetworkTables%28boolean%29)                   | Enables or disables NT4 publishing. Default: `true`.                                                |
-| [`withoutNetworkTables()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withoutNetworkTables%28%29)                               | Disables NT4 publishing. Useful during competition matches to reduce CAN/network load.              |
-| [`withTelemetryVerbosity(TelemetryVerbosity verbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29) | Enables a preset bundle of fields (`LOW`, `MID`, or `HIGH`).                                        |
+* **[`withDataLogName(String dataLogName)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withDataLogName%28java.lang.String%29):** Enables DataLog recording; writes all enabled fields to this prefix path (for example, `"motors/shooter"`).
+* **[`withNetworkTables(boolean enabled)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withNetworkTables%28boolean%29):** Enables or disables NT4 publishing. Default: `true`.
+* **[`withoutNetworkTables()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withoutNetworkTables%28%29):** Disables NT4 publishing. Useful during competition matches to reduce CAN/network load.
+* **[`withTelemetryVerbosity(TelemetryVerbosity verbosity)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withTelemetryVerbosity%28yams.core.telemetry.enums.TelemetryVerbosity%29):** Enables a preset bundle of fields (`LOW`, `MID`, or `HIGH`).
 
 ## Builder methods: Boolean fields
 
@@ -62,7 +60,7 @@ Each method enables a single boolean status flag. The flag is automatically supp
 | [`withMechanismLowerLimit()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withMechanismLowerLimit%28%29) | Whether the mechanism is at or past its lower soft limit.      |
 | [`withMechanismUpperLimit()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withMechanismUpperLimit%28%29) | Whether the mechanism is at or past its upper soft limit.      |
 | [`withTemperatureLimit()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withTemperatureLimit%28%29)    | Whether the motor is in an over-temperature condition.         |
-| [`withVelocityControl()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withVelocityControl%28%29)     | Whether velocity closed loop mode is currently active.         |
+| [`withVelocityControl()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withVelocityControl%28%29)     | Whether velocity closed loop mode is active.         |
 | [`withElevatorFeedforward()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withElevatorFeedforward%28%29) | Whether an `ElevatorFeedforward` is in use.                    |
 | [`withArmFeedforward()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withArmFeedforward%28%29)      | Whether an `ArmFeedforward` is in use.                         |
 | [`withSimpleFeedforward()`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withSimpleFeedforward%28%29)   | Whether a `SimpleMotorFeedforward` is in use.                  |
@@ -97,6 +95,8 @@ Each method enables a single numeric (double) field.
 | [`withCustom(BooleanTelemetryField[] fields, boolean value)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withCustom%28yams.core.telemetry.SmartMotorControllerTelemetry.BooleanTelemetryField[],boolean%29) | Enables or disables every boolean field in the array with one call. |
 | [`withCustom(DoubleTelemetryField[] fields, boolean value)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withCustom%28yams.core.telemetry.SmartMotorControllerTelemetry.DoubleTelemetryField[],boolean%29)  | Enables or disables every numeric field in the array with one call. |
 
+For example:
+
 ```java
 import yams.core.telemetry.SmartMotorControllerTelemetry.BooleanTelemetryField;
 import yams.core.telemetry.SmartMotorControllerTelemetry.DoubleTelemetryField;
@@ -114,6 +114,8 @@ SmartMotorControllerTelemetryConfig telemetryCfg =
 ```
 
 ## Example
+
+A typical use:
 
 ```java
 import yams.core.telemetry.SmartMotorControllerTelemetryConfig;
@@ -144,7 +146,7 @@ Fields that are not applicable to the current motor controller or configuration 
 {% endhint %}
 
 {% hint style="warning" %}
-[`withCustom(...)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withCustom%28yams.core.telemetry.SmartMotorControllerTelemetry.BooleanTelemetryField,boolean%29) is currently Java-only; the C++ port does not yet expose a `WithCustom(...)` escape hatch.
+[`withCustom(...)`](https://javadocs.yassrobotics.com/yams/yams/core/telemetry/SmartMotorControllerTelemetryConfig.html#withCustom%28yams.core.telemetry.SmartMotorControllerTelemetry.BooleanTelemetryField,boolean%29) is Java-only; the C++ port does not yet expose a `WithCustom(...)` escape hatch.
 {% endhint %}
 
 ## Related pages

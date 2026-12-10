@@ -77,7 +77,7 @@ Each method enables a single boolean status flag. Flags are automatically suppre
 | `WithMechanismLowerLimit()` | Whether the mechanism is at or past its lower soft limit.      |
 | `WithMechanismUpperLimit()` | Whether the mechanism is at or past its upper soft limit.      |
 | `WithTemperatureLimit()`    | Whether the motor is in an over-temperature condition.         |
-| `WithVelocityControl()`     | Whether velocity closed loop mode is currently active.         |
+| `WithVelocityControl()`     | Whether velocity closed loop mode is active.         |
 | `WithElevatorFeedforward()` | Whether an elevator feedforward is in use.                     |
 | `WithArmFeedforward()`      | Whether an arm feedforward is in use.                          |
 | `WithSimpleFeedforward()`   | Whether a simple motor feedforward is in use.                  |
@@ -92,7 +92,7 @@ Each method enables a single boolean status flag. Flags are automatically suppre
 * **`WithOutputVoltage()`**: Motor output voltage (V).
 * **`WithStatorCurrent()`**: Stator (output) current (A).
 * **`WithTemperature()`**: Motor temperature.
-* **`WithMeasurementPosition()`**: Linear position via mechanism circumference (m). Requires `WithMechanismCircumference`.
+* **`WithMeasurementPosition()`**: Linear position through mechanism circumference (m). Requires `WithMechanismCircumference`.
 * **`WithMeasurementVelocity()`**: Linear velocity in m/s. Requires `WithMechanismCircumference`.
 * **`WithMechanismPosition()`**: Mechanism angular position (rotations).
 * **`WithMechanismVelocity()`**: Mechanism angular velocity (rotations/s).
@@ -120,6 +120,8 @@ SmartMotorControllerTelemetryConfig& WithCustom(const std::vector<BooleanTelemet
 | `GetBoolFields(SmartMotorController& smc)`   | map of boolean fields        | Field map used internally by the telemetry system.           |
 
 ## Example
+
+The complete file:
 
 ```cpp
 #include <yams/telemetry/SmartMotorControllerTelemetryConfig.hpp>

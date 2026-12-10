@@ -63,6 +63,8 @@ Getters for optional fields return `std::nullopt` if the corresponding setter wa
 
 ## Example
 
+A typical use:
+
 ```cpp
 config::PivotConfig pivotConfig;
 pivotConfig.WithMinAngle(0_deg)

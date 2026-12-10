@@ -37,6 +37,8 @@ Sprocket(String[] reductionStage)   // "IN:OUT" format
 
 ## Example
 
+A typical use:
+
 ```java
 // 18T driving sprocket, 36T driven sprocket: 2:1 reduction
 Sprocket s = Sprocket.fromStages("18:36");

@@ -27,7 +27,7 @@ static Sprocket FromStages(std::initializer_list<std::string_view> stages)  // "
 ```
 
 {% hint style="info" %}
-`Sprocket` does not provide `FromTeeth`. Use `FromStages` with `"IN:OUT"` strings, parsed as `IN / OUT` reductions (e.g., `"36:18"` for an 18T driving sprocket and a 36T driven sprocket, a 2:1 reduction).
+`Sprocket` does not provide `FromTeeth`. Use `FromStages` with `"IN:OUT"` strings, parsed as `IN / OUT` reductions (for example, `"36:18"` for an 18T driving sprocket and a 36T driven sprocket, a 2:1 reduction).
 {% endhint %}
 
 ***
@@ -51,6 +51,8 @@ static Sprocket FromStages(std::initializer_list<std::string_view> stages)  // "
 ***
 
 ## Example
+
+A typical use:
 
 ```cpp
 // 18T driving sprocket, 36T driven sprocket = 2:1
