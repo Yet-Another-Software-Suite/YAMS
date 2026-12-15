@@ -440,7 +440,7 @@ public class DoubleFlywheelSubsystem extends SubsystemBase {
 </strong>
 <strong>  /** Both flywheels at the same speed: no spin. */
 </strong><strong>  public Command neutralSpinShot() {
-</strong><strong>    return setFlywheelSpeeds(RPM.of(3000), RPM.of(3000));
+</strong><strong>    return setFlywheelSpeeds(RPM.of(<a data-footnote-ref href="#user-content-fn-1" title="note">3000</a>), RPM.of(3000));
 </strong><strong>  }
 </strong>
 <strong>  /** The lower flywheel faster: backspin. */
@@ -642,7 +642,7 @@ public class DoubleFlywheelMechanism implements Mechanism {
 </strong>
 <strong>  /** Both flywheels at the same speed: no spin. */
 </strong><strong>  public Command neutralSpinShot() {
-</strong><strong>    return setFlywheelSpeeds(RPM.of(3000), RPM.of(3000));
+</strong><strong>    return setFlywheelSpeeds(RPM.of(<a data-footnote-ref href="#user-content-fn-1" title="note">3000</a>), RPM.of(3000));
 </strong><strong>  }
 </strong>
 <strong>  /** The lower flywheel faster: backspin. */
@@ -984,3 +984,7 @@ There is no [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-refere
 * **Y**: both lines fall back toward 0 as the wheels coast down.
 
 If a line stays at 0, check that [`setupTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) and [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) are called for that motor, as in step 1. More problems and fixes: [Troubleshooting](../troubleshooting.md).
+
+[^1]: 3000 RPM on both wheels: no spin. The two shots below use 2500 and 3500 RPM for backspin and topspin.
+
+    Change them to the shots your robot needs, and add a preset for each one.

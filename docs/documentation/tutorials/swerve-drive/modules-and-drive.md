@@ -567,7 +567,7 @@ public class SwerveSubsystem extends SubsystemBase {
 <strong>  private final SwerveDrive drive;
 </strong>
 <strong>  // The gyro: a Pigeon2 with CAN ID 14.
-</strong><strong>  private final Pigeon2 gyro = new Pigeon2(14, new CANBus(CANPort.CAN_S0));
+</strong><strong>  private final Pigeon2 gyro = new Pigeon2(<a data-footnote-ref href="#user-content-fn-1" title="note">14</a>, new CANBus(CANPort.CAN_S0));
 </strong>
   /** The config of one drive motor. Drive motors are velocity controlled. */
   private SmartMotorControllerConfig buildDriveCfg() {
@@ -627,10 +627,10 @@ public class SwerveSubsystem extends SubsystemBase {
 </strong><strong>    // Each module is 24 inches forward or back and 24 inches left or right of the robot center.
 </strong><strong>    // CAN IDs are grouped by module: drive, azimuth, CANcoder.
 </strong><strong>    // Every encoder offset is 0 until Step 5 measures the real ones.
-</strong><strong>    var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless),
+</strong><strong>    var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-2" title="note">1</a>, MotorType.kBrushless),
 </strong><strong>                                 new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless),
-</strong><strong>                                 new CANcoder(3, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "frontleft",
-</strong><strong>                                 new Translation2d(Inches.of(24), Inches.of(24)));
+</strong><strong>                                 new CANcoder(3, new CANBus(CANPort.CAN_S0)), Degrees.of(<a data-footnote-ref href="#user-content-fn-3" title="note">0</a>), "frontleft",
+</strong><strong>                                 new Translation2d(Inches.of(<a data-footnote-ref href="#user-content-fn-4" title="note">24</a>), Inches.of(24)));
 </strong><strong>    var frontRight = createModule(new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless),
 </strong><strong>                                  new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless),
 </strong><strong>                                  new CANcoder(6, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "frontright",
@@ -647,9 +647,9 @@ public class SwerveSubsystem extends SubsystemBase {
 <strong>    SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight)
 </strong><strong>        // The gyro's attitude. Its yaw is the heading used for field relative driving.
 </strong><strong>        .withGyro(gyro::getRotation3d)
-</strong><strong>        .withStartingPose(new Pose2d(0, 0, Rotation2d.fromDegrees(0)))
+</strong><strong>        .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-5" title="note">0, 0</a>, Rotation2d.fromDegrees(0)))
 </strong><strong>        // Used by driveToPose(). A kP of 1 is a careful place to start.
-</strong><strong>        .withTranslationController(new PIDController(1, 0, 0))
+</strong><strong>        .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-6" title="note">1</a>, 0, 0))
 </strong><strong>        .withRotationController(new PIDController(1, 0, 0))
 </strong><strong>        // Publishes under NT:/Mechanisms/swerve. HIGH also publishes the live tuning keys.
 </strong><strong>        .withTelemetry("swerve", TelemetryVerbosity.HIGH);
@@ -718,7 +718,7 @@ public class SwerveMechanism implements Mechanism {
 <strong>  private final SwerveDrive drive;
 </strong>
 <strong>  // The gyro: a Pigeon2 with CAN ID 14.
-</strong><strong>  private final Pigeon2 gyro = new Pigeon2(14, new CANBus(CANPort.CAN_S0));
+</strong><strong>  private final Pigeon2 gyro = new Pigeon2(<a data-footnote-ref href="#user-content-fn-1" title="note">14</a>, new CANBus(CANPort.CAN_S0));
 </strong>
   /** The config of one drive motor. Drive motors are velocity controlled. */
   private SmartMotorControllerConfig buildDriveCfg() {
@@ -778,10 +778,10 @@ public class SwerveMechanism implements Mechanism {
 </strong><strong>    // Each module is 24 inches forward or back and 24 inches left or right of the robot center.
 </strong><strong>    // CAN IDs are grouped by module: drive, azimuth, CANcoder.
 </strong><strong>    // Every encoder offset is 0 until Step 5 measures the real ones.
-</strong><strong>    var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless),
+</strong><strong>    var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-2" title="note">1</a>, MotorType.kBrushless),
 </strong><strong>                                 new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless),
-</strong><strong>                                 new CANcoder(3, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "frontleft",
-</strong><strong>                                 new Translation2d(Inches.of(24), Inches.of(24)));
+</strong><strong>                                 new CANcoder(3, new CANBus(CANPort.CAN_S0)), Degrees.of(<a data-footnote-ref href="#user-content-fn-3" title="note">0</a>), "frontleft",
+</strong><strong>                                 new Translation2d(Inches.of(<a data-footnote-ref href="#user-content-fn-4" title="note">24</a>), Inches.of(24)));
 </strong><strong>    var frontRight = createModule(new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless),
 </strong><strong>                                  new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless),
 </strong><strong>                                  new CANcoder(6, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "frontright",
@@ -798,9 +798,9 @@ public class SwerveMechanism implements Mechanism {
 <strong>    SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight)
 </strong><strong>        // The gyro's attitude. Its yaw is the heading used for field relative driving.
 </strong><strong>        .withGyro(gyro::getRotation3d)
-</strong><strong>        .withStartingPose(new Pose2d(0, 0, Rotation2d.fromDegrees(0)))
+</strong><strong>        .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-5" title="note">0, 0</a>, Rotation2d.fromDegrees(0)))
 </strong><strong>        // Used by driveToPose(). A kP of 1 is a careful place to start.
-</strong><strong>        .withTranslationController(new PIDController(1, 0, 0))
+</strong><strong>        .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-6" title="note">1</a>, 0, 0))
 </strong><strong>        .withRotationController(new PIDController(1, 0, 0))
 </strong><strong>        // Publishes under NT:/Mechanisms/swerve. HIGH also publishes the live tuning keys.
 </strong><strong>        .withTelemetry("swerve", TelemetryVerbosity.HIGH);
@@ -1109,3 +1109,29 @@ Next: [Step 3: Driving](driving.md).
 ## Read more
 
 [Swerve Drive](../../understanding/swerve-drive/), [SwerveDriveConfig](../../reference/mechanism-configs/swerve-drive-config.md), [Swerve Module](../../understanding/swerve-drive/swerve-module.md) and [SwerveModuleConfig](../../reference/mechanism-configs/swerve-module-config.md) cover everything the drive and its modules can do.
+
+[^1]: Your Pigeon 2's CAN ID.
+
+    `new CANBus(CANPort.CAN_S0)` is the SystemCore CAN bus it's on.
+
+[^2]: The front left drive motor's CAN ID. Its azimuth motor is 2 and its CANcoder 3, and each module after it counts on from there.
+
+    Change them to yours.
+
+[^3]: The CANcoder's reading when the wheel points straight forward, with its bevel gear to the left.
+
+    **Units:** degrees
+
+    Leave every offset at 0 for now: [Step 5](real-robot.md#set-the-absolute-encoder-offsets) measures each one. Simulation doesn't need them.
+
+[^4]: Where the module is from the robot's center: 24 in toward the front, then 24 in toward the left.
+
+    **Units:** inches
+
+    Change both to where your modules really are. Back modules have a negative first number, and right modules a negative second one.
+
+[^5]: Where the robot starts on the field: x and y in meters, then its heading.
+
+[^6]: kP of the drive-to-pose translation controller. The rotation controller on the next line is its partner for turning.
+
+    Both are only a place to start: tune them once the robot drives well by hand.

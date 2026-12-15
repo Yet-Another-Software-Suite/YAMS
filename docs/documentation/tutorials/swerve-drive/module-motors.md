@@ -255,13 +255,13 @@ Want the details? [Swerve Module](../../understanding/swerve-drive/swerve-module
 
 ## The complete file
 
+Click an ⓘ to see what to change for your robot.
+
 {% tabs %}
 {% tab title="Java, Commands v2" %}
 In `subsystems/SwerveSubsystem.java`:
 
-{% code title="subsystems/SwerveSubsystem.java" lineNumbers="true" %}
-```java
-package first.robot.subsystems;
+<pre class="language-java" data-title="subsystems/SwerveSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Inches;
@@ -279,17 +279,17 @@ public class SwerveSubsystem extends SubsystemBase {
   private SmartMotorControllerConfig buildDriveCfg() {
     return new SmartMotorControllerConfig(this)
         // The wheel diameter turns wheel rotations into distance driven.
-        .withWheelDiameter(Inches.of(4))
+        .withWheelDiameter(Inches.of(<a data-footnote-ref href="#user-content-fn-1" title="note">4</a>))
         // kP trims the velocity error that is left after the feedforward.
-        .withClosedLoopController(0.3, 0, 0)
+        .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-2" title="note">0.3</a>, 0, 0)
         // Gearing from the motor rotor to the wheel: 6.75:1, an MK4 L2 module.
-        .withGearing(new MechanismGearing(6.75))
+        .withGearing(new MechanismGearing(<a data-footnote-ref href="#user-content-fn-3" title="note">6.75</a>))
         // kV, in volts per wheel rotation per second, does most of the work of holding a speed.
         // 0.85 is a placeholder, about right for a NEO on 6.75:1. Step 4 tunes it.
-        .withFeedforward(new SimpleMotorFeedforward(0, 0.85))
+        .withFeedforward(new SimpleMotorFeedforward(0, <a data-footnote-ref href="#user-content-fn-4" title="note">0.85</a>))
         // Set this to true if the wheel spins backward when it is told to drive forward.
         .withMotorInverted(false)
-        .withStatorCurrentLimit(Amps.of(40))
+        .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-8" title="note">40</a>))
         .withTelemetry("driveMotor", TelemetryVerbosity.HIGH);
   }
 
@@ -297,29 +297,26 @@ public class SwerveSubsystem extends SubsystemBase {
   private SmartMotorControllerConfig buildAzimuthCfg() {
     return new SmartMotorControllerConfig(this)
         // kP, in volts per rotation of angle error. A placeholder: Step 4 tunes it.
-        .withClosedLoopController(4, 0, 0)
+        .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-5" title="note">4</a>, 0, 0)
         // The wheel turns all the way round, so -180 and +180 degrees are the same angle.
         // Without this, a wheel at 170 degrees asked for -170 turns the long way round.
-        .withContinuousWrapping(Rotations.of(-0.5), Rotations.of(0.5))
+        .withContinuousWrapping(<a data-footnote-ref href="#user-content-fn-6" title="note">Rotations.of(-0.5), Rotations.of(0.5)</a>)
         // Gearing from the motor rotor to the module's steering axis: 12.8:1, an MK4 module.
-        .withGearing(new MechanismGearing(12.8))
+        .withGearing(new MechanismGearing(<a data-footnote-ref href="#user-content-fn-7" title="note">12.8</a>))
         // Set this to true if the wheel turns clockwise, seen from above, when told to turn counter-clockwise.
         .withMotorInverted(false)
         // The azimuth motor rarely works hard, so it gets a lower limit.
-        .withStatorCurrentLimit(Amps.of(20))
+        .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-9" title="note">20</a>))
         .withTelemetry("angleMotor", TelemetryVerbosity.HIGH);
   }
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/SwerveMechanism.java`:
 
-{% code title="mechanisms/SwerveMechanism.java" lineNumbers="true" %}
-```java
-package first.robot.mechanisms;
+<pre class="language-java" data-title="mechanisms/SwerveMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Inches;
@@ -337,17 +334,17 @@ public class SwerveMechanism implements Mechanism {
   private SmartMotorControllerConfig buildDriveCfg() {
     return new SmartMotorControllerConfig(this)
         // The wheel diameter turns wheel rotations into distance driven.
-        .withWheelDiameter(Inches.of(4))
+        .withWheelDiameter(Inches.of(<a data-footnote-ref href="#user-content-fn-1" title="note">4</a>))
         // kP trims the velocity error that is left after the feedforward.
-        .withClosedLoopController(0.3, 0, 0)
+        .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-2" title="note">0.3</a>, 0, 0)
         // Gearing from the motor rotor to the wheel: 6.75:1, an MK4 L2 module.
-        .withGearing(new MechanismGearing(6.75))
+        .withGearing(new MechanismGearing(<a data-footnote-ref href="#user-content-fn-3" title="note">6.75</a>))
         // kV, in volts per wheel rotation per second, does most of the work of holding a speed.
         // 0.85 is a placeholder, about right for a NEO on 6.75:1. Step 4 tunes it.
-        .withFeedforward(new SimpleMotorFeedforward(0, 0.85))
+        .withFeedforward(new SimpleMotorFeedforward(0, <a data-footnote-ref href="#user-content-fn-4" title="note">0.85</a>))
         // Set this to true if the wheel spins backward when it is told to drive forward.
         .withMotorInverted(false)
-        .withStatorCurrentLimit(Amps.of(40))
+        .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-8" title="note">40</a>))
         .withTelemetry("driveMotor", TelemetryVerbosity.HIGH);
   }
 
@@ -355,21 +352,20 @@ public class SwerveMechanism implements Mechanism {
   private SmartMotorControllerConfig buildAzimuthCfg() {
     return new SmartMotorControllerConfig(this)
         // kP, in volts per rotation of angle error. A placeholder: Step 4 tunes it.
-        .withClosedLoopController(4, 0, 0)
+        .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-5" title="note">4</a>, 0, 0)
         // The wheel turns all the way round, so -180 and +180 degrees are the same angle.
         // Without this, a wheel at 170 degrees asked for -170 turns the long way round.
-        .withContinuousWrapping(Rotations.of(-0.5), Rotations.of(0.5))
+        .withContinuousWrapping(<a data-footnote-ref href="#user-content-fn-6" title="note">Rotations.of(-0.5), Rotations.of(0.5)</a>)
         // Gearing from the motor rotor to the module's steering axis: 12.8:1, an MK4 module.
-        .withGearing(new MechanismGearing(12.8))
+        .withGearing(new MechanismGearing(<a data-footnote-ref href="#user-content-fn-7" title="note">12.8</a>))
         // Set this to true if the wheel turns clockwise, seen from above, when told to turn counter-clockwise.
         .withMotorInverted(false)
         // The azimuth motor rarely works hard, so it gets a lower limit.
-        .withStatorCurrentLimit(Amps.of(20))
+        .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-9" title="note">20</a>))
         .withTelemetry("angleMotor", TelemetryVerbosity.HIGH);
   }
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -470,3 +466,37 @@ If it does not build:
 More fixes are on [Troubleshooting](../troubleshooting.md).
 
 Next: [Step 2: The modules and the drive](modules-and-drive.md).
+
+[^1]: 4 in: your wheel's diameter. Measure your own wheels for the best odometry.
+
+[^2]: The drive motor's kP: the volts added for each wheel rotation per second it's too slow.
+
+    **Units:** volts per wheel rotation per second of error
+
+    A place to start: [Step 4](tune.md) tunes it.
+
+[^3]: 6.75:1, the drive gear ratio of an SDS MK4 L2.
+
+    Your module's maker publishes yours.
+
+[^4]: The drive motor's kV.
+
+    **Units:** volts per wheel rotation per second
+
+    A NEO turns a 6.75:1 wheel about 14 times a second at 12 V, and 12 / 14 ≈ 0.85. Work yours out the same way. [Step 4](tune.md) tunes it.
+
+[^5]: The azimuth motor's kP: the volts added for each rotation the wheel points away from its target.
+
+    **Units:** volts per module rotation of error
+
+    A place to start: [Step 4](tune.md) tunes it.
+
+[^6]: The module's angle wraps from -0.5 to 0.5 rotations (-180° to 180°), so the wheel always turns the short way.
+
+[^7]: 12.8:1, the steering ratio of an SDS MK4.
+
+    Other modules use a different ratio, such as an MK4i: check your module maker's page.
+
+[^8]: 40 A for the drive motors. Keep it within what your wiring and breaker allow.
+
+[^9]: 20 A for the azimuth motors, which only turn the wheel.

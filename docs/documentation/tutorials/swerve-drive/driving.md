@@ -539,10 +539,10 @@ public class SwerveSubsystem extends SubsystemBase {
 </strong><strong>    return SwerveInputStream.of(drive, translationX, translationY)
 </strong><strong>        .withControllerRotationAxis(rotation)
 </strong><strong>        // What a full stick means. 1 m/s is slow on purpose, for the first drives.
-</strong><strong>        .withMaximumLinearVelocity(MetersPerSecond.of(1))
-</strong><strong>        .withMaximumAngularVelocity(DegreesPerSecond.of(360))
+</strong><strong>        .withMaximumLinearVelocity(MetersPerSecond.of(<a data-footnote-ref href="#user-content-fn-1" title="note">1</a>))
+</strong><strong>        .withMaximumAngularVelocity(DegreesPerSecond.of(<a data-footnote-ref href="#user-content-fn-2" title="note">360</a>))
 </strong><strong>        // Ignore a stick that is barely off center.
-</strong><strong>        .withDeadband(0.05)
+</strong><strong>        .withDeadband(<a data-footnote-ref href="#user-content-fn-3" title="note">0.05</a>)
 </strong><strong>        // Cube the sticks, for finer control at low speed.
 </strong><strong>        .withCubeTranslationControllerAxis()
 </strong><strong>        .withCubeRotationControllerAxis()
@@ -630,7 +630,7 @@ public class RobotContainer {
 
 <strong>    // Drive to a pose on the field while the left bumper is held.
 </strong><strong>    driverController.leftBumper().whileTrue(drive.driveToPose(
-</strong><strong>        new Pose2d(Meters.of(3), Meters.of(3), Rotation2d.fromDegrees(30))));
+</strong><strong>        new Pose2d(Meters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">3</a>), Meters.of(3), Rotation2d.fromDegrees(30))));
 </strong>
 <strong>    // Press the top face button to make the way the robot faces now "forward".
 </strong><strong>    driverController.faceUp().onTrue(drive.zeroOdometryHeading());
@@ -829,10 +829,10 @@ public class SwerveMechanism implements Mechanism {
 </strong><strong>    return SwerveInputStream.of(drive, translationX, translationY)
 </strong><strong>        .withControllerRotationAxis(rotation)
 </strong><strong>        // What a full stick means. 1 m/s is slow on purpose, for the first drives.
-</strong><strong>        .withMaximumLinearVelocity(MetersPerSecond.of(1))
-</strong><strong>        .withMaximumAngularVelocity(DegreesPerSecond.of(360))
+</strong><strong>        .withMaximumLinearVelocity(MetersPerSecond.of(<a data-footnote-ref href="#user-content-fn-1" title="note">1</a>))
+</strong><strong>        .withMaximumAngularVelocity(DegreesPerSecond.of(<a data-footnote-ref href="#user-content-fn-2" title="note">360</a>))
 </strong><strong>        // Ignore a stick that is barely off center.
-</strong><strong>        .withDeadband(0.05)
+</strong><strong>        .withDeadband(<a data-footnote-ref href="#user-content-fn-3" title="note">0.05</a>)
 </strong><strong>        // Cube the sticks, for finer control at low speed.
 </strong><strong>        .withCubeTranslationControllerAxis()
 </strong><strong>        .withCubeRotationControllerAxis()
@@ -884,7 +884,7 @@ public class ExampleTeleop implements OpMode {
 </strong>
 <strong>    // Drive to a pose on the field while the left bumper is held.
 </strong><strong>    robot.exampleController.leftBumper().whileTrue(robot.drive.driveToPose(
-</strong><strong>        new Pose2d(Meters.of(3), Meters.of(3), Rotation2d.fromDegrees(30))));
+</strong><strong>        new Pose2d(Meters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">3</a>), Meters.of(3), Rotation2d.fromDegrees(30))));
 </strong>
 <strong>    // Press the top face button to make the way the robot faces now "forward".
 </strong><strong>    robot.exampleController.faceUp().onTrue(robot.drive.zeroOdometryHeading());
@@ -1268,3 +1268,15 @@ More fixes are on [Troubleshooting](../troubleshooting.md).
 
 * [Swerve Input Stream](../../reference/swerve-input-stream/): everything the stream can do, including heading control and aiming
 * [Swerve Drive](../../understanding/swerve-drive/): vision measurements, odometry, auto-align and more
+
+[^1]: 1 m/s: how fast a full stick drives the robot.
+
+    Slow on purpose for the first drives. Raise it once the robot has driven on the ground in [Step 5](real-robot.md).
+
+[^2]: 360° per second: how fast a full stick turns the robot.
+
+[^3]: 5% of the stick's travel is ignored, so a stick that doesn't center perfectly doesn't creep.
+
+[^4]: The pose the left bumper drives to: 3 m, 3 m, facing 30°.
+
+    Change it to somewhere useful on your field.

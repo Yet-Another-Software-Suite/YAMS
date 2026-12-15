@@ -266,7 +266,7 @@ public class DoubleFlywheelSubsystem extends SubsystemBase {
 </strong><strong>  public Command setSpinShot(AngularVelocity baseSpeed, double spinRatio) {
 </strong><strong>    double ratio = Math.max(-1.0, Math.min(1.0, spinRatio));
 </strong><strong>    // At a ratio of 1 the lower flywheel runs 25% faster and the upper one 25% slower.
-</strong><strong>    double upperMultiplier = 1.0 - ratio * 0.25;
+</strong><strong>    double upperMultiplier = 1.0 - ratio * <a data-footnote-ref href="#user-content-fn-1" title="note">0.25</a>;
 </strong><strong>    double lowerMultiplier = 1.0 + ratio * 0.25;
 </strong><strong>    return setFlywheelSpeeds(baseSpeed.times(upperMultiplier), baseSpeed.times(lowerMultiplier));
 </strong><strong>  }
@@ -417,7 +417,7 @@ public class DoubleFlywheelMechanism implements Mechanism {
 </strong><strong>  public Command setSpinShot(AngularVelocity baseSpeed, double spinRatio) {
 </strong><strong>    double ratio = Math.max(-1.0, Math.min(1.0, spinRatio));
 </strong><strong>    // At a ratio of 1 the lower flywheel runs 25% faster and the upper one 25% slower.
-</strong><strong>    double upperMultiplier = 1.0 - ratio * 0.25;
+</strong><strong>    double upperMultiplier = 1.0 - ratio * <a data-footnote-ref href="#user-content-fn-1" title="note">0.25</a>;
 </strong><strong>    double lowerMultiplier = 1.0 + ratio * 0.25;
 </strong><strong>    return setFlywheelSpeeds(baseSpeed.times(upperMultiplier), baseSpeed.times(lowerMultiplier));
 </strong><strong>  }
@@ -760,3 +760,7 @@ The differences from a single flywheel are:
 1. Two [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)s and two [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s, controlled directly instead of through a [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) mechanism
 2. The subsystem calls [`setupTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry), [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) and [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) on each [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) itself
 3. One command sets both velocity setpoints
+
+[^1]: 25%: the most the two wheels may differ, at a spin ratio of -1 or 1.
+
+    Raise it for more spin.
