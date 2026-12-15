@@ -55,30 +55,27 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `S
 
 ## The jerk check
 
-After `removeGravity(...)` gives this loop's linear acceleration, `update(...)` compares it with last loop's:
+After `removeGravity(...)` gives this loop's linear acceleration, `update(...)` compares it with last loop's. Click an ⓘ for what a line does:
 
-{% code title="CollisionJerkMonitor.java (from update)" %}
-```java
-double dtSeconds = nowSeconds - lastTimestampSeconds;
-if (dtSeconds >= MIN_DT_SECONDS) {
+<pre class="language-java" data-title="CollisionJerkMonitor.java (from update)"><code class="lang-java">double dtSeconds = nowSeconds - lastTimestampSeconds;
+if (dtSeconds &gt;= MIN_DT_SECONDS) {
   // How much the acceleration changed since last loop, divided by the time between them.
-  double jerkGsPerSec = linearAccelGs.minus(lastLinearAccelGs).getNorm() / dtSeconds;
+  double <a data-footnote-ref href="#user-content-fn-1" title="note">jerkGsPerSec</a> = linearAccelGs.minus(lastLinearAccelGs).getNorm() / dtSeconds;
   lastJerkGsPerSecond = jerkGsPerSec;
 
   boolean cooldownElapsed =
-      !hasLastCollision || (nowSeconds - lastCollisionTimestampSeconds) >= collisionCooldownSeconds;
+      !hasLastCollision || (nowSeconds - lastCollisionTimestampSeconds) &gt;= <a data-footnote-ref href="#user-content-fn-2" title="note">collisionCooldownSeconds</a>;
   if (cooldownElapsed
-      && jerkGsPerSec >= jerkThresholdGsPerSecond
-      && linearMagGs >= minImpactLinearAccelGs) {
+      &amp;&amp; jerkGsPerSec &gt;= jerkThresholdGsPerSecond
+      &amp;&amp; <a data-footnote-ref href="#user-content-fn-3" title="note">linearMagGs &gt;= minImpactLinearAccelGs</a>) {
     hasLastCollision = true;
     lastCollisionTimestampSeconds = nowSeconds;
     collisionCount++;
   }
 }
-```
-{% endcode %}
+</code></pre>
 
-A hit needs both a sharp change (the jerk) and a real push (the linear acceleration), so a small rattle with a high jerk does not count. Before this, `update(...)` returns early, keeping `bumpedRecently` as it was, if any reading is `NaN` or infinite. After it, `bumpedRecently` is set to whether the last hit was within `bumpLatchDuration`.
+Before this, `update(...)` returns early, keeping `bumpedRecently` as it was, if any reading is `NaN` or infinite. After it, `bumpedRecently` is set to whether the last hit was within `bumpLatchDuration`.
 
 ## The monitor in the drive
 
@@ -86,16 +83,14 @@ The drive owns the gyro, so it feeds the monitor in its `periodic()` and publish
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
-{% code title="SwerveSubsystem.java (fragment)" %}
-```java
-@Override
+<pre class="language-java" data-title="SwerveSubsystem.java (fragment)"><code class="lang-java">@Override
 public void periodic() {
   drive.updateTelemetry();
   collisionMonitor.update(
       Seconds.of(Timer.getTimestamp()),
       // The Pigeon 2's own attitude, in the same axes as its accelerations.
       gyro.getRotation3d(),
-      Gs.of(gyro.getAccelerationX().getValueAsDouble()),
+      <a data-footnote-ref href="#user-content-fn-4" title="note">Gs.of</a>(gyro.getAccelerationX().getValueAsDouble()),
       Gs.of(gyro.getAccelerationY().getValueAsDouble()),
       Gs.of(gyro.getAccelerationZ().getValueAsDouble()));
 
@@ -104,8 +99,7 @@ public void periodic() {
   bumpedPub.set(collisionMonitor.isBumpedRecently());
   collisionCountPub.set(collisionMonitor.getCollisionCount());
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
@@ -113,15 +107,13 @@ A Commands v3 `Mechanism` has no periodic hook, so `Robot.robotPeriodic()` calls
 
 Part of `SwerveMechanism.java`:
 
-{% code title="SwerveMechanism.java (fragment)" %}
-```java
-public void periodic() {
+<pre class="language-java" data-title="SwerveMechanism.java (fragment)"><code class="lang-java">public void periodic() {
   drive.updateTelemetry();
   collisionMonitor.update(
       Seconds.of(Timer.getTimestamp()),
       // The Pigeon 2's own attitude, in the same axes as its accelerations.
       gyro.getRotation3d(),
-      Gs.of(gyro.getAccelerationX().getValueAsDouble()),
+      <a data-footnote-ref href="#user-content-fn-4" title="note">Gs.of</a>(gyro.getAccelerationX().getValueAsDouble()),
       Gs.of(gyro.getAccelerationY().getValueAsDouble()),
       Gs.of(gyro.getAccelerationZ().getValueAsDouble()));
 
@@ -130,12 +122,11 @@ public void periodic() {
   bumpedPub.set(collisionMonitor.isBumpedRecently());
   collisionCountPub.set(collisionMonitor.getCollisionCount());
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
 
-The Pigeon 2 reports its acceleration in g, so each reading goes in as `Gs.of(...)`. To use the result elsewhere, `getCollisionMonitor()` on the drive returns the monitor, and `new Trigger(swerve.getCollisionMonitor()::isBumpedRecently)` turns the latch into a trigger, for example to rumble the driver's controller.
+To use the result elsewhere, `getCollisionMonitor()` on the drive returns the monitor, and `new Trigger(swerve.getCollisionMonitor()::isBumpedRecently)` turns the latch into a trigger, for example to rumble the driver's controller.
 
 ## Tune it for your robot
 
@@ -185,3 +176,19 @@ Drive slowly into a padded wall, then a little faster. If a hit is not counted, 
 * **Driving over a bump or a field element counts as a hit.** Going over a bump is a real up and down jerk. If you only want hits from walls and robots, compute the jerk from only the X and Y parts of the linear acceleration in `update(...)`.
 * **The count never goes up in simulation.** That is expected: the simulated gyro does not feel the robot's acceleration. See [Run it first](#run-it-first).
 * **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).
+
+[^1]: How fast the acceleration is changing: the jerk.
+
+    **Units:** g per second
+
+    A hit changes it sharply, smooth driving doesn't.
+
+[^2]: After a hit, no new hit counts until the cooldown passes.
+
+    One collision rattles for several loops, and should count once.
+
+[^3]: A hit needs a real push as well as a sharp change.
+
+    So a small rattle with a high jerk doesn't count.
+
+[^4]: The Pigeon 2 reports its acceleration in g, so each reading goes in as `Gs.of(...)`.

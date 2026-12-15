@@ -88,11 +88,9 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `S
 
 `PowerHealthMonitor` is the same file in both examples. This is the heart of its `update` method: skip bad readings, add up the charge used, then the brownout, emergency and warning checks, each with its hysteresis.
 
-Part of `update` in `PowerHealthMonitor.java`:
+Part of `update` in `PowerHealthMonitor.java`. Click an ⓘ for what a line does:
 
-{% code title="PowerHealthMonitor.java (fragment of update)" %}
-```java
-double nowSeconds = timestamp.in(Seconds);
+<pre class="language-java" data-title="PowerHealthMonitor.java (fragment of update)"><code class="lang-java">double nowSeconds = timestamp.in(Seconds);
 double volts = batteryVoltage.in(Volts);
 double amps = totalCurrent.in(Amps);
 
@@ -108,26 +106,26 @@ lastValidVoltageVolts = volts;
 
 if (Double.isFinite(amps)) {
   lastValidCurrentAmps = Math.max(0.0, amps);
-  if (dtSeconds > 0.0 && lastValidCurrentAmps > 0.0) {
-    consumedAmpHours += lastValidCurrentAmps * (dtSeconds / SECONDS_PER_HOUR);
+  if (dtSeconds &gt; 0.0 &amp;&amp; lastValidCurrentAmps &gt; 0.0) {
+    <a data-footnote-ref href="#user-content-fn-1" title="note">consumedAmpHours</a> += lastValidCurrentAmps * (dtSeconds / SECONDS_PER_HOUR);
   }
 }
 
-if (volts <= brownoutRailVolts) {
+if (volts &lt;= brownoutRailVolts) {
   if (!inBrownout) {
     inBrownout = true;
     brownoutCount++;
   }
-} else if (volts >= brownoutRailVolts + hysteresisVolts) {
+} else if (volts &gt;= brownoutRailVolts + hysteresisVolts) {
   inBrownout = false;
 }
 
-if (volts < emergencyVolts) {
+if (volts &lt; emergencyVolts) {
   emergencyTimerSeconds += dtSeconds;
-  if (emergencyTimerSeconds >= emergencyDebounceSeconds) {
+  if (emergencyTimerSeconds <a data-footnote-ref href="#user-content-fn-2" title="note">&gt;= emergencyDebounceSeconds</a>) {
     emergencyActive = true;
   }
-} else if (volts >= emergencyVolts + hysteresisVolts) {
+} else if (<a data-footnote-ref href="#user-content-fn-3" title="note">volts &gt;= emergencyVolts + hysteresisVolts</a>) {
   emergencyTimerSeconds = 0.0;
   emergencyActive = false;
 }
@@ -137,10 +135,7 @@ if (volts < emergencyVolts) {
 throttleScale = computeThrottleScale(volts);
 currentState = resolveState();
 return currentState;
-```
-{% endcode %}
-
-Between `emergencyVolts` and `emergencyVolts + hysteresisVolts`, neither branch runs: the timer pauses and the state stays as it was. That is the hysteresis band from [Why a simple voltage check is not enough](./#why-a-simple-voltage-check-is-not-enough).
+</code></pre>
 
 ## Update the monitor and slow the drive
 
@@ -267,3 +262,17 @@ With a freshly charged battery, drive as hard as you would in a match for a minu
 * **The state of charge falls faster than the battery really drains, on SPARK MAX or SPARK Flex.** SPARKs don't report supply current ([`getSupplyCurrent()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#electrical) is empty). So the example uses the stator current, which is higher than the battery's current at low speed. For a true count on a real robot, give the monitor the power distribution board's total instead: `Amps.of(powerDistribution.getTotalCurrent())`.
 * **The robot feels slow on a fresh battery.** The throttle starts dropping below `THROTTLE_START_VOLTAGE` (11.0 V). If your battery sags below that during normal hard driving, lower it as in [Record a hard run on a fresh battery](#record-a-hard-run-on-a-fresh-battery).
 * **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).
+
+[^1]: The charge used so far: current times time.
+
+    **Units:** amp-hours
+
+    Measured against `BATTERY_CAPACITY_AH`, it sets the remaining state of charge.
+
+[^2]: The voltage has to stay low for the whole debounce before the emergency starts.
+
+    A short dip while the motors start up doesn't count.
+
+[^3]: Between `emergencyVolts` and `emergencyVolts + hysteresisVolts`, neither branch runs: the timer pauses and the state stays as it was.
+
+    That's the hysteresis band from [Why a simple voltage check is not enough](./#why-a-simple-voltage-check-is-not-enough).
