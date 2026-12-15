@@ -59,11 +59,10 @@ input.withHeading(() -> Degrees.of(90))
 
 For example:
 
-```java
-// The target on the field. Use your game's real position.
+<pre class="language-java"><code class="lang-java">// The target on the field. Use your game's real position.
 Pose2d speakerPose = new Pose2d(Meters.of(0.2), Meters.of(5.5), Rotation2d.ZERO);
-input.withAim(() -> speakerPose, driverController.rightBumper());
-```
+input.withAim(() -&gt; speakerPose, driverController.rightBumper());
+</code></pre>
 
 [`withAim`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes) points the front of the robot at the pose it is given. The options below refine that. They are the same in Commands v2 and Commands v3, and C++ has each one in PascalCase.
 
@@ -81,9 +80,8 @@ A game piece leaves the robot a moment after the aim was calculated. The camera,
 
 For example:
 
-```java
-input.withAimLookahead(Milliseconds.of(150));
-```
+<pre class="language-java"><code class="lang-java">input.withAimLookahead(Milliseconds.of(150));
+</code></pre>
 
 The lookahead assumes the robot keeps its current velocity, so it works best while driving in a straight line.
 
@@ -93,17 +91,15 @@ The lookahead assumes the robot keeps its current velocity, so it works best whi
 
 <figure><img src="../../.gitbook/assets/sis-aim-feedforward.gif" alt="Animation of two robots driving back and forth past a target. A grey dashed line shows the direction to the target and an orange arrow shows where each robot faces. The robot with only the rotation controller trails the target by about 20 degrees as it passes in front of it. The robot with an aim feedforward trails by about 9 degrees."><figcaption><p>The lag is largest as the robot passes in front of the target. A feedforward shrinks it.</p></figcaption></figure>
 
-For example:
+For example, click an ⓘ for what each value is:
 
-```java
-input.withAimFeedforward(new SimpleMotorFeedforward(0, 0.1));
-```
+<pre class="language-java"><code class="lang-java">input.withAimFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-2" title="note">0.1</a>));
+</code></pre>
 
 **How to use it:** hold the aim button and drive sideways past the target, while you watch the heading or [`aimLock`](swerve-input-stream-aim.md#aim-lock).
 
 * With telemetry at `MID` or above, graph the [rotation controller's measurement against its setpoint](swerve-input-stream-telemetry.md#see-how-well-the-robot-turns-to-a-heading) to see the lag.
 * If the robot trails the target, start with a small `kV` and raise it until it keeps up. Too much makes the heading overshoot and wobble.
-* `kS` and `kA` can usually stay at 0.
 
 The feedforward does not remove the lag completely, and it is no substitute for a rotation controller that is tuned well. Tune the controller in [`SwerveDriveConfig`](../mechanism-configs/swerve-drive-config.md) first.
 
@@ -115,10 +111,9 @@ The feedforward does not remove the lag completely, and it is no substitute for 
 
 For example:
 
-```java
-// The shooter points out of the back of the robot.
+<pre class="language-java"><code class="lang-java">// The shooter points out of the back of the robot.
 input.withAimHeadingOffset(Rotation2d.fromDegrees(180));
-```
+</code></pre>
 
 **How to use it:** the offset is the angle from the front of the robot to the direction the shooter points, counter-clockwise positive. A shooter out of the back is 180 degrees, out of the left side is 90 degrees, and out of the right side is -90 degrees. A small offset, such as 2 degrees, also works as a trim for a shooter that throws slightly to one side.
 
@@ -130,9 +125,8 @@ The version with a `BooleanSupplier` lets one stream serve two mechanisms. Aim t
 
 For example:
 
-```java
-Trigger aimed = input.aimLock(Degrees.of(2));
-```
+<pre class="language-java"><code class="lang-java">Trigger aimed = input.aimLock(Degrees.of(2));
+</code></pre>
 
 The lock only updates while the stream is being read, and it is false whenever aiming is not enabled. C++ has `IsAimLocked(tolerance)` and no trigger version.
 
@@ -158,3 +152,9 @@ input.withTranslationOnly(driverController.leftStick()); // while the left stick
 ## Code reference
 
 {% @github-files/github-code-block url="https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/examples/commands2/simple_robot-2027/src/main/java/first/robot/subsystems/SwerveSubsystem.java" %}
+
+[^1]: kS. It can usually stay at 0, and so can kA, which is left out here.
+
+[^2]: kV: how much the rotation follows the change in direction to the target.
+
+    Start small and raise it until the robot keeps up while driving past the target. Too much makes the heading overshoot and wobble.

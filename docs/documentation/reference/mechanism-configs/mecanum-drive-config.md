@@ -16,27 +16,25 @@ Every option on this page is used on the real robot and in simulation unless it 
 
 Each wheel is given to the config as its motor, and where it is from the center of the robot, X forward and Y left. Give them in front left, front right, back left, back right order. The drive's kinematics are built from the locations.
 
-[`MecanumDriveConfig.create`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#constructors) takes each motor followed by its location:
+[`MecanumDriveConfig.create`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#constructors) takes each motor followed by its location. Click an ⓘ for what a value is:
 
-```java
-MecanumDriveConfig config = MecanumDriveConfig.create(this,
-    frontLeft, new Translation2d(Inches.of(7), Inches.of(7)),
+<pre class="language-java"><code class="lang-java">MecanumDriveConfig config = MecanumDriveConfig.create(this,
+    frontLeft, new Translation2d(<a data-footnote-ref href="#user-content-fn-1" title="note">Inches.of(7)</a>, <a data-footnote-ref href="#user-content-fn-2" title="note">Inches.of(7)</a>),
     frontRight, new Translation2d(Inches.of(7), Inches.of(-7)),
     backLeft, new Translation2d(Inches.of(-7), Inches.of(7)),
     backRight, new Translation2d(Inches.of(-7), Inches.of(-7)));
-```
+</code></pre>
 
 The constructor takes the same thing as a `Pair` per wheel:
 
-```java
-MecanumDriveConfig config = new MecanumDriveConfig(this,
-    Pair.of(frontLeft, new Translation2d(Inches.of(7), Inches.of(7))),
+<pre class="language-java"><code class="lang-java">MecanumDriveConfig config = new MecanumDriveConfig(this,
+    Pair.of(frontLeft, new Translation2d(<a data-footnote-ref href="#user-content-fn-1" title="note">Inches.of(7)</a>, <a data-footnote-ref href="#user-content-fn-2" title="note">Inches.of(7)</a>)),
     Pair.of(frontRight, new Translation2d(Inches.of(7), Inches.of(-7))),
     Pair.of(backLeft, new Translation2d(Inches.of(-7), Inches.of(7))),
     Pair.of(backRight, new Translation2d(Inches.of(-7), Inches.of(-7))));
-```
+</code></pre>
 
-`this` is your `Subsystem` in Commands v2, or your `Mechanism` in Commands v3. On a rectangular drive the locations are half the wheelbase forward or back, and half the track width left or right.
+`this` is your `Subsystem` in Commands v2, or your `Mechanism` in Commands v3.
 
 Each wheel is one [`SmartMotorController`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md). If a wheel's gearbox has two motors, add the second as a [follower](../editor/config/followers.md) of the first. Configure each motor for closed loop velocity control, with a PID and a feedforward, if you drive closed loop. Open loop driving needs neither.
 
@@ -48,9 +46,8 @@ The wheel size, set as the mechanism circumference of all four motors, so their 
 
 For example:
 
-```java
-config.withWheelDiameter(Millimeters.of(104));
-```
+<pre class="language-java"><code class="lang-java">config.withWheelDiameter(Millimeters.of(104));
+</code></pre>
 
 Without it, or a [circumference](../editor/config/gearing-and-units.md#withmechanismcircumference) on each motor's own config, the drive throws a `SmartMotorControllerConfigurationException` when it is created, because it can't turn wheel rotations into meters.
 
@@ -101,15 +98,11 @@ config.withOdometryPods(OdometryPods.twoPods(
 
 <figure><img src="../../.gitbook/assets/mech-mecanum-desaturation.png" alt="Two bar charts of the four wheel speeds for driving forward at 2 meters per second, left at 0.5 and turning at 1.5 radians per second. As asked for, the front right wheel needs 3.03 meters per second, above the 2.5 maximum. With withMaximumWheelSpeed of 2.5 all four are slowed by the same factor, so the front right is at 2.5."><figcaption><p>Wheel speeds before and after they are limited.</p></figcaption></figure>
 
-For example:
+For example, click an ⓘ for what each value is:
 
-```java
-config.withMaximumWheelSpeed(MetersPerSecond.of(2.5))
-      .withMaximumChassisSpeed(MetersPerSecond.of(2.5), DegreesPerSecond.of(360));
-```
-
-* **[`withMaximumWheelSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds)**: The fastest a wheel can go. When a move needs more, every wheel is slowed by the same factor.
-* **[`withMaximumChassisSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds)**: The fastest the robot should drive and turn. With both set, the slowdown also keeps the mix of driving and turning.
+<pre class="language-java"><code class="lang-java">config.<a data-footnote-ref href="#user-content-fn-3" title="note">withMaximumWheelSpeed</a>(MetersPerSecond.of(2.5))
+      .<a data-footnote-ref href="#user-content-fn-4" title="note">withMaximumChassisSpeed</a>(MetersPerSecond.of(2.5), <a data-footnote-ref href="#user-content-fn-5" title="note">DegreesPerSecond.of(360)</a>);
+</code></pre>
 
 Without [`withMaximumWheelSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds) nothing is limited. Wheels asked to go too fast each fall short by a different amount, which bends the robot's path. A wheel's top speed is its motor's free speed divided by the gear ratio, times the wheel's circumference. An A301 through its 27:1 gearbox on a 104 mm wheel tops out at about 2.7 m/s.
 
@@ -142,9 +135,8 @@ Corrects the path of a robot that is driving and turning at the same time, which
 
 For example:
 
-```java
-config.withDiscretizationTime(Milliseconds.of(20)); // the robot's loop time
-```
+<pre class="language-java"><code class="lang-java">config.withDiscretizationTime(Milliseconds.of(20)); // the robot's loop time
+</code></pre>
 
 [`withSimDiscretizationTime`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#chassis-speed-corrections) sets a different value for simulation.
 
@@ -154,10 +146,9 @@ A second correction for the same drift, using how fast the gyro says the robot i
 
 For example:
 
-```java
-config.withGyroVelocity(() -> RadiansPerSecond.of(gyro.getGyroRateZ()))
+<pre class="language-java"><code class="lang-java">config.withGyroVelocity(() -&gt; RadiansPerSecond.of(gyro.getGyroRateZ()))
       .withGyroAngularVelocityScaleFactor(0.1);
-```
+</code></pre>
 
 It needs a gyro: without [`withGyroVelocity(...)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro) it reads the gyro set with [`withGyro(...)`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#gyro), and throws an `IllegalStateException` if that is not set either. [`withSimGyroAngularVelocityScaleFactor`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#chassis-speed-corrections) sets a different value for simulation.
 
@@ -165,14 +156,12 @@ It needs a gyro: without [`withGyroVelocity(...)`](../../../api-reference/java-r
 
 Drives the robot back under itself when it starts to tip.
 
-For example:
+For example, click an ⓘ for what each value is:
 
-```java
-config.withAntiTipping(MetersPerSecond.of(2), Degrees.of(8), MetersPerSecond.of(1));
-//                     kP                     threshold      maximum correction
-```
+<pre class="language-java"><code class="lang-java">config.withAntiTipping(<a data-footnote-ref href="#user-content-fn-6" title="note">MetersPerSecond.of(2)</a>, <a data-footnote-ref href="#user-content-fn-7" title="note">Degrees.of(8)</a>, <a data-footnote-ref href="#user-content-fn-8" title="note">MetersPerSecond.of(1)</a>);
+</code></pre>
 
-Set the threshold a few degrees above the most the robot tilts in normal driving. It reads pitch and roll from the gyro, so it needs [`withGyro`](mecanum-drive-config.md#the-gyro).
+It reads pitch and roll from the gyro, so it needs [`withGyro`](mecanum-drive-config.md#the-gyro).
 
 ### `withCenterOfRotation`
 
@@ -180,9 +169,8 @@ The point the robot spins around. The default is the center of the robot.
 
 For example:
 
-```java
-config.withCenterOfRotation(Inches.of(7), Inches.of(7)); // forward, left: spin around the front left wheel
-```
+<pre class="language-java"><code class="lang-java">config.withCenterOfRotation(Inches.of(7), Inches.of(7)); // forward, left: spin around the front left wheel
+</code></pre>
 
 ## Start and telemetry
 
@@ -212,3 +200,43 @@ config.withTelemetry("mecanum", TelemetryVerbosity.HIGH);
 
 * [`MecanumDriveConfig`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/config/MecanumDriveConfig.java)
 * [`MecanumDrive`](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/yams/java/yams/core/mechanisms/mecanum/MecanumDrive.java)
+
+[^1]: How far forward of the robot's center the wheel is (+X). Negative is behind.
+
+    **Units:** any length unit
+
+    On a rectangular drive, half the wheelbase.
+
+[^2]: How far left of the robot's center the wheel is (+Y). Negative is to the right.
+
+    **Units:** any length unit
+
+    On a rectangular drive, half the track width.
+
+[^3]: The fastest a wheel can go.
+
+    **Units:** any linear velocity unit
+
+    When a move needs more, every wheel is slowed by the same factor.
+
+[^4]: The fastest the robot should drive and turn.
+
+    With both set, the slowdown also keeps the mix of driving and turning.
+
+[^5]: About one turn a second, 360 degrees per second, suits most mecanum drives.
+
+[^6]: kP: the correction speed is kP times the sine of the tilt.
+
+    **Units:** meters per second
+
+    2 m/s gives about 0.28 m/s at 8 degrees.
+
+[^7]: The tilt where the correction starts.
+
+    **Units:** any angle unit, between 0 and 90 degrees
+
+    A few degrees above the most the robot tilts in normal driving.
+
+[^8]: The fastest the correction ever drives.
+
+    **Units:** meters per second
