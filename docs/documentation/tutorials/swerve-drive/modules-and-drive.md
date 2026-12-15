@@ -8,7 +8,7 @@ icon: gear
 Four [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module)s, a gyro and a [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) make a [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive).
 
 {% hint style="success" %}
-**In a hurry?** Jump to [the complete file](modules-and-drive.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks in each step's code for what to change for your robot, then copy [the complete file](modules-and-drive.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 {% stepper %}
@@ -26,12 +26,10 @@ One helper builds a module from its two `SparkMax`, its `CANcoder`, a name and a
 {% tab title="Java, Commands v2" %}
 In `subsystems/SwerveSubsystem.java`:
 
-{% code title="subsystems/SwerveSubsystem.java" %}
-```java
-/** All four modules share their gearing and gains, so one method builds each of them. */
+<pre class="language-java" data-title="subsystems/SwerveSubsystem.java"><code class="lang-java">/** All four modules share their gearing and gains, so one method builds each of them. */
 private SwerveModule createModule(SparkMax drive, SparkMax azimuth, CANcoder absoluteEncoder,
                                   Angle encoderOffset, String moduleName, Translation2d location) {
-  SmartMotorController driveMotor = new SparkWrapper(drive, DCMotor.getNEO(1), buildDriveCfg());
+  SmartMotorController driveMotor = new SparkWrapper(drive, DCMotor.<a data-footnote-ref href="#user-content-fn-1" title="note">getNEO(1)</a>, buildDriveCfg());
   SmartMotorController azimuthMotor = new SparkWrapper(azimuth, DCMotor.getNEO(1), buildAzimuthCfg());
 
   return new SwerveModule(new SwerveModuleConfig(driveMotor, azimuthMotor)
@@ -46,19 +44,16 @@ private SwerveModule createModule(SparkMax drive, SparkMax azimuth, CANcoder abs
       // Turn the module at most 90 degrees, reversing the wheel instead of turning further.
       .withOptimization(true));
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/SwerveMechanism.java`:
 
-{% code title="mechanisms/SwerveMechanism.java" %}
-```java
-/** All four modules share their gearing and gains, so one method builds each of them. */
+<pre class="language-java" data-title="mechanisms/SwerveMechanism.java"><code class="lang-java">/** All four modules share their gearing and gains, so one method builds each of them. */
 private SwerveModule createModule(SparkMax drive, SparkMax azimuth, CANcoder absoluteEncoder,
                                   Angle encoderOffset, String moduleName, Translation2d location) {
-  SmartMotorController driveMotor = new SparkWrapper(drive, DCMotor.getNEO(1), buildDriveCfg());
+  SmartMotorController driveMotor = new SparkWrapper(drive, DCMotor.<a data-footnote-ref href="#user-content-fn-1" title="note">getNEO(1)</a>, buildDriveCfg());
   SmartMotorController azimuthMotor = new SparkWrapper(azimuth, DCMotor.getNEO(1), buildAzimuthCfg());
 
   return new SwerveModule(new SwerveModuleConfig(driveMotor, azimuthMotor)
@@ -73,8 +68,7 @@ private SwerveModule createModule(SparkMax drive, SparkMax azimuth, CANcoder abs
       // Turn the module at most 90 degrees, reversing the wheel instead of turning further.
       .withOptimization(true));
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -109,20 +103,18 @@ void SetupModule(Module& module, const std::string& name, wpi::math::Translation
 
 In `cpp/subsystems/SwerveSubsystem.cpp`:
 
-{% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
-```cpp
-void SwerveSubsystem::SetupModule(Module& module, const std::string& name,
+<pre class="language-cpp" data-title="cpp/subsystems/SwerveSubsystem.cpp"><code class="lang-cpp">void SwerveSubsystem::SetupModule(Module&amp; module, const std::string&amp; name,
                                   wpi::math::Translation2d location,
                                   wpi::units::degree_t encoderOffset) {
   ConfigureDrive(module.driveConfig);
   ConfigureAzimuth(module.azimuthConfig);
-  module.driveMotor.emplace(&module.drive, wpi::math::DCMotor::NEO(1), &module.driveConfig);
-  module.azimuthMotor.emplace(&module.azimuth, wpi::math::DCMotor::NEO(1), &module.azimuthConfig);
+  module.driveMotor.emplace(&amp;module.drive, wpi::math::DCMotor::<a data-footnote-ref href="#user-content-fn-1" title="note">NEO(1)</a>, &amp;module.driveConfig);
+  module.azimuthMotor.emplace(&amp;module.azimuth, wpi::math::DCMotor::NEO(1), &amp;module.azimuthConfig);
 
-  module.config = SwerveModuleConfig{&module.driveMotor.value(), &module.azimuthMotor.value()};
+  module.config = SwerveModuleConfig{&amp;module.driveMotor.value(), &amp;module.azimuthMotor.value()};
   module.config
       // The CANcoder tells the module which way it points when the robot turns on.
-      .WithAbsoluteEncoder([&module]() -> wpi::units::degree_t {
+      .WithAbsoluteEncoder([&amp;module]() -&gt; wpi::units::degree_t {
         return wpi::units::turn_t{module.encoder.GetAbsolutePosition().GetValue()};
       })
       // The CANcoder's raw reading when the wheel points forward with its bevel gear to the left.
@@ -134,14 +126,11 @@ void SwerveSubsystem::SetupModule(Module& module, const std::string& name,
       // Turn the module at most 90 degrees, reversing the wheel instead of turning further.
       .WithOptimization(true);
 
-  module.module.emplace(&module.config);
+  module.module.emplace(&amp;module.config);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Change `DCMotor.getNEO(1)` if your motors are not NEOs. Leave every offset at 0 for now: [Step 5](real-robot.md#set-the-absolute-encoder-offsets) shows how to read each module's offset from the dashboard and put it in. A robot with offsets of 0 drives in simulation, but on the real robot every wheel points a different way.
 
 Want the details? [SwerveModuleConfig](../../reference/mechanism-configs/swerve-module-config.md)
 {% endstep %}
@@ -155,52 +144,40 @@ The drive needs a gyro for its heading.
 {% tab title="Java, Commands v2" %}
 In `subsystems/SwerveSubsystem.java`:
 
-{% code title="subsystems/SwerveSubsystem.java" %}
-```java
-private final SwerveDrive drive;
+<pre class="language-java" data-title="subsystems/SwerveSubsystem.java"><code class="lang-java">private final SwerveDrive drive;
 
 // The gyro: a Pigeon2 with CAN ID 14.
-private final Pigeon2 gyro = new Pigeon2(14, new CANBus(CANPort.CAN_S0));
-```
-{% endcode %}
+private final Pigeon2 gyro = new Pigeon2(<a data-footnote-ref href="#user-content-fn-2" title="note">14</a>, new CANBus(CANPort.CAN_S0));
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/SwerveMechanism.java`:
 
-{% code title="mechanisms/SwerveMechanism.java" %}
-```java
-private final SwerveDrive drive;
+<pre class="language-java" data-title="mechanisms/SwerveMechanism.java"><code class="lang-java">private final SwerveDrive drive;
 
 // The gyro: a Pigeon2 with CAN ID 14.
-private final Pigeon2 gyro = new Pigeon2(14, new CANBus(CANPort.CAN_S0));
-```
-{% endcode %}
+private final Pigeon2 gyro = new Pigeon2(<a data-footnote-ref href="#user-content-fn-2" title="note">14</a>, new CANBus(CANPort.CAN_S0));
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `include/subsystems/SwerveSubsystem.hpp`:
 
-{% code title="include/subsystems/SwerveSubsystem.hpp" %}
-```cpp
-// The gyro: a Pigeon2 with CAN ID 14.
-ctre::phoenix6::hardware::Pigeon2 m_gyro{14, ctre::phoenix6::CANBus{}};
+<pre class="language-cpp" data-title="include/subsystems/SwerveSubsystem.hpp"><code class="lang-cpp">// The gyro: a Pigeon2 with CAN ID 14.
+ctre::phoenix6::hardware::Pigeon2 m_gyro{<a data-footnote-ref href="#user-content-fn-2" title="note">14</a>, ctre::phoenix6::CANBus{}};
 
 // CAN IDs are grouped by module: drive, azimuth, CANcoder.
-Module m_frontLeft{1, 2, 3};
+Module m_frontLeft{<a data-footnote-ref href="#user-content-fn-3" title="note">1, 2, 3</a>};
 Module m_frontRight{4, 5, 6};
 Module m_backLeft{7, 8, 9};
 Module m_backRight{10, 11, 12};
 
 yams::mechanisms::swerve::SwerveDriveConfig m_driveConfig;
-std::optional<yams::mechanisms::swerve::SwerveDrive<4>> m_drive;
-```
-{% endcode %}
+std::optional&lt;yams::mechanisms::swerve::SwerveDrive&lt;4&gt;&gt; m_drive;
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Change the CAN ID to your gyro's. In C++ this is also where the four modules get their CAN IDs.
-{% endstep %}
 
 {% step %}
 ### Create the four modules
@@ -213,16 +190,14 @@ Locations use WPILib's convention: **+X is toward the front of the robot and +Y 
 {% tab title="Java, Commands v2" %}
 In `subsystems/SwerveSubsystem.java`:
 
-{% code title="subsystems/SwerveSubsystem.java" %}
-```java
-public SwerveSubsystem() {
+<pre class="language-java" data-title="subsystems/SwerveSubsystem.java"><code class="lang-java">public SwerveSubsystem() {
   // Each module is 24 inches forward or back and 24 inches left or right of the robot center.
   // CAN IDs are grouped by module: drive, azimuth, CANcoder.
   // Every encoder offset is 0 until Step 5 measures the real ones.
-  var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless),
+  var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-3" title="note">1</a>, MotorType.kBrushless),
                                new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless),
-                               new CANcoder(3, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "frontleft",
-                               new Translation2d(Inches.of(24), Inches.of(24)));
+                               new CANcoder(3, new CANBus(CANPort.CAN_S0)), Degrees.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0</a>), "frontleft",
+                               new Translation2d(Inches.of(<a data-footnote-ref href="#user-content-fn-5" title="note">24</a>), Inches.of(24)));
   var frontRight = createModule(new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless),
                                 new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless),
                                 new CANcoder(6, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "frontright",
@@ -235,23 +210,20 @@ public SwerveSubsystem() {
                                new SparkMax(CANPort.CAN_S0, 11, MotorType.kBrushless),
                                new CANcoder(12, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "backright",
                                new Translation2d(Inches.of(-24), Inches.of(-24)));
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/SwerveMechanism.java`:
 
-{% code title="mechanisms/SwerveMechanism.java" %}
-```java
-public SwerveMechanism() {
+<pre class="language-java" data-title="mechanisms/SwerveMechanism.java"><code class="lang-java">public SwerveMechanism() {
   // Each module is 24 inches forward or back and 24 inches left or right of the robot center.
   // CAN IDs are grouped by module: drive, azimuth, CANcoder.
   // Every encoder offset is 0 until Step 5 measures the real ones.
-  var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless),
+  var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-3" title="note">1</a>, MotorType.kBrushless),
                                new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless),
-                               new CANcoder(3, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "frontleft",
-                               new Translation2d(Inches.of(24), Inches.of(24)));
+                               new CANcoder(3, new CANBus(CANPort.CAN_S0)), Degrees.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0</a>), "frontleft",
+                               new Translation2d(Inches.of(<a data-footnote-ref href="#user-content-fn-5" title="note">24</a>), Inches.of(24)));
   var frontRight = createModule(new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless),
                                 new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless),
                                 new CANcoder(6, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "frontright",
@@ -264,28 +236,21 @@ public SwerveMechanism() {
                                new SparkMax(CANPort.CAN_S0, 11, MotorType.kBrushless),
                                new CANcoder(12, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "backright",
                                new Translation2d(Inches.of(-24), Inches.of(-24)));
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `cpp/subsystems/SwerveSubsystem.cpp`:
 
-{% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
-```cpp
-// Each module is 24 inches forward or back and 24 inches left or right of the robot center.
+<pre class="language-cpp" data-title="cpp/subsystems/SwerveSubsystem.cpp"><code class="lang-cpp">// Each module is 24 inches forward or back and 24 inches left or right of the robot center.
 // Every encoder offset is 0 until Step 5 measures the real ones.
-SetupModule(m_frontLeft, "frontleft", wpi::math::Translation2d{24_in, 24_in}, 0_deg);
+SetupModule(m_frontLeft, "frontleft", wpi::math::Translation2d{<a data-footnote-ref href="#user-content-fn-5" title="note">24_in</a>, 24_in}, <a data-footnote-ref href="#user-content-fn-4" title="note">0_deg</a>);
 SetupModule(m_frontRight, "frontright", wpi::math::Translation2d{24_in, -24_in}, 0_deg);
 SetupModule(m_backLeft, "backleft", wpi::math::Translation2d{-24_in, 24_in}, 0_deg);
 SetupModule(m_backRight, "backright", wpi::math::Translation2d{-24_in, -24_in}, 0_deg);
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Change the CAN IDs, and change the 24 inches to how far your modules really are from the center of your robot.
-{% endstep %}
 
 {% step %}
 ### Configure and create the drive
@@ -302,70 +267,59 @@ The starting pose of `0` degrees means the robot's pose faces the blue alliance 
 {% tab title="Java, Commands v2" %}
 In `subsystems/SwerveSubsystem.java`:
 
-{% code title="subsystems/SwerveSubsystem.java" %}
-```java
-  SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight)
+<pre class="language-java" data-title="subsystems/SwerveSubsystem.java"><code class="lang-java">  SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight)
       // The gyro's attitude. Its yaw is the heading used for field relative driving.
       .withGyro(gyro::getRotation3d)
-      .withStartingPose(new Pose2d(0, 0, Rotation2d.fromDegrees(0)))
+      .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-6" title="note">0, 0</a>, Rotation2d.fromDegrees(0)))
       // Used by driveToPose(). A kP of 1 is a careful place to start.
-      .withTranslationController(new PIDController(1, 0, 0))
+      .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-7" title="note">1</a>, 0, 0))
       .withRotationController(new PIDController(1, 0, 0))
       // Publishes under NT:/Mechanisms/swerve. HIGH also publishes the live tuning keys.
       .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
   drive = new SwerveDrive(config);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/SwerveMechanism.java`:
 
-{% code title="mechanisms/SwerveMechanism.java" %}
-```java
-  SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight)
+<pre class="language-java" data-title="mechanisms/SwerveMechanism.java"><code class="lang-java">  SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight)
       // The gyro's attitude. Its yaw is the heading used for field relative driving.
       .withGyro(gyro::getRotation3d)
-      .withStartingPose(new Pose2d(0, 0, Rotation2d.fromDegrees(0)))
+      .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-6" title="note">0, 0</a>, Rotation2d.fromDegrees(0)))
       // Used by driveToPose(). A kP of 1 is a careful place to start.
-      .withTranslationController(new PIDController(1, 0, 0))
+      .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-7" title="note">1</a>, 0, 0))
       .withRotationController(new PIDController(1, 0, 0))
       // Publishes under NT:/Mechanisms/swerve. HIGH also publishes the live tuning keys.
       .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
   drive = new SwerveDrive(config);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `cpp/subsystems/SwerveSubsystem.cpp`:
 
-{% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
-```cpp
-m_driveConfig
+<pre class="language-cpp" data-title="cpp/subsystems/SwerveSubsystem.cpp"><code class="lang-cpp">m_driveConfig
     .WithSubsystem(this)
-    .WithModules({&m_frontLeft.module.value(), &m_frontRight.module.value(),
-                  &m_backLeft.module.value(), &m_backRight.module.value()})
+    .WithModules({&amp;m_frontLeft.module.value(), &amp;m_frontRight.module.value(),
+                  &amp;m_backLeft.module.value(), &amp;m_backRight.module.value()})
     // The gyro's attitude. Its yaw is the heading used for field relative driving.
-    .WithGyro([this]() -> wpi::math::Rotation3d { return m_gyro.GetRotation3d(); })
-    .WithStartingPose(wpi::math::Pose2d{})
+    .WithGyro([this]() -&gt; wpi::math::Rotation3d { return m_gyro.GetRotation3d(); })
+    .WithStartingPose(<a data-footnote-ref href="#user-content-fn-6" title="note">wpi::math::Pose2d{}</a>)
     // Used by DriveToPose(). A kP of 1 is a careful place to start.
-    .WithTranslationController(wpi::math::PIDController{1, 0, 0})
+    .WithTranslationController(wpi::math::PIDController{<a data-footnote-ref href="#user-content-fn-7" title="note">1</a>, 0, 0})
     .WithRotationController(wpi::math::PIDController{1, 0, 0})
     // Publishes under NT:/Mechanisms/swerve. HIGH also publishes the live tuning keys.
     .WithTelemetry("swerve", Cfg::TelemetryVerbosity::HIGH);
 
-m_drive.emplace(&m_driveConfig);
-```
-{% endcode %}
+m_drive.emplace(&amp;m_driveConfig);
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** The two controllers are only a place to start. Tune them once the robot drives well by hand.
 
 Want the details? [SwerveDriveConfig](../../reference/mechanism-configs/swerve-drive-config.md)
 {% endstep %}
@@ -567,7 +521,7 @@ public class SwerveSubsystem extends SubsystemBase {
 <strong>  private final SwerveDrive drive;
 </strong>
 <strong>  // The gyro: a Pigeon2 with CAN ID 14.
-</strong><strong>  private final Pigeon2 gyro = new Pigeon2(<a data-footnote-ref href="#user-content-fn-1" title="note">14</a>, new CANBus(CANPort.CAN_S0));
+</strong><strong>  private final Pigeon2 gyro = new Pigeon2(14, new CANBus(CANPort.CAN_S0));
 </strong>
   /** The config of one drive motor. Drive motors are velocity controlled. */
   private SmartMotorControllerConfig buildDriveCfg() {
@@ -627,10 +581,10 @@ public class SwerveSubsystem extends SubsystemBase {
 </strong><strong>    // Each module is 24 inches forward or back and 24 inches left or right of the robot center.
 </strong><strong>    // CAN IDs are grouped by module: drive, azimuth, CANcoder.
 </strong><strong>    // Every encoder offset is 0 until Step 5 measures the real ones.
-</strong><strong>    var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-2" title="note">1</a>, MotorType.kBrushless),
+</strong><strong>    var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless),
 </strong><strong>                                 new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless),
-</strong><strong>                                 new CANcoder(3, new CANBus(CANPort.CAN_S0)), Degrees.of(<a data-footnote-ref href="#user-content-fn-3" title="note">0</a>), "frontleft",
-</strong><strong>                                 new Translation2d(Inches.of(<a data-footnote-ref href="#user-content-fn-4" title="note">24</a>), Inches.of(24)));
+</strong><strong>                                 new CANcoder(3, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "frontleft",
+</strong><strong>                                 new Translation2d(Inches.of(24), Inches.of(24)));
 </strong><strong>    var frontRight = createModule(new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless),
 </strong><strong>                                  new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless),
 </strong><strong>                                  new CANcoder(6, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "frontright",
@@ -647,9 +601,9 @@ public class SwerveSubsystem extends SubsystemBase {
 <strong>    SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight)
 </strong><strong>        // The gyro's attitude. Its yaw is the heading used for field relative driving.
 </strong><strong>        .withGyro(gyro::getRotation3d)
-</strong><strong>        .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-5" title="note">0, 0</a>, Rotation2d.fromDegrees(0)))
+</strong><strong>        .withStartingPose(new Pose2d(0, 0, Rotation2d.fromDegrees(0)))
 </strong><strong>        // Used by driveToPose(). A kP of 1 is a careful place to start.
-</strong><strong>        .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-6" title="note">1</a>, 0, 0))
+</strong><strong>        .withTranslationController(new PIDController(1, 0, 0))
 </strong><strong>        .withRotationController(new PIDController(1, 0, 0))
 </strong><strong>        // Publishes under NT:/Mechanisms/swerve. HIGH also publishes the live tuning keys.
 </strong><strong>        .withTelemetry("swerve", TelemetryVerbosity.HIGH);
@@ -718,7 +672,7 @@ public class SwerveMechanism implements Mechanism {
 <strong>  private final SwerveDrive drive;
 </strong>
 <strong>  // The gyro: a Pigeon2 with CAN ID 14.
-</strong><strong>  private final Pigeon2 gyro = new Pigeon2(<a data-footnote-ref href="#user-content-fn-1" title="note">14</a>, new CANBus(CANPort.CAN_S0));
+</strong><strong>  private final Pigeon2 gyro = new Pigeon2(14, new CANBus(CANPort.CAN_S0));
 </strong>
   /** The config of one drive motor. Drive motors are velocity controlled. */
   private SmartMotorControllerConfig buildDriveCfg() {
@@ -778,10 +732,10 @@ public class SwerveMechanism implements Mechanism {
 </strong><strong>    // Each module is 24 inches forward or back and 24 inches left or right of the robot center.
 </strong><strong>    // CAN IDs are grouped by module: drive, azimuth, CANcoder.
 </strong><strong>    // Every encoder offset is 0 until Step 5 measures the real ones.
-</strong><strong>    var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-2" title="note">1</a>, MotorType.kBrushless),
+</strong><strong>    var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless),
 </strong><strong>                                 new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless),
-</strong><strong>                                 new CANcoder(3, new CANBus(CANPort.CAN_S0)), Degrees.of(<a data-footnote-ref href="#user-content-fn-3" title="note">0</a>), "frontleft",
-</strong><strong>                                 new Translation2d(Inches.of(<a data-footnote-ref href="#user-content-fn-4" title="note">24</a>), Inches.of(24)));
+</strong><strong>                                 new CANcoder(3, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "frontleft",
+</strong><strong>                                 new Translation2d(Inches.of(24), Inches.of(24)));
 </strong><strong>    var frontRight = createModule(new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless),
 </strong><strong>                                  new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless),
 </strong><strong>                                  new CANcoder(6, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "frontright",
@@ -798,9 +752,9 @@ public class SwerveMechanism implements Mechanism {
 <strong>    SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight)
 </strong><strong>        // The gyro's attitude. Its yaw is the heading used for field relative driving.
 </strong><strong>        .withGyro(gyro::getRotation3d)
-</strong><strong>        .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-5" title="note">0, 0</a>, Rotation2d.fromDegrees(0)))
+</strong><strong>        .withStartingPose(new Pose2d(0, 0, Rotation2d.fromDegrees(0)))
 </strong><strong>        // Used by driveToPose(). A kP of 1 is a careful place to start.
-</strong><strong>        .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-6" title="note">1</a>, 0, 0))
+</strong><strong>        .withTranslationController(new PIDController(1, 0, 0))
 </strong><strong>        .withRotationController(new PIDController(1, 0, 0))
 </strong><strong>        // Publishes under NT:/Mechanisms/swerve. HIGH also publishes the live tuning keys.
 </strong><strong>        .withTelemetry("swerve", TelemetryVerbosity.HIGH);
@@ -1110,30 +1064,32 @@ Next: [Step 3: Driving](driving.md).
 
 [Swerve Drive](../../understanding/swerve-drive/), [SwerveDriveConfig](../../reference/mechanism-configs/swerve-drive-config.md), [Swerve Module](../../understanding/swerve-drive/swerve-module.md) and [SwerveModuleConfig](../../reference/mechanism-configs/swerve-module-config.md) cover everything the drive and its modules can do.
 
-[^1]: Your Pigeon 2's CAN ID.
+[^1]: One NEO on each drive and azimuth motor. Change it if your motors aren't NEOs, such as `getKrakenX60(1)`.
+
+[^2]: Your Pigeon 2's CAN ID.
 
     `new CANBus(CANPort.CAN_S0)` is the SystemCore CAN bus it's on.
 
-[^2]: The front left drive motor's CAN ID. Its azimuth motor is 2 and its CANcoder 3, and each module after it counts on from there.
+[^3]: The front left drive motor's CAN ID. Its azimuth motor is 2 and its CANcoder 3, and each module after it counts on from there.
 
     Change them to yours.
 
-[^3]: The CANcoder's reading when the wheel points straight forward, with its bevel gear to the left.
+[^4]: The CANcoder's reading when the wheel points straight forward, with its bevel gear to the left.
 
     **Units:** degrees
 
     Leave every offset at 0 for now: [Step 5](real-robot.md#set-the-absolute-encoder-offsets) measures each one. Simulation doesn't need them.
 
-[^4]: Where the module is from the robot's center: 24 in toward the front, then 24 in toward the left.
+[^5]: Where the module is from the robot's center: 24 in toward the front, then 24 in toward the left.
 
     **Units:** inches
 
     Change both to where your modules really are. Back modules have a negative first number, and right modules a negative second one.
 
-[^5]: Where the robot starts on the field: x and y in meters from the field's center, then its heading.
+[^6]: Where the robot starts on the field: x and y in meters from the field's center, then its heading.
 
     +X points toward the blue alliance and +Y toward the scoring table.
 
-[^6]: kP of the drive-to-pose translation controller. The rotation controller on the next line is its partner for turning.
+[^7]: kP of the drive-to-pose translation controller. The rotation controller on the next line is its partner for turning.
 
     Both are only a place to start: tune them once the robot drives well by hand.

@@ -8,7 +8,7 @@ icon: gamepad
 The [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) makes commands for you. Your class hands them out, and the buttons schedule them.
 
 {% hint style="success" %}
-**In a hurry?** Jump to [the complete file](commands.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks in each step's code for what to change for your robot, then copy [the complete file](commands.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 {% stepper %}
@@ -113,8 +113,6 @@ wpi::cmd::Trigger ShooterSubsystem::AtSpeed(wpi::units::revolutions_per_minute_t
 {% endtab %}
 {% endtabs %}
 
-**For your robot:** Rename these to suit your robot, or add more. Each one is a single line.
-
 Want the details? [When mechanism commands end](../../understanding/run-vs-runto.md)
 {% endstep %}
 
@@ -127,16 +125,13 @@ The **default command** runs whenever no other command is using the shooter. Her
 {% tab title="Java, Commands v2" %}
 In `RobotContainer.java`:
 
-{% code title="RobotContainer.java" %}
-```java
-import first.robot.subsystems.ShooterSubsystem;
+<pre class="language-java" data-title="RobotContainer.java"><code class="lang-java">import first.robot.subsystems.ShooterSubsystem;
 
 private final ShooterSubsystem shooter = new ShooterSubsystem();
 
 // When no other command is using the shooter, let the flywheel coast.
-shooter.setDefaultCommand(shooter.set(0));
-```
-{% endcode %}
+shooter.setDefaultCommand(shooter.set(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>));
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
@@ -184,17 +179,11 @@ ShooterSubsystem shooter;
 
 In `cpp/RobotContainer.cpp`:
 
-{% code title="cpp/RobotContainer.cpp" %}
-```cpp
-// When no other command is using the shooter, let the flywheel coast.
-shooter.SetDefaultCommand(shooter.Set(0));
-```
-{% endcode %}
+<pre class="language-cpp" data-title="cpp/RobotContainer.cpp"><code class="lang-cpp">// When no other command is using the shooter, let the flywheel coast.
+shooter.SetDefaultCommand(shooter.Set(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>));
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Choose what your mechanism should do when nobody is asking anything of it.
-{% endstep %}
 
 {% step %}
 ### Bind the buttons
@@ -207,52 +196,39 @@ shooter.SetDefaultCommand(shooter.Set(0));
 {% tab title="Java, Commands v2" %}
 In `RobotContainer.java`:
 
-{% code title="RobotContainer.java" %}
-```java
-// Hold a speed while the bottom (A) or right (B) face button is held.
-driverController.faceDown().whileTrue(shooter.run(RPM.of(2000)));
-driverController.faceRight().whileTrue(shooter.run(RPM.of(3000)));
+<pre class="language-java" data-title="RobotContainer.java"><code class="lang-java">// Hold a speed while the bottom (A) or right (B) face button is held.
+driverController.faceDown().whileTrue(shooter.run(RPM.of(<a data-footnote-ref href="#user-content-fn-2" title="note">2000</a>)));
+driverController.faceRight().<a data-footnote-ref href="#user-content-fn-4" title="note">whileTrue</a>(shooter.run(RPM.of(3000)));
 // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
-driverController.faceLeft().whileTrue(shooter.set(0.3));
+driverController.faceLeft().whileTrue(shooter.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
 driverController.faceUp().whileTrue(shooter.set(-0.3));
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `ExampleTeleop.java`:
 
-{% code title="ExampleTeleop.java" %}
-```java
-// Hold a speed while the bottom (A) or right (B) face button is held.
-robot.exampleController.faceDown().whileTrue(robot.shooter.setVelocity(RPM.of(2000)));
-robot.exampleController.faceRight().whileTrue(robot.shooter.setVelocity(RPM.of(3000)));
+<pre class="language-java" data-title="ExampleTeleop.java"><code class="lang-java">// Hold a speed while the bottom (A) or right (B) face button is held.
+robot.exampleController.faceDown().whileTrue(robot.shooter.setVelocity(RPM.of(<a data-footnote-ref href="#user-content-fn-2" title="note">2000</a>)));
+robot.exampleController.faceRight().<a data-footnote-ref href="#user-content-fn-4" title="note">whileTrue</a>(robot.shooter.setVelocity(RPM.of(3000)));
 // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
-robot.exampleController.faceLeft().whileTrue(robot.shooter.set(0.3));
+robot.exampleController.faceLeft().whileTrue(robot.shooter.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
 robot.exampleController.faceUp().whileTrue(robot.shooter.set(-0.3));
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `cpp/RobotContainer.cpp`:
 
-{% code title="cpp/RobotContainer.cpp" %}
-```cpp
-// Hold a speed while the bottom (A) or right (B) face button is held.
-driverController.FaceDown().WhileTrue(shooter.Run(2000_rpm));
-driverController.FaceRight().WhileTrue(shooter.Run(3000_rpm));
+<pre class="language-cpp" data-title="cpp/RobotContainer.cpp"><code class="lang-cpp">// Hold a speed while the bottom (A) or right (B) face button is held.
+driverController.FaceDown().WhileTrue(shooter.Run(<a data-footnote-ref href="#user-content-fn-2" title="note">2000_rpm</a>));
+driverController.FaceRight().<a data-footnote-ref href="#user-content-fn-4" title="note">WhileTrue</a>(shooter.Run(3000_rpm));
 // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
-driverController.FaceLeft().WhileTrue(shooter.Set(0.3));
+driverController.FaceLeft().WhileTrue(shooter.Set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
 driverController.FaceUp().WhileTrue(shooter.Set(-0.3));
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Pick your own buttons and setpoints. Use `onTrue` instead if one press should start a command that keeps running after the button is released.
-{% endstep %}
-{% endstepper %}
 
 ## The complete file
 
@@ -394,7 +370,7 @@ public class RobotContainer {
     configureBindings();
 
 <strong>    // When no other command is using the shooter, let the flywheel coast.
-</strong><strong>    shooter.setDefaultCommand(shooter.set(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>));
+</strong><strong>    shooter.setDefaultCommand(shooter.set(0));
 </strong>  }
 
   /**
@@ -409,10 +385,10 @@ public class RobotContainer {
     new Trigger(exampleSubsystem::exampleCondition).onTrue(new ExampleCommand(exampleSubsystem));
 
 <strong>    // Hold a speed while the bottom (A) or right (B) face button is held.
-</strong><strong>    driverController.faceDown().whileTrue(shooter.run(RPM.of(<a data-footnote-ref href="#user-content-fn-2" title="note">2000</a>)));
+</strong><strong>    driverController.faceDown().whileTrue(shooter.run(RPM.of(2000)));
 </strong><strong>    driverController.faceRight().whileTrue(shooter.run(RPM.of(3000)));
 </strong><strong>    // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
-</strong><strong>    driverController.faceLeft().whileTrue(shooter.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
+</strong><strong>    driverController.faceLeft().whileTrue(shooter.set(0.3));
 </strong><strong>    driverController.faceUp().whileTrue(shooter.set(-0.3));
 </strong>  }
 
@@ -615,10 +591,10 @@ public class ExampleTeleop implements OpMode {
     robot.exampleController.rightStick().whileTrue(robot.exampleMechanism.exampleCommand());
 
 <strong>    // Hold a speed while the bottom (A) or right (B) face button is held.
-</strong><strong>    robot.exampleController.faceDown().whileTrue(robot.shooter.setVelocity(RPM.of(<a data-footnote-ref href="#user-content-fn-2" title="note">2000</a>)));
+</strong><strong>    robot.exampleController.faceDown().whileTrue(robot.shooter.setVelocity(RPM.of(2000)));
 </strong><strong>    robot.exampleController.faceRight().whileTrue(robot.shooter.setVelocity(RPM.of(3000)));
 </strong><strong>    // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
-</strong><strong>    robot.exampleController.faceLeft().whileTrue(robot.shooter.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
+</strong><strong>    robot.exampleController.faceLeft().whileTrue(robot.shooter.set(0.3));
 </strong><strong>    robot.exampleController.faceUp().whileTrue(robot.shooter.set(-0.3));
 </strong>  }
 }
@@ -855,8 +831,14 @@ Build the code. If it builds, every button is bound. Next you run it and press t
 
 [^1]: A duty cycle of 0: the wheel coasts to a stop when no other command is using it.
 
+    Choose what your flywheel should do when nobody is asking anything of it.
+
 [^2]: 2000 and 3000 RPM: the wheel speeds to hold while each button is held.
 
     Pick the shots your robot needs, below the wheel's top speed: about 3784 RPM for a NEO through 1.5:1.
 
 [^3]: 30% of full power, with the closed loop off. `-0.3` on the next binding drives the other way.
+
+[^4]: `whileTrue` runs the command only while the button is held.
+
+    Pick your own buttons. Use `onTrue` instead if one press should start a command that keeps running after the button is released.

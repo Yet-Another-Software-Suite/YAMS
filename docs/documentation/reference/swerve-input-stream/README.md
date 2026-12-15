@@ -31,7 +31,7 @@ This page covers building a stream and shaping the sticks. Two more pages cover 
 
 These examples follow the [Swerve Drive tutorial](../../tutorials/swerve-drive/): the subsystem or mechanism builds the stream, because only it can see the YAMS [`SwerveDrive`](../../../api-reference/java-reference/swerve/swerve-drive.md), and a [`driveFieldRelative`](../../../api-reference/java-reference/mecanum/mecanum-drive.md#commands) command drives with it.
 
-Click an ⓘ in the Java code for what each option does, or follow its link for the details.
+Click an ⓘ in the Java code for what each option does.
 
 {% tabs %}
 {% tab title="Commands v2" %}

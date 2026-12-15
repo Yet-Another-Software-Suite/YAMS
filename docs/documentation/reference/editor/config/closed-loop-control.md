@@ -24,7 +24,7 @@ For example, click an ⓘ for what each value is:
 .withClosedLoopController(new PIDController(4, 0, 0.2))
 </code></pre>
 
-Gains are per mechanism rotation, or per meter for a [distance based controller](closed-loop-control.md#withlinearclosedloopcontroller). YAMS converts them for each motor controller, so the same numbers behave the same on every vendor: see [Under the hood](../../../understanding/where-the-closed-loop-runs.md#under-the-hood) if you want the details.
+YAMS converts them for each motor controller, so the same numbers behave the same on every vendor: see [Under the hood](../../../understanding/where-the-closed-loop-runs.md#under-the-hood) if you want the details.
 
 Passing an [`LQRController`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller) instead replaces the PID with an LQR: see [LQR controllers](../../../understanding/lqr-controllers.md). To use an ADRC, see [`withADRCController`](closed-loop-control.md#withadrccontroller).
 

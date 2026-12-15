@@ -158,7 +158,7 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
     .<a data-footnote-ref href="#user-content-fn-5" title="note">withUseExternalFeedbackEncoder</a>(true)
     .withSimStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>));
 
-private final SmartMotorController smc = new SparkWrapper(armMotor, DCMotor.getNEO(1), motorConfig);
+private final <a data-footnote-ref href="#user-content-fn-7" title="note">SmartMotorController</a> smc = new SparkWrapper(armMotor, DCMotor.getNEO(1), motorConfig);
 </code></pre>
 
 ### TalonFX + CANcoder
@@ -210,7 +210,7 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
     .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH)
     .withStatorCurrentLimit(Amps.of(40))
     // The encoder is on the CANdi's PWM1 input.
-    .withVendorConfig(new TalonFXSConfiguration()
+    .withVendorConfig(new <a data-footnote-ref href="#user-content-fn-8" title="note">TalonFXSConfiguration</a>()
         .withExternalFeedback(new ExternalFeedbackConfigs()
             .withExternalFeedbackSensorSource(ExternalFeedbackSensorSourceValue.SyncCANdiPWM1)))
     .<a data-footnote-ref href="#user-content-fn-1" title="note">withExternalEncoder</a>(candi)
@@ -225,12 +225,10 @@ private final SmartMotorController smc = new TalonFXSWrapper(armMotor, DCMotor.g
 
 On a TalonFX the feedback source is in `Feedback` instead:
 
-<pre class="language-java"><code class="lang-java">.withVendorConfig(new TalonFXConfiguration()
+<pre class="language-java"><code class="lang-java">.withVendorConfig(new <a data-footnote-ref href="#user-content-fn-8" title="note">TalonFXConfiguration</a>()
     .withFeedback(new FeedbackConfigs()
         .withFeedbackSensorSource(FeedbackSensorSourceValue.SyncCANdiPWM1)))
 </code></pre>
-
-The CTRE types come from Phoenix 6: `com.ctre.phoenix6.configs.TalonFXSConfiguration`, `ExternalFeedbackConfigs`, `TalonFXConfiguration` and `FeedbackConfigs`, and `com.ctre.phoenix6.signals.ExternalFeedbackSensorSourceValue` and `FeedbackSensorSourceValue`.
 
 ### Thrifty Nova + absolute encoder on the data port
 
@@ -242,7 +240,7 @@ Pass `FeedbackSensorType.ABS` as the external encoder, and tell the Nova which e
 
 For example:
 
-<pre class="language-java"><code class="lang-java">private final Nova armMotor = new Nova(0, 1, MotorType.NEO);
+<pre class="language-java"><code class="lang-java">private final Nova armMotor = new <a data-footnote-ref href="#user-content-fn-9" title="note">Nova</a>(0, 1, MotorType.NEO);
 
 private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
     .withControlMode(ControlMode.CLOSED_LOOP)
@@ -265,8 +263,6 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
 private final SmartMotorController smc = new NovaWrapper(armMotor, DCMotor.getNEO(1), motorConfig);
 </code></pre>
 
-The Nova types come from ThriftyLib: `com.thrifty.nova.Nova`, `com.thrifty.nova.NovaConfig`, `com.thrifty.core.Motor.MotorType`, `com.thrifty.core.Motor.FeedbackSensorType` and `com.thrifty.core.Motor.AbsoluteEncoderType`. The [motor controller feature matrix](../reference/editor/feature-matrix.md) lists what the Nova supports.
-
 ### FIRST A301 + its own absolute encoder
 
 The A301 has an absolute encoder on its output shaft, after its gearbox. Pass the `A301` itself as the external encoder. YAMS applies the zero offset, inversion and wrapping range to its reading, and runs the arm's PID, profile and feedforward on the SystemCore. The A301 has no current limits, so leave out [`withStatorCurrentLimit`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings).
@@ -277,7 +273,7 @@ With a chain or gears after the A301, the encoder gearing is that ratio, such as
 
 For example:
 
-<pre class="language-java"><code class="lang-java">private final A301 armMotor = new A301(CANPorts.fromBusId(1), 1);
+<pre class="language-java"><code class="lang-java">private final A301 armMotor = new <a data-footnote-ref href="#user-content-fn-10" title="note">A301</a>(CANPorts.fromBusId(1), 1);
 
 private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
     .withControlMode(ControlMode.CLOSED_LOOP)
@@ -297,12 +293,6 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
 
 private final SmartMotorController smc = new A301Wrapper(armMotor, motorConfig);
 </code></pre>
-
-The A301 comes from REVLib: `com.revrobotics.spark.A301`, with `com.revrobotics.util.CANPorts`. [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) takes no `DCMotor`.
-
-{% hint style="info" %}
-Imports for these examples: [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) comes from `yams.commands2.config` (or `yams.commands3.config` for Commands v3). [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller), the wrappers (`yams.core.motorcontrollers.local.SparkWrapper`, `yams.core.motorcontrollers.local.NovaWrapper`, `yams.core.motorcontrollers.local.A301Wrapper`, `yams.core.motorcontrollers.remote.TalonFXWrapper`, `yams.core.motorcontrollers.remote.TalonFXSWrapper`), `yams.core.motorcontrollers.enums.ControlMode`/`MotorMode`, `yams.core.gearing.*` and `yams.core.telemetry.enums.TelemetryVerbosity` all come from `yams.core`. CTRE devices take a `com.ctre.phoenix6.CANBus`, built here from WPILib's `org.wpilib.hardware.bus.CANPort`.
-{% endhint %}
 
 ***
 
@@ -355,3 +345,21 @@ Send the arm to an angle: [How do I set an arm's target angle?](how-to-set-an-ar
 [^6]: Where the arm starts in simulation, which has no real encoder. Ignored on the real robot.
 
     See [Configure the simulation starting position](#configure-the-simulation-starting-position).
+
+[^7]: The imports for these examples:
+
+    [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) comes from `yams.commands2.config` (or `yams.commands3.config` for Commands v3).
+
+    [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller), the wrappers (`yams.core.motorcontrollers.local` for `SparkWrapper`, `NovaWrapper` and `A301Wrapper`, `yams.core.motorcontrollers.remote` for `TalonFXWrapper` and `TalonFXSWrapper`), `yams.core.motorcontrollers.enums.ControlMode`/`MotorMode`, `yams.core.gearing.*` and `yams.core.telemetry.enums.TelemetryVerbosity` come from `yams.core`.
+
+    CTRE devices take a `com.ctre.phoenix6.CANBus`, built here from WPILib's `org.wpilib.hardware.bus.CANPort`.
+
+[^8]: From Phoenix 6: `com.ctre.phoenix6.configs.TalonFXSConfiguration`, `ExternalFeedbackConfigs`, `TalonFXConfiguration` and `FeedbackConfigs`, and `com.ctre.phoenix6.signals.ExternalFeedbackSensorSourceValue` and `FeedbackSensorSourceValue`.
+
+[^9]: From ThriftyLib: `com.thrifty.nova.Nova`, `com.thrifty.nova.NovaConfig`, `com.thrifty.core.Motor.MotorType`, `com.thrifty.core.Motor.FeedbackSensorType` and `com.thrifty.core.Motor.AbsoluteEncoderType`.
+
+    The [motor controller feature matrix](../reference/editor/feature-matrix.md) lists what the Nova supports.
+
+[^10]: From REVLib: `com.revrobotics.spark.A301`, with `com.revrobotics.util.CANPorts`.
+
+    [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) takes no `DCMotor`.

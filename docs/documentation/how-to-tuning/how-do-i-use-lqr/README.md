@@ -172,9 +172,6 @@ Run the simulation, command a setpoint far from where the mechanism is, then com
 
 The trust values tell the [Kalman filter](../../understanding/lqr-controllers.md#the-kalman-filter-an-estimate-better-than-the-encoder) how much to believe each source, as standard deviations. A larger value trusts that source less.
 
-* **Encoder trust:** how noisy the encoder is.
-* **Model trust:** how far the real mechanism strays from what the model predicts.
-
 #### Only the ratio matters
 
 The filter weighs the two against each other, so multiplying both by the same number changes nothing. We measured this on the LQR arm from [LQR controllers](../../understanding/lqr-controllers.md):

@@ -21,9 +21,7 @@ The average of the two speeds stays at the base speed, so changing the spin does
 {% tab title="Java, Commands v2" %}
 In `subsystems/DoubleFlywheelSubsystem.java`:
 
-{% code title="subsystems/DoubleFlywheelSubsystem.java" %}
-```java
-/**
+<pre class="language-java" data-title="subsystems/DoubleFlywheelSubsystem.java"><code class="lang-java">/**
  * Spin both flywheels around a base speed, with a spin ratio between them.
  *
  * @param baseSpeed The average speed of the two flywheels.
@@ -32,20 +30,17 @@ In `subsystems/DoubleFlywheelSubsystem.java`:
 public Command setSpinShot(AngularVelocity baseSpeed, double spinRatio) {
   double ratio = Math.max(-1.0, Math.min(1.0, spinRatio));
   // At a ratio of 1 the lower flywheel runs 25% faster and the upper one 25% slower.
-  double upperMultiplier = 1.0 - ratio * 0.25;
+  double upperMultiplier = 1.0 - ratio * <a data-footnote-ref href="#user-content-fn-1" title="note">0.25</a>;
   double lowerMultiplier = 1.0 + ratio * 0.25;
   return setFlywheelSpeeds(baseSpeed.times(upperMultiplier), baseSpeed.times(lowerMultiplier));
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/DoubleFlywheelMechanism.java`:
 
-{% code title="mechanisms/DoubleFlywheelMechanism.java" %}
-```java
-/**
+<pre class="language-java" data-title="mechanisms/DoubleFlywheelMechanism.java"><code class="lang-java">/**
  * Spin both flywheels around a base speed, with a spin ratio between them.
  *
  * @param baseSpeed The average speed of the two flywheels.
@@ -54,12 +49,11 @@ In `mechanisms/DoubleFlywheelMechanism.java`:
 public Command setSpinShot(AngularVelocity baseSpeed, double spinRatio) {
   double ratio = Math.max(-1.0, Math.min(1.0, spinRatio));
   // At a ratio of 1 the lower flywheel runs 25% faster and the upper one 25% slower.
-  double upperMultiplier = 1.0 - ratio * 0.25;
+  double upperMultiplier = 1.0 - ratio * <a data-footnote-ref href="#user-content-fn-1" title="note">0.25</a>;
   double lowerMultiplier = 1.0 + ratio * 0.25;
   return setFlywheelSpeeds(baseSpeed.times(upperMultiplier), baseSpeed.times(lowerMultiplier));
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -79,22 +73,17 @@ wpi::cmd::CommandPtr SetSpinShot(wpi::units::revolutions_per_minute_t baseSpeed,
 
 In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
-{% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
-```cpp
-wpi::cmd::CommandPtr DoubleFlywheelSubsystem::SetSpinShot(wpi::units::revolutions_per_minute_t baseSpeed,
+<pre class="language-cpp" data-title="cpp/subsystems/DoubleFlywheelSubsystem.cpp"><code class="lang-cpp">wpi::cmd::CommandPtr DoubleFlywheelSubsystem::SetSpinShot(wpi::units::revolutions_per_minute_t baseSpeed,
                                                           double spinRatio) {
   double ratio = std::clamp(spinRatio, -1.0, 1.0);
   // At a ratio of 1 the lower flywheel runs 25% faster and the upper one 25% slower.
-  double upperMultiplier = 1.0 - ratio * 0.25;
+  double upperMultiplier = 1.0 - ratio * <a data-footnote-ref href="#user-content-fn-1" title="note">0.25</a>;
   double lowerMultiplier = 1.0 + ratio * 0.25;
   return SetFlywheelSpeeds(baseSpeed * upperMultiplier, baseSpeed * lowerMultiplier);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** the 25% is how much the two wheels may differ at most. Raise it for more spin.
 
 ### Try it
 
@@ -266,7 +255,7 @@ public class DoubleFlywheelSubsystem extends SubsystemBase {
 </strong><strong>  public Command setSpinShot(AngularVelocity baseSpeed, double spinRatio) {
 </strong><strong>    double ratio = Math.max(-1.0, Math.min(1.0, spinRatio));
 </strong><strong>    // At a ratio of 1 the lower flywheel runs 25% faster and the upper one 25% slower.
-</strong><strong>    double upperMultiplier = 1.0 - ratio * <a data-footnote-ref href="#user-content-fn-1" title="note">0.25</a>;
+</strong><strong>    double upperMultiplier = 1.0 - ratio * 0.25;
 </strong><strong>    double lowerMultiplier = 1.0 + ratio * 0.25;
 </strong><strong>    return setFlywheelSpeeds(baseSpeed.times(upperMultiplier), baseSpeed.times(lowerMultiplier));
 </strong><strong>  }
@@ -417,7 +406,7 @@ public class DoubleFlywheelMechanism implements Mechanism {
 </strong><strong>  public Command setSpinShot(AngularVelocity baseSpeed, double spinRatio) {
 </strong><strong>    double ratio = Math.max(-1.0, Math.min(1.0, spinRatio));
 </strong><strong>    // At a ratio of 1 the lower flywheel runs 25% faster and the upper one 25% slower.
-</strong><strong>    double upperMultiplier = 1.0 - ratio * <a data-footnote-ref href="#user-content-fn-1" title="note">0.25</a>;
+</strong><strong>    double upperMultiplier = 1.0 - ratio * 0.25;
 </strong><strong>    double lowerMultiplier = 1.0 + ratio * 0.25;
 </strong><strong>    return setFlywheelSpeeds(baseSpeed.times(upperMultiplier), baseSpeed.times(lowerMultiplier));
 </strong><strong>  }

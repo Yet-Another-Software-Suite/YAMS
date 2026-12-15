@@ -10,7 +10,7 @@ icon: gamepad
 One command sets both velocity setpoints, so the two wheels always change together. Everything else is a preset built on that one command.
 
 {% hint style="success" %}
-**In a hurry?** Jump to [the complete file](commands.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks in each step's code for what to change for your robot, then copy [the complete file](commands.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 {% stepper %}
@@ -102,11 +102,9 @@ Each preset is that one command with two speeds filled in. Stop is different: it
 {% tab title="Java, Commands v2" %}
 In `subsystems/DoubleFlywheelSubsystem.java`:
 
-{% code title="subsystems/DoubleFlywheelSubsystem.java" %}
-```java
-/** Both flywheels at the same speed: no spin. */
+<pre class="language-java" data-title="subsystems/DoubleFlywheelSubsystem.java"><code class="lang-java">/** Both flywheels at the same speed: no spin. */
 public Command neutralSpinShot() {
-  return setFlywheelSpeeds(RPM.of(3000), RPM.of(3000));
+  return setFlywheelSpeeds(RPM.of(<a data-footnote-ref href="#user-content-fn-1" title="note">3000</a>), RPM.of(3000));
 }
 
 /** The lower flywheel faster: backspin. */
@@ -121,24 +119,21 @@ public Command topspinShot() {
 
 /** Let both flywheels coast to a stop. */
 public Command stopFlywheels() {
-  return runOnce(() -> {
+  return runOnce(() -&gt; {
     // A duty cycle of 0 lets the wheels coast down. A 0 RPM setpoint would brake them hard.
     upperMotor.setDutyCycle(0);
     lowerMotor.setDutyCycle(0);
   }).withName("Stop FlyWheels");
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/DoubleFlywheelMechanism.java`:
 
-{% code title="mechanisms/DoubleFlywheelMechanism.java" %}
-```java
-/** Both flywheels at the same speed: no spin. */
+<pre class="language-java" data-title="mechanisms/DoubleFlywheelMechanism.java"><code class="lang-java">/** Both flywheels at the same speed: no spin. */
 public Command neutralSpinShot() {
-  return setFlywheelSpeeds(RPM.of(3000), RPM.of(3000));
+  return setFlywheelSpeeds(RPM.of(<a data-footnote-ref href="#user-content-fn-1" title="note">3000</a>), RPM.of(3000));
 }
 
 /** The lower flywheel faster: backspin. */
@@ -153,14 +148,13 @@ public Command topspinShot() {
 
 /** Let both flywheels coast to a stop. */
 public Command stopFlywheels() {
-  return run(coroutine -> {
+  return run(coroutine -&gt; {
     // A duty cycle of 0 lets the wheels coast down. A 0 RPM setpoint would brake them hard.
     upperMotor.setDutyCycle(0);
     lowerMotor.setDutyCycle(0);
   }).named("Stop FlyWheels");
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -184,10 +178,8 @@ wpi::cmd::CommandPtr StopFlywheels();
 
 In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
-{% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
-```cpp
-wpi::cmd::CommandPtr DoubleFlywheelSubsystem::NeutralSpinShot() {
-  return SetFlywheelSpeeds(3000_rpm, 3000_rpm);
+<pre class="language-cpp" data-title="cpp/subsystems/DoubleFlywheelSubsystem.cpp"><code class="lang-cpp">wpi::cmd::CommandPtr DoubleFlywheelSubsystem::NeutralSpinShot() {
+  return SetFlywheelSpeeds(<a data-footnote-ref href="#user-content-fn-1" title="note">3000_rpm</a>, 3000_rpm);
 }
 
 wpi::cmd::CommandPtr DoubleFlywheelSubsystem::BackspinShot() {
@@ -201,17 +193,13 @@ wpi::cmd::CommandPtr DoubleFlywheelSubsystem::TopspinShot() {
 wpi::cmd::CommandPtr DoubleFlywheelSubsystem::StopFlywheels() {
   return RunOnce([this] {
     // A duty cycle of 0 lets the wheels coast down. A 0 RPM setpoint would brake them hard.
-    m_upperMotor->SetDutyCycle(0);
-    m_lowerMotor->SetDutyCycle(0);
+    m_upperMotor-&gt;SetDutyCycle(0);
+    m_lowerMotor-&gt;SetDutyCycle(0);
   }).WithName("Stop FlyWheels");
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Change the speeds to the shots your robot needs, and add a preset for each one.
-{% endstep %}
 
 {% step %}
 ### Know when it is ready
@@ -288,33 +276,27 @@ Want the details? [How do I shoot with a shooter?](../../how-to-mechanisms/how-t
 {% tab title="Java, Commands v2" %}
 In `RobotContainer.java`:
 
-{% code title="RobotContainer.java" %}
-```java
-import first.robot.subsystems.DoubleFlywheelSubsystem;
+<pre class="language-java" data-title="RobotContainer.java"><code class="lang-java">import first.robot.subsystems.DoubleFlywheelSubsystem;
 
 private final DoubleFlywheelSubsystem doubleFlywheel = new DoubleFlywheelSubsystem();
 
 // Bottom (A): no spin. Right (B): backspin. Left (X): topspin. Top (Y): stop.
-driverController.faceDown().onTrue(doubleFlywheel.neutralSpinShot());
+driverController.faceDown().<a data-footnote-ref href="#user-content-fn-2" title="note">onTrue</a>(doubleFlywheel.neutralSpinShot());
 driverController.faceRight().onTrue(doubleFlywheel.backspinShot());
 driverController.faceLeft().onTrue(doubleFlywheel.topspinShot());
 driverController.faceUp().onTrue(doubleFlywheel.stopFlywheels());
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `ExampleTeleop.java`:
 
-{% code title="ExampleTeleop.java" %}
-```java
-// Bottom (A): no spin. Right (B): backspin. Left (X): topspin. Top (Y): stop.
-robot.exampleController.faceDown().onTrue(robot.doubleFlywheel.neutralSpinShot());
+<pre class="language-java" data-title="ExampleTeleop.java"><code class="lang-java">// Bottom (A): no spin. Right (B): backspin. Left (X): topspin. Top (Y): stop.
+robot.exampleController.faceDown().<a data-footnote-ref href="#user-content-fn-2" title="note">onTrue</a>(robot.doubleFlywheel.neutralSpinShot());
 robot.exampleController.faceRight().onTrue(robot.doubleFlywheel.backspinShot());
 robot.exampleController.faceLeft().onTrue(robot.doubleFlywheel.topspinShot());
 robot.exampleController.faceUp().onTrue(robot.doubleFlywheel.stopFlywheels());
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -330,21 +312,14 @@ DoubleFlywheelSubsystem doubleFlywheel;
 
 In `cpp/RobotContainer.cpp`:
 
-{% code title="cpp/RobotContainer.cpp" %}
-```cpp
-// Bottom (A): no spin. Right (B): backspin. Left (X): topspin. Top (Y): stop.
-driverController.FaceDown().OnTrue(doubleFlywheel.NeutralSpinShot());
+<pre class="language-cpp" data-title="cpp/RobotContainer.cpp"><code class="lang-cpp">// Bottom (A): no spin. Right (B): backspin. Left (X): topspin. Top (Y): stop.
+driverController.FaceDown().<a data-footnote-ref href="#user-content-fn-2" title="note">OnTrue</a>(doubleFlywheel.NeutralSpinShot());
 driverController.FaceRight().OnTrue(doubleFlywheel.BackspinShot());
 driverController.FaceLeft().OnTrue(doubleFlywheel.TopspinShot());
 driverController.FaceUp().OnTrue(doubleFlywheel.StopFlywheels());
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Pick your own buttons.
-{% endstep %}
-{% endstepper %}
 
 ## The complete file
 
@@ -440,7 +415,7 @@ public class DoubleFlywheelSubsystem extends SubsystemBase {
 </strong>
 <strong>  /** Both flywheels at the same speed: no spin. */
 </strong><strong>  public Command neutralSpinShot() {
-</strong><strong>    return setFlywheelSpeeds(RPM.of(<a data-footnote-ref href="#user-content-fn-1" title="note">3000</a>), RPM.of(3000));
+</strong><strong>    return setFlywheelSpeeds(RPM.of(3000), RPM.of(3000));
 </strong><strong>  }
 </strong>
 <strong>  /** The lower flywheel faster: backspin. */
@@ -642,7 +617,7 @@ public class DoubleFlywheelMechanism implements Mechanism {
 </strong>
 <strong>  /** Both flywheels at the same speed: no spin. */
 </strong><strong>  public Command neutralSpinShot() {
-</strong><strong>    return setFlywheelSpeeds(RPM.of(<a data-footnote-ref href="#user-content-fn-1" title="note">3000</a>), RPM.of(3000));
+</strong><strong>    return setFlywheelSpeeds(RPM.of(3000), RPM.of(3000));
 </strong><strong>  }
 </strong>
 <strong>  /** The lower flywheel faster: backspin. */
@@ -988,3 +963,7 @@ If a line stays at 0, check that [`setupTelemetry()`](https://yams.yassrobotics.
 [^1]: 3000 RPM on both wheels: no spin. The two shots below use 2500 and 3500 RPM for backspin and topspin.
 
     Change them to the shots your robot needs, and add a preset for each one.
+
+[^2]: `onTrue` starts a shot with one press. It keeps running after the button is released, until another shot or the stop button replaces it.
+
+    Pick your own buttons.
