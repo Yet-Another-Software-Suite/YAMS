@@ -752,9 +752,12 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 * **`SparkMax` or [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
 * **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
 
-[^1]: #25 chain (0.25 in) on 22 teeth: 5.5 in per turn.
+[^1]: The chain's pitch, then the sprocket's teeth: 0.25 in x 22 = 5.5 in per turn.
 
-    #35 chain on 16 teeth is `Inches.of(0.375), 16`.
+    | Chain | Pitch |
+    | ----- | ----- |
+    | #25 | 0.25in |
+    | #35 | 0.375in |
 
 [^2]: kP, in volts per meter of error.
 
