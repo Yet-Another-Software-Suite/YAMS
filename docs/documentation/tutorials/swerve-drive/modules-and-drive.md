@@ -1130,7 +1130,9 @@ Next: [Step 3: Driving](driving.md).
 
     Change both to where your modules really are. Back modules have a negative first number, and right modules a negative second one.
 
-[^5]: Where the robot starts on the field: x and y in meters from the field's center, then its heading. (0, 0) is the center of the field.
+[^5]: Where the robot starts on the field: x and y in meters from the field's center, then its heading.
+
+    +X points toward the blue alliance and +Y toward the scoring table.
 
 [^6]: kP of the drive-to-pose translation controller. The rotation controller on the next line is its partner for turning.
 
