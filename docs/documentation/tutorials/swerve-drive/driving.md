@@ -153,7 +153,7 @@ The gyro starts at 0 when the code starts, and step 2 set the starting pose to 0
 * **Press the zero heading button** (bound in part 3) with the robot facing away from you, whenever forward on the stick stops matching forward on the field. That happens after the robot is turned on facing another way, or after the gyro drifts.
 
 {% hint style="info" %}
-This tutorial leaves out [`withAllianceRelativeControl()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#field-orientation). It flips the sticks 180 degrees on the red alliance. That's only right when the robot's pose is a real field pose: on red, a robot facing away from its driver station has a heading of 180 degrees, not 0. Add it once your autonomous routine or vision sets the real pose. See [Alliance-relative control](../../reference/swerve-input-stream/#alliance-relative-control).
+This tutorial leaves out [`withAllianceRelativeControl()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#field-orientation). It flips the sticks 180 degrees on the red alliance, so it needs the robot's pose to be a real field pose. Add it once your autonomous routine or vision sets the real pose. See [Alliance-relative control](../../reference/swerve-input-stream/#alliance-relative-control).
 {% endhint %}
 {% endstep %}
 
@@ -1252,7 +1252,7 @@ In simulation, [`drive.getSimPose()`](https://yams.yassrobotics.com/api-referenc
 3. Show the field. In AdvantageScope (**File > Connect to Simulator**), drag `NT:/Mechanisms/swerve/pose` onto a **2D Field** tab. On an Elastic dashboard, add `NT:/Mechanisms/swerve/field` instead: it is the `Field2d` from [`drive.getField2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose).
 4. Press **Teleoperated** in the Sim GUI's **Robot State**. In Commands v3, pick the `ExampleTeleop` op mode first.
 
-**What you should see:** left stick forward drives the robot away from the blue alliance wall at up to 1 m/s. Left stick left drives it toward the left of the field as seen from the blue driver station, and right stick left turns it counter-clockwise. Hold the left bumper and it drives to (3, 3), facing 30 degrees.
+**What you should see:** left stick forward drives the robot toward the blue alliance (+X) at up to 1 m/s. Left stick left drives it toward the scoring table (+Y), and right stick left turns it counter-clockwise. Hold the left bumper and it drives to (3, 3), facing 30 degrees.
 
 **If not:**
 

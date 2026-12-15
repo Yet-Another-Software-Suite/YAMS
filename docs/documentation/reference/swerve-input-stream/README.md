@@ -374,7 +374,7 @@ input.withAllianceRelativeControl();
 ```
 
 {% hint style="warning" %}
-Alliance-relative control assumes the robot's pose is a real field pose, where a heading of 0 degrees faces the red alliance wall. On red, a robot facing away from its own driver station has a heading of 180 degrees.
+Alliance-relative control assumes the robot's pose is a real field pose. In 2027 the field's origin is its center, +X points toward the blue alliance and +Y toward the scoring table, so a heading of 0 degrees faces the blue alliance. Before relying on the flip, check that the left stick forward drives away from your driver station on both alliances.
 
 If the robot starts at a pose of 0 degrees on red (the default starting pose, or after [`zeroOdometryHeading()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro)), the flip sends it toward its own driver station. Set the real pose first, from your autonomous routine, vision, or [`resetOdometry(...)`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose).
 {% endhint %}

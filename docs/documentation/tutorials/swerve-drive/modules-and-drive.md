@@ -294,7 +294,7 @@ SetupModule(m_backRight, "backright", wpi::math::Translation2d{-24_in, -24_in}, 
 
 [`withTelemetry("swerve", TelemetryVerbosity.HIGH)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) names the drive. Everything it publishes is under `NT:/Mechanisms/swerve`, and `HIGH` also publishes the keys that [live tuning](../../how-to-tuning/live-tuning/swerve-drive.md) uses in Step 4. `swerve` is also the default name, but setting it here makes it easy to find.
 
-The starting pose of `0` degrees means the robot's pose faces away from the blue driver station when the code starts. For now, always turn the robot on facing away from you: [Step 3](driving.md#what-forward-means) explains why.
+The starting pose of `0` degrees means the robot's pose faces the blue alliance (+X) when the code starts. For now, always turn the robot on facing away from you: [Step 3](driving.md#what-forward-means) explains why.
 
 <figure><img src="../../.gitbook/assets/mech-swerve-how.png" alt="A flow diagram. You ask for a ChassisVelocities with vx, vy and omega. The kinematics, built from the module locations, turn it into four module states, a speed and an angle each. Odometry combines wheel travel and the gyro into the robot&#x27;s pose, which feeds field relative driving, auto-align and paths."><figcaption><p>From one chassis velocity to four wheels, and back to a pose.</p></figcaption></figure>
 
@@ -1095,7 +1095,7 @@ Nothing drives yet, but the drive already runs in simulation.
 3. Open a **2D Field** tab and drag `NT:/Mechanisms/swerve/pose` onto it. That is the same pose [`drive.getField2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose) shows, which is published at `NT:/Mechanisms/swerve/field` for a dashboard such as Elastic.
 4. Open a **Swerve** tab and drag `NT:/Mechanisms/swerve/states/current` onto it.
 
-**What you should see:** the robot sits at (0, 0), the center of the field, facing away from the blue alliance wall. The Swerve tab shows four modules with no speed.
+**What you should see:** the robot sits at (0, 0), the center of the field, facing the blue alliance (+X). The Swerve tab shows four modules with no speed.
 
 **If not:**
 
