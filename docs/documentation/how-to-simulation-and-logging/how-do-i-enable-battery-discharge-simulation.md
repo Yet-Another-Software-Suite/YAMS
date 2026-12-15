@@ -8,7 +8,7 @@ icon: car-battery
 
 **Before you begin:** you need a robot project with YAMS mechanisms that run in simulation, such as one of the [tutorials](../tutorials/arm/README.md).
 
-By default the simulated battery sags while your mechanisms draw current, but it never runs down. Every moment of the run starts from a full 12 V battery.
+By default the simulated battery sags while your mechanisms draw current, but it never runs down. Every moment of the run starts from a full 12V battery.
 
 Discharge simulation adds the battery's **state of charge**: how full it is, from 1 (full) to 0 (empty).
 
@@ -22,7 +22,7 @@ For why YAMS models one shared battery at all, see [Battery Simulation](../under
 {% step %}
 ### Turn on discharge modeling
 
-Call [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) once, early on, with the battery's capacity in amp-hours (how much charge it holds), its voltage when full, and its internal resistance when full. The `Robot` constructor is a good place for it. A fresh 18 Ah competition battery is a reasonable default if you have no measured numbers for your own.
+Call [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) once, early on, with the battery's capacity in amp-hours (how much charge it holds), its voltage when full, and its internal resistance when full. The `Robot` constructor is a good place for it. A fresh 18Ah competition battery is a reasonable default if you have no measured numbers for your own.
 
 {% tabs %}
 {% tab title="Java" %}

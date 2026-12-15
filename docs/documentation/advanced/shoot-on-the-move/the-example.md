@@ -27,7 +27,7 @@ The numbers in the lookup tables are placeholders, and the robot has only run in
 
 1. In the YAMS repository, generate the project from `examples`: `make shoot_on_the_move` for Commands v2, or `make commands3-shoot_on_the_move` for Commands v3. The [examples README](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples#readme) explains what that does.
 2. Open the generated folder, `examples/generated/shoot_on_the_move` (or `commands3-shoot_on_the_move`), in VS Code, and run **WPILib: Simulate Robot Code**.
-3. Connect a controller and enable teleop (for Commands v3, pick **Shoot On The Move Teleop**). The robot starts at (2, 2), about 3.3 m from the target at (4.6, 4.0).
+3. Connect a controller and enable teleop (for Commands v3, pick **Shoot On The Move Teleop**). The robot starts at (2, 2), about 3.3m from the target at (4.6, 4.0).
 4. Hold the right bumper. The robot turns to face the target, the flywheel spins up, and the feeder runs.
 5. Keep holding it and drive with the left stick.
 
@@ -99,7 +99,7 @@ The tolerances, the debounce and the lookahead are all in `Constants`. Tighter i
 
 The Swerve Drive tutorial's rotation controller has a kP of 1. This example uses 5, because with 1 the robot never fires.
 
-A swerve module holds still when its wheel would turn slower than its velocity deadband, 0.1 m/s by default ([`SwerveModuleConfig.withVelocityDeadband`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods)). That stops the wheels from twitching when the sticks are barely off center, but it also means the robot cannot turn very slowly. On the example's drive, with modules about 0.86 m from the center, 0.1 m/s at the wheels is about 0.12 radians per second of turning.
+A swerve module holds still when its wheel would turn slower than its velocity deadband, 0.1m/s by default ([`SwerveModuleConfig.withVelocityDeadband`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module-config#builder-methods)). That stops the wheels from twitching when the sticks are barely off center, but it also means the robot cannot turn very slowly. On the example's drive, with modules about 0.86m from the center, 0.1m/s at the wheels is about 0.12 radians per second of turning.
 
 A proportional heading controller asks for less and less turning as the robot gets close to the aim heading.
 
@@ -131,16 +131,10 @@ If your shooter does not point out of the front of the robot, add [`withAimHeadi
 * **The flywheel's speed stays below its setpoint.** A table asks for more than the shooter can reach: keep the speeds well below its top speed, or change its gearing.
 * **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).
 
-[^1]: True while aiming within 2° of the target heading.
+[^1]: True while aiming within 2° of the target, so no shot goes mid-turn.
 
-    A shot fired mid-turn goes wide.
-
-[^2]: True while the flywheel is within 100 RPM of the shot's speed.
-
-    A flywheel still spinning up throws short.
+[^2]: True while the flywheel is within 100RPM of the shot's speed.
 
 [^3]: True while the tables cover the robot's distance.
 
-    Outside them, the shot misses.
-
-[^4]: All three must hold for 0.1 s, not just one lucky loop.
+[^4]: All three must hold for 0.1s, not just one lucky loop.

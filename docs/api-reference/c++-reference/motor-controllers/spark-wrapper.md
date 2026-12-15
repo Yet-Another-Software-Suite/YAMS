@@ -94,7 +94,7 @@ An absolute or detached encoder reads `[0, 1)` unless a wrapping range is set wi
 
 In simulation, the wrapper drives a `rev::spark::SparkSim` together with a YAMS sim supplier, and reports its current draw to [`BatterySim`](../sensor/battery-sim.md) every loop.
 
-* The simulated SPARK closed loop is stepped at 1 kHz within each simulation period, like the real controller's 1 ms loop.
+* The simulated SPARK closed loop is stepped at 1 kHz within each simulation period, like the real controller's 1ms loop.
 * REVLib's MAXMotion simulation doesn't follow the profile. So for a position trapezoidal profile, YAMS runs the profile in `SimIterate()` and holds each point with position control.
 * Set a realistic moment of inertia with `SmartMotorControllerConfig::WithMOI(...)` for realistic current draw.
 

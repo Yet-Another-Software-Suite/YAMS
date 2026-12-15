@@ -36,24 +36,24 @@ The [`power_health_monitoring` example](https://github.com/Yet-Another-Software-
 
 The obvious version is one line: `if (voltage < 10.5) { slowDown(); }`. On a real robot it goes wrong in three ways:
 
-* **A bad reading looks like a brownout.** Say a read briefly returns `NaN` (not a number) and the code treats it as 0 V. The robot slams its drive to the slowest speed for no reason. Skip bad readings, and keep the last good one.
-* **The voltage bounces.** Under load, the battery voltage jumps up and down by a few tenths of a volt every loop. A check that turns on below 10.5 V and off above it flickers on and off. A voltage hovering near the brownout point counts dozens of brownouts in one second.
+* **A bad reading looks like a brownout.** Say a read briefly returns `NaN` (not a number) and the code treats it as 0V. The robot slams its drive to the slowest speed for no reason. Skip bad readings, and keep the last good one.
+* **The voltage bounces.** Under load, the battery voltage jumps up and down by a few tenths of a volt every loop. A check that turns on below 10.5V and off above it flickers on and off. A voltage hovering near the brownout point counts dozens of brownouts in one second.
 * **Not every robot or battery is the same.** You can change the voltage the SystemCore browns out at with `RobotController.setBrownoutVoltages(...)`. A practice battery may start the match half empty. Both belong in your configuration, not in the code.
 
 The example fixes the bouncing with **hysteresis**: the voltage that turns a warning on is lower than the voltage that turns it off again. Electronics calls this a Schmitt trigger. Between the two voltages, nothing changes, so a voltage that bounces around one threshold cannot flicker.
 
-<figure><img src="../../.gitbook/assets/power-health-hysteresis-throttle.png" alt="Two graphs over ten seconds. Left: the battery voltage steps down from 12.4 V to about 6.5 V and recovers. A short spike to 10.65 V stays inside the shaded warning band, and the dips around 6.75 V count as one brownout. Right: the drive throttle steps down from 1.0 to 0.35 as the voltage falls, while the power state climbs from NOMINAL through WARNING and EMERGENCY to BROWNOUT and back."><figcaption><p>Left: a short spike to 10.65 V stays inside the warning band (10.5 to 10.8 V), so the warning stays on, and the voltage bouncing around 6.75 V counts as one brownout, not several. Right: the throttle goes from 1.00 down to 0.35 as the voltage sags.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/power-health-hysteresis-throttle.png" alt="Two graphs over ten seconds. Left: the battery voltage steps down from 12.4 V to about 6.5 V and recovers. A short spike to 10.65 V stays inside the shaded warning band, and the dips around 6.75 V count as one brownout. Right: the drive throttle steps down from 1.0 to 0.35 as the voltage falls, while the power state climbs from NOMINAL through WARNING and EMERGENCY to BROWNOUT and back."><figcaption><p>Left: a short spike to 10.65V stays inside the warning band (10.5 to 10.8V), so the warning stays on, and the voltage bouncing around 6.75V counts as one brownout, not several. Right: the throttle goes from 1.00 down to 0.35 as the voltage sags.</p></figcaption></figure>
 
 ## How the monitor works
 
 Each item is one part of the idea, and how `PowerHealthMonitor` in the example does it.
 
 * **Skipping bad readings**: A timestamp or voltage that is not a finite number (`!Double.isFinite(...)`) is ignored, and the monitor keeps its last good state.
-* **Warning and emergency, only after the voltage stays low**: a timer counts while the voltage is below the threshold. It pauses inside the hysteresis band, and resets only once the voltage climbs above the threshold plus the hysteresis. The state changes once the timer passes its debounce time: 0.25 s for the warning, 0.15 s for the emergency.
+* **Warning and emergency, only after the voltage stays low**: a timer counts while the voltage is below the threshold. It pauses inside the hysteresis band, and resets only once the voltage climbs above the threshold plus the hysteresis. The state changes once the timer passes its debounce time: 0.25s for the warning, 0.15s for the emergency.
 * **Counting each brownout once**: At or below the brownout voltage, the monitor marks a brownout and adds one to the count. It ends the brownout only above the brownout voltage plus the hysteresis.
 * **Your own brownout voltage**: `brownoutRailVoltage` in `PowerHealthMonitor.Config`, set to match the brownout voltage (the first argument) you pass to `RobotController.setBrownoutVoltages(...)`.
 * **How full the battery is**: The state of charge. The monitor adds up the current drawn over time (`current * dt / 3600` amp-hours each loop, called coulomb counting) and subtracts it from `initialStateOfCharge`, against `batteryCapacityAmpHours`.
-* **Slowing the drive smoothly**: A throttle scale from 1.0 at `throttleStartVoltage` (11.0 V) down to `minThrottleScale` (0.35) at `throttleFloorVoltage` (9.0 V), in a straight line. The drive multiplies its speeds by it.
+* **Slowing the drive smoothly**: A throttle scale from 1.0 at `throttleStartVoltage` (11.0V) down to `minThrottleScale` (0.35) at `throttleFloorVoltage` (9.0V), in a straight line. The drive multiplies its speeds by it.
 
 {% hint style="info" %}
 **Testing in simulation:** turn on battery discharge in YAMS with [`BatterySim.enableDischarge(...)`](../../../api-reference/java-reference/sensor/battery-sim.md#discharge-simulation) (see [How do I enable battery discharge simulation?](../../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md)) so long runs drain the simulated battery. The example does this in its `Robot` constructor.

@@ -159,11 +159,11 @@ In `cpp/subsystems/ShooterSubsystem.cpp`:
 
 These gains are **placeholders**, worked out from the motor rather than tuned:
 
-* A NEO turns at most about 5676 RPM on 12 volts. Through the 1.5:1 gearing in the following code, that's about 3784 RPM, or 63 rotations per second, at the wheel.
+* A NEO turns at most about 5676RPM on 12 volts. Through the 1.5:1 gearing in the following code, that's about 3784RPM, or 63 rotations per second, at the wheel.
 * 12 volts divided by 63 rotations per second is about `0.19` volts for each rotation per second. That's the `kV` here.
-* `kP` of `0.2` adds 0.2 volts for each rotation per second (60 RPM) the wheel is too slow.
+* `kP` of `0.2` adds 0.2 volts for each rotation per second (60RPM) the wheel is too slow.
 
-**What to expect with them:** in simulation, the wheel reaches a 3000 RPM setpoint in well under a second. It holds it within a few tens of RPM, inside the 50 RPM band you use in step 3. A real wheel has friction, so it settles a little below the setpoint until you tune it in [Step 5: Tune it](tune.md).
+**What to expect with them:** in simulation, the wheel reaches a 3000RPM setpoint in well under a second. It holds it within a few tens of RPM, inside the 50RPM band you use in step 3. A real wheel has friction, so it settles a little below the setpoint until you tune it in [Step 5: Tune it](tune.md).
 
 Want the details? [Closed loop control](../../reference/editor/config/closed-loop-control.md) and [Feedforward](../../reference/editor/config/feedforward.md)
 {% endstep %}
@@ -173,12 +173,12 @@ Want the details? [Closed loop control](../../reference/editor/config/closed-loo
 
 The gearing tells YAMS how many turns of the motor make one turn of the flywheel. A shooter usually has little or no reduction, because it needs speed more than force: here one turn of the wheel is 1.5 turns of the motor.
 
-**Top speed = motor free speed / reduction.** A NEO's free speed is about 5676 RPM, so 1.5:1 gives about 3784 RPM at the wheel. Keep your setpoints below that, with some room spare: this tutorial uses 2000 and 3000 RPM. A 12:1 gearbox would cap the same wheel at about 470 RPM.
+**Top speed = motor free speed / reduction.** A NEO's free speed is about 5676RPM, so 1.5:1 gives about 3784RPM at the wheel. Keep your setpoints below that, with some room spare: this tutorial uses 2000 and 3000RPM. A 12:1 gearbox would cap the same wheel at about 470RPM.
 
 The moment of inertia says how hard the wheel is to spin up. Only the simulation uses it.
 
 * For a solid wheel, it's 0.5 x mass x radius squared, in kilograms and meters. With it, the simulated wheel spins up in well under a second, like a real one.
-* Leave it out, and YAMS uses 0.02 kg m², more than twenty times this wheel. Then the simulated wheel takes several seconds to reach speed.
+* Leave it out, and YAMS uses 0.02kg m², more than twenty times this wheel. Then the simulated wheel takes several seconds to reach speed.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -600,13 +600,9 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 * **`SparkMax` or [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
 * **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
 
-[^1]: kP, in volts per wheel rotation per second of error.
+[^1]: kP, in volts per wheel rotation per second of error. [Step 5](tune.md) tunes it.
 
-    A placeholder: [Step 5: Tune it](tune.md) tunes it.
-
-[^2]: kS, kV and kA. kV is 12V divided by top speed:
-
-    12 / 63 rotations per second ≈ 0.19.
+[^2]: kS, kV and kA. kV = 12V / 63 rotations per second ≈ 0.19.
 
 [^3]: One 1.5:1 stage. Use `1` if the wheel is on the motor's shaft.
 
@@ -618,9 +614,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 [^7]: Your SPARK MAX's CAN ID.
 
-[^8]: The wrapper for a SPARK MAX.
-
-    Another controller? The [feature matrix](../../reference/editor/feature-matrix.md) lists its wrapper.
+[^8]: The SPARK MAX wrapper. Other controllers are in the [feature matrix](../../reference/editor/feature-matrix.md).
 
 [^9]: One NEO. Change it to your motor, such as `getKrakenX60(1)`.
 

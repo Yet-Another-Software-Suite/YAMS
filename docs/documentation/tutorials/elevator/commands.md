@@ -859,8 +859,6 @@ Build the code. If it builds, every button is bound. Next you run it and press t
 
 [^3]: 30% power, with the closed loop off.
 
-[^4]: Runs the command only while the button is held.
-
-    Use `onTrue` instead to keep it running after a single press.
+[^4]: Runs only while the button is held. `onTrue` keeps it running after one press.
 
 [^5]: 30% power the other way.

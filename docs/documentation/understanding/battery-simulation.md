@@ -15,7 +15,7 @@ This is automatic. You don't need to call anything for voltage sag under combine
 {% endhint %}
 
 {% hint style="info" %}
-FIRST does not publish the A301's currents, so its motor model, `YMotors.getA301(1)`, uses the NEO 550's for now (100 A stalled, 1.4 A free). An A301's simulated current draw is an estimate until FIRST publishes them.
+FIRST does not publish the A301's currents, so its motor model, `YMotors.getA301(1)`, uses the NEO 550's for now (100A stalled, 1.4A free). An A301's simulated current draw is an estimate until FIRST publishes them.
 {% endhint %}
 
 <figure><img src="../.gitbook/assets/battery-sim-shared.png" alt="An arm, an elevator, a shooter flywheel, an intake roller and a swerve drive with eight motors each send their current draw to BatterySim, which adds them to 150 amps and computes 12.0 volts minus 150 amps times 0.020 ohms equals 9.0 volts, the voltage every motor then runs from"><figcaption><p>Every simulated motor reports into one battery, and every motor runs from the result.</p></figcaption></figure>
@@ -64,7 +64,7 @@ The loaded voltage is the resting voltage minus the total current times the batt
 
 `battery voltage = resting voltage - (sum of every motor's supply current) x internal resistance`
 
-With the default 12 V and 20 milliohm battery, every 50 A of total draw costs 1 V.
+With the default 12V and 20 milliohm battery, every 50A of total draw costs 1V.
 
 <figure><img src="../.gitbook/assets/battery-sim-load.gif" alt="Animation of four current bars for a swerve drive, shooter, elevator and arm and a graph of battery voltage. The voltage dips when the swerve drive launches, dips again when the shooter spins up, and drops lowest, to about 8.8 volts, when the elevator and arm move while the drive is pushing"><figcaption><p>A few seconds of a match: the voltage follows the total, and it is lowest when the peaks line up.</p></figcaption></figure>
 
@@ -108,7 +108,7 @@ This is the same MOI used for PID/feedforward tuning in simulation, so getting i
 
 ## Realistic discharge over a match
 
-By default, the simulated battery holds a constant voltage and resistance (12 V and 20 mΩ). That models voltage sag under load, but not a battery getting weaker over a match.
+By default, the simulated battery holds a constant voltage and resistance (12V and 20 mΩ). That models voltage sag under load, but not a battery getting weaker over a match.
 
 Call [`BatterySim.enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) to add state-of-charge modeling on top:
 
@@ -142,7 +142,7 @@ Keys and values should span the full `[0, 1]` state-of-charge range. Querying ou
 
 Sealed lead-acid batteries are much less [coulombically efficient](https://en.wikipedia.org/wiki/Coulombic_efficiency) than lithium batteries at high discharge rates. Coulombic efficiency is how much of the stored charge you actually get back out.
 
-This is the [Peukert effect](https://en.wikipedia.org/wiki/Peukert's_law): the faster you drain a lead-acid battery, the fewer total amp-hours it delivers before it's empty. A battery rated for 18 Ah at a light 0.9 A (the 20-hour rate on its label) might only deliver \~11 Ah at a sustained 54 A. That's well within normal FRC match currents.
+This is the [Peukert effect](https://en.wikipedia.org/wiki/Peukert's_law): the faster you drain a lead-acid battery, the fewer total amp-hours it delivers before it's empty. A battery rated for 18Ah at a light 0.9A (the 20-hour rate on its label) might only deliver \~11Ah at a sustained 54A. That's well within normal FRC match currents.
 
 [`enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) accounts for this with a curve from discharge current to the fraction of capacity you get. So a match spent at high, sustained current drains the modeled charge faster than the same amp-hours drawn gently.
 

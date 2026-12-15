@@ -196,7 +196,7 @@ While the robot is disabled, `IterateClosedLoopController()` sends no voltage. I
 * `IsClosedLoopControllerStopped()` is whether a closed loop run on the SystemCore was stopped. It's `false` when the closed loop runs on the motor controller.
 * `GetLQRController()` returns the [LQR](../math/lqr-controller.md) this motor controller runs (which live tuning retunes), or `nullptr` without one.
 
-`GetClosedLoopControllerPeriod()` is how often the closed loop runs: `WithClosedLoopControlPeriod(...)`, 20 ms by default, when it runs on the SystemCore, or 1 ms when it runs on the motor controller. It is published as `closedloop/period`.
+`GetClosedLoopControllerPeriod()` is how often the closed loop runs: `WithClosedLoopControlPeriod(...)`, 20ms by default, when it runs on the SystemCore, or 1ms when it runs on the motor controller. It is published as `closedloop/period`.
 
 ### Telemetry and live tuning
 
@@ -264,7 +264,7 @@ The wrappers raise WPILib alerts (`wpi::util::Alert`, group `YAMS`) for configur
 | `simulation::ArmSimSupplier`      | `yams/motorcontrollers/simulation/ArmSimSupplier.hpp`      | Single-jointed arm physics |
 | `simulation::ElevatorSimSupplier` | `yams/motorcontrollers/simulation/ElevatorSimSupplier.hpp` | Linear elevator physics    |
 
-While the robot is disabled, these three apply 0 V to the simulated motor on every step, so a mechanism falls or coasts as an unpowered one would, instead of holding its last voltage.
+While the robot is disabled, these three apply 0V to the simulated motor on every step, so a mechanism falls or coasts as an unpowered one would, instead of holding its last voltage.
 
 Each wrapper (`SparkWrapper`, `NovaWrapper`, `A301Wrapper`, `TalonFXWrapper`, `TalonFXSWrapper`) reports its simulated current draw to [`BatterySim`](../sensor/battery-sim.md) every loop, using its own address as a stable ID. `BatterySim` combines every registered mechanism's draw into one shared, loaded battery voltage. The mechanisms write it with `wpi::sim::RoboRioSim::SetVInVoltage(...)`.
 

@@ -12,7 +12,7 @@ icon: gauge-high
 
 Odometry is the robot working out where it is by adding up how far each wheel has turned. It treats the field as flat.
 
-* On a 15 degree ramp, a wheel that rolls 1 m along the ramp only moves the robot about 0.97 m across the field. So the position estimate runs ahead.
+* On a 15 degree ramp, a wheel that rolls 1m along the ramp only moves the robot about 0.97m across the field. So the position estimate runs ahead.
 * A wheel spinning in the air while the robot bounces over a bump moves the robot nowhere at all.
 
 This page is a reference: the two ways the example shrinks the wheel distances, and which YAMS call gives it each input. The [`tilt_scaled_odometry` example](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands2/tilt_scaled_odometry) in the YAMS repository puts it together, in Java with Commands v2 and [Commands v3](https://github.com/Yet-Another-Software-Suite/YAMS/tree/master/examples/commands3/tilt_scaled_odometry). [The tilt-scaled odometry example](the-example.md) shows which file does what.
@@ -59,7 +59,7 @@ Each loop, the example multiplies how far each wheel moved since the last loop b
 A camera that finds an AprilTag works out where the robot is on a flat field. Tilted, the camera points somewhere it does not expect, and the position it reports can jump by a long way. The example checks the tilt before it passes a vision measurement on, and drops it when the robot leans more than `MAX_VISION_TILT`, 10 degrees.
 
 {% hint style="info" %}
-The check uses the robot's tilt now, not when the camera took the picture. Most cameras report 20 to 40 ms late, which is close enough. If yours is much slower, keep a short history of the gyro's `Rotation3d` in a WPILib `TimeInterpolatableBuffer`, and check the tilt at the picture's timestamp.
+The check uses the robot's tilt now, not when the camera took the picture. Most cameras report 20 to 40ms late, which is close enough. If yours is much slower, keep a short history of the gyro's `Rotation3d` in a WPILib `TimeInterpolatableBuffer`, and check the tilt at the picture's timestamp.
 {% endhint %}
 
 ## How the ideas apply to YAMS

@@ -7,15 +7,15 @@ Checks that a simulated pivot stops at its hard stops as a real one does, and th
 
 ## Setup
 
-* A pivot with hard stops at -30° and 60°, on a 60:1 gearbox with 1 lb at 4 inches, a kP of 4, a 40 A stator limit and brake mode, starting at 0°.
+* A pivot with hard stops at -30° and 60°, on a 60:1 gearbox with 1lb at 4 inches, a kP of 4, a 40A stator limit and brake mode, starting at 0°.
 * The Nova gets a trapezoidal profile, as it applies a feedforward only with a motion profile. The A301 runs on its 64:1 gearbox without current limits.
 
 ## Tests
 
-* **`pivotStaysOnItsHardStops`**: driven at a 0.5 duty cycle into the upper stop, then at -0.5 into the lower one. The simulated pivot never goes more than 1° past the stop over 500 ms of pushing, and the encoder reads within 1° of the stop. Runs on each of SPARK MAX, SPARK Flex, TalonFXS, TalonFX, Nova and A301.
+* **`pivotStaysOnItsHardStops`**: driven at a 0.5 duty cycle into the upper stop, then at -0.5 into the lower one. The simulated pivot never goes more than 1° past the stop over 500ms of pushing, and the encoder reads within 1° of the stop. Runs on each of SPARK MAX, SPARK Flex, TalonFXS, TalonFX, Nova and A301.
 * **`talonKeepsAnEncoderPositionItIsSet`**: After the pivot is moved more than 5° and the encoder is set to 0°, both the simulated pivot and the encoder read within 1° of 0°: the move is not counted twice. Runs on the TalonFXS and the TalonFX.
 * **`pivotSimulationStartsAtItsStartingPosition`**: On a SPARK MAX with a starting position of 45°, a new [`Pivot`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/positional/Pivot.html) starts its simulation at 45°, without `setupSimulation()` being called.
-* **`continuousPivotTurnsPastWhereItWraps`**: a SPARK MAX pivot wraps continuously over 0 to 1 rotation. Started at 0.9 rotations and driven at a 0.5 duty cycle for 1 s, it turns past 1.05 rotations instead of stopping where it wraps.
+* **`continuousPivotTurnsPastWhereItWraps`**: a SPARK MAX pivot wraps continuously over 0 to 1 rotation. Started at 0.9 rotations and driven at a 0.5 duty cycle for 1s, it turns past 1.05 rotations instead of stopping where it wraps.
 
 ## Run it
 

@@ -106,7 +106,7 @@ These methods apply changes immediately without requiring a full `ApplyConfig` c
   * Signature: `bool UseCANdiPWM2() const`
 * **`SetUpdateFrequency`**: Set the update frequency of the status signals this controller reads.
   * Signature: `void SetUpdateFrequency(wpi::units::hertz_t frequency)`
-* **`ForceConfigApply`**: Apply the whole configuration, retrying every 10 ms up to 10 times. Returns the status of the last attempt.
+* **`ForceConfigApply`**: Apply the whole configuration, retrying every 10ms up to 10 times. Returns the status of the last attempt.
   * Signature: `ctre::phoenix::StatusCode ForceConfigApply()`
 
 `TalonFXSWrapper` has the same methods (returning `TalonFXSWrapper&` where applicable).
@@ -346,7 +346,7 @@ m_smc.emplace(&m_talonFXS, wpi::math::DCMotor::NEO(1),
 
 On a `TalonFXWrapper`, the `DCMotor` decides FOC. The FOC version of the Kraken X60, Kraken X44 or Falcon 500, such as `DCMotor::KrakenX60FOC(1)`, drives with FOC, and the non-FOC version, such as `DCMotor::KrakenX60(1)`, drives without. Any other motor drives with FOC, Phoenix's default. `EnableFOC()` and `DisableFOC()` also switch the `DCMotor` to the matching version, so `GetDCMotor()` and the simulation always model the motor as the Talon FX drives it.
 
-**Configuration retries.** `TalonFXConfiguration` and `TalonFXSConfiguration` are built from `SmartMotorControllerConfig` and applied through the Phoenix 6 configurator. YAMS retries configuration on failure (every 10 ms, up to 10 times); `ForceConfigApply()` re-applies the whole configuration and returns the last status.
+**Configuration retries.** `TalonFXConfiguration` and `TalonFXSConfiguration` are built from `SmartMotorControllerConfig` and applied through the Phoenix 6 configurator. YAMS retries configuration on failure (every 10ms, up to 10 times); `ForceConfigApply()` re-applies the whole configuration and returns the last status.
 
 **Gain slots.** Both wrappers support three closed loop gain slots (`SLOT_0` through `SLOT_2`). Attempting to activate `SLOT_3` throws `std::invalid_argument`.
 

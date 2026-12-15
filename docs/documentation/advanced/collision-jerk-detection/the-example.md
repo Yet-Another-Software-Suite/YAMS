@@ -31,7 +31,7 @@ Open AdvantageScope and graph these:
 
 The simulated Pigeon 2 doesn't feel the robot's acceleration. So in simulation the jerk stays near 0 and the count stays at 0, however you drive. Simulation only shows that the robot runs and publishes the values.
 
-`CollisionJerkMonitorTest` checks the detecting itself. It feeds the monitor a 0.9 g side hit, smooth 1.2 g driving, a robot resting on a ramp, and readings that aren't numbers. To see a real hit, run it on a robot, as in [Tune it for your robot](#tune-it-for-your-robot).
+`CollisionJerkMonitorTest` checks the detecting itself. It feeds the monitor a 0.9g side hit, smooth 1.2g driving, a robot resting on a ramp, and readings that aren't numbers. To see a real hit, run it on a robot, as in [Tune it for your robot](#tune-it-for-your-robot).
 
 ## Where each idea is in the code
 
@@ -138,7 +138,7 @@ Every number in `CollisionConstants` stands in for a measurement from your robot
 
 With the robot sitting still and flat, graph `Collision/LinearAccelGs`.
 
-**Check it:** it reads close to 0 g. If it reads about 2 g, your IMU reports gravity as -1 g on Z: see [If it did not work](#if-it-did-not-work).
+**Check it:** it reads close to 0g. If it reads about 2g, your IMU reports gravity as -1g on Z: see [If it did not work](#if-it-did-not-work).
 {% endstep %}
 
 {% step %}
@@ -152,7 +152,7 @@ Drive full speed figure eights and hard stops, without hitting anything, while y
 {% step %}
 ### Check a real hit
 
-Drive slowly into a padded wall, then a little faster. If a hit is not counted, lower `JERK_THRESHOLD_GS_PER_SECOND` or `MIN_IMPACT_LINEAR_ACCEL_GS` (0.5 g in the example), and repeat the hard driving step to make sure driving still counts nothing.
+Drive slowly into a padded wall, then a little faster. If a hit is not counted, lower `JERK_THRESHOLD_GS_PER_SECOND` or `MIN_IMPACT_LINEAR_ACCEL_GS` (0.5g in the example), and repeat the hard driving step to make sure driving still counts nothing.
 
 **Check it:** each hit raises `Collision/CollisionCount` by one, and `Collision/BumpedRecently` turns true.
 {% endstep %}
@@ -169,7 +169,7 @@ Drive slowly into a padded wall, then a little faster. If a hit is not counted, 
 
 ## If it did not work
 
-* **`LinearAccelGs` reads about 2 g with the robot still on flat ground.** Your IMU reports gravity as -1 g on Z instead of +1 g, so subtracting +1 g doubles it. Negate the Z reading before passing it to `update(...)`.
+* **`LinearAccelGs` reads about 2g with the robot still on flat ground.** Your IMU reports gravity as -1g on Z instead of +1g, so subtracting +1g doubles it. Negate the Z reading before passing it to `update(...)`.
 * **`LinearAccelGs` isn't near 0 after you swap in your own gyro.** Give `update(...)` the attitude and the accelerations from the same IMU, in the same axes.
   * The example passes `gyro.getRotation3d()`, not [`drive.getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro).
   * Why: a gyro can be mounted on its side, with a [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis) other than `YAW` (see [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)). Then the drive's attitude is turned into the robot's axes, but the accelerations stay in the gyro's. Gravity would then be subtracted along the wrong axes.

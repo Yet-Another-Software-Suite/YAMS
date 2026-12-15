@@ -47,7 +47,7 @@ Open [tuning.yassrobotics.com](https://tuning.yassrobotics.com/), pick **Simulat
 
 <figure><img src="../../.gitbook/assets/live-tuner-tutorial-flywheel-mechanism.png" alt="The Mechanism step with Shooter/ShooterMotor as the telemetry name, ShooterSubsystem as the Live Tuning command, Flywheel as the type and None as the second flywheel"><figcaption><p>The tutorial shooter: its motor, its subsystem's <code>Live Tuning</code> command, and the Flywheel type.</p></figcaption></figure>
 
-**Check it:** the telemetry card shows the wheel at 0 RPM.
+**Check it:** the telemetry card shows the wheel at 0RPM.
 {% endstep %}
 
 {% step %}
@@ -55,13 +55,13 @@ Open [tuning.yassrobotics.com](https://tuning.yassrobotics.com/), pick **Simulat
 
 1. Tick every item on the pre-motion checklist, leave **Current trip (A)** at 40, and press **Continue**.
 2. Tick the confirmation and press **Start voltage control**.
-3. Drag the voltage slider to the right and hold it. The wheel spins up. Let go once **Positive voltage moves forward** is ticked: the slider goes back to 0 V and the wheel coasts down.
-4. If the wheel does not move with the slider all the way to the right, raise the number at the slider's right end a little. It starts at 1.00 V. The number at the left end sets how far the slider goes the other way.
+3. Drag the voltage slider to the right and hold it. The wheel spins up. Let go once **Positive voltage moves forward** is ticked: the slider goes back to 0V and the wheel coasts down.
+4. If the wheel does not move with the slider all the way to the right, raise the number at the slider's right end a little. It starts at 1.00V. The number at the left end sets how far the slider goes the other way.
 5. Press **Finish check**.
 
 A flywheel has no range of motion, so the Live tune card opens next.
 
-<figure><img src="../../.gitbook/assets/live-tuner-tutorial-flywheel-inversions.png" alt="Holding 0.5 V: the speed reads 160 RPM, Positive voltage moves forward is ticked, and Finish check is enabled"><figcaption><p>At 0.5 V the wheel spins forward.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/live-tuner-tutorial-flywheel-inversions.png" alt="Holding 0.5 V: the speed reads 160 RPM, Positive voltage moves forward is ticked, and Finish check is enabled"><figcaption><p>At 0.5V the wheel spins forward.</p></figcaption></figure>
 
 **Check it:** **Positive voltage moves forward** was ticked when the wheel spun up. If the Live Tuner warns that the speed went the wrong way, the motor or encoder inversion in step 1 is wrong.
 {% endstep %}
@@ -74,14 +74,14 @@ Press **Start Live Tuning**. The speeds and gains you send are now applied to th
 `kV` is how many volts the motor needs for each rotation per second of wheel speed. Get it right and the wheel reaches the setpoint on feedforward alone.
 
 1. On the Settings card's **Gains** tab, type `0` into **kP** and `0` into **kV**. Now nothing drives the wheel.
-2. On the **Setpoints** tab, press **3000 RPM**. The wheel stays still.
-3. Type `0.1` into **kV**. The wheel spins up, but settles well below 3000 RPM.
+2. On the **Setpoints** tab, press **3000RPM**. The wheel stays still.
+3. Type `0.1` into **kV**. The wheel spins up, but settles well below 3000RPM.
 4. Raise **kV** a little at a time until the measured speed settles on the setpoint. For this NEO and 1.5:1 gearing it ends up near `0.19`. If the wheel settles above the setpoint, `kV` is too high: lower it.
-5. Press **2000 RPM**. The wheel should settle on it too, with the same `kV`.
+5. Press **2000RPM**. The wheel should settle on it too, with the same `kV`.
 
-<figure><img src="../../.gitbook/assets/live-tuner-tutorial-flywheel-kv.png" alt="Live tuning the flywheel at a 3000 RPM setpoint with kP at 0: after kV is raised from 0.1 to 0.19 the speed jumps from about 1600 RPM to 3048 RPM, just above the setpoint"><figcaption><p>kV raised from 0.1 to 0.19: the speed climbs from about 1600 RPM to just above 3000 RPM. A little lower and it settles on it.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/live-tuner-tutorial-flywheel-kv.png" alt="Live tuning the flywheel at a 3000 RPM setpoint with kP at 0: after kV is raised from 0.1 to 0.19 the speed jumps from about 1600 RPM to 3048 RPM, just above the setpoint"><figcaption><p>kV raised from 0.1 to 0.19: the speed climbs from about 1600RPM to just above 3000RPM. A little lower and it settles on it.</p></figcaption></figure>
 
-**Check it:** at both 2000 and 3000 RPM the measured speed settles on the setpoint, with `kP` still at 0.
+**Check it:** at both 2000 and 3000RPM the measured speed settles on the setpoint, with `kP` still at 0.
 
 `kS` is the voltage that just overcomes friction. The simulation has no friction, so leave it at 0 here.
 {% endstep %}
@@ -96,7 +96,7 @@ Press **Start Live Tuning**. The speeds and gains you send are now applied to th
 3. Raise **kP** a step at a time (0.2, 0.3, ...). Each step should make the wheel reach the new speed a little faster.
 4. Stop, and press **was** to go back one step, when the speed overshoots the setpoint or the line gets jittery.
 
-<figure><img src="../../.gitbook/assets/live-tuner-tutorial-flywheel-alternate.png" alt="Alternate setpoints on, switching between 2000 and 3000 RPM with kP at 0.3: the measured speed follows each step"><figcaption><p>kP 0.3, alternating between 2000 and 3000 RPM: the speed reaches each setpoint straight away.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/live-tuner-tutorial-flywheel-alternate.png" alt="Alternate setpoints on, switching between 2000 and 3000 RPM with kP at 0.3: the measured speed follows each step"><figcaption><p>kP 0.3, alternating between 2000 and 3000RPM: the speed reaches each setpoint straight away.</p></figcaption></figure>
 
 **Check it:** the speed reaches each new setpoint quickly and settles on it without bouncing around it. Press **Space** to stop when you are done.
 
@@ -156,7 +156,7 @@ The flywheel's values are under two tables. Both use the names from [`withTeleme
 4. Raise `kV` a little at a time until `mechanism/velocity` settles on the setpoint line. For this NEO and 1.5:1 gearing it ends up near `0.19`. If the wheel settles above the setpoint, `kV` is too high: lower it.
 5. Type `2000` into the setpoint (33 on the graph). The wheel should settle on it too, with the same `kV`.
 
-**Check it:** at both 2000 and 3000 RPM the measured speed settles on the setpoint, with `kP` still at 0.
+**Check it:** at both 2000 and 3000RPM the measured speed settles on the setpoint, with `kP` still at 0.
 
 `kS` is the voltage that just overcomes friction. The simulation has no friction, so leave it at 0 here. On the real robot, raise `closedloop/feedforward/kS` until the wheel only just starts to turn, then back it off a little, before you tune `kV`.
 {% endstep %}
@@ -239,7 +239,7 @@ In `cpp/subsystems/ShooterSubsystem.cpp`:
 
 The numbers above are an example. Use the ones you found.
 
-**Check it:** restart the simulation and enable it. Hold **A** and **B**: the wheel reaches 2000 and 3000 RPM quickly and holds each one.
+**Check it:** restart the simulation and enable it. Hold **A** and **B**: the wheel reaches 2000 and 3000RPM quickly and holds each one.
 
 ## If it did not work
 
@@ -259,5 +259,5 @@ Step 6 puts the code on the real robot. Follow [the arm's step 6: Run it on the 
 * The CAN ID is the shooter's `SparkMax`, 4 in this tutorial.
 * A flywheel has no starting position and no soft limits, so skip those parts.
 * For the direction check, positive should spin the wheel the way that throws a game piece **out**.
-* On the first enable, hold **A** (2000 RPM) before you try **B**.
+* On the first enable, hold **A** (2000RPM) before you try **B**.
 * Tune `kS`, then `kV`, then `kP` again on the robot, as in the kV and kP steps earlier on this page. Friction means a real wheel needs some `kS`. Copy the robot's numbers into [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control).

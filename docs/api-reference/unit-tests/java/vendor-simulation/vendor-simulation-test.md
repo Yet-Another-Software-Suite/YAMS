@@ -8,16 +8,16 @@ Checks that the motor controllers with a vendor simulation (REV's `SparkSim` for
 ## Setup
 
 * Every test runs on SPARK MAX (NEO), SPARK Flex (Vortex), TalonFX (Kraken X60) and TalonFXS (NEO).
-* The pivot is on a 60:1 gearbox with 1 lb at 4 inches, brake mode, starting at 0°, with hard limits of -180° to 180°.
-* Phoenix runs a Talon's simulation in real time, so each loop is paced at 20 ms of real time for a Talon.
-* Each test starts with a reset battery and a 12 V input voltage.
+* The pivot is on a 60:1 gearbox with 1lb at 4 inches, brake mode, starting at 0°, with hard limits of -180° to 180°.
+* Phoenix runs a Talon's simulation in real time, so each loop is paced at 20ms of real time for a Talon.
+* Each test starts with a reset battery and a 12V input voltage.
 
 ## Tests
 
-* **`vendorEncoderFollowsTheMechanism`**: Driven at 2 V for 0.5 s, the pivot moves more than 10°. The encoder position is within 1° of the pivot, and the encoder velocity within 5% (plus 2°/s) of the pivot's.
-* **`mechanismIsGivenTheVendorOutput`**: driven at 3 V for 0.5 s, the vendor simulation applies more than a 0.1 duty cycle. After the first five loops, the pivot's voltage stays within 0.3 V of the duty cycle times the battery voltage.
-* **`vendorSimulationLimitsTheCurrent`**: a heavy pivot (30 lb at 36 inches) is driven at 12 V for 0.2 s. A 10 A stator limit applies less than 80% of the duty cycle of a 120 A limit, and moves the pivot less than 80% as far.
-* **`vendorControlReachesTheSetpoint`**: sent to 45° for 3 s.
+* **`vendorEncoderFollowsTheMechanism`**: Driven at 2V for 0.5s, the pivot moves more than 10°. The encoder position is within 1° of the pivot, and the encoder velocity within 5% (plus 2°/s) of the pivot's.
+* **`mechanismIsGivenTheVendorOutput`**: driven at 3V for 0.5s, the vendor simulation applies more than a 0.1 duty cycle. After the first five loops, the pivot's voltage stays within 0.3V of the duty cycle times the battery voltage.
+* **`vendorSimulationLimitsTheCurrent`**: a heavy pivot (30lb at 36 inches) is driven at 12V for 0.2s. A 10A stator limit applies less than 80% of the duty cycle of a 120A limit, and moves the pivot less than 80% as far.
+* **`vendorControlReachesTheSetpoint`**: sent to 45° for 3s.
   * The pivot and the encoder end within 3° (10° for feedforward).
   * The duty cycle, voltage, stator current and velocity all rise above small minimums while it runs. The same goes for the loosely coupled follower, whose encoder must also reach 45°.
   * Runs over 36 cases. Each motor controller runs with:

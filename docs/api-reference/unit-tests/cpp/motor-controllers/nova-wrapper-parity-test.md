@@ -13,14 +13,14 @@ Checks that the C++ [`NovaWrapper`](https://javadocs.yassrobotics.com/yams/yams/
 ## Setup
 
 * Each test builds a new Thrifty Nova (and a Thrifty CAN encoder where needed) driving a NEO, on a CAN bus no other test uses.
-* The base config has a 12:1 gearing, a 40 A stator current limit, brake mode and closed loop mode.
-* In simulation the Nova runs the closed loop in its [`NovaSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/NovaSimSupplier.html), so tests step it with `SimIterate()`. Tests that read back a value sent to the Nova retry for up to 0.5 s.
-* A closed loop period of 1 ms means the Nova runs the loop; 20 ms means the SystemCore runs it.
+* The base config has a 12:1 gearing, a 40A stator current limit, brake mode and closed loop mode.
+* In simulation the Nova runs the closed loop in its [`NovaSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/NovaSimSupplier.html), so tests step it with `SimIterate()`. Tests that read back a value sent to the Nova retry for up to 0.5s.
+* A closed loop period of 1ms means the Nova runs the loop; 20ms means the SystemCore runs it.
 
 ## Tests
 
-* **`NovaParity.ClosedLoopConvergesInSimulation`**: With kP, a kV feedforward and a trapezoidal profile, a setpoint of 80 degrees is reached within 2 degrees after 3 s.
-* **`NovaParity.SimulationHoldsCommandedDutyCycle`**: `SetVoltage(6_V)` gives a duty cycle of 6 V over the battery voltage, and it stays the same over 25 sim steps. Duty cycle is clamped to \[-1, 1] and the voltage never goes above the battery voltage.
+* **`NovaParity.ClosedLoopConvergesInSimulation`**: With kP, a kV feedforward and a trapezoidal profile, a setpoint of 80 degrees is reached within 2 degrees after 3s.
+* **`NovaParity.SimulationHoldsCommandedDutyCycle`**: `SetVoltage(6_V)` gives a duty cycle of 6V over the battery voltage, and it stays the same over 25 sim steps. Duty cycle is clamped to \[-1, 1] and the voltage never goes above the battery voltage.
 * **`NovaParity.VendorConfigMustBeNovaConfigBatch`**: A vendor config that is not a `NovaConfigBatch` throws, and a `NovaConfigBatch` is accepted.
 * **`NovaParity.UnsupportedOptionsThrow`**: building the wrapper throws for:
   * an inverted internal encoder

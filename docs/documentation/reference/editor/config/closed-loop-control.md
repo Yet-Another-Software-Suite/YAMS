@@ -58,15 +58,15 @@ These are only places to start, so the first move is gentle and you can see whic
 
 * **Arm, pivot, turret**
   * Start `kP` at: `10`
-  * Which means: 10 V per rotation of error, about 0.3 V at 10° off
+  * Which means: 10V per rotation of error, about 0.3V at 10° off
   * Start `kI`, `kD` at: `0`, `0`
 * **Elevator**
   * Start `kP` at: `10`
-  * Which means: 10 V per meter of error, 1 V at 10 cm off
+  * Which means: 10V per meter of error, 1V at 10cm off
   * Start `kI`, `kD` at: `0`, `0`
 * **Flywheel, roller**
   * Start `kP` at: `0.1`
-  * Which means: 0.1 V per rotation per second of error, 1 V at 600 RPM off
+  * Which means: 0.1V per rotation per second of error, 1V at 600RPM off
   * Start `kI`, `kD` at: `0`, `0`
 
 Graph the position (or velocity) against the setpoint and make small moves:
@@ -157,7 +157,7 @@ An encoder's own range has its own limits: see [`withWrapping`](encoders.md#with
 
 Caps the voltage the closed loop controller may ask for.
 
-<figure><img src="../../../.gitbook/assets/smc-max-voltage.png" alt="A graph of closed loop output against time. The controller asks for nearly 12 volts at the start of a move, but the motor only gets the 6 volt maximum until the request drops below it."><figcaption><p>A 6 V maximum on a move that asked for more.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/smc-max-voltage.png" alt="A graph of closed loop output against time. The controller asks for nearly 12 volts at the start of a move, but the motor only gets the 6 volt maximum until the request drops below it."><figcaption><p>A 6V maximum on a move that asked for more.</p></figcaption></figure>
 
 For example:
 
@@ -175,11 +175,11 @@ For example:
 
 ## Where the loop runs
 
-Some loops run on the motor controller at 1 kHz, and some on the SystemCore, every 20 ms by default. Gains found for one don't carry over to the other. See [Where the closed loop runs](../../../understanding/where-the-closed-loop-runs.md).
+Some loops run on the motor controller at 1 kHz, and some on the SystemCore, every 20ms by default. Gains found for one don't carry over to the other. See [Where the closed loop runs](../../../understanding/where-the-closed-loop-runs.md).
 
 ## `withClosedLoopControlPeriod`
 
-Changes how often the SystemCore loop runs. The default is 20 ms. It does not change a loop that runs on the motor controller: that period is fixed at 1 ms (1 kHz).
+Changes how often the SystemCore loop runs. The default is 20ms. It does not change a loop that runs on the motor controller: that period is fixed at 1ms (1 kHz).
 
 For example:
 

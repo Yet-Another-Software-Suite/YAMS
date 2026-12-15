@@ -93,13 +93,13 @@ In C++, `WithStatorCurrentLimit(40_A)` and `WithSupplyCurrentLimit(30_A)`. These
 
 | Motor      | Usually on                | Stator limit to start | Supply limit to start              |
 | ---------- | ------------------------- | --------------------- | ---------------------------------- |
-| Kraken X60 | TalonFX                   | 60 A                  | 40 A                               |
-| NEO        | SPARK MAX, TalonFXS, Nova | 40 A                  | 30 A, where the controller has one |
-| NEO 550    | SPARK MAX, TalonFXS       | 20 A                  | 20 A, where the controller has one |
-| NEO Vortex | SPARK Flex, TalonFXS      | 60 A                  | 40 A, where the controller has one |
+| Kraken X60 | TalonFX                   | 60A                  | 40A                               |
+| NEO        | SPARK MAX, TalonFXS, Nova | 40A                  | 30A, where the controller has one |
+| NEO 550    | SPARK MAX, TalonFXS       | 20A                  | 20A, where the controller has one |
+| NEO Vortex | SPARK Flex, TalonFXS      | 60A                  | 40A, where the controller has one |
 
 {% hint style="warning" %}
-The FIRST A301 has no current limits: [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) throws a `SmartMotorControllerConfigurationException` if either one is set, so leave them out on an A301. Its motor peaks at about 28 W, so it draws little from the battery; lower its load with gearing or a [maximum closed loop voltage](../reference/editor/config/closed-loop-control.md#withclosedloopcontrollermaximumvoltage) instead.
+The FIRST A301 has no current limits: [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) throws a `SmartMotorControllerConfigurationException` if either one is set, so leave them out on an A301. Its motor peaks at about 28W, so it draws little from the battery; lower its load with gearing or a [maximum closed loop voltage](../reference/editor/config/closed-loop-control.md#withclosedloopcontrollermaximumvoltage) instead.
 {% endhint %}
 
 **Check it:** `current/limit/stator` (and `current/limit/supply`, where published) shows the value you set.

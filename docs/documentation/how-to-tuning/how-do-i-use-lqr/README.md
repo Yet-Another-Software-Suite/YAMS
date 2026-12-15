@@ -204,12 +204,12 @@ Start the model trust at the [starting values](../../reference/editor/lqr-config
 
     | Model trust     | Ended at | The filter believed | Voltage chatter while holding |
     | --------------- | -------- | ------------------- | ----------------------------- |
-    | Starting values | 35.7°    | 44.1°               | 0.003 V                       |
-    | 3 times         | 41.0°    | 44.0°               | 0.009 V                       |
-    | 10 times        | 43.1°    | 44.1°               | 0.029 V                       |
-    | 30 times        | 43.6°    | 44.0°               | 0.081 V                       |
+    | Starting values | 35.7°    | 44.1°               | 0.003V                       |
+    | 3 times         | 41.0°    | 44.0°               | 0.009V                       |
+    | 10 times        | 43.1°    | 44.1°               | 0.029V                       |
+    | 30 times        | 43.6°    | 44.0°               | 0.081V                       |
 
-    <figure><img src="../../.gitbook/assets/lqr-trust-gravity.gif" alt="Animation of four LQR arms with no kG, all commanded from 0 to 45 degrees under gravity, with the model trust at 1, 3, 10 and 30 times the starting values. Every arm rises the same way, then stops short: at 1 times it sags to 35.7 degrees, at 3 times it holds 41.0, at 10 times 43.1 and at 30 times 43.7. Below, the voltage each one holds with: the more the model trust is raised, the more it chatters, up to swings of about a quarter of a volt at 30 times."><figcaption><p>Raising the model trust pulls the arm toward its setpoint, and adds chatter. A kG is the real fix. Made with YAMS's LQRConfig on the same simulated arm, with a 6 kg load 0.4 m out.</p></figcaption></figure>
+    <figure><img src="../../.gitbook/assets/lqr-trust-gravity.gif" alt="Animation of four LQR arms with no kG, all commanded from 0 to 45 degrees under gravity, with the model trust at 1, 3, 10 and 30 times the starting values. Every arm rises the same way, then stops short: at 1 times it sags to 35.7 degrees, at 3 times it holds 41.0, at 10 times 43.1 and at 30 times 43.7. Below, the voltage each one holds with: the more the model trust is raised, the more it chatters, up to swings of about a quarter of a volt at 30 times."><figcaption><p>Raising the model trust pulls the arm toward its setpoint, and adds chatter. A kG is the real fix. Made with YAMS's LQRConfig on the same simulated arm, with a 6kg load 0.4m out.</p></figcaption></figure>
 
     It helps, but a kG fixes the cause, and even at 100 times the arm still ended 1.2° short. So add the feedforward first, and raise the model trust only for what is left.
 * **Lower it** when the output is noisy and the model is good: the filter then smooths the encoder's noise out more.
@@ -226,7 +226,7 @@ With `HIGH` telemetry, the LQR's values are tunable under `NT:/Tuning/<Mechanism
 
 1. **The feedforward first.** kG, kS, kV and kA are still added to the LQR's output and tuned as in [Tune in this order](../live-tuning/#tune-in-this-order). With a wrong kG, an arm or elevator ends up short whatever the LQR does.
 2. **The response, with the qelms and control effort.**
-   * Too slow: lower `qelms/position` (on a flywheel, `qelms/velocity`), or raise `relms` up to 12 V.
+   * Too slow: lower `qelms/position` (on a flywheel, `qelms/velocity`), or raise `relms` up to 12V.
    * Overshoots or rings: lower `qelms/velocity` on an arm or elevator, or lower `relms`.
    * `motor/outputVoltage` pinned at the limit: the LQR asks for more than the motor has, so raise the qelms or lower `relms`.
 3. **The trust values last, if at all,** as in [Find the encoder and model trust](./#find-the-encoder-and-model-trust). If the output is noisy, raise `encoder/position` (on a flywheel, `encoder/velocity`), or lower the model trust. If something the model does not know pushes the mechanism, raise `model/position` and `model/velocity`.
@@ -261,13 +261,11 @@ The example arm, for Commands v2. The [`lqr_mechanisms` example](../../../../exa
 
 * **It holds short of the setpoint.** The feedforward's kG is too small or missing. Check it first; then lower `qelms/position`, so a small error costs more.
 * **It oscillates around the setpoint.** Lower the control effort (`relms`), or lower `qelms/velocity`. Check the mechanism for backlash.
-* **It is slow.** Raise the control effort up to 12 V, or lower `qelms/position`. With a motion profile, raise the profile's limits: the LQR follows the profile, so a slow profile gives a slow move.
+* **It is slow.** Raise the control effort up to 12V, or lower `qelms/position`. With a motion profile, raise the profile's limits: the LQR follows the profile, so a slow profile gives a slow move.
 * **It works in simulation but not on the robot.** The model is wrong. Re-measure the mass and moment of inertia, check the gear ratio, and compare the model with the real mechanism's kV and kA, as in [Measuring kV and kA](../how-do-i-tune-an-exponential-profile.md#measure-kv-and-ka).
 * **"IllegalArgumentException" at startup with [`withClosedLoopTolerance`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).** An LQR does not support a closed loop tolerance; remove it.
 
 [^1]: How hard the arm is to swing, in kg·m².
-
-    The LQR is only as good as this number.
 
 [^2]: The position error you accept. Smaller pushes harder.
 

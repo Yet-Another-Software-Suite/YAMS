@@ -118,7 +118,7 @@ Set `wheels/drive/feedback/p`, `i` and `d` to 0 so you can see what the feedforw
 
 Type a very small velocity, such as `0.1`, into `wheels/drive/velocity`. Raise `wheels/drive/feedforward/s` until the wheels just start to turn, then back it off slightly. On blocks this is only the gearboxes' friction: on the ground the rollers add more, and `feedback/p` makes up the difference.
 
-**Check it:** at 0.1 m/s the wheels barely turn, or just stop.
+**Check it:** at 0.1m/s the wheels barely turn, or just stop.
 {% endstep %}
 
 {% step %}
@@ -150,7 +150,7 @@ Take the robot off the blocks and set `wheels/drive/inplace` to `true`. Each whe
 {% step %}
 ### Save the gains and turn the mode off
 
-Copy the gains into each wheel motor's [`withClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control), then set `wheels/drive/enabled` to `false`. Values typed on the dashboard are lost when the robot code restarts. The wheels are commanded to 0 m/s once it is off.
+Copy the gains into each wheel motor's [`withClosedLoopController(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control) and [`withFeedforward(...)`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller-config.md#builder-methods-closed-loop-control), then set `wheels/drive/enabled` to `false`. Values typed on the dashboard are lost when the robot code restarts. The wheels are commanded to 0m/s once it is off.
 
 **Check it:** after restarting the code, the gains under `NT:/Tuning/<name>/wheels/drive/` show your values.
 {% endstep %}
@@ -187,7 +187,7 @@ With voltages V1 and V2, speeds v1 and v2 in meters per second, and the wheel's 
 * `feedforward/v` = (V2 - V1) × C / (v2 - v1), in volts per wheel rotation per second.
 * `feedforward/s` = V1 - `feedforward/v` × v1 / C.
 
-For example, take an A301 drive with 104 mm wheels (C = 0.327 m) that reads 0.62 m/s at 3 V and 1.30 m/s at 6 V. That gives `feedforward/v` = 3 × 0.327 / 0.68 = 1.44, and `feedforward/s` = 3 - 1.44 × 1.90 = 0.26.
+For example, take an A301 drive with 104mm wheels (C = 0.327m) that reads 0.62m/s at 3V and 1.30m/s at 6V. That gives `feedforward/v` = 3 × 0.327 / 0.68 = 1.44, and `feedforward/s` = 3 - 1.44 × 1.90 = 0.26.
 
 **Check it:** set `wheels/drive/voltage/enabled` back to `false`, type the gains into `wheels/drive/feedforward/s` and `v`, and type `1.5` into `wheels/drive/velocity`. With `feedback/p` at 0, `measurement/velocity` settles close to 1.5.
 {% endstep %}

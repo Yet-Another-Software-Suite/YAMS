@@ -104,7 +104,7 @@ For example, click an ⓘ or underlined name for what it is:
       .<a data-footnote-ref href="#user-content-fn-4">withMaximumChassisSpeed</a>(MetersPerSecond.of(2.5), <a data-footnote-ref href="#user-content-fn-5" title="note">DegreesPerSecond.of(360)</a>);
 </code></pre>
 
-Without [`withMaximumWheelSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds) nothing is limited. Wheels asked to go too fast each fall short by a different amount, which bends the robot's path. A wheel's top speed is its motor's free speed divided by the gear ratio, times the wheel's circumference. An A301 through its 27:1 gearbox on a 104 mm wheel tops out at about 2.7 m/s.
+Without [`withMaximumWheelSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds) nothing is limited. Wheels asked to go too fast each fall short by a different amount, which bends the robot's path. A wheel's top speed is its motor's free speed divided by the gear ratio, times the wheel's circumference. An A301 through its 27:1 gearbox on a 104mm wheel tops out at about 2.7m/s.
 
 These limit closed loop driving. Open loop driving is limited by the duty cycle instead, with [`setMaxOutput`](../../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-open-loop). The maximum wheel speed is also what turns open loop duty cycles into the `wheels/desired` telemetry.
 
@@ -123,7 +123,7 @@ The translation controller takes meters from the target and outputs how fast to 
 
 They are used by [`driveToPose`](../../../api-reference/java-reference/mecanum/mecanum-drive.md#commands) and by the heading, aim and translation-only modes of a [`SwerveInputStream`](../swerve-input-stream/swerve-input-stream-aim.md#modes-are-chosen-automatically), which throw a `MecanumDriveConfigurationException` if no rotation controller is set. Normal driving does not use them. With both set, the drive publishes its [live tuning command](../../how-to-tuning/live-tuning/mecanum-drive.md).
 
-[`withSimTranslationController`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#drive-to-pose) and [`withSimRotationController`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#drive-to-pose) give different gains for simulation only. The gains above were found in simulation for a 30 lb FTC robot with A301 wheel motors: [Gains from simulation](../../understanding/mecanum-drive.md#gains-from-simulation) has them for an A301 and a NEO 550 drive.
+[`withSimTranslationController`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#drive-to-pose) and [`withSimRotationController`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#drive-to-pose) give different gains for simulation only. The gains above were found in simulation for a 30lb FTC robot with A301 wheel motors: [Gains from simulation](../../understanding/mecanum-drive.md#gains-from-simulation) has them for an A301 and a NEO 550 drive.
 
 ## Driving corrections
 

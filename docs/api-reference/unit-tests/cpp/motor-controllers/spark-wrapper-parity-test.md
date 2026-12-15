@@ -9,22 +9,22 @@ Checks that the C++ [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams
 ## Setup
 
 * Each test builds a new simulated SPARK MAX driving a NEO (one test uses a Minion), on CAN bus `CAN_S1` with its own CAN ID.
-* The base config has a 12:1 gearing, a 40 A stator current limit, brake mode and closed loop mode.
-* Values are read back from the SPARK's applied configuration (`configAccessor`), retrying for up to 1 s since they apply in the background. Each test resets the SPARK to defaults at the end.
+* The base config has a 12:1 gearing, a 40A stator current limit, brake mode and closed loop mode.
+* Values are read back from the SPARK's applied configuration (`configAccessor`), retrying for up to 1s since they apply in the background. Each test resets the SPARK to defaults at the end.
 
 ## Tests
 
 * **`SparkParity.GainsInFeedbackSensorUnits`**:
-  * kP, kI and kD are divided by 12 V times the gearing (volts per mechanism rotation become duty cycle per motor rotation).
+  * kP, kI and kD are divided by 12V times the gearing (volts per mechanism rotation become duty cycle per motor rotation).
   * kS is sent as is. kV and kA are converted to volts per motor RPM.
   * Setting the encoder to 0.25 rotations puts 3 motor rotations on the SPARK.
-* **`SparkParity.VoltageCompensationAppliedAndScalesGains`**: Voltage compensation of 10 V is turned on and set, and kP is divided by 10 V instead of 12 V.
+* **`SparkParity.VoltageCompensationAppliedAndScalesGains`**: Voltage compensation of 10V is turned on and set, and kP is divided by 10V instead of 12V.
 * **`SparkParity.ArmFeedforwardCosineRatio`**: With an arm feedforward, kCos is 0 in simulation (the wrapper sends gravity itself) and the kCos ratio is 1 over the gearing. `SetKg` keeps both and updates kG in the YAMS config.
 * **`SparkParity.SetpointsAndGainsSwitchUnits`**: A velocity of 1 rot/s is sent as 720 motor RPM, with kP 60 times smaller. A position of 0.5 rotations is sent as 6 motor rotations, with the position kP.
 * **`SparkParity.MAXMotionConstraintsInFeedbackSensorRPM`**: The trapezoidal profile's max velocity and acceleration go to MAXMotion in motor RPM and RPM/s. The live setters update both the YAMS config and the SPARK.
-* **`SparkParity.SimulatedMAXMotionFollowsProfile`**: In simulation the wrapper follows the profile with position control: the first setpoint is a small step, and the mechanism reaches 1 rotation within 0.05 after 3 s.
-* **`SparkParity.SimulatedProfileAppliesKsOnce`**: While following a profile on a mechanism too heavy to move, the applied voltage is kS (0.5 V), not twice kS.
-* **`SparkParity.SimulatedProfileAppliesKa`**: While following a profile, kA times the profile's acceleration is applied (1 V).
+* **`SparkParity.SimulatedMAXMotionFollowsProfile`**: In simulation the wrapper follows the profile with position control: the first setpoint is a small step, and the mechanism reaches 1 rotation within 0.05 after 3s.
+* **`SparkParity.SimulatedProfileAppliesKsOnce`**: While following a profile on a mechanism too heavy to move, the applied voltage is kS (0.5V), not twice kS.
+* **`SparkParity.SimulatedProfileAppliesKa`**: While following a profile, kA times the profile's acceleration is applied (1V).
 * **`SparkParity.SimulatedArmGravityFollowsTheAngle`**: Holding an arm at 60 and 150 degrees, with and without a profile, applies kG times the cosine of the arm's angle.
 * **`SparkParity.SoftLimitsInFeedbackSensorRotations`**: Mechanism limits become soft limits in motor rotations, and `SetMechanismLimits`, `SetMechanismUpperLimit` and `SetMechanismLowerLimit` update them.
 * **`SparkParity.ClosedLoopToleranceInFeedbackSensorRotations`**: The closed loop tolerance becomes the allowed closed loop error and allowed profile error in motor rotations.
@@ -49,7 +49,7 @@ Checks that the C++ [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams
   * a temperature cutoff without a profile, or with a trapezoidal profile (which runs on the SPARK)
   * an unknown follower type
 * **`SparkParity.SupplyCurrentIsUnsupported`**: `GetSupplyCurrent()` returns nothing.
-* **`SparkParity.ResetPreviousConfig`**: With `WithResetPreviousConfig(false)`, the SPARK keeps its previous 33 A current limit.
+* **`SparkParity.ResetPreviousConfig`**: With `WithResetPreviousConfig(false)`, the SPARK keeps its previous 33A current limit.
 * **`SparkParity.MinionAdvancesCommutation`**: A Minion motor sets the advance commutation to 120.
 * **`SparkParity.FollowersGetIdleModeAndAreCleared`**: A follower SPARK follows the leader's CAN ID and gets brake mode, and the followers are cleared from the config so applying it again does not reconfigure them.
 * **`SparkParity.LiveSettersScaleUpdateConfigAndForward`**: `SetKp` and `SetKv` scale the gain for the SPARK, update the YAMS config, and forward kP to a loosely coupled follower. Setting duty cycle 0 also stops the follower.

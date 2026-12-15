@@ -9,12 +9,12 @@ Checks that the C++ [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/ya
 ## Setup
 
 * Uses the shared simulated TalonFX, TalonFXS, follower TalonFX, CANcoder and CANdi from `TalonTestHardware`, reset before each test.
-* The base config has a 10:1 gearing, a 40 A stator current limit, brake mode and closed loop mode. TalonFX tests drive a Kraken X60; TalonFXS tests drive a NEO.
+* The base config has a 10:1 gearing, a 40A stator current limit, brake mode and closed loop mode. TalonFX tests drive a Kraken X60; TalonFXS tests drive a NEO.
 * Values are read back from the simulated device's configuration. Phoenix simulates Talons in real time, so this group runs on its own.
 
 ## Tests
 
-* **`TalonParity.LinearGainsPerMechanismRotation`**: an elevator with a 0.2 m circumference:
+* **`TalonParity.LinearGainsPerMechanismRotation`**: an elevator with a 0.2m circumference:
   * its per-meter gains (kP, kD, kV, kA) are divided by 5 on the TalonFX
   * kG is kept, and the gravity type is `Elevator_Static`
   * `SetKv` converts too, and changing the circumference rewrites the gains
@@ -40,7 +40,7 @@ Checks that the C++ [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/ya
   * `SetEncoderPosition(1.3_tr)` reads back as 1.3 mechanism rotations
 * **`TalonParity.CANdiNeedsPWMSource`**: A CANdi external encoder without a PWM feedback source in the vendor config throws.
 * **`TalonParity.ExternalEncoderOptionsWithoutEncoderAlert`**: A zero offset without an external encoder raises an alert, and the alert clears when the wrapper is destroyed.
-* **`TalonParity.Simulation`**: A simulation motor the user chose (Falcon 500) is kept; a simulation is built without explicit gearing; a 5 ms simulation period sets status signals to 200 Hz.
+* **`TalonParity.Simulation`**: A simulation motor the user chose (Falcon 500) is kept; a simulation is built without explicit gearing; a 5ms simulation period sets status signals to 200Hz.
 * **`TalonParity.SetMechanismGearingUpdatesSensorRatio`**: `SetMechanismGearing` to 20:1 updates the TalonFX's sensor to mechanism ratio.
 
 ## Run it

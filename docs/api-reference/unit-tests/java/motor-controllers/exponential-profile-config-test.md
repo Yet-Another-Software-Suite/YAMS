@@ -11,9 +11,9 @@ Checks the exponential profile constraints that `withExponentialProfile` builds.
 
 ## Tests
 
-* **`armProfileFromPhysicalConstantsHasFiniteGains`**: an arm profile from 12 V, one NEO and a 0.1 kg m² moment of inertia. It has the kV and kA of the arm's dynamics, converted from radians to rotations, and a maximum input of 12 V.
-* **`elevatorProfileFromPhysicalConstantsHasFiniteGains`**: an elevator profile from 10 V, two Kraken X60s, an 8 kg carriage and a 0.025 m drum radius. It has the kV and kA of the elevator's dynamics in meters, and a maximum input of 10 V.
-* **`profileFromMaximumVelocityAndAccelerationHasMatchingGains`**: a profile from 12 V, 10 rotations per second and 40 rotations per second squared has kV = 12 / 10, kA = 12 / 40, and a maximum input of 12 V.
+* **`armProfileFromPhysicalConstantsHasFiniteGains`**: an arm profile from 12V, one NEO and a 0.1kg m² moment of inertia. It has the kV and kA of the arm's dynamics, converted from radians to rotations, and a maximum input of 12V.
+* **`elevatorProfileFromPhysicalConstantsHasFiniteGains`**: an elevator profile from 10V, two Kraken X60s, an 8kg carriage and a 0.025m drum radius. It has the kV and kA of the elevator's dynamics in meters, and a maximum input of 10V.
+* **`profileFromMaximumVelocityAndAccelerationHasMatchingGains`**: a profile from 12V, 10 rotations per second and 40 rotations per second squared has kV = 12 / 10, kA = 12 / 40, and a maximum input of 12V.
 * **`createConstraintsMatchesTheConfig`**: `ExponentialProfilePIDController.createConstraints` with the same values gives the same kV, kA, `A` and `B` as the config. `A` is negative and the maximum velocity is 10 rotations per second.
 
 ## Run it

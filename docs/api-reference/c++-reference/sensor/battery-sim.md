@@ -115,7 +115,7 @@ Keys and values should span the full `[0, 1]` state-of-charge range. Querying ou
 
 Sealed lead-acid batteries deliver fewer amp-hours the faster they're drained (the Peukert effect). Lithium batteries stay close to their rated capacity across a wide range of currents.
 
-* A battery rated for 18 Ah at a light 0.9 A might only deliver \~11 Ah at a sustained 54 A, well within normal FRC match currents.
+* A battery rated for 18Ah at a light 0.9A might only deliver \~11Ah at a sustained 54A, well within normal FRC match currents.
 * `EnableDischarge(...)` derates the amp-hours used with a table from discharge current to capacity fraction. So the modeled charge drops faster under heavy, sustained load, instead of assuming the full rated capacity at any current.
 
 ```cpp
@@ -128,12 +128,12 @@ The default table is averaged from discharge testing across five FRC battery man
 
 | Discharge Current | Capacity Fraction |
 | ----------------- | ----------------- |
-| 0.9 A             | 1.000             |
-| 18 A              | 0.758             |
-| 27 A              | 0.718             |
-| 36 A              | 0.679             |
-| 45 A              | 0.639             |
-| 54 A              | 0.599             |
+| 0.9A             | 1.000             |
+| 18A              | 0.758             |
+| 27A              | 0.718             |
+| 36A              | 0.679             |
+| 45A              | 0.639             |
+| 54A              | 0.599             |
 
 Reach for `ReplaceCapacityDerating(...)` if you have measured discharge-rate-vs-capacity data for your specific battery rather than the averaged multi-manufacturer defaults. Call it before `EnableDischarge(...)` so discharge simulation uses the new curve from the start.
 

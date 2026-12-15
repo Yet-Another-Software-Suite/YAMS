@@ -77,7 +77,7 @@ The closed loop runs on the SystemCore instead, which commands the Nova with vol
 * an absolute encoder closing the loop read over a range other than `[0, 1)` without continuous wrapping, such as [`withWrapping(Rotations.of(-0.5), Rotations.of(0.5))`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withWrapping%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) on an arm. The Nova's `[0, 1)` wrapping point would fall inside the range;
 * continuous wrapping of an absolute encoder geared to the mechanism (external encoder gearing other than 1:1). It wraps once per encoder rotation, inside the mechanism's range.
 
-The SystemCore wraps any range on any sensor. YAMS raises the `closed loop controller is running on the SystemCore` alert whenever the loop runs there. [`getClosedLoopControllerPeriod()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html#getClosedLoopControllerPeriod%28%29) also shows where the loop runs: 1 ms on the Nova, the closed loop control period (20 ms by default) on the SystemCore.
+The SystemCore wraps any range on any sensor. YAMS raises the `closed loop controller is running on the SystemCore` alert whenever the loop runs there. [`getClosedLoopControllerPeriod()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html#getClosedLoopControllerPeriod%28%29) also shows where the loop runs: 1ms on the Nova, the closed loop control period (20ms by default) on the SystemCore.
 
 When the Nova runs the closed loop, `applyConfig` throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html) for:
 

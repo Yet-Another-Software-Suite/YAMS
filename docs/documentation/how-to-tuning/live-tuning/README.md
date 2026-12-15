@@ -249,7 +249,7 @@ Sometimes you want no closed loop at all, just a voltage. For example, to:
 
 * find the voltage that just starts a mechanism moving
 * check that a positive voltage moves it the way you expect
-* see how fast it goes at 3 V
+* see how fast it goes at 3V
 
 Every motor controller with `TelemetryVerbosity.HIGH` has two keys for this under `NT:/Tuning/<Mechanism>/<Motor>/`:
 
@@ -274,7 +274,7 @@ As in [Use it](./#use-it), for example from `NT:/Tuning/ArmSubsystem/Live Tuning
 {% step %}
 ### Turn it on, then type a voltage
 
-Set `voltage/enabled` to `true`. YAMS stops the closed loop and starts the motor at 0 V, with `voltage/setpoint` set back to `0`, so nothing moves until you type a voltage.
+Set `voltage/enabled` to `true`. YAMS stops the closed loop and starts the motor at 0V, with `voltage/setpoint` set back to `0`, so nothing moves until you type a voltage.
 
 Why the closed loop stops: a closed loop that runs on the SystemCore would replace the voltage on its next loop. That's one with an [LQR](../../understanding/lqr-controllers.md) or an [exponential profile](../../understanding/exponential-profiles/README.md), a velocity trapezoidal profile or another loop a Thrifty Nova can't run, or any closed loop on an A301.
 

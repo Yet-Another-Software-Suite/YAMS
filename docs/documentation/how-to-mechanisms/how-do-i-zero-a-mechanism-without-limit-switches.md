@@ -116,7 +116,7 @@ Put the soft limit at the hard stop. A soft limit inside it stops the mechanism 
 ## Check it
 
 1. Move the mechanism away from the hard stop, then zero it with the method you chose.
-2. Under **NetworkTables > Mechanisms**, the motor's `measurement/position` (or the arm's angle) should read the hard stop position, 0 m here.
+2. Under **NetworkTables > Mechanisms**, the motor's `measurement/position` (or the arm's angle) should read the hard stop position, 0m here.
 3. Send it to a known height and measure with a tape measure: it should match.
 
 ## If it did not work

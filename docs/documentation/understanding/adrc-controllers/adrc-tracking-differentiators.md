@@ -76,25 +76,25 @@ Parameters are passed in order, and any you leave off take their default. The de
 
 ## How they compare
 
-Measured on the TD alone at the 20 ms default period, stepping an arm 90° (a quarter rotation), an elevator 1 m and a flywheel 50 rotations per second. Each cell is how long it took to stay within 2% of the step, and how far it overshot.
+Measured on the TD alone at the 20ms default period, stepping an arm 90° (a quarter rotation), an elevator 1m and a flywheel 50 rotations per second. Each cell is how long it took to stay within 2% of the step, and how far it overshot.
 
 | Method and parameters         | Arm                | Elevator    | Flywheel        | Notes                                                     |
 | ----------------------------- | ------------------ | ----------- | --------------- | --------------------------------------------------------- |
-| `LD` 1 (default)              | 5.8 s, 0%          | 5.8 s, 0%   | 5.8 s, 0%       | Far too slow                                              |
-| `LD` 0.1                      | 0.52 s, 0%         | 0.52 s, 0%  | 0.52 s, 0%      |                                                           |
-| `LD` 0.05                     | 0.22 s, 0%         | 0.22 s, 0%  | 0.22 s, 0%      |                                                           |
-| `INTD` 0.5, 1, 1, 1 (default) | 8.1 s, 17%         | 8.1 s, 16%  | Not within 12 s | Overshoots, and crawls on big steps                       |
-| `INTD` 0.5, 1, 4, 10          | 1.1 s, 0%          | 1.1 s, 0%   | 2.9 s, 0%       | Cruises at 20 loop units per second                       |
-| `INTD` 0.5, 1, 4, 20          | 0.52 s, 0%         | 0.52 s, 0%  | 1.4 s, 0%       | Cruises at 40 loop units per second                       |
-| `EULER` 0.9 (default)         | 0.74 s, 0%         | 0.74 s, 0%  | 0.74 s, 0%      | `yd` jumps to 1.25 rotations per second on the arm's step |
-| `TOD` 4                       | Never holds 2%, 8% | 1.4 s, 8%   | 6.2 s, 1%       | `yd` chatters at rest                                     |
-| `RED` 3, 4                    | 0.40 s, 13%        | 0.76 s, 10% | 5.3 s, 8%       | Overshoots, and `yd` chatters at rest                     |
+| `LD` 1 (default)              | 5.8s, 0%          | 5.8s, 0%   | 5.8s, 0%       | Far too slow                                              |
+| `LD` 0.1                      | 0.52s, 0%         | 0.52s, 0%  | 0.52s, 0%      |                                                           |
+| `LD` 0.05                     | 0.22s, 0%         | 0.22s, 0%  | 0.22s, 0%      |                                                           |
+| `INTD` 0.5, 1, 1, 1 (default) | 8.1s, 17%         | 8.1s, 16%  | Not within 12s | Overshoots, and crawls on big steps                       |
+| `INTD` 0.5, 1, 4, 10          | 1.1s, 0%          | 1.1s, 0%   | 2.9s, 0%       | Cruises at 20 loop units per second                       |
+| `INTD` 0.5, 1, 4, 20          | 0.52s, 0%         | 0.52s, 0%  | 1.4s, 0%       | Cruises at 40 loop units per second                       |
+| `EULER` 0.9 (default)         | 0.74s, 0%         | 0.74s, 0%  | 0.74s, 0%      | `yd` jumps to 1.25 rotations per second on the arm's step |
+| `TOD` 4                       | Never holds 2%, 8% | 1.4s, 8%   | 6.2s, 1%       | `yd` chatters at rest                                     |
+| `RED` 3, 4                    | 0.40s, 13%        | 0.76s, 10% | 5.3s, 8%       | Overshoots, and `yd` chatters at rest                     |
 
 ## Choose and tune one
 
 * **Start with `LD`.** It has one parameter, in seconds, that means the same thing on every mechanism, and it never overshoots.
   * Pick `lambda` so 5.8 × `lambda` is about how long a move should take.
-  * Check the mechanism can reach the peak speed: step ÷ (2.7 × `lambda`). A `lambda` of 0.08 s moves an arm 90° in about 0.46 s, at up to 1.15 rotations per second. A NEO on 60:1 (about 1.5 at most) can follow that.
+  * Check the mechanism can reach the peak speed: step ÷ (2.7 × `lambda`). A `lambda` of 0.08s moves an arm 90° in about 0.46s, at up to 1.15 rotations per second. A NEO on 60:1 (about 1.5 at most) can follow that.
   * Lengthen `lambda` if the motor voltage sits at its limit during a move. Shorten it if the mechanism waits on the TD.
 * **Use `INTD` when step sizes vary a lot,** so big moves cruise at a speed the mechanism can hold, while small ones still land quickly.
   * Leave `alpha` at 0.5.

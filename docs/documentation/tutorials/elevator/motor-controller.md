@@ -208,7 +208,7 @@ In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
 These gains are **placeholders**. `kP` of 4 is 4 volts for each meter of error, and every feedforward gain is 0.
 
-**What to expect with them:** the elevator moves, but with `kG` at 0, only `kP` holds the carriage up. `kP` only pushes when the carriage is below its setpoint, so the carriage sags: in simulation it settles roughly 15 cm below each setpoint. That's expected. You find `kG` in [Step 5: Tune it](tune.md), and the sag goes away.
+**What to expect with them:** the elevator moves, but with `kG` at 0, only `kP` holds the carriage up. `kP` only pushes when the carriage is below its setpoint, so the carriage sags: in simulation it settles roughly 15cm below each setpoint. That's expected. You find `kG` in [Step 5: Tune it](tune.md), and the sag goes away.
 
 Want the details? [Closed loop control](../../reference/editor/config/closed-loop-control.md) and [Feedforward](../../reference/editor/config/feedforward.md)
 {% endstep %}
@@ -381,7 +381,7 @@ In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
 Both take meters, so they need the sprocket from part 2 first: YAMS uses its circumference to turn meters into rotations. That is why [`withDrumRadius`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) comes earlier in the config. In C++, `WithStartingPosition(meters)` and `WithMeasurementLimits` throw an error if `WithMechanismCircumference` has not been called yet, and in Java [`withStartingPosition(meters)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) and [`withSoftLimits(meters)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) do the same without [`withDrumRadius`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).
 
-The lower soft limit here is 0 m, the same as the bottom hard stop and the starting height. That is on purpose: the carriage rests on the bottom stop, and the default command parks it there, so the closed loop never asks for a height below it.
+The lower soft limit here is 0m, the same as the bottom hard stop and the starting height. That is on purpose: the carriage rests on the bottom stop, and the default command parks it there, so the closed loop never asks for a height below it.
 
 Want the details? [Limits and protection](../../reference/editor/config/limits-and-protection.md)
 {% endstep %}
@@ -754,22 +754,13 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 [^1]: The chain's pitch, then the sprocket's teeth: 0.25in x 22 = 5.5in per turn.
 
-    | Chain | Pitch |
-    | ----- | ----- |
-    | #25 | 0.25in |
-    | #35 | 0.375in |
+    #25 chain: 0.25in, #35 chain: 0.375in.
 
-[^2]: kP, in volts per meter of error.
+[^2]: kP, in volts per meter of error. [Step 5](tune.md) tunes it.
 
-    Start at 4, then tune it in [Step 5: Tune it](tune.md).
+[^3]: kS, kG and kV, starting at 0. [Step 5](tune.md) finds kG.
 
-[^3]: kS, kG and kV. Start at 0.
-
-    [Step 5: Tune it](tune.md) finds kG.
-
-[^4]: 0.5m per second top speed, then the acceleration.
-
-    Start slow and raise both.
+[^4]: 0.5m per second top speed, then the acceleration. Start slow.
 
 [^5]: A 3:1 stage, then a 4:1 stage: 12:1 in total.
 
@@ -783,9 +774,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 [^10]: Your SPARK MAX's CAN ID.
 
-[^11]: The wrapper for a SPARK MAX.
-
-    Another controller? The [feature matrix](../../reference/editor/feature-matrix.md) lists its wrapper.
+[^11]: The SPARK MAX wrapper. Other controllers are in the [feature matrix](../../reference/editor/feature-matrix.md).
 
 [^12]: One NEO. Change it to your motor, such as `getKrakenX60(1)`.
 

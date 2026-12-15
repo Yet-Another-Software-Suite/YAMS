@@ -586,7 +586,7 @@ ElevatorSubsystem::ElevatorSubsystem() {
 
 ## Check it
 
-Build the code again. You can already run the simulation as in [step 4](simulate.md): the elevator is drawn with the carriage at 0 m, its starting position. It does not move yet, because nothing gives it a setpoint.
+Build the code again. You can already run the simulation as in [step 4](simulate.md): the elevator is drawn with the carriage at 0m, its starting position. It does not move yet, because nothing gives it a setpoint.
 
 * **[`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) cannot be found:** the import is from the other command framework. Commands v2 uses `yams.commands2.mechanisms.Elevator`, Commands v3 uses `yams.commands3.mechanisms.Elevator`.
 

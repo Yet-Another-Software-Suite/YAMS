@@ -1069,13 +1069,9 @@ Next: [Step 3: Driving](driving.md).
 
 [^3]: The front left drive motor's CAN ID.
 
-[^4]: The CANcoder's reading with the wheel forward, in degrees.
+[^4]: The CANcoder's reading with the wheel forward. Leave 0 until [Step 5](real-robot.md#set-the-absolute-encoder-offsets) measures it.
 
-    Leave 0 for now: [Step 5](real-robot.md#set-the-absolute-encoder-offsets) measures it.
-
-[^5]: 24in forward and 24in left of center.
-
-    Back modules: negative first. Right modules: negative second.
+[^5]: 24in forward and 24in left of center. Back and right modules are negative.
 
 [^6]: The field's center, facing 0° (toward the blue alliance).
 

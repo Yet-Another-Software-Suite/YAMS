@@ -93,7 +93,7 @@ Each tunable value has a read-only value that shows whether your change worked. 
 
 For position control the error is in rotations of the mechanism (or meters with linear closed loop control). For velocity control it is in rotations per second (or meters per second).
 
-**What a kP means in practice.** A rotation is 360 degrees. So a kP of `50` on an arm is 50 V per rotation, or about 0.14 V for every degree of error. With the arm 10 degrees from its setpoint, kP asks for about 1.4 V. Divide by 360 to turn any kP into volts per degree.
+**What a kP means in practice.** A rotation is 360 degrees. So a kP of `50` on an arm is 50V per rotation, or about 0.14V for every degree of error. With the arm 10 degrees from its setpoint, kP asks for about 1.4V. Divide by 360 to turn any kP into volts per degree.
 
 </details>
 
@@ -192,7 +192,7 @@ Read-only keys are under `NT:/Mechanisms`. Keys marked **tunable** also have an 
   * Tunable copy under `NT:/Tuning`: No.
 * **`closedloop/period`**
   * Unit (read): Seconds (s)
-  * Description: How often the closed loop runs: 1 ms on the motor controller, or the closed loop control period on the SystemCore.
+  * Description: How often the closed loop runs: 1ms on the motor controller, or the closed loop control period on the SystemCore.
   * Tunable copy under `NT:/Tuning`: No.
 * **`current/supply`**
   * Unit (read): Amps (A)

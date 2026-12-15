@@ -27,7 +27,7 @@ The shooter and the feeder are separate subsystems, one YAMS mechanism each, so 
 
 Use the tutorial's shooter config as it is. Its gearing and gains are what let the wheel reach the shot speed:
 
-* a NEO through a 1.5:1 reduction tops out near 3800 RPM at the wheel
+* a NEO through a 1.5:1 reduction tops out near 3800RPM at the wheel
 * a `kV` of 0.19 volts per rotation per second gets close to the target on feedforward alone
 * a `kP` of 0.2 fixes the rest, and recovers after each shot
 
@@ -104,7 +104,7 @@ Declare both in `ShooterSubsystem.hpp`, as the [tutorial's commands step](../tut
 {% endtab %}
 {% endtabs %}
 
-The tutorial's `atSpeed` uses a 50 RPM tolerance and no debounce, which is fine for watching the wheel. Feeding needs the wider tolerance and the debounce: see the next step.
+The tutorial's `atSpeed` uses a 50RPM tolerance and no debounce, which is fine for watching the wheel. Feeding needs the wider tolerance and the debounce: see the next step.
 
 **Check it:** the code builds.
 {% endstep %}
@@ -114,13 +114,13 @@ The tutorial's `atSpeed` uses a 50 RPM tolerance and no debounce, which is fine 
 
 Every shot takes speed out of the wheel, and the speed overshoots and rings as the closed loop brings it back.
 
-* The 100 RPM tolerance keeps `ready` false while the wheel is too slow or too fast.
+* The 100RPM tolerance keeps `ready` false while the wheel is too slow or too fast.
 * The speed still passes through the tolerance for an instant on each swing. The 0.1 second debounce ignores that: `ready` only turns true once the speed has stayed inside the tolerance.
 * Without the debounce, the feeder pulses while the wheel is still ringing.
 
 For a plain boolean outside of a `Trigger`, [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) also has [`isNear(speed, tolerance)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#state-queries).
 
-**Check it:** you know the shot speed you will use, and it is well below the wheel's top speed of about 3800 RPM.
+**Check it:** you know the shot speed you will use, and it is well below the wheel's top speed of about 3800RPM.
 {% endstep %}
 
 {% step %}
@@ -190,13 +190,13 @@ driverController.RightTrigger().WhileTrue(shooter.SpinUp(3000_rpm));
 
 ## Check it
 
-1. Start the simulation, and graph `NT:/Mechanisms/Shooter/ShooterMotor/mechanism/velocity` (rotations per second; 3000 RPM is 50) and the feeder's `NT:/Mechanisms/Feeder/FeederMotor/motor/outputVoltage` in AdvantageScope. `Feeder` and `FeederMotor` are the telemetry names you gave the feeder's configs.
+1. Start the simulation, and graph `NT:/Mechanisms/Shooter/ShooterMotor/mechanism/velocity` (rotations per second; 3000RPM is 50) and the feeder's `NT:/Mechanisms/Feeder/FeederMotor/motor/outputVoltage` in AdvantageScope. `Feeder` and `FeederMotor` are the telemetry names you gave the feeder's configs.
 2. Hold the right trigger. The shooter's speed should rise to about 50 rotations per second.
 3. The feeder's voltage should go to 8 volts only after the shooter's speed has settled, not while it is still climbing.
 
 ## If it did not work
 
-* **The wheel settles below 3000 RPM and the feeder never runs.** `kV` is too low (or 0). Raise it until the wheel gets close on its own, then tune `kP`.
-* **The wheel never gets near 3000 RPM, even at full voltage.** The gearing is too slow. Check [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement): the motor's free speed divided by the reduction must be well above the shot speed.
-* **The feeder pulses on and off.** The tolerance is too tight, or the debounce is missing. Try 100 to 150 RPM and 0.1 seconds.
+* **The wheel settles below 3000RPM and the feeder never runs.** `kV` is too low (or 0). Raise it until the wheel gets close on its own, then tune `kP`.
+* **The wheel never gets near 3000RPM, even at full voltage.** The gearing is too slow. Check [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement): the motor's free speed divided by the reduction must be well above the shot speed.
+* **The feeder pulses on and off.** The tolerance is too tight, or the debounce is missing. Try 100 to 150RPM and 0.1 seconds.
 * **Something else.** See [Troubleshooting](../tutorials/troubleshooting.md).

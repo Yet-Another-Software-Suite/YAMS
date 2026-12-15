@@ -52,7 +52,7 @@ Connect a controller and enable teleop (for Commands v3, pick the **Power Health
 
 Drive back and forth at full speed. The current jumps each time the wheels speed up, and the voltage dips with it. `RemainingSoC` creeps down from 1.0.
 
-**Check it:** the voltage dips while the robot speeds up. A full simulated battery driving only a drivetrain may stay above 11 V, where the throttle stays at 1.0. To see the throttle react, set `THROTTLE_START_VOLTAGE` in `Constants` to `Volts.of(12.5)` for a moment: the throttle scale now drops below 1.0 every time the voltage dips.
+**Check it:** the voltage dips while the robot speeds up. A full simulated battery driving only a drivetrain may stay above 11V, where the throttle stays at 1.0. To see the throttle react, set `THROTTLE_START_VOLTAGE` in `Constants` to `Volts.of(12.5)` for a moment: the throttle scale now drops below 1.0 every time the voltage dips.
 {% endstep %}
 {% endstepper %}
 
@@ -218,7 +218,7 @@ The example adds up the current of only the swerve drive's eight motors. To coun
 {% step %}
 ### Match the brownout voltage
 
-Set `BROWNOUT_RAIL_VOLTAGE` to the brownout voltage, the first argument, that you pass to `RobotController.setBrownoutVoltages(...)`. If you never call it, leave the example's 6.75 V.
+Set `BROWNOUT_RAIL_VOLTAGE` to the brownout voltage, the first argument, that you pass to `RobotController.setBrownoutVoltages(...)`. If you never call it, leave the example's 6.75V.
 
 **Check it:** the robot starts without an error, and `PowerHealth/State` reads `NOMINAL` with the robot disabled on a charged battery.
 {% endstep %}
@@ -234,7 +234,7 @@ With a freshly charged battery, drive as hard as you would in a match for a minu
 {% step %}
 ### Set the warning and the emergency
 
-`WARNING_VOLTAGE` (10.5 V in the example) and `EMERGENCY_VOLTAGE` (9.5 V) only change `PowerHealth/State`. Your code can use it to warn the driver, or to turn off a mechanism that is not needed. Keep the warning between the lowest voltage from the hard run and the emergency voltage. If the state flickers between two values, raise `HYSTERESIS_VOLTAGE` (0.30 V) a little.
+`WARNING_VOLTAGE` (10.5V in the example) and `EMERGENCY_VOLTAGE` (9.5V) only change `PowerHealth/State`. Your code can use it to warn the driver, or to turn off a mechanism that is not needed. Keep the warning between the lowest voltage from the hard run and the emergency voltage. If the state flickers between two values, raise `HYSTERESIS_VOLTAGE` (0.30V) a little.
 
 **Check it:** on a well used practice battery, hard driving moves `PowerHealth/State` to `LOW_VOLTAGE_WARNING`, and it does not flicker back and forth.
 {% endstep %}
@@ -260,12 +260,10 @@ With a freshly charged battery, drive as hard as you would in a match for a minu
 
 * **The voltage never drops in simulation.** Check that [`BatterySim.enableDischarge(...)`](../../../api-reference/java-reference/sensor/battery-sim.md#discharge-simulation) runs in the `Robot` constructor. Check that the drive's simulation runs too: [`drive.simIterate()`](../../../api-reference/java-reference/swerve/swerve-drive.md#lifecycle) in `simulationPeriodic()`, or in Commands v3, the `Notifier` that `simulationInit()` starts.
 * **The state of charge falls faster than the battery really drains, on SPARK MAX or SPARK Flex.** SPARKs don't report supply current ([`getSupplyCurrent()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#electrical) is empty). So the example uses the stator current, which is higher than the battery's current at low speed. For a true count on a real robot, give the monitor the power distribution board's total instead: `Amps.of(powerDistribution.getTotalCurrent())`.
-* **The robot feels slow on a fresh battery.** The throttle starts dropping below `THROTTLE_START_VOLTAGE` (11.0 V). If your battery sags below that during normal hard driving, lower it as in [Record a hard run on a fresh battery](#record-a-hard-run-on-a-fresh-battery).
+* **The robot feels slow on a fresh battery.** The throttle starts dropping below `THROTTLE_START_VOLTAGE` (11.0V). If your battery sags below that during normal hard driving, lower it as in [Record a hard run on a fresh battery](#record-a-hard-run-on-a-fresh-battery).
 * **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).
 
-[^1]: The charge used so far, in amp-hours.
-
-    Against `BATTERY_CAPACITY_AH`, it gives the state of charge.
+[^1]: The charge used so far, in amp-hours, against `BATTERY_CAPACITY_AH`.
 
 [^2]: The voltage must stay low for the whole debounce, so a short dip doesn't count.
 

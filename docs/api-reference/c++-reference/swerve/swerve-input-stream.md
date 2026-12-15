@@ -57,11 +57,11 @@ All builder methods return `SwerveInputStream&` for chaining.
 
 | Method                       | Signature                                                               | Description                                                             |
 | ---------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `WithMaximumLinearVelocity`  | `WithMaximumLinearVelocity(wpi::units::meters_per_second_t velocity)`   | Maximum chassis translational speed. Default is 4 m/s.                  |
+| `WithMaximumLinearVelocity`  | `WithMaximumLinearVelocity(wpi::units::meters_per_second_t velocity)`   | Maximum chassis translational speed. Default is 4m/s.                  |
 | `WithMaximumAngularVelocity` | `WithMaximumAngularVelocity(wpi::units::radians_per_second_t velocity)` | Maximum chassis rotational speed. Default is 2 pi rad/s (1 rotation/s). |
 
 {% hint style="info" %}
-A stream copies `SwerveDriveConfig::WithMaximumChassisSpeed(...)`'s value (if set) into its own maximum fields once, at construction time; otherwise it starts from its own defaults (4 m/s, 2 pi rad/s). Calling `WithMaximumLinearVelocity(...)`/`WithMaximumAngularVelocity(...)` afterward overrides that value for this stream and takes effect immediately; the drive's config is not re-checked after construction.
+A stream copies `SwerveDriveConfig::WithMaximumChassisSpeed(...)`'s value (if set) into its own maximum fields once, at construction time; otherwise it starts from its own defaults (4m/s, 2 pi rad/s). Calling `WithMaximumLinearVelocity(...)`/`WithMaximumAngularVelocity(...)` afterward overrides that value for this stream and takes effect immediately; the drive's config is not re-checked after construction.
 {% endhint %}
 
 ### Axis configuration

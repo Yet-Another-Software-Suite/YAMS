@@ -87,7 +87,7 @@ In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 ### Try it
 
-Bind it to a button to see it work. The right bumper here shoots at 3000 RPM with half the most backspin: the upper wheel at 2625 RPM and the lower at 3375 RPM.
+Bind it to a button to see it work. The right bumper here shoots at 3000RPM with half the most backspin: the upper wheel at 2625RPM and the lower at 3375RPM.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -124,7 +124,7 @@ driverController.RightBumper().OnTrue(doubleFlywheel.SetSpinShot(3000_rpm, 0.5))
 {% endtab %}
 {% endtabs %}
 
-**Check it:** in simulation, graph the two speeds as in [step 2](commands.md#check-it-in-simulation) and press the right bumper. The upper line settles at about 44 rotations per second (2625 RPM) and the lower at about 56 (3375 RPM).
+**Check it:** in simulation, graph the two speeds as in [step 2](commands.md#check-it-in-simulation) and press the right bumper. The upper line settles at about 44 rotations per second (2625RPM) and the lower at about 56 (3375RPM).
 
 ### The complete file
 

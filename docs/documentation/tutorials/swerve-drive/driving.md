@@ -1230,7 +1230,7 @@ In simulation, [`drive.getSimPose()`](https://yams.yassrobotics.com/api-referenc
 3. Show the field. In AdvantageScope (**File > Connect to Simulator**), drag `NT:/Mechanisms/swerve/pose` onto a **2D Field** tab. On an Elastic dashboard, add `NT:/Mechanisms/swerve/field` instead: it is the `Field2d` from [`drive.getField2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose).
 4. Press **Teleoperated** in the Sim GUI's **Robot State**. In Commands v3, pick the `ExampleTeleop` op mode first.
 
-**What you should see:** left stick forward drives the robot toward the blue alliance (+X) at up to 1 m/s. Left stick left drives it toward the scoring table (+Y), and right stick left turns it counter-clockwise. Hold the left bumper and it drives to (3, 3), facing 30 degrees.
+**What you should see:** left stick forward drives the robot toward the blue alliance (+X) at up to 1m/s. Left stick left drives it toward the scoring table (+Y), and right stick left turns it counter-clockwise. Hold the left bumper and it drives to (3, 3), facing 30 degrees.
 
 **If not:**
 
@@ -1247,9 +1247,7 @@ More fixes are on [Troubleshooting](../troubleshooting.md).
 * [Swerve Input Stream](../../reference/swerve-input-stream/): everything the stream can do, including heading control and aiming
 * [Swerve Drive](../../understanding/swerve-drive/): vision measurements, odometry, auto-align and more
 
-[^1]: 1m/s at full stick: slow for the first drives.
-
-    Raise it after [Step 5](real-robot.md).
+[^1]: 1m/s at full stick, slow for the first drives.
 
 [^2]: 360° per second at full stick.
 
@@ -1258,5 +1256,3 @@ More fixes are on [Troubleshooting](../troubleshooting.md).
 [^4]: 3m, 3m, facing 30°. Pick a useful spot on your field.
 
 [^5]: Makes the way the robot faces now 0°.
-
-    Use a button the driver won't hit by accident.

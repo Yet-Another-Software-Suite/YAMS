@@ -234,7 +234,7 @@ input.withMaximumAngularVelocity(DegreesPerSecond.of(360));
 ```
 
 {% hint style="info" %}
-A stream copies [`SwerveDriveConfig.withMaximumChassisSpeed(...)`](../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods)'s value, if set, into its own maximum fields once, when it's built. If the drive has no maximum configured, the stream starts from its own defaults instead: 4 m/s and 1 rotation/s. Calling [`withMaximumLinearVelocity(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits)/[`withMaximumAngularVelocity(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits) afterward overrides that starting value for this stream only, and takes effect immediately. The drive's config is never checked again after the stream is built, so the override sticks.
+A stream copies [`SwerveDriveConfig.withMaximumChassisSpeed(...)`](../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods)'s value, if set, into its own maximum fields once, when it's built. If the drive has no maximum configured, the stream starts from its own defaults instead: 4m/s and 1 rotation/s. Calling [`withMaximumLinearVelocity(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits)/[`withMaximumAngularVelocity(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits) afterward overrides that starting value for this stream only, and takes effect immediately. The drive's config is never checked again after the stream is built, so the override sticks.
 {% endhint %}
 
 ## Controller axes

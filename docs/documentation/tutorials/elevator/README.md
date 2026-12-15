@@ -36,11 +36,11 @@ This [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mec
 * A `SparkMax` driving one NEO controls the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator)
 * A `12:1` gearbox on the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator)
 * \#25 chain on a 22 tooth sprocket lifts the carriage
-* Holding the bottom face button (`A` on an Xbox controller) takes the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) to 0.5 m
-* Holding the right face button (`B` on an Xbox controller) takes the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) to 1 m
+* Holding the bottom face button (`A` on an Xbox controller) takes the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) to 0.5m
+* Holding the right face button (`B` on an Xbox controller) takes the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) to 1m
 * Holding the left face button (`X` on an Xbox controller) drives the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) up
 * Holding the top face button (`Y` on an Xbox controller) drives the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) down
-* With no button held, the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) goes to 0 m
+* With no button held, the [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) goes to 0m
 
 ## The steps
 

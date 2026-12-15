@@ -33,12 +33,12 @@ These are only places to start, so you can see which way to go. Tune `kS` and `k
 
 * **`kG`**
   * Start at: `0`
-  * Change it: Raise in 0.05 V steps until the arm (held level) or the elevator stays where it is.
+  * Change it: Raise in 0.05V steps until the arm (held level) or the elevator stays where it is.
 * **`kS`**
   * Start at: `0`
-  * Change it: Raise in 0.05 V steps until the mechanism is just about to move, then back off a little.
+  * Change it: Raise in 0.05V steps until the mechanism is just about to move, then back off a little.
 * **`kV`**
-  * Start at: 12 V divided by the mechanism's free speed.
+  * Start at: 12V divided by the mechanism's free speed.
   * Change it: Raise if the speed settles below the setpoint, lower if it settles above.
 * **`kA`**
   * Start at: `0`

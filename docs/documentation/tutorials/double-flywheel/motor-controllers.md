@@ -122,14 +122,14 @@ m_upperConfig
 
 The gains are **placeholders** worked out from the motor:
 
-* A Kraken X60 turns at most about 6000 RPM (100 rotations per second) on 12 volts. With no gearbox the wheel does too, so `kV` is 12 / 100 = `0.12` volts for each rotation per second.
+* A Kraken X60 turns at most about 6000RPM (100 rotations per second) on 12 volts. With no gearbox the wheel does too, so `kV` is 12 / 100 = `0.12` volts for each rotation per second.
 * `kS` of `0.1` is a guess at the voltage friction takes.
 
-The [Shooter/FlyWheels](../shooter-flywheels/motor-controller.md) tutorial has a different `kV` (0.19), because it uses a NEO (about 5676 RPM) through 1.5:1 gearing. Its wheel tops out near 63 rotations per second, and 12 / 63 = 0.19.
+The [Shooter/FlyWheels](../shooter-flywheels/motor-controller.md) tutorial has a different `kV` (0.19), because it uses a NEO (about 5676RPM) through 1.5:1 gearing. Its wheel tops out near 63 rotations per second, and 12 / 63 = 0.19.
 
 **What to expect with them:** in simulation each wheel reaches its preset in well under a second and holds it close to the setpoint. Tune them for your robot with [the shooter tutorial's tune step](../shooter-flywheels/tune.md).
 
-[`withMomentOfInertia`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) takes the wheel's moment of inertia in kg m². For a solid wheel it's 0.5 x mass x radius squared: 0.5 x 0.45 kg x (0.0508 m)² for a 4 inch, 1 pound wheel.
+[`withMomentOfInertia`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) takes the wheel's moment of inertia in kg m². For a solid wheel it's 0.5 x mass x radius squared: 0.5 x 0.45kg x (0.0508m)² for a 4 inch, 1 pound wheel.
 
 There's also a [`withMomentOfInertia(length, mass)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) version, but it treats the length as an arm swinging from one end (1/3 x mass x length²), so it doesn't fit a wheel.
 
@@ -824,13 +824,9 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 * **`TalonFX` or `TalonFXWrapper` cannot be found:** Phoenix 6 is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
 * **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
 
-[^1]: kP, in volts per wheel rotation per second of error.
+[^1]: kP, in volts per wheel rotation per second of error. [Step 5](tune.md) tunes it.
 
-    A placeholder: [Step 5: Tune it](tune.md) tunes it.
-
-[^2]: kS, kV and kA. kV is 12V divided by top speed:
-
-    12 / 100 rotations per second = 0.12.
+[^2]: kS, kV and kA. kV = 12V / 100 rotations per second = 0.12.
 
 [^3]: `1`: the wheel is on the motor's shaft.
 
@@ -844,9 +840,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 [^8]: The upper TalonFX's CAN ID.
 
-[^9]: The wrapper for a TalonFX.
-
-    Another controller? The [feature matrix](../../reference/editor/feature-matrix.md) lists its wrapper.
+[^9]: The TalonFX wrapper. Other controllers are in the [feature matrix](../../reference/editor/feature-matrix.md).
 
 [^10]: One Kraken X60. Change it to your motor and count.
 

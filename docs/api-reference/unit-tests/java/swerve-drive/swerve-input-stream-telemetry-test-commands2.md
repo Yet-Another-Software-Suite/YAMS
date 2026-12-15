@@ -7,7 +7,7 @@ Checks `SwerveInputStream.withTelemetry` in Commands v2: what each [`TelemetryVe
 
 ## Setup
 
-* A simulated four module drive on SPARK MAX motor controllers, built once for the class since the streams only read it. It has a maximum speed of 4.5 m/s and 540 deg/s, and a rotation controller.
+* A simulated four module drive on SPARK MAX motor controllers, built once for the class since the streams only read it. It has a maximum speed of 4.5m/s and 540 deg/s, and a rotation controller.
 * Each test names its stream uniquely and closes its telemetry afterward. Writing to a tuning entry from the test stands in for the dashboard, and one call to `applyTuningValues` stands in for one loop of the Live Tuning command.
 
 ## Tests
@@ -16,12 +16,12 @@ Checks `SwerveInputStream.withTelemetry` in Commands v2: what each [`TelemetryVe
 * **`midPublishesTheConfigurationReadOnly`**: At `MID` the stream publishes its deadband, translation scale and maximum linear velocity, but nothing for tuning and no Live Tuning command. A scale changed in code is published the next time the stream is read.
 * **`highPublishesTuningValuesAndTheLiveTuningCommand`**: At `HIGH` the tuning table shows the deadband, translation and rotation scales, maximum linear and angular velocities, translation and rotation cubing, and alliance and robot relative control, matching the stream. The Live Tuning command exists and is on the dashboard.
 * **`readingTheStreamPublishesTheMode`**: Reading a stream with heading control turned on publishes the `HEADING` mode.
-* **`midPublishesTheRotationControllerInputsWhileAligning`**: At `MID`, while driving by angular velocity, the rotation controller's measurement and setpoint are not published and the getters are empty. Aiming at (1, 1) from the origin publishes a measurement of 0 and a setpoint of π/4 rad, and the getters return them. Heading control to -90° publishes a setpoint of -π/2. Turning both off clears them again.
+* **`midPublishesTheRotationControllerInputsWhileAligning`**: At `MID`, while driving by angular velocity, the rotation controller's measurement and setpoint are not published and the getters are empty. Aiming at (1, 1) from the origin publishes a measurement of 0 and a setpoint of π/4rad, and the getters return them. Heading control to -90° publishes a setpoint of -π/2. Turning both off clears them again.
 * **`dashboardEditsApplyOnlyWhileLiveTuningRuns`**: A deadband edited on the dashboard is not applied before Live Tuning runs, is applied while it runs, and later edits are not applied after it stops.
 * **`dashboardEditsAreAppliedToTheStream`**: dashboard edits to every tuning value (deadband, scales, maximum velocities, cubing, alliance and robot relative):
   * are applied to the stream, and stay applied on later loops
   * turning a feature off on the dashboard turns it off in the stream
-* **`tunedMaximumVelocitiesOverrideTheDriveConfig`**: Full stick gives the drive's 4.5 m/s. Tuned maximums of 2 m/s and 3 rad/s replace the drive's in the output.
+* **`tunedMaximumVelocitiesOverrideTheDriveConfig`**: Full stick gives the drive's 4.5m/s. Tuned maximums of 2m/s and 3rad/s replace the drive's in the output.
 * **`tunedDeadbandChangesTheOutput`**: A stick at 0.3 drives forward, and a tuned deadband of 0.5 brings the output to 0.
 * **`tunedScalesChangeTheOutput`**: Tuned translation and rotation scales of 0.5 and 0.25 scale the full stick output by the same amounts.
 * **`tunedCubingChangesTheOutput`**: Tuned rotation cubing turns a 0.5 rotation stick into 0.125 of the maximum angular velocity.

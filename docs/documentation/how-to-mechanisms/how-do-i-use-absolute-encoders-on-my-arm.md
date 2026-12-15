@@ -326,9 +326,7 @@ Send the arm to an angle: [How do I set an arm's target angle?](how-to-set-an-ar
 
 [^2]: `true` if the reading goes down when the motor turns positive. See [Check your inversion](#check-your-inversion).
 
-[^3]: The encoder's reading with the arm level, in degrees.
-
-    Yours comes from [Find your zero offset](#find-your-zero-offset).
+[^3]: The encoder's reading with the arm level, in degrees. See [Find your zero offset](#find-your-zero-offset).
 
 [^4]: Wraps at ±0.5 rotations. Keep the wrap point outside the arm's travel.
 

@@ -530,4 +530,4 @@ public class ShooterMechanism implements Mechanism {
 
 Create it with `new ShooterSubsystem(ShooterIOTalonFX::new)` (or `new ShooterMechanism(...)`), with the same replay check as the arm.
 
-**Check:** in simulation, run [`setVelocity(RPM.of(3000))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control). `AdvantageKit/Shooter/VelocityRotationsPerSec` rises to about `50` (3000 RPM) within about four seconds.
+**Check:** in simulation, run [`setVelocity(RPM.of(3000))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#control). `AdvantageKit/Shooter/VelocityRotationsPerSec` rises to about `50` (3000RPM) within about four seconds.

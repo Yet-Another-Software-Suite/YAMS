@@ -87,13 +87,13 @@ wpi::cmd::CommandPtr DoubleFlywheelSubsystem::SetFlywheelSpeeds(
 {% step %}
 ### Preset shots
 
-Each preset is that one command with two speeds filled in. Stop is different: it sets a duty cycle of 0, so the wheels coast down. A 0 RPM setpoint would also stop them, but the closed loop would brake them hard to get there.
+Each preset is that one command with two speeds filled in. Stop is different: it sets a duty cycle of 0, so the wheels coast down. A 0RPM setpoint would also stop them, but the closed loop would brake them hard to get there.
 
 | Preset        | Upper    | Lower    | Spin     |
 | ------------- | -------- | -------- | -------- |
-| Neutral shot  | 3000 RPM | 3000 RPM | none     |
-| Backspin shot | 2500 RPM | 3500 RPM | backspin |
-| Topspin shot  | 3500 RPM | 2500 RPM | topspin  |
+| Neutral shot  | 3000RPM | 3000RPM | none     |
+| Backspin shot | 2500RPM | 3500RPM | backspin |
+| Topspin shot  | 3500RPM | 2500RPM | topspin  |
 | Stop          | coast    | coast    |          |
 
 <figure><img src="../../.gitbook/assets/tutorial-double-flywheel-spin.gif" alt="Animation of a ball passing between an upper and a lower flywheel, three times. With both at 3000 RPM the ball leaves with no spin and flies straight. With the lower flywheel faster, 3500 against 2500 RPM, it leaves with backspin and its path lifts. With the upper flywheel faster it leaves with topspin and its path dips."><figcaption><p>The faster wheel drags its side of the ball forward. Lower wheel faster is backspin; upper wheel faster is topspin.</p></figcaption></figure>
@@ -956,15 +956,13 @@ There is no [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-refere
 
 **What you should see:**
 
-* **A** (no spin): both lines rise to 50 (3000 RPM) and stay together.
-* **B** (backspin): the upper line settles at about 42 (2500 RPM) and the lower at about 58 (3500 RPM).
+* **A** (no spin): both lines rise to 50 (3000RPM) and stay together.
+* **B** (backspin): the upper line settles at about 42 (2500RPM) and the lower at about 58 (3500RPM).
 * **X** (topspin): the other way round.
 * **Y**: both lines fall back toward 0 as the wheels coast down.
 
 If a line stays at 0, check that [`setupTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) and [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) are called for that motor, as in step 1. More problems and fixes: [Troubleshooting](../troubleshooting.md).
 
-[^1]: 3000 RPM on both wheels: no spin.
-
-    Use the shots your robot needs.
+[^1]: 3000RPM on both wheels: no spin.
 
 [^2]: Starts the shot with one press. It runs until another shot replaces it.

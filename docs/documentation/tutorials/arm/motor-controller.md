@@ -651,17 +651,11 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 * **`SparkMax` cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
 * **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
 
-[^1]: kP, in volts per arm rotation of error.
+[^1]: kP, in volts per arm rotation of error. Tune it with [Live tuning](../../how-to-tuning/live-tuning/).
 
-    Start at 50, then tune it with [Live tuning](../../how-to-tuning/live-tuning/).
+[^2]: kS, kG and kV, starting at 0. [Step 5](tune.md) finds kG.
 
-[^2]: kS, kG and kV. Start at 0.
-
-    [Step 5: Tune it](tune.md) finds kG.
-
-[^3]: 90° per second top speed, then the acceleration.
-
-    Start slow and raise both.
+[^3]: 90° per second top speed, then the acceleration. Start slow.
 
 [^4]: A 3:1 stage, then a 4:1 stage: 12:1 in total.
 
@@ -675,9 +669,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 [^9]: Your SPARK MAX's CAN ID.
 
-[^10]: The wrapper for a SPARK MAX.
-
-    Another controller? The [feature matrix](../../reference/editor/feature-matrix.md) lists its wrapper.
+[^10]: The SPARK MAX wrapper. Other controllers are in the [feature matrix](../../reference/editor/feature-matrix.md).
 
 [^11]: One NEO. Change it to your motor, such as `getKrakenX60(1)`.
 

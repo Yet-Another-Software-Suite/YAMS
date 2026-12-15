@@ -191,7 +191,7 @@ shooter.SetDefaultCommand(shooter.Set(<a data-footnote-ref href="#user-content-f
 
 `whileTrue` runs a command for as long as its button is held, and cancels it on release. The default command then takes back over.
 
-<figure><img src="../../.gitbook/assets/tutorial-shooter-buttons.gif" alt="Animation of the four face buttons of a controller, the flywheel, and the command that is running. With no button held the default command runs: a duty cycle of 0, so the flywheel coasts. While A is held its command runs: hold the flywheel at a speed, shown as 60 RPM. While B is held: hold it at a faster speed, shown as 300 RPM. While X is held the flywheel is driven at a 30 percent duty cycle with the closed loop off. Each time a button is released the default command takes back over."><figcaption><p>A held button owns the flywheel. Let go, and the default command lets it coast down. The animation shows slower speeds than the 2000 and 3000 RPM used on this page; the buttons work the same way.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/tutorial-shooter-buttons.gif" alt="Animation of the four face buttons of a controller, the flywheel, and the command that is running. With no button held the default command runs: a duty cycle of 0, so the flywheel coasts. While A is held its command runs: hold the flywheel at a speed, shown as 60 RPM. While B is held: hold it at a faster speed, shown as 300 RPM. While X is held the flywheel is driven at a 30 percent duty cycle with the closed loop off. Each time a button is released the default command takes back over."><figcaption><p>A held button owns the flywheel. Let go, and the default command lets it coast down. The animation shows slower speeds than the 2000 and 3000RPM used on this page; the buttons work the same way.</p></figcaption></figure>
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -834,12 +834,10 @@ Build the code. If it builds, every button is bound. Next you run it and press t
 
 [^1]: 0: the wheel coasts to a stop when idle.
 
-[^2]: 2000 RPM. Stay under the top speed, about 3784 RPM here.
+[^2]: 2000RPM. Stay under the top speed, about 3784RPM here.
 
 [^3]: 30% power, with the closed loop off.
 
-[^4]: Runs the command only while the button is held.
-
-    Use `onTrue` instead to keep it running after a single press.
+[^4]: Runs only while the button is held. `onTrue` keeps it running after one press.
 
 [^5]: 30% power the other way.

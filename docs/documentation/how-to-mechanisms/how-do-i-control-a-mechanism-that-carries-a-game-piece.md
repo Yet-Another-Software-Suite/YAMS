@@ -40,10 +40,10 @@ How much changes depends on the mechanism: how heavy the game piece is next to t
 
 * **Elevator**
   * `kG` with the game piece: `kG` empty × (carriage weight + game piece weight) / carriage weight.
-  * Example: A 1 kg game piece on a 4 kg carriage: 25% more.
+  * Example: A 1kg game piece on a 4kg carriage: 25% more.
 * **Arm**
   * `kG` with the game piece: `kG` empty × (arm weight × arm's center of mass distance + game piece weight × its distance) / (arm weight × arm's center of mass distance)
-  * Example: A 1 kg game piece 0.6 m out, on a 3 kg arm with its center of mass 0.3 m out: 67% more.
+  * Example: A 1kg game piece 0.6m out, on a 3kg arm with its center of mass 0.3m out: 67% more.
 * **Arm on an elevator**
   * `kG` with the game piece: The elevator's `kG` goes up with the arm and game piece, whatever the arm's angle.
 * **Shooter flywheel**
@@ -70,7 +70,7 @@ Measure the loaded gains on the robot, by driving the motor at a voltage with li
 
 Load a game piece, and move the mechanism to where gravity pulls hardest: an arm level, or an elevator at any height. Start the `Live Tuning` command and turn `voltage/enabled` on, so that only the voltage you type holds it from here on.
 
-**Check it:** the mechanism drifts down slowly at 0 V, and moves when you type a voltage.
+**Check it:** the mechanism drifts down slowly at 0V, and moves when you type a voltage.
 {% endstep %}
 
 {% step %}

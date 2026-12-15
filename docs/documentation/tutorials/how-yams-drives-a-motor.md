@@ -64,7 +64,7 @@ in the above documentation, the shaft is incorrectly called a rotor...
 
 ## Where the loop runs
 
-The closed loop runs either on the motor controller itself, every millisecond, or on the SystemCore, every 20 ms by default. Which one depends on the motor controller and your options:
+The closed loop runs either on the motor controller itself, every millisecond, or on the SystemCore, every 20ms by default. Which one depends on the motor controller and your options:
 
 * a TalonFX or Thrifty Nova runs PID and trapezoidal profiles itself
 * an LQR runs on the SystemCore, on every motor controller
@@ -74,7 +74,7 @@ You don't call anything either way. It matters for a few options, and for tuning
 
 ## Units of your gains
 
-Write every gain in mechanism units: **volts per mechanism rotation**, or **volts per meter** for an elevator or another mechanism that moves in a line. A `kP` of 4 on an arm means 4 V of output for each full rotation of error, which is about 0.1 V for each 10° off. A feedforward `kV` of 2 means 2 V for each rotation per second.
+Write every gain in mechanism units: **volts per mechanism rotation**, or **volts per meter** for an elevator or another mechanism that moves in a line. A `kP` of 4 on an arm means 4V of output for each full rotation of error, which is about 0.1V for each 10° off. A feedforward `kV` of 2 means 2V for each rotation per second.
 
 YAMS converts your gains to whatever each motor controller uses, so the same numbers behave the same on a SPARK, a Talon, a Nova or an A301. You never multiply by the gear ratio yourself.
 

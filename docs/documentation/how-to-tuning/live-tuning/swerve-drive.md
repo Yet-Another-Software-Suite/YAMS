@@ -203,7 +203,7 @@ Set `modules/drive/feedback/p`, `i` and `d` to 0 so you can see what the feedfor
 
 Type a very small velocity, such as `0.1`, into `NT:/Tuning/<name>/modules/drive/velocity`. That key is the setpoint velocity for every drive motor, in meters per second. Raise `modules/drive/feedforward/s` until the wheels just start to turn, then back it off slightly.
 
-**Check it:** at 0.1 m/s the wheels barely turn, or just stop.
+**Check it:** at 0.1m/s the wheels barely turn, or just stop.
 {% endstep %}
 
 {% step %}
@@ -233,7 +233,7 @@ Take the robot off the blocks and set `modules/drive/inplace` to `true`. The mod
 {% step %}
 ### Save the gains and turn the mode off
 
-Copy the gains into the drive motor's [`withClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), then set `modules/drive/enabled` to `false`. The drive motors are commanded to 0 m/s once it is off.
+Copy the gains into the drive motor's [`withClosedLoopController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), then set `modules/drive/enabled` to `false`. The drive motors are commanded to 0m/s once it is off.
 
 **Check it:** after restarting the code, the drive gains under `NT:/Tuning/<name>/modules/drive/` show your values.
 {% endstep %}

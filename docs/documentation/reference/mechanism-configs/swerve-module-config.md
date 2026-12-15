@@ -144,7 +144,7 @@ config.withCosineCompensation(true);
 
 ## `withVelocityDeadband`
 
-A wheel asked to go slower than this stops and holds its angle. The default is 0.1 m/s.
+A wheel asked to go slower than this stops and holds its angle. The default is 0.1m/s.
 
 <figure><img src="../../.gitbook/assets/swerve-velocity-deadband.gif" alt="Animation of a wheel whose requested speed sweeps up and down. Inside the velocity deadband the commanded speed is zero and the wheel is stopped"><figcaption><p>Requested and commanded wheel speed with the default deadband.</p></figcaption></figure>
 
