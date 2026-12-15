@@ -282,7 +282,7 @@ In `RobotContainer.java`, in `configureBindings()`:
 
 <pre class="language-java" data-title="RobotContainer.java: in configureBindings()"><code class="lang-java">// Drive to a pose on the field while the left bumper is held.
 driverController.leftBumper().whileTrue(drive.driveToPose(
-    new Pose2d(Meters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">3</a>), Meters.of(3), Rotation2d.fromDegrees(30))));
+    new Pose2d(Meters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">3</a>), Meters.of(<a data-footnote-ref href="#user-content-fn-6" title="note">3</a>), Rotation2d.fromDegrees(<a data-footnote-ref href="#user-content-fn-7" title="note">30</a>))));
 
 // Press the top face button to make the way the robot faces now "forward".
 driverController.faceUp().onTrue(drive.<a data-footnote-ref href="#user-content-fn-5">zeroOdometryHeading</a>());
@@ -303,7 +303,7 @@ robot.drive.setDefaultCommand(robot.drive.driveFieldRelative(
 
 // Drive to a pose on the field while the left bumper is held.
 robot.exampleController.leftBumper().whileTrue(robot.drive.driveToPose(
-    new Pose2d(Meters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">3</a>), Meters.of(3), Rotation2d.fromDegrees(30))));
+    new Pose2d(Meters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">3</a>), Meters.of(<a data-footnote-ref href="#user-content-fn-6" title="note">3</a>), Rotation2d.fromDegrees(<a data-footnote-ref href="#user-content-fn-7" title="note">30</a>))));
 
 // Press the top face button to make the way the robot faces now "forward".
 robot.exampleController.faceUp().onTrue(robot.drive.<a data-footnote-ref href="#user-content-fn-5">zeroOdometryHeading</a>());
@@ -337,7 +337,7 @@ In `cpp/RobotContainer.cpp`, in `ConfigureBindings()`:
 
 <pre class="language-cpp" data-title="cpp/RobotContainer.cpp: in ConfigureBindings()"><code class="lang-cpp">// Drive to a pose on the field while the left bumper is held.
 driverController.LeftBumper().WhileTrue(
-    drive.DriveToPose(wpi::math::Pose2d{<a data-footnote-ref href="#user-content-fn-4" title="note">3_m</a>, 3_m, wpi::math::Rotation2d{30_deg}}));
+    drive.DriveToPose(wpi::math::Pose2d{<a data-footnote-ref href="#user-content-fn-4" title="note">3_m</a>, <a data-footnote-ref href="#user-content-fn-6" title="note">3_m</a>, wpi::math::Rotation2d{<a data-footnote-ref href="#user-content-fn-7" title="note">30_deg</a>}}));
 
 // Press the top face button to make the way the robot faces now "forward".
 driverController.FaceUp().OnTrue(drive.<a data-footnote-ref href="#user-content-fn-5">ZeroOdometryHeading</a>());
@@ -1253,6 +1253,10 @@ More fixes are on [Troubleshooting](../troubleshooting.md).
 
 [^3]: Stick values under 5% count as 0.
 
-[^4]: 3m, 3m, facing 30°. Pick a useful spot on your field.
+[^4]: 3m along X, toward the blue alliance. Pick a useful spot on your field.
 
 [^5]: Makes the way the robot faces now 0°.
+
+[^6]: 3m along Y, toward the scoring table.
+
+[^7]: 30°: the heading to face.

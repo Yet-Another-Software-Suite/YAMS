@@ -27,7 +27,7 @@ In `subsystems/ElevatorSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/ElevatorSubsystem.java"><code class="lang-java">private final ElevatorConfig elevatorConfig = new ElevatorConfig()
     // The hard stops, used by the simulation.
-    .withHardLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>), Meters.of(3))
+    .withHardLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>), Meters.of(<a data-footnote-ref href="#user-content-fn-3" title="note">3</a>))
     // The weight of the carriage and everything on it, used by the simulation.
     .withCarriageWeight(Pounds.of(<a data-footnote-ref href="#user-content-fn-2" title="note">16</a>))
     // Telemetry name and how much to publish.
@@ -40,7 +40,7 @@ In `mechanisms/ElevatorMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/ElevatorMechanism.java"><code class="lang-java">private final ElevatorConfig elevatorConfig = new ElevatorConfig()
     // The hard stops, used by the simulation.
-    .withHardLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>), Meters.of(3))
+    .withHardLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>), Meters.of(<a data-footnote-ref href="#user-content-fn-3" title="note">3</a>))
     // The weight of the carriage and everything on it, used by the simulation.
     .withCarriageWeight(Pounds.of(<a data-footnote-ref href="#user-content-fn-2" title="note">16</a>))
     // Telemetry name and how much to publish.
@@ -64,7 +64,7 @@ In `cpp/subsystems/ElevatorSubsystem.cpp`:
 <pre class="language-cpp" data-title="cpp/subsystems/ElevatorSubsystem.cpp"><code class="lang-cpp">m_elevatorConfig
     // The hard stops, used by the simulation.
     .WithMinimumHeight(<a data-footnote-ref href="#user-content-fn-1" title="note">0_m</a>)
-    .WithMaximumHeight(3_m)
+    .WithMaximumHeight(<a data-footnote-ref href="#user-content-fn-3" title="note">3_m</a>)
     // The weight of the carriage and everything on it, used by the simulation.
     .WithCarriageMass(<a data-footnote-ref href="#user-content-fn-2" title="note">16_lb</a>)
     // Telemetry name.
@@ -590,6 +590,8 @@ Build the code again. You can already run the simulation as in [step 4](simulate
 
 * **[`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) cannot be found:** the import is from the other command framework. Commands v2 uses `yams.commands2.mechanisms.Elevator`, Commands v3 uses `yams.commands3.mechanisms.Elevator`.
 
-[^1]: 0m to 3m: your carriage's real hard stops.
+[^1]: 0m: where the carriage's bottom hard stop really is.
 
 [^2]: 16lb: the carriage and everything on it.
+
+[^3]: 3m: where the carriage's top hard stop really is.

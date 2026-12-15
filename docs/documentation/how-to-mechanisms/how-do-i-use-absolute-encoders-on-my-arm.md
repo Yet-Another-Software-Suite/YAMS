@@ -154,7 +154,7 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
     .<a data-footnote-ref href="#user-content-fn-1">withExternalEncoder</a>(armMotor.getAbsoluteEncoder())
     .<a data-footnote-ref href="#user-content-fn-2">withExternalEncoderInverted</a>(false)
     .withExternalEncoderZeroOffset(Degrees.of(<a data-footnote-ref href="#user-content-fn-3" title="note">33.25</a>))
-    .withWrapping(<a data-footnote-ref href="#user-content-fn-4" title="note">Rotations.of(-0.5), Rotations.of(0.5)</a>)  // [-0.5, 0.5) range
+    .withWrapping(<a data-footnote-ref href="#user-content-fn-4" title="note">Rotations.of(-0.5)</a>, <a data-footnote-ref href="#user-content-fn-11" title="note">Rotations.of(0.5)</a>)  // [-0.5, 0.5) range
     .<a data-footnote-ref href="#user-content-fn-5">withUseExternalFeedbackEncoder</a>(true)
     .withSimStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>));
 
@@ -181,7 +181,7 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
     .<a data-footnote-ref href="#user-content-fn-1">withExternalEncoder</a>(cancoder)
     .<a data-footnote-ref href="#user-content-fn-2">withExternalEncoderInverted</a>(false)
     .withExternalEncoderZeroOffset(Degrees.of(<a data-footnote-ref href="#user-content-fn-3" title="note">33.25</a>))
-    .withWrapping(<a data-footnote-ref href="#user-content-fn-4" title="note">Rotations.of(-0.5), Rotations.of(0.5)</a>)  // [-0.5, 0.5) range
+    .withWrapping(<a data-footnote-ref href="#user-content-fn-4" title="note">Rotations.of(-0.5)</a>, <a data-footnote-ref href="#user-content-fn-11" title="note">Rotations.of(0.5)</a>)  // [-0.5, 0.5) range
     .<a data-footnote-ref href="#user-content-fn-5">withUseExternalFeedbackEncoder</a>(true)
     .withSimStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>));
 
@@ -216,7 +216,7 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
     .<a data-footnote-ref href="#user-content-fn-1">withExternalEncoder</a>(candi)
     .<a data-footnote-ref href="#user-content-fn-2">withExternalEncoderInverted</a>(false)
     .withExternalEncoderZeroOffset(Degrees.of(<a data-footnote-ref href="#user-content-fn-3" title="note">33.25</a>))
-    .withWrapping(<a data-footnote-ref href="#user-content-fn-4" title="note">Rotations.of(-0.5), Rotations.of(0.5)</a>)  // [-0.5, 0.5) range
+    .withWrapping(<a data-footnote-ref href="#user-content-fn-4" title="note">Rotations.of(-0.5)</a>, <a data-footnote-ref href="#user-content-fn-11" title="note">Rotations.of(0.5)</a>)  // [-0.5, 0.5) range
     .<a data-footnote-ref href="#user-content-fn-5">withUseExternalFeedbackEncoder</a>(true)
     .withSimStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>));
 
@@ -287,7 +287,7 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
     .<a data-footnote-ref href="#user-content-fn-1">withExternalEncoder</a>(armMotor)
     .<a data-footnote-ref href="#user-content-fn-2">withExternalEncoderInverted</a>(false)
     .withExternalEncoderZeroOffset(Degrees.of(<a data-footnote-ref href="#user-content-fn-3" title="note">33.25</a>))
-    .withWrapping(<a data-footnote-ref href="#user-content-fn-4" title="note">Rotations.of(-0.5), Rotations.of(0.5)</a>)  // [-0.5, 0.5) range
+    .withWrapping(<a data-footnote-ref href="#user-content-fn-4" title="note">Rotations.of(-0.5)</a>, <a data-footnote-ref href="#user-content-fn-11" title="note">Rotations.of(0.5)</a>)  // [-0.5, 0.5) range
     .<a data-footnote-ref href="#user-content-fn-5">withUseExternalFeedbackEncoder</a>(true)
     .withSimStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>));
 
@@ -328,7 +328,7 @@ Send the arm to an angle: [How do I set an arm's target angle?](how-to-set-an-ar
 
 [^3]: The encoder's reading with the arm level, in degrees. See [Find your zero offset](#find-your-zero-offset).
 
-[^4]: Wraps at ±0.5 rotations. Keep the wrap point outside the arm's travel.
+[^4]: -0.5 rotations: the low end of the reading.
 
 [^5]: Closes the PID on the absolute encoder instead of the motor's encoder.
 
@@ -341,3 +341,5 @@ Send the arm to an angle: [How do I set an arm's target angle?](how-to-set-an-ar
 [^9]: From ThriftyLib: `com.thrifty.nova` and `com.thrifty.core.Motor`.
 
 [^10]: From REVLib: `com.revrobotics.spark.A301`. Its wrapper takes no `DCMotor`.
+
+[^11]: 0.5 rotations: the high end. Keep the wrap point outside the arm's travel.

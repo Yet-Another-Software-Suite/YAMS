@@ -27,7 +27,7 @@ In `subsystems/ArmSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/ArmSubsystem.java"><code class="lang-java">private final ArmConfig armConfig = new ArmConfig()
     // The hard stops, used by the simulation.
-    .withHardLimits(Degrees.of(<a data-footnote-ref href="#user-content-fn-1" title="note">-30</a>), Degrees.of(40))
+    .withHardLimits(Degrees.of(<a data-footnote-ref href="#user-content-fn-1" title="note">-30</a>), Degrees.of(<a data-footnote-ref href="#user-content-fn-3" title="note">40</a>))
     // The length of the arm, used by the simulation.
     .withLength(Feet.of(<a data-footnote-ref href="#user-content-fn-2" title="note">3</a>))
     // Telemetry name and how much to publish.
@@ -40,7 +40,7 @@ In `mechanisms/ArmMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/ArmMechanism.java"><code class="lang-java">private final ArmConfig armConfig = new ArmConfig()
     // The hard stops, used by the simulation.
-    .withHardLimits(Degrees.of(<a data-footnote-ref href="#user-content-fn-1" title="note">-30</a>), Degrees.of(40))
+    .withHardLimits(Degrees.of(<a data-footnote-ref href="#user-content-fn-1" title="note">-30</a>), Degrees.of(<a data-footnote-ref href="#user-content-fn-3" title="note">40</a>))
     // The length of the arm, used by the simulation.
     .withLength(Feet.of(<a data-footnote-ref href="#user-content-fn-2" title="note">3</a>))
     // Telemetry name and how much to publish.
@@ -64,7 +64,7 @@ In `cpp/subsystems/ArmSubsystem.cpp`:
 <pre class="language-cpp" data-title="cpp/subsystems/ArmSubsystem.cpp"><code class="lang-cpp">m_armConfig
     // The hard stops, used by the simulation.
     .WithMinAngle(<a data-footnote-ref href="#user-content-fn-1" title="note">-30_deg</a>)
-    .WithMaxAngle(40_deg)
+    .WithMaxAngle(<a data-footnote-ref href="#user-content-fn-3" title="note">40_deg</a>)
     // The length of the arm, used by the simulation.
     .WithArmLength(<a data-footnote-ref href="#user-content-fn-2" title="note">3_ft</a>)
     // Telemetry name.
@@ -613,6 +613,8 @@ ArmSubsystem::ArmSubsystem() {
 
 Build the code again. You can already run the simulation as in [step 4](simulate.md): the arm is drawn at -5 degrees. It does not move yet, because nothing gives it a setpoint.
 
-[^1]: -30° to 40°: your arm's real hard stops.
+[^1]: -30°: where the arm's lower hard stop really is.
 
 [^2]: 3ft, from the pivot to the end of the arm.
+
+[^3]: 40°: where the arm's upper hard stop really is.

@@ -165,7 +165,7 @@ In `include/subsystems/SwerveSubsystem.hpp`:
 ctre::phoenix6::hardware::Pigeon2 m_gyro{<a data-footnote-ref href="#user-content-fn-2" title="note">14</a>, <a data-footnote-ref href="#user-content-fn-12">ctre::phoenix6::CANBus{}</a>};
 
 // CAN IDs are grouped by module: drive, azimuth, CANcoder.
-Module m_frontLeft{<a data-footnote-ref href="#user-content-fn-8" title="note">1, 2, 3</a>};
+Module m_frontLeft{<a data-footnote-ref href="#user-content-fn-8" title="note">1</a>, <a data-footnote-ref href="#user-content-fn-9" title="note">2</a>, <a data-footnote-ref href="#user-content-fn-10" title="note">3</a>};
 Module m_frontRight{4, 5, 6};
 Module m_backLeft{7, 8, 9};
 Module m_backRight{10, 11, 12};
@@ -195,7 +195,7 @@ In `subsystems/SwerveSubsystem.java`:
   var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-3" title="note">1</a>, MotorType.kBrushless),
                                new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-9" title="note">2</a>, MotorType.kBrushless),
                                new CANcoder(<a data-footnote-ref href="#user-content-fn-10" title="note">3</a>, new <a data-footnote-ref href="#user-content-fn-12">CANBus(CANPort.CAN_S0)</a>), Degrees.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0</a>), "frontleft",
-                               new Translation2d(Inches.of(<a data-footnote-ref href="#user-content-fn-5" title="note">24</a>), Inches.of(24)));
+                               new Translation2d(Inches.of(<a data-footnote-ref href="#user-content-fn-5" title="note">24</a>), Inches.of(<a data-footnote-ref href="#user-content-fn-16" title="note">24</a>)));
   var frontRight = createModule(new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless),
                                 new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless),
                                 new CANcoder(6, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "frontright",
@@ -221,7 +221,7 @@ In `mechanisms/SwerveMechanism.java`:
   var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-3" title="note">1</a>, MotorType.kBrushless),
                                new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-9" title="note">2</a>, MotorType.kBrushless),
                                new CANcoder(<a data-footnote-ref href="#user-content-fn-10" title="note">3</a>, new <a data-footnote-ref href="#user-content-fn-12">CANBus(CANPort.CAN_S0)</a>), Degrees.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0</a>), "frontleft",
-                               new Translation2d(Inches.of(<a data-footnote-ref href="#user-content-fn-5" title="note">24</a>), Inches.of(24)));
+                               new Translation2d(Inches.of(<a data-footnote-ref href="#user-content-fn-5" title="note">24</a>), Inches.of(<a data-footnote-ref href="#user-content-fn-16" title="note">24</a>)));
   var frontRight = createModule(new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless),
                                 new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless),
                                 new CANcoder(6, new CANBus(CANPort.CAN_S0)), Degrees.of(0), "frontright",
@@ -242,7 +242,7 @@ In `cpp/subsystems/SwerveSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/SwerveSubsystem.cpp"><code class="lang-cpp">// Each module is 24 inches forward or back and 24 inches left or right of the robot center.
 // Every encoder offset is 0 until Step 5 measures the real ones.
-SetupModule(m_frontLeft, "frontleft", wpi::math::Translation2d{<a data-footnote-ref href="#user-content-fn-5" title="note">24_in</a>, 24_in}, <a data-footnote-ref href="#user-content-fn-4" title="note">0_deg</a>);
+SetupModule(m_frontLeft, "frontleft", wpi::math::Translation2d{<a data-footnote-ref href="#user-content-fn-5" title="note">24_in</a>, <a data-footnote-ref href="#user-content-fn-16" title="note">24_in</a>}, <a data-footnote-ref href="#user-content-fn-4" title="note">0_deg</a>);
 SetupModule(m_frontRight, "frontright", wpi::math::Translation2d{24_in, -24_in}, 0_deg);
 SetupModule(m_backLeft, "backleft", wpi::math::Translation2d{-24_in, 24_in}, 0_deg);
 SetupModule(m_backRight, "backright", wpi::math::Translation2d{-24_in, -24_in}, 0_deg);
@@ -269,7 +269,7 @@ In `subsystems/SwerveSubsystem.java`:
 <pre class="language-java" data-title="subsystems/SwerveSubsystem.java"><code class="lang-java">  SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight)
       // The gyro's attitude. Its yaw is the heading used for field relative driving.
       .withGyro(gyro::getRotation3d)
-      .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-6" title="note">0, 0</a>, Rotation2d.fromDegrees(0)))
+      .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-13" title="note">0</a>, Rotation2d.fromDegrees(<a data-footnote-ref href="#user-content-fn-15" title="note">0</a>)))
       // Used by driveToPose(). A kP of 1 is a careful place to start.
       .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-7" title="note">1</a>, 0, 0))
       .withRotationController(new PIDController(<a data-footnote-ref href="#user-content-fn-11" title="note">1</a>, 0, 0))
@@ -287,7 +287,7 @@ In `mechanisms/SwerveMechanism.java`:
 <pre class="language-java" data-title="mechanisms/SwerveMechanism.java"><code class="lang-java">  SwerveDriveConfig config = new SwerveDriveConfig(this, frontLeft, frontRight, backLeft, backRight)
       // The gyro's attitude. Its yaw is the heading used for field relative driving.
       .withGyro(gyro::getRotation3d)
-      .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-6" title="note">0, 0</a>, Rotation2d.fromDegrees(0)))
+      .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-13" title="note">0</a>, Rotation2d.fromDegrees(<a data-footnote-ref href="#user-content-fn-15" title="note">0</a>)))
       // Used by driveToPose(). A kP of 1 is a careful place to start.
       .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-7" title="note">1</a>, 0, 0))
       .withRotationController(new PIDController(<a data-footnote-ref href="#user-content-fn-11" title="note">1</a>, 0, 0))
@@ -308,7 +308,7 @@ In `cpp/subsystems/SwerveSubsystem.cpp`:
                   &amp;m_backLeft.module.value(), &amp;m_backRight.module.value()})
     // The gyro's attitude. Its yaw is the heading used for field relative driving.
     .WithGyro([this]() -&gt; wpi::math::Rotation3d { return m_gyro.GetRotation3d(); })
-    .WithStartingPose(<a data-footnote-ref href="#user-content-fn-6" title="note">wpi::math::Pose2d{}</a>)
+    .WithStartingPose(<a data-footnote-ref href="#user-content-fn-14" title="note">wpi::math::Pose2d{}</a>)
     // Used by DriveToPose(). A kP of 1 is a careful place to start.
     .WithTranslationController(wpi::math::PIDController{<a data-footnote-ref href="#user-content-fn-7" title="note">1</a>, 0, 0})
     .WithRotationController(wpi::math::PIDController{<a data-footnote-ref href="#user-content-fn-11" title="note">1</a>, 0, 0})
@@ -1071,13 +1071,13 @@ Next: [Step 3: Driving](driving.md).
 
 [^4]: The CANcoder's reading with the wheel forward. Leave 0 until [Step 5](real-robot.md#set-the-absolute-encoder-offsets) measures it.
 
-[^5]: 24in forward and 24in left of center. Back and right modules are negative.
+[^5]: 24in forward of center. Back modules are negative.
 
-[^6]: The field's center, facing 0° (toward the blue alliance).
+[^6]: 0m along X: the field's center.
 
 [^7]: kP, in meters per second per meter from the target.
 
-[^8]: The front left drive motor, azimuth motor and CANcoder IDs.
+[^8]: The front left drive motor's CAN ID.
 
 [^9]: The front left azimuth motor's CAN ID.
 
@@ -1086,3 +1086,11 @@ Next: [Step 3: Driving](driving.md).
 [^11]: kP, in radians per second per radian of heading error.
 
 [^12]: The SystemCore CAN bus the device is on.
+
+[^13]: 0m along Y: the field's center.
+
+[^14]: The field's center, facing 0° (toward the blue alliance).
+
+[^15]: 0°: facing the blue alliance.
+
+[^16]: 24in left of center. Right modules are negative.

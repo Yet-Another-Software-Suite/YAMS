@@ -128,7 +128,7 @@ In `subsystems/ElevatorSubsystem.java`:
 <pre class="language-java" data-title="subsystems/ElevatorSubsystem.java"><code class="lang-java">// How far the carriage moves for each turn of the output shaft:
 // #25 chain has a 0.25 inch pitch, and the sprocket has 22 teeth,
 // so one turn moves the chain pitch x teeth = 5.5 inches.
-.<a data-footnote-ref href="#user-content-fn-13">withDrumRadius</a>(<a data-footnote-ref href="#user-content-fn-1" title="note">Inches.of(0.25), 22</a>)
+.<a data-footnote-ref href="#user-content-fn-13">withDrumRadius</a>(<a data-footnote-ref href="#user-content-fn-1" title="note">Inches.of(0.25)</a>, <a data-footnote-ref href="#user-content-fn-16" title="note">22</a>)
 </code></pre>
 {% endtab %}
 
@@ -138,7 +138,7 @@ In `mechanisms/ElevatorMechanism.java`:
 <pre class="language-java" data-title="mechanisms/ElevatorMechanism.java"><code class="lang-java">// How far the carriage moves for each turn of the output shaft:
 // #25 chain has a 0.25 inch pitch, and the sprocket has 22 teeth,
 // so one turn moves the chain pitch x teeth = 5.5 inches.
-.<a data-footnote-ref href="#user-content-fn-13">withDrumRadius</a>(<a data-footnote-ref href="#user-content-fn-1" title="note">Inches.of(0.25), 22</a>)
+.<a data-footnote-ref href="#user-content-fn-13">withDrumRadius</a>(<a data-footnote-ref href="#user-content-fn-1" title="note">Inches.of(0.25)</a>, <a data-footnote-ref href="#user-content-fn-16" title="note">22</a>)
 </code></pre>
 {% endtab %}
 
@@ -148,7 +148,7 @@ In `cpp/subsystems/ElevatorSubsystem.cpp`:
 <pre class="language-cpp" data-title="cpp/subsystems/ElevatorSubsystem.cpp"><code class="lang-cpp">// How far the carriage moves for each turn of the output shaft:
 // #25 chain has a 0.25 inch pitch, and the sprocket has 22 teeth,
 // so one turn moves the chain pitch x teeth = 5.5 inches.
-.<a data-footnote-ref href="#user-content-fn-13">WithMechanismCircumference</a>(<a data-footnote-ref href="#user-content-fn-1" title="note">0.25_in, 22</a>)
+.<a data-footnote-ref href="#user-content-fn-13">WithMechanismCircumference</a>(<a data-footnote-ref href="#user-content-fn-1" title="note">0.25_in</a>, <a data-footnote-ref href="#user-content-fn-16" title="note">22</a>)
 </code></pre>
 {% endtab %}
 {% endtabs %}
@@ -172,7 +172,7 @@ In `subsystems/ElevatorSubsystem.java`:
 .withSimClosedLoopController(4, 0, 0)
 
 // Feedforward constants, on the real robot and in simulation.
-.withFeedforward(new ElevatorFeedforward(<a data-footnote-ref href="#user-content-fn-3" title="note">0, 0, 0</a>))
+.withFeedforward(new ElevatorFeedforward(<a data-footnote-ref href="#user-content-fn-3" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-17" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-18" title="note">0</a>))
 .withSimFeedforward(new ElevatorFeedforward(0, 0, 0))
 </code></pre>
 {% endtab %}
@@ -185,7 +185,7 @@ In `mechanisms/ElevatorMechanism.java`:
 .withSimClosedLoopController(4, 0, 0)
 
 // Feedforward constants, on the real robot and in simulation.
-.withFeedforward(new ElevatorFeedforward(<a data-footnote-ref href="#user-content-fn-3" title="note">0, 0, 0</a>))
+.withFeedforward(new ElevatorFeedforward(<a data-footnote-ref href="#user-content-fn-3" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-17" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-18" title="note">0</a>))
 .withSimFeedforward(new ElevatorFeedforward(0, 0, 0))
 </code></pre>
 {% endtab %}
@@ -199,7 +199,7 @@ In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
 // Feedforward constants (kS, kG and kV), on the real robot and in simulation.
 .WithFeedforward(wpi::math::ElevatorFeedforward{
-    <a data-footnote-ref href="#user-content-fn-3" title="note">0_V, 0_V</a>, wpi::units::unit_t&lt;wpi::math::ElevatorFeedforward::kv_unit&gt;{0}})
+    <a data-footnote-ref href="#user-content-fn-3" title="note">0_V</a>, <a data-footnote-ref href="#user-content-fn-17" title="note">0_V</a>, wpi::units::unit_t&lt;wpi::math::ElevatorFeedforward::kv_unit&gt;{<a data-footnote-ref href="#user-content-fn-18" title="note">0</a>}})
 .WithSimFeedforward(wpi::math::ElevatorFeedforward{
     0_V, 0_V, wpi::units::unit_t&lt;wpi::math::ElevatorFeedforward::kv_unit&gt;{0}})
 </code></pre>
@@ -223,7 +223,7 @@ The profile caps how fast the elevator may move and accelerate on its way to a s
 In `subsystems/ElevatorSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/ElevatorSubsystem.java"><code class="lang-java">// The fastest the closed loop is allowed to move and accelerate the carriage.
-.withTrapezoidalProfile(MetersPerSecond.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.5</a>), MetersPerSecondPerSecond.of(0.5))
+.withTrapezoidalProfile(MetersPerSecond.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.5</a>), MetersPerSecondPerSecond.of(<a data-footnote-ref href="#user-content-fn-19" title="note">0.5</a>))
 </code></pre>
 {% endtab %}
 
@@ -231,7 +231,7 @@ In `subsystems/ElevatorSubsystem.java`:
 In `mechanisms/ElevatorMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/ElevatorMechanism.java"><code class="lang-java">// The fastest the closed loop is allowed to move and accelerate the carriage.
-.withTrapezoidalProfile(MetersPerSecond.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.5</a>), MetersPerSecondPerSecond.of(0.5))
+.withTrapezoidalProfile(MetersPerSecond.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.5</a>), MetersPerSecondPerSecond.of(<a data-footnote-ref href="#user-content-fn-19" title="note">0.5</a>))
 </code></pre>
 {% endtab %}
 
@@ -239,7 +239,7 @@ In `mechanisms/ElevatorMechanism.java`:
 In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/ElevatorSubsystem.cpp"><code class="lang-cpp">// The fastest the closed loop is allowed to move and accelerate the carriage.
-.WithLinearTrapezoidProfile(<a data-footnote-ref href="#user-content-fn-4" title="note">0.5_mps</a>, 0.5_mps_sq)
+.WithLinearTrapezoidProfile(<a data-footnote-ref href="#user-content-fn-4" title="note">0.5_mps</a>, <a data-footnote-ref href="#user-content-fn-19" title="note">0.5_mps_sq</a>)
 </code></pre>
 {% endtab %}
 {% endtabs %}
@@ -354,7 +354,7 @@ In `subsystems/ElevatorSubsystem.java`:
 <pre class="language-java" data-title="subsystems/ElevatorSubsystem.java"><code class="lang-java">// Where the carriage is when the robot turns on.
 .withStartingPosition(Meters.of(<a data-footnote-ref href="#user-content-fn-8" title="note">0</a>))
 // The closed loop will not take the carriage past these heights.
-.withSoftLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-9" title="note">0</a>), Meters.of(2))
+.withSoftLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-9" title="note">0</a>), Meters.of(<a data-footnote-ref href="#user-content-fn-20" title="note">2</a>))
 </code></pre>
 {% endtab %}
 
@@ -364,7 +364,7 @@ In `mechanisms/ElevatorMechanism.java`:
 <pre class="language-java" data-title="mechanisms/ElevatorMechanism.java"><code class="lang-java">// Where the carriage is when the robot turns on.
 .withStartingPosition(Meters.of(<a data-footnote-ref href="#user-content-fn-8" title="note">0</a>))
 // The closed loop will not take the carriage past these heights.
-.withSoftLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-9" title="note">0</a>), Meters.of(2))
+.withSoftLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-9" title="note">0</a>), Meters.of(<a data-footnote-ref href="#user-content-fn-20" title="note">2</a>))
 </code></pre>
 {% endtab %}
 
@@ -374,7 +374,7 @@ In `cpp/subsystems/ElevatorSubsystem.cpp`:
 <pre class="language-cpp" data-title="cpp/subsystems/ElevatorSubsystem.cpp"><code class="lang-cpp">// Where the carriage is when the robot turns on.
 .WithStartingPosition(<a data-footnote-ref href="#user-content-fn-8" title="note">0_m</a>)
 // The closed loop will not take the carriage past these heights.
-.WithMeasurementLimits(<a data-footnote-ref href="#user-content-fn-9" title="note">0_m</a>, 2_m)
+.WithMeasurementLimits(<a data-footnote-ref href="#user-content-fn-9" title="note">0_m</a>, <a data-footnote-ref href="#user-content-fn-20" title="note">2_m</a>)
 </code></pre>
 {% endtab %}
 {% endtabs %}
@@ -752,15 +752,13 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 * **`SparkMax` or [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
 * **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
 
-[^1]: The chain's pitch, then the sprocket's teeth: 0.25in x 22 = 5.5in per turn.
-
-    #25 chain: 0.25in, #35 chain: 0.375in.
+[^1]: The chain's pitch. #25 chain is 0.25in, #35 chain is 0.375in.
 
 [^2]: kP, in volts per meter of error. [Step 5](tune.md) tunes it.
 
-[^3]: kS, kG and kV, starting at 0. [Step 5](tune.md) finds kG.
+[^3]: kS, in volts. Start at 0.
 
-[^4]: 0.5m per second top speed, then the acceleration. Start slow.
+[^4]: 0.5m per second: the carriage's top speed. Start slow.
 
 [^5]: A 3:1 stage, then a 4:1 stage: 12:1 in total.
 
@@ -770,7 +768,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 [^8]: 0m: where your carriage rests at power on.
 
-[^9]: 0m to 2m: keep the top just below the top hard stop.
+[^9]: 0m: the lowest the closed loop goes.
 
 [^10]: Your SPARK MAX's CAN ID.
 
@@ -783,3 +781,13 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 [^14]: Gearbox stages in order, from the motor out to the mechanism.
 
 [^15]: The SystemCore CAN bus the device is on.
+
+[^16]: The sprocket's tooth count.
+
+[^17]: kG, in volts: holds the carriage still. [Step 5](tune.md) finds it.
+
+[^18]: kV, in volts per meter per second. Start at 0.
+
+[^19]: 0.5m per second per second: the top acceleration. Start slow.
+
+[^20]: 2m: the highest the closed loop goes, just below the top hard stop.

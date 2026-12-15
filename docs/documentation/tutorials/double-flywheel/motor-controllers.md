@@ -43,7 +43,7 @@ private final SmartMotorControllerConfig upperConfig = new SmartMotorControllerC
     // Feedback and feedforward constants, on the real robot and in simulation.
     .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">0.1</a>, 0, 0)
     .withSimClosedLoopController(0.1, 0, 0)
-    .withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0.1, 0.12, 0</a>))
+    .withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0.1</a>, <a data-footnote-ref href="#user-content-fn-14" title="note">0.12</a>, <a data-footnote-ref href="#user-content-fn-15" title="note">0</a>))
     .withSimFeedforward(new SimpleMotorFeedforward(0.1, 0.12, 0))
     // Gearing from the motor rotor to the flywheel: 1:1, the wheel is on the motor's shaft.
     .withGearing(new MechanismGearing(GearBox.<a data-footnote-ref href="#user-content-fn-12">fromReductionStages</a>(<a data-footnote-ref href="#user-content-fn-3" title="note">1</a>)))
@@ -67,7 +67,7 @@ private final SmartMotorControllerConfig upperConfig = new SmartMotorControllerC
     // Feedback and feedforward constants, on the real robot and in simulation.
     .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">0.1</a>, 0, 0)
     .withSimClosedLoopController(0.1, 0, 0)
-    .withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0.1, 0.12, 0</a>))
+    .withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0.1</a>, <a data-footnote-ref href="#user-content-fn-14" title="note">0.12</a>, <a data-footnote-ref href="#user-content-fn-15" title="note">0</a>))
     .withSimFeedforward(new SimpleMotorFeedforward(0.1, 0.12, 0))
     // Gearing from the motor rotor to the flywheel: 1:1, the wheel is on the motor's shaft.
     .withGearing(new MechanismGearing(GearBox.<a data-footnote-ref href="#user-content-fn-12">fromReductionStages</a>(<a data-footnote-ref href="#user-content-fn-3" title="note">1</a>)))
@@ -96,7 +96,7 @@ yams::motorcontrollers::SmartMotorControllerConfig m_lowerConfig;
 In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/DoubleFlywheelSubsystem.cpp"><code class="lang-cpp">// The feedforward constants of both flywheels: kS and kV.
-const Feedforward feedforward{<a data-footnote-ref href="#user-content-fn-2" title="note">0.1_V, wpi::units::unit_t&lt;Feedforward::kv_unit&gt;{0.12}</a>};
+const Feedforward feedforward{<a data-footnote-ref href="#user-content-fn-2" title="note">0.1_V</a>, wpi::units::unit_t&lt;Feedforward::kv_unit&gt;{<a data-footnote-ref href="#user-content-fn-14" title="note">0.12</a>}};
 
 m_upperConfig
     .WithSubsystem(this)
@@ -150,7 +150,7 @@ private final SmartMotorControllerConfig lowerConfig = new SmartMotorControllerC
     .withControlMode(ControlMode.CLOSED_LOOP)
     .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">0.1</a>, 0, 0)
     .withSimClosedLoopController(0.1, 0, 0)
-    .withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0.1, 0.12, 0</a>))
+    .withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0.1</a>, <a data-footnote-ref href="#user-content-fn-14" title="note">0.12</a>, <a data-footnote-ref href="#user-content-fn-15" title="note">0</a>))
     .withSimFeedforward(new SimpleMotorFeedforward(0.1, 0.12, 0))
     .withGearing(new MechanismGearing(GearBox.<a data-footnote-ref href="#user-content-fn-12">fromReductionStages</a>(<a data-footnote-ref href="#user-content-fn-3" title="note">1</a>)))
     .withMomentOfInertia(KilogramSquareMeters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.0006</a>))
@@ -169,7 +169,7 @@ private final SmartMotorControllerConfig lowerConfig = new SmartMotorControllerC
     .withControlMode(ControlMode.CLOSED_LOOP)
     .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">0.1</a>, 0, 0)
     .withSimClosedLoopController(0.1, 0, 0)
-    .withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0.1, 0.12, 0</a>))
+    .withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0.1</a>, <a data-footnote-ref href="#user-content-fn-14" title="note">0.12</a>, <a data-footnote-ref href="#user-content-fn-15" title="note">0</a>))
     .withSimFeedforward(new SimpleMotorFeedforward(0.1, 0.12, 0))
     .withGearing(new MechanismGearing(GearBox.<a data-footnote-ref href="#user-content-fn-12">fromReductionStages</a>(<a data-footnote-ref href="#user-content-fn-3" title="note">1</a>)))
     .withMomentOfInertia(KilogramSquareMeters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.0006</a>))
@@ -826,7 +826,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 [^1]: kP, in volts per wheel rotation per second of error. [Step 5](tune.md) tunes it.
 
-[^2]: kS, kV and kA. kV = 12V / 100 rotations per second = 0.12.
+[^2]: kS, in volts: just enough to get the wheel moving.
 
 [^3]: `1`: the wheel is on the motor's shaft.
 
@@ -849,3 +849,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 [^12]: Gearbox stages in order, from the motor out to the mechanism.
 
 [^13]: The SystemCore CAN bus the device is on.
+
+[^14]: kV: 12V / 100 rotations per second = 0.12.
+
+[^15]: kA. Start at 0.

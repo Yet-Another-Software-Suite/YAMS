@@ -161,7 +161,7 @@ private SmartMotorControllerConfig buildAzimuthCfg() {
       .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-7" title="note">4</a>, 0, 0)
       // The wheel turns all the way round, so -180 and +180 degrees are the same angle.
       // Without this, a wheel at 170 degrees asked for -170 turns the long way round.
-      .withContinuousWrapping(<a data-footnote-ref href="#user-content-fn-8" title="note">Rotations.of(-0.5), Rotations.of(0.5)</a>)
+      .withContinuousWrapping(<a data-footnote-ref href="#user-content-fn-8" title="note">Rotations.of(-0.5)</a>, <a data-footnote-ref href="#user-content-fn-11" title="note">Rotations.of(0.5)</a>)
       // Gearing from the motor rotor to the module's steering axis: 12.8:1, an MK4 module.
       .withGearing(new MechanismGearing(<a data-footnote-ref href="#user-content-fn-9" title="note">12.8</a>))
       // Set this to true if the wheel turns clockwise, seen from above, when told to turn counter-clockwise.
@@ -183,7 +183,7 @@ private SmartMotorControllerConfig buildAzimuthCfg() {
       .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-7" title="note">4</a>, 0, 0)
       // The wheel turns all the way round, so -180 and +180 degrees are the same angle.
       // Without this, a wheel at 170 degrees asked for -170 turns the long way round.
-      .withContinuousWrapping(<a data-footnote-ref href="#user-content-fn-8" title="note">Rotations.of(-0.5), Rotations.of(0.5)</a>)
+      .withContinuousWrapping(<a data-footnote-ref href="#user-content-fn-8" title="note">Rotations.of(-0.5)</a>, <a data-footnote-ref href="#user-content-fn-11" title="note">Rotations.of(0.5)</a>)
       // Gearing from the motor rotor to the module's steering axis: 12.8:1, an MK4 module.
       .withGearing(new MechanismGearing(<a data-footnote-ref href="#user-content-fn-9" title="note">12.8</a>))
       // Set this to true if the wheel turns clockwise, seen from above, when told to turn counter-clockwise.
@@ -214,7 +214,7 @@ In `cpp/subsystems/SwerveSubsystem.cpp`:
       .WithFeedback(<a data-footnote-ref href="#user-content-fn-7" title="note">4</a>, 0, 0)
       // The wheel turns all the way round, so -180 and +180 degrees are the same angle.
       // Without this, a wheel at 170 degrees asked for -170 turns the long way round.
-      .WithContinuousWrapping(<a data-footnote-ref href="#user-content-fn-8" title="note">-0.5_tr, 0.5_tr</a>)
+      .WithContinuousWrapping(<a data-footnote-ref href="#user-content-fn-8" title="note">-0.5_tr</a>, <a data-footnote-ref href="#user-content-fn-11" title="note">0.5_tr</a>)
       // Gearing from the motor rotor to the module's steering axis: 12.8:1, an MK4 module.
       .WithMotorGearing(<a data-footnote-ref href="#user-content-fn-9" title="note">12.8</a>)
       // Set this to true if the wheel turns clockwise, seen from above, when told to turn counter-clockwise.
@@ -465,10 +465,12 @@ Next: [Step 2: The modules and the drive](modules-and-drive.md).
 
 [^7]: kP, in volts per module rotation of error. [Step 4](tune.md) tunes it.
 
-[^8]: -180° to 180°, so the wheel turns the short way.
+[^8]: -0.5 rotations: -180°.
 
 [^9]: An SDS MK4. Other common steering ratios:
 
     SDS MK4: 12.8, SDS MK4n: 18.75, SDS MK4i: 21.43, Thrifty Swerve: 25, REV MAXSwerve: 46.42.
 
 [^10]: 20A: the azimuth only turns the wheel.
+
+[^11]: 0.5 rotations: 180°. The wheel takes the short way between.

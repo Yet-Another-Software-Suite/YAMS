@@ -125,7 +125,7 @@ In `subsystems/ShooterSubsystem.java`:
 .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">0.2</a>, 0, 0)
 .withSimClosedLoopController(0.2, 0, 0)
 // Feedforward constants, on the real robot and in simulation.
-.withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0, 0.19, 0</a>))
+.withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-12" title="note">0.19</a>, <a data-footnote-ref href="#user-content-fn-13" title="note">0</a>))
 .withSimFeedforward(new SimpleMotorFeedforward(0, 0.19, 0))
 </code></pre>
 {% endtab %}
@@ -138,7 +138,7 @@ In `mechanisms/ShooterMechanism.java`:
 .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">0.2</a>, 0, 0)
 .withSimClosedLoopController(0.2, 0, 0)
 // Feedforward constants, on the real robot and in simulation.
-.withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0, 0.19, 0</a>))
+.withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-12" title="note">0.19</a>, <a data-footnote-ref href="#user-content-fn-13" title="note">0</a>))
 .withSimFeedforward(new SimpleMotorFeedforward(0, 0.19, 0))
 </code></pre>
 {% endtab %}
@@ -151,7 +151,7 @@ In `cpp/subsystems/ShooterSubsystem.cpp`:
 .WithFeedback(<a data-footnote-ref href="#user-content-fn-1" title="note">0.2</a>, 0, 0)
 .WithSimClosedLoopController(0.2, 0, 0)
 // Feedforward constants (kS and kV), on the real robot and in simulation.
-.WithFeedforward(Feedforward{<a data-footnote-ref href="#user-content-fn-2" title="note">0_V, wpi::units::unit_t&lt;Feedforward::kv_unit&gt;{0.19}</a>})
+.WithFeedforward(Feedforward{<a data-footnote-ref href="#user-content-fn-2" title="note">0_V</a>, wpi::units::unit_t&lt;Feedforward::kv_unit&gt;{<a data-footnote-ref href="#user-content-fn-12" title="note">0.19</a>}})
 .WithSimFeedforward(Feedforward{0_V, wpi::units::unit_t&lt;Feedforward::kv_unit&gt;{0.19}})
 </code></pre>
 {% endtab %}
@@ -602,7 +602,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 [^1]: kP, in volts per wheel rotation per second of error. [Step 5](tune.md) tunes it.
 
-[^2]: kS, kV and kA. kV = 12V / 63 rotations per second ≈ 0.19.
+[^2]: kS, in volts. Start at 0.
 
 [^3]: One 1.5:1 stage. Use `1` if the wheel is on the motor's shaft.
 
@@ -621,3 +621,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 [^10]: Gearbox stages in order, from the motor out to the mechanism.
 
 [^11]: The SystemCore CAN bus the device is on.
+
+[^12]: kV: 12V / 63 rotations per second ≈ 0.19.
+
+[^13]: kA. Start at 0.

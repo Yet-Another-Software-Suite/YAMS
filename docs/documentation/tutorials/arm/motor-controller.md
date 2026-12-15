@@ -117,7 +117,7 @@ In `subsystems/ArmSubsystem.java`:
 .withSimClosedLoopController(50, 0, 0)
 
 // Feedforward constants, on the real robot and in simulation.
-.withFeedforward(new ArmFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0, 0, 0</a>))
+.withFeedforward(new ArmFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-14" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-15" title="note">0</a>))
 .withSimFeedforward(new ArmFeedforward(0, 0, 0))
 </code></pre>
 {% endtab %}
@@ -130,7 +130,7 @@ In `mechanisms/ArmMechanism.java`:
 .withSimClosedLoopController(50, 0, 0)
 
 // Feedforward constants, on the real robot and in simulation.
-.withFeedforward(new ArmFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0, 0, 0</a>))
+.withFeedforward(new ArmFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-14" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-15" title="note">0</a>))
 .withSimFeedforward(new ArmFeedforward(0, 0, 0))
 </code></pre>
 {% endtab %}
@@ -144,7 +144,7 @@ In `cpp/subsystems/ArmSubsystem.cpp`:
 
 // Feedforward constants: kS, kG and kV.
 .WithFeedforward(wpi::math::ArmFeedforward{
-    <a data-footnote-ref href="#user-content-fn-2" title="note">0_V, 0_V</a>, wpi::units::unit_t&lt;wpi::math::ArmFeedforward::kv_unit&gt;{0}})
+    <a data-footnote-ref href="#user-content-fn-2" title="note">0_V</a>, <a data-footnote-ref href="#user-content-fn-14" title="note">0_V</a>, wpi::units::unit_t&lt;wpi::math::ArmFeedforward::kv_unit&gt;{<a data-footnote-ref href="#user-content-fn-15" title="note">0</a>}})
 </code></pre>
 {% endtab %}
 {% endtabs %}
@@ -162,7 +162,7 @@ The profile caps how fast the arm may move and accelerate on its way to a setpoi
 In `subsystems/ArmSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/ArmSubsystem.java"><code class="lang-java">// The fastest the closed loop is allowed to move and accelerate the arm.
-.withTrapezoidalProfile(DegreesPerSecond.of(<a data-footnote-ref href="#user-content-fn-3" title="note">90</a>), DegreesPerSecondPerSecond.of(45))
+.withTrapezoidalProfile(DegreesPerSecond.of(<a data-footnote-ref href="#user-content-fn-3" title="note">90</a>), DegreesPerSecondPerSecond.of(<a data-footnote-ref href="#user-content-fn-16" title="note">45</a>))
 </code></pre>
 {% endtab %}
 
@@ -170,7 +170,7 @@ In `subsystems/ArmSubsystem.java`:
 In `mechanisms/ArmMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/ArmMechanism.java"><code class="lang-java">// The fastest the closed loop is allowed to move and accelerate the arm.
-.withTrapezoidalProfile(DegreesPerSecond.of(<a data-footnote-ref href="#user-content-fn-3" title="note">90</a>), DegreesPerSecondPerSecond.of(45))
+.withTrapezoidalProfile(DegreesPerSecond.of(<a data-footnote-ref href="#user-content-fn-3" title="note">90</a>), DegreesPerSecondPerSecond.of(<a data-footnote-ref href="#user-content-fn-16" title="note">45</a>))
 </code></pre>
 {% endtab %}
 
@@ -178,7 +178,7 @@ In `mechanisms/ArmMechanism.java`:
 In `cpp/subsystems/ArmSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/ArmSubsystem.cpp"><code class="lang-cpp">// The fastest the closed loop is allowed to move and accelerate the arm.
-.WithTrapezoidProfile(<a data-footnote-ref href="#user-content-fn-3" title="note">90_deg_per_s</a>, 45_deg_per_s_sq)
+.WithTrapezoidProfile(<a data-footnote-ref href="#user-content-fn-3" title="note">90_deg_per_s</a>, <a data-footnote-ref href="#user-content-fn-16" title="note">45_deg_per_s_sq</a>)
 </code></pre>
 {% endtab %}
 {% endtabs %}
@@ -273,7 +273,7 @@ In `subsystems/ArmSubsystem.java`:
 <pre class="language-java" data-title="subsystems/ArmSubsystem.java"><code class="lang-java">// Where the arm is when the robot turns on.
 .withStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-7" title="note">-5</a>))
 // The closed loop will not take the arm past these angles.
-.withSoftLimits(Degrees.of(<a data-footnote-ref href="#user-content-fn-8" title="note">-20</a>), Degrees.of(30))
+.withSoftLimits(Degrees.of(<a data-footnote-ref href="#user-content-fn-8" title="note">-20</a>), Degrees.of(<a data-footnote-ref href="#user-content-fn-17" title="note">30</a>))
 </code></pre>
 {% endtab %}
 
@@ -283,7 +283,7 @@ In `mechanisms/ArmMechanism.java`:
 <pre class="language-java" data-title="mechanisms/ArmMechanism.java"><code class="lang-java">// Where the arm is when the robot turns on.
 .withStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-7" title="note">-5</a>))
 // The closed loop will not take the arm past these angles.
-.withSoftLimits(Degrees.of(<a data-footnote-ref href="#user-content-fn-8" title="note">-20</a>), Degrees.of(30))
+.withSoftLimits(Degrees.of(<a data-footnote-ref href="#user-content-fn-8" title="note">-20</a>), Degrees.of(<a data-footnote-ref href="#user-content-fn-17" title="note">30</a>))
 </code></pre>
 {% endtab %}
 
@@ -293,7 +293,7 @@ In `cpp/subsystems/ArmSubsystem.cpp`:
 <pre class="language-cpp" data-title="cpp/subsystems/ArmSubsystem.cpp"><code class="lang-cpp">// Where the arm is when the robot turns on.
 .WithStartingPosition(<a data-footnote-ref href="#user-content-fn-7" title="note">-5_deg</a>)
 // The closed loop will not take the arm past these angles.
-.WithMechanismLimits(<a data-footnote-ref href="#user-content-fn-8" title="note">-20_deg</a>, 30_deg)
+.WithMechanismLimits(<a data-footnote-ref href="#user-content-fn-8" title="note">-20_deg</a>, <a data-footnote-ref href="#user-content-fn-17" title="note">30_deg</a>)
 </code></pre>
 {% endtab %}
 {% endtabs %}
@@ -653,9 +653,9 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 [^1]: kP, in volts per arm rotation of error. Tune it with [Live tuning](../../how-to-tuning/live-tuning/).
 
-[^2]: kS, kG and kV, starting at 0. [Step 5](tune.md) finds kG.
+[^2]: kS, in volts. Start at 0.
 
-[^3]: 90° per second top speed, then the acceleration. Start slow.
+[^3]: 90° per second: the arm's top speed. Start slow.
 
 [^4]: A 3:1 stage, then a 4:1 stage: 12:1 in total.
 
@@ -665,7 +665,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 [^7]: -5°: where your arm rests at power on. 0° is level.
 
-[^8]: -20° to 30°: just inside your hard stops.
+[^8]: -20°: the lowest the closed loop goes, just inside the hard stop.
 
 [^9]: Your SPARK MAX's CAN ID.
 
@@ -676,3 +676,11 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 [^12]: Gearbox stages in order, from the motor out to the mechanism.
 
 [^13]: The SystemCore CAN bus the device is on.
+
+[^14]: kG, in volts: holds the arm level. [Step 5](tune.md) finds it.
+
+[^15]: kV, in volts per arm rotation per second. Start at 0.
+
+[^16]: 45° per second per second: the top acceleration. Start slow.
+
+[^17]: 30°: the highest the closed loop goes, just inside the hard stop.
