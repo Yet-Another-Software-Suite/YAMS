@@ -166,7 +166,7 @@ class SwerveDriveConfig {
   /**
    * Set the starting field pose of the robot.
    *
-   * @param pose Starting Pose2d (field-relative, blue-origin).
+   * @param pose Starting Pose2d (field-relative, origin at the field's center, +X toward the blue alliance).
    * @return *this for chaining.
    */
   SwerveDriveConfig& WithStartingPose(wpi::math::Pose2d pose);

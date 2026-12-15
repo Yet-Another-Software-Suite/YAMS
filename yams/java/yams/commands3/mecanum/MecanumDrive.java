@@ -143,8 +143,8 @@ public class MecanumDrive extends yams.core.mechanisms.mecanum.MecanumDrive {
    * {@link #driveCartesian(double, double, double, org.wpilib.math.geometry.Rotation2d)} and the
    * odometry rotation, {@link #getRotation()}.
    *
-   * @param x        Toward the red alliance wall, [-1, 1].
-   * @param y        Left, as seen from the blue alliance wall, [-1, 1].
+   * @param x        Toward the blue alliance (+X), [-1, 1].
+   * @param y        Toward the scoring table (+Y), [-1, 1].
    * @param rotation Counterclockwise rotation, [-1, 1].
    * @return {@link Command} to drive the mecanum drive open loop.
    */
@@ -160,7 +160,7 @@ public class MecanumDrive extends yams.core.mechanisms.mecanum.MecanumDrive {
   /**
    * Drive the robot to the given pose until canceled, stopping the drive when canceled.
    *
-   * @param pose {@link Pose2d} to drive the robot to. Field relative, blue-origin.
+   * @param pose {@link Pose2d} to drive the robot to. Field relative, origin at the field's center, 0deg facing the blue alliance (+X).
    * @return {@link Command} that drives the robot toward the given pose until canceled.
    * @throws MecanumDriveConfigurationException when the returned command runs, if the translation
    *                                            or rotation PID controller is not configured.
@@ -180,7 +180,7 @@ public class MecanumDrive extends yams.core.mechanisms.mecanum.MecanumDrive {
    * Drive the robot to the given pose, ending once the robot is within the given tolerances, then
    * stopping the drive. The drive is also stopped when canceled.
    *
-   * @param pose                 {@link Pose2d} to drive the robot to. Field relative, blue-origin.
+   * @param pose                 {@link Pose2d} to drive the robot to. Field relative, origin at the field's center, 0deg facing the blue alliance (+X).
    * @param translationTolerance Maximum distance from the pose to be considered at the pose.
    * @param rotationTolerance    Maximum heading error from the pose to be considered at the pose.
    * @return {@link Command} to drive the robot to the given pose.

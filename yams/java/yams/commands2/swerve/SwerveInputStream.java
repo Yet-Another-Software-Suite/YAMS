@@ -67,7 +67,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  *                      .withDeadband(0.05)
  *                      .withScaleTranslation(0.8)
  *                      .withScaleRotation(0.6)
- *                      .withAllianceRelativeControl()  // auto-flip for Red alliance
+ *                      .withAllianceRelativeControl()  // auto-flip for the blue alliance
  *                      .withCubeTranslationControllerAxis(); // non-linear response
  *
  * // Heading-snap variant: right stick X/Y picks a desired heading angle
@@ -486,7 +486,7 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
   }
 
   /**
-   * Check if translation is flipped 180 degrees while on the red alliance.
+   * Check if translation is flipped 180 degrees while on the blue alliance.
    *
    * @return True if alliance relative control is enabled.
    */
@@ -495,7 +495,7 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
   }
 
   /**
-   * Enable or disable flipping translation 180 degrees while on the red alliance.
+   * Enable or disable flipping translation 180 degrees while on the blue alliance.
    *
    * @param enabled True to enable alliance relative control.
    */
@@ -614,7 +614,7 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
   }
 
   /**
-   * Always flip translation 180 degrees while on the red alliance, so forward is away from the driver station.
+   * Always flip translation 180 degrees while on the blue alliance, so forward is away from the driver station.
    *
    * @return this, for chaining.
    */
@@ -623,7 +623,7 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
   }
 
   /**
-   * Flip translation 180 degrees while on the red alliance, so forward is away from the driver station.
+   * Flip translation 180 degrees while on the blue alliance, so forward is away from the driver station.
    *
    * @param enabled Alliance relative control is used while this is true.
    * @return this, for chaining.
@@ -1007,31 +1007,31 @@ public class SwerveInputStream implements Supplier<ChassisVelocities> {
   }
 
   /**
-   * Whether the driver's inputs turn 180 degrees: alliance relative control on, not robot relative, on the red
-   * alliance, whose driver station faces the other way down the field.
+   * Whether the driver's inputs turn 180 degrees: alliance relative control on, not robot relative, on the blue
+   * alliance. The field's +X points toward the blue alliance, so a blue driver looks down the field toward -X.
    */
-  private boolean flipsForRedAlliance() {
+  private boolean flipsForBlueAlliance() {
     if (robotRelative.isPresent() && robotRelative.get().getAsBoolean()) {
       return false;
     }
     return allianceRelative.isPresent()
         && allianceRelative.get().getAsBoolean()
         && MatchState.getAlliance().isPresent()
-        && MatchState.getAlliance().get() == Alliance.RED;
+        && MatchState.getAlliance().get() == Alliance.BLUE;
   }
 
   private Translation2d applyAllianceAwareTranslation(Translation2d fieldRelativeTranslation) {
-    return flipsForRedAlliance() ? fieldRelativeTranslation.rotateBy(Rotation2d.k180deg) : fieldRelativeTranslation;
+    return flipsForBlueAlliance() ? fieldRelativeTranslation.rotateBy(Rotation2d.k180deg) : fieldRelativeTranslation;
   }
 
   /**
    * The heading to face in {@link SwerveInputMode#HEADING}, in the field's frame. A heading from the controller's
-   * heading stick is the driver's, so it turns with the translation on the red alliance (up always faces away from the
+   * heading stick is the driver's, so it turns with the translation on the blue alliance (up always faces away from the
    * driver station). A heading from {@link #withHeading(Supplier)} is already field relative and is used as is.
    */
   private double headingTargetRadians() {
     double heading = headingSupplier.orElseThrow().get().in(Radians);
-    if (controllerHeadingX.isPresent() && controllerHeadingY.isPresent() && flipsForRedAlliance()) {
+    if (controllerHeadingX.isPresent() && controllerHeadingY.isPresent() && flipsForBlueAlliance()) {
       heading += Math.PI;
     }
     return heading;

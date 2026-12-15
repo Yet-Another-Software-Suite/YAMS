@@ -670,7 +670,7 @@ class SwerveInputStream {
 
   // Whether the driver's inputs turn 180 degrees: alliance relative control on, not robot relative, on the red
   // alliance, whose driver station faces the other way down the field.
-  bool FlipsForRedAlliance() const {
+  bool FlipsForBlueAlliance() const {
     if (m_robotRelative.has_value() && m_robotRelative.value()()) {
       return false;
     }
@@ -678,21 +678,21 @@ class SwerveInputStream {
       return false;
     }
     auto alliance = wpi::MatchState::GetAlliance();
-    return alliance.has_value() && alliance.value() == wpi::Alliance::RED;
+    return alliance.has_value() && alliance.value() == wpi::Alliance::BLUE;
   }
 
   wpi::math::Translation2d ApplyAllianceAwareTranslation(wpi::math::Translation2d translation) {
-    return FlipsForRedAlliance()
+    return FlipsForBlueAlliance()
                ? translation.RotateBy(wpi::math::Rotation2d{wpi::units::degree_t{180.0}})
                : translation;
   }
 
   // The heading to face in HEADING mode, in the field's frame. A heading from the controller's heading stick is the
-  // driver's, so it turns with the translation on the red alliance (up always faces away from the driver station). A
+  // driver's, so it turns with the translation on the blue alliance (up always faces away from the driver station). A
   // heading from WithHeading() is already field relative and is used as is.
   wpi::units::radian_t HeadingTarget() const {
     wpi::units::radian_t heading = m_headingSupplier.value()();
-    if (m_controllerHeadingX.has_value() && m_controllerHeadingY.has_value() && FlipsForRedAlliance()) {
+    if (m_controllerHeadingX.has_value() && m_controllerHeadingY.has_value() && FlipsForBlueAlliance()) {
       heading += wpi::units::radian_t{std::numbers::pi};
     }
     return heading;

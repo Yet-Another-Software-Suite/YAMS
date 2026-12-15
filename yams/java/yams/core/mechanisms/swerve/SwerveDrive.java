@@ -444,7 +444,7 @@ public class SwerveDrive {
   //  }
 
   /**
-   * Resets odometry to the same position, but facing toward 0 (red alliance station), so
+   * Resets odometry to the same position, but facing toward 0 (the blue alliance), so
    * {@link #getRotation()}, which field relative driving uses, reads 0. The gyro is not changed.
    */
   public void zeroOdometryHeading() {
@@ -476,8 +476,8 @@ public class SwerveDrive {
    * pose estimator keeps the offset between the gyro and the pose. Module positions do not need to
    * be reset when calling this method.
    *
-   * @param pose The pose to set the odometry to. Field relative, blue-origin where 0deg is facing
-   *             towards RED alliance.
+   * @param pose The pose to set the odometry to. Field relative, with the origin at the field's center, +X toward the blue alliance
+   *             and +Y toward the scoring table, so 0deg faces the blue alliance.
    */
   public synchronized void resetOdometry(Pose2d pose) {
     //    if (RobotBase.isSimulation() && m_config.getMapleDriveSim().isPresent())
