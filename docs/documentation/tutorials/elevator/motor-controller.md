@@ -761,13 +761,13 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
     **Units:** volts per meter of error
 
-    4 is a place to start. Leave it, get the elevator moving, then tune it in [Step 5: Tune it](tune.md). `withSimClosedLoopController` on the next line is the same, used only in simulation.
+    4 is a place to start. Leave it, get the elevator moving, then tune it in [Step 5: Tune it](tune.md).
 
 [^3]: kS, kG and kV.
 
     **Units:** kS and kG in volts, kV in volts per meter per second
 
-    Start them at `0`. [Step 5: Tune it](tune.md) finds kG, the voltage that holds the carriage still. `withSimFeedforward` on the next line is the same, used only in simulation.
+    Start them at `0`. [Step 5: Tune it](tune.md) finds kG, the voltage that holds the carriage still.
 
 [^4]: The carriage's top speed: 0.5 m per second. The acceleration next to it is 0.5 m per second per second.
 

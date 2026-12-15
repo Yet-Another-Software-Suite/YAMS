@@ -603,13 +603,13 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
     **Units:** volts per wheel rotation per second of error
 
-    0.2 is a placeholder: tune it in [Step 5: Tune it](tune.md). `withSimClosedLoopController` on the next line is the same, used only in simulation.
+    0.2 is a placeholder: tune it in [Step 5: Tune it](tune.md).
 
 [^2]: kS, kV and kA.
 
     **Units:** kS in volts, kV in volts per wheel rotation per second, kA in volts per wheel rotation per second squared
 
-    kV is 12 V divided by the wheel's top speed: a NEO through 1.5:1 tops out near 63 rotations per second, and 12 / 63 is about 0.19. Work yours out the same way. `withSimFeedforward` on the next line is the same, used only in simulation.
+    kV is 12 V divided by the wheel's top speed: a NEO through 1.5:1 tops out near 63 rotations per second, and 12 / 63 is about 0.19. Work yours out the same way.
 
 [^3]: Your gearbox stages in order, from the motor outward.
 

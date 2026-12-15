@@ -960,7 +960,7 @@ There is no [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-refere
 
 If a line stays at 0, check that [`setupTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry) and [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) are called for that motor, as in step 1. More problems and fixes: [Troubleshooting](../troubleshooting.md).
 
-[^1]: 3000 RPM on both wheels: no spin. The two shots below use 2500 and 3500 RPM for backspin and topspin.
+[^1]: 3000 RPM on both wheels: no spin.
 
     Change them to the shots your robot needs, and add a preset for each one.
 

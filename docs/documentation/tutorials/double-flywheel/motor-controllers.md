@@ -212,7 +212,7 @@ In `subsystems/DoubleFlywheelSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/DoubleFlywheelSubsystem.java"><code class="lang-java">// The vendor motor controller objects: two TalonFX, with CAN IDs 1 and 2.
 private final TalonFX upperTalon = new TalonFX(<a data-footnote-ref href="#user-content-fn-8" title="note">1</a>, new CANBus(CANPort.CAN_S0));
-private final TalonFX lowerTalon = new TalonFX(2, new CANBus(CANPort.CAN_S0));
+private final TalonFX lowerTalon = new TalonFX(<a data-footnote-ref href="#user-content-fn-11" title="note">2</a>, new CANBus(CANPort.CAN_S0));
 </code></pre>
 {% endtab %}
 
@@ -221,7 +221,7 @@ In `mechanisms/DoubleFlywheelMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/DoubleFlywheelMechanism.java"><code class="lang-java">// The vendor motor controller objects: two TalonFX, with CAN IDs 1 and 2.
 private final TalonFX upperTalon = new TalonFX(<a data-footnote-ref href="#user-content-fn-8" title="note">1</a>, new CANBus(CANPort.CAN_S0));
-private final TalonFX lowerTalon = new TalonFX(2, new CANBus(CANPort.CAN_S0));
+private final TalonFX lowerTalon = new TalonFX(<a data-footnote-ref href="#user-content-fn-11" title="note">2</a>, new CANBus(CANPort.CAN_S0));
 </code></pre>
 {% endtab %}
 
@@ -230,7 +230,7 @@ In `include/subsystems/DoubleFlywheelSubsystem.hpp`:
 
 <pre class="language-cpp" data-title="include/subsystems/DoubleFlywheelSubsystem.hpp"><code class="lang-cpp">// The vendor motor controller objects: two TalonFX, with CAN IDs 1 and 2.
 ctre::phoenix6::hardware::TalonFX m_upperTalon{<a data-footnote-ref href="#user-content-fn-8" title="note">1</a>, ctre::phoenix6::CANBus{}};
-ctre::phoenix6::hardware::TalonFX m_lowerTalon{2, ctre::phoenix6::CANBus{}};
+ctre::phoenix6::hardware::TalonFX m_lowerTalon{<a data-footnote-ref href="#user-content-fn-11" title="note">2</a>, ctre::phoenix6::CANBus{}};
 </code></pre>
 {% endtab %}
 {% endtabs %}
@@ -826,7 +826,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
     **Units:** volts per wheel rotation per second of error
 
-    0.1 is a placeholder: tune it in [Step 5: Tune it](tune.md). The lower wheel's config uses the same gains.
+    0.1 is a placeholder: tune it in [Step 5: Tune it](tune.md).
 
 [^2]: kS, kV and kA.
 
@@ -850,7 +850,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 [^7]: The lower wheel faces the other way, so it's inverted. Flip it if it spins the wrong way on your robot.
 
-[^8]: The upper TalonFX's CAN ID. The lower one is 2. Change both to yours.
+[^8]: The upper TalonFX's CAN ID. Change it to yours.
 
     `new CANBus(CANPort.CAN_S0)` is the SystemCore CAN bus it's on.
 
@@ -859,3 +859,5 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
     Using a different motor controller? See the [feature matrix](../../reference/editor/feature-matrix.md) for its wrapper.
 
 [^10]: One Kraken X60 on each wheel. Change it to the kind and number of motors on each wheel.
+
+[^11]: The lower TalonFX's CAN ID. Change it to yours.

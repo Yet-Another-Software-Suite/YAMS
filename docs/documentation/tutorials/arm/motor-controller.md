@@ -654,13 +654,13 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
     **Units:** volts per arm rotation of error
 
-    50 is a place to start for this light arm. Leave it, get the arm moving, then tune it with [Live tuning](../../how-to-tuning/live-tuning/). `withSimClosedLoopController` on the next line is the same, used only in simulation.
+    50 is a place to start for this light arm. Leave it, get the arm moving, then tune it with [Live tuning](../../how-to-tuning/live-tuning/).
 
 [^2]: kS, kG and kV.
 
     **Units:** kS and kG in volts, kV in volts per arm rotation per second
 
-    Start them at `0`. [Step 5: Tune it](tune.md) finds kG, the voltage that holds the arm level. `withSimFeedforward` on the next line is the same, used only in simulation.
+    Start them at `0`. [Step 5: Tune it](tune.md) finds kG, the voltage that holds the arm level.
 
 [^3]: The arm's top speed: 90° per second. The acceleration next to it is 45° per second per second.
 

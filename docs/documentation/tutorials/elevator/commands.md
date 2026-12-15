@@ -198,7 +198,7 @@ driverController.faceDown().whileTrue(elevator.run(Meters.of(<a data-footnote-re
 driverController.faceRight().<a data-footnote-ref href="#user-content-fn-4" title="note">whileTrue</a>(elevator.run(Meters.of(1)));
 // Drive the elevator up or down while the left (X) or top (Y) face button is held.
 driverController.faceLeft().whileTrue(elevator.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
-driverController.faceUp().whileTrue(elevator.set(-0.3));
+driverController.faceUp().whileTrue(elevator.set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
 </code></pre>
 {% endtab %}
 
@@ -210,7 +210,7 @@ robot.exampleController.faceDown().whileTrue(robot.elevator.setHeight(Meters.of(
 robot.exampleController.faceRight().<a data-footnote-ref href="#user-content-fn-4" title="note">whileTrue</a>(robot.elevator.setHeight(Meters.of(1)));
 // Drive the elevator up or down while the left (X) or top (Y) face button is held.
 robot.exampleController.faceLeft().whileTrue(robot.elevator.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
-robot.exampleController.faceUp().whileTrue(robot.elevator.set(-0.3));
+robot.exampleController.faceUp().whileTrue(robot.elevator.set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
 </code></pre>
 {% endtab %}
 
@@ -222,7 +222,7 @@ driverController.FaceDown().WhileTrue(elevator.Run(<a data-footnote-ref href="#u
 driverController.FaceRight().<a data-footnote-ref href="#user-content-fn-4" title="note">WhileTrue</a>(elevator.Run(1_m));
 // Drive the elevator up or down while the left (X) or top (Y) face button is held.
 driverController.FaceLeft().WhileTrue(elevator.Set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
-driverController.FaceUp().WhileTrue(elevator.Set(-0.3));
+driverController.FaceUp().WhileTrue(elevator.Set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
 </code></pre>
 {% endtab %}
 {% endtabs %}
@@ -854,12 +854,14 @@ Build the code. If it builds, every button is bound. Next you run it and press t
 
     Choose what your elevator should do when nobody is asking anything of it.
 
-[^2]: 0.5 m and 1 m: the heights to hold while each button is held.
+[^2]: 0.5 m: the height to hold while the button is held.
 
     Pick your own, inside your soft limits (0 m to 2 m here).
 
-[^3]: 30% of full power, with the closed loop off. `-0.3` on the next binding drives the other way.
+[^3]: 30% of full power, with the closed loop off.
 
 [^4]: `whileTrue` runs the command only while the button is held.
 
     Pick your own buttons. Use `onTrue` instead if one press should start a command that keeps running after the button is released.
+
+[^5]: 30% of full power the other way, with the closed loop off.

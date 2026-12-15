@@ -198,7 +198,7 @@ driverController.faceDown().whileTrue(arm.run(Degrees.of(<a data-footnote-ref hr
 driverController.faceRight().<a data-footnote-ref href="#user-content-fn-4" title="note">whileTrue</a>(arm.run(Degrees.of(15)));
 // Drive the arm up or down while the left (X) or top (Y) face button is held.
 driverController.faceLeft().whileTrue(arm.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
-driverController.faceUp().whileTrue(arm.set(-0.3));
+driverController.faceUp().whileTrue(arm.set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
 </code></pre>
 {% endtab %}
 
@@ -210,7 +210,7 @@ robot.exampleController.faceDown().whileTrue(robot.arm.setAngle(Degrees.of(<a da
 robot.exampleController.faceRight().<a data-footnote-ref href="#user-content-fn-4" title="note">whileTrue</a>(robot.arm.setAngle(Degrees.of(15)));
 // Drive the arm up or down while the left (X) or top (Y) face button is held.
 robot.exampleController.faceLeft().whileTrue(robot.arm.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
-robot.exampleController.faceUp().whileTrue(robot.arm.set(-0.3));
+robot.exampleController.faceUp().whileTrue(robot.arm.set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
 </code></pre>
 {% endtab %}
 
@@ -222,7 +222,7 @@ driverController.FaceDown().WhileTrue(arm.Run(<a data-footnote-ref href="#user-c
 driverController.FaceRight().<a data-footnote-ref href="#user-content-fn-4" title="note">WhileTrue</a>(arm.Run(15_deg));
 // Drive the arm up or down while the left (X) or top (Y) face button is held.
 driverController.FaceLeft().WhileTrue(arm.Set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
-driverController.FaceUp().WhileTrue(arm.Set(-0.3));
+driverController.FaceUp().WhileTrue(arm.Set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
 </code></pre>
 {% endtab %}
 {% endtabs %}
@@ -838,12 +838,14 @@ Build the code. If it builds, every button is bound. Next you run it and press t
 
     Choose what your arm should do when nobody is asking anything of it.
 
-[^2]: -5° and 15°: the angles to hold while each button is held.
+[^2]: -5°: the angle to hold while the button is held.
 
     Pick your own, inside your soft limits (-20° to 30° here).
 
-[^3]: 30% of full power, with the closed loop off. `-0.3` on the next binding drives the other way.
+[^3]: 30% of full power, with the closed loop off.
 
 [^4]: `whileTrue` runs the command only while the button is held.
 
     Pick your own buttons. Use `onTrue` instead if one press should start a command that keeps running after the button is released.
+
+[^5]: 30% of full power the other way, with the closed loop off.

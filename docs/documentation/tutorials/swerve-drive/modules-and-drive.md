@@ -168,7 +168,7 @@ In `include/subsystems/SwerveSubsystem.hpp`:
 ctre::phoenix6::hardware::Pigeon2 m_gyro{<a data-footnote-ref href="#user-content-fn-2" title="note">14</a>, ctre::phoenix6::CANBus{}};
 
 // CAN IDs are grouped by module: drive, azimuth, CANcoder.
-Module m_frontLeft{<a data-footnote-ref href="#user-content-fn-3" title="note">1, 2, 3</a>};
+Module m_frontLeft{<a data-footnote-ref href="#user-content-fn-8" title="note">1, 2, 3</a>};
 Module m_frontRight{4, 5, 6};
 Module m_backLeft{7, 8, 9};
 Module m_backRight{10, 11, 12};
@@ -195,8 +195,8 @@ In `subsystems/SwerveSubsystem.java`:
   // CAN IDs are grouped by module: drive, azimuth, CANcoder.
   // Every encoder offset is 0 until Step 5 measures the real ones.
   var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-3" title="note">1</a>, MotorType.kBrushless),
-                               new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless),
-                               new CANcoder(3, new CANBus(CANPort.CAN_S0)), Degrees.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0</a>), "frontleft",
+                               new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-9" title="note">2</a>, MotorType.kBrushless),
+                               new CANcoder(<a data-footnote-ref href="#user-content-fn-10" title="note">3</a>, new CANBus(CANPort.CAN_S0)), Degrees.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0</a>), "frontleft",
                                new Translation2d(Inches.of(<a data-footnote-ref href="#user-content-fn-5" title="note">24</a>), Inches.of(24)));
   var frontRight = createModule(new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless),
                                 new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless),
@@ -221,8 +221,8 @@ In `mechanisms/SwerveMechanism.java`:
   // CAN IDs are grouped by module: drive, azimuth, CANcoder.
   // Every encoder offset is 0 until Step 5 measures the real ones.
   var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-3" title="note">1</a>, MotorType.kBrushless),
-                               new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless),
-                               new CANcoder(3, new CANBus(CANPort.CAN_S0)), Degrees.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0</a>), "frontleft",
+                               new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-9" title="note">2</a>, MotorType.kBrushless),
+                               new CANcoder(<a data-footnote-ref href="#user-content-fn-10" title="note">3</a>, new CANBus(CANPort.CAN_S0)), Degrees.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0</a>), "frontleft",
                                new Translation2d(Inches.of(<a data-footnote-ref href="#user-content-fn-5" title="note">24</a>), Inches.of(24)));
   var frontRight = createModule(new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless),
                                 new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless),
@@ -273,7 +273,7 @@ In `subsystems/SwerveSubsystem.java`:
       .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-6" title="note">0, 0</a>, Rotation2d.fromDegrees(0)))
       // Used by driveToPose(). A kP of 1 is a careful place to start.
       .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-7" title="note">1</a>, 0, 0))
-      .withRotationController(new PIDController(1, 0, 0))
+      .withRotationController(new PIDController(<a data-footnote-ref href="#user-content-fn-11" title="note">1</a>, 0, 0))
       // Publishes under NT:/Mechanisms/swerve. HIGH also publishes the live tuning keys.
       .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
@@ -291,7 +291,7 @@ In `mechanisms/SwerveMechanism.java`:
       .withStartingPose(new Pose2d(<a data-footnote-ref href="#user-content-fn-6" title="note">0, 0</a>, Rotation2d.fromDegrees(0)))
       // Used by driveToPose(). A kP of 1 is a careful place to start.
       .withTranslationController(new PIDController(<a data-footnote-ref href="#user-content-fn-7" title="note">1</a>, 0, 0))
-      .withRotationController(new PIDController(1, 0, 0))
+      .withRotationController(new PIDController(<a data-footnote-ref href="#user-content-fn-11" title="note">1</a>, 0, 0))
       // Publishes under NT:/Mechanisms/swerve. HIGH also publishes the live tuning keys.
       .withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
@@ -312,7 +312,7 @@ In `cpp/subsystems/SwerveSubsystem.cpp`:
     .WithStartingPose(<a data-footnote-ref href="#user-content-fn-6" title="note">wpi::math::Pose2d{}</a>)
     // Used by DriveToPose(). A kP of 1 is a careful place to start.
     .WithTranslationController(wpi::math::PIDController{<a data-footnote-ref href="#user-content-fn-7" title="note">1</a>, 0, 0})
-    .WithRotationController(wpi::math::PIDController{1, 0, 0})
+    .WithRotationController(wpi::math::PIDController{<a data-footnote-ref href="#user-content-fn-11" title="note">1</a>, 0, 0})
     // Publishes under NT:/Mechanisms/swerve. HIGH also publishes the live tuning keys.
     .WithTelemetry("swerve", Cfg::TelemetryVerbosity::HIGH);
 
@@ -1070,7 +1070,7 @@ Next: [Step 3: Driving](driving.md).
 
     `new CANBus(CANPort.CAN_S0)` is the SystemCore CAN bus it's on.
 
-[^3]: The front left drive motor's CAN ID. Its azimuth motor is 2 and its CANcoder 3, and each module after it counts on from there.
+[^3]: The front left drive motor's CAN ID.
 
     Change them to yours.
 
@@ -1090,6 +1090,18 @@ Next: [Step 3: Driving](driving.md).
 
     +X points toward the blue alliance and +Y toward the scoring table.
 
-[^7]: kP of the drive-to-pose translation controller. The rotation controller on the next line is its partner for turning.
+[^7]: kP of the drive-to-pose translation controller: how fast to drive toward the target for each meter away.
 
-    Both are only a place to start: tune them once the robot drives well by hand.
+    Only a place to start: tune it once the robot drives well by hand.
+
+[^8]: The front left module's CAN IDs: its drive motor, azimuth motor and CANcoder.
+
+    Change them to yours.
+
+[^9]: The front left azimuth motor's CAN ID. Change it to yours.
+
+[^10]: The front left CANcoder's CAN ID. Change it to yours.
+
+[^11]: kP of the drive-to-pose rotation controller: how fast to turn toward the target heading for each radian away.
+
+    Only a place to start: tune it once the robot drives well by hand.

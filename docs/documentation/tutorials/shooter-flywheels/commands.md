@@ -201,7 +201,7 @@ driverController.faceDown().whileTrue(shooter.run(RPM.of(<a data-footnote-ref hr
 driverController.faceRight().<a data-footnote-ref href="#user-content-fn-4" title="note">whileTrue</a>(shooter.run(RPM.of(3000)));
 // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
 driverController.faceLeft().whileTrue(shooter.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
-driverController.faceUp().whileTrue(shooter.set(-0.3));
+driverController.faceUp().whileTrue(shooter.set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
 </code></pre>
 {% endtab %}
 
@@ -213,7 +213,7 @@ robot.exampleController.faceDown().whileTrue(robot.shooter.setVelocity(RPM.of(<a
 robot.exampleController.faceRight().<a data-footnote-ref href="#user-content-fn-4" title="note">whileTrue</a>(robot.shooter.setVelocity(RPM.of(3000)));
 // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
 robot.exampleController.faceLeft().whileTrue(robot.shooter.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
-robot.exampleController.faceUp().whileTrue(robot.shooter.set(-0.3));
+robot.exampleController.faceUp().whileTrue(robot.shooter.set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
 </code></pre>
 {% endtab %}
 
@@ -225,7 +225,7 @@ driverController.FaceDown().WhileTrue(shooter.Run(<a data-footnote-ref href="#us
 driverController.FaceRight().<a data-footnote-ref href="#user-content-fn-4" title="note">WhileTrue</a>(shooter.Run(3000_rpm));
 // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
 driverController.FaceLeft().WhileTrue(shooter.Set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
-driverController.FaceUp().WhileTrue(shooter.Set(-0.3));
+driverController.FaceUp().WhileTrue(shooter.Set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
 </code></pre>
 {% endtab %}
 {% endtabs %}
@@ -833,12 +833,14 @@ Build the code. If it builds, every button is bound. Next you run it and press t
 
     Choose what your flywheel should do when nobody is asking anything of it.
 
-[^2]: 2000 and 3000 RPM: the wheel speeds to hold while each button is held.
+[^2]: 2000 RPM: the wheel speed to hold while the button is held.
 
     Pick the shots your robot needs, below the wheel's top speed: about 3784 RPM for a NEO through 1.5:1.
 
-[^3]: 30% of full power, with the closed loop off. `-0.3` on the next binding drives the other way.
+[^3]: 30% of full power, with the closed loop off.
 
 [^4]: `whileTrue` runs the command only while the button is held.
 
     Pick your own buttons. Use `onTrue` instead if one press should start a command that keeps running after the button is released.
+
+[^5]: 30% of full power the other way, with the closed loop off.

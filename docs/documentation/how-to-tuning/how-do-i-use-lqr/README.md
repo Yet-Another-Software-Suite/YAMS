@@ -279,7 +279,7 @@ The example arm, for Commands v2. The [`lqr_mechanisms` example](../../../../exa
 
     Smaller damps overshoot.
 
-[^4]: How far to trust the model: its standard deviation. The value after it does the same for velocity, if there is one.
+[^4]: How far to trust the model for this value: its standard deviation.
 
     Larger trusts the model less.
 
