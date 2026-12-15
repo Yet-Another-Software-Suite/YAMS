@@ -552,4 +552,4 @@ Build the code again. You can already run the simulation as in [step 4](simulate
 
 * **[`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) cannot be found:** the import is from the other command framework. Commands v2 uses `yams.commands2.mechanisms.FlyWheel`, Commands v3 uses `yams.commands3.mechanisms.FlyWheel`.
 
-[^1]: 4 in: your wheel's diameter. Only for the dashboard drawing and surface speed.
+[^1]: 4in: your wheel's diameter. Only for the dashboard drawing and surface speed.

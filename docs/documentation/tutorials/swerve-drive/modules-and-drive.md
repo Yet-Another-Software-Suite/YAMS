@@ -1073,7 +1073,7 @@ Next: [Step 3: Driving](driving.md).
 
     Leave 0 for now: [Step 5](real-robot.md#set-the-absolute-encoder-offsets) measures it.
 
-[^5]: 24 in forward and 24 in left of center.
+[^5]: 24in forward and 24in left of center.
 
     Back modules: negative first. Right modules: negative second.
 

@@ -604,17 +604,17 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
     A placeholder: [Step 5: Tune it](tune.md) tunes it.
 
-[^2]: kS, kV and kA. kV is 12 V divided by top speed:
+[^2]: kS, kV and kA. kV is 12V divided by top speed:
 
     12 / 63 rotations per second ≈ 0.19.
 
 [^3]: One 1.5:1 stage. Use `1` if the wheel is on the motor's shaft.
 
-[^4]: Two 4 in wheels, 0.68 kg: 0.5 x 0.68 x 0.0508² ≈ 0.0009 kg·m².
+[^4]: Two 4in wheels, 0.68kg: 0.5 x 0.68 x 0.0508² ≈ 0.0009kg·m².
 
 [^5]: Set it to `true` if a positive output moves the mechanism the wrong way.
 
-[^6]: 40 A. Keep it within what your wiring and breaker allow.
+[^6]: 40A. Keep it within what your wiring and breaker allow.
 
 [^7]: Your SPARK MAX's CAN ID.
 
@@ -622,7 +622,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
     Another controller? The [feature matrix](../../reference/editor/feature-matrix.md) lists its wrapper.
 
-[^9]: One NEO. Change it to your motor and count, such as `getKrakenX60(2)`.
+[^9]: One NEO. Change it to your motor, such as `getKrakenX60(1)`.
 
 [^10]: Gearbox stages in order, from the motor out to the mechanism.
 

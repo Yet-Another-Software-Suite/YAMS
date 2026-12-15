@@ -828,17 +828,17 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
     A placeholder: [Step 5: Tune it](tune.md) tunes it.
 
-[^2]: kS, kV and kA. kV is 12 V divided by top speed:
+[^2]: kS, kV and kA. kV is 12V divided by top speed:
 
     12 / 100 rotations per second = 0.12.
 
 [^3]: `1`: the wheel is on the motor's shaft.
 
-[^4]: 0.45 kg of 4 in wheels: 0.5 x 0.45 x 0.0508² ≈ 0.0006 kg·m².
+[^4]: 0.45kg of 4in wheels: 0.5 x 0.45 x 0.0508² ≈ 0.0006kg·m².
 
 [^5]: Set it to `true` if this wheel spins the wrong way.
 
-[^6]: 40 A. Keep it within what your wiring and breaker allow.
+[^6]: 40A. Keep it within what your wiring and breaker allow.
 
 [^7]: The lower wheel faces the other way, so it's inverted.
 

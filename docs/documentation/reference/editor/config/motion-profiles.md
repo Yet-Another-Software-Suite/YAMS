@@ -89,7 +89,7 @@ Where the profile runs decides which other options are available: see [where the
 
 * [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)
 
-[^1]: The most voltage the profile plans with. Below 12 V leaves headroom.
+[^1]: The most voltage the profile plans with. Below 12V leaves headroom.
 
 [^2]: The motor and how many drive the mechanism.
 

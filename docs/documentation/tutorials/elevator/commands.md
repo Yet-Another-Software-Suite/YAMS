@@ -853,9 +853,9 @@ The buttons here use the command that never ends, because a button that is held 
 
 Build the code. If it builds, every button is bound. Next you run it and press them.
 
-[^1]: 0 m: where the carriage goes when idle.
+[^1]: 0m: where the carriage goes when idle.
 
-[^2]: 0.5 m. Pick yours inside the soft limits.
+[^2]: 0.5m. Pick yours inside the soft limits.
 
 [^3]: 30% power, with the closed loop off.
 

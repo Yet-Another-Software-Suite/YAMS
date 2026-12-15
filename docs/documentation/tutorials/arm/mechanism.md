@@ -615,4 +615,4 @@ Build the code again. You can already run the simulation as in [step 4](simulate
 
 [^1]: -30° to 40°: your arm's real hard stops.
 
-[^2]: 3 ft, from the pivot to the end of the arm.
+[^2]: 3ft, from the pivot to the end of the arm.

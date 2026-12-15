@@ -449,19 +449,26 @@ More fixes are on [Troubleshooting](../troubleshooting.md).
 
 Next: [Step 2: The modules and the drive](modules-and-drive.md).
 
-[^1]: 4 in. Measure your wheels for the best odometry.
+[^1]: 4in. Measure your wheels for the best odometry.
 
 [^2]: kP, in volts per wheel rotation per second of error.
 
     [Step 4](tune.md) tunes it.
 
-[^3]: 6.75:1, an SDS MK4 L2. Your module's maker lists yours.
+[^3]: An SDS MK4 L2. Other common drive ratios:
 
-[^4]: kV: 12 V over the wheel's top speed, 12 / 14 ≈ 0.85.
+    | Module | Ratio |
+    | ------ | ----- |
+    | SDS L1 | 8.14 |
+    | SDS L2 | 6.75 |
+    | SDS L3 | 6.12 |
+    | REV MAXSwerve High | 4.71 |
+
+[^4]: kV: 12V over the wheel's top speed, 12 / 14 ≈ 0.85.
 
     [Step 4](tune.md) tunes it.
 
-[^5]: 40 A. Keep it within what your wiring and breaker allow.
+[^5]: 40A. Keep it within what your wiring and breaker allow.
 
 [^6]: Leave it `false`: [Step 5](real-robot.md#check-the-directions) tells you when to change it.
 
@@ -471,6 +478,14 @@ Next: [Step 2: The modules and the drive](modules-and-drive.md).
 
 [^8]: -180° to 180°, so the wheel turns the short way.
 
-[^9]: 12.8:1, an SDS MK4. Check your module's maker for yours.
+[^9]: An SDS MK4. Other common steering ratios:
 
-[^10]: 20 A: the azimuth only turns the wheel.
+    | Module | Ratio |
+    | ------ | ----- |
+    | SDS MK4 | 12.8 |
+    | SDS MK4n | 18.75 |
+    | SDS MK4i | 21.43 |
+    | Thrifty Swerve | 25 |
+    | REV MAXSwerve | 46.42 |
+
+[^10]: 20A: the azimuth only turns the wheel.

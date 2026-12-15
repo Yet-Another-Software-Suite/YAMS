@@ -667,7 +667,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 [^5]: Set it to `true` if a positive output moves the mechanism the wrong way.
 
-[^6]: 40 A. Keep it within what your wiring and breaker allow.
+[^6]: 40A. Keep it within what your wiring and breaker allow.
 
 [^7]: -5°: where your arm rests at power on. 0° is level.
 
@@ -679,7 +679,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
     Another controller? The [feature matrix](../../reference/editor/feature-matrix.md) lists its wrapper.
 
-[^11]: One NEO. Change it to your motor and count, such as `getKrakenX60(2)`.
+[^11]: One NEO. Change it to your motor, such as `getKrakenX60(1)`.
 
 [^12]: Gearbox stages in order, from the motor out to the mechanism.
 

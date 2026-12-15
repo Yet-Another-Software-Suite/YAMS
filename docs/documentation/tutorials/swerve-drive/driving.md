@@ -1247,7 +1247,7 @@ More fixes are on [Troubleshooting](../troubleshooting.md).
 * [Swerve Input Stream](../../reference/swerve-input-stream/): everything the stream can do, including heading control and aiming
 * [Swerve Drive](../../understanding/swerve-drive/): vision measurements, odometry, auto-align and more
 
-[^1]: 1 m/s at full stick: slow for the first drives.
+[^1]: 1m/s at full stick: slow for the first drives.
 
     Raise it after [Step 5](real-robot.md).
 
@@ -1255,7 +1255,7 @@ More fixes are on [Troubleshooting](../troubleshooting.md).
 
 [^3]: Stick values under 5% count as 0.
 
-[^4]: 3 m, 3 m, facing 30°. Pick a useful spot on your field.
+[^4]: 3m, 3m, facing 30°. Pick a useful spot on your field.
 
 [^5]: Makes the way the robot faces now 0°.
 

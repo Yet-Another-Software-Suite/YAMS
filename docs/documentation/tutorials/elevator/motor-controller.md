@@ -752,7 +752,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 * **`SparkMax` or [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
 * **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
 
-[^1]: The chain's pitch, then the sprocket's teeth: 0.25 in x 22 = 5.5 in per turn.
+[^1]: The chain's pitch, then the sprocket's teeth: 0.25in x 22 = 5.5in per turn.
 
     | Chain | Pitch |
     | ----- | ----- |
@@ -767,7 +767,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
     [Step 5: Tune it](tune.md) finds kG.
 
-[^4]: 0.5 m per second top speed, then the acceleration.
+[^4]: 0.5m per second top speed, then the acceleration.
 
     Start slow and raise both.
 
@@ -775,11 +775,11 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 [^6]: Set it to `true` if a positive output moves the mechanism the wrong way.
 
-[^7]: 40 A. Keep it within what your wiring and breaker allow.
+[^7]: 40A. Keep it within what your wiring and breaker allow.
 
-[^8]: 0 m: where your carriage rests at power on.
+[^8]: 0m: where your carriage rests at power on.
 
-[^9]: 0 m to 2 m: keep the top just below the top hard stop.
+[^9]: 0m to 2m: keep the top just below the top hard stop.
 
 [^10]: Your SPARK MAX's CAN ID.
 
@@ -787,7 +787,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
     Another controller? The [feature matrix](../../reference/editor/feature-matrix.md) lists its wrapper.
 
-[^12]: One NEO. Change it to your motor and count, such as `getKrakenX60(2)`.
+[^12]: One NEO. Change it to your motor, such as `getKrakenX60(1)`.
 
 [^13]: From chain pitch and sprocket teeth. For a drum, give only its radius.
 

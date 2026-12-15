@@ -590,6 +590,6 @@ Build the code again. You can already run the simulation as in [step 4](simulate
 
 * **[`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) cannot be found:** the import is from the other command framework. Commands v2 uses `yams.commands2.mechanisms.Elevator`, Commands v3 uses `yams.commands3.mechanisms.Elevator`.
 
-[^1]: 0 m to 3 m: your carriage's real hard stops.
+[^1]: 0m to 3m: your carriage's real hard stops.
 
-[^2]: 16 lb: the carriage and everything on it.
+[^2]: 16lb: the carriage and everything on it.

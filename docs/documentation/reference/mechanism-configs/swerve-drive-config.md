@@ -172,7 +172,7 @@ config.withTelemetry("swerve", TelemetryVerbosity.HIGH);
 
 [^1]: The fastest a wheel can go. Faster moves slow every wheel equally.
 
-[^2]: A little under the drive's free speed: 4 to 5.5 m/s for most modules.
+[^2]: A little under the drive's free speed: 4m/s to 5.5m/s for most modules.
 
 [^3]: The fastest the robot should drive and turn.
 
