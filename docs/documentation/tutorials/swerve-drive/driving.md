@@ -153,7 +153,7 @@ The gyro starts at 0 when the code starts, and step 2 set the starting pose to 0
 * **Press the zero heading button** (bound in part 3) with the robot facing away from you, whenever forward on the stick stops matching forward on the field. That happens after the robot is turned on facing another way, or after the gyro drifts.
 
 {% hint style="info" %}
-This tutorial leaves out [`withAllianceRelativeControl()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#field-orientation). It flips the sticks 180 degrees on the red alliance, so it needs the robot's pose to be a real field pose. Add it once your autonomous routine or vision sets the real pose. See [Alliance-relative control](../../reference/swerve-input-stream/#alliance-relative-control).
+This tutorial leaves out [`withAllianceRelativeControl()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#field-orientation). It flips the sticks 180 degrees on the red alliance. That's only right when the robot's pose is a real field pose: on red, a robot facing away from its driver station has a heading of 180 degrees, not 0. Add it once your autonomous routine or vision sets the real pose. See [Alliance-relative control](../../reference/swerve-input-stream/#alliance-relative-control).
 {% endhint %}
 {% endstep %}
 
