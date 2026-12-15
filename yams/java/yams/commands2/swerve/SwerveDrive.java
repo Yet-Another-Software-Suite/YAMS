@@ -99,8 +99,8 @@ public class SwerveDrive extends yams.core.mechanisms.swerve.SwerveDrive {
    * Drive the robot to the given pose. The command runs until it is interrupted and stops the drive
    * when it is.
    *
-   * @param pose {@link Pose2d} to drive the robot to. Field relative, blue-origin where 0deg is
-   *             facing towards RED
+   * @param pose {@link Pose2d} to drive the robot to. Field relative, origin at the field's center, 0deg
+   *             facing the blue alliance (+X)
    * @return {@link Command} that drives the robot toward the given pose until interrupted.
    * @implNote Not compatible with AdvantageKit
    * @throws SwerveDriveConfigurationException when the returned command runs, if the
@@ -120,8 +120,8 @@ public class SwerveDrive extends yams.core.mechanisms.swerve.SwerveDrive {
    * Drive the robot to the given pose, ending once the robot is within the given tolerances. The
    * drive is stopped when the command ends or is interrupted.
    *
-   * @param pose                 {@link Pose2d} to drive the robot to. Field relative, blue-origin
-   *                             where 0deg is facing towards RED
+   * @param pose                 {@link Pose2d} to drive the robot to. Field relative, origin at the field's center, 0deg
+   *                             facing the blue alliance (+X)
    * @param translationTolerance Maximum distance from the pose to be considered at the pose.
    * @param rotationTolerance    Maximum heading error from the pose to be considered at the pose.
    * @return {@link Command} to drive the robot to the given pose.

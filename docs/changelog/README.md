@@ -51,6 +51,10 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 * Change a swerve module's absolute encoder offset while the robot runs: `SwerveModule.setAbsoluteEncoderOffset(Angle)` (C++ `SetAbsoluteEncoderOffset`), or the new `absoluteEncoderOffset` entry in each module's tuning table at `HIGH` verbosity, which starts at the module's offset. `SwerveModule.getAbsoluteEncoderOffset()` and `SwerveModuleConfig.getAbsoluteEncoderOffset()` read it. See [Changing the absolute encoder offset on the robot](https://yams.yassrobotics.com/documentation/understanding/swerve-drive/telemetry-and-tuning#changing-the-absolute-encoder-offset-on-the-robot).
 * `SwerveDrive.getGyro()` and `SwerveModule.getAbsoluteEncoder()` (Java) return the gyro and absolute encoder objects, such as a `Pigeon2` or `CANcoder`, for settings YAMS doesn't cover. Give the objects with the new `SwerveDriveConfig.withGyro(gyro, rotation)` and `SwerveModuleConfig.withAbsoluteEncoder(encoder, supplier)` overloads. Both return an empty `Optional` when only a supplier was given.
 
+### Changed
+
+* `SwerveInputStream` alliance relative control (Java and C++) now flips the left stick and the heading stick on the **blue** alliance, not the red. The 2027 field's origin is its center, with +X toward the blue alliance and +Y toward the scoring table, so heading 0° faces blue and a blue driver looks toward -X. Flipping on red sent a blue robot toward its own driver station on the 2027 field. If your code worked around it, remove the workaround.
+
 ### Fixed
 
 * `SwerveInputStream` alliance relative control flipped only the translation on the red alliance, not the heading stick: with `withControllerHeadingAxis`, pushing the stick up turned a red driver's robot to face their own driver station. `withAllianceRelativeControl()` (C++ `WithAllianceRelativeControl()`) now turns the stick heading 180 degrees too, under the same rule as the translation: not while robot relative. A heading from `withHeading(...)` is field relative and isn't flipped.

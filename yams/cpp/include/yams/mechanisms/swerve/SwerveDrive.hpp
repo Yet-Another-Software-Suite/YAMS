@@ -482,7 +482,7 @@ class SwerveDrive {
    * rotation, GetRotation(), so they follow the reset pose. The gyro is not changed: the pose
    * estimator keeps the offset between the gyro and the pose.
    *
-   * @param pose New field-relative pose (blue-origin, 0° facing red alliance wall).
+   * @param pose New field-relative pose (origin at the field's center, +X toward the blue alliance, +Y toward the scoring table).
    */
   void ResetOdometry(wpi::math::Pose2d pose) {
     std::scoped_lock lock{m_mutex};

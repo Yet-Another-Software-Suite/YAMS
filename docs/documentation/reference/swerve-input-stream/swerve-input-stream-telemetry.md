@@ -119,7 +119,7 @@ At `MID` and `HIGH`, it also publishes these settings there, read only. At `HIGH
 * **`maxAngularVelocity`:** the top turning speed, in rad/s. It starts at the drive config's maximum.
 * **`translationCube`:** whether the translation sticks use a cubic curve.
 * **`rotationCube`:** whether the rotation stick uses a cubic curve.
-* **`allianceRelative`:** whether the left stick and the heading stick flip on the red alliance.
+* **`allianceRelative`:** whether the left stick and the heading stick flip on the blue alliance.
 * **`robotRelative`:** whether the stream drives robot relative.
 
 The speeds the stream sends to the drive aren't published, since reading them would run the heading controller twice each loop. Log the speeds you send to the drive instead.

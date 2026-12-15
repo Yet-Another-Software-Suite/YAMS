@@ -48,7 +48,7 @@ import yams.helpers.MockHardwareExtension;
 
 /**
  * Tests heading control with the controller's heading stick: alliance relative control turns the stick heading 180
- * degrees on the red alliance, as it turns the translation, so pushing the stick up always faces away from the driver
+ * degrees on the blue alliance, as it turns the translation, so pushing the stick up always faces away from the driver
  * station. A heading from {@code withHeading} is field relative and never flips.
  */
 public class SwerveInputStreamHeadingTest {
@@ -171,20 +171,20 @@ public class SwerveInputStreamHeadingTest {
 
   @AfterEach
   void resetAlliance() {
-    setAlliance(AllianceStationID.BLUE_1);
+    setAlliance(AllianceStationID.RED_1);
   }
 
   @Test
   void stickHeadingIsFieldRelativeWithoutAllianceRelativeControl() {
-    setAlliance(AllianceStationID.RED_1);
-    // Facing 0 already: no turn, red alliance or not.
+    setAlliance(AllianceStationID.BLUE_1);
+    // Facing 0 already: no turn, blue alliance or not.
     assertEquals(0, stickUp().get().omega, kTolerance);
   }
 
   @Test
-  void stickHeadingFlipsOnTheRedAlliance() {
-    setAlliance(AllianceStationID.RED_1);
-    // Facing 0, the red driver's "up" is 180 degrees away, so the robot turns.
+  void stickHeadingFlipsOnTheBlueAlliance() {
+    setAlliance(AllianceStationID.BLUE_1);
+    // Facing 0, toward the blue alliance, the blue driver's "up" is 180 degrees away, so the robot turns.
     assertEquals(Math.PI, Math.abs(stickUp().withAllianceRelativeControl().get().omega), 1e-6);
     // Facing 180, it's already there.
     pose = new Pose2d(0, 0, Rotation2d.k180deg);
@@ -192,20 +192,20 @@ public class SwerveInputStreamHeadingTest {
   }
 
   @Test
-  void stickHeadingDoesNotFlipOnTheBlueAlliance() {
-    setAlliance(AllianceStationID.BLUE_1);
+  void stickHeadingDoesNotFlipOnTheRedAlliance() {
+    setAlliance(AllianceStationID.RED_1);
     assertEquals(0, stickUp().withAllianceRelativeControl().get().omega, kTolerance);
   }
 
   @Test
   void stickHeadingDoesNotFlipWhenRobotRelative() {
-    setAlliance(AllianceStationID.RED_1);
+    setAlliance(AllianceStationID.BLUE_1);
     assertEquals(0, stickUp().withAllianceRelativeControl().withRobotRelative().get().omega, kTolerance);
   }
 
   @Test
   void headingFromCodeNeverFlips() {
-    setAlliance(AllianceStationID.RED_1);
+    setAlliance(AllianceStationID.BLUE_1);
     SwerveInputStream stream = SwerveInputStream.of(drive, () -> 0, () -> 0)
         .withHeading(() -> Degrees.of(90))
         .withHeadingControl(() -> true)

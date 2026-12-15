@@ -194,7 +194,7 @@ Every loop, [`get()`](../../../api-reference/java-reference/swerve/swerve-input-
   * What it does: Raises to the third power for finer control near the center.
 * **Alliance flip**
   * Method: [`withAllianceRelativeControl()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation)
-  * What it does: Turns translation and the heading stick 180 degrees on the red alliance.
+  * What it does: Turns translation and the heading stick 180 degrees on the blue alliance.
 * **Maximum velocity**
   * Method: [`withMaximumLinearVelocity(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits), [`withMaximumAngularVelocity(...)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#velocity-limits)
   * What it does: Turns the result into meters per second and radians per second.
@@ -341,7 +341,7 @@ input.withCubeRotationControllerAxis(driverController.faceRight()); // only whil
 
 By default the translation axes are field relative. [`withRobotRelative()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) treats them as robot relative instead, so pushing the stick forward drives toward the robot's front. The stream still outputs **field-relative** `ChassisVelocities` (it converts using the current heading), so the drive command does not change. The [`withRobotRelative(BooleanSupplier)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) overload toggles it live, for example while a button is held.
 
-<figure><img src="../../.gitbook/assets/swerve-input-stream-frames.png" alt="Three drawings of a robot facing up and to the left with the left stick pushed forward. Field relative: it moves away from your driver station. Robot relative: it moves toward its own front. On the red alliance with alliance relative control: translation is flipped 180 degrees and it still moves away from you"><figcaption><p>Field relative, robot relative and alliance relative control.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/swerve-input-stream-frames.png" alt="Three drawings of a robot facing up and to the left with the left stick pushed forward. Field relative, from the red driver station: it moves away from your driver station. Robot relative: it moves toward its own front. On the blue alliance with alliance relative control: translation is flipped 180 degrees and it still moves away from you"><figcaption><p>Field relative, robot relative and alliance relative control.</p></figcaption></figure>
 
 <figure><img src="../../.gitbook/assets/sis-robot-relative.gif" alt="Animation of two robots facing up and to the left with the stick pushed forward. Field relative, the robot moves straight away from the driver station. Robot relative, it moves toward its own front"><figcaption><p>Stick forward, field relative and robot relative.</p></figcaption></figure>
 
@@ -353,7 +353,7 @@ input.withRobotRelative(driverController.faceLeft()); // robot-relative while th
 
 ## Alliance-relative control
 
-[`withAllianceRelativeControl()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) flips the field-relative translation 180 degrees on the Red alliance, so "forward" always means away from your own driver station regardless of which side you're on. It flips the heading from [`withControllerHeadingAxis`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) too, so pushing the heading stick up always faces away from your driver station. A heading from `withHeading(...)` is field relative and isn't flipped. [`withAllianceRelativeControl(BooleanSupplier)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) toggles it live.
+[`withAllianceRelativeControl()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) flips the field-relative translation 180 degrees on the blue alliance, so "forward" always means away from your own driver station regardless of which side you're on. It flips the heading from [`withControllerHeadingAxis`](../../../api-reference/java-reference/swerve/swerve-input-stream.md) too, so pushing the heading stick up always faces away from your driver station. A heading from `withHeading(...)` is field relative and isn't flipped. [`withAllianceRelativeControl(BooleanSupplier)`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#field-orientation) toggles it live.
 
 <figure><img src="../../.gitbook/assets/sis-alliance-relative.gif" alt="Animation of a blue alliance robot and a red alliance robot, both with the stick pushed forward. Each one drives away from its own driver station, which are at opposite ends of the field"><figcaption><p>Stick forward on each alliance.</p></figcaption></figure>
 
@@ -364,9 +364,9 @@ input.withAllianceRelativeControl();
 ```
 
 {% hint style="warning" %}
-Alliance-relative control assumes the robot's pose is a real field pose, where a heading of 0 degrees faces the red alliance wall. On red, a robot facing away from its own driver station has a heading of 180 degrees.
+Alliance-relative control assumes the robot's pose is a real field pose. In 2027 the field's origin is its center, +X points toward the blue alliance and +Y toward the scoring table, so a heading of 0 degrees faces the blue alliance. On blue, a robot facing away from its own driver station has a heading of 180 degrees.
 
-If the robot starts at a pose of 0 degrees on red (the default starting pose, or after [`zeroOdometryHeading()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro)), the flip sends it toward its own driver station. Set the real pose first, from your autonomous routine, vision, or [`resetOdometry(...)`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose).
+If the robot starts at a pose of 0 degrees on blue (the default starting pose, or after [`zeroOdometryHeading()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro)), the flip sends it toward its own driver station. Set the real pose first, from your autonomous routine, vision, or [`resetOdometry(...)`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose).
 {% endhint %}
 
 {% hint style="info" %}
