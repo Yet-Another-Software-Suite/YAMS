@@ -88,7 +88,7 @@ A closed loop controller run on the SystemCore, such as a Nova's or an A301's, w
 
 * **`getGyroRotation3d()`** (returns `Rotation3d`): The robot's attitude from the gyro. Its yaw is the robot heading; its roll and pitch are the robot's tilt. In simulation, the simulated heading with no tilt.
 * **`getRotation()`** (returns `Rotation2d`): The robot's rotation from odometry, the heading of `getPose()`, which vision measurements correct. Field relative driving, driving to a pose and [`SwerveInputStream`](https://javadocs.yassrobotics.com/yams/yams/commands2/swerve/SwerveInputStream.html) use it.
-* **`zeroOdometryHeading()`**: Resets the odometry to the same position facing 0 (toward the red alliance). The gyro is not changed.
+* **`zeroOdometryHeading()`**: Resets the odometry to the same position facing 0 (toward the blue alliance). The gyro is not changed.
 * **`zeroGyro()`**: Same as `zeroOdometryHeading()`.
 
 ***
