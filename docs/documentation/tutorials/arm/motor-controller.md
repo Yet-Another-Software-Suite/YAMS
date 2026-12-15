@@ -499,15 +499,14 @@ Want the details? [Smart motor controllers](../../reference/editor/)
 
 ## The complete file
 
-Every part from this step, in one file, with its imports.
+Every part from this step, in one file, with its imports. Click an ⓘ to see what to change for your robot.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
 In `subsystems/ArmSubsystem.java`:
 
 {% code title="subsystems/ArmSubsystem.java" lineNumbers="true" %}
-```java
-package first.robot.subsystems;
+<pre class="language-java"><code class="lang-java">package first.robot.subsystems;
 
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Degrees;
@@ -535,32 +534,32 @@ public class ArmSubsystem extends SubsystemBase {
   private final SmartMotorControllerConfig smcConfig = new SmartMotorControllerConfig(this)
       .withControlMode(ControlMode.CLOSED_LOOP)
       // Feedback constants (PID), on the real robot and in simulation.
-      .withClosedLoopController(50, 0, 0)
+      .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">50</a>, 0, 0)
       .withSimClosedLoopController(50, 0, 0)
       // The fastest the closed loop is allowed to move and accelerate the arm.
-      .withTrapezoidalProfile(DegreesPerSecond.of(90), DegreesPerSecondPerSecond.of(45))
+      .withTrapezoidalProfile(DegreesPerSecond.of(<a data-footnote-ref href="#user-content-fn-2" title="note">90</a>), DegreesPerSecondPerSecond.of(45))
       // Feedforward constants, on the real robot and in simulation.
-      .withFeedforward(new ArmFeedforward(0, 0, 0))
+      .withFeedforward(new ArmFeedforward(<a data-footnote-ref href="#user-content-fn-3" title="note">0, 0, 0</a>))
       .withSimFeedforward(new ArmFeedforward(0, 0, 0))
       // Gearing from the motor rotor to the arm: a 3:1 stage and a 4:1 stage, 12:1 in total.
-      .withGearing(new MechanismGearing(GearBox.fromReductionStages(3, 4)))
-      .withMotorInverted(false)
+      .withGearing(new MechanismGearing(GearBox.fromReductionStages(<a data-footnote-ref href="#user-content-fn-4" title="note">3, 4</a>)))
+      .<a data-footnote-ref href="#user-content-fn-5" title="note">withMotorInverted</a>(false)
       .withZeroPower(MotorMode.BRAKE)
-      .withStatorCurrentLimit(Amps.of(40))
+      .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-6" title="note">40</a>))
       // Where the arm is when the robot turns on.
-      .withStartingPosition(Degrees.of(-5))
+      .withStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-7" title="note">-5</a>))
       // The closed loop will not take the arm past these angles.
-      .withSoftLimits(Degrees.of(-20), Degrees.of(30))
+      .withSoftLimits(Degrees.of(<a data-footnote-ref href="#user-content-fn-8" title="note">-20</a>), Degrees.of(30))
       // Telemetry name and how much to publish.
       .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH);
 
   // The vendor motor controller object: a SPARK MAX with CAN ID 4.
-  private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
+  private final SparkMax spark = new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-9" title="note">4</a>, MotorType.kBrushless);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-10" title="note">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-11" title="note">getNEO(1)</a>, smcConfig);
 }
-```
+</code></pre>
 {% endcode %}
 {% endtab %}
 
@@ -568,8 +567,7 @@ public class ArmSubsystem extends SubsystemBase {
 In `mechanisms/ArmMechanism.java`:
 
 {% code title="mechanisms/ArmMechanism.java" lineNumbers="true" %}
-```java
-package first.robot.mechanisms;
+<pre class="language-java"><code class="lang-java">package first.robot.mechanisms;
 
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Degrees;
@@ -597,32 +595,32 @@ public class ArmMechanism implements Mechanism {
   private final SmartMotorControllerConfig smcConfig = new SmartMotorControllerConfig(this)
       .withControlMode(ControlMode.CLOSED_LOOP)
       // Feedback constants (PID), on the real robot and in simulation.
-      .withClosedLoopController(50, 0, 0)
+      .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">50</a>, 0, 0)
       .withSimClosedLoopController(50, 0, 0)
       // The fastest the closed loop is allowed to move and accelerate the arm.
-      .withTrapezoidalProfile(DegreesPerSecond.of(90), DegreesPerSecondPerSecond.of(45))
+      .withTrapezoidalProfile(DegreesPerSecond.of(<a data-footnote-ref href="#user-content-fn-2" title="note">90</a>), DegreesPerSecondPerSecond.of(45))
       // Feedforward constants, on the real robot and in simulation.
-      .withFeedforward(new ArmFeedforward(0, 0, 0))
+      .withFeedforward(new ArmFeedforward(<a data-footnote-ref href="#user-content-fn-3" title="note">0, 0, 0</a>))
       .withSimFeedforward(new ArmFeedforward(0, 0, 0))
       // Gearing from the motor rotor to the arm: a 3:1 stage and a 4:1 stage, 12:1 in total.
-      .withGearing(new MechanismGearing(GearBox.fromReductionStages(3, 4)))
-      .withMotorInverted(false)
+      .withGearing(new MechanismGearing(GearBox.fromReductionStages(<a data-footnote-ref href="#user-content-fn-4" title="note">3, 4</a>)))
+      .<a data-footnote-ref href="#user-content-fn-5" title="note">withMotorInverted</a>(false)
       .withZeroPower(MotorMode.BRAKE)
-      .withStatorCurrentLimit(Amps.of(40))
+      .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-6" title="note">40</a>))
       // Where the arm is when the robot turns on.
-      .withStartingPosition(Degrees.of(-5))
+      .withStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-7" title="note">-5</a>))
       // The closed loop will not take the arm past these angles.
-      .withSoftLimits(Degrees.of(-20), Degrees.of(30))
+      .withSoftLimits(Degrees.of(<a data-footnote-ref href="#user-content-fn-8" title="note">-20</a>), Degrees.of(30))
       // Telemetry name and how much to publish.
       .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH);
 
   // The vendor motor controller object: a SPARK MAX with CAN ID 4.
-  private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
+  private final SparkMax spark = new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-9" title="note">4</a>, MotorType.kBrushless);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-10" title="note">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-11" title="note">getNEO(1)</a>, smcConfig);
 }
-```
+</code></pre>
 {% endcode %}
 {% endtab %}
 
@@ -730,3 +728,45 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 * **`SparkMax` cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
 * **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
+
+[^1]: kP: the volts added for each rotation the arm is away from its setpoint.
+
+    **Units:** volts per arm rotation of error
+
+    50 is a place to start for this light arm. Leave it, get the arm moving, then tune it with [Live tuning](../../how-to-tuning/live-tuning/). `withSimClosedLoopController` on the next line is the same, used only in simulation.
+
+[^2]: The arm's top speed: 90° per second. The acceleration next to it is 45° per second per second.
+
+    Start slow, and raise both once the arm moves safely.
+
+[^3]: kS, kG and kV.
+
+    **Units:** kS and kG in volts, kV in volts per arm rotation per second
+
+    Start them at `0`. [Step 5: Tune it](tune.md) finds kG, the voltage that holds the arm level. `withSimFeedforward` on the next line is the same, used only in simulation.
+
+[^4]: Your gearbox stages in order, from the motor outward.
+
+    `3, 4` is a 3:1 stage, then a 4:1 stage: 12:1 in total.
+
+[^5]: Set it to `true` if a positive output moves your arm the wrong way.
+
+[^6]: 40 A. Keep it within what your wiring and breaker allow.
+
+[^7]: -5°: where your arm really rests when the robot turns on.
+
+    0° is level and 90° is straight up. See [Arms](../../understanding/arms/README.md).
+
+[^8]: -20° to 30°: the closed loop won't take the arm past these angles.
+
+    Set them just inside your arm's hard stops.
+
+[^9]: Your SPARK MAX's CAN ID.
+
+    `CANPort.CAN_S0` before it is the SystemCore CAN bus it's on.
+
+[^10]: The wrapper for a SPARK MAX.
+
+    Using a different motor controller? See the [feature matrix](../../reference/editor/feature-matrix.md) for its wrapper, and create that vendor's object in place of `SparkMax`.
+
+[^11]: One NEO. Change it to the kind and number of motors you have, such as `getKrakenX60(2)` for two Kraken X60s.
