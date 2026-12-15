@@ -285,7 +285,7 @@ public class ShooterSubsystem extends SubsystemBase {
 
 <strong>  private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
 </strong><strong>      // The diameter of the flywheel: the size of its drawing, and what turns RPM into surface speed.
-</strong><strong>      .withDiameter(Inches.of(4))
+</strong><strong>      .withDiameter(Inches.of(<a data-footnote-ref href="#user-content-fn-1" title="note">4</a>))
 </strong><strong>      // Telemetry name and how much to publish.
 </strong><strong>      .withTelemetry("Shooter", TelemetryVerbosity.HIGH);
 </strong>
@@ -369,7 +369,7 @@ public class ShooterMechanism implements Mechanism {
 
 <strong>  private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
 </strong><strong>      // The diameter of the flywheel: the size of its drawing, and what turns RPM into surface speed.
-</strong><strong>      .withDiameter(Inches.of(4))
+</strong><strong>      .withDiameter(Inches.of(<a data-footnote-ref href="#user-content-fn-1" title="note">4</a>))
 </strong><strong>      // Telemetry name and how much to publish.
 </strong><strong>      .withTelemetry("Shooter", TelemetryVerbosity.HIGH);
 </strong>
@@ -562,3 +562,7 @@ ShooterSubsystem::ShooterSubsystem() {
 Build the code again. You can already run the simulation as in [step 4](simulate.md): the flywheel is drawn, standing still. It does not spin yet, because nothing gives it a setpoint.
 
 * **[`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) cannot be found:** the import is from the other command framework. Commands v2 uses `yams.commands2.mechanisms.FlyWheel`, Commands v3 uses `yams.commands3.mechanisms.FlyWheel`.
+
+[^1]: 4 in: your wheel's diameter.
+
+    It sizes the drawing on your dashboard and turns RPM into surface speed. The simulation doesn't use it: it uses the moment of inertia from step 1.

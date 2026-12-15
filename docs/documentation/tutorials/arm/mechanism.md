@@ -336,9 +336,9 @@ public class ArmSubsystem extends SubsystemBase {
 
 <strong>  private final ArmConfig armConfig = new ArmConfig()
 </strong><strong>      // The hard stops, used by the simulation.
-</strong><strong>      .withHardLimits(Degrees.of(-30), Degrees.of(40))
+</strong><strong>      .withHardLimits(Degrees.of(<a data-footnote-ref href="#user-content-fn-1" title="note">-30</a>), Degrees.of(40))
 </strong><strong>      // The length of the arm, used by the simulation.
-</strong><strong>      .withLength(Feet.of(3))
+</strong><strong>      .withLength(Feet.of(<a data-footnote-ref href="#user-content-fn-2" title="note">3</a>))
 </strong><strong>      // Telemetry name and how much to publish.
 </strong><strong>      .withTelemetry("Arm", TelemetryVerbosity.HIGH);
 </strong>
@@ -425,9 +425,9 @@ public class ArmMechanism implements Mechanism {
 
 <strong>  private final ArmConfig armConfig = new ArmConfig()
 </strong><strong>      // The hard stops, used by the simulation.
-</strong><strong>      .withHardLimits(Degrees.of(-30), Degrees.of(40))
+</strong><strong>      .withHardLimits(Degrees.of(<a data-footnote-ref href="#user-content-fn-1" title="note">-30</a>), Degrees.of(40))
 </strong><strong>      // The length of the arm, used by the simulation.
-</strong><strong>      .withLength(Feet.of(3))
+</strong><strong>      .withLength(Feet.of(<a data-footnote-ref href="#user-content-fn-2" title="note">3</a>))
 </strong><strong>      // Telemetry name and how much to publish.
 </strong><strong>      .withTelemetry("Arm", TelemetryVerbosity.HIGH);
 </strong>
@@ -623,3 +623,9 @@ ArmSubsystem::ArmSubsystem() {
 ## Check it
 
 Build the code again. You can already run the simulation as in [step 4](simulate.md): the arm is drawn at -5 degrees. It does not move yet, because nothing gives it a setpoint.
+
+[^1]: -30° to 40°: where your arm's hard stops really are. The simulation stops the arm there.
+
+    Keep the soft limits from step 1 (-20° to 30°) just inside them.
+
+[^2]: 3 ft: from the pivot to the end of the arm. Used by the simulation.

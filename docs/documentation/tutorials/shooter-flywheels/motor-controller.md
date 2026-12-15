@@ -434,15 +434,13 @@ Want the details? [Smart motor controllers](../../reference/editor/)
 
 ## The complete file
 
-Every part from this step, in one file, with its imports.
+Every part from this step, in one file, with its imports. Click an ⓘ to see what to change for your robot.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
 In `subsystems/ShooterSubsystem.java`:
 
-{% code title="subsystems/ShooterSubsystem.java" lineNumbers="true" %}
-```java
-package first.robot.subsystems;
+<pre class="language-java" data-title="subsystems/ShooterSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.KilogramSquareMeters;
@@ -469,39 +467,36 @@ public class ShooterSubsystem extends SubsystemBase {
       .withControlMode(ControlMode.CLOSED_LOOP)
       // Feedback constants (PID), on the real robot and in simulation.
       // A flywheel holds a speed, so it gets no motion profile.
-      .withClosedLoopController(0.2, 0, 0)
+      .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">0.2</a>, 0, 0)
       .withSimClosedLoopController(0.2, 0, 0)
       // Feedforward constants, on the real robot and in simulation.
-      .withFeedforward(new SimpleMotorFeedforward(0, 0.19, 0))
+      .withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0, 0.19, 0</a>))
       .withSimFeedforward(new SimpleMotorFeedforward(0, 0.19, 0))
       // Gearing from the motor rotor to the flywheel: one 1.5:1 stage.
-      .withGearing(new MechanismGearing(GearBox.fromReductionStages(1.5)))
+      .withGearing(new MechanismGearing(GearBox.fromReductionStages(<a data-footnote-ref href="#user-content-fn-3" title="note">1.5</a>)))
       // How hard the wheel is to spin up, used by the simulation: two 4 inch
       // wheels, 0.68 kg (1.5 lb) in all, as solid discs: 0.5 x 0.68 kg x (0.0508 m)^2.
-      .withMomentOfInertia(KilogramSquareMeters.of(0.0009))
-      .withMotorInverted(false)
+      .withMomentOfInertia(KilogramSquareMeters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.0009</a>))
+      .<a data-footnote-ref href="#user-content-fn-5" title="note">withMotorInverted</a>(false)
       // Coast, so that the wheel spins down by itself instead of being braked to a stop.
       .withZeroPower(MotorMode.COAST)
-      .withStatorCurrentLimit(Amps.of(40))
+      .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-6" title="note">40</a>))
       // Telemetry name and how much to publish.
       .withTelemetry("ShooterMotor", TelemetryVerbosity.HIGH);
 
   // The vendor motor controller object: a SPARK MAX with CAN ID 4.
-  private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
+  private final SparkMax spark = new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-7" title="note">4</a>, MotorType.kBrushless);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-8" title="note">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-9" title="note">getNEO(1)</a>, smcConfig);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/ShooterMechanism.java`:
 
-{% code title="mechanisms/ShooterMechanism.java" lineNumbers="true" %}
-```java
-package first.robot.mechanisms;
+<pre class="language-java" data-title="mechanisms/ShooterMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.KilogramSquareMeters;
@@ -528,31 +523,30 @@ public class ShooterMechanism implements Mechanism {
       .withControlMode(ControlMode.CLOSED_LOOP)
       // Feedback constants (PID), on the real robot and in simulation.
       // A flywheel holds a speed, so it gets no motion profile.
-      .withClosedLoopController(0.2, 0, 0)
+      .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">0.2</a>, 0, 0)
       .withSimClosedLoopController(0.2, 0, 0)
       // Feedforward constants, on the real robot and in simulation.
-      .withFeedforward(new SimpleMotorFeedforward(0, 0.19, 0))
+      .withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0, 0.19, 0</a>))
       .withSimFeedforward(new SimpleMotorFeedforward(0, 0.19, 0))
       // Gearing from the motor rotor to the flywheel: one 1.5:1 stage.
-      .withGearing(new MechanismGearing(GearBox.fromReductionStages(1.5)))
+      .withGearing(new MechanismGearing(GearBox.fromReductionStages(<a data-footnote-ref href="#user-content-fn-3" title="note">1.5</a>)))
       // How hard the wheel is to spin up, used by the simulation: two 4 inch
       // wheels, 0.68 kg (1.5 lb) in all, as solid discs: 0.5 x 0.68 kg x (0.0508 m)^2.
-      .withMomentOfInertia(KilogramSquareMeters.of(0.0009))
-      .withMotorInverted(false)
+      .withMomentOfInertia(KilogramSquareMeters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.0009</a>))
+      .<a data-footnote-ref href="#user-content-fn-5" title="note">withMotorInverted</a>(false)
       // Coast, so that the wheel spins down by itself instead of being braked to a stop.
       .withZeroPower(MotorMode.COAST)
-      .withStatorCurrentLimit(Amps.of(40))
+      .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-6" title="note">40</a>))
       // Telemetry name and how much to publish.
       .withTelemetry("ShooterMotor", TelemetryVerbosity.HIGH);
 
   // The vendor motor controller object: a SPARK MAX with CAN ID 4.
-  private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
+  private final SparkMax spark = new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-7" title="note">4</a>, MotorType.kBrushless);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-8" title="note">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-9" title="note">getNEO(1)</a>, smcConfig);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -657,3 +651,39 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 * **`SparkMax` or [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
 * **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
+
+[^1]: kP: the volts added for each rotation per second the wheel is too slow.
+
+    **Units:** volts per wheel rotation per second of error
+
+    0.2 is a placeholder: tune it in [Step 5: Tune it](tune.md). `withSimClosedLoopController` on the next line is the same, used only in simulation.
+
+[^2]: kS, kV and kA.
+
+    **Units:** kS in volts, kV in volts per wheel rotation per second, kA in volts per wheel rotation per second squared
+
+    kV is 12 V divided by the wheel's top speed: a NEO through 1.5:1 tops out near 63 rotations per second, and 12 / 63 is about 0.19. Work yours out the same way. `withSimFeedforward` on the next line is the same, used only in simulation.
+
+[^3]: Your gearbox stages in order, from the motor outward.
+
+    `1.5` is one 1.5:1 stage. Use `1` if the wheel is on the motor's shaft.
+
+[^4]: How hard the wheel is to spin up, used by the simulation.
+
+    **Units:** kilogram square meters
+
+    Here two 4 in wheels, 0.68 kg in all, as solid discs: 0.5 x 0.68 kg x (0.0508 m)² ≈ 0.0009. Work yours out from its mass and radius, adding the shaft and pulleys if they're heavy.
+
+[^5]: Set it to `true` if a positive output moves your mechanism the wrong way.
+
+[^6]: 40 A. Keep it within what your wiring and breaker allow.
+
+[^7]: Your SPARK MAX's CAN ID.
+
+    `CANPort.CAN_S0` before it is the SystemCore CAN bus it's on.
+
+[^8]: The wrapper for a SPARK MAX.
+
+    Using a different motor controller? See the [feature matrix](../../reference/editor/feature-matrix.md) for its wrapper, and create that vendor's object in place of `SparkMax`.
+
+[^9]: One NEO. Change it to the kind and number of motors you have, such as `getKrakenX60(2)` for two Kraken X60s.

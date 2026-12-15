@@ -397,7 +397,7 @@ public class RobotContainer {
     configureBindings();
 
 <strong>    // When no other command is using the arm, hold it at 0 degrees.
-</strong><strong>    arm.setDefaultCommand(arm.run(Degrees.of(0)));
+</strong><strong>    arm.setDefaultCommand(arm.run(Degrees.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>)));
 </strong>  }
 
   /**
@@ -412,10 +412,10 @@ public class RobotContainer {
     new Trigger(exampleSubsystem::exampleCondition).onTrue(new ExampleCommand(exampleSubsystem));
 
 <strong>    // Hold an angle while the bottom (A) or right (B) face button is held.
-</strong><strong>    driverController.faceDown().whileTrue(arm.run(Degrees.of(-5)));
+</strong><strong>    driverController.faceDown().whileTrue(arm.run(Degrees.of(<a data-footnote-ref href="#user-content-fn-2" title="note">-5</a>)));
 </strong><strong>    driverController.faceRight().whileTrue(arm.run(Degrees.of(15)));
 </strong><strong>    // Drive the arm up or down while the left (X) or top (Y) face button is held.
-</strong><strong>    driverController.faceLeft().whileTrue(arm.set(0.3));
+</strong><strong>    driverController.faceLeft().whileTrue(arm.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
 </strong><strong>    driverController.faceUp().whileTrue(arm.set(-0.3));
 </strong>  }
 
@@ -576,7 +576,7 @@ public class Robot extends OpModeRobot {
 
 <strong>  public Robot() {
 </strong><strong>    // When no other command is using the arm, hold it at 0 degrees.
-</strong><strong>    arm.setDefaultCommand(arm.hold(Degrees.of(0)));
+</strong><strong>    arm.setDefaultCommand(arm.hold(Degrees.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>)));
 </strong><strong>  }
 </strong>
   @Override
@@ -621,10 +621,10 @@ public class ExampleTeleop implements OpMode {
     robot.exampleController.rightStick().whileTrue(robot.exampleMechanism.exampleCommand());
 
 <strong>    // Hold an angle while the bottom (A) or right (B) face button is held.
-</strong><strong>    robot.exampleController.faceDown().whileTrue(robot.arm.setAngle(Degrees.of(-5)));
+</strong><strong>    robot.exampleController.faceDown().whileTrue(robot.arm.setAngle(Degrees.of(<a data-footnote-ref href="#user-content-fn-2" title="note">-5</a>)));
 </strong><strong>    robot.exampleController.faceRight().whileTrue(robot.arm.setAngle(Degrees.of(15)));
 </strong><strong>    // Drive the arm up or down while the left (X) or top (Y) face button is held.
-</strong><strong>    robot.exampleController.faceLeft().whileTrue(robot.arm.set(0.3));
+</strong><strong>    robot.exampleController.faceLeft().whileTrue(robot.arm.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
 </strong><strong>    robot.exampleController.faceUp().whileTrue(robot.arm.set(-0.3));
 </strong>  }
 }
@@ -860,3 +860,11 @@ The buttons here use the command that never ends, because a button that is held 
 ## Check it
 
 Build the code. If it builds, every button is bound. Next you run it and press them.
+
+[^1]: 0°, level: the angle the arm holds when no other command is using it.
+
+[^2]: -5° and 15°: the angles to hold while each button is held.
+
+    Pick your own, inside your soft limits (-20° to 30° here).
+
+[^3]: 30% of full power, with the closed loop off. `-0.3` on the next binding drives the other way.

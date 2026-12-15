@@ -505,8 +505,7 @@ Every part from this step, in one file, with its imports. Click an ⓘ to see wh
 {% tab title="Java, Commands v2" %}
 In `subsystems/ArmSubsystem.java`:
 
-{% code title="subsystems/ArmSubsystem.java" lineNumbers="true" %}
-<pre class="language-java"><code class="lang-java">package first.robot.subsystems;
+<pre class="language-java" data-title="subsystems/ArmSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Degrees;
@@ -560,14 +559,12 @@ public class ArmSubsystem extends SubsystemBase {
   private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-10" title="note">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-11" title="note">getNEO(1)</a>, smcConfig);
 }
 </code></pre>
-{% endcode %}
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/ArmMechanism.java`:
 
-{% code title="mechanisms/ArmMechanism.java" lineNumbers="true" %}
-<pre class="language-java"><code class="lang-java">package first.robot.mechanisms;
+<pre class="language-java" data-title="mechanisms/ArmMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Degrees;
@@ -621,7 +618,6 @@ public class ArmMechanism implements Mechanism {
   private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-10" title="note">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-11" title="note">getNEO(1)</a>, smcConfig);
 }
 </code></pre>
-{% endcode %}
 {% endtab %}
 
 {% tab title="C++" %}

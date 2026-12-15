@@ -300,9 +300,9 @@ public class ElevatorSubsystem extends SubsystemBase {
 
 <strong>  private final ElevatorConfig elevatorConfig = new ElevatorConfig()
 </strong><strong>      // The hard stops, used by the simulation.
-</strong><strong>      .withHardLimits(Meters.of(0), Meters.of(3))
+</strong><strong>      .withHardLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>), Meters.of(3))
 </strong><strong>      // The weight of the carriage and everything on it, used by the simulation.
-</strong><strong>      .withCarriageWeight(Pounds.of(16))
+</strong><strong>      .withCarriageWeight(Pounds.of(<a data-footnote-ref href="#user-content-fn-2" title="note">16</a>))
 </strong><strong>      // Telemetry name and how much to publish.
 </strong><strong>      .withTelemetry("Elevator", TelemetryVerbosity.HIGH);
 </strong>
@@ -394,9 +394,9 @@ public class ElevatorMechanism implements Mechanism {
 
 <strong>  private final ElevatorConfig elevatorConfig = new ElevatorConfig()
 </strong><strong>      // The hard stops, used by the simulation.
-</strong><strong>      .withHardLimits(Meters.of(0), Meters.of(3))
+</strong><strong>      .withHardLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>), Meters.of(3))
 </strong><strong>      // The weight of the carriage and everything on it, used by the simulation.
-</strong><strong>      .withCarriageWeight(Pounds.of(16))
+</strong><strong>      .withCarriageWeight(Pounds.of(<a data-footnote-ref href="#user-content-fn-2" title="note">16</a>))
 </strong><strong>      // Telemetry name and how much to publish.
 </strong><strong>      .withTelemetry("Elevator", TelemetryVerbosity.HIGH);
 </strong>
@@ -600,3 +600,9 @@ ElevatorSubsystem::ElevatorSubsystem() {
 Build the code again. You can already run the simulation as in [step 4](simulate.md): the elevator is drawn with the carriage at 0 m, its starting position. It does not move yet, because nothing gives it a setpoint.
 
 * **[`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) cannot be found:** the import is from the other command framework. Commands v2 uses `yams.commands2.mechanisms.Elevator`, Commands v3 uses `yams.commands3.mechanisms.Elevator`.
+
+[^1]: 0 m to 3 m: where your carriage's hard stops really are. The simulation stops the carriage there.
+
+    Keep the soft limits from step 1 (0 m to 2 m) inside them.
+
+[^2]: 16 lb: the carriage with everything that rides on it. Used by the simulation.

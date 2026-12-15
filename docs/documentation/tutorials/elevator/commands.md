@@ -402,7 +402,7 @@ public class RobotContainer {
     configureBindings();
 
 <strong>    // When no other command is using the elevator, hold it at the bottom.
-</strong><strong>    elevator.setDefaultCommand(elevator.run(Meters.of(0)));
+</strong><strong>    elevator.setDefaultCommand(elevator.run(Meters.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>)));
 </strong>  }
 
   /**
@@ -417,10 +417,10 @@ public class RobotContainer {
     new Trigger(exampleSubsystem::exampleCondition).onTrue(new ExampleCommand(exampleSubsystem));
 
 <strong>    // Hold a height while the bottom (A) or right (B) face button is held.
-</strong><strong>    driverController.faceDown().whileTrue(elevator.run(Meters.of(0.5)));
+</strong><strong>    driverController.faceDown().whileTrue(elevator.run(Meters.of(<a data-footnote-ref href="#user-content-fn-2" title="note">0.5</a>)));
 </strong><strong>    driverController.faceRight().whileTrue(elevator.run(Meters.of(1)));
 </strong><strong>    // Drive the elevator up or down while the left (X) or top (Y) face button is held.
-</strong><strong>    driverController.faceLeft().whileTrue(elevator.set(0.3));
+</strong><strong>    driverController.faceLeft().whileTrue(elevator.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
 </strong><strong>    driverController.faceUp().whileTrue(elevator.set(-0.3));
 </strong>  }
 
@@ -586,7 +586,7 @@ public class Robot extends OpModeRobot {
 
 <strong>  public Robot() {
 </strong><strong>    // When no other command is using the elevator, hold it at the bottom.
-</strong><strong>    elevator.setDefaultCommand(elevator.hold(Meters.of(0)));
+</strong><strong>    elevator.setDefaultCommand(elevator.hold(Meters.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>)));
 </strong><strong>  }
 </strong>
   @Override
@@ -631,10 +631,10 @@ public class ExampleTeleop implements OpMode {
     robot.exampleController.rightStick().whileTrue(robot.exampleMechanism.exampleCommand());
 
 <strong>    // Hold a height while the bottom (A) or right (B) face button is held.
-</strong><strong>    robot.exampleController.faceDown().whileTrue(robot.elevator.setHeight(Meters.of(0.5)));
+</strong><strong>    robot.exampleController.faceDown().whileTrue(robot.elevator.setHeight(Meters.of(<a data-footnote-ref href="#user-content-fn-2" title="note">0.5</a>)));
 </strong><strong>    robot.exampleController.faceRight().whileTrue(robot.elevator.setHeight(Meters.of(1)));
 </strong><strong>    // Drive the elevator up or down while the left (X) or top (Y) face button is held.
-</strong><strong>    robot.exampleController.faceLeft().whileTrue(robot.elevator.set(0.3));
+</strong><strong>    robot.exampleController.faceLeft().whileTrue(robot.elevator.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
 </strong><strong>    robot.exampleController.faceUp().whileTrue(robot.elevator.set(-0.3));
 </strong>  }
 }
@@ -876,3 +876,11 @@ The buttons here use the command that never ends, because a button that is held 
 ## Check it
 
 Build the code. If it builds, every button is bound. Next you run it and press them.
+
+[^1]: 0 m: the height the carriage goes to when no other command is using it.
+
+[^2]: 0.5 m and 1 m: the heights to hold while each button is held.
+
+    Pick your own, inside your soft limits (0 m to 2 m here).
+
+[^3]: 30% of full power, with the closed loop off. `-0.3` on the next binding drives the other way.

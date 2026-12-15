@@ -394,7 +394,7 @@ public class RobotContainer {
     configureBindings();
 
 <strong>    // When no other command is using the shooter, let the flywheel coast.
-</strong><strong>    shooter.setDefaultCommand(shooter.set(0));
+</strong><strong>    shooter.setDefaultCommand(shooter.set(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>));
 </strong>  }
 
   /**
@@ -409,10 +409,10 @@ public class RobotContainer {
     new Trigger(exampleSubsystem::exampleCondition).onTrue(new ExampleCommand(exampleSubsystem));
 
 <strong>    // Hold a speed while the bottom (A) or right (B) face button is held.
-</strong><strong>    driverController.faceDown().whileTrue(shooter.run(RPM.of(2000)));
+</strong><strong>    driverController.faceDown().whileTrue(shooter.run(RPM.of(<a data-footnote-ref href="#user-content-fn-2" title="note">2000</a>)));
 </strong><strong>    driverController.faceRight().whileTrue(shooter.run(RPM.of(3000)));
 </strong><strong>    // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
-</strong><strong>    driverController.faceLeft().whileTrue(shooter.set(0.3));
+</strong><strong>    driverController.faceLeft().whileTrue(shooter.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
 </strong><strong>    driverController.faceUp().whileTrue(shooter.set(-0.3));
 </strong>  }
 
@@ -615,10 +615,10 @@ public class ExampleTeleop implements OpMode {
     robot.exampleController.rightStick().whileTrue(robot.exampleMechanism.exampleCommand());
 
 <strong>    // Hold a speed while the bottom (A) or right (B) face button is held.
-</strong><strong>    robot.exampleController.faceDown().whileTrue(robot.shooter.setVelocity(RPM.of(2000)));
+</strong><strong>    robot.exampleController.faceDown().whileTrue(robot.shooter.setVelocity(RPM.of(<a data-footnote-ref href="#user-content-fn-2" title="note">2000</a>)));
 </strong><strong>    robot.exampleController.faceRight().whileTrue(robot.shooter.setVelocity(RPM.of(3000)));
 </strong><strong>    // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
-</strong><strong>    robot.exampleController.faceLeft().whileTrue(robot.shooter.set(0.3));
+</strong><strong>    robot.exampleController.faceLeft().whileTrue(robot.shooter.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
 </strong><strong>    robot.exampleController.faceUp().whileTrue(robot.shooter.set(-0.3));
 </strong>  }
 }
@@ -852,3 +852,11 @@ The `atSpeed` method added in this step returns a `Trigger`. Nothing in this tut
 ## Check it
 
 Build the code. If it builds, every button is bound. Next you run it and press them.
+
+[^1]: A duty cycle of 0: the wheel coasts to a stop when no other command is using it.
+
+[^2]: 2000 and 3000 RPM: the wheel speeds to hold while each button is held.
+
+    Pick the shots your robot needs, below the wheel's top speed: about 3784 RPM for a NEO through 1.5:1.
+
+[^3]: 30% of full power, with the closed loop off. `-0.3` on the next binding drives the other way.

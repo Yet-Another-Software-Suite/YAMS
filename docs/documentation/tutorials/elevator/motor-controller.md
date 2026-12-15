@@ -625,15 +625,13 @@ Want the details? [Smart motor controllers](../../reference/editor/)
 
 ## The complete file
 
-Every part from this step, in one file, with its imports.
+Every part from this step, in one file, with its imports. Click an ⓘ to see what to change for your robot.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
 In `subsystems/ElevatorSubsystem.java`:
 
-{% code title="subsystems/ElevatorSubsystem.java" lineNumbers="true" %}
-```java
-package first.robot.subsystems;
+<pre class="language-java" data-title="subsystems/ElevatorSubsystem.java" data-line-numbers><code class="lang-java">package first.robot.subsystems;
 
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Inches;
@@ -664,43 +662,40 @@ public class ElevatorSubsystem extends SubsystemBase {
       // How far the carriage moves for each turn of the output shaft:
       // #25 chain has a 0.25 inch pitch, and the sprocket has 22 teeth,
       // so one turn moves the chain pitch x teeth = 5.5 inches.
-      .withDrumRadius(Inches.of(0.25), 22)
+      .withDrumRadius(<a data-footnote-ref href="#user-content-fn-1" title="note">Inches.of(0.25), 22</a>)
       // Feedback constants (PID), on the real robot and in simulation.
-      .withClosedLoopController(4, 0, 0)
+      .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-2" title="note">4</a>, 0, 0)
       .withSimClosedLoopController(4, 0, 0)
       // The fastest the closed loop is allowed to move and accelerate the carriage.
-      .withTrapezoidalProfile(MetersPerSecond.of(0.5), MetersPerSecondPerSecond.of(0.5))
+      .withTrapezoidalProfile(MetersPerSecond.of(<a data-footnote-ref href="#user-content-fn-3" title="note">0.5</a>), MetersPerSecondPerSecond.of(0.5))
       // Feedforward constants, on the real robot and in simulation.
-      .withFeedforward(new ElevatorFeedforward(0, 0, 0))
+      .withFeedforward(new ElevatorFeedforward(<a data-footnote-ref href="#user-content-fn-4" title="note">0, 0, 0</a>))
       .withSimFeedforward(new ElevatorFeedforward(0, 0, 0))
       // Gearing from the motor rotor to the sprocket: a 3:1 stage and a 4:1 stage, 12:1 in total.
-      .withGearing(new MechanismGearing(GearBox.fromReductionStages(3, 4)))
-      .withMotorInverted(false)
+      .withGearing(new MechanismGearing(GearBox.fromReductionStages(<a data-footnote-ref href="#user-content-fn-5" title="note">3, 4</a>)))
+      .<a data-footnote-ref href="#user-content-fn-8" title="note">withMotorInverted</a>(false)
       .withZeroPower(MotorMode.BRAKE)
-      .withStatorCurrentLimit(Amps.of(40))
+      .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-9" title="note">40</a>))
       // Where the carriage is when the robot turns on.
-      .withStartingPosition(Meters.of(0))
+      .withStartingPosition(Meters.of(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>))
       // The closed loop will not take the carriage past these heights.
-      .withSoftLimits(Meters.of(0), Meters.of(2))
+      .withSoftLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-7" title="note">0</a>), Meters.of(2))
       // Telemetry name and how much to publish.
       .withTelemetry("ElevatorMotor", TelemetryVerbosity.HIGH);
 
   // The vendor motor controller object: a SPARK MAX with CAN ID 4.
-  private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
+  private final SparkMax spark = new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-10" title="note">4</a>, MotorType.kBrushless);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-11" title="note">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-12" title="note">getNEO(1)</a>, smcConfig);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/ElevatorMechanism.java`:
 
-{% code title="mechanisms/ElevatorMechanism.java" lineNumbers="true" %}
-```java
-package first.robot.mechanisms;
+<pre class="language-java" data-title="mechanisms/ElevatorMechanism.java" data-line-numbers><code class="lang-java">package first.robot.mechanisms;
 
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Inches;
@@ -731,35 +726,34 @@ public class ElevatorMechanism implements Mechanism {
       // How far the carriage moves for each turn of the output shaft:
       // #25 chain has a 0.25 inch pitch, and the sprocket has 22 teeth,
       // so one turn moves the chain pitch x teeth = 5.5 inches.
-      .withDrumRadius(Inches.of(0.25), 22)
+      .withDrumRadius(<a data-footnote-ref href="#user-content-fn-1" title="note">Inches.of(0.25), 22</a>)
       // Feedback constants (PID), on the real robot and in simulation.
-      .withClosedLoopController(4, 0, 0)
+      .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-2" title="note">4</a>, 0, 0)
       .withSimClosedLoopController(4, 0, 0)
       // The fastest the closed loop is allowed to move and accelerate the carriage.
-      .withTrapezoidalProfile(MetersPerSecond.of(0.5), MetersPerSecondPerSecond.of(0.5))
+      .withTrapezoidalProfile(MetersPerSecond.of(<a data-footnote-ref href="#user-content-fn-3" title="note">0.5</a>), MetersPerSecondPerSecond.of(0.5))
       // Feedforward constants, on the real robot and in simulation.
-      .withFeedforward(new ElevatorFeedforward(0, 0, 0))
+      .withFeedforward(new ElevatorFeedforward(<a data-footnote-ref href="#user-content-fn-4" title="note">0, 0, 0</a>))
       .withSimFeedforward(new ElevatorFeedforward(0, 0, 0))
       // Gearing from the motor rotor to the sprocket: a 3:1 stage and a 4:1 stage, 12:1 in total.
-      .withGearing(new MechanismGearing(GearBox.fromReductionStages(3, 4)))
-      .withMotorInverted(false)
+      .withGearing(new MechanismGearing(GearBox.fromReductionStages(<a data-footnote-ref href="#user-content-fn-5" title="note">3, 4</a>)))
+      .<a data-footnote-ref href="#user-content-fn-8" title="note">withMotorInverted</a>(false)
       .withZeroPower(MotorMode.BRAKE)
-      .withStatorCurrentLimit(Amps.of(40))
+      .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-9" title="note">40</a>))
       // Where the carriage is when the robot turns on.
-      .withStartingPosition(Meters.of(0))
+      .withStartingPosition(Meters.of(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>))
       // The closed loop will not take the carriage past these heights.
-      .withSoftLimits(Meters.of(0), Meters.of(2))
+      .withSoftLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-7" title="note">0</a>), Meters.of(2))
       // Telemetry name and how much to publish.
       .withTelemetry("ElevatorMotor", TelemetryVerbosity.HIGH);
 
   // The vendor motor controller object: a SPARK MAX with CAN ID 4.
-  private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
+  private final SparkMax spark = new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-10" title="note">4</a>, MotorType.kBrushless);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-11" title="note">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-12" title="note">getNEO(1)</a>, smcConfig);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -872,3 +866,47 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 * **`SparkMax` or [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
 * **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
+
+[^1]: #25 chain's 0.25 in pitch and a 22 tooth sprocket: one turn of the sprocket moves the carriage 0.25 in x 22 = 5.5 in.
+
+    Use your own chain pitch and tooth count, or the radius of your drum. See [Gearing and units](../../reference/editor/config/gearing-and-units.md).
+
+[^2]: kP: the volts added for each meter the carriage is from its setpoint.
+
+    **Units:** volts per meter of error
+
+    4 is a place to start. Leave it, get the elevator moving, then tune it in [Step 5: Tune it](tune.md). `withSimClosedLoopController` on the next line is the same, used only in simulation.
+
+[^3]: The carriage's top speed: 0.5 m per second. The acceleration next to it is 0.5 m per second per second.
+
+    Start slow, and raise both once the elevator moves safely.
+
+[^4]: kS, kG and kV.
+
+    **Units:** kS and kG in volts, kV in volts per meter per second
+
+    Start them at `0`. [Step 5: Tune it](tune.md) finds kG, the voltage that holds the carriage still. `withSimFeedforward` on the next line is the same, used only in simulation.
+
+[^5]: Your gearbox stages in order, from the motor outward.
+
+    `3, 4` is a 3:1 stage, then a 4:1 stage: 12:1 in total.
+
+[^6]: 0 m: where your carriage really rests when the robot turns on.
+
+[^7]: 0 m to 2 m: the closed loop won't take the carriage past these heights.
+
+    Keep the upper one a little below the top hard stop. If the carriage pushes into the bottom stop when it parks, raise the lower one a little, such as 0.02 m.
+
+[^8]: Set it to `true` if a positive output moves your mechanism the wrong way.
+
+[^9]: 40 A. Keep it within what your wiring and breaker allow.
+
+[^10]: Your SPARK MAX's CAN ID.
+
+    `CANPort.CAN_S0` before it is the SystemCore CAN bus it's on.
+
+[^11]: The wrapper for a SPARK MAX.
+
+    Using a different motor controller? See the [feature matrix](../../reference/editor/feature-matrix.md) for its wrapper, and create that vendor's object in place of `SparkMax`.
+
+[^12]: One NEO. Change it to the kind and number of motors you have, such as `getKrakenX60(2)` for two Kraken X60s.
