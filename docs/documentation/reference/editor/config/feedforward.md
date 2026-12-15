@@ -14,7 +14,7 @@ Takes one of WPILib's three feedforward classes.
 
 <figure><img src="../../../.gitbook/assets/smc-feedforward-types.png" alt="Three feedforward types. SimpleMotorFeedforward, for flywheels, rollers and turrets, has kS, kV and kA and nothing to hold up. ArmFeedforward, for arms and pivots, adds kG times the cosine of the angle. ElevatorFeedforward, for elevators, adds a constant kG."><figcaption><p>The three feedforward types.</p></figcaption></figure>
 
-For example, click an ⓘ for what each value is:
+For example, click an ⓘ or underlined name for what it is:
 
 <pre class="language-java"><code class="lang-java">.withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-1" title="note">0.1</a>, <a data-footnote-ref href="#user-content-fn-2" title="note">0.12</a>, <a data-footnote-ref href="#user-content-fn-3" title="note">0.01</a>))
 .withFeedforward(new ArmFeedforward(<a data-footnote-ref href="#user-content-fn-1" title="note">0.1</a>, <a data-footnote-ref href="#user-content-fn-4" title="note">0.35</a>, <a data-footnote-ref href="#user-content-fn-2" title="note">1.2</a>, <a data-footnote-ref href="#user-content-fn-3" title="note">0.02</a>))
@@ -87,38 +87,14 @@ For example:
 
 * [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)
 
-[^1]: kS: the voltage that just overcomes friction.
+[^1]: kS, in volts: just enough to overcome friction.
 
-    **Units:** volts
+[^2]: kV, in volts per rotation per second.
 
-    Raise it in steps of about 0.05 V until the mechanism starts to move. [Drive a motor at a voltage](../../../how-to-tuning/live-tuning/#drive-a-motor-at-a-voltage) shows how.
+[^3]: kA, in volts per rotation per second squared. Usually small.
 
-[^2]: kV: the voltage per unit of speed.
+[^4]: kG, in volts: holds the mechanism against gravity.
 
-    **Units:** volts per mechanism rotation per second
+[^5]: kV, in volts per meter per second.
 
-    Volts above `kS` divided by the steady speed it gives. A `kV` of 2 adds 2 V for every rotation per second.
-
-[^3]: kA: the voltage per unit of acceleration.
-
-    **Units:** volts per rotation per second squared
-
-    Usually small. Raise it if the mechanism lags at the start of a move.
-
-[^4]: kG: the voltage that holds the mechanism against gravity.
-
-    **Units:** volts
-
-    The voltage at which it neither rises nor falls. For an arm, measure it with the arm level.
-
-[^5]: kV: the voltage per unit of speed.
-
-    **Units:** volts per meter per second
-
-    Volts above `kS` divided by the steady speed it gives.
-
-[^6]: kA: the voltage per unit of acceleration.
-
-    **Units:** volts per meter per second squared
-
-    Usually small. Raise it if the elevator lags at the start of a move.
+[^6]: kA, in volts per meter per second squared. Usually small.

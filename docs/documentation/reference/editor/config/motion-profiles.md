@@ -58,7 +58,7 @@ An exponential profile follows what a DC motor can actually do: hard acceleratio
 
 <figure><img src="../../../.gitbook/assets/exponential-profile-compare.png" alt="A comparison of a trapezoidal profile, which accelerates at a constant rate, and an exponential profile, which accelerates hard at first and eases off as the motor speeds up"><figcaption><p>Trapezoidal and exponential profiles.</p></figcaption></figure>
 
-For example, click an ⓘ for what each value is:
+For example, click an ⓘ or underlined name for what it is:
 
 <pre class="language-java"><code class="lang-java">.withExponentialProfile(<a data-footnote-ref href="#user-content-fn-1" title="note">Volts.of(10)</a>, <a data-footnote-ref href="#user-content-fn-2" title="note">DCMotor.getKrakenX60(1)</a>, <a data-footnote-ref href="#user-content-fn-3" title="note">KilogramSquareMeters.of(0.5)</a>) // arm or flywheel
 .withExponentialProfile(Volts.of(10), DCMotor.getKrakenX60(2), <a data-footnote-ref href="#user-content-fn-4" title="note">Kilograms.of(8)</a>, <a data-footnote-ref href="#user-content-fn-5" title="note">Inches.of(1)</a>) // elevator
@@ -89,34 +89,16 @@ Where the profile runs decides which other options are available: see [where the
 
 * [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)
 
-[^1]: The most voltage the profile plans with.
+[^1]: The most voltage the profile plans with. Below 12 V leaves headroom.
 
-    **Units:** volts
+[^2]: The motor and how many drive the mechanism.
 
-    Below 12 V, such as 10 V, leaves headroom for the PID and a sagging battery.
-
-[^2]: The mechanism's motor and how many drive it.
-
-    YAMS combines it with the gearing that's already set.
-
-[^3]: The moment of inertia: how hard the arm or flywheel is to spin up.
-
-    **Units:** kilogram square meters
-
-    This also sets the config's moment of inertia.
+[^3]: The moment of inertia, in kg·m². This also sets the config's.
 
 [^4]: The carriage's mass.
 
-    **Units:** any mass unit
-
 [^5]: The drum or sprocket radius.
 
-    **Units:** any length unit
+[^6]: The top speed, for a profile without a motor model.
 
-[^6]: The fastest the mechanism moves, without a motor model.
-
-    **Units:** any angular or linear velocity unit
-
-[^7]: The fastest it speeds up.
-
-    **Units:** any angular or linear acceleration unit
+[^7]: The top acceleration.

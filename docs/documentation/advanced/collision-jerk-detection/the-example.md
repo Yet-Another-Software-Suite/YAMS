@@ -55,19 +55,19 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `S
 
 ## The jerk check
 
-After `removeGravity(...)` gives this loop's linear acceleration, `update(...)` compares it with last loop's. Click an ⓘ for what a line does:
+After `removeGravity(...)` gives this loop's linear acceleration, `update(...)` compares it with last loop's. Click an ⓘ or underlined name for what it does:
 
 <pre class="language-java" data-title="CollisionJerkMonitor.java (from update)"><code class="lang-java">double dtSeconds = nowSeconds - lastTimestampSeconds;
 if (dtSeconds &gt;= MIN_DT_SECONDS) {
   // How much the acceleration changed since last loop, divided by the time between them.
-  double <a data-footnote-ref href="#user-content-fn-1" title="note">jerkGsPerSec</a> = linearAccelGs.minus(lastLinearAccelGs).getNorm() / dtSeconds;
+  double <a data-footnote-ref href="#user-content-fn-1">jerkGsPerSec</a> = linearAccelGs.minus(lastLinearAccelGs).getNorm() / dtSeconds;
   lastJerkGsPerSecond = jerkGsPerSec;
 
   boolean cooldownElapsed =
-      !hasLastCollision || (nowSeconds - lastCollisionTimestampSeconds) &gt;= <a data-footnote-ref href="#user-content-fn-2" title="note">collisionCooldownSeconds</a>;
+      !hasLastCollision || (nowSeconds - lastCollisionTimestampSeconds) &gt;= <a data-footnote-ref href="#user-content-fn-2">collisionCooldownSeconds</a>;
   if (cooldownElapsed
       &amp;&amp; jerkGsPerSec &gt;= jerkThresholdGsPerSecond
-      &amp;&amp; <a data-footnote-ref href="#user-content-fn-3" title="note">linearMagGs &gt;= minImpactLinearAccelGs</a>) {
+      &amp;&amp; <a data-footnote-ref href="#user-content-fn-3">linearMagGs &gt;= minImpactLinearAccelGs</a>) {
     hasLastCollision = true;
     lastCollisionTimestampSeconds = nowSeconds;
     collisionCount++;
@@ -90,7 +90,7 @@ public void periodic() {
       Seconds.of(Timer.getTimestamp()),
       // The Pigeon 2's own attitude, in the same axes as its accelerations.
       gyro.getRotation3d(),
-      <a data-footnote-ref href="#user-content-fn-4" title="note">Gs.of</a>(gyro.getAccelerationX().getValueAsDouble()),
+      <a data-footnote-ref href="#user-content-fn-4">Gs.of</a>(gyro.getAccelerationX().getValueAsDouble()),
       Gs.of(gyro.getAccelerationY().getValueAsDouble()),
       Gs.of(gyro.getAccelerationZ().getValueAsDouble()));
 
@@ -113,7 +113,7 @@ Part of `SwerveMechanism.java`:
       Seconds.of(Timer.getTimestamp()),
       // The Pigeon 2's own attitude, in the same axes as its accelerations.
       gyro.getRotation3d(),
-      <a data-footnote-ref href="#user-content-fn-4" title="note">Gs.of</a>(gyro.getAccelerationX().getValueAsDouble()),
+      <a data-footnote-ref href="#user-content-fn-4">Gs.of</a>(gyro.getAccelerationX().getValueAsDouble()),
       Gs.of(gyro.getAccelerationY().getValueAsDouble()),
       Gs.of(gyro.getAccelerationZ().getValueAsDouble()));
 
@@ -177,18 +177,10 @@ Drive slowly into a padded wall, then a little faster. If a hit is not counted, 
 * **The count never goes up in simulation.** That is expected: the simulated gyro does not feel the robot's acceleration. See [Run it first](#run-it-first).
 * **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).
 
-[^1]: How fast the acceleration is changing: the jerk.
+[^1]: The jerk: how fast the acceleration changes, in g per second.
 
-    **Units:** g per second
+[^2]: No new hit counts until the cooldown passes, so one collision counts once.
 
-    A hit changes it sharply, smooth driving doesn't.
+[^3]: A hit also needs a real push, so a small rattle doesn't count.
 
-[^2]: After a hit, no new hit counts until the cooldown passes.
-
-    One collision rattles for several loops, and should count once.
-
-[^3]: A hit needs a real push as well as a sharp change.
-
-    So a small rattle with a high jerk doesn't count.
-
-[^4]: The Pigeon 2 reports its acceleration in g, so each reading goes in as `Gs.of(...)`.
+[^4]: The Pigeon 2 reports acceleration in g.

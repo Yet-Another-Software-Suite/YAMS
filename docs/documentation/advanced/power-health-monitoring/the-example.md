@@ -88,7 +88,7 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `S
 
 `PowerHealthMonitor` is the same file in both examples. This is the heart of its `update` method: skip bad readings, add up the charge used, then the brownout, emergency and warning checks, each with its hysteresis.
 
-Part of `update` in `PowerHealthMonitor.java`. Click an ⓘ for what a line does:
+Part of `update` in `PowerHealthMonitor.java`. Click an ⓘ or underlined name for what it does:
 
 <pre class="language-java" data-title="PowerHealthMonitor.java (fragment of update)"><code class="lang-java">double nowSeconds = timestamp.in(Seconds);
 double volts = batteryVoltage.in(Volts);
@@ -107,7 +107,7 @@ lastValidVoltageVolts = volts;
 if (Double.isFinite(amps)) {
   lastValidCurrentAmps = Math.max(0.0, amps);
   if (dtSeconds &gt; 0.0 &amp;&amp; lastValidCurrentAmps &gt; 0.0) {
-    <a data-footnote-ref href="#user-content-fn-1" title="note">consumedAmpHours</a> += lastValidCurrentAmps * (dtSeconds / SECONDS_PER_HOUR);
+    <a data-footnote-ref href="#user-content-fn-1">consumedAmpHours</a> += lastValidCurrentAmps * (dtSeconds / SECONDS_PER_HOUR);
   }
 }
 
@@ -122,10 +122,10 @@ if (volts &lt;= brownoutRailVolts) {
 
 if (volts &lt; emergencyVolts) {
   emergencyTimerSeconds += dtSeconds;
-  if (emergencyTimerSeconds <a data-footnote-ref href="#user-content-fn-2" title="note">&gt;= emergencyDebounceSeconds</a>) {
+  if (emergencyTimerSeconds <a data-footnote-ref href="#user-content-fn-2">&gt;= emergencyDebounceSeconds</a>) {
     emergencyActive = true;
   }
-} else if (<a data-footnote-ref href="#user-content-fn-3" title="note">volts &gt;= emergencyVolts + hysteresisVolts</a>) {
+} else if (<a data-footnote-ref href="#user-content-fn-3">volts &gt;= emergencyVolts + hysteresisVolts</a>) {
   emergencyTimerSeconds = 0.0;
   emergencyActive = false;
 }
@@ -263,16 +263,10 @@ With a freshly charged battery, drive as hard as you would in a match for a minu
 * **The robot feels slow on a fresh battery.** The throttle starts dropping below `THROTTLE_START_VOLTAGE` (11.0 V). If your battery sags below that during normal hard driving, lower it as in [Record a hard run on a fresh battery](#record-a-hard-run-on-a-fresh-battery).
 * **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).
 
-[^1]: The charge used so far: current times time.
+[^1]: The charge used so far, in amp-hours.
 
-    **Units:** amp-hours
+    Against `BATTERY_CAPACITY_AH`, it gives the state of charge.
 
-    Measured against `BATTERY_CAPACITY_AH`, it sets the remaining state of charge.
+[^2]: The voltage must stay low for the whole debounce, so a short dip doesn't count.
 
-[^2]: The voltage has to stay low for the whole debounce before the emergency starts.
-
-    A short dip while the motors start up doesn't count.
-
-[^3]: Between `emergencyVolts` and `emergencyVolts + hysteresisVolts`, neither branch runs: the timer pauses and the state stays as it was.
-
-    That's the hysteresis band from [Why a simple voltage check is not enough](./#why-a-simple-voltage-check-is-not-enough).
+[^3]: Inside the [hysteresis band](./#why-a-simple-voltage-check-is-not-enough) neither branch runs, so the state holds.

@@ -10,7 +10,7 @@ icon: gamepad
 One command sets both velocity setpoints, so the two wheels always change together. Everything else is a preset built on that one command.
 
 {% hint style="success" %}
-**In a hurry?** Click the ⓘ marks in each step's code for what to change for your robot, then copy [the complete file](commands.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](commands.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 {% stepper %}
@@ -281,7 +281,7 @@ In `RobotContainer.java`:
 private final DoubleFlywheelSubsystem doubleFlywheel = new DoubleFlywheelSubsystem();
 
 // Bottom (A): no spin. Right (B): backspin. Left (X): topspin. Top (Y): stop.
-driverController.faceDown().<a data-footnote-ref href="#user-content-fn-2" title="note">onTrue</a>(doubleFlywheel.neutralSpinShot());
+driverController.faceDown().<a data-footnote-ref href="#user-content-fn-2">onTrue</a>(doubleFlywheel.neutralSpinShot());
 driverController.faceRight().onTrue(doubleFlywheel.backspinShot());
 driverController.faceLeft().onTrue(doubleFlywheel.topspinShot());
 driverController.faceUp().onTrue(doubleFlywheel.stopFlywheels());
@@ -292,7 +292,7 @@ driverController.faceUp().onTrue(doubleFlywheel.stopFlywheels());
 In `ExampleTeleop.java`:
 
 <pre class="language-java" data-title="ExampleTeleop.java"><code class="lang-java">// Bottom (A): no spin. Right (B): backspin. Left (X): topspin. Top (Y): stop.
-robot.exampleController.faceDown().<a data-footnote-ref href="#user-content-fn-2" title="note">onTrue</a>(robot.doubleFlywheel.neutralSpinShot());
+robot.exampleController.faceDown().<a data-footnote-ref href="#user-content-fn-2">onTrue</a>(robot.doubleFlywheel.neutralSpinShot());
 robot.exampleController.faceRight().onTrue(robot.doubleFlywheel.backspinShot());
 robot.exampleController.faceLeft().onTrue(robot.doubleFlywheel.topspinShot());
 robot.exampleController.faceUp().onTrue(robot.doubleFlywheel.stopFlywheels());
@@ -313,7 +313,7 @@ DoubleFlywheelSubsystem doubleFlywheel;
 In `cpp/RobotContainer.cpp`:
 
 <pre class="language-cpp" data-title="cpp/RobotContainer.cpp"><code class="lang-cpp">// Bottom (A): no spin. Right (B): backspin. Left (X): topspin. Top (Y): stop.
-driverController.FaceDown().<a data-footnote-ref href="#user-content-fn-2" title="note">OnTrue</a>(doubleFlywheel.NeutralSpinShot());
+driverController.FaceDown().<a data-footnote-ref href="#user-content-fn-2">OnTrue</a>(doubleFlywheel.NeutralSpinShot());
 driverController.FaceRight().OnTrue(doubleFlywheel.BackspinShot());
 driverController.FaceLeft().OnTrue(doubleFlywheel.TopspinShot());
 driverController.FaceUp().OnTrue(doubleFlywheel.StopFlywheels());
@@ -962,8 +962,6 @@ If a line stays at 0, check that [`setupTelemetry()`](https://yams.yassrobotics.
 
 [^1]: 3000 RPM on both wheels: no spin.
 
-    Change them to the shots your robot needs, and add a preset for each one.
+    Use the shots your robot needs.
 
-[^2]: `onTrue` starts a shot with one press. It keeps running after the button is released, until another shot or the stop button replaces it.
-
-    Pick your own buttons.
+[^2]: Starts the shot with one press. It runs until another shot replaces it.

@@ -31,7 +31,7 @@ This page covers building a stream and shaping the sticks. Two more pages cover 
 
 These examples follow the [Swerve Drive tutorial](../../tutorials/swerve-drive/): the subsystem or mechanism builds the stream, because only it can see the YAMS [`SwerveDrive`](../../../api-reference/java-reference/swerve/swerve-drive.md), and a [`driveFieldRelative`](../../../api-reference/java-reference/mecanum/mecanum-drive.md#commands) command drives with it.
 
-Click an ⓘ in the Java code for what each option does.
+Click an ⓘ or underlined name in the Java code for what it does.
 
 {% tabs %}
 {% tab title="Commands v2" %}
@@ -41,13 +41,13 @@ In `subsystems/SwerveSubsystem.java`:
 public SwerveInputStream getChassisSpeedsSupplier(DoubleSupplier translationX, DoubleSupplier translationY,
                                                   DoubleSupplier rotation) {
   return SwerveInputStream.of(drive, translationX, translationY)
-      .<a data-footnote-ref href="#user-content-fn-1" title="note">withControllerRotationAxis</a>(rotation)
+      .<a data-footnote-ref href="#user-content-fn-1">withControllerRotationAxis</a>(rotation)
       .withDeadband(<a data-footnote-ref href="#user-content-fn-2" title="note">0.05</a>)
       .withScaleTranslation(<a data-footnote-ref href="#user-content-fn-3" title="note">0.8</a>)
       .withScaleRotation(<a data-footnote-ref href="#user-content-fn-4" title="note">0.6</a>)
       .withMaximumLinearVelocity(<a data-footnote-ref href="#user-content-fn-5" title="note">MetersPerSecond.of(4.5)</a>)
       .withMaximumAngularVelocity(<a data-footnote-ref href="#user-content-fn-6" title="note">DegreesPerSecond.of(360)</a>)
-      .<a data-footnote-ref href="#user-content-fn-7" title="note">withCubeTranslationControllerAxis</a>();
+      .<a data-footnote-ref href="#user-content-fn-7">withCubeTranslationControllerAxis</a>();
 }
 
 /** Drive with field relative chassis speeds. */
@@ -62,9 +62,9 @@ In `RobotContainer.java`, in the constructor:
 <pre class="language-java" data-title="RobotContainer.java: in the constructor"><code class="lang-java">// SwerveInputStream output is field relative.
 drive.setDefaultCommand(drive.driveFieldRelative(
     drive.getChassisSpeedsSupplier(
-        () -&gt; <a data-footnote-ref href="#user-content-fn-8" title="note">-driverController.getLeftY()</a>,
+        () -&gt; <a data-footnote-ref href="#user-content-fn-8">-driverController.getLeftY()</a>,
         () -&gt; -driverController.getLeftX(),
-        () -&gt; <a data-footnote-ref href="#user-content-fn-9" title="note">-driverController.getRightX()</a>)));
+        () -&gt; <a data-footnote-ref href="#user-content-fn-9">-driverController.getRightX()</a>)));
 </code></pre>
 {% endtab %}
 
@@ -75,13 +75,13 @@ In `mechanisms/SwerveMechanism.java`:
 public SwerveInputStream getChassisSpeedsSupplier(DoubleSupplier translationX, DoubleSupplier translationY,
                                                   DoubleSupplier rotation) {
   return SwerveInputStream.of(drive, translationX, translationY)
-      .<a data-footnote-ref href="#user-content-fn-1" title="note">withControllerRotationAxis</a>(rotation)
+      .<a data-footnote-ref href="#user-content-fn-1">withControllerRotationAxis</a>(rotation)
       .withDeadband(<a data-footnote-ref href="#user-content-fn-2" title="note">0.05</a>)
       .withScaleTranslation(<a data-footnote-ref href="#user-content-fn-3" title="note">0.8</a>)
       .withScaleRotation(<a data-footnote-ref href="#user-content-fn-4" title="note">0.6</a>)
       .withMaximumLinearVelocity(<a data-footnote-ref href="#user-content-fn-5" title="note">MetersPerSecond.of(4.5)</a>)
       .withMaximumAngularVelocity(<a data-footnote-ref href="#user-content-fn-6" title="note">DegreesPerSecond.of(360)</a>)
-      .<a data-footnote-ref href="#user-content-fn-7" title="note">withCubeTranslationControllerAxis</a>();
+      .<a data-footnote-ref href="#user-content-fn-7">withCubeTranslationControllerAxis</a>();
 }
 
 /** Drive with field relative chassis speeds. */
@@ -100,9 +100,9 @@ In `ExampleTeleop.java`, in the constructor:
 <pre class="language-java" data-title="ExampleTeleop.java: in the constructor"><code class="lang-java">// SwerveInputStream output is field relative.
 robot.drive.setDefaultCommand(robot.drive.driveFieldRelative(
     robot.drive.getChassisSpeedsSupplier(
-        () -&gt; <a data-footnote-ref href="#user-content-fn-8" title="note">-robot.exampleController.getLeftY()</a>,
+        () -&gt; <a data-footnote-ref href="#user-content-fn-8">-robot.exampleController.getLeftY()</a>,
         () -&gt; -robot.exampleController.getLeftX(),
-        () -&gt; <a data-footnote-ref href="#user-content-fn-9" title="note">-robot.exampleController.getRightX()</a>)));
+        () -&gt; <a data-footnote-ref href="#user-content-fn-9">-robot.exampleController.getRightX()</a>)));
 </code></pre>
 {% endtab %}
 
@@ -426,46 +426,20 @@ SwerveInputStream headingStream = input.clone();
 
 {% @github-files/github-code-block url="https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/examples/commands2/simple_robot-2027/src/main/java/first/robot/subsystems/SwerveSubsystem.java" %}
 
-[^1]: The stick that turns the robot: positive turns it counter-clockwise.
+[^1]: The stick that turns the robot. See [`withControllerRotationAxis`](#withcontrollerrotationaxis).
 
-    See [`withControllerRotationAxis`](#withcontrollerrotationaxis).
+[^2]: Stick values under 5% count as 0. See [Deadband](#deadband).
 
-[^2]: Stick values smaller than this count as 0, so a stick that doesn't center perfectly doesn't creep.
+[^3]: At most 80% of top speed. See [`withScaleTranslation`](#withscaletranslation).
 
-    **Units:** a fraction of the stick's travel, 0 to 1
+[^4]: At most 60% of the top turn rate. See [`withScaleRotation`](#withscalerotation).
 
-    See [Deadband](#deadband).
+[^5]: The speed a full stick asks for. See [`withMaximumLinearVelocity`](#withmaximumlinearvelocity).
 
-[^3]: Multiplies the translation sticks: 0.8 drives at most 80% of the maximum speed.
+[^6]: The turn rate a full stick asks for. See [`withMaximumAngularVelocity`](#withmaximumangularvelocity).
 
-    **Units:** a fraction, 0 to 1
+[^7]: Gentler small pushes, same full push. See [`withCubeTranslationControllerAxis`](#withcubetranslationcontrolleraxis).
 
-    Change it on the fly for a slow mode. See [`withScaleTranslation`](#withscaletranslation).
+[^8]: Negated: a controller reads stick up as negative.
 
-[^4]: Multiplies the rotation stick: 0.6 turns at most 60% of the maximum turn rate.
-
-    **Units:** a fraction, 0 to 1
-
-    See [`withScaleRotation`](#withscalerotation).
-
-[^5]: The speed a full stick asks for.
-
-    **Units:** any linear velocity unit
-
-    Starts at the drive's [`withMaximumChassisSpeed`](../mechanism-configs/swerve-drive-config.md#speed-limits). See [`withMaximumLinearVelocity`](#withmaximumlinearvelocity).
-
-[^6]: The turn rate a full stick asks for.
-
-    **Units:** any angular velocity unit
-
-    See [`withMaximumAngularVelocity`](#withmaximumangularvelocity).
-
-[^7]: Cubes the translation sticks: small pushes are much gentler, a full push is unchanged.
-
-    Makes fine positioning easier. See [`withCubeTranslationControllerAxis`](#withcubetranslationcontrolleraxis).
-
-[^8]: Negated because a controller reads pushing the stick up as negative.
-
-    The left stick's Y axis drives forward and back, and its X axis drives left and right, both negated so up and left are positive.
-
-[^9]: Negated so pushing the right stick left turns the robot counter-clockwise, which is positive.
+[^9]: Negated so stick left turns counter-clockwise.

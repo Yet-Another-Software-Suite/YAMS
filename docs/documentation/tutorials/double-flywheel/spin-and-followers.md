@@ -750,6 +750,4 @@ The differences from a single flywheel are:
 2. The subsystem calls [`setupTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry), [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) and [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) on each [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) itself
 3. One command sets both velocity setpoints
 
-[^1]: 25%: the most the two wheels may differ, at a spin ratio of -1 or 1.
-
-    Raise it for more spin.
+[^1]: The most the wheels may differ: 25%. Raise it for more spin.

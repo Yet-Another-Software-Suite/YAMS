@@ -8,7 +8,7 @@ icon: gamepad
 The [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) makes commands for you. Your class hands them out, and the buttons schedule them.
 
 {% hint style="success" %}
-**In a hurry?** Click the ⓘ marks in each step's code for what to change for your robot, then copy [the complete file](commands.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](commands.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 {% stepper %}
@@ -198,7 +198,7 @@ In `RobotContainer.java`:
 
 <pre class="language-java" data-title="RobotContainer.java"><code class="lang-java">// Hold a speed while the bottom (A) or right (B) face button is held.
 driverController.faceDown().whileTrue(shooter.run(RPM.of(<a data-footnote-ref href="#user-content-fn-2" title="note">2000</a>)));
-driverController.faceRight().<a data-footnote-ref href="#user-content-fn-4" title="note">whileTrue</a>(shooter.run(RPM.of(3000)));
+driverController.faceRight().<a data-footnote-ref href="#user-content-fn-4">whileTrue</a>(shooter.run(RPM.of(3000)));
 // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
 driverController.faceLeft().whileTrue(shooter.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
 driverController.faceUp().whileTrue(shooter.set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
@@ -210,7 +210,7 @@ In `ExampleTeleop.java`:
 
 <pre class="language-java" data-title="ExampleTeleop.java"><code class="lang-java">// Hold a speed while the bottom (A) or right (B) face button is held.
 robot.exampleController.faceDown().whileTrue(robot.shooter.setVelocity(RPM.of(<a data-footnote-ref href="#user-content-fn-2" title="note">2000</a>)));
-robot.exampleController.faceRight().<a data-footnote-ref href="#user-content-fn-4" title="note">whileTrue</a>(robot.shooter.setVelocity(RPM.of(3000)));
+robot.exampleController.faceRight().<a data-footnote-ref href="#user-content-fn-4">whileTrue</a>(robot.shooter.setVelocity(RPM.of(3000)));
 // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
 robot.exampleController.faceLeft().whileTrue(robot.shooter.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
 robot.exampleController.faceUp().whileTrue(robot.shooter.set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
@@ -222,7 +222,7 @@ In `cpp/RobotContainer.cpp`:
 
 <pre class="language-cpp" data-title="cpp/RobotContainer.cpp"><code class="lang-cpp">// Hold a speed while the bottom (A) or right (B) face button is held.
 driverController.FaceDown().WhileTrue(shooter.Run(<a data-footnote-ref href="#user-content-fn-2" title="note">2000_rpm</a>));
-driverController.FaceRight().<a data-footnote-ref href="#user-content-fn-4" title="note">WhileTrue</a>(shooter.Run(3000_rpm));
+driverController.FaceRight().<a data-footnote-ref href="#user-content-fn-4">WhileTrue</a>(shooter.Run(3000_rpm));
 // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
 driverController.FaceLeft().WhileTrue(shooter.Set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
 driverController.FaceUp().WhileTrue(shooter.Set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
@@ -829,18 +829,14 @@ The `atSpeed` method added in this step returns a `Trigger`. Nothing in this tut
 
 Build the code. If it builds, every button is bound. Next you run it and press them.
 
-[^1]: A duty cycle of 0: the wheel coasts to a stop when no other command is using it.
+[^1]: 0: the wheel coasts to a stop when idle.
 
-    Choose what your flywheel should do when nobody is asking anything of it.
+[^2]: 2000 RPM. Stay under the top speed, about 3784 RPM here.
 
-[^2]: 2000 RPM: the wheel speed to hold while the button is held.
+[^3]: 30% power, with the closed loop off.
 
-    Pick the shots your robot needs, below the wheel's top speed: about 3784 RPM for a NEO through 1.5:1.
+[^4]: Runs the command only while the button is held.
 
-[^3]: 30% of full power, with the closed loop off.
+    Use `onTrue` instead to keep it running after a single press.
 
-[^4]: `whileTrue` runs the command only while the button is held.
-
-    Pick your own buttons. Use `onTrue` instead if one press should start a command that keeps running after the button is released.
-
-[^5]: 30% of full power the other way, with the closed loop off.
+[^5]: 30% power the other way.

@@ -10,7 +10,7 @@ The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-re
 <figure><img src="../../.gitbook/assets/mech-two-configs.png" alt="A diagram. A mechanism config, which says what the mechanism is, such as its length, mass, hard stops and how it is drawn, and a SmartMotorControllerConfig, which says how its motor behaves, such as gearing, PID, feedforward, soft limits and current, both go into the mechanism class. The mechanism then drives the simulation&#x27;s physics and Mechanism2d, and the real robot&#x27;s commands and telemetry."><figcaption><p>Two configs go into one mechanism.</p></figcaption></figure>
 
 {% hint style="success" %}
-**In a hurry?** Click the ⓘ marks in each step's code for what to change for your robot, then copy [the complete file](mechanism.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](mechanism.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 {% stepper %}
@@ -613,8 +613,6 @@ ArmSubsystem::ArmSubsystem() {
 
 Build the code again. You can already run the simulation as in [step 4](simulate.md): the arm is drawn at -5 degrees. It does not move yet, because nothing gives it a setpoint.
 
-[^1]: -30° to 40°: where your arm's hard stops really are. The simulation stops the arm there.
+[^1]: -30° to 40°: your arm's real hard stops.
 
-    Keep the soft limits from step 1 (-20° to 30°) just inside them.
-
-[^2]: 3 ft: from the pivot to the end of the arm. Used by the simulation.
+[^2]: 3 ft, from the pivot to the end of the arm.

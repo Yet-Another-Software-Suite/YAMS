@@ -21,7 +21,7 @@ A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-refe
 YAMS applies the config to the `SparkMax` for you, and uses the same config to build the simulation.
 
 {% hint style="success" %}
-**In a hurry?** Click the ⓘ marks in each step's code for what to change for your robot, then copy [the complete file](motor-controller.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](motor-controller.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 ## Create the file
@@ -185,7 +185,7 @@ The moment of inertia says how hard the wheel is to spin up. Only the simulation
 In `subsystems/ShooterSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/ShooterSubsystem.java"><code class="lang-java">// Gearing from the motor rotor to the flywheel: one 1.5:1 stage.
-.withGearing(new MechanismGearing(GearBox.fromReductionStages(<a data-footnote-ref href="#user-content-fn-3" title="note">1.5</a>)))
+.withGearing(new MechanismGearing(GearBox.<a data-footnote-ref href="#user-content-fn-10">fromReductionStages</a>(<a data-footnote-ref href="#user-content-fn-3" title="note">1.5</a>)))
 // How hard the wheel is to spin up, used by the simulation: two 4 inch
 // wheels, 0.68 kg (1.5 lb) in all, as solid discs: 0.5 x 0.68 kg x (0.0508 m)^2.
 .withMomentOfInertia(KilogramSquareMeters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.0009</a>))
@@ -196,7 +196,7 @@ In `subsystems/ShooterSubsystem.java`:
 In `mechanisms/ShooterMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/ShooterMechanism.java"><code class="lang-java">// Gearing from the motor rotor to the flywheel: one 1.5:1 stage.
-.withGearing(new MechanismGearing(GearBox.fromReductionStages(<a data-footnote-ref href="#user-content-fn-3" title="note">1.5</a>)))
+.withGearing(new MechanismGearing(GearBox.<a data-footnote-ref href="#user-content-fn-10">fromReductionStages</a>(<a data-footnote-ref href="#user-content-fn-3" title="note">1.5</a>)))
 // How hard the wheel is to spin up, used by the simulation: two 4 inch
 // wheels, 0.68 kg (1.5 lb) in all, as solid discs: 0.5 x 0.68 kg x (0.0508 m)^2.
 .withMomentOfInertia(KilogramSquareMeters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.0009</a>))
@@ -207,7 +207,7 @@ In `mechanisms/ShooterMechanism.java`:
 In `cpp/subsystems/ShooterSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/ShooterSubsystem.cpp"><code class="lang-cpp">// Gearing from the motor rotor to the flywheel: one 1.5:1 stage.
-.WithMotorGearing(MechanismGearing{GearBox::FromReductionStages({<a data-footnote-ref href="#user-content-fn-3" title="note">1.5</a>})})
+.WithMotorGearing(MechanismGearing{GearBox::<a data-footnote-ref href="#user-content-fn-10">FromReductionStages</a>({<a data-footnote-ref href="#user-content-fn-3" title="note">1.5</a>})})
 // How hard the wheel is to spin up, used by the simulation: two 4 inch
 // wheels, 0.68 kg (1.5 lb) in all, as solid discs: 0.5 x 0.68 kg x (0.0508 m)^2.
 .WithMOI(wpi::units::kilogram_square_meter_t{<a data-footnote-ref href="#user-content-fn-4" title="note">0.0009</a>})
@@ -227,7 +227,7 @@ Which way is positive, what the motor does when it is given no power, and the mo
 {% tab title="Java, Commands v2" %}
 In `subsystems/ShooterSubsystem.java`:
 
-<pre class="language-java" data-title="subsystems/ShooterSubsystem.java"><code class="lang-java">.<a data-footnote-ref href="#user-content-fn-5" title="note">withMotorInverted</a>(false)
+<pre class="language-java" data-title="subsystems/ShooterSubsystem.java"><code class="lang-java">.<a data-footnote-ref href="#user-content-fn-5">withMotorInverted</a>(false)
 // Coast, so that the wheel spins down by itself instead of being braked to a stop.
 .withZeroPower(MotorMode.COAST)
 .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-6" title="note">40</a>))
@@ -237,7 +237,7 @@ In `subsystems/ShooterSubsystem.java`:
 {% tab title="Java, Commands v3" %}
 In `mechanisms/ShooterMechanism.java`:
 
-<pre class="language-java" data-title="mechanisms/ShooterMechanism.java"><code class="lang-java">.<a data-footnote-ref href="#user-content-fn-5" title="note">withMotorInverted</a>(false)
+<pre class="language-java" data-title="mechanisms/ShooterMechanism.java"><code class="lang-java">.<a data-footnote-ref href="#user-content-fn-5">withMotorInverted</a>(false)
 // Coast, so that the wheel spins down by itself instead of being braked to a stop.
 .withZeroPower(MotorMode.COAST)
 .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-6" title="note">40</a>))
@@ -247,7 +247,7 @@ In `mechanisms/ShooterMechanism.java`:
 {% tab title="C++" %}
 In `cpp/subsystems/ShooterSubsystem.cpp`:
 
-<pre class="language-cpp" data-title="cpp/subsystems/ShooterSubsystem.cpp"><code class="lang-cpp">.<a data-footnote-ref href="#user-content-fn-5" title="note">WithMotorInverted</a>(false)
+<pre class="language-cpp" data-title="cpp/subsystems/ShooterSubsystem.cpp"><code class="lang-cpp">.<a data-footnote-ref href="#user-content-fn-5">WithMotorInverted</a>(false)
 // Coast, so that the wheel spins down by itself instead of being braked to a stop.
 .WithZeroPower(Cfg::MotorMode::COAST)
 .WithStatorCurrentLimit(<a data-footnote-ref href="#user-content-fn-6" title="note">40_A</a>)
@@ -311,7 +311,7 @@ This is the vendor's own object, exactly as you would create it without YAMS.
 In `subsystems/ShooterSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/ShooterSubsystem.java"><code class="lang-java">// The vendor motor controller object: a SPARK MAX with CAN ID 4.
-private final SparkMax spark = new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-7" title="note">4</a>, MotorType.kBrushless);
+private final SparkMax spark = new SparkMax(<a data-footnote-ref href="#user-content-fn-11">CANPort.CAN_S0</a>, <a data-footnote-ref href="#user-content-fn-7" title="note">4</a>, MotorType.kBrushless);
 </code></pre>
 {% endtab %}
 
@@ -319,7 +319,7 @@ private final SparkMax spark = new SparkMax(CANPort.CAN_S0, <a data-footnote-ref
 In `mechanisms/ShooterMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/ShooterMechanism.java"><code class="lang-java">// The vendor motor controller object: a SPARK MAX with CAN ID 4.
-private final SparkMax spark = new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-7" title="note">4</a>, MotorType.kBrushless);
+private final SparkMax spark = new SparkMax(<a data-footnote-ref href="#user-content-fn-11">CANPort.CAN_S0</a>, <a data-footnote-ref href="#user-content-fn-7" title="note">4</a>, MotorType.kBrushless);
 </code></pre>
 {% endtab %}
 
@@ -327,7 +327,7 @@ private final SparkMax spark = new SparkMax(CANPort.CAN_S0, <a data-footnote-ref
 In `include/subsystems/ShooterSubsystem.hpp`:
 
 <pre class="language-cpp" data-title="include/subsystems/ShooterSubsystem.hpp"><code class="lang-cpp">// The vendor motor controller object: a SPARK MAX with CAN ID 4.
-rev::spark::SparkMax m_spark{wpi::CANPort::CAN_S0, <a data-footnote-ref href="#user-content-fn-7" title="note">4</a>, rev::spark::SparkMax::MotorType::kBrushless};
+rev::spark::SparkMax m_spark{<a data-footnote-ref href="#user-content-fn-11">wpi::CANPort::CAN_S0</a>, <a data-footnote-ref href="#user-content-fn-7" title="note">4</a>, rev::spark::SparkMax::MotorType::kBrushless};
 </code></pre>
 {% endtab %}
 {% endtabs %}
@@ -342,7 +342,7 @@ The wrapper brings the three together: the motor controller object, the motor pl
 In `subsystems/ShooterSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/ShooterSubsystem.java"><code class="lang-java">// The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-8" title="note">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-9" title="note">getNEO(1)</a>, smcConfig);
+private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-8">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-9" title="note">getNEO(1)</a>, smcConfig);
 </code></pre>
 {% endtab %}
 
@@ -350,7 +350,7 @@ private final SmartMotorController motor = new <a data-footnote-ref href="#user-
 In `mechanisms/ShooterMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/ShooterMechanism.java"><code class="lang-java">// The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-8" title="note">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-9" title="note">getNEO(1)</a>, smcConfig);
+private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-8">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-9" title="note">getNEO(1)</a>, smcConfig);
 </code></pre>
 {% endtab %}
 
@@ -358,7 +358,7 @@ private final SmartMotorController motor = new <a data-footnote-ref href="#user-
 In `include/subsystems/ShooterSubsystem.hpp`:
 
 <pre class="language-cpp" data-title="include/subsystems/ShooterSubsystem.hpp"><code class="lang-cpp">// The SmartMotorController, created in the constructor once the config is ready.
-std::optional&lt;yams::motorcontrollers::local::<a data-footnote-ref href="#user-content-fn-8" title="note">SparkWrapper</a>&gt; m_motor;
+std::optional&lt;yams::motorcontrollers::local::<a data-footnote-ref href="#user-content-fn-8">SparkWrapper</a>&gt; m_motor;
 </code></pre>
 
 In `cpp/subsystems/ShooterSubsystem.cpp`:
@@ -599,38 +599,30 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 * **`SparkMax` or [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
 * **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
 
-[^1]: kP: the volts added for each rotation per second the wheel is too slow.
+[^1]: kP, in volts per wheel rotation per second of error.
 
-    **Units:** volts per wheel rotation per second of error
+    A placeholder: [Step 5: Tune it](tune.md) tunes it.
 
-    0.2 is a placeholder: tune it in [Step 5: Tune it](tune.md).
+[^2]: kS, kV and kA. kV is 12 V divided by top speed:
 
-[^2]: kS, kV and kA.
+    12 / 63 rotations per second ≈ 0.19.
 
-    **Units:** kS in volts, kV in volts per wheel rotation per second, kA in volts per wheel rotation per second squared
+[^3]: One 1.5:1 stage. Use `1` if the wheel is on the motor's shaft.
 
-    kV is 12 V divided by the wheel's top speed: a NEO through 1.5:1 tops out near 63 rotations per second, and 12 / 63 is about 0.19. Work yours out the same way.
+[^4]: Two 4 in wheels, 0.68 kg: 0.5 x 0.68 x 0.0508² ≈ 0.0009 kg·m².
 
-[^3]: Your gearbox stages in order, from the motor outward.
-
-    `1.5` is one 1.5:1 stage. Use `1` if the wheel is on the motor's shaft.
-
-[^4]: How hard the wheel is to spin up, used by the simulation.
-
-    **Units:** kilogram square meters
-
-    Here two 4 in wheels, 0.68 kg in all, as solid discs: 0.5 x 0.68 kg x (0.0508 m)² ≈ 0.0009. Work yours out from its mass and radius, adding the shaft and pulleys if they're heavy.
-
-[^5]: Set it to `true` if a positive output moves your mechanism the wrong way.
+[^5]: Set it to `true` if a positive output moves the mechanism the wrong way.
 
 [^6]: 40 A. Keep it within what your wiring and breaker allow.
 
 [^7]: Your SPARK MAX's CAN ID.
 
-    `CANPort.CAN_S0` before it is the SystemCore CAN bus it's on.
-
 [^8]: The wrapper for a SPARK MAX.
 
-    Using a different motor controller? See the [feature matrix](../../reference/editor/feature-matrix.md) for its wrapper, and create that vendor's object in place of `SparkMax`.
+    Another controller? The [feature matrix](../../reference/editor/feature-matrix.md) lists its wrapper.
 
-[^9]: One NEO. Change it to the kind and number of motors you have, such as `getKrakenX60(2)` for two Kraken X60s.
+[^9]: One NEO. Change it to your motor and count, such as `getKrakenX60(2)`.
+
+[^10]: Gearbox stages in order, from the motor out to the mechanism.
+
+[^11]: The SystemCore CAN bus the device is on.

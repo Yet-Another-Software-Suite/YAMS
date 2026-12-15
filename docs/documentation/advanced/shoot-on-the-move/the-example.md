@@ -81,12 +81,12 @@ To try another strategy, change the one line in `shot()`: `ShotCalculator.newton
 
 ## When it shoots: the ready trigger
 
-Holding the right bumper aims the robot and spins up the flywheel. The feeder runs only while `ready` is true. Click an ⓘ for why each check is there:
+Holding the right bumper aims the robot and spins up the flywheel. The feeder runs only while `ready` is true. Click a check for why it's there:
 
-<pre class="language-java" data-title="RobotContainer.java (fragment)"><code class="lang-java">Trigger ready = input.<a data-footnote-ref href="#user-content-fn-1" title="note">aimLock</a>(AIM_TOLERANCE)
-    .and(shooter.<a data-footnote-ref href="#user-content-fn-2" title="note">atSpeed</a>(() -&gt; shot().flywheelSpeed(), SPEED_TOLERANCE))
-    .and(() -&gt; ShotCalculator.<a data-footnote-ref href="#user-content-fn-3" title="note">inRange</a>(drive.getPose()))
-    .<a data-footnote-ref href="#user-content-fn-4" title="note">debounce</a>(READY_DEBOUNCE.in(Seconds));
+<pre class="language-java" data-title="RobotContainer.java (fragment)"><code class="lang-java">Trigger ready = input.<a data-footnote-ref href="#user-content-fn-1">aimLock</a>(AIM_TOLERANCE)
+    .and(shooter.<a data-footnote-ref href="#user-content-fn-2">atSpeed</a>(() -&gt; shot().flywheelSpeed(), SPEED_TOLERANCE))
+    .and(() -&gt; ShotCalculator.<a data-footnote-ref href="#user-content-fn-3">inRange</a>(drive.getPose()))
+    .<a data-footnote-ref href="#user-content-fn-4">debounce</a>(READY_DEBOUNCE.in(Seconds));
 
 ready.whileTrue(feeder.feed());
 </code></pre>
@@ -131,18 +131,16 @@ If your shooter does not point out of the front of the robot, add [`withAimHeadi
 * **The flywheel's speed stays below its setpoint.** A table asks for more than the shooter can reach: keep the speeds well below its top speed, or change its gearing.
 * **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).
 
-[^1]: True while the robot is aiming and within 2 degrees of the aim heading.
+[^1]: True while aiming within 2° of the target heading.
 
-    A shot fired while the robot is still turning goes wide. It's also false whenever the bumper isn't held, so nothing feeds by accident. See [aim lock](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-lock).
+    A shot fired mid-turn goes wide.
 
 [^2]: True while the flywheel is within 100 RPM of the shot's speed.
 
-    A flywheel that's still spinning up, or recovering from the last shot, throws short. [`FlyWheel.near(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#near-angularvelocity-speed-angularvelocity-within) takes a fixed speed, so `atSpeed` follows the shot's speed as it changes.
+    A flywheel still spinning up throws short.
 
-[^3]: True while the robot is at a distance the tables cover.
+[^3]: True while the tables cover the robot's distance.
 
-    Outside them, a lookup only repeats its last entry, and the shot misses.
+    Outside them, the shot misses.
 
-[^4]: All three have to hold for a tenth of a second.
-
-    One loop where everything happens to line up isn't a ready shot.
+[^4]: All three must hold for 0.1 s, not just one lucky loop.

@@ -18,7 +18,7 @@ Sets the PID gains.
 
 <figure><img src="../../../.gitbook/assets/smc-pid.png" alt="A graph of position against time moving to a setpoint with three sets of gains: a low kP that is slow, a high kP that overshoots, and kP with kD that is quick and settled. kP pushes harder the further away, kI pushes harder the longer it is off, kD eases off as it gets close. The input is rotations, or meters for a distance mechanism, and the output is volts."><figcaption><p>What the gains do to a move.</p></figcaption></figure>
 
-For example, click an ⓘ for what each value is:
+For example, click an ⓘ or underlined name for what it is:
 
 <pre class="language-java"><code class="lang-java">.withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">4</a>, <a data-footnote-ref href="#user-content-fn-2" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-3" title="note">0.2</a>)
 .withClosedLoopController(new PIDController(4, 0, 0.2))
@@ -216,16 +216,8 @@ It turns on by itself when you give a distance profile, a distance exponential p
 
 * [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)
 
-[^1]: kP: pushes harder the further the mechanism is from its setpoint.
+[^1]: kP, in volts per rotation of error (per meter if distance based).
 
-    **Units:** volts per rotation of error, or volts per meter for a distance based controller
+[^2]: kI, in volts per rotation-second of error. Usually 0.
 
-[^2]: kI: pushes harder the longer the mechanism stays off its setpoint.
-
-    **Units:** volts per rotation-second of error, or per meter-second
-
-    Usually 0. Check the feedforward before reaching for it.
-
-[^3]: kD: eases off as the mechanism closes in, which damps overshoot.
-
-    **Units:** volts per rotation per second, or per meter per second
+[^3]: kD, in volts per rotation per second. Damps overshoot.

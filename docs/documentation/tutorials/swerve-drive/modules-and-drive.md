@@ -8,7 +8,7 @@ icon: gear
 Four [`SwerveModule`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-module)s, a gyro and a [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) make a [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive).
 
 {% hint style="success" %}
-**In a hurry?** Click the ⓘ marks in each step's code for what to change for your robot, then copy [the complete file](modules-and-drive.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](modules-and-drive.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 {% stepper %}
@@ -74,32 +74,29 @@ private SwerveModule createModule(SparkMax drive, SparkMax azimuth, CANcoder abs
 {% tab title="C++" %}
 In `include/subsystems/SwerveSubsystem.hpp`:
 
-{% code title="include/subsystems/SwerveSubsystem.hpp" %}
-```cpp
-// Everything one module is made of. YAMS keeps pointers to the configs and the
+<pre class="language-cpp" data-title="include/subsystems/SwerveSubsystem.hpp"><code class="lang-cpp">// Everything one module is made of. YAMS keeps pointers to the configs and the
 // motor controllers, so they live here, next to the module that uses them.
 struct Module {
   Module(int driveId, int azimuthId, int encoderId)
       : drive{wpi::CANPort::CAN_S0, driveId, rev::spark::SparkMax::MotorType::kBrushless},
         azimuth{wpi::CANPort::CAN_S0, azimuthId, rev::spark::SparkMax::MotorType::kBrushless},
-        encoder{encoderId, ctre::phoenix6::CANBus{}} {}
+        encoder{encoderId, <a data-footnote-ref href="#user-content-fn-12">ctre::phoenix6::CANBus{}</a>} {}
 
   rev::spark::SparkMax drive;
   rev::spark::SparkMax azimuth;
   ctre::phoenix6::hardware::CANcoder encoder;
   yams::motorcontrollers::SmartMotorControllerConfig driveConfig;
   yams::motorcontrollers::SmartMotorControllerConfig azimuthConfig;
-  std::optional<yams::motorcontrollers::local::SparkWrapper> driveMotor;
-  std::optional<yams::motorcontrollers::local::SparkWrapper> azimuthMotor;
+  std::optional&lt;yams::motorcontrollers::local::SparkWrapper&gt; driveMotor;
+  std::optional&lt;yams::motorcontrollers::local::SparkWrapper&gt; azimuthMotor;
   yams::mechanisms::config::SwerveModuleConfig config;
-  std::optional<yams::mechanisms::swerve::SwerveModule> module;
+  std::optional&lt;yams::mechanisms::swerve::SwerveModule&gt; module;
 };
 
 /** All four modules share their gearing and gains, so one method sets up each of them. */
-void SetupModule(Module& module, const std::string& name, wpi::math::Translation2d location,
+void SetupModule(Module&amp; module, const std::string&amp; name, wpi::math::Translation2d location,
                  wpi::units::degree_t encoderOffset);
-```
-{% endcode %}
+</code></pre>
 
 In `cpp/subsystems/SwerveSubsystem.cpp`:
 
@@ -147,7 +144,7 @@ In `subsystems/SwerveSubsystem.java`:
 <pre class="language-java" data-title="subsystems/SwerveSubsystem.java"><code class="lang-java">private final SwerveDrive drive;
 
 // The gyro: a Pigeon2 with CAN ID 14.
-private final Pigeon2 gyro = new Pigeon2(<a data-footnote-ref href="#user-content-fn-2" title="note">14</a>, new CANBus(CANPort.CAN_S0));
+private final Pigeon2 gyro = new Pigeon2(<a data-footnote-ref href="#user-content-fn-2" title="note">14</a>, new <a data-footnote-ref href="#user-content-fn-12">CANBus(CANPort.CAN_S0)</a>);
 </code></pre>
 {% endtab %}
 
@@ -157,7 +154,7 @@ In `mechanisms/SwerveMechanism.java`:
 <pre class="language-java" data-title="mechanisms/SwerveMechanism.java"><code class="lang-java">private final SwerveDrive drive;
 
 // The gyro: a Pigeon2 with CAN ID 14.
-private final Pigeon2 gyro = new Pigeon2(<a data-footnote-ref href="#user-content-fn-2" title="note">14</a>, new CANBus(CANPort.CAN_S0));
+private final Pigeon2 gyro = new Pigeon2(<a data-footnote-ref href="#user-content-fn-2" title="note">14</a>, new <a data-footnote-ref href="#user-content-fn-12">CANBus(CANPort.CAN_S0)</a>);
 </code></pre>
 {% endtab %}
 
@@ -165,7 +162,7 @@ private final Pigeon2 gyro = new Pigeon2(<a data-footnote-ref href="#user-conten
 In `include/subsystems/SwerveSubsystem.hpp`:
 
 <pre class="language-cpp" data-title="include/subsystems/SwerveSubsystem.hpp"><code class="lang-cpp">// The gyro: a Pigeon2 with CAN ID 14.
-ctre::phoenix6::hardware::Pigeon2 m_gyro{<a data-footnote-ref href="#user-content-fn-2" title="note">14</a>, ctre::phoenix6::CANBus{}};
+ctre::phoenix6::hardware::Pigeon2 m_gyro{<a data-footnote-ref href="#user-content-fn-2" title="note">14</a>, <a data-footnote-ref href="#user-content-fn-12">ctre::phoenix6::CANBus{}</a>};
 
 // CAN IDs are grouped by module: drive, azimuth, CANcoder.
 Module m_frontLeft{<a data-footnote-ref href="#user-content-fn-8" title="note">1, 2, 3</a>};
@@ -196,7 +193,7 @@ In `subsystems/SwerveSubsystem.java`:
   // Every encoder offset is 0 until Step 5 measures the real ones.
   var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-3" title="note">1</a>, MotorType.kBrushless),
                                new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-9" title="note">2</a>, MotorType.kBrushless),
-                               new CANcoder(<a data-footnote-ref href="#user-content-fn-10" title="note">3</a>, new CANBus(CANPort.CAN_S0)), Degrees.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0</a>), "frontleft",
+                               new CANcoder(<a data-footnote-ref href="#user-content-fn-10" title="note">3</a>, new <a data-footnote-ref href="#user-content-fn-12">CANBus(CANPort.CAN_S0)</a>), Degrees.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0</a>), "frontleft",
                                new Translation2d(Inches.of(<a data-footnote-ref href="#user-content-fn-5" title="note">24</a>), Inches.of(24)));
   var frontRight = createModule(new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless),
                                 new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless),
@@ -222,7 +219,7 @@ In `mechanisms/SwerveMechanism.java`:
   // Every encoder offset is 0 until Step 5 measures the real ones.
   var frontLeft = createModule(new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-3" title="note">1</a>, MotorType.kBrushless),
                                new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-9" title="note">2</a>, MotorType.kBrushless),
-                               new CANcoder(<a data-footnote-ref href="#user-content-fn-10" title="note">3</a>, new CANBus(CANPort.CAN_S0)), Degrees.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0</a>), "frontleft",
+                               new CANcoder(<a data-footnote-ref href="#user-content-fn-10" title="note">3</a>, new <a data-footnote-ref href="#user-content-fn-12">CANBus(CANPort.CAN_S0)</a>), Degrees.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0</a>), "frontleft",
                                new Translation2d(Inches.of(<a data-footnote-ref href="#user-content-fn-5" title="note">24</a>), Inches.of(24)));
   var frontRight = createModule(new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless),
                                 new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless),
@@ -1064,44 +1061,30 @@ Next: [Step 3: Driving](driving.md).
 
 [Swerve Drive](../../understanding/swerve-drive/), [SwerveDriveConfig](../../reference/mechanism-configs/swerve-drive-config.md), [Swerve Module](../../understanding/swerve-drive/swerve-module.md) and [SwerveModuleConfig](../../reference/mechanism-configs/swerve-module-config.md) cover everything the drive and its modules can do.
 
-[^1]: One NEO on each drive and azimuth motor. Change it if your motors aren't NEOs, such as `getKrakenX60(1)`.
+[^1]: One NEO. Change it if your motors aren't NEOs.
 
 [^2]: Your Pigeon 2's CAN ID.
 
-    `new CANBus(CANPort.CAN_S0)` is the SystemCore CAN bus it's on.
-
 [^3]: The front left drive motor's CAN ID.
 
-    Change them to yours.
+[^4]: The CANcoder's reading with the wheel forward, in degrees.
 
-[^4]: The CANcoder's reading when the wheel points straight forward, with its bevel gear to the left.
+    Leave 0 for now: [Step 5](real-robot.md#set-the-absolute-encoder-offsets) measures it.
 
-    **Units:** degrees
+[^5]: 24 in forward and 24 in left of center.
 
-    Leave every offset at 0 for now: [Step 5](real-robot.md#set-the-absolute-encoder-offsets) measures each one. Simulation doesn't need them.
+    Back modules: negative first. Right modules: negative second.
 
-[^5]: Where the module is from the robot's center: 24 in toward the front, then 24 in toward the left.
+[^6]: The field's center, facing 0° (toward the blue alliance).
 
-    **Units:** inches
+[^7]: kP, in meters per second per meter from the target.
 
-    Change both to where your modules really are. Back modules have a negative first number, and right modules a negative second one.
+[^8]: The front left drive motor, azimuth motor and CANcoder IDs.
 
-[^6]: Where the robot starts on the field: x and y in meters from the field's center, then its heading.
+[^9]: The front left azimuth motor's CAN ID.
 
-    +X points toward the blue alliance and +Y toward the scoring table.
+[^10]: The front left CANcoder's CAN ID.
 
-[^7]: kP of the drive-to-pose translation controller: how fast to drive toward the target for each meter away.
+[^11]: kP, in radians per second per radian of heading error.
 
-    Only a place to start: tune it once the robot drives well by hand.
-
-[^8]: The front left module's CAN IDs: its drive motor, azimuth motor and CANcoder.
-
-    Change them to yours.
-
-[^9]: The front left azimuth motor's CAN ID. Change it to yours.
-
-[^10]: The front left CANcoder's CAN ID. Change it to yours.
-
-[^11]: kP of the drive-to-pose rotation controller: how fast to turn toward the target heading for each radian away.
-
-    Only a place to start: tune it once the robot drives well by hand.
+[^12]: The SystemCore CAN bus the device is on.

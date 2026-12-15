@@ -265,36 +265,20 @@ The example arm, for Commands v2. The [`lqr_mechanisms` example](../../../../exa
 * **It works in simulation but not on the robot.** The model is wrong. Re-measure the mass and moment of inertia, check the gear ratio, and compare the model with the real mechanism's kV and kA, as in [Measuring kV and kA](../how-do-i-tune-an-exponential-profile.md#measure-kv-and-ka).
 * **"IllegalArgumentException" at startup with [`withClosedLoopTolerance`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).** An LQR does not support a closed loop tolerance; remove it.
 
-[^1]: The arm's moment of inertia around its pivot: how hard it is to swing.
+[^1]: How hard the arm is to swing, in kg·m².
 
-    **Units:** kilogram square meters
+    The LQR is only as good as this number.
 
-    The LQR is only as good as its model, so measure or work this out carefully.
+[^2]: The position error you accept. Smaller pushes harder.
 
-[^2]: The position error you accept.
+[^3]: The velocity error you accept. Smaller damps overshoot.
 
-    Smaller pushes harder to close the position error.
+[^4]: How far to trust the model here. Larger trusts it less.
 
-[^3]: The velocity error you accept.
+[^5]: The encoder's noise. [Measure it](how-do-i-measure-my-encoders-noise.md).
 
-    Smaller damps overshoot.
-
-[^4]: How far to trust the model for this value: its standard deviation.
-
-    Larger trusts the model less.
-
-[^5]: How noisy the encoder is: its standard deviation.
-
-    Larger trusts the encoder less. [Measure your encoder's noise](how-do-i-measure-my-encoders-noise.md) to set it.
-
-[^6]: The voltage the LQR treats as acceptable, its "relms".
-
-    Lower it for a gentler response that uses less voltage. Raise it, up to 12 V, for a faster one.
+[^6]: The voltage the LQR treats as acceptable. Lower is gentler.
 
 [^7]: The most voltage the LQR outputs.
 
-    Lower it to cap the output, such as 10 V for headroom.
-
-[^8]: The speed error you accept.
-
-    Smaller reaches speed faster.
+[^8]: The speed error you accept. Smaller reaches speed faster.

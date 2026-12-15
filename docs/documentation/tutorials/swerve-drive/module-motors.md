@@ -21,7 +21,7 @@ Every swerve module has two motors, and they do different jobs:
 All four modules are built the same, so you write each config once and reuse it.
 
 {% hint style="success" %}
-**In a hurry?** Click the ⓘ marks in each step's code for what to change for your robot, then copy [the complete file](module-motors.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](module-motors.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 ## Create the file
@@ -76,7 +76,7 @@ private SmartMotorControllerConfig buildDriveCfg() {
       // 0.85 is a placeholder, about right for a NEO on 6.75:1. Step 4 tunes it.
       .withFeedforward(new SimpleMotorFeedforward(0, <a data-footnote-ref href="#user-content-fn-4" title="note">0.85</a>))
       // Set this to true if the wheel spins backward when it is told to drive forward.
-      .<a data-footnote-ref href="#user-content-fn-6" title="note">withMotorInverted</a>(false)
+      .<a data-footnote-ref href="#user-content-fn-6">withMotorInverted</a>(false)
       .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-5" title="note">40</a>))
       .withTelemetry("driveMotor", TelemetryVerbosity.HIGH);
 }
@@ -99,7 +99,7 @@ private SmartMotorControllerConfig buildDriveCfg() {
       // 0.85 is a placeholder, about right for a NEO on 6.75:1. Step 4 tunes it.
       .withFeedforward(new SimpleMotorFeedforward(0, <a data-footnote-ref href="#user-content-fn-4" title="note">0.85</a>))
       // Set this to true if the wheel spins backward when it is told to drive forward.
-      .<a data-footnote-ref href="#user-content-fn-6" title="note">withMotorInverted</a>(false)
+      .<a data-footnote-ref href="#user-content-fn-6">withMotorInverted</a>(false)
       .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-5" title="note">40</a>))
       .withTelemetry("driveMotor", TelemetryVerbosity.HIGH);
 }
@@ -131,7 +131,7 @@ In `cpp/subsystems/SwerveSubsystem.cpp`:
       // 0.85 is a placeholder, about right for a NEO on 6.75:1. Step 4 tunes it.
       .WithFeedforward(Feedforward{0_V, wpi::units::unit_t&lt;Feedforward::kv_unit&gt;{<a data-footnote-ref href="#user-content-fn-4" title="note">0.85</a>}})
       // Set this to true if the wheel spins backward when it is told to drive forward.
-      .<a data-footnote-ref href="#user-content-fn-6" title="note">WithMotorInverted</a>(false)
+      .<a data-footnote-ref href="#user-content-fn-6">WithMotorInverted</a>(false)
       .WithStatorCurrentLimit(<a data-footnote-ref href="#user-content-fn-5" title="note">40_A</a>)
       .WithTelemetry("driveMotor", Cfg::TelemetryVerbosity::HIGH);
 }
@@ -165,7 +165,7 @@ private SmartMotorControllerConfig buildAzimuthCfg() {
       // Gearing from the motor rotor to the module's steering axis: 12.8:1, an MK4 module.
       .withGearing(new MechanismGearing(<a data-footnote-ref href="#user-content-fn-9" title="note">12.8</a>))
       // Set this to true if the wheel turns clockwise, seen from above, when told to turn counter-clockwise.
-      .<a data-footnote-ref href="#user-content-fn-6" title="note">withMotorInverted</a>(false)
+      .<a data-footnote-ref href="#user-content-fn-6">withMotorInverted</a>(false)
       // The azimuth motor rarely works hard, so it gets a lower limit.
       .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-10" title="note">20</a>))
       .withTelemetry("angleMotor", TelemetryVerbosity.HIGH);
@@ -187,7 +187,7 @@ private SmartMotorControllerConfig buildAzimuthCfg() {
       // Gearing from the motor rotor to the module's steering axis: 12.8:1, an MK4 module.
       .withGearing(new MechanismGearing(<a data-footnote-ref href="#user-content-fn-9" title="note">12.8</a>))
       // Set this to true if the wheel turns clockwise, seen from above, when told to turn counter-clockwise.
-      .<a data-footnote-ref href="#user-content-fn-6" title="note">withMotorInverted</a>(false)
+      .<a data-footnote-ref href="#user-content-fn-6">withMotorInverted</a>(false)
       // The azimuth motor rarely works hard, so it gets a lower limit.
       .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-10" title="note">20</a>))
       .withTelemetry("angleMotor", TelemetryVerbosity.HIGH);
@@ -218,7 +218,7 @@ In `cpp/subsystems/SwerveSubsystem.cpp`:
       // Gearing from the motor rotor to the module's steering axis: 12.8:1, an MK4 module.
       .WithMotorGearing(<a data-footnote-ref href="#user-content-fn-9" title="note">12.8</a>)
       // Set this to true if the wheel turns clockwise, seen from above, when told to turn counter-clockwise.
-      .<a data-footnote-ref href="#user-content-fn-6" title="note">WithMotorInverted</a>(false)
+      .<a data-footnote-ref href="#user-content-fn-6">WithMotorInverted</a>(false)
       // The azimuth motor rarely works hard, so it gets a lower limit.
       .WithStatorCurrentLimit(<a data-footnote-ref href="#user-content-fn-10" title="note">20_A</a>)
       .WithTelemetry("angleMotor", Cfg::TelemetryVerbosity::HIGH);
@@ -449,40 +449,28 @@ More fixes are on [Troubleshooting](../troubleshooting.md).
 
 Next: [Step 2: The modules and the drive](modules-and-drive.md).
 
-[^1]: 4 in: your wheel's diameter. Measure your own wheels for the best odometry.
+[^1]: 4 in. Measure your wheels for the best odometry.
 
-[^2]: The drive motor's kP: the volts added for each wheel rotation per second it's too slow.
+[^2]: kP, in volts per wheel rotation per second of error.
 
-    **Units:** volts per wheel rotation per second of error
+    [Step 4](tune.md) tunes it.
 
-    A place to start: [Step 4](tune.md) tunes it.
+[^3]: 6.75:1, an SDS MK4 L2. Your module's maker lists yours.
 
-[^3]: 6.75:1, the drive gear ratio of an SDS MK4 L2.
+[^4]: kV: 12 V over the wheel's top speed, 12 / 14 ≈ 0.85.
 
-    Your module's maker publishes yours.
+    [Step 4](tune.md) tunes it.
 
-[^4]: The drive motor's kV.
+[^5]: 40 A. Keep it within what your wiring and breaker allow.
 
-    **Units:** volts per wheel rotation per second
+[^6]: Leave it `false`: [Step 5](real-robot.md#check-the-directions) tells you when to change it.
 
-    A NEO turns a 6.75:1 wheel about 14 times a second at 12 V, and 12 / 14 ≈ 0.85. Work yours out the same way. [Step 4](tune.md) tunes it.
+[^7]: kP, in volts per module rotation of error.
 
-[^5]: 40 A for the drive motors. Keep it within what your wiring and breaker allow.
+    [Step 4](tune.md) tunes it.
 
-[^6]: Leave it `false` for now.
+[^8]: -180° to 180°, so the wheel turns the short way.
 
-    [Step 5](real-robot.md#check-the-directions) checks which way each wheel spins and tells you when to change it.
+[^9]: 12.8:1, an SDS MK4. Check your module's maker for yours.
 
-[^7]: The azimuth motor's kP: the volts added for each rotation the wheel points away from its target.
-
-    **Units:** volts per module rotation of error
-
-    A place to start: [Step 4](tune.md) tunes it.
-
-[^8]: The module's angle wraps from -0.5 to 0.5 rotations (-180° to 180°), so the wheel always turns the short way.
-
-[^9]: 12.8:1, the steering ratio of an SDS MK4.
-
-    Other modules use a different ratio, such as an MK4i: check your module maker's page.
-
-[^10]: 20 A for the azimuth motors, which only turn the wheel.
+[^10]: 20 A: the azimuth only turns the wheel.

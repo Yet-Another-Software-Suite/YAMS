@@ -21,7 +21,7 @@ A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-refe
 YAMS applies the config to the `SparkMax` for you, and uses the same config to build the simulation.
 
 {% hint style="success" %}
-**In a hurry?** Click the ⓘ marks in each step's code for what to change for your robot, then copy [the complete file](motor-controller.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](motor-controller.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 ## Create the file
@@ -198,7 +198,7 @@ The gearing tells YAMS how many turns of the motor make one turn of the arm.
 In `subsystems/ArmSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/ArmSubsystem.java"><code class="lang-java">// Gearing from the motor rotor to the arm: a 3:1 stage and a 4:1 stage, 12:1 in total.
-.withGearing(new MechanismGearing(GearBox.fromReductionStages(<a data-footnote-ref href="#user-content-fn-4" title="note">3, 4</a>)))
+.withGearing(new MechanismGearing(GearBox.<a data-footnote-ref href="#user-content-fn-12">fromReductionStages</a>(<a data-footnote-ref href="#user-content-fn-4" title="note">3, 4</a>)))
 </code></pre>
 {% endtab %}
 
@@ -206,7 +206,7 @@ In `subsystems/ArmSubsystem.java`:
 In `mechanisms/ArmMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/ArmMechanism.java"><code class="lang-java">// Gearing from the motor rotor to the arm: a 3:1 stage and a 4:1 stage, 12:1 in total.
-.withGearing(new MechanismGearing(GearBox.fromReductionStages(<a data-footnote-ref href="#user-content-fn-4" title="note">3, 4</a>)))
+.withGearing(new MechanismGearing(GearBox.<a data-footnote-ref href="#user-content-fn-12">fromReductionStages</a>(<a data-footnote-ref href="#user-content-fn-4" title="note">3, 4</a>)))
 </code></pre>
 {% endtab %}
 
@@ -214,7 +214,7 @@ In `mechanisms/ArmMechanism.java`:
 In `cpp/subsystems/ArmSubsystem.cpp`:
 
 <pre class="language-cpp" data-title="cpp/subsystems/ArmSubsystem.cpp"><code class="lang-cpp">// Gearing from the motor rotor to the arm: a 3:1 stage and a 4:1 stage, 12:1 in total.
-.WithMotorGearing(MechanismGearing{GearBox::FromReductionStages({<a data-footnote-ref href="#user-content-fn-4" title="note">3.0, 4.0</a>})})
+.WithMotorGearing(MechanismGearing{GearBox::<a data-footnote-ref href="#user-content-fn-12">FromReductionStages</a>({<a data-footnote-ref href="#user-content-fn-4" title="note">3.0, 4.0</a>})})
 </code></pre>
 {% endtab %}
 {% endtabs %}
@@ -231,7 +231,7 @@ Which way is positive, what the motor does when it is given no power, and the mo
 {% tab title="Java, Commands v2" %}
 In `subsystems/ArmSubsystem.java`:
 
-<pre class="language-java" data-title="subsystems/ArmSubsystem.java"><code class="lang-java">.<a data-footnote-ref href="#user-content-fn-5" title="note">withMotorInverted</a>(false)
+<pre class="language-java" data-title="subsystems/ArmSubsystem.java"><code class="lang-java">.<a data-footnote-ref href="#user-content-fn-5">withMotorInverted</a>(false)
 .withZeroPower(MotorMode.BRAKE)
 .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-6" title="note">40</a>))
 </code></pre>
@@ -240,7 +240,7 @@ In `subsystems/ArmSubsystem.java`:
 {% tab title="Java, Commands v3" %}
 In `mechanisms/ArmMechanism.java`:
 
-<pre class="language-java" data-title="mechanisms/ArmMechanism.java"><code class="lang-java">.<a data-footnote-ref href="#user-content-fn-5" title="note">withMotorInverted</a>(false)
+<pre class="language-java" data-title="mechanisms/ArmMechanism.java"><code class="lang-java">.<a data-footnote-ref href="#user-content-fn-5">withMotorInverted</a>(false)
 .withZeroPower(MotorMode.BRAKE)
 .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-6" title="note">40</a>))
 </code></pre>
@@ -249,7 +249,7 @@ In `mechanisms/ArmMechanism.java`:
 {% tab title="C++" %}
 In `cpp/subsystems/ArmSubsystem.cpp`:
 
-<pre class="language-cpp" data-title="cpp/subsystems/ArmSubsystem.cpp"><code class="lang-cpp">.<a data-footnote-ref href="#user-content-fn-5" title="note">WithMotorInverted</a>(false)
+<pre class="language-cpp" data-title="cpp/subsystems/ArmSubsystem.cpp"><code class="lang-cpp">.<a data-footnote-ref href="#user-content-fn-5">WithMotorInverted</a>(false)
 .WithZeroPower(Cfg::MotorMode::BRAKE)
 .WithStatorCurrentLimit(<a data-footnote-ref href="#user-content-fn-6" title="note">40_A</a>)
 </code></pre>
@@ -354,7 +354,7 @@ This is the vendor's own object, exactly as you would create it without YAMS.
 In `subsystems/ArmSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/ArmSubsystem.java"><code class="lang-java">// The vendor motor controller object: a SPARK MAX with CAN ID 4.
-private final SparkMax spark = new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-9" title="note">4</a>, MotorType.kBrushless);
+private final SparkMax spark = new SparkMax(<a data-footnote-ref href="#user-content-fn-13">CANPort.CAN_S0</a>, <a data-footnote-ref href="#user-content-fn-9" title="note">4</a>, MotorType.kBrushless);
 </code></pre>
 {% endtab %}
 
@@ -362,7 +362,7 @@ private final SparkMax spark = new SparkMax(CANPort.CAN_S0, <a data-footnote-ref
 In `mechanisms/ArmMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/ArmMechanism.java"><code class="lang-java">// The vendor motor controller object: a SPARK MAX with CAN ID 4.
-private final SparkMax spark = new SparkMax(CANPort.CAN_S0, <a data-footnote-ref href="#user-content-fn-9" title="note">4</a>, MotorType.kBrushless);
+private final SparkMax spark = new SparkMax(<a data-footnote-ref href="#user-content-fn-13">CANPort.CAN_S0</a>, <a data-footnote-ref href="#user-content-fn-9" title="note">4</a>, MotorType.kBrushless);
 </code></pre>
 {% endtab %}
 
@@ -370,7 +370,7 @@ private final SparkMax spark = new SparkMax(CANPort.CAN_S0, <a data-footnote-ref
 In `include/subsystems/ArmSubsystem.hpp`:
 
 <pre class="language-cpp" data-title="include/subsystems/ArmSubsystem.hpp"><code class="lang-cpp">// The vendor motor controller object: a SPARK MAX with CAN ID 4.
-rev::spark::SparkMax m_spark{wpi::CANPort::CAN_S0, <a data-footnote-ref href="#user-content-fn-9" title="note">4</a>, rev::spark::SparkMax::MotorType::kBrushless};
+rev::spark::SparkMax m_spark{<a data-footnote-ref href="#user-content-fn-13">wpi::CANPort::CAN_S0</a>, <a data-footnote-ref href="#user-content-fn-9" title="note">4</a>, rev::spark::SparkMax::MotorType::kBrushless};
 </code></pre>
 {% endtab %}
 {% endtabs %}
@@ -385,7 +385,7 @@ The wrapper brings the three together: the motor controller object, the motor pl
 In `subsystems/ArmSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/ArmSubsystem.java"><code class="lang-java">// The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-10" title="note">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-11" title="note">getNEO(1)</a>, smcConfig);
+private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-10">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-11" title="note">getNEO(1)</a>, smcConfig);
 </code></pre>
 {% endtab %}
 
@@ -393,7 +393,7 @@ private final SmartMotorController motor = new <a data-footnote-ref href="#user-
 In `mechanisms/ArmMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/ArmMechanism.java"><code class="lang-java">// The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-10" title="note">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-11" title="note">getNEO(1)</a>, smcConfig);
+private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-10">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-11" title="note">getNEO(1)</a>, smcConfig);
 </code></pre>
 {% endtab %}
 
@@ -401,7 +401,7 @@ private final SmartMotorController motor = new <a data-footnote-ref href="#user-
 In `include/subsystems/ArmSubsystem.hpp`:
 
 <pre class="language-cpp" data-title="include/subsystems/ArmSubsystem.hpp"><code class="lang-cpp">// The SmartMotorController, created in the constructor once the config is ready.
-std::optional&lt;yams::motorcontrollers::local::<a data-footnote-ref href="#user-content-fn-10" title="note">SparkWrapper</a>&gt; m_motor;
+std::optional&lt;yams::motorcontrollers::local::<a data-footnote-ref href="#user-content-fn-10">SparkWrapper</a>&gt; m_motor;
 </code></pre>
 
 In `cpp/subsystems/ArmSubsystem.cpp`:
@@ -650,44 +650,36 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 * **`SparkMax` cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
 * **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
 
-[^1]: kP: the volts added for each rotation the arm is away from its setpoint.
+[^1]: kP, in volts per arm rotation of error.
 
-    **Units:** volts per arm rotation of error
+    Start at 50, then tune it with [Live tuning](../../how-to-tuning/live-tuning/).
 
-    50 is a place to start for this light arm. Leave it, get the arm moving, then tune it with [Live tuning](../../how-to-tuning/live-tuning/).
+[^2]: kS, kG and kV. Start at 0.
 
-[^2]: kS, kG and kV.
+    [Step 5: Tune it](tune.md) finds kG.
 
-    **Units:** kS and kG in volts, kV in volts per arm rotation per second
+[^3]: 90° per second top speed, then the acceleration.
 
-    Start them at `0`. [Step 5: Tune it](tune.md) finds kG, the voltage that holds the arm level.
+    Start slow and raise both.
 
-[^3]: The arm's top speed: 90° per second. The acceleration next to it is 45° per second per second.
+[^4]: A 3:1 stage, then a 4:1 stage: 12:1 in total.
 
-    Start slow, and raise both once the arm moves safely.
-
-[^4]: Your gearbox stages in order, from the motor outward.
-
-    `3, 4` is a 3:1 stage, then a 4:1 stage: 12:1 in total.
-
-[^5]: Set it to `true` if a positive output moves your arm the wrong way.
+[^5]: Set it to `true` if a positive output moves the mechanism the wrong way.
 
 [^6]: 40 A. Keep it within what your wiring and breaker allow.
 
-[^7]: -5°: where your arm really rests when the robot turns on.
+[^7]: -5°: where your arm rests at power on. 0° is level.
 
-    0° is level and 90° is straight up. See [Arms](../../understanding/arms/README.md).
-
-[^8]: -20° to 30°: the closed loop won't take the arm past these angles.
-
-    Set them just inside your arm's hard stops.
+[^8]: -20° to 30°: just inside your hard stops.
 
 [^9]: Your SPARK MAX's CAN ID.
 
-    `CANPort.CAN_S0` before it is the SystemCore CAN bus it's on.
-
 [^10]: The wrapper for a SPARK MAX.
 
-    Using a different motor controller? See the [feature matrix](../../reference/editor/feature-matrix.md) for its wrapper, and create that vendor's object in place of `SparkMax`.
+    Another controller? The [feature matrix](../../reference/editor/feature-matrix.md) lists its wrapper.
 
-[^11]: One NEO. Change it to the kind and number of motors you have, such as `getKrakenX60(2)` for two Kraken X60s.
+[^11]: One NEO. Change it to your motor and count, such as `getKrakenX60(2)`.
+
+[^12]: Gearbox stages in order, from the motor out to the mechanism.
+
+[^13]: The SystemCore CAN bus the device is on.

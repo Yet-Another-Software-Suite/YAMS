@@ -57,10 +57,10 @@ In simulation the heading comes from the simulated drive, not from the gyro supp
 
 <figure><img src="../../.gitbook/assets/mech-swerve-desaturation.png" alt="Two bar charts of four wheel speeds. As asked for, two wheels are above the 4.5 meters per second maximum. With withMaximumModuleSpeed all four are slowed by the same factor so the fastest is at the maximum, which keeps the direction of travel."><figcaption><p>Wheel speeds before and after they are limited.</p></figcaption></figure>
 
-For example, click an ⓘ for what each value is:
+For example, click an ⓘ or underlined name for what it is:
 
-<pre class="language-java"><code class="lang-java">config.<a data-footnote-ref href="#user-content-fn-1" title="note">withMaximumModuleSpeed</a>(<a data-footnote-ref href="#user-content-fn-2" title="note">MetersPerSecond.of(4.5)</a>)
-      .<a data-footnote-ref href="#user-content-fn-3" title="note">withMaximumChassisSpeed</a>(MetersPerSecond.of(4.5), <a data-footnote-ref href="#user-content-fn-4" title="note">DegreesPerSecond.of(540)</a>);
+<pre class="language-java"><code class="lang-java">config.<a data-footnote-ref href="#user-content-fn-1">withMaximumModuleSpeed</a>(<a data-footnote-ref href="#user-content-fn-2" title="note">MetersPerSecond.of(4.5)</a>)
+      .<a data-footnote-ref href="#user-content-fn-3">withMaximumChassisSpeed</a>(MetersPerSecond.of(4.5), <a data-footnote-ref href="#user-content-fn-4" title="note">DegreesPerSecond.of(540)</a>);
 </code></pre>
 
 Without [`withMaximumModuleSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) nothing is limited, and wheels asked to go too fast each fall short by a different amount, which bends the robot's path.
@@ -119,7 +119,7 @@ Drives the robot back under itself when it starts to tip.
 
 <figure><img src="../../.gitbook/assets/mech-swerve-anti-tipping.png" alt="A robot with a tall mechanism tilted past the threshold. A correction arrow drives it toward the side it is tipping to. The three numbers are the tipping threshold, the tilt at which it starts correcting; kP, the correction speed for a given tilt; and the maximum correction speed."><figcaption><p>The correction drives toward the side the robot is falling to.</p></figcaption></figure>
 
-For example, click an ⓘ for what each value is:
+For example, click an ⓘ or underlined name for what it is:
 
 <pre class="language-java"><code class="lang-java">config.withAntiTipping(<a data-footnote-ref href="#user-content-fn-5" title="note">MetersPerSecond.of(2)</a>, <a data-footnote-ref href="#user-content-fn-6" title="note">Degrees.of(8)</a>, <a data-footnote-ref href="#user-content-fn-7" title="note">MetersPerSecond.of(1.5)</a>);
 </code></pre>
@@ -170,30 +170,16 @@ config.withTelemetry("swerve", TelemetryVerbosity.HIGH);
 * [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config)
 * [`SwerveDrive`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive)
 
-[^1]: The fastest a wheel can go.
+[^1]: The fastest a wheel can go. Faster moves slow every wheel equally.
 
-    When a move needs more, every wheel is slowed by the same factor.
-
-[^2]: The drive motor's free speed through your gearing, a little under it. 4 to 5.5 m/s for most modules.
+[^2]: A little under the drive's free speed: 4 to 5.5 m/s for most modules.
 
 [^3]: The fastest the robot should drive and turn.
 
-    With both set, the slowdown also keeps the mix of driving and turning.
+[^4]: One to two turns a second.
 
-[^4]: One to two turns a second, 360 to 720 degrees per second.
+[^5]: kP: correction speed is kP times the sine of the tilt.
 
-[^5]: kP: the correction speed is kP times the sine of the tilt.
+[^6]: The tilt where correcting starts. Just above normal driving's tilt.
 
-    **Units:** meters per second
-
-    2 m/s gives about 0.28 m/s at 8 degrees.
-
-[^6]: The tilt where the correction starts.
-
-    **Units:** any angle unit, between 0 and 90 degrees
-
-    A few degrees above the most the robot tilts in normal driving.
-
-[^7]: The fastest the correction ever drives.
-
-    **Units:** meters per second
+[^7]: The fastest the correction drives.

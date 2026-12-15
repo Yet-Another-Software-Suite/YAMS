@@ -91,7 +91,7 @@ The lookahead assumes the robot keeps its current velocity, so it works best whi
 
 <figure><img src="../../.gitbook/assets/sis-aim-feedforward.gif" alt="Animation of two robots driving back and forth past a target. A grey dashed line shows the direction to the target and an orange arrow shows where each robot faces. The robot with only the rotation controller trails the target by about 20 degrees as it passes in front of it. The robot with an aim feedforward trails by about 9 degrees."><figcaption><p>The lag is largest as the robot passes in front of the target. A feedforward shrinks it.</p></figcaption></figure>
 
-For example, click an ⓘ for what each value is:
+For example, click an ⓘ or underlined name for what it is:
 
 <pre class="language-java"><code class="lang-java">input.withAimFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-2" title="note">0.1</a>));
 </code></pre>
@@ -153,8 +153,6 @@ input.withTranslationOnly(driverController.leftStick()); // while the left stick
 
 {% @github-files/github-code-block url="https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/examples/commands2/simple_robot-2027/src/main/java/first/robot/subsystems/SwerveSubsystem.java" %}
 
-[^1]: kS. It can usually stay at 0, and so can kA, which is left out here.
+[^1]: kS. Usually 0.
 
-[^2]: kV: how much the rotation follows the change in direction to the target.
-
-    Start small and raise it until the robot keeps up while driving past the target. Too much makes the heading overshoot and wobble.
+[^2]: kV. Raise it until the robot keeps up driving past the target.

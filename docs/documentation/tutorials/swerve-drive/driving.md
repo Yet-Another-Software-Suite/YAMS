@@ -15,7 +15,7 @@ Four things are added in this step:
 * **[`zeroOdometryHeading()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro)**, a button that makes the way the robot faces now its "forward".
 
 {% hint style="success" %}
-**In a hurry?** Click the ⓘ marks in each step's code for what to change for your robot, then copy [the complete file](driving.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](driving.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 {% stepper %}
@@ -285,7 +285,7 @@ driverController.leftBumper().whileTrue(drive.driveToPose(
     new Pose2d(Meters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">3</a>), Meters.of(3), Rotation2d.fromDegrees(30))));
 
 // Press the top face button to make the way the robot faces now "forward".
-driverController.faceUp().onTrue(drive.<a data-footnote-ref href="#user-content-fn-5" title="note">zeroOdometryHeading</a>());
+driverController.faceUp().onTrue(drive.<a data-footnote-ref href="#user-content-fn-5">zeroOdometryHeading</a>());
 </code></pre>
 {% endtab %}
 
@@ -306,7 +306,7 @@ robot.exampleController.leftBumper().whileTrue(robot.drive.driveToPose(
     new Pose2d(Meters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">3</a>), Meters.of(3), Rotation2d.fromDegrees(30))));
 
 // Press the top face button to make the way the robot faces now "forward".
-robot.exampleController.faceUp().onTrue(robot.drive.<a data-footnote-ref href="#user-content-fn-5" title="note">zeroOdometryHeading</a>());
+robot.exampleController.faceUp().onTrue(robot.drive.<a data-footnote-ref href="#user-content-fn-5">zeroOdometryHeading</a>());
 </code></pre>
 {% endtab %}
 
@@ -340,7 +340,7 @@ driverController.LeftBumper().WhileTrue(
     drive.DriveToPose(wpi::math::Pose2d{<a data-footnote-ref href="#user-content-fn-4" title="note">3_m</a>, 3_m, wpi::math::Rotation2d{30_deg}}));
 
 // Press the top face button to make the way the robot faces now "forward".
-driverController.FaceUp().OnTrue(drive.<a data-footnote-ref href="#user-content-fn-5" title="note">ZeroOdometryHeading</a>());
+driverController.FaceUp().OnTrue(drive.<a data-footnote-ref href="#user-content-fn-5">ZeroOdometryHeading</a>());
 </code></pre>
 {% endtab %}
 {% endtabs %}
@@ -1245,18 +1245,16 @@ More fixes are on [Troubleshooting](../troubleshooting.md).
 * [Swerve Input Stream](../../reference/swerve-input-stream/): everything the stream can do, including heading control and aiming
 * [Swerve Drive](../../understanding/swerve-drive/): vision measurements, odometry, auto-align and more
 
-[^1]: 1 m/s: how fast a full stick drives the robot.
+[^1]: 1 m/s at full stick: slow for the first drives.
 
-    Slow on purpose for the first drives. Raise it once the robot has driven on the ground in [Step 5](real-robot.md).
+    Raise it after [Step 5](real-robot.md).
 
-[^2]: 360° per second: how fast a full stick turns the robot.
+[^2]: 360° per second at full stick.
 
-[^3]: 5% of the stick's travel is ignored, so a stick that doesn't center perfectly doesn't creep.
+[^3]: Stick values under 5% count as 0.
 
-[^4]: The pose the left bumper drives to: 3 m, 3 m, facing 30°.
+[^4]: 3 m, 3 m, facing 30°. Pick a useful spot on your field.
 
-    Change it to somewhere useful on your field.
+[^5]: Makes the way the robot faces now 0°.
 
-[^5]: Makes the way the robot faces now the new 0°.
-
-    Bind it to a button the driver won't press by accident. Bind `lock()` to a button too if you want the wheels to form an X.
+    Use a button the driver won't hit by accident.

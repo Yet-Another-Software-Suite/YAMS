@@ -10,7 +10,7 @@ The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-re
 <figure><img src="../../.gitbook/assets/mech-two-configs.png" alt="A diagram. A mechanism config, which says what the mechanism is, such as its length, mass, hard stops and how it is drawn, and a SmartMotorControllerConfig, which says how its motor behaves, such as gearing, PID, feedforward, soft limits and current, both go into the mechanism class. The mechanism then drives the simulation&#x27;s physics and Mechanism2d, and the real robot&#x27;s commands and telemetry."><figcaption><p>Two configs go into one mechanism.</p></figcaption></figure>
 
 {% hint style="success" %}
-**In a hurry?** Click the ⓘ marks in each step's code for what to change for your robot, then copy [the complete file](mechanism.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](mechanism.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 {% stepper %}
@@ -552,6 +552,4 @@ Build the code again. You can already run the simulation as in [step 4](simulate
 
 * **[`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) cannot be found:** the import is from the other command framework. Commands v2 uses `yams.commands2.mechanisms.FlyWheel`, Commands v3 uses `yams.commands3.mechanisms.FlyWheel`.
 
-[^1]: 4 in: your wheel's diameter.
-
-    It sizes the drawing on your dashboard and turns RPM into surface speed. The simulation doesn't use it: it uses the moment of inertia from step 1.
+[^1]: 4 in: your wheel's diameter. Only for the dashboard drawing and surface speed.
