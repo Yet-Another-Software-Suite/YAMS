@@ -133,14 +133,13 @@ For example:
 
 ## Complete examples
 
-The gains in these examples (`kP` of 4, and an `ArmFeedforward` of all zeros) are **placeholders**: with them the arm moves but sags below its setpoints. Find `kG` and then `kP` with the [Arm tutorial's Tune it step](../tutorials/arm/tune.md).
+The gains in these examples (`kP` of 4, and an `ArmFeedforward` of all zeros) are **placeholders**: with them the arm moves but sags below its setpoints. Find `kG` and then `kP` with the [Arm tutorial's Tune it step](../tutorials/arm/tune.md). Click an ⓘ on an encoder line for what to set it to.
 
 ### SparkMax + SparkAbsoluteEncoder
 
 For example:
 
-```java
-private final SparkMax armMotor = new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless);
+<pre class="language-java"><code class="lang-java">private final SparkMax armMotor = new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless);
 
 private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
     .withControlMode(ControlMode.CLOSED_LOOP)
@@ -152,22 +151,21 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
     .withZeroPower(MotorMode.BRAKE)
     .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH)
     .withStatorCurrentLimit(Amps.of(40))
-    .withExternalEncoder(armMotor.getAbsoluteEncoder())
-    .withExternalEncoderInverted(false)
-    .withExternalEncoderZeroOffset(Degrees.of(33.25))
-    .withWrapping(Rotations.of(-0.5), Rotations.of(0.5))  // [-0.5, 0.5) range
-    .withUseExternalFeedbackEncoder(true)
-    .withSimStartingPosition(Degrees.of(0));
+    .<a data-footnote-ref href="#user-content-fn-1" title="note">withExternalEncoder</a>(armMotor.getAbsoluteEncoder())
+    .<a data-footnote-ref href="#user-content-fn-2" title="note">withExternalEncoderInverted</a>(false)
+    .withExternalEncoderZeroOffset(Degrees.of(<a data-footnote-ref href="#user-content-fn-3" title="note">33.25</a>))
+    .withWrapping(<a data-footnote-ref href="#user-content-fn-4" title="note">Rotations.of(-0.5), Rotations.of(0.5)</a>)  // [-0.5, 0.5) range
+    .<a data-footnote-ref href="#user-content-fn-5" title="note">withUseExternalFeedbackEncoder</a>(true)
+    .withSimStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>));
 
 private final SmartMotorController smc = new SparkWrapper(armMotor, DCMotor.getNEO(1), motorConfig);
-```
+</code></pre>
 
 ### TalonFX + CANcoder
 
 For example:
 
-```java
-private final TalonFX armMotor = new TalonFX(1, new CANBus(CANPort.CAN_S0));
+<pre class="language-java"><code class="lang-java">private final TalonFX armMotor = new TalonFX(1, new CANBus(CANPort.CAN_S0));
 private final CANcoder cancoder = new CANcoder(2, new CANBus(CANPort.CAN_S0));
 
 private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
@@ -180,15 +178,15 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
     .withZeroPower(MotorMode.BRAKE)
     .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH)
     .withStatorCurrentLimit(Amps.of(40))
-    .withExternalEncoder(cancoder)
-    .withExternalEncoderInverted(false)
-    .withExternalEncoderZeroOffset(Degrees.of(33.25))
-    .withWrapping(Rotations.of(-0.5), Rotations.of(0.5))  // [-0.5, 0.5) range
-    .withUseExternalFeedbackEncoder(true)
-    .withSimStartingPosition(Degrees.of(0));
+    .<a data-footnote-ref href="#user-content-fn-1" title="note">withExternalEncoder</a>(cancoder)
+    .<a data-footnote-ref href="#user-content-fn-2" title="note">withExternalEncoderInverted</a>(false)
+    .withExternalEncoderZeroOffset(Degrees.of(<a data-footnote-ref href="#user-content-fn-3" title="note">33.25</a>))
+    .withWrapping(<a data-footnote-ref href="#user-content-fn-4" title="note">Rotations.of(-0.5), Rotations.of(0.5)</a>)  // [-0.5, 0.5) range
+    .<a data-footnote-ref href="#user-content-fn-5" title="note">withUseExternalFeedbackEncoder</a>(true)
+    .withSimStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>));
 
 private final SmartMotorController smc = new TalonFXWrapper(armMotor, DCMotor.getKrakenX60(1), motorConfig);
-```
+</code></pre>
 
 ### TalonFXS + CANdi
 
@@ -198,8 +196,7 @@ A `CANdi` has two PWM inputs, so tell the Talon which one the encoder is on with
 
 For example:
 
-```java
-private final TalonFXS armMotor = new TalonFXS(1, new CANBus(CANPort.CAN_S0));
+<pre class="language-java"><code class="lang-java">private final TalonFXS armMotor = new TalonFXS(1, new CANBus(CANPort.CAN_S0));
 private final CANdi candi = new CANdi(2, new CANBus(CANPort.CAN_S0));
 
 private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
@@ -216,23 +213,22 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
     .withVendorConfig(new TalonFXSConfiguration()
         .withExternalFeedback(new ExternalFeedbackConfigs()
             .withExternalFeedbackSensorSource(ExternalFeedbackSensorSourceValue.SyncCANdiPWM1)))
-    .withExternalEncoder(candi)
-    .withExternalEncoderInverted(false)
-    .withExternalEncoderZeroOffset(Degrees.of(33.25))
-    .withWrapping(Rotations.of(-0.5), Rotations.of(0.5))  // [-0.5, 0.5) range
-    .withUseExternalFeedbackEncoder(true)
-    .withSimStartingPosition(Degrees.of(0));
+    .<a data-footnote-ref href="#user-content-fn-1" title="note">withExternalEncoder</a>(candi)
+    .<a data-footnote-ref href="#user-content-fn-2" title="note">withExternalEncoderInverted</a>(false)
+    .withExternalEncoderZeroOffset(Degrees.of(<a data-footnote-ref href="#user-content-fn-3" title="note">33.25</a>))
+    .withWrapping(<a data-footnote-ref href="#user-content-fn-4" title="note">Rotations.of(-0.5), Rotations.of(0.5)</a>)  // [-0.5, 0.5) range
+    .<a data-footnote-ref href="#user-content-fn-5" title="note">withUseExternalFeedbackEncoder</a>(true)
+    .withSimStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>));
 
 private final SmartMotorController smc = new TalonFXSWrapper(armMotor, DCMotor.getMinion(1), motorConfig);
-```
+</code></pre>
 
 On a TalonFX the feedback source is in `Feedback` instead:
 
-```java
-.withVendorConfig(new TalonFXConfiguration()
+<pre class="language-java"><code class="lang-java">.withVendorConfig(new TalonFXConfiguration()
     .withFeedback(new FeedbackConfigs()
         .withFeedbackSensorSource(FeedbackSensorSourceValue.SyncCANdiPWM1)))
-```
+</code></pre>
 
 The CTRE types come from Phoenix 6: `com.ctre.phoenix6.configs.TalonFXSConfiguration`, `ExternalFeedbackConfigs`, `TalonFXConfiguration` and `FeedbackConfigs`, and `com.ctre.phoenix6.signals.ExternalFeedbackSensorSourceValue` and `FeedbackSensorSourceValue`.
 
@@ -246,8 +242,7 @@ Pass `FeedbackSensorType.ABS` as the external encoder, and tell the Nova which e
 
 For example:
 
-```java
-private final Nova armMotor = new Nova(0, 1, MotorType.NEO);
+<pre class="language-java"><code class="lang-java">private final Nova armMotor = new Nova(0, 1, MotorType.NEO);
 
 private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
     .withControlMode(ControlMode.CLOSED_LOOP)
@@ -260,15 +255,15 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
     .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH)
     .withStatorCurrentLimit(Amps.of(40))
     .withVendorConfig(NovaConfig.absoluteEncoderType(AbsoluteEncoderType.REV_ENCODER))
-    .withExternalEncoder(FeedbackSensorType.ABS)
-    .withExternalEncoderInverted(false)
-    .withExternalEncoderZeroOffset(Degrees.of(33.25))
+    .<a data-footnote-ref href="#user-content-fn-1" title="note">withExternalEncoder</a>(FeedbackSensorType.ABS)
+    .<a data-footnote-ref href="#user-content-fn-2" title="note">withExternalEncoderInverted</a>(false)
+    .withExternalEncoderZeroOffset(Degrees.of(<a data-footnote-ref href="#user-content-fn-3" title="note">33.25</a>))
     // The Nova closes its loop on the encoder, which it reads over [0, 1): the default.
-    .withUseExternalFeedbackEncoder(true)
-    .withSimStartingPosition(Degrees.of(0));
+    .<a data-footnote-ref href="#user-content-fn-5" title="note">withUseExternalFeedbackEncoder</a>(true)
+    .withSimStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>));
 
 private final SmartMotorController smc = new NovaWrapper(armMotor, DCMotor.getNEO(1), motorConfig);
-```
+</code></pre>
 
 The Nova types come from ThriftyLib: `com.thrifty.nova.Nova`, `com.thrifty.nova.NovaConfig`, `com.thrifty.core.Motor.MotorType`, `com.thrifty.core.Motor.FeedbackSensorType` and `com.thrifty.core.Motor.AbsoluteEncoderType`. The [motor controller feature matrix](../reference/editor/feature-matrix.md) lists what the Nova supports.
 
@@ -282,8 +277,7 @@ With a chain or gears after the A301, the encoder gearing is that ratio, such as
 
 For example:
 
-```java
-private final A301 armMotor = new A301(CANPorts.fromBusId(1), 1);
+<pre class="language-java"><code class="lang-java">private final A301 armMotor = new A301(CANPorts.fromBusId(1), 1);
 
 private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
     .withControlMode(ControlMode.CLOSED_LOOP)
@@ -294,15 +288,15 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
     .withGearing(new MechanismGearing(GearBox.fromReductionStages(135)))  // the A301's gearbox, rotor to arm
     .withZeroPower(MotorMode.BRAKE)
     .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH)
-    .withExternalEncoder(armMotor)
-    .withExternalEncoderInverted(false)
-    .withExternalEncoderZeroOffset(Degrees.of(33.25))
-    .withWrapping(Rotations.of(-0.5), Rotations.of(0.5))  // [-0.5, 0.5) range
-    .withUseExternalFeedbackEncoder(true)
-    .withSimStartingPosition(Degrees.of(0));
+    .<a data-footnote-ref href="#user-content-fn-1" title="note">withExternalEncoder</a>(armMotor)
+    .<a data-footnote-ref href="#user-content-fn-2" title="note">withExternalEncoderInverted</a>(false)
+    .withExternalEncoderZeroOffset(Degrees.of(<a data-footnote-ref href="#user-content-fn-3" title="note">33.25</a>))
+    .withWrapping(<a data-footnote-ref href="#user-content-fn-4" title="note">Rotations.of(-0.5), Rotations.of(0.5)</a>)  // [-0.5, 0.5) range
+    .<a data-footnote-ref href="#user-content-fn-5" title="note">withUseExternalFeedbackEncoder</a>(true)
+    .withSimStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>));
 
 private final SmartMotorController smc = new A301Wrapper(armMotor, motorConfig);
-```
+</code></pre>
 
 The A301 comes from REVLib: `com.revrobotics.spark.A301`, with `com.revrobotics.util.CANPorts`. [`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) takes no `DCMotor`.
 
@@ -337,3 +331,27 @@ The arm example demonstrates configuring an arm with a CANcoder as its external 
 ## Read more
 
 Send the arm to an angle: [How do I set an arm's target angle?](how-to-set-an-arms-target-angle.md)
+
+[^1]: The absolute encoder to read.
+
+    See [Supported encoder types](#supported-encoder-types) for what each motor controller takes.
+
+[^2]: Set it to `true` if the encoder's reading goes down when the motor turns positive.
+
+    See [Check your inversion](#check-your-inversion).
+
+[^3]: The encoder's reading with the arm level, as an angle of the arm.
+
+    **Units:** degrees here; `Rotations.of(...)` works too
+
+    33.25° is a reading of 0.0924 rotations x 360. Use your own: see [Find your zero offset](#find-your-zero-offset).
+
+[^4]: The encoder reads from -0.5 to 0.5 rotations, and wraps at ±0.5 rotations.
+
+    Pick a range whose wrap point is outside the arm's travel. See [Choose the wrapping range](#choose-the-wrapping-range).
+
+[^5]: Closes the PID on the absolute encoder, not on the motor's own encoder.
+
+[^6]: Where the arm starts in simulation, which has no real encoder. Ignored on the real robot.
+
+    See [Configure the simulation starting position](#configure-the-simulation-starting-position).
