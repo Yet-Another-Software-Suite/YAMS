@@ -344,6 +344,8 @@ driverController.FaceUp().OnTrue(drive.<a data-footnote-ref href="#user-content-
 </code></pre>
 {% endtab %}
 {% endtabs %}
+{% endstep %}
+{% endstepper %}
 
 ## The complete file
 

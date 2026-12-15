@@ -175,6 +175,7 @@ std::optional&lt;yams::mechanisms::swerve::SwerveDrive&lt;4&gt;&gt; m_drive;
 </code></pre>
 {% endtab %}
 {% endtabs %}
+{% endstep %}
 
 {% step %}
 ### Create the four modules
@@ -248,6 +249,7 @@ SetupModule(m_backRight, "backright", wpi::math::Translation2d{-24_in, -24_in}, 
 </code></pre>
 {% endtab %}
 {% endtabs %}
+{% endstep %}
 
 {% step %}
 ### Configure and create the drive

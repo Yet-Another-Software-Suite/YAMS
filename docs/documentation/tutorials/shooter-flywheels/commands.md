@@ -184,6 +184,7 @@ shooter.SetDefaultCommand(shooter.Set(<a data-footnote-ref href="#user-content-f
 </code></pre>
 {% endtab %}
 {% endtabs %}
+{% endstep %}
 
 {% step %}
 ### Bind the buttons
@@ -229,6 +230,8 @@ driverController.FaceUp().WhileTrue(shooter.Set(<a data-footnote-ref href="#user
 </code></pre>
 {% endtab %}
 {% endtabs %}
+{% endstep %}
+{% endstepper %}
 
 ## The complete file
 

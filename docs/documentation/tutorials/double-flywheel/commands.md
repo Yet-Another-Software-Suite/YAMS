@@ -200,6 +200,7 @@ wpi::cmd::CommandPtr DoubleFlywheelSubsystem::StopFlywheels() {
 </code></pre>
 {% endtab %}
 {% endtabs %}
+{% endstep %}
 
 {% step %}
 ### Know when it is ready
@@ -320,6 +321,8 @@ driverController.FaceUp().OnTrue(doubleFlywheel.StopFlywheels());
 </code></pre>
 {% endtab %}
 {% endtabs %}
+{% endstep %}
+{% endstepper %}
 
 ## The complete file
 

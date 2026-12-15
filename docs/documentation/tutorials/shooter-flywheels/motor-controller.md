@@ -331,6 +331,7 @@ rev::spark::SparkMax m_spark{<a data-footnote-ref href="#user-content-fn-11">wpi
 </code></pre>
 {% endtab %}
 {% endtabs %}
+{% endstep %}
 
 {% step %}
 ### The SmartMotorController

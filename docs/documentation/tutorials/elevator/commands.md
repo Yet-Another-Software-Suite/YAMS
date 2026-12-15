@@ -181,6 +181,7 @@ elevator.SetDefaultCommand(elevator.Run(<a data-footnote-ref href="#user-content
 </code></pre>
 {% endtab %}
 {% endtabs %}
+{% endstep %}
 
 {% step %}
 ### Bind the buttons
@@ -226,6 +227,8 @@ driverController.FaceUp().WhileTrue(elevator.Set(<a data-footnote-ref href="#use
 </code></pre>
 {% endtab %}
 {% endtabs %}
+{% endstep %}
+{% endstepper %}
 
 ## The complete file
 

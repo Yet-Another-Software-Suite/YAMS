@@ -181,6 +181,7 @@ arm.SetDefaultCommand(arm.Run(<a data-footnote-ref href="#user-content-fn-1" tit
 </code></pre>
 {% endtab %}
 {% endtabs %}
+{% endstep %}
 
 {% step %}
 ### Bind the buttons
@@ -226,6 +227,8 @@ driverController.FaceUp().WhileTrue(arm.Set(<a data-footnote-ref href="#user-con
 </code></pre>
 {% endtab %}
 {% endtabs %}
+{% endstep %}
+{% endstepper %}
 
 ## The complete file
 

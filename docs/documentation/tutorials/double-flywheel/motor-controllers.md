@@ -200,6 +200,7 @@ m_lowerConfig
 </code></pre>
 {% endtab %}
 {% endtabs %}
+{% endstep %}
 
 {% step %}
 ### The motor controller objects
@@ -234,6 +235,7 @@ ctre::phoenix6::hardware::TalonFX m_lowerTalon{<a data-footnote-ref href="#user-
 </code></pre>
 {% endtab %}
 {% endtabs %}
+{% endstep %}
 
 {% step %}
 ### The SmartMotorControllers
