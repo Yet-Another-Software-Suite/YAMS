@@ -7,7 +7,7 @@ Checks that [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core
 
 ## Setup
 
-* Each case builds a simulated TalonFXS behind 12:1 gearing with a 40 A stator current limit (the most a NEO 550 allows), then reads back its commutation config.
+* Each case builds a simulated TalonFXS behind 12:1 gearing with a 40A stator current limit (the most a NEO 550 allows), then reads back its commutation config.
 
 ## Tests
 

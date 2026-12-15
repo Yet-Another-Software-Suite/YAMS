@@ -22,7 +22,7 @@ There is no [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-refere
 The two wheels here are separate motors on separate shafts, each given its own setpoint. If two motors drive the same wheel, see [step 3](spin-and-followers.md#two-motors-on-one-wheel).
 
 {% hint style="success" %}
-**In a hurry?** Jump to [the complete file](motor-controllers.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](motor-controllers.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 Create `DoubleFlywheelSubsystem` in your `subsystems` folder, or `DoubleFlywheelMechanism` in your `mechanisms` folder for Commands v3. In C++ that is a header in `src/main/include/subsystems` and a source file in `src/main/cpp/subsystems`.
@@ -37,55 +37,49 @@ One [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/j
 {% tab title="Java, Commands v2" %}
 In `subsystems/DoubleFlywheelSubsystem.java`:
 
-{% code title="subsystems/DoubleFlywheelSubsystem.java" %}
-```java
-// Each flywheel gets its own config, so that each can be given its own speed.
+<pre class="language-java" data-title="subsystems/DoubleFlywheelSubsystem.java"><code class="lang-java">// Each flywheel gets its own config, so that each can be given its own speed.
 private final SmartMotorControllerConfig upperConfig = new SmartMotorControllerConfig(this)
     .withControlMode(ControlMode.CLOSED_LOOP)
     // Feedback and feedforward constants, on the real robot and in simulation.
-    .withClosedLoopController(0.1, 0, 0)
+    .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">0.1</a>, 0, 0)
     .withSimClosedLoopController(0.1, 0, 0)
-    .withFeedforward(new SimpleMotorFeedforward(0.1, 0.12, 0))
+    .withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0.1</a>, <a data-footnote-ref href="#user-content-fn-14" title="note">0.12</a>, <a data-footnote-ref href="#user-content-fn-15" title="note">0</a>))
     .withSimFeedforward(new SimpleMotorFeedforward(0.1, 0.12, 0))
     // Gearing from the motor rotor to the flywheel: 1:1, the wheel is on the motor's shaft.
-    .withGearing(new MechanismGearing(GearBox.fromReductionStages(1)))
+    .withGearing(new MechanismGearing(GearBox.<a data-footnote-ref href="#user-content-fn-12">fromReductionStages</a>(<a data-footnote-ref href="#user-content-fn-3" title="note">1</a>)))
     // There is no FlyWheel mechanism, so the simulation gets the wheel's moment of
     // inertia from here: a 4 inch, 1 lb (0.45 kg) wheel as a solid disc is
     // 0.5 x 0.45 kg x (0.0508 m)^2, about 0.0006 kg m^2.
-    .withMomentOfInertia(KilogramSquareMeters.of(0.0006))
-    .withMotorInverted(false)
+    .withMomentOfInertia(KilogramSquareMeters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.0006</a>))
+    .<a data-footnote-ref href="#user-content-fn-5">withMotorInverted</a>(false)
     .withZeroPower(MotorMode.COAST)
-    .withStatorCurrentLimit(Amps.of(40))
+    .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-6" title="note">40</a>))
     .withTelemetry("UpperFlyWheel", TelemetryVerbosity.HIGH);
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/DoubleFlywheelMechanism.java`:
 
-{% code title="mechanisms/DoubleFlywheelMechanism.java" %}
-```java
-// Each flywheel gets its own config, so that each can be given its own speed.
+<pre class="language-java" data-title="mechanisms/DoubleFlywheelMechanism.java"><code class="lang-java">// Each flywheel gets its own config, so that each can be given its own speed.
 private final SmartMotorControllerConfig upperConfig = new SmartMotorControllerConfig(this)
     .withControlMode(ControlMode.CLOSED_LOOP)
     // Feedback and feedforward constants, on the real robot and in simulation.
-    .withClosedLoopController(0.1, 0, 0)
+    .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">0.1</a>, 0, 0)
     .withSimClosedLoopController(0.1, 0, 0)
-    .withFeedforward(new SimpleMotorFeedforward(0.1, 0.12, 0))
+    .withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0.1</a>, <a data-footnote-ref href="#user-content-fn-14" title="note">0.12</a>, <a data-footnote-ref href="#user-content-fn-15" title="note">0</a>))
     .withSimFeedforward(new SimpleMotorFeedforward(0.1, 0.12, 0))
     // Gearing from the motor rotor to the flywheel: 1:1, the wheel is on the motor's shaft.
-    .withGearing(new MechanismGearing(GearBox.fromReductionStages(1)))
+    .withGearing(new MechanismGearing(GearBox.<a data-footnote-ref href="#user-content-fn-12">fromReductionStages</a>(<a data-footnote-ref href="#user-content-fn-3" title="note">1</a>)))
     // There is no FlyWheel mechanism, so the simulation gets the wheel's moment of
     // inertia from here: a 4 inch, 1 lb (0.45 kg) wheel as a solid disc is
     // 0.5 x 0.45 kg x (0.0508 m)^2, about 0.0006 kg m^2.
-    .withMomentOfInertia(KilogramSquareMeters.of(0.0006))
-    .withMotorInverted(false)
+    .withMomentOfInertia(KilogramSquareMeters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.0006</a>))
+    .<a data-footnote-ref href="#user-content-fn-5">withMotorInverted</a>(false)
     .withZeroPower(MotorMode.COAST)
-    .withStatorCurrentLimit(Amps.of(40))
+    .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-6" title="note">40</a>))
     .withTelemetry("UpperFlyWheel", TelemetryVerbosity.HIGH);
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -101,48 +95,43 @@ yams::motorcontrollers::SmartMotorControllerConfig m_lowerConfig;
 
 In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
-{% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
-```cpp
-// The feedforward constants of both flywheels: kS and kV.
-const Feedforward feedforward{0.1_V, wpi::units::unit_t<Feedforward::kv_unit>{0.12}};
+<pre class="language-cpp" data-title="cpp/subsystems/DoubleFlywheelSubsystem.cpp"><code class="lang-cpp">// The feedforward constants of both flywheels: kS and kV.
+const Feedforward feedforward{<a data-footnote-ref href="#user-content-fn-2" title="note">0.1_V</a>, wpi::units::unit_t&lt;Feedforward::kv_unit&gt;{<a data-footnote-ref href="#user-content-fn-14" title="note">0.12</a>}};
 
 m_upperConfig
     .WithSubsystem(this)
     .WithClosedLoopMode()
     // Feedback and feedforward constants, on the real robot and in simulation.
-    .WithFeedback(0.1, 0, 0)
+    .WithFeedback(<a data-footnote-ref href="#user-content-fn-1" title="note">0.1</a>, 0, 0)
     .WithSimClosedLoopController(0.1, 0, 0)
     .WithFeedforward(feedforward)
     .WithSimFeedforward(feedforward)
     // Gearing from the motor rotor to the flywheel: 1:1, the wheel is on the motor's shaft.
-    .WithMotorGearing(MechanismGearing{GearBox::FromReductionStages({1.0})})
+    .WithMotorGearing(MechanismGearing{GearBox::<a data-footnote-ref href="#user-content-fn-12">FromReductionStages</a>({<a data-footnote-ref href="#user-content-fn-3" title="note">1.0</a>})})
     // There is no FlyWheel mechanism, so the simulation gets the wheel's moment of
     // inertia from here: a 4 inch, 1 lb (0.45 kg) wheel as a solid disc is
     // 0.5 x 0.45 kg x (0.0508 m)^2, about 0.0006 kg m^2.
-    .WithMOI(wpi::units::kilogram_square_meter_t{0.0006})
-    .WithMotorInverted(false)
+    .WithMOI(wpi::units::kilogram_square_meter_t{<a data-footnote-ref href="#user-content-fn-4" title="note">0.0006</a>})
+    .<a data-footnote-ref href="#user-content-fn-5">WithMotorInverted</a>(false)
     .WithZeroPower(Cfg::MotorMode::COAST)
-    .WithStatorCurrentLimit(40_A)
+    .WithStatorCurrentLimit(<a data-footnote-ref href="#user-content-fn-6" title="note">40_A</a>)
     .WithTelemetry("UpperFlyWheel", Cfg::TelemetryVerbosity::HIGH);
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
 
 The gains are **placeholders** worked out from the motor:
 
-* A Kraken X60 turns at most about 6000 RPM (100 rotations per second) on 12 volts. With no gearbox the wheel does too, so `kV` is 12 / 100 = `0.12` volts for each rotation per second.
+* A Kraken X60 turns at most about 6000RPM (100 rotations per second) on 12 volts. With no gearbox the wheel does too, so `kV` is 12 / 100 = `0.12` volts for each rotation per second.
 * `kS` of `0.1` is a guess at the voltage friction takes.
 
-The [Shooter/FlyWheels](../shooter-flywheels/motor-controller.md) tutorial has a different `kV` (0.19), because it uses a NEO (about 5676 RPM) through 1.5:1 gearing. Its wheel tops out near 63 rotations per second, and 12 / 63 = 0.19.
+The [Shooter/FlyWheels](../shooter-flywheels/motor-controller.md) tutorial has a different `kV` (0.19), because it uses a NEO (about 5676RPM) through 1.5:1 gearing. Its wheel tops out near 63 rotations per second, and 12 / 63 = 0.19.
 
 **What to expect with them:** in simulation each wheel reaches its preset in well under a second and holds it close to the setpoint. Tune them for your robot with [the shooter tutorial's tune step](../shooter-flywheels/tune.md).
 
-[`withMomentOfInertia`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) takes the wheel's moment of inertia in kg m². For a solid wheel it's 0.5 x mass x radius squared: 0.5 x 0.45 kg x (0.0508 m)² for a 4 inch, 1 pound wheel.
+[`withMomentOfInertia`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) takes the wheel's moment of inertia in kg m². For a solid wheel it's 0.5 x mass x radius squared: 0.5 x 0.45kg x (0.0508m)² for a 4 inch, 1 pound wheel.
 
 There's also a [`withMomentOfInertia(length, mass)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) version, but it treats the length as an arm swinging from one end (1/3 x mass x length²), so it doesn't fit a wheel.
-
-**For your robot:** Set your own gearing. Top speed = motor free speed / reduction, so keep your fastest shot below it. Set your wheel's moment of inertia from its mass and radius. Work out a starting `kV` as 12 divided by the wheel's top speed in rotations per second.
 
 Want the details? [SmartMotorControllerConfig](../../reference/editor/config/)
 {% endstep %}
@@ -156,72 +145,61 @@ The same again for the lower flywheel, with its own telemetry name and the motor
 {% tab title="Java, Commands v2" %}
 In `subsystems/DoubleFlywheelSubsystem.java`:
 
-{% code title="subsystems/DoubleFlywheelSubsystem.java" %}
-```java
-// The lower flywheel is the same, except that its motor faces the other way.
+<pre class="language-java" data-title="subsystems/DoubleFlywheelSubsystem.java"><code class="lang-java">// The lower flywheel is the same, except that its motor faces the other way.
 private final SmartMotorControllerConfig lowerConfig = new SmartMotorControllerConfig(this)
     .withControlMode(ControlMode.CLOSED_LOOP)
-    .withClosedLoopController(0.1, 0, 0)
+    .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">0.1</a>, 0, 0)
     .withSimClosedLoopController(0.1, 0, 0)
-    .withFeedforward(new SimpleMotorFeedforward(0.1, 0.12, 0))
+    .withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0.1</a>, <a data-footnote-ref href="#user-content-fn-14" title="note">0.12</a>, <a data-footnote-ref href="#user-content-fn-15" title="note">0</a>))
     .withSimFeedforward(new SimpleMotorFeedforward(0.1, 0.12, 0))
-    .withGearing(new MechanismGearing(GearBox.fromReductionStages(1)))
-    .withMomentOfInertia(KilogramSquareMeters.of(0.0006))
-    .withMotorInverted(true)
+    .withGearing(new MechanismGearing(GearBox.<a data-footnote-ref href="#user-content-fn-12">fromReductionStages</a>(<a data-footnote-ref href="#user-content-fn-3" title="note">1</a>)))
+    .withMomentOfInertia(KilogramSquareMeters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.0006</a>))
+    .<a data-footnote-ref href="#user-content-fn-7">withMotorInverted</a>(true)
     .withZeroPower(MotorMode.COAST)
-    .withStatorCurrentLimit(Amps.of(40))
+    .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-6" title="note">40</a>))
     .withTelemetry("LowerFlyWheel", TelemetryVerbosity.HIGH);
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/DoubleFlywheelMechanism.java`:
 
-{% code title="mechanisms/DoubleFlywheelMechanism.java" %}
-```java
-// The lower flywheel is the same, except that its motor faces the other way.
+<pre class="language-java" data-title="mechanisms/DoubleFlywheelMechanism.java"><code class="lang-java">// The lower flywheel is the same, except that its motor faces the other way.
 private final SmartMotorControllerConfig lowerConfig = new SmartMotorControllerConfig(this)
     .withControlMode(ControlMode.CLOSED_LOOP)
-    .withClosedLoopController(0.1, 0, 0)
+    .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">0.1</a>, 0, 0)
     .withSimClosedLoopController(0.1, 0, 0)
-    .withFeedforward(new SimpleMotorFeedforward(0.1, 0.12, 0))
+    .withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-2" title="note">0.1</a>, <a data-footnote-ref href="#user-content-fn-14" title="note">0.12</a>, <a data-footnote-ref href="#user-content-fn-15" title="note">0</a>))
     .withSimFeedforward(new SimpleMotorFeedforward(0.1, 0.12, 0))
-    .withGearing(new MechanismGearing(GearBox.fromReductionStages(1)))
-    .withMomentOfInertia(KilogramSquareMeters.of(0.0006))
-    .withMotorInverted(true)
+    .withGearing(new MechanismGearing(GearBox.<a data-footnote-ref href="#user-content-fn-12">fromReductionStages</a>(<a data-footnote-ref href="#user-content-fn-3" title="note">1</a>)))
+    .withMomentOfInertia(KilogramSquareMeters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.0006</a>))
+    .<a data-footnote-ref href="#user-content-fn-7">withMotorInverted</a>(true)
     .withZeroPower(MotorMode.COAST)
-    .withStatorCurrentLimit(Amps.of(40))
+    .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-6" title="note">40</a>))
     .withTelemetry("LowerFlyWheel", TelemetryVerbosity.HIGH);
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
-{% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
-```cpp
-// The lower flywheel is the same, except that its motor faces the other way.
+<pre class="language-cpp" data-title="cpp/subsystems/DoubleFlywheelSubsystem.cpp"><code class="lang-cpp">// The lower flywheel is the same, except that its motor faces the other way.
 m_lowerConfig
     .WithSubsystem(this)
     .WithClosedLoopMode()
-    .WithFeedback(0.1, 0, 0)
+    .WithFeedback(<a data-footnote-ref href="#user-content-fn-1" title="note">0.1</a>, 0, 0)
     .WithSimClosedLoopController(0.1, 0, 0)
     .WithFeedforward(feedforward)
     .WithSimFeedforward(feedforward)
-    .WithMotorGearing(MechanismGearing{GearBox::FromReductionStages({1.0})})
-    .WithMOI(wpi::units::kilogram_square_meter_t{0.0006})
-    .WithMotorInverted(true)
+    .WithMotorGearing(MechanismGearing{GearBox::<a data-footnote-ref href="#user-content-fn-12">FromReductionStages</a>({<a data-footnote-ref href="#user-content-fn-3" title="note">1.0</a>})})
+    .WithMOI(wpi::units::kilogram_square_meter_t{<a data-footnote-ref href="#user-content-fn-4" title="note">0.0006</a>})
+    .<a data-footnote-ref href="#user-content-fn-7">WithMotorInverted</a>(true)
     .WithZeroPower(Cfg::MotorMode::COAST)
-    .WithStatorCurrentLimit(40_A)
+    .WithStatorCurrentLimit(<a data-footnote-ref href="#user-content-fn-6" title="note">40_A</a>)
     .WithTelemetry("LowerFlyWheel", Cfg::TelemetryVerbosity::HIGH);
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Flip the inversion of whichever wheel spins the wrong way. Both wheels should throw the game piece out when given a positive speed.
 {% endstep %}
 
 {% step %}
@@ -233,41 +211,30 @@ These are the vendor's own objects, exactly as you would create them without YAM
 {% tab title="Java, Commands v2" %}
 In `subsystems/DoubleFlywheelSubsystem.java`:
 
-{% code title="subsystems/DoubleFlywheelSubsystem.java" %}
-```java
-// The vendor motor controller objects: two TalonFX, with CAN IDs 1 and 2.
-private final TalonFX upperTalon = new TalonFX(1, new CANBus(CANPort.CAN_S0));
-private final TalonFX lowerTalon = new TalonFX(2, new CANBus(CANPort.CAN_S0));
-```
-{% endcode %}
+<pre class="language-java" data-title="subsystems/DoubleFlywheelSubsystem.java"><code class="lang-java">// The vendor motor controller objects: two TalonFX, with CAN IDs 1 and 2.
+private final TalonFX upperTalon = new TalonFX(<a data-footnote-ref href="#user-content-fn-8" title="note">1</a>, new <a data-footnote-ref href="#user-content-fn-13">CANBus(CANPort.CAN_S0)</a>);
+private final TalonFX lowerTalon = new TalonFX(<a data-footnote-ref href="#user-content-fn-11" title="note">2</a>, new CANBus(CANPort.CAN_S0));
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/DoubleFlywheelMechanism.java`:
 
-{% code title="mechanisms/DoubleFlywheelMechanism.java" %}
-```java
-// The vendor motor controller objects: two TalonFX, with CAN IDs 1 and 2.
-private final TalonFX upperTalon = new TalonFX(1, new CANBus(CANPort.CAN_S0));
-private final TalonFX lowerTalon = new TalonFX(2, new CANBus(CANPort.CAN_S0));
-```
-{% endcode %}
+<pre class="language-java" data-title="mechanisms/DoubleFlywheelMechanism.java"><code class="lang-java">// The vendor motor controller objects: two TalonFX, with CAN IDs 1 and 2.
+private final TalonFX upperTalon = new TalonFX(<a data-footnote-ref href="#user-content-fn-8" title="note">1</a>, new <a data-footnote-ref href="#user-content-fn-13">CANBus(CANPort.CAN_S0)</a>);
+private final TalonFX lowerTalon = new TalonFX(<a data-footnote-ref href="#user-content-fn-11" title="note">2</a>, new CANBus(CANPort.CAN_S0));
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `include/subsystems/DoubleFlywheelSubsystem.hpp`:
 
-{% code title="include/subsystems/DoubleFlywheelSubsystem.hpp" %}
-```cpp
-// The vendor motor controller objects: two TalonFX, with CAN IDs 1 and 2.
-ctre::phoenix6::hardware::TalonFX m_upperTalon{1, ctre::phoenix6::CANBus{}};
-ctre::phoenix6::hardware::TalonFX m_lowerTalon{2, ctre::phoenix6::CANBus{}};
-```
-{% endcode %}
+<pre class="language-cpp" data-title="include/subsystems/DoubleFlywheelSubsystem.hpp"><code class="lang-cpp">// The vendor motor controller objects: two TalonFX, with CAN IDs 1 and 2.
+ctre::phoenix6::hardware::TalonFX m_upperTalon{<a data-footnote-ref href="#user-content-fn-8" title="note">1</a>, <a data-footnote-ref href="#user-content-fn-13">ctre::phoenix6::CANBus{}</a>};
+ctre::phoenix6::hardware::TalonFX m_lowerTalon{<a data-footnote-ref href="#user-content-fn-11" title="note">2</a>, ctre::phoenix6::CANBus{}};
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Change the CAN IDs to yours.
 {% endstep %}
 
 {% step %}
@@ -279,51 +246,37 @@ One wrapper for each flywheel brings together its motor controller object, its m
 {% tab title="Java, Commands v2" %}
 In `subsystems/DoubleFlywheelSubsystem.java`:
 
-{% code title="subsystems/DoubleFlywheelSubsystem.java" %}
-```java
-// One SmartMotorController for each flywheel, each driving one Kraken X60.
-private final SmartMotorController upperMotor = new TalonFXWrapper(upperTalon, DCMotor.getKrakenX60(1), upperConfig);
+<pre class="language-java" data-title="subsystems/DoubleFlywheelSubsystem.java"><code class="lang-java">// One SmartMotorController for each flywheel, each driving one Kraken X60.
+private final SmartMotorController upperMotor = new <a data-footnote-ref href="#user-content-fn-9">TalonFXWrapper</a>(upperTalon, DCMotor.<a data-footnote-ref href="#user-content-fn-10" title="note">getKrakenX60(1)</a>, upperConfig);
 private final SmartMotorController lowerMotor = new TalonFXWrapper(lowerTalon, DCMotor.getKrakenX60(1), lowerConfig);
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/DoubleFlywheelMechanism.java`:
 
-{% code title="mechanisms/DoubleFlywheelMechanism.java" %}
-```java
-// One SmartMotorController for each flywheel, each driving one Kraken X60.
-private final SmartMotorController upperMotor = new TalonFXWrapper(upperTalon, DCMotor.getKrakenX60(1), upperConfig);
+<pre class="language-java" data-title="mechanisms/DoubleFlywheelMechanism.java"><code class="lang-java">// One SmartMotorController for each flywheel, each driving one Kraken X60.
+private final SmartMotorController upperMotor = new <a data-footnote-ref href="#user-content-fn-9">TalonFXWrapper</a>(upperTalon, DCMotor.<a data-footnote-ref href="#user-content-fn-10" title="note">getKrakenX60(1)</a>, upperConfig);
 private final SmartMotorController lowerMotor = new TalonFXWrapper(lowerTalon, DCMotor.getKrakenX60(1), lowerConfig);
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `include/subsystems/DoubleFlywheelSubsystem.hpp`:
 
-{% code title="include/subsystems/DoubleFlywheelSubsystem.hpp" %}
-```cpp
-// One SmartMotorController for each flywheel, created in the constructor.
-std::optional<yams::motorcontrollers::remote::TalonFXWrapper> m_upperMotor;
-std::optional<yams::motorcontrollers::remote::TalonFXWrapper> m_lowerMotor;
-```
-{% endcode %}
+<pre class="language-cpp" data-title="include/subsystems/DoubleFlywheelSubsystem.hpp"><code class="lang-cpp">// One SmartMotorController for each flywheel, created in the constructor.
+std::optional&lt;yams::motorcontrollers::remote::<a data-footnote-ref href="#user-content-fn-9">TalonFXWrapper</a>&gt; m_upperMotor;
+std::optional&lt;yams::motorcontrollers::remote::TalonFXWrapper&gt; m_lowerMotor;
+</code></pre>
 
 In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
-{% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
-```cpp
-// One SmartMotorController for each flywheel, each driving one Kraken X60.
-m_upperMotor.emplace(&m_upperTalon, wpi::math::DCMotor::KrakenX60(1), &m_upperConfig);
-m_lowerMotor.emplace(&m_lowerTalon, wpi::math::DCMotor::KrakenX60(1), &m_lowerConfig);
-```
-{% endcode %}
+<pre class="language-cpp" data-title="cpp/subsystems/DoubleFlywheelSubsystem.cpp"><code class="lang-cpp">// One SmartMotorController for each flywheel, each driving one Kraken X60.
+m_upperMotor.emplace(&amp;m_upperTalon, wpi::math::DCMotor::<a data-footnote-ref href="#user-content-fn-10" title="note">KrakenX60(1)</a>, &amp;m_upperConfig);
+m_lowerMotor.emplace(&amp;m_lowerTalon, wpi::math::DCMotor::KrakenX60(1), &amp;m_lowerConfig);
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Change the motor to the kind and the number of motors on each wheel.
 
 Want the details? [Smart motor controllers](../../reference/editor/)
 {% endstep %}
@@ -870,3 +823,33 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 * **`TalonFX` or `TalonFXWrapper` cannot be found:** Phoenix 6 is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
 * **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
+
+[^1]: kP, in volts per wheel rotation per second of error. [Step 5](tune.md) tunes it.
+
+[^2]: kS, in volts: just enough to get the wheel moving.
+
+[^3]: `1`: the wheel is on the motor's shaft.
+
+[^4]: 0.45kg of 4in wheels: 0.5 x 0.45 x 0.0508² ≈ 0.0006kg·m².
+
+[^5]: Set it to `true` if this wheel spins the wrong way.
+
+[^6]: 40A. Keep it within what your wiring and breaker allow.
+
+[^7]: The lower wheel faces the other way, so it's inverted.
+
+[^8]: The upper TalonFX's CAN ID.
+
+[^9]: The TalonFX wrapper. Other controllers are in the [feature matrix](../../reference/editor/feature-matrix.md).
+
+[^10]: One Kraken X60. Change it to your motor and count.
+
+[^11]: The lower TalonFX's CAN ID.
+
+[^12]: Gearbox stages in order, from the motor out to the mechanism.
+
+[^13]: The SystemCore CAN bus the device is on.
+
+[^14]: kV: 12V / 100 rotations per second = 0.12.
+
+[^15]: kA. Start at 0.

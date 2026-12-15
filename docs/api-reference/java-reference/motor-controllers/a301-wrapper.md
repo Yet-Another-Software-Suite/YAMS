@@ -22,15 +22,15 @@ There is no `DCMotor` parameter: every A301 has the same motor, so the wrapper u
 | ---------- | ----------------------------------------------------------- |
 | FIRST A301 | [`YMotors.getA301(n)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/YMotors.html#getA301%28int%29), `n` being this A301 and its followers |
 
-WPILib has no `DCMotor` for the A301, so YAMS has one in [`yams.core.motorcontrollers.YMotors`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/YMotors.html). [`YMotors.getA301(int numMotors)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/YMotors.html#getA301%28int%29) is the motor inside the A301, before its gearbox, at 12 V, from [FIRST's announcement](https://www.firstinspires.org/community-blog/introducing-the-first-a301):
+WPILib has no `DCMotor` for the A301, so YAMS has one in [`yams.core.motorcontrollers.YMotors`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/YMotors.html). [`YMotors.getA301(int numMotors)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/YMotors.html#getA301%28int%29) is the motor inside the A301, before its gearbox, at 12V, from [FIRST's announcement](https://www.firstinspires.org/community-blog/introducing-the-first-a301):
 
-* a 13,500 RPM free speed
-* a 0.078 Nm stall torque (twice the 5.27 Nm at peak power of FIRST's 135:1 gearbox, divided by 135)
-* the NEO 550's currents for now (100 A stalled, 1.4 A free), since FIRST doesn't publish its currents
+* a 13,500RPM free speed
+* a 0.078Nm stall torque (twice the 5.27Nm at peak power of FIRST's 135:1 gearbox, divided by 135)
+* the NEO 550's currents for now (100A stalled, 1.4A free), since FIRST doesn't publish its currents
 
 It will be removed once WPILib has one.
 
-The A301's peak power is about 28 W, much less than a NEO, so an arm needs a large reduction. The example below uses the 64:1 gearbox and a 3:1 chain (192:1) for an 18 in, 2 lb arm.
+The A301's peak power is about 28W, much less than a NEO, so an arm needs a large reduction. The example below uses the 64:1 gearbox and a 3:1 chain (192:1) for an 18in, 2lb arm.
 
 ## Example
 

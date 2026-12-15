@@ -13,25 +13,25 @@ Javadoc: [`YUnits`](https://javadocs.yassrobotics.com/yams/yams/core/units/YUnit
 
 | Constant           | Symbol | Metric Equivalent    |
 | ------------------ | ------ | -------------------- |
-| `Hands`            | N/A    | 0.1016 m (4 inches)  |
-| `Yards`            | yd     | 0.9144 m             |
-| `Cubits`           | N/A    | 0.4572 m (18 inches) |
-| `Fathoms`          | N/A    | 1.8288 m             |
-| `Chains`           | N/A    | 20.1168 m            |
-| `Furlongs`         | N/A    | 201.168 m            |
-| `Miles`            | mi     | 1609.344 m           |
-| `Leagues`          | N/A    | 4828.032 m           |
-| `FootlongSandwich` | N/A    | 0.3048 m             |
+| `Hands`            | N/A    | 0.1016m (4 inches)  |
+| `Yards`            | yd     | 0.9144m             |
+| `Cubits`           | N/A    | 0.4572m (18 inches) |
+| `Fathoms`          | N/A    | 1.8288m             |
+| `Chains`           | N/A    | 20.1168m            |
+| `Furlongs`         | N/A    | 201.168m            |
+| `Miles`            | mi     | 1609.344m           |
+| `Leagues`          | N/A    | 4828.032m           |
+| `FootlongSandwich` | N/A    | 0.3048m             |
 
 ## Time units
 
 | Constant    | Equivalent            |
 | ----------- | --------------------- |
-| `Hours`     | 3600 s                |
-| `Days`      | 86400 s               |
-| `Weeks`     | 604800 s              |
-| `Fortnight` | 1209600 s             |
-| `Years`     | 31536000 s (365 days) |
+| `Hours`     | 3600s                |
+| `Days`      | 86400s               |
+| `Weeks`     | 604800s              |
+| `Fortnight` | 1209600s             |
+| `Years`     | 31536000s (365 days) |
 
 ## Velocity units
 

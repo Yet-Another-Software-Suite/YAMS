@@ -58,19 +58,18 @@ An exponential profile follows what a DC motor can actually do: hard acceleratio
 
 <figure><img src="../../../.gitbook/assets/exponential-profile-compare.png" alt="A comparison of a trapezoidal profile, which accelerates at a constant rate, and an exponential profile, which accelerates hard at first and eases off as the motor speeds up"><figcaption><p>Trapezoidal and exponential profiles.</p></figcaption></figure>
 
-For example:
+For example, click an ⓘ or underlined name for what it is:
 
-```java
-.withExponentialProfile(Volts.of(10), DCMotor.getKrakenX60(1), KilogramSquareMeters.of(0.5)) // arm or flywheel; also sets the moment of inertia
-.withExponentialProfile(Volts.of(10), DCMotor.getKrakenX60(2), Kilograms.of(8), Inches.of(1)) // elevator
-.withExponentialProfile(Volts.of(10), RotationsPerSecond.of(2), RotationsPerSecondPerSecond.of(8))
-```
+<pre class="language-java"><code class="lang-java">.withExponentialProfile(<a data-footnote-ref href="#user-content-fn-1" title="note">Volts.of(10)</a>, <a data-footnote-ref href="#user-content-fn-2" title="note">DCMotor.getKrakenX60(1)</a>, <a data-footnote-ref href="#user-content-fn-3" title="note">KilogramSquareMeters.of(0.5)</a>) // arm or flywheel
+.withExponentialProfile(Volts.of(10), DCMotor.getKrakenX60(2), <a data-footnote-ref href="#user-content-fn-4" title="note">Kilograms.of(8)</a>, <a data-footnote-ref href="#user-content-fn-5" title="note">Inches.of(1)</a>) // elevator
+.withExponentialProfile(Volts.of(10), <a data-footnote-ref href="#user-content-fn-6" title="note">RotationsPerSecond.of(2)</a>, <a data-footnote-ref href="#user-content-fn-7" title="note">RotationsPerSecondPerSecond.of(8)</a>)
+</code></pre>
 
 Call it after [`withGearing`](gearing-and-units.md#withgearing): the versions that take a motor work the profile out from the gearing that is already set.
 
 [`withProfile(ExponentialProfile.Constraints)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) also sets an exponential profile from WPILib's constraints directly.
 
-You give it a maximum voltage and either the mechanism (its motor and its moment of inertia, or its mass and drum radius) or a maximum velocity and acceleration. YAMS works out starting values of the profile's kV and kA from those. Tune kV and kA directly from there, as CTRE's Motion Magic Expo documentation describes, and pass your tuned values with `ExponentialProfile.Constraints.fromCharacteristics(maxVoltage, kV, kA)`.
+YAMS works out starting values of the profile's kV and kA from what you give it. Tune kV and kA directly from there, as CTRE's Motion Magic Expo documentation describes, and pass your tuned values with `ExponentialProfile.Constraints.fromCharacteristics(maxVoltage, kV, kA)`.
 
 [Exponential profiles](../../../understanding/exponential-profiles/README.md) explains when to use one and how to tune it.
 
@@ -89,3 +88,17 @@ Where the profile runs decides which other options are available: see [where the
 ## Code reference
 
 * [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)
+
+[^1]: The most voltage the profile plans with. Below 12V leaves headroom.
+
+[^2]: The motor and how many drive the mechanism.
+
+[^3]: The moment of inertia, in kg·m². This also sets the config's.
+
+[^4]: The carriage's mass.
+
+[^5]: The drum or sprocket radius.
+
+[^6]: The top speed, for a profile without a motor model.
+
+[^7]: The top acceleration.

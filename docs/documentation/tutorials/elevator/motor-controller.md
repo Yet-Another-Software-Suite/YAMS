@@ -32,7 +32,7 @@ A [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-refe
 YAMS applies the config to the `SparkMax` for you, and uses the same config to build the simulation.
 
 {% hint style="success" %}
-**In a hurry?** Jump to [the complete file](motor-controller.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](motor-controller.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 ## Create the file
@@ -125,70 +125,31 @@ An elevator has to know how far the carriage moves for each turn of the output s
 {% tab title="Java, Commands v2" %}
 In `subsystems/ElevatorSubsystem.java`:
 
-{% code title="subsystems/ElevatorSubsystem.java" %}
-```java
-// How far the carriage moves for each turn of the output shaft:
+<pre class="language-java" data-title="subsystems/ElevatorSubsystem.java"><code class="lang-java">// How far the carriage moves for each turn of the output shaft:
 // #25 chain has a 0.25 inch pitch, and the sprocket has 22 teeth,
 // so one turn moves the chain pitch x teeth = 5.5 inches.
-.withDrumRadius(Inches.of(0.25), 22)
-```
-{% endcode %}
+.<a data-footnote-ref href="#user-content-fn-13">withDrumRadius</a>(<a data-footnote-ref href="#user-content-fn-1" title="note">Inches.of(0.25)</a>, <a data-footnote-ref href="#user-content-fn-16" title="note">22</a>)
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/ElevatorMechanism.java`:
 
-{% code title="mechanisms/ElevatorMechanism.java" %}
-```java
-// How far the carriage moves for each turn of the output shaft:
+<pre class="language-java" data-title="mechanisms/ElevatorMechanism.java"><code class="lang-java">// How far the carriage moves for each turn of the output shaft:
 // #25 chain has a 0.25 inch pitch, and the sprocket has 22 teeth,
 // so one turn moves the chain pitch x teeth = 5.5 inches.
-.withDrumRadius(Inches.of(0.25), 22)
-```
-{% endcode %}
+.<a data-footnote-ref href="#user-content-fn-13">withDrumRadius</a>(<a data-footnote-ref href="#user-content-fn-1" title="note">Inches.of(0.25)</a>, <a data-footnote-ref href="#user-content-fn-16" title="note">22</a>)
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
-{% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
-```cpp
-// How far the carriage moves for each turn of the output shaft:
+<pre class="language-cpp" data-title="cpp/subsystems/ElevatorSubsystem.cpp"><code class="lang-cpp">// How far the carriage moves for each turn of the output shaft:
 // #25 chain has a 0.25 inch pitch, and the sprocket has 22 teeth,
 // so one turn moves the chain pitch x teeth = 5.5 inches.
-.WithMechanismCircumference(0.25_in, 22)
-```
-{% endcode %}
-{% endtab %}
-{% endtabs %}
-
-[`withDrumRadius(pitch, teeth)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) works the radius out from the chain for you: one turn of the sprocket moves the chain one pitch per tooth, 0.25 inch x 22 = 5.5 inches here.
-
-**For your robot:** Use your own chain pitch and tooth count, or the radius of your drum:
-
-{% tabs %}
-{% tab title="Java, Commands v2" %}
-```java
-.withDrumRadius(Inches.of(0.25), 22)   // #25 chain (0.25 inch pitch), 22 tooth sprocket
-.withDrumRadius(Inches.of(0.375), 16)  // #35 chain (0.375 inch pitch), 16 tooth sprocket
-.withDrumRadius(Inches.of(0.875))      // a spool or drum with a 0.875 inch radius
-```
-{% endtab %}
-
-{% tab title="Java, Commands v3" %}
-```java
-.withDrumRadius(Inches.of(0.25), 22)   // #25 chain (0.25 inch pitch), 22 tooth sprocket
-.withDrumRadius(Inches.of(0.375), 16)  // #35 chain (0.375 inch pitch), 16 tooth sprocket
-.withDrumRadius(Inches.of(0.875))      // a spool or drum with a 0.875 inch radius
-```
-{% endtab %}
-
-{% tab title="C++" %}
-```cpp
-.WithMechanismCircumference(0.25_in, 22)   // #25 chain (0.25 inch pitch), 22 tooth sprocket
-.WithMechanismCircumference(0.375_in, 16)  // #35 chain (0.375 inch pitch), 16 tooth sprocket
-.WithMechanismRadius(0.875_in)             // a spool or drum with a 0.875 inch radius
-```
+.<a data-footnote-ref href="#user-content-fn-13">WithMechanismCircumference</a>(<a data-footnote-ref href="#user-content-fn-1" title="note">0.25_in</a>, <a data-footnote-ref href="#user-content-fn-16" title="note">22</a>)
+</code></pre>
 {% endtab %}
 {% endtabs %}
 
@@ -206,59 +167,48 @@ The PID gains correct the difference between where the elevator is and where you
 {% tab title="Java, Commands v2" %}
 In `subsystems/ElevatorSubsystem.java`:
 
-{% code title="subsystems/ElevatorSubsystem.java" %}
-```java
-// Feedback constants (PID), on the real robot and in simulation.
-.withClosedLoopController(4, 0, 0)
+<pre class="language-java" data-title="subsystems/ElevatorSubsystem.java"><code class="lang-java">// Feedback constants (PID), on the real robot and in simulation.
+.withClosedLoopController(<a data-footnote-ref href="#user-content-fn-2" title="note">4</a>, 0, 0)
 .withSimClosedLoopController(4, 0, 0)
 
 // Feedforward constants, on the real robot and in simulation.
-.withFeedforward(new ElevatorFeedforward(0, 0, 0))
+.withFeedforward(new ElevatorFeedforward(<a data-footnote-ref href="#user-content-fn-3" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-17" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-18" title="note">0</a>))
 .withSimFeedforward(new ElevatorFeedforward(0, 0, 0))
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/ElevatorMechanism.java`:
 
-{% code title="mechanisms/ElevatorMechanism.java" %}
-```java
-// Feedback constants (PID), on the real robot and in simulation.
-.withClosedLoopController(4, 0, 0)
+<pre class="language-java" data-title="mechanisms/ElevatorMechanism.java"><code class="lang-java">// Feedback constants (PID), on the real robot and in simulation.
+.withClosedLoopController(<a data-footnote-ref href="#user-content-fn-2" title="note">4</a>, 0, 0)
 .withSimClosedLoopController(4, 0, 0)
 
 // Feedforward constants, on the real robot and in simulation.
-.withFeedforward(new ElevatorFeedforward(0, 0, 0))
+.withFeedforward(new ElevatorFeedforward(<a data-footnote-ref href="#user-content-fn-3" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-17" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-18" title="note">0</a>))
 .withSimFeedforward(new ElevatorFeedforward(0, 0, 0))
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
-{% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
-```cpp
-// Feedback constants (PID), on the real robot and in simulation.
-.WithFeedback(4, 0, 0)
+<pre class="language-cpp" data-title="cpp/subsystems/ElevatorSubsystem.cpp"><code class="lang-cpp">// Feedback constants (PID), on the real robot and in simulation.
+.WithFeedback(<a data-footnote-ref href="#user-content-fn-2" title="note">4</a>, 0, 0)
 .WithSimClosedLoopController(4, 0, 0)
 
 // Feedforward constants (kS, kG and kV), on the real robot and in simulation.
 .WithFeedforward(wpi::math::ElevatorFeedforward{
-    0_V, 0_V, wpi::units::unit_t<wpi::math::ElevatorFeedforward::kv_unit>{0}})
+    <a data-footnote-ref href="#user-content-fn-3" title="note">0_V</a>, <a data-footnote-ref href="#user-content-fn-17" title="note">0_V</a>, wpi::units::unit_t&lt;wpi::math::ElevatorFeedforward::kv_unit&gt;{<a data-footnote-ref href="#user-content-fn-18" title="note">0</a>}})
 .WithSimFeedforward(wpi::math::ElevatorFeedforward{
-    0_V, 0_V, wpi::units::unit_t<wpi::math::ElevatorFeedforward::kv_unit>{0}})
-```
-{% endcode %}
+    0_V, 0_V, wpi::units::unit_t&lt;wpi::math::ElevatorFeedforward::kv_unit&gt;{0}})
+</code></pre>
 {% endtab %}
 {% endtabs %}
 
 These gains are **placeholders**. `kP` of 4 is 4 volts for each meter of error, and every feedforward gain is 0.
 
-**What to expect with them:** the elevator moves, but with `kG` at 0, only `kP` holds the carriage up. `kP` only pushes when the carriage is below its setpoint, so the carriage sags: in simulation it settles roughly 15 cm below each setpoint. That's expected. You find `kG` in [Step 5: Tune it](tune.md), and the sag goes away.
-
-**For your robot:** Leave these numbers for now, and tune them in step 5.
+**What to expect with them:** the elevator moves, but with `kG` at 0, only `kP` holds the carriage up. `kP` only pushes when the carriage is below its setpoint, so the carriage sags: in simulation it settles roughly 15cm below each setpoint. That's expected. You find `kG` in [Step 5: Tune it](tune.md), and the sag goes away.
 
 Want the details? [Closed loop control](../../reference/editor/config/closed-loop-control.md) and [Feedforward](../../reference/editor/config/feedforward.md)
 {% endstep %}
@@ -272,38 +222,27 @@ The profile caps how fast the elevator may move and accelerate on its way to a s
 {% tab title="Java, Commands v2" %}
 In `subsystems/ElevatorSubsystem.java`:
 
-{% code title="subsystems/ElevatorSubsystem.java" %}
-```java
-// The fastest the closed loop is allowed to move and accelerate the carriage.
-.withTrapezoidalProfile(MetersPerSecond.of(0.5), MetersPerSecondPerSecond.of(0.5))
-```
-{% endcode %}
+<pre class="language-java" data-title="subsystems/ElevatorSubsystem.java"><code class="lang-java">// The fastest the closed loop is allowed to move and accelerate the carriage.
+.withTrapezoidalProfile(MetersPerSecond.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.5</a>), MetersPerSecondPerSecond.of(<a data-footnote-ref href="#user-content-fn-19" title="note">0.5</a>))
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/ElevatorMechanism.java`:
 
-{% code title="mechanisms/ElevatorMechanism.java" %}
-```java
-// The fastest the closed loop is allowed to move and accelerate the carriage.
-.withTrapezoidalProfile(MetersPerSecond.of(0.5), MetersPerSecondPerSecond.of(0.5))
-```
-{% endcode %}
+<pre class="language-java" data-title="mechanisms/ElevatorMechanism.java"><code class="lang-java">// The fastest the closed loop is allowed to move and accelerate the carriage.
+.withTrapezoidalProfile(MetersPerSecond.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.5</a>), MetersPerSecondPerSecond.of(<a data-footnote-ref href="#user-content-fn-19" title="note">0.5</a>))
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
-{% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
-```cpp
-// The fastest the closed loop is allowed to move and accelerate the carriage.
-.WithLinearTrapezoidProfile(0.5_mps, 0.5_mps_sq)
-```
-{% endcode %}
+<pre class="language-cpp" data-title="cpp/subsystems/ElevatorSubsystem.cpp"><code class="lang-cpp">// The fastest the closed loop is allowed to move and accelerate the carriage.
+.WithLinearTrapezoidProfile(<a data-footnote-ref href="#user-content-fn-4" title="note">0.5_mps</a>, <a data-footnote-ref href="#user-content-fn-19" title="note">0.5_mps_sq</a>)
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Start slow. Raise the two numbers once the mechanism moves safely.
 
 Want the details? [Motion profiles](../../reference/editor/config/motion-profiles.md)
 {% endstep %}
@@ -319,56 +258,43 @@ The gearing tells YAMS how many turns of the motor make one turn of the sprocket
 {% tab title="Java, Commands v2" %}
 In `subsystems/ElevatorSubsystem.java`:
 
-{% code title="subsystems/ElevatorSubsystem.java" %}
-```java
-// Gearing from the motor rotor to the sprocket: a 3:1 stage and a 4:1 stage, 12:1 in total.
-.withGearing(new MechanismGearing(GearBox.fromReductionStages(3, 4)))
-```
-{% endcode %}
+<pre class="language-java" data-title="subsystems/ElevatorSubsystem.java"><code class="lang-java">// Gearing from the motor rotor to the sprocket: a 3:1 stage and a 4:1 stage, 12:1 in total.
+.withGearing(new MechanismGearing(GearBox.<a data-footnote-ref href="#user-content-fn-14">fromReductionStages</a>(<a data-footnote-ref href="#user-content-fn-5" title="note">3, 4</a>)))
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/ElevatorMechanism.java`:
 
-{% code title="mechanisms/ElevatorMechanism.java" %}
-```java
-// Gearing from the motor rotor to the sprocket: a 3:1 stage and a 4:1 stage, 12:1 in total.
-.withGearing(new MechanismGearing(GearBox.fromReductionStages(3, 4)))
-```
-{% endcode %}
+<pre class="language-java" data-title="mechanisms/ElevatorMechanism.java"><code class="lang-java">// Gearing from the motor rotor to the sprocket: a 3:1 stage and a 4:1 stage, 12:1 in total.
+.withGearing(new MechanismGearing(GearBox.<a data-footnote-ref href="#user-content-fn-14">fromReductionStages</a>(<a data-footnote-ref href="#user-content-fn-5" title="note">3, 4</a>)))
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
-{% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
-```cpp
-// Gearing from the motor rotor to the sprocket: a 3:1 stage and a 4:1 stage, 12:1 in total.
-.WithMotorGearing(MechanismGearing{GearBox::FromReductionStages({3.0, 4.0})})
-```
-{% endcode %}
+<pre class="language-cpp" data-title="cpp/subsystems/ElevatorSubsystem.cpp"><code class="lang-cpp">// Gearing from the motor rotor to the sprocket: a 3:1 stage and a 4:1 stage, 12:1 in total.
+.WithMotorGearing(MechanismGearing{GearBox::<a data-footnote-ref href="#user-content-fn-14">FromReductionStages</a>({<a data-footnote-ref href="#user-content-fn-5" title="note">3.0, 4.0</a>})})
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** List your gearbox stages in order, from the motor outward. `3, 4` here is a 3:1 stage followed by a 4:1 stage.
 
 **Cascading elevator?** In a cascading elevator each stage rides on the one below, so the top carriage moves faster than the chain. Add the number of stages right **after** [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement). It divides the gearing that is already set, so put before [`withGearing`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) it would be overwritten:
 
 {% tabs %}
 {% tab title="Java" %}
-```java
-.withGearing(new MechanismGearing(GearBox.fromReductionStages(3, 4)))
+<pre class="language-java"><code class="lang-java">.withGearing(new MechanismGearing(GearBox.<a data-footnote-ref href="#user-content-fn-14">fromReductionStages</a>(<a data-footnote-ref href="#user-content-fn-5" title="note">3, 4</a>)))
 // A two stage cascading elevator: divides the 12:1 gearing above by 2.
 .withCascadingElevatorStages(2)
-```
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
-```cpp
-.WithMotorGearing(MechanismGearing{GearBox::FromReductionStages({3.0, 4.0})})
+<pre class="language-cpp"><code class="lang-cpp">.WithMotorGearing(MechanismGearing{GearBox::<a data-footnote-ref href="#user-content-fn-14">FromReductionStages</a>({<a data-footnote-ref href="#user-content-fn-5" title="note">3.0, 4.0</a>})})
 // A two stage cascading elevator: divides the 12:1 gearing above by 2.
 .WithCascadingElevatorStages(2)
-```
+</code></pre>
 {% endtab %}
 {% endtabs %}
 
@@ -386,41 +312,30 @@ Which way is positive, what the motor does when it is given no power, and the mo
 {% tab title="Java, Commands v2" %}
 In `subsystems/ElevatorSubsystem.java`:
 
-{% code title="subsystems/ElevatorSubsystem.java" %}
-```java
-.withMotorInverted(false)
+<pre class="language-java" data-title="subsystems/ElevatorSubsystem.java"><code class="lang-java">.<a data-footnote-ref href="#user-content-fn-6">withMotorInverted</a>(false)
 .withZeroPower(MotorMode.BRAKE)
-.withStatorCurrentLimit(Amps.of(40))
-```
-{% endcode %}
+.withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-7" title="note">40</a>))
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/ElevatorMechanism.java`:
 
-{% code title="mechanisms/ElevatorMechanism.java" %}
-```java
-.withMotorInverted(false)
+<pre class="language-java" data-title="mechanisms/ElevatorMechanism.java"><code class="lang-java">.<a data-footnote-ref href="#user-content-fn-6">withMotorInverted</a>(false)
 .withZeroPower(MotorMode.BRAKE)
-.withStatorCurrentLimit(Amps.of(40))
-```
-{% endcode %}
+.withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-7" title="note">40</a>))
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
-{% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
-```cpp
-.WithMotorInverted(false)
+<pre class="language-cpp" data-title="cpp/subsystems/ElevatorSubsystem.cpp"><code class="lang-cpp">.<a data-footnote-ref href="#user-content-fn-6">WithMotorInverted</a>(false)
 .WithZeroPower(Cfg::MotorMode::BRAKE)
-.WithStatorCurrentLimit(40_A)
-```
-{% endcode %}
+.WithStatorCurrentLimit(<a data-footnote-ref href="#user-content-fn-7" title="note">40_A</a>)
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Flip the inversion if a positive output moves your elevator the wrong way. Keep the current limit within what your wiring and breaker allow.
 
 Want the details? [Motor basics](../../reference/editor/config/motor-basics.md) and [Limits and protection](../../reference/editor/config/limits-and-protection.md)
 {% endstep %}
@@ -436,48 +351,37 @@ The starting position is where the elevator is when the robot turns on. The soft
 {% tab title="Java, Commands v2" %}
 In `subsystems/ElevatorSubsystem.java`:
 
-{% code title="subsystems/ElevatorSubsystem.java" %}
-```java
-// Where the carriage is when the robot turns on.
-.withStartingPosition(Meters.of(0))
+<pre class="language-java" data-title="subsystems/ElevatorSubsystem.java"><code class="lang-java">// Where the carriage is when the robot turns on.
+.withStartingPosition(Meters.of(<a data-footnote-ref href="#user-content-fn-8" title="note">0</a>))
 // The closed loop will not take the carriage past these heights.
-.withSoftLimits(Meters.of(0), Meters.of(2))
-```
-{% endcode %}
+.withSoftLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-9" title="note">0</a>), Meters.of(<a data-footnote-ref href="#user-content-fn-20" title="note">2</a>))
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/ElevatorMechanism.java`:
 
-{% code title="mechanisms/ElevatorMechanism.java" %}
-```java
-// Where the carriage is when the robot turns on.
-.withStartingPosition(Meters.of(0))
+<pre class="language-java" data-title="mechanisms/ElevatorMechanism.java"><code class="lang-java">// Where the carriage is when the robot turns on.
+.withStartingPosition(Meters.of(<a data-footnote-ref href="#user-content-fn-8" title="note">0</a>))
 // The closed loop will not take the carriage past these heights.
-.withSoftLimits(Meters.of(0), Meters.of(2))
-```
-{% endcode %}
+.withSoftLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-9" title="note">0</a>), Meters.of(<a data-footnote-ref href="#user-content-fn-20" title="note">2</a>))
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
-{% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
-```cpp
-// Where the carriage is when the robot turns on.
-.WithStartingPosition(0_m)
+<pre class="language-cpp" data-title="cpp/subsystems/ElevatorSubsystem.cpp"><code class="lang-cpp">// Where the carriage is when the robot turns on.
+.WithStartingPosition(<a data-footnote-ref href="#user-content-fn-8" title="note">0_m</a>)
 // The closed loop will not take the carriage past these heights.
-.WithMeasurementLimits(0_m, 2_m)
-```
-{% endcode %}
+.WithMeasurementLimits(<a data-footnote-ref href="#user-content-fn-9" title="note">0_m</a>, <a data-footnote-ref href="#user-content-fn-20" title="note">2_m</a>)
+</code></pre>
 {% endtab %}
 {% endtabs %}
 
 Both take meters, so they need the sprocket from part 2 first: YAMS uses its circumference to turn meters into rotations. That is why [`withDrumRadius`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) comes earlier in the config. In C++, `WithStartingPosition(meters)` and `WithMeasurementLimits` throw an error if `WithMechanismCircumference` has not been called yet, and in Java [`withStartingPosition(meters)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model) and [`withSoftLimits(meters)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement) do the same without [`withDrumRadius`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).
 
-The lower soft limit here is 0 m, the same as the bottom hard stop and the starting height. That is on purpose: the carriage rests on the bottom stop, and the default command parks it there, so the closed loop never asks for a height below it.
-
-**For your robot:** Set the starting position to where your carriage really rests when the robot turns on, and the upper soft limit a little below the top hard stop. If your carriage pushes into the bottom stop when it parks, raise the lower soft limit and the parking height a little, such as 0.02 m.
+The lower soft limit here is 0m, the same as the bottom hard stop and the starting height. That is on purpose: the carriage rests on the bottom stop, and the default command parks it there, so the closed loop never asks for a height below it.
 
 Want the details? [Limits and protection](../../reference/editor/config/limits-and-protection.md)
 {% endstep %}
@@ -534,38 +438,27 @@ This is the vendor's own object, exactly as you would create it without YAMS.
 {% tab title="Java, Commands v2" %}
 In `subsystems/ElevatorSubsystem.java`:
 
-{% code title="subsystems/ElevatorSubsystem.java" %}
-```java
-// The vendor motor controller object: a SPARK MAX with CAN ID 4.
-private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
-```
-{% endcode %}
+<pre class="language-java" data-title="subsystems/ElevatorSubsystem.java"><code class="lang-java">// The vendor motor controller object: a SPARK MAX with CAN ID 4.
+private final SparkMax spark = new SparkMax(<a data-footnote-ref href="#user-content-fn-15">CANPort.CAN_S0</a>, <a data-footnote-ref href="#user-content-fn-10" title="note">4</a>, MotorType.kBrushless);
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/ElevatorMechanism.java`:
 
-{% code title="mechanisms/ElevatorMechanism.java" %}
-```java
-// The vendor motor controller object: a SPARK MAX with CAN ID 4.
-private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
-```
-{% endcode %}
+<pre class="language-java" data-title="mechanisms/ElevatorMechanism.java"><code class="lang-java">// The vendor motor controller object: a SPARK MAX with CAN ID 4.
+private final SparkMax spark = new SparkMax(<a data-footnote-ref href="#user-content-fn-15">CANPort.CAN_S0</a>, <a data-footnote-ref href="#user-content-fn-10" title="note">4</a>, MotorType.kBrushless);
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `include/subsystems/ElevatorSubsystem.hpp`:
 
-{% code title="include/subsystems/ElevatorSubsystem.hpp" %}
-```cpp
-// The vendor motor controller object: a SPARK MAX with CAN ID 4.
-rev::spark::SparkMax m_spark{wpi::CANPort::CAN_S0, 4, rev::spark::SparkMax::MotorType::kBrushless};
-```
-{% endcode %}
+<pre class="language-cpp" data-title="include/subsystems/ElevatorSubsystem.hpp"><code class="lang-cpp">// The vendor motor controller object: a SPARK MAX with CAN ID 4.
+rev::spark::SparkMax m_spark{<a data-footnote-ref href="#user-content-fn-15">wpi::CANPort::CAN_S0</a>, <a data-footnote-ref href="#user-content-fn-10" title="note">4</a>, rev::spark::SparkMax::MotorType::kBrushless};
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Change the CAN ID to yours. Using a different motor controller? See the [feature matrix](../../reference/editor/feature-matrix.md) for the wrapper that goes with it.
 {% endstep %}
 
 {% step %}
@@ -577,47 +470,33 @@ The wrapper brings the three together: the motor controller object, the motor pl
 {% tab title="Java, Commands v2" %}
 In `subsystems/ElevatorSubsystem.java`:
 
-{% code title="subsystems/ElevatorSubsystem.java" %}
-```java
-// The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
-```
-{% endcode %}
+<pre class="language-java" data-title="subsystems/ElevatorSubsystem.java"><code class="lang-java">// The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
+private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-11">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-12" title="note">getNEO(1)</a>, smcConfig);
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/ElevatorMechanism.java`:
 
-{% code title="mechanisms/ElevatorMechanism.java" %}
-```java
-// The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
-```
-{% endcode %}
+<pre class="language-java" data-title="mechanisms/ElevatorMechanism.java"><code class="lang-java">// The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
+private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-11">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-12" title="note">getNEO(1)</a>, smcConfig);
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `include/subsystems/ElevatorSubsystem.hpp`:
 
-{% code title="include/subsystems/ElevatorSubsystem.hpp" %}
-```cpp
-// The SmartMotorController, created in the constructor once the config is ready.
-std::optional<yams::motorcontrollers::local::SparkWrapper> m_motor;
-```
-{% endcode %}
+<pre class="language-cpp" data-title="include/subsystems/ElevatorSubsystem.hpp"><code class="lang-cpp">// The SmartMotorController, created in the constructor once the config is ready.
+std::optional&lt;yams::motorcontrollers::local::<a data-footnote-ref href="#user-content-fn-11">SparkWrapper</a>&gt; m_motor;
+</code></pre>
 
 In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
-{% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
-```cpp
-// The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-m_motor.emplace(&m_spark, wpi::math::DCMotor::NEO(1), &m_smcConfig);
-```
-{% endcode %}
+<pre class="language-cpp" data-title="cpp/subsystems/ElevatorSubsystem.cpp"><code class="lang-cpp">// The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
+m_motor.emplace(&amp;m_spark, wpi::math::DCMotor::<a data-footnote-ref href="#user-content-fn-12" title="note">NEO(1)</a>, &amp;m_smcConfig);
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Change the motor to the kind and the number of motors you have.
 
 Want the details? [Smart motor controllers](../../reference/editor/)
 {% endstep %}
@@ -872,3 +751,43 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Build Ro
 
 * **`SparkMax` or [`SparkWrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/spark-wrapper) cannot be found:** REVLib is not installed. See [Install your motor controller's library](../project-setup/#install-your-motor-controllers-library).
 * **[`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config) cannot be found:** YAMS is not installed, or the import is from the other command framework (`yams.commands2` or `yams.commands3`).
+
+[^1]: The chain's pitch. #25 chain is 0.25in, #35 chain is 0.375in.
+
+[^2]: kP, in volts per meter of error. [Step 5](tune.md) tunes it.
+
+[^3]: kS, in volts. Start at 0.
+
+[^4]: 0.5m per second: the carriage's top speed. Start slow.
+
+[^5]: A 3:1 stage, then a 4:1 stage: 12:1 in total.
+
+[^6]: Set it to `true` if a positive output moves the mechanism the wrong way.
+
+[^7]: 40A. Keep it within what your wiring and breaker allow.
+
+[^8]: 0m: where your carriage rests at power on.
+
+[^9]: 0m: the lowest the closed loop goes.
+
+[^10]: Your SPARK MAX's CAN ID.
+
+[^11]: The SPARK MAX wrapper. Other controllers are in the [feature matrix](../../reference/editor/feature-matrix.md).
+
+[^12]: One NEO. Change it to your motor, such as `getKrakenX60(1)`.
+
+[^13]: From chain pitch and sprocket teeth. For a drum, give only its radius.
+
+[^14]: Gearbox stages in order, from the motor out to the mechanism.
+
+[^15]: The SystemCore CAN bus the device is on.
+
+[^16]: The sprocket's tooth count.
+
+[^17]: kG, in volts: holds the carriage still. [Step 5](tune.md) finds it.
+
+[^18]: kV, in volts per meter per second. Start at 0.
+
+[^19]: 0.5m per second per second: the top acceleration. Start slow.
+
+[^20]: 2m: the highest the closed loop goes, just below the top hard stop.

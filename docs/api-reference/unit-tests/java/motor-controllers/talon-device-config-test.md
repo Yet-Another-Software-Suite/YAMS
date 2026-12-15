@@ -8,16 +8,16 @@ Checks that the Talon wrappers' live setters write the same Talon configuration 
 ## Setup
 
 * Every test runs on TalonFX (Kraken X60) and TalonFXS (NEO).
-* Each Talon gets a 12:1 gearing, a 40 A stator limit, brake mode and kP = 1, unless a test sets an LQR.
+* Each Talon gets a 12:1 gearing, a 40A stator limit, brake mode and kP = 1, unless a test sets an LQR.
 * The tests read configs back from the Talon to check them, and reset the Talon to a default config before closing it.
 
 ## Tests
 
-* **`rampRateSettersSetEveryRamp`**: `setOpenLoopRampRate(0.3 s)` sets the duty cycle, voltage and torque open loop ramps to 0.3 s. `setClosedLoopRampRate(0.4 s)` sets all three closed loop ramps to 0.4 s.
+* **`rampRateSettersSetEveryRamp`**: `setOpenLoopRampRate(0.3 s)` sets the duty cycle, voltage and torque open loop ramps to 0.3s. `setClosedLoopRampRate(0.4 s)` sets all three closed loop ramps to 0.4s.
 * **`maxAccelerationWithVelocityProfileSetsJerk`**: with a velocity trapezoidal profile of 10 rotations per second squared and 100 per second cubed, Motion Magic gets acceleration 10 and jerk 100. `setMotionProfileMaxAcceleration(7)` then sets the jerk to 7, and leaves the acceleration at 10.
 * **`temperatureCutoffNeedsAnLqrController`**: A temperature cutoff with PID (which runs on the Talon) throws `IllegalArgumentException`. With an LQR controller (which runs on the SystemCore) it is accepted and the config reports 80 °C.
-* **`velocityMeasurementDelayDependsOnWhereTheClosedLoopRuns`**: With a 1 ms simulation period: with PID on the Talon, `getVelocityMeasurementDelay()` is 1 ms. With an LQR on the SystemCore, it is 1 ms plus half the velocity signal's update period.
-* **`simulatedVelocityMeasurementDelayIsAtLeastTheSimulationPeriod`**: With the default 20 ms simulation period, `getVelocityMeasurementDelay()` is 20 ms, since the simulated motor and sensors move only once a period.
+* **`velocityMeasurementDelayDependsOnWhereTheClosedLoopRuns`**: With a 1ms simulation period: with PID on the Talon, `getVelocityMeasurementDelay()` is 1ms. With an LQR on the SystemCore, it is 1ms plus half the velocity signal's update period.
+* **`simulatedVelocityMeasurementDelayIsAtLeastTheSimulationPeriod`**: With the default 20ms simulation period, `getVelocityMeasurementDelay()` is 20ms, since the simulated motor and sensors move only once a period.
 
 ## Run it
 

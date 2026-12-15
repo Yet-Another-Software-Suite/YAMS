@@ -18,8 +18,8 @@ Checks the tuning voltage of a motor controller's "Live Tuning" command, whether
 
 ## Tests
 
-* **`voltageDrivesTheLeaderAndFollowerAndHandsBackToTheClosedLoop`**: Turning `voltage/enabled` on sets `voltage/setpoint` back to 0 and both pivots stay within 3 degrees of 0. Typing 2 V moves both past 10 degrees. Turning the voltage off brings both back within 3 degrees of 0. Cancelling Live Tuning with the voltage on turns `voltage/enabled` off and both pivots return to within 3 degrees of 0.
-* **`voltageSetpointIsHeldWithoutChanging`**: After 1 V is typed once, the leader and follower both output 1 V (within 0.1 V) at every sample for 2 seconds.
+* **`voltageDrivesTheLeaderAndFollowerAndHandsBackToTheClosedLoop`**: Turning `voltage/enabled` on sets `voltage/setpoint` back to 0 and both pivots stay within 3 degrees of 0. Typing 2V moves both past 10 degrees. Turning the voltage off brings both back within 3 degrees of 0. Cancelling Live Tuning with the voltage on turns `voltage/enabled` off and both pivots return to within 3 degrees of 0.
+* **`voltageSetpointIsHeldWithoutChanging`**: After 1V is typed once, the leader and follower both output 1V (within 0.1V) at every sample for 2 seconds.
 
 ## Run it
 

@@ -173,7 +173,7 @@ public Command home() {
 
 ### The switch is wired or read like an older controller's
 
-A SystemCore Smart IO port is the opposite of the DIO ports on older FRC controllers. It has a pull-down resistor, not a pull-up, and runs at 3.3 V.
+A SystemCore Smart IO port is the opposite of the DIO ports on older FRC controllers. It has a pull-down resistor, not a pull-up, and runs at 3.3V.
 
 * Wire a switch between the port's **signal** and **power** pins. The input reads low (`false`) while the switch is open, and high (`true`) while it's closed.
 * A **normally open** switch reads `true` while pressed, so its field is [`input.get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods).
@@ -199,7 +199,7 @@ A homing command doesn't get around this. On a TalonFX or TalonFXS in `CLOSED_LO
 
 Home with `onTrue`. It sets the encoder once, the moment the switch is pressed (the rising edge).
 
-* **Not `whileTrue`, or an `if` in `periodic()`:** those set it every loop while the switch is held. A mechanism often rests on its lower switch for most of a match. So that's a write to the motor controller every 20 ms, and a Talon waits for each one to be acknowledged. It also holds the encoder at the hard stop while the switch is pressed. So the encoder doesn't follow the mechanism through the last bit of the switch's travel.
+* **Not `whileTrue`, or an `if` in `periodic()`:** those set it every loop while the switch is held. A mechanism often rests on its lower switch for most of a match. So that's a write to the motor controller every 20ms, and a Talon waits for each one to be acknowledged. It also holds the encoder at the hard stop while the switch is pressed. So the encoder doesn't follow the mechanism through the last bit of the switch's travel.
 * **Not `onFalse`:** that's the falling edge. It homes as the mechanism leaves the switch, and where that happens depends on which way the mechanism moves and on the switch's hysteresis.
 
 ### The switch is not where the hard stop is

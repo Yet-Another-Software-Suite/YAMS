@@ -34,7 +34,7 @@ explicit SwerveDrive(SwerveDriveConfig* config)
   * Signature: `void SetFieldRelativeChassisSpeeds(wpi::math::ChassisVelocities fieldRelativeSpeeds)`
 * **`SetSwerveModuleStates`**: Commands module states directly.
   * Signature: `void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states)`
-* **`SetSwerveModuleStates`**: Same, optionally forcing the states: forced, they are sent exactly as given, without optimization, the velocity deadband or cosine compensation, so even a slow speed such as 0.1 m/s is driven. Drive live tuning forces its setpoint.
+* **`SetSwerveModuleStates`**: Same, optionally forcing the states: forced, they are sent exactly as given, without optimization, the velocity deadband or cosine compensation, so even a slow speed such as 0.1m/s is driven. Drive live tuning forces its setpoint.
   * Signature: `void SetSwerveModuleStates(wpi::util::array<wpi::math::SwerveModuleVelocity, NumModules> states, bool force)`
 * **`LockPose`**: Commands every module to zero speed with its wheel pointed along its location vector (the X pattern) and clears the desired chassis speeds. Call it every loop (for example from a `Run` command) to hold the lock.
   * Signature: `void LockPose()`
@@ -137,7 +137,7 @@ When both a translation and a rotation controller are set, `SwerveDrive` also pu
 ## Lifecycle
 
 * **`UpdateTelemetry`** (signature `void UpdateTelemetry()`): Publishes pose, module states, and speeds to NetworkTables.
-* **`SimIterate`** (signature `void SimIterate()`): Advances swerve simulation by one simulation period of its motor controllers, 20 ms by default.
+* **`SimIterate`** (signature `void SimIterate()`): Advances swerve simulation by one simulation period of its motor controllers, 20ms by default.
 * **`GetName`** (signature `std::string GetName() const`): Drivetrain name from config.
 * **`GetConfig`** (signature `SwerveDriveConfig& GetConfig()`): Returns a reference to the config.
 * **`GetKinematics`** (signature `wpi::math::SwerveDriveKinematics<NumModules>& GetKinematics()`): Returns the kinematics object.
@@ -164,7 +164,7 @@ The module tuning fields apply to every module on the drive at once, not to one 
 
 * **Auto-align** drives to its target pose every loop.
 * **When the modes change**, the new modes' setpoints are sent:
-  * **Drive tuning** commands every module through `SwerveDrive::SetSwerveModuleStates(states, true)`. It's forced, so the velocity deadband doesn't hold a slow setpoint such as 0.1 m/s at zero. The modules point at `0°`, or with `ModulesDriveInPlace`, tangent to their position around the robot's center (their location angle plus `90°`), so a positive `ModulesDriveVelocity` spins the robot counterclockwise.
+  * **Drive tuning** commands every module through `SwerveDrive::SetSwerveModuleStates(states, true)`. It's forced, so the velocity deadband doesn't hold a slow setpoint such as 0.1m/s at zero. The modules point at `0°`, or with `ModulesDriveInPlace`, tangent to their position around the robot's center (their location angle plus `90°`), so a positive `ModulesDriveVelocity` spins the robot counterclockwise.
   * **Azimuth tuning** turns every module to exactly the tuned angle, with `0` drive velocity. It's forced too, so optimization never turns a wheel to the opposite angle.
   * **No mode on:** every wheel is held where it is.
 * After that, only values that changed are applied.

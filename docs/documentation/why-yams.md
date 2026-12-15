@@ -79,7 +79,7 @@ Changing `kP` from 4 to 6 and seeing the mechanism respond takes seconds, not th
 
 ## Loop overruns
 
-Telemetry, simulation and visualization code written from scratch can be heavy. It can push the 20 ms robot loop toward or past its budget, especially with several mechanisms running at once. YAMS's telemetry and simulation are tightly optimized, and only do the work the verbosity level asks for. `LOW` publishes only the fields you need for competition, which keeps loop time predictable.
+Telemetry, simulation and visualization code written from scratch can be heavy. It can push the 20ms robot loop toward or past its budget, especially with several mechanisms running at once. YAMS's telemetry and simulation are tightly optimized, and only do the work the verbosity level asks for. `LOW` publishes only the fields you need for competition, which keeps loop time predictable.
 
 The SystemCore, which YAMS 2027 runs on, has plenty of processing headroom, so running `TelemetryVerbosity.HIGH` with multiple mechanisms active is not a practical loop time concern.
 

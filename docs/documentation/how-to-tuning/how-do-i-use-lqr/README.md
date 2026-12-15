@@ -18,29 +18,26 @@ An LQR replaces the PID gains in a motor config: you describe the mechanism and 
 {% step %}
 ### Describe the mechanism and your tolerances
 
-Make an [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config) with the mechanism's model, then its type and tolerances. These are the [starting values](../../reference/editor/lqr-config.md#starting-values); the example robot's values are looser so there is something to tune.
+Make an [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config) with the mechanism's model, then its type and tolerances. These are the [starting values](../../reference/editor/lqr-config.md#starting-values); the example robot's values are looser so there is something to tune. Click an ⓘ for what each one does.
 
 {% tabs %}
 {% tab title="Arm" %}
 Part of `LQRArmSubsystem.java`:
 
-{% code title="LQRArmSubsystem.java (fragment)" %}
-```java
-LQRConfig lqrConfig = new LQRConfig(
+<pre class="language-java" data-title="LQRArmSubsystem.java (fragment)"><code class="lang-java">LQRConfig lqrConfig = new LQRConfig(
         DCMotor.getNEO(1),
         new MechanismGearing(60),
-        KilogramSquareMeters.of(0.25))     // arm moment of inertia
+        KilogramSquareMeters.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0.25</a>))     // arm moment of inertia
     .withArm(
-        Degrees.of(5),                     // position error you accept
-        DegreesPerSecond.of(60),           // velocity error you accept
-        Degrees.of(3),                     // how far to trust the model's position
+        Degrees.of(<a data-footnote-ref href="#user-content-fn-2" title="note">5</a>),                     // position error you accept
+        DegreesPerSecond.of(<a data-footnote-ref href="#user-content-fn-3" title="note">60</a>),           // velocity error you accept
+        Degrees.of(<a data-footnote-ref href="#user-content-fn-4" title="note">3</a>),                     // how far to trust the model's position
         DegreesPerSecond.of(30),           // and its velocity
-        Degrees.of(0.5))                   // how far to trust the encoder
-    .withControlEffort(Volts.of(12))
-    .withMaxVoltage(Volts.of(12));
+        Degrees.of(<a data-footnote-ref href="#user-content-fn-5" title="note">0.5</a>))                   // how far to trust the encoder
+    .withControlEffort(Volts.of(<a data-footnote-ref href="#user-content-fn-6" title="note">12</a>))
+    .withMaxVoltage(Volts.of(<a data-footnote-ref href="#user-content-fn-7" title="note">12</a>));
 LQRController lqr = new LQRController(lqrConfig);
-```
-{% endcode %}
+</code></pre>
 
 In C++, the same values are in radians and radians per second:
 
@@ -60,25 +57,22 @@ lqrConfig.WithArmSystem(wpi::math::DCMotor::NEO(1), 0.25, 60.0)  // motor, kg·m
 {% tab title="Elevator" %}
 Part of `LQRElevatorSubsystem.java`:
 
-{% code title="LQRElevatorSubsystem.java (fragment)" %}
-```java
-LQRConfig lqrConfig = new LQRConfig(
+<pre class="language-java" data-title="LQRElevatorSubsystem.java (fragment)"><code class="lang-java">LQRConfig lqrConfig = new LQRConfig(
         DCMotor.getKrakenX60(2),
         new MechanismGearing(GearBox.fromReductionStages(10)),
         KilogramSquareMeters.of(0.01))     // not used by an elevator, but required
     .withElevator(
-        Meters.of(0.02),                   // position error you accept
-        MetersPerSecond.of(0.5),           // velocity error you accept
-        Meters.of(0.005),                  // how far to trust the model's position
+        Meters.of(<a data-footnote-ref href="#user-content-fn-2" title="note">0.02</a>),                   // position error you accept
+        MetersPerSecond.of(<a data-footnote-ref href="#user-content-fn-3" title="note">0.5</a>),           // velocity error you accept
+        Meters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">0.005</a>),                  // how far to trust the model's position
         MetersPerSecond.of(0.1),           // and its velocity
-        Meters.of(0.001),                  // how far to trust the encoder
+        Meters.of(<a data-footnote-ref href="#user-content-fn-5" title="note">0.001</a>),                  // how far to trust the encoder
         Kilograms.of(5),                   // carriage mass
         Inches.of(1))                      // drum radius
-    .withControlEffort(Volts.of(12))
-    .withMaxVoltage(Volts.of(12));
+    .withControlEffort(Volts.of(<a data-footnote-ref href="#user-content-fn-6" title="note">12</a>))
+    .withMaxVoltage(Volts.of(<a data-footnote-ref href="#user-content-fn-7" title="note">12</a>));
 LQRController lqr = new LQRController(lqrConfig);
-```
-{% endcode %}
+</code></pre>
 
 In C++, in meters:
 
@@ -98,21 +92,18 @@ lqrConfig.WithElevatorSystem(wpi::math::DCMotor::KrakenX60(2), 5.0, 0.0254, 10.0
 {% tab title="Flywheel" %}
 Part of `LQRFlyWheelSubsystem.java`:
 
-{% code title="LQRFlyWheelSubsystem.java (fragment)" %}
-```java
-LQRConfig lqrConfig = new LQRConfig(
+<pre class="language-java" data-title="LQRFlyWheelSubsystem.java (fragment)"><code class="lang-java">LQRConfig lqrConfig = new LQRConfig(
         DCMotor.getNEO(1),
         new MechanismGearing(1),
         KilogramSquareMeters.of(0.000585)) // wheel moment of inertia
     .withFlyWheel(
-        RPM.of(100),                       // speed error you accept
-        RPM.of(30),                        // how far to trust the model
-        RPM.of(1))                         // how far to trust the encoder
-    .withControlEffort(Volts.of(12))
-    .withMaxVoltage(Volts.of(12));
+        RPM.of(<a data-footnote-ref href="#user-content-fn-8" title="note">100</a>),                       // speed error you accept
+        RPM.of(<a data-footnote-ref href="#user-content-fn-4" title="note">30</a>),                        // how far to trust the model
+        RPM.of(<a data-footnote-ref href="#user-content-fn-5" title="note">1</a>))                         // how far to trust the encoder
+    .withControlEffort(Volts.of(<a data-footnote-ref href="#user-content-fn-6" title="note">12</a>))
+    .withMaxVoltage(Volts.of(<a data-footnote-ref href="#user-content-fn-7" title="note">12</a>));
 LQRController lqr = new LQRController(lqrConfig);
-```
-{% endcode %}
+</code></pre>
 
 In C++, in radians per second:
 
@@ -140,9 +131,7 @@ Replace the PID gains with the [`LQRController`](https://yams.yassrobotics.com/a
 
 Part of `LQRArmSubsystem.java`:
 
-{% code title="LQRArmSubsystem.java (fragment)" %}
-```java
-new SmartMotorControllerConfig(this)
+<pre class="language-java" data-title="LQRArmSubsystem.java (fragment)"><code class="lang-java">new SmartMotorControllerConfig(this)
     .withControlMode(ControlMode.CLOSED_LOOP)
     .withClosedLoopController(lqr)                      // in place of kP, kI, kD
     .withFeedforward(new ArmFeedforward(0, 0.5, 0, 0))  // kG holds the arm up
@@ -153,8 +142,7 @@ new SmartMotorControllerConfig(this)
     .withZeroPower(MotorMode.BRAKE)
     .withStatorCurrentLimit(Amps.of(40))
     .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH);
-```
-{% endcode %}
+</code></pre>
 
 The config is the same in a Commands v3 `Mechanism`. In C++, pass the [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config) itself: `config.WithLQR(lqrConfig)`, with `WithFeedforward(...)` for the kG.
 
@@ -183,9 +171,6 @@ Run the simulation, command a setpoint far from where the mechanism is, then com
 ### Find the encoder and model trust
 
 The trust values tell the [Kalman filter](../../understanding/lqr-controllers.md#the-kalman-filter-an-estimate-better-than-the-encoder) how much to believe each source, as standard deviations. A larger value trusts that source less.
-
-* **Encoder trust:** how noisy the encoder is.
-* **Model trust:** how far the real mechanism strays from what the model predicts.
 
 #### Only the ratio matters
 
@@ -219,12 +204,12 @@ Start the model trust at the [starting values](../../reference/editor/lqr-config
 
     | Model trust     | Ended at | The filter believed | Voltage chatter while holding |
     | --------------- | -------- | ------------------- | ----------------------------- |
-    | Starting values | 35.7°    | 44.1°               | 0.003 V                       |
-    | 3 times         | 41.0°    | 44.0°               | 0.009 V                       |
-    | 10 times        | 43.1°    | 44.1°               | 0.029 V                       |
-    | 30 times        | 43.6°    | 44.0°               | 0.081 V                       |
+    | Starting values | 35.7°    | 44.1°               | 0.003V                       |
+    | 3 times         | 41.0°    | 44.0°               | 0.009V                       |
+    | 10 times        | 43.1°    | 44.1°               | 0.029V                       |
+    | 30 times        | 43.6°    | 44.0°               | 0.081V                       |
 
-    <figure><img src="../../.gitbook/assets/lqr-trust-gravity.gif" alt="Animation of four LQR arms with no kG, all commanded from 0 to 45 degrees under gravity, with the model trust at 1, 3, 10 and 30 times the starting values. Every arm rises the same way, then stops short: at 1 times it sags to 35.7 degrees, at 3 times it holds 41.0, at 10 times 43.1 and at 30 times 43.7. Below, the voltage each one holds with: the more the model trust is raised, the more it chatters, up to swings of about a quarter of a volt at 30 times."><figcaption><p>Raising the model trust pulls the arm toward its setpoint, and adds chatter. A kG is the real fix. Made with YAMS's LQRConfig on the same simulated arm, with a 6 kg load 0.4 m out.</p></figcaption></figure>
+    <figure><img src="../../.gitbook/assets/lqr-trust-gravity.gif" alt="Animation of four LQR arms with no kG, all commanded from 0 to 45 degrees under gravity, with the model trust at 1, 3, 10 and 30 times the starting values. Every arm rises the same way, then stops short: at 1 times it sags to 35.7 degrees, at 3 times it holds 41.0, at 10 times 43.1 and at 30 times 43.7. Below, the voltage each one holds with: the more the model trust is raised, the more it chatters, up to swings of about a quarter of a volt at 30 times."><figcaption><p>Raising the model trust pulls the arm toward its setpoint, and adds chatter. A kG is the real fix. Made with YAMS's LQRConfig on the same simulated arm, with a 6kg load 0.4m out.</p></figcaption></figure>
 
     It helps, but a kG fixes the cause, and even at 100 times the arm still ended 1.2° short. So add the feedforward first, and raise the model trust only for what is left.
 * **Lower it** when the output is noisy and the model is good: the filter then smooths the encoder's noise out more.
@@ -241,7 +226,7 @@ With `HIGH` telemetry, the LQR's values are tunable under `NT:/Tuning/<Mechanism
 
 1. **The feedforward first.** kG, kS, kV and kA are still added to the LQR's output and tuned as in [Tune in this order](../live-tuning/#tune-in-this-order). With a wrong kG, an arm or elevator ends up short whatever the LQR does.
 2. **The response, with the qelms and control effort.**
-   * Too slow: lower `qelms/position` (on a flywheel, `qelms/velocity`), or raise `relms` up to 12 V.
+   * Too slow: lower `qelms/position` (on a flywheel, `qelms/velocity`), or raise `relms` up to 12V.
    * Overshoots or rings: lower `qelms/velocity` on an arm or elevator, or lower `relms`.
    * `motor/outputVoltage` pinned at the limit: the LQR asks for more than the motor has, so raise the qelms or lower `relms`.
 3. **The trust values last, if at all,** as in [Find the encoder and model trust](./#find-the-encoder-and-model-trust). If the output is noisy, raise `encoder/position` (on a flywheel, `encoder/velocity`), or lower the model trust. If something the model does not know pushes the mechanism, raise `model/position` and `model/velocity`.
@@ -276,6 +261,22 @@ The example arm, for Commands v2. The [`lqr_mechanisms` example](../../../../exa
 
 * **It holds short of the setpoint.** The feedforward's kG is too small or missing. Check it first; then lower `qelms/position`, so a small error costs more.
 * **It oscillates around the setpoint.** Lower the control effort (`relms`), or lower `qelms/velocity`. Check the mechanism for backlash.
-* **It is slow.** Raise the control effort up to 12 V, or lower `qelms/position`. With a motion profile, raise the profile's limits: the LQR follows the profile, so a slow profile gives a slow move.
+* **It is slow.** Raise the control effort up to 12V, or lower `qelms/position`. With a motion profile, raise the profile's limits: the LQR follows the profile, so a slow profile gives a slow move.
 * **It works in simulation but not on the robot.** The model is wrong. Re-measure the mass and moment of inertia, check the gear ratio, and compare the model with the real mechanism's kV and kA, as in [Measuring kV and kA](../how-do-i-tune-an-exponential-profile.md#measure-kv-and-ka).
 * **"IllegalArgumentException" at startup with [`withClosedLoopTolerance`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).** An LQR does not support a closed loop tolerance; remove it.
+
+[^1]: How hard the arm is to swing, in kg·m².
+
+[^2]: The position error you accept. Smaller pushes harder.
+
+[^3]: The velocity error you accept. Smaller damps overshoot.
+
+[^4]: How far to trust the model here. Larger trusts it less.
+
+[^5]: The encoder's noise. [Measure it](how-do-i-measure-my-encoders-noise.md).
+
+[^6]: The voltage the LQR treats as acceptable. Lower is gentler.
+
+[^7]: The most voltage the LQR outputs.
+
+[^8]: The speed error you accept. Smaller reaches speed faster.

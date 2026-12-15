@@ -10,7 +10,7 @@ The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-re
 <figure><img src="../../.gitbook/assets/mech-two-configs.png" alt="A diagram. A mechanism config, which says what the mechanism is, such as its length, mass, hard stops and how it is drawn, and a SmartMotorControllerConfig, which says how its motor behaves, such as gearing, PID, feedforward, soft limits and current, both go into the mechanism class. The mechanism then drives the simulation&#x27;s physics and Mechanism2d, and the real robot&#x27;s commands and telemetry."><figcaption><p>Two configs go into one mechanism.</p></figcaption></figure>
 
 {% hint style="success" %}
-**In a hurry?** Jump to [the complete file](mechanism.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](mechanism.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 {% stepper %}
@@ -25,33 +25,27 @@ The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-re
 {% tab title="Java, Commands v2" %}
 In `subsystems/ElevatorSubsystem.java`:
 
-{% code title="subsystems/ElevatorSubsystem.java" %}
-```java
-private final ElevatorConfig elevatorConfig = new ElevatorConfig()
+<pre class="language-java" data-title="subsystems/ElevatorSubsystem.java"><code class="lang-java">private final ElevatorConfig elevatorConfig = new ElevatorConfig()
     // The hard stops, used by the simulation.
-    .withHardLimits(Meters.of(0), Meters.of(3))
+    .withHardLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>), Meters.of(<a data-footnote-ref href="#user-content-fn-3" title="note">3</a>))
     // The weight of the carriage and everything on it, used by the simulation.
-    .withCarriageWeight(Pounds.of(16))
+    .withCarriageWeight(Pounds.of(<a data-footnote-ref href="#user-content-fn-2" title="note">16</a>))
     // Telemetry name and how much to publish.
     .withTelemetry("Elevator", TelemetryVerbosity.HIGH);
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/ElevatorMechanism.java`:
 
-{% code title="mechanisms/ElevatorMechanism.java" %}
-```java
-private final ElevatorConfig elevatorConfig = new ElevatorConfig()
+<pre class="language-java" data-title="mechanisms/ElevatorMechanism.java"><code class="lang-java">private final ElevatorConfig elevatorConfig = new ElevatorConfig()
     // The hard stops, used by the simulation.
-    .withHardLimits(Meters.of(0), Meters.of(3))
+    .withHardLimits(Meters.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>), Meters.of(<a data-footnote-ref href="#user-content-fn-3" title="note">3</a>))
     // The weight of the carriage and everything on it, used by the simulation.
-    .withCarriageWeight(Pounds.of(16))
+    .withCarriageWeight(Pounds.of(<a data-footnote-ref href="#user-content-fn-2" title="note">16</a>))
     // Telemetry name and how much to publish.
     .withTelemetry("Elevator", TelemetryVerbosity.HIGH);
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -67,22 +61,17 @@ std::optional<yams::mechanisms::positional::Elevator> m_elevator;
 
 In `cpp/subsystems/ElevatorSubsystem.cpp`:
 
-{% code title="cpp/subsystems/ElevatorSubsystem.cpp" %}
-```cpp
-m_elevatorConfig
+<pre class="language-cpp" data-title="cpp/subsystems/ElevatorSubsystem.cpp"><code class="lang-cpp">m_elevatorConfig
     // The hard stops, used by the simulation.
-    .WithMinimumHeight(0_m)
-    .WithMaximumHeight(3_m)
+    .WithMinimumHeight(<a data-footnote-ref href="#user-content-fn-1" title="note">0_m</a>)
+    .WithMaximumHeight(<a data-footnote-ref href="#user-content-fn-3" title="note">3_m</a>)
     // The weight of the carriage and everything on it, used by the simulation.
-    .WithCarriageMass(16_lb)
+    .WithCarriageMass(<a data-footnote-ref href="#user-content-fn-2" title="note">16_lb</a>)
     // Telemetry name.
     .WithTelemetryName("Elevator");
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Set where your carriage's hard stops are, and what the carriage weighs with everything that rides on it.
 
 Want the details? [Elevators](../../understanding/elevators/README.md) and [ElevatorConfig](../../reference/mechanism-configs/elevator-config.md)
 {% endstep %}
@@ -597,6 +586,12 @@ ElevatorSubsystem::ElevatorSubsystem() {
 
 ## Check it
 
-Build the code again. You can already run the simulation as in [step 4](simulate.md): the elevator is drawn with the carriage at 0 m, its starting position. It does not move yet, because nothing gives it a setpoint.
+Build the code again. You can already run the simulation as in [step 4](simulate.md): the elevator is drawn with the carriage at 0m, its starting position. It does not move yet, because nothing gives it a setpoint.
 
 * **[`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) cannot be found:** the import is from the other command framework. Commands v2 uses `yams.commands2.mechanisms.Elevator`, Commands v3 uses `yams.commands3.mechanisms.Elevator`.
+
+[^1]: 0m: where the carriage's bottom hard stop really is.
+
+[^2]: 16lb: the carriage and everything on it.
+
+[^3]: 3m: where the carriage's top hard stop really is.

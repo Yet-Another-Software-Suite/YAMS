@@ -9,11 +9,11 @@ Checks how followers are simulated. An A301 followed by other [`A301Wrapper`](ht
 ## Setup
 
 * Every test builds [`A301Wrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/A301Wrapper.html)s on simulated A301s, in open loop mode, with a 64:1 gearbox unless a test says otherwise.
-* The fixture resets the simulated battery before and after each test. A helper checks whether the battery counts a motor controller's current by adding 50 A for it and seeing if the battery keeps it.
+* The fixture resets the simulated battery before and after each test. A helper checks whether the battery counts a motor controller's current by adding 50A for it and seeing if the battery keeps it.
 
 ## Tests
 
-* **`FollowerSimulation.A301FollowersAreInTheLeadersMotorAndSimulation`**: An A301 leader with one inverted A301 follower has twice the stall torque of one A301 and the same free speed. Setting the leader to 6 V sends the follower -6 V. After 25 simulation steps the follower reads the leader's position, draws half the leader's current, and is not counted by the battery. Once the leader is destroyed, the battery counts the follower again.
+* **`FollowerSimulation.A301FollowersAreInTheLeadersMotorAndSimulation`**: An A301 leader with one inverted A301 follower has twice the stall torque of one A301 and the same free speed. Setting the leader to 6V sends the follower -6V. After 25 simulation steps the follower reads the leader's position, draws half the leader's current, and is not counted by the battery. Once the leader is destroyed, the battery counts the follower again.
 * **`FollowerSimulation.OnlyAnA301WrapperCanFollowAnA301`**: Giving an A301 leader a raw `A301` device (not an [`A301Wrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/A301Wrapper.html)) as a follower throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html).
 * **`FollowerSimulation.MechanismMotorHasTheLooseFollowers`**: a 64:1 leader with a 32:1 loosely coupled follower. The follower adds half an A301 at the leader's rotor, so the mechanism motor has 1.5 times the stall torque of one A301, twice the stall current, and the same free speed.
   * The leader's own `GetDCMotor()` is still one A301.

@@ -14,13 +14,13 @@ How to tune an [exponential profile](../understanding/exponential-profiles/READM
 {% step %}
 ### Set the maximum voltage
 
-The maximum voltage is the most the profile plans to use. Whatever is left over, up to the battery's 12 V, is what the PID has to correct with.
+The maximum voltage is the most the profile plans to use. Whatever is left over, up to the battery's 12V, is what the PID has to correct with.
 
-* **8 V:** gentle, a good first test on a real mechanism.
-* **10 V:** leaves headroom for the PID. A good setting for most mechanisms.
-* **12 V:** everything the battery has, with nothing left for corrections.
+* **8V:** gentle, a good first test on a real mechanism.
+* **10V:** leaves headroom for the PID. A good setting for most mechanisms.
+* **12V:** everything the battery has, with nothing left for corrections.
 
-Start at 8 V or 10 V.
+Start at 8V or 10V.
 
 **Check it:** the profile's `maxInput`, under `NT:/Tuning/<Mechanism>/<Motor>/closedloop/motionprofile/`, reads the voltage you chose.
 {% endstep %}
@@ -98,15 +98,15 @@ This is another way to get starting values, from the real mechanism instead of f
 {% step %}
 ### Find kS
 
-Raise the voltage from zero in steps of about 0.05 V until the mechanism just starts to move. That voltage is kS. [Drive a motor at a voltage](live-tuning/README.md#drive-a-motor-at-a-voltage) shows how to do it without writing code.
+Raise the voltage from zero in steps of about 0.05V until the mechanism just starts to move. That voltage is kS. [Drive a motor at a voltage](live-tuning/README.md#drive-a-motor-at-a-voltage) shows how to do it without writing code.
 
-**Check it:** at kS the mechanism just creeps, and 0.05 V less does not move it.
+**Check it:** at kS the mechanism just creeps, and 0.05V less does not move it.
 {% endstep %}
 
 {% step %}
 ### Apply a constant voltage
 
-Bind a button to a fixed voltage, well below 12 V so the mechanism does not hit a hard stop before it reaches a steady speed:
+Bind a button to a fixed voltage, well below 12V so the mechanism does not hit a hard stop before it reaches a steady speed:
 
 ```java
 driver.a().whileTrue(flywheel.setVoltage(Volts.of(6)));
@@ -235,7 +235,7 @@ Live values are lost when the robot code restarts, so copy them into the config:
 
 With a good feedforward and a profile the mechanism can follow, the PID only fixes what is left over.
 
-* **kP:** corrects position error. Start from the [starting values](../reference/editor/config/closed-loop-control.md#withclosedloopcontroller), such as 10 V per meter on an elevator, and double it until the mechanism settles quickly on the setpoint without ringing.
+* **kP:** corrects position error. Start from the [starting values](../reference/editor/config/closed-loop-control.md#withclosedloopcontroller), such as 10V per meter on an elevator, and double it until the mechanism settles quickly on the setpoint without ringing.
 * **kD:** damps oscillation. Add a little if the mechanism rings around the target.
 * **kI:** usually not needed with a good feedforward. Check `kG` and `kS` first if it stops short.
 

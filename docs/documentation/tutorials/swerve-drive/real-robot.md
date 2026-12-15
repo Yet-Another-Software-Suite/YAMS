@@ -170,7 +170,7 @@ The gains from step 1 are placeholders. Tune the real modules on blocks, azimuth
 
 Copy the gains you find into `buildAzimuthCfg()` and `buildDriveCfg()` (C++: `ConfigureAzimuth` and `ConfigureDrive`), then deploy again. Values typed on the dashboard are lost when the code restarts.
 
-**What you should see:** stepping `modules/azimuth/angle` between `0` and `90` snaps every wheel to the angle without shaking. A `modules/drive/velocity` of `1` holds each wheel's measured speed at 1 m/s.
+**What you should see:** stepping `modules/azimuth/angle` between `0` and `90` snaps every wheel to the angle without shaking. A `modules/drive/velocity` of `1` holds each wheel's measured speed at 1m/s.
 
 **If not:** the modules are still slow, or shake. See [When tuning does not help](../troubleshooting.md#when-tuning-does-not-help).
 {% endstep %}
@@ -178,7 +178,7 @@ Copy the gains you find into `buildAzimuthCfg()` and `buildDriveCfg()` (C++: `Co
 {% step %}
 ### Drive on the ground
 
-Take the robot off the blocks and put it in an open space. Keep the maximum speed at 1 m/s from step 3: it is slow on purpose.
+Take the robot off the blocks and put it in an open space. Keep the maximum speed at 1m/s from step 3: it is slow on purpose.
 
 1. Point the robot **away from the driver station**, then turn it on. If it is already on, point it away from you and press the zero heading button (the top face button) to run [`zeroOdometryHeading()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro).
 2. Enable Teleoperated and push the left stick forward gently.

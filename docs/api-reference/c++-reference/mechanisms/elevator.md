@@ -36,7 +36,7 @@ Both parameters are non-owning pointers. The `ElevatorConfig` and `SmartMotorCon
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | `Run` (target)          | `wpi::cmd::CommandPtr Run(wpi::units::meter_t height)`                                                            | Drives to `height`, runs indefinitely                       |
 | `Run` (supplier)        | `wpi::cmd::CommandPtr Run(std::function<wpi::units::meter_t()> height)`                                           | Supplier target, re-evaluated each iteration                |
-| `RunTo` (target)        | `wpi::cmd::CommandPtr RunTo(wpi::units::meter_t height, wpi::units::meter_t tolerance = 0.01_m)`                  | Drives to `height`, ends within `tolerance`. Default: 1 cm. |
+| `RunTo` (target)        | `wpi::cmd::CommandPtr RunTo(wpi::units::meter_t height, wpi::units::meter_t tolerance = 0.01_m)`                  | Drives to `height`, ends within `tolerance`. Default: 1cm. |
 | `RunTo` (supplier)      | `wpi::cmd::CommandPtr RunTo(std::function<wpi::units::meter_t()> height, wpi::units::meter_t tolerance = 0.01_m)` | `RunTo` with supplier                                       |
 | `Set` (duty cycle)      | `wpi::cmd::CommandPtr Set(double dutycycle)`                                                                      | Open loop duty cycle                                        |
 | `Set` (supplier)        | `wpi::cmd::CommandPtr Set(std::function<double()> dutycycle)`                                                     | Open loop duty cycle with supplier                          |

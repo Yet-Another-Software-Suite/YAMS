@@ -4,9 +4,9 @@ icon: microchip
 
 # Where the closed loop runs
 
-Some combinations run on the motor controller, at 1 kHz, and some on the SystemCore, every 20 ms by default. It matters for a few options, and YAMS raises an alert when the loop is on the SystemCore.
+Some combinations run on the motor controller, at 1 kHz, and some on the SystemCore, every 20ms by default. It matters for a few options, and YAMS raises an alert when the loop is on the SystemCore.
 
-* [`getClosedLoopControllerPeriod()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) also tells you: 1 ms on the motor controller, or the closed loop control period on the SystemCore.
+* [`getClosedLoopControllerPeriod()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) also tells you: 1ms on the motor controller, or the closed loop control period on the SystemCore.
 * The figure doesn't show the A301. It has no closed loop of its own, so PID, both profiles and LQR all run on the SystemCore.
 * An ADRC runs on the SystemCore on every controller.
 
@@ -23,7 +23,7 @@ A Thrifty Nova also runs the loop on the SystemCore when the Nova can't run it:
 PID gains tuned with the loop on the motor controller are never the same as gains tuned with the loop on the SystemCore, even on the same mechanism. The reason is the closed loop control period:
 
 * **On the motor controller** the loop runs at 1 kHz, once every millisecond, right next to the motor and its encoder. That is 20 runs for every one run of the SystemCore loop at its default period. This period is fixed by the motor controller and cannot be changed.
-* **On the SystemCore** the loop runs once every control period, 20 ms by default, and each measurement and each output also has to cross the CAN bus.
+* **On the SystemCore** the loop runs once every control period, 20ms by default, and each measurement and each output also has to cross the CAN bus.
 
 A slower loop reacts later to every error, so it can't use gains as high as a fast one before it starts to oscillate. `kD` and `kI` are affected the most, because they depend directly on the time between two runs of the loop.
 
@@ -47,23 +47,23 @@ You write every gain once, in mechanism units: volts per mechanism rotation, or 
 
 The conversion is dimensional analysis:
 
-1. A gain is a number with units, like 4 V per mechanism rotation.
+1. A gain is a number with units, like 4V per mechanism rotation.
 2. To change its units, multiply it by fractions that are each worth exactly 1, such as 1 mechanism rotation over 12 motor rotations on a 12:1 gearbox.
 3. A unit on both the top and the bottom cancels.
 4. When only the units the motor controller uses are left, the number in front is its gain.
 
 {% tabs %}
 {% tab title="SPARK MAX / Flex" %}
-A SPARK's closed loop works on its own encoder, not on the mechanism. Its PID output is a duty cycle from -1 to 1, not volts. So every PID gain loses the gear ratio and the 12 V, and a velocity gain also changes from rotations per second to RPM.
+A SPARK's closed loop works on its own encoder, not on the mechanism. Its PID output is a duty cycle from -1 to 1, not volts. So every PID gain loses the gear ratio and the 12V, and a velocity gain also changes from rotations per second to RPM.
 
 <figure><img src="../.gitbook/assets/smc-gain-units-spark.gif" alt="An animation of five unit conversions for a 12 to 1 SPARK. Position kP: 4 volts per mechanism rotation, times 1 mechanism rotation over 12 motor rotations, times 1 duty over 12 volts. Mechanism rotations cancel, then volts cancel, leaving 0.0278 duty cycle per motor rotation. Elevator kP: 40 volts per meter, times 0.2 meters per mechanism rotation, then the same gear ratio and voltage, leaving 0.0556 duty cycle per motor rotation. Velocity kP: 0.5 volts per mechanism rotation per second, times 1 mechanism rotation per second over 12 motor rotations per second, times 1 motor rotation per second over 60 RPM, times 1 duty over 12 volts, leaving 5.79e-05 duty cycle per RPM. kD: 0.2 volt seconds per mechanism rotation, through the same gear ratio and voltage, times 1 loop over 0.001 seconds, so seconds cancel and it leaves 1.39 duty cycle loops per motor rotation. kV: 1.0 volt per mechanism rotation per second, through the gear ratio and 60 RPM, leaving 0.00139 volts per RPM, because feedforwards stay in volts."><figcaption><p>Converting a 12:1 mechanism's gains for a SPARK, one unit at a time.</p></figcaption></figure>
 
 | Gain                 | YAMS units                                      | SPARK units                     | YAMS does               |
 | -------------------- | ----------------------------------------------- | ------------------------------- | ----------------------- |
-| `kP`, position       | V per mechanism rotation (or meter)             | duty cycle per encoder rotation | ÷ (12 V × ratio)        |
-| `kP`, velocity       | V per mechanism rotation (or meter) per second  | duty cycle per encoder RPM      | ÷ (12 V × ratio × 60)   |
-| `kI`                 | `kP`'s units per second                         | `kP`'s units per 1 ms loop      | × 0.001 s, then as `kP` |
-| `kD`                 | `kP`'s units × seconds                          | `kP`'s units × 1 ms loops       | ÷ 0.001 s, then as `kP` |
+| `kP`, position       | V per mechanism rotation (or meter)             | duty cycle per encoder rotation | ÷ (12V × ratio)        |
+| `kP`, velocity       | V per mechanism rotation (or meter) per second  | duty cycle per encoder RPM      | ÷ (12V × ratio × 60)   |
+| `kI`                 | `kP`'s units per second                         | `kP`'s units per 1ms loop      | × 0.001s, then as `kP` |
+| `kD`                 | `kP`'s units × seconds                          | `kP`'s units × 1ms loops       | ÷ 0.001s, then as `kP` |
 | `kS`, `kG`           | V                                               | V                               | nothing                 |
 | `kV`                 | V per mechanism rotation (or meter) per second  | V per encoder RPM               | ÷ (ratio × 60)          |
 | `kA`                 | V per mechanism rotation (or meter) per second² | V per encoder RPM per second    | ÷ (ratio × 60)          |
@@ -71,14 +71,14 @@ A SPARK's closed loop works on its own encoder, not on the mechanism. Its PID ou
 | Profile acceleration | mechanism rotations (or meters) per second²     | encoder RPM per second          | × ratio × 60            |
 
 * **The ratio** is the gearing between the mechanism and the encoder the SPARK uses. That's your [gearing](../reference/editor/config/gearing-and-units.md), or the [external encoder's gearing](../reference/editor/config/encoders.md#withexternalencodergearing) when the SPARK uses an external encoder for feedback.
-* **The 12 V** is your [voltage compensation](../reference/editor/config/limits-and-protection.md#withvoltagecompensation) if you set one, and 12 V if you don't. The SPARK's PID output is a fraction of full output, from -1 to 1, in every closed loop control type YAMS sends: position, velocity and both MAXMotion types.
+* **The 12V** is your [voltage compensation](../reference/editor/config/limits-and-protection.md#withvoltagecompensation) if you set one, and 12V if you don't. The SPARK's PID output is a fraction of full output, from -1 to 1, in every closed loop control type YAMS sends: position, velocity and both MAXMotion types.
   * With voltage compensation, full output is the compensation voltage, so the gains are exact.
-  * Without it, full output is the battery's voltage. So at 11 V, the PID pushes about 8% less than you tuned for.
+  * Without it, full output is the battery's voltage. So at 11V, the PID pushes about 8% less than you tuned for.
 * **The feedforward is in volts**, not a fraction of full output. The SPARK's `kS`, `kV`, `kA`, `kG` and `kCos` are in volts. YAMS sends its own feedforward with each setpoint in volts too (`ArbFFUnits.kVoltage`). So the feedforward does not change with the battery's voltage.
 * **An elevator, or any distance based controller,** has every gain per meter, as on a Talon: `kP`, `kI`, `kD`, `kV` and `kA`, and the profile's limits. `kS` and `kG` are volts either way. YAMS first divides a gain per meter by the mechanism rotations per meter (multiplies, for a profile limit), then converts the result as in the table. An `ElevatorFeedforward` or [`withLinearClosedLoopController`](../reference/editor/config/closed-loop-control.md#withlinearclosedloopcontroller) makes the controller distance based.
 * **Position and velocity need different gains.** A SPARK measures position error in rotations and velocity error in RPM. So YAMS writes the position or velocity version of your gains whenever the type of setpoint changes. You still tune only one set.
 * **An arm's `kG`** goes to the SPARK's `kCos`, with a `kCosRatio` of 1 over the ratio so the SPARK can turn its encoder's rotations into the arm's angle.
-* **In simulation**, REVLib's SPARK applies `kI` and `kD` per second instead of per loop, so YAMS skips the 0.001 s step there.
+* **In simulation**, REVLib's SPARK applies `kI` and `kD` per second instead of per loop, so YAMS skips the 0.001s step there.
 {% endtab %}
 
 {% tab title="TalonFX / TalonFXS" %}

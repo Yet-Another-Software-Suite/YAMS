@@ -8,7 +8,7 @@ icon: gamepad
 The [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) makes commands for you. Your class hands them out, and the buttons schedule them.
 
 {% hint style="success" %}
-**In a hurry?** Jump to [the complete file](commands.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](commands.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 {% stepper %}
@@ -113,8 +113,6 @@ wpi::cmd::Trigger ShooterSubsystem::AtSpeed(wpi::units::revolutions_per_minute_t
 {% endtab %}
 {% endtabs %}
 
-**For your robot:** Rename these to suit your robot, or add more. Each one is a single line.
-
 Want the details? [When mechanism commands end](../../understanding/run-vs-runto.md)
 {% endstep %}
 
@@ -127,16 +125,13 @@ The **default command** runs whenever no other command is using the shooter. Her
 {% tab title="Java, Commands v2" %}
 In `RobotContainer.java`:
 
-{% code title="RobotContainer.java" %}
-```java
-import first.robot.subsystems.ShooterSubsystem;
+<pre class="language-java" data-title="RobotContainer.java"><code class="lang-java">import first.robot.subsystems.ShooterSubsystem;
 
 private final ShooterSubsystem shooter = new ShooterSubsystem();
 
 // When no other command is using the shooter, let the flywheel coast.
-shooter.setDefaultCommand(shooter.set(0));
-```
-{% endcode %}
+shooter.setDefaultCommand(shooter.set(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>));
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
@@ -184,16 +179,11 @@ ShooterSubsystem shooter;
 
 In `cpp/RobotContainer.cpp`:
 
-{% code title="cpp/RobotContainer.cpp" %}
-```cpp
-// When no other command is using the shooter, let the flywheel coast.
-shooter.SetDefaultCommand(shooter.Set(0));
-```
-{% endcode %}
+<pre class="language-cpp" data-title="cpp/RobotContainer.cpp"><code class="lang-cpp">// When no other command is using the shooter, let the flywheel coast.
+shooter.SetDefaultCommand(shooter.Set(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>));
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Choose what your mechanism should do when nobody is asking anything of it.
 {% endstep %}
 
 {% step %}
@@ -201,56 +191,45 @@ shooter.SetDefaultCommand(shooter.Set(0));
 
 `whileTrue` runs a command for as long as its button is held, and cancels it on release. The default command then takes back over.
 
-<figure><img src="../../.gitbook/assets/tutorial-shooter-buttons.gif" alt="Animation of the four face buttons of a controller, the flywheel, and the command that is running. With no button held the default command runs: a duty cycle of 0, so the flywheel coasts. While A is held its command runs: hold the flywheel at a speed, shown as 60 RPM. While B is held: hold it at a faster speed, shown as 300 RPM. While X is held the flywheel is driven at a 30 percent duty cycle with the closed loop off. Each time a button is released the default command takes back over."><figcaption><p>A held button owns the flywheel. Let go, and the default command lets it coast down. The animation shows slower speeds than the 2000 and 3000 RPM used on this page; the buttons work the same way.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/tutorial-shooter-buttons.gif" alt="Animation of the four face buttons of a controller, the flywheel, and the command that is running. With no button held the default command runs: a duty cycle of 0, so the flywheel coasts. While A is held its command runs: hold the flywheel at a speed, shown as 60 RPM. While B is held: hold it at a faster speed, shown as 300 RPM. While X is held the flywheel is driven at a 30 percent duty cycle with the closed loop off. Each time a button is released the default command takes back over."><figcaption><p>A held button owns the flywheel. Let go, and the default command lets it coast down. The animation shows slower speeds than the 2000 and 3000RPM used on this page; the buttons work the same way.</p></figcaption></figure>
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
 In `RobotContainer.java`:
 
-{% code title="RobotContainer.java" %}
-```java
-// Hold a speed while the bottom (A) or right (B) face button is held.
-driverController.faceDown().whileTrue(shooter.run(RPM.of(2000)));
-driverController.faceRight().whileTrue(shooter.run(RPM.of(3000)));
+<pre class="language-java" data-title="RobotContainer.java"><code class="lang-java">// Hold a speed while the bottom (A) or right (B) face button is held.
+driverController.faceDown().whileTrue(shooter.run(RPM.of(<a data-footnote-ref href="#user-content-fn-2" title="note">2000</a>)));
+driverController.faceRight().<a data-footnote-ref href="#user-content-fn-4">whileTrue</a>(shooter.run(RPM.of(3000)));
 // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
-driverController.faceLeft().whileTrue(shooter.set(0.3));
-driverController.faceUp().whileTrue(shooter.set(-0.3));
-```
-{% endcode %}
+driverController.faceLeft().whileTrue(shooter.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
+driverController.faceUp().whileTrue(shooter.set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `ExampleTeleop.java`:
 
-{% code title="ExampleTeleop.java" %}
-```java
-// Hold a speed while the bottom (A) or right (B) face button is held.
-robot.exampleController.faceDown().whileTrue(robot.shooter.setVelocity(RPM.of(2000)));
-robot.exampleController.faceRight().whileTrue(robot.shooter.setVelocity(RPM.of(3000)));
+<pre class="language-java" data-title="ExampleTeleop.java"><code class="lang-java">// Hold a speed while the bottom (A) or right (B) face button is held.
+robot.exampleController.faceDown().whileTrue(robot.shooter.setVelocity(RPM.of(<a data-footnote-ref href="#user-content-fn-2" title="note">2000</a>)));
+robot.exampleController.faceRight().<a data-footnote-ref href="#user-content-fn-4">whileTrue</a>(robot.shooter.setVelocity(RPM.of(3000)));
 // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
-robot.exampleController.faceLeft().whileTrue(robot.shooter.set(0.3));
-robot.exampleController.faceUp().whileTrue(robot.shooter.set(-0.3));
-```
-{% endcode %}
+robot.exampleController.faceLeft().whileTrue(robot.shooter.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
+robot.exampleController.faceUp().whileTrue(robot.shooter.set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `cpp/RobotContainer.cpp`:
 
-{% code title="cpp/RobotContainer.cpp" %}
-```cpp
-// Hold a speed while the bottom (A) or right (B) face button is held.
-driverController.FaceDown().WhileTrue(shooter.Run(2000_rpm));
-driverController.FaceRight().WhileTrue(shooter.Run(3000_rpm));
+<pre class="language-cpp" data-title="cpp/RobotContainer.cpp"><code class="lang-cpp">// Hold a speed while the bottom (A) or right (B) face button is held.
+driverController.FaceDown().WhileTrue(shooter.Run(<a data-footnote-ref href="#user-content-fn-2" title="note">2000_rpm</a>));
+driverController.FaceRight().<a data-footnote-ref href="#user-content-fn-4">WhileTrue</a>(shooter.Run(3000_rpm));
 // Drive the flywheel forward or backward while the left (X) or top (Y) face button is held.
-driverController.FaceLeft().WhileTrue(shooter.Set(0.3));
-driverController.FaceUp().WhileTrue(shooter.Set(-0.3));
-```
-{% endcode %}
+driverController.FaceLeft().WhileTrue(shooter.Set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
+driverController.FaceUp().WhileTrue(shooter.Set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Pick your own buttons and setpoints. Use `onTrue` instead if one press should start a command that keeps running after the button is released.
 {% endstep %}
 {% endstepper %}
 
@@ -852,3 +831,13 @@ The `atSpeed` method added in this step returns a `Trigger`. Nothing in this tut
 ## Check it
 
 Build the code. If it builds, every button is bound. Next you run it and press them.
+
+[^1]: 0: the wheel coasts to a stop when idle.
+
+[^2]: 2000RPM. Stay under the top speed, about 3784RPM here.
+
+[^3]: 30% power, with the closed loop off.
+
+[^4]: Runs only while the button is held. `onTrue` keeps it running after one press.
+
+[^5]: 30% power the other way.

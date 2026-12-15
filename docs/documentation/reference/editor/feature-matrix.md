@@ -145,7 +145,7 @@ This is every option against every motor controller. What each option does, with
 | Closed Loop Slots                                        | ⚠️ (`SLOT_0` to `SLOT_2`) | ⚠️ (`SLOT_0` to `SLOT_2`) | ✅                                                                                                | ⚠️ (`SLOT_0` and `SLOT_1` when the Nova runs the loop)                                   | ✅                                                           |
 
 {% hint style="warning" %}
-**LQR Controller Execution**: no motor controller runs LQR itself. When you configure one, the closed loop runs on the **SystemCore**. The wrapper starts a `Notifier` that calls [`SmartMotorController.iterateClosedLoopController()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) every closed loop control period (20 ms unless you set [`withClosedLoopControlPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)), so there's nothing to call yourself. See [LQR Controllers](../../understanding/lqr-controllers.md).
+**LQR Controller Execution**: no motor controller runs LQR itself. When you configure one, the closed loop runs on the **SystemCore**. The wrapper starts a `Notifier` that calls [`SmartMotorController.iterateClosedLoopController()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#closed-loop-controller) every closed loop control period (20ms unless you set [`withClosedLoopControlPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control)), so there's nothing to call yourself. See [LQR Controllers](../../understanding/lqr-controllers.md).
 {% endhint %}
 
 {% hint style="info" %}
@@ -510,5 +510,5 @@ The [`a301_arm` example](../../../../examples/commands2/a301_arm) (Commands v2) 
 * The internal encoder cannot be inverted ([`withEncoderInverted`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) throws an `IllegalArgumentException`)
 * The only external encoder is the A301's own absolute encoder, on its output shaft
 * Soft limits move a position setpoint to the limit, but do not stop a voltage or duty cycle
-* About 28 W peak, much less than a NEO, so an arm needs a big reduction
+* About 28W peak, much less than a NEO, so an arm needs a big reduction
 * Setting the encoder velocity is only supported in simulation

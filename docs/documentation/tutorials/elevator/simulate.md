@@ -53,11 +53,11 @@ No controller? The Sim GUI can use the keyboard as a joystick: drag **Keyboard 0
 
 ## What you should see
 
-* Before you enable, the carriage is drawn at 0 m, its starting position, at the bottom.
-* When you enable, the default command holds it at 0 m, so it stays at the bottom.
-* Holding **A** raises it toward 0.5 m, and holding **B** toward 1 m. Let go, and it goes back down to 0 m. It moves no faster than 0.5 m/s, the limit from the motion profile.
-* Holding **X** drives it up, and **Y** drives it down, until the soft limits stop it at 0 m and 2 m.
-* It settles below each setpoint, roughly 15 cm with the placeholder gains. That is gravity: `kG` is 0, so only `kP` holds the carriage up, and `kP` only pushes once the carriage has dropped below the setpoint. The next step fixes it.
+* Before you enable, the carriage is drawn at 0m, its starting position, at the bottom.
+* When you enable, the default command holds it at 0m, so it stays at the bottom.
+* Holding **A** raises it toward 0.5m, and holding **B** toward 1m. Let go, and it goes back down to 0m. It moves no faster than 0.5m/s, the limit from the motion profile.
+* Holding **X** drives it up, and **Y** drives it down, until the soft limits stop it at 0m and 2m.
+* It settles below each setpoint, roughly 15cm with the placeholder gains. That is gravity: `kG` is 0, so only `kP` holds the carriage up, and `kP` only pushes once the carriage has dropped below the setpoint. The next step fixes it.
 
 ## If it did not work
 

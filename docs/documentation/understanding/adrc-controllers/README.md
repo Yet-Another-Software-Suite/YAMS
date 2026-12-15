@@ -26,10 +26,10 @@ It has three parts:
 
 ## Where it runs
 
-The ADRC always runs on the SystemCore, on every motor controller, every closed loop control period (20 ms by default). The motor controller only receives the voltage it asks for. So:
+The ADRC always runs on the SystemCore, on every motor controller, every closed loop control period (20ms by default). The motor controller only receives the voltage it asks for. So:
 
 * **The same settings behave the same on every vendor.** A TalonFX, a SPARK, a Thrifty Nova and an A301 all run the same ADRC.
-* **The motor config's output limits apply to it.** [`withClosedLoopControllerMaximumVoltage(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) caps its voltage, and [`withClosedLoopRampRate(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) ramps it, on every controller. The ADRC itself has no limits, so always set the maximum voltage: 12 V for normal use, and about 6 V the first time on the robot. [How do I use ADRC instead of PID?](../../how-to-tuning/how-do-i-use-adrc.md#limit-the-output) explains why.
+* **The motor config's output limits apply to it.** [`withClosedLoopControllerMaximumVoltage(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) caps its voltage, and [`withClosedLoopRampRate(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) ramps it, on every controller. The ADRC itself has no limits, so always set the maximum voltage: 12V for normal use, and about 6V the first time on the robot. [How do I use ADRC instead of PID?](../../how-to-tuning/how-do-i-use-adrc.md#limit-the-output) explains why.
 * **A motion profile on the motor config shapes its setpoint**, as it does for a PID.
 
 ## The settings
@@ -66,9 +66,9 @@ where J is the moment of inertia, R the motor's resistance, G the gear ratio, an
 * **Heavily geared (τ under 2 control periods).** The motor reaches the speed a voltage gives it almost at once, so the voltage sets the speed. The position is a **first order** system, and `b0` is the speed per volt.
 * **Lightly geared or heavy (τ of 2 control periods or more).** The voltage sets the acceleration. The position is a **second order** system, and `b0` is the acceleration per volt.
 
-`SystemOrder.ARM`, `PIVOT`, `POSITION` and `ELEVATOR` work out τ when the controller is built and choose for you. For example, a NEO on a 60:1 arm has τ of about 6 ms and is first order; on 12:1, about 160 ms and second order.
+`SystemOrder.ARM`, `PIVOT`, `POSITION` and `ELEVATOR` work out τ when the controller is built and choose for you. For example, a NEO on a 60:1 arm has τ of about 6ms and is first order; on 12:1, about 160ms and second order.
 
-<figure><img src="../../.gitbook/assets/adrc-pivot-forms.png" alt="Two AdvantageScope graphs of a NEO pivot on a 60:1 reduction stepping to 90, -45, 135 and 0 degrees. On the left, run as a second order system with a 0.6 second settling time, the measured angle in yellow swings far past every setpoint, up to about 215 degrees on the step to 135, and keeps oscillating. On the right, with PIVOT choosing first order and a 0.3 second settling time, the measured angle meets each blue setpoint step quickly and stays on it, and the red motor voltage spikes to 12 volts and settles back to zero after each move."><figcaption><p>The same 60:1 pivot. Left: forced to second order at 0.6 s, it rings. Right: <code>PIVOT</code> chooses first order, at 0.3 s.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/adrc-pivot-forms.png" alt="Two AdvantageScope graphs of a NEO pivot on a 60:1 reduction stepping to 90, -45, 135 and 0 degrees. On the left, run as a second order system with a 0.6 second settling time, the measured angle in yellow swings far past every setpoint, up to about 215 degrees on the step to 135, and keeps oscillating. On the right, with PIVOT choosing first order and a 0.3 second settling time, the measured angle meets each blue setpoint step quickly and stays on it, and the red motor voltage spikes to 12 volts and settles back to zero after each move."><figcaption><p>The same 60:1 pivot. Left: forced to second order at 0.6s, it rings. Right: <code>PIVOT</code> chooses first order, at 0.3s.</p></figcaption></figure>
 
 A second order loop's observer also models the back-EMF, from the same time constant, so the disturbance it estimates only holds what the model misses, such as gravity. A first order loop's `b0` already includes the back-EMF.
 
@@ -117,7 +117,7 @@ YAMS refuses a tracking differentiator and a motion profile together, since both
 | Model needed         | None, but tuning stands in for one   | Motor, gearing, inertia, accurately | Motor, gearing, inertia, roughly |
 | Gravity and friction | You model them with kG and kS        | You add a feedforward               | Estimated and cancelled          |
 | Where it runs        | On the motor controller where it can | SystemCore                          | SystemCore                       |
-| Loop rate            | Up to 1 kHz on the controller        | 50 Hz by default                    | 50 Hz by default                 |
+| Loop rate            | Up to 1 kHz on the controller        | 50Hz by default                    | 50Hz by default                 |
 
 Reach for ADRC when a mechanism's load changes, or its gravity and friction are hard to model. Keep a PID on the motor controller when you need its 1 kHz loop, or already have gains that work.
 

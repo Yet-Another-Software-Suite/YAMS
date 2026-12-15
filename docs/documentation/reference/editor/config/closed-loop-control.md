@@ -18,14 +18,13 @@ Sets the PID gains.
 
 <figure><img src="../../../.gitbook/assets/smc-pid.png" alt="A graph of position against time moving to a setpoint with three sets of gains: a low kP that is slow, a high kP that overshoots, and kP with kD that is quick and settled. kP pushes harder the further away, kI pushes harder the longer it is off, kD eases off as it gets close. The input is rotations, or meters for a distance mechanism, and the output is volts."><figcaption><p>What the gains do to a move.</p></figcaption></figure>
 
-For example:
+For example, click an ⓘ or underlined name for what it is:
 
-```java
-.withClosedLoopController(4, 0, 0.2)                 // kP, kI, kD
+<pre class="language-java"><code class="lang-java">.withClosedLoopController(<a data-footnote-ref href="#user-content-fn-1" title="note">4</a>, <a data-footnote-ref href="#user-content-fn-2" title="note">0</a>, <a data-footnote-ref href="#user-content-fn-3" title="note">0.2</a>)
 .withClosedLoopController(new PIDController(4, 0, 0.2))
-```
+</code></pre>
 
-Write gains in volts per mechanism rotation, or volts per meter for a [distance based controller](closed-loop-control.md#withlinearclosedloopcontroller). YAMS converts them for each motor controller, so the same numbers behave the same on every vendor: see [Under the hood](../../../understanding/where-the-closed-loop-runs.md#under-the-hood) if you want the details.
+YAMS converts them for each motor controller, so the same numbers behave the same on every vendor: see [Under the hood](../../../understanding/where-the-closed-loop-runs.md#under-the-hood) if you want the details.
 
 Passing an [`LQRController`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-controller) instead replaces the PID with an LQR: see [LQR controllers](../../../understanding/lqr-controllers.md). To use an ADRC, see [`withADRCController`](closed-loop-control.md#withadrccontroller).
 
@@ -59,15 +58,15 @@ These are only places to start, so the first move is gentle and you can see whic
 
 * **Arm, pivot, turret**
   * Start `kP` at: `10`
-  * Which means: 10 V per rotation of error, about 0.3 V at 10° off
+  * Which means: 10V per rotation of error, about 0.3V at 10° off
   * Start `kI`, `kD` at: `0`, `0`
 * **Elevator**
   * Start `kP` at: `10`
-  * Which means: 10 V per meter of error, 1 V at 10 cm off
+  * Which means: 10V per meter of error, 1V at 10cm off
   * Start `kI`, `kD` at: `0`, `0`
 * **Flywheel, roller**
   * Start `kP` at: `0.1`
-  * Which means: 0.1 V per rotation per second of error, 1 V at 600 RPM off
+  * Which means: 0.1V per rotation per second of error, 1V at 600RPM off
   * Start `kI`, `kD` at: `0`, `0`
 
 Graph the position (or velocity) against the setpoint and make small moves:
@@ -158,7 +157,7 @@ An encoder's own range has its own limits: see [`withWrapping`](encoders.md#with
 
 Caps the voltage the closed loop controller may ask for.
 
-<figure><img src="../../../.gitbook/assets/smc-max-voltage.png" alt="A graph of closed loop output against time. The controller asks for nearly 12 volts at the start of a move, but the motor only gets the 6 volt maximum until the request drops below it."><figcaption><p>A 6 V maximum on a move that asked for more.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/smc-max-voltage.png" alt="A graph of closed loop output against time. The controller asks for nearly 12 volts at the start of a move, but the motor only gets the 6 volt maximum until the request drops below it."><figcaption><p>A 6V maximum on a move that asked for more.</p></figcaption></figure>
 
 For example:
 
@@ -176,11 +175,11 @@ For example:
 
 ## Where the loop runs
 
-Some loops run on the motor controller at 1 kHz, and some on the SystemCore, every 20 ms by default. Gains found for one don't carry over to the other. See [Where the closed loop runs](../../../understanding/where-the-closed-loop-runs.md).
+Some loops run on the motor controller at 1 kHz, and some on the SystemCore, every 20ms by default. Gains found for one don't carry over to the other. See [Where the closed loop runs](../../../understanding/where-the-closed-loop-runs.md).
 
 ## `withClosedLoopControlPeriod`
 
-Changes how often the SystemCore loop runs. The default is 20 ms. It does not change a loop that runs on the motor controller: that period is fixed at 1 ms (1 kHz).
+Changes how often the SystemCore loop runs. The default is 20ms. It does not change a loop that runs on the motor controller: that period is fixed at 1ms (1 kHz).
 
 For example:
 
@@ -216,3 +215,9 @@ It turns on by itself when you give a distance profile, a distance exponential p
 ## Code reference
 
 * [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)
+
+[^1]: kP, in volts per rotation of error (per meter if distance based).
+
+[^2]: kI, in volts per rotation-second of error. Usually 0.
+
+[^3]: kD, in volts per rotation per second. Damps overshoot.

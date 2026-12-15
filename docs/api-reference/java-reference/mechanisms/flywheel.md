@@ -113,7 +113,7 @@ public Command runTo(LinearVelocity velocity, LinearVelocity tolerance)
 public Command runTo(Supplier<LinearVelocity> velocity, LinearVelocity tolerance)
 ```
 
-Sets the velocity setpoint and ends once the wheel is within `tolerance` (debounced 0.1 s). The setpoint stays active after the command ends, unless a default command replaces it. Supplier overloads read the supplier once when the command starts. `LinearVelocity` overloads need the [`FlyWheelConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/FlyWheelConfig.html) diameter.
+Sets the velocity setpoint and ends once the wheel is within `tolerance` (debounced 0.1s). The setpoint stays active after the command ends, unless a default command replaces it. Supplier overloads read the supplier once when the command starts. `LinearVelocity` overloads need the [`FlyWheelConfig`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/config/FlyWheelConfig.html) diameter.
 
 | Name        | Type                                 | Description                                      |
 | ----------- | ------------------------------------ | ------------------------------------------------ |

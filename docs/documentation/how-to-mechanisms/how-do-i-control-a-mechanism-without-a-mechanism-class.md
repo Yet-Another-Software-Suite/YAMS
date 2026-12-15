@@ -289,7 +289,7 @@ Each motor's simulation runs on its own, from the moment of inertia in its confi
 ## Check it
 
 1. Start the simulation and open **NetworkTables > Mechanisms** in your dashboard. There is one entry per motor: `TopWheel` and `BottomWheel`.
-2. Hold the right trigger. `TopWheel`'s `mechanism/velocity` should rise to about 41.7 rotations per second (2500 RPM), and `BottomWheel`'s to about 58.3 (3500 RPM), **at the same time**.
+2. Hold the right trigger. `TopWheel`'s `mechanism/velocity` should rise to about 41.7 rotations per second (2500RPM), and `BottomWheel`'s to about 58.3 (3500RPM), **at the same time**.
 3. Release it. Both coast down.
 
 ## If it did not work

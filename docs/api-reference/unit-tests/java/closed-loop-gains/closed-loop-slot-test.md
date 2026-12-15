@@ -9,7 +9,7 @@ Checks that every motor controller runs the gains of the selected closed loop sl
 
 * Uses the shared `ClosedLoopCases` helper: SPARK MAX and SPARK Flex (4 slots), TalonFX and TalonFXS (3 slots), Nova (2 slots) and A301 (4 slots).
 * Slot gains grow with the slot number: kP is 2.5, 5, 7.5 and 10, kV is 0.25, 0.5, 0.75 and 1, and kS is 0.05, 0.1, 0.15 and 0.2.
-* The mechanism has a 1000 kg m² moment of inertia, so it barely moves while a gain is measured. The simulated battery is reset to 12 V.
+* The mechanism has a 1000kg m² moment of inertia, so it barely moves while a gain is measured. The simulated battery is reset to 12V.
 
 ## Tests
 

@@ -15,7 +15,7 @@ Four things are added in this step:
 * **[`zeroOdometryHeading()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro)**, a button that makes the way the robot faces now its "forward".
 
 {% hint style="success" %}
-**In a hurry?** Jump to [the complete file](driving.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](driving.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 {% stepper %}
@@ -32,11 +32,9 @@ The command is called `driveFieldRelative`, not [`drive`](https://yams.yassrobot
 {% tab title="Java, Commands v2" %}
 In `subsystems/SwerveSubsystem.java`:
 
-{% code title="subsystems/SwerveSubsystem.java" %}
-```java
-/** Drive with field relative chassis speeds. */
-public Command driveFieldRelative(Supplier<ChassisVelocities> speedsSupplier) {
-  return run(() -> drive.setFieldRelativeChassisSpeeds(speedsSupplier.get()))
+<pre class="language-java" data-title="subsystems/SwerveSubsystem.java"><code class="lang-java">/** Drive with field relative chassis speeds. */
+public Command driveFieldRelative(Supplier&lt;ChassisVelocities&gt; speedsSupplier) {
+  return run(() -&gt; drive.setFieldRelativeChassisSpeeds(speedsSupplier.get()))
       .withName("Field Oriented Drive");
 }
 
@@ -46,28 +44,25 @@ public SwerveInputStream getChassisSpeedsSupplier(DoubleSupplier translationX, D
   return SwerveInputStream.of(drive, translationX, translationY)
       .withControllerRotationAxis(rotation)
       // What a full stick means. 1 m/s is slow on purpose, for the first drives.
-      .withMaximumLinearVelocity(MetersPerSecond.of(1))
-      .withMaximumAngularVelocity(DegreesPerSecond.of(360))
+      .withMaximumLinearVelocity(MetersPerSecond.of(<a data-footnote-ref href="#user-content-fn-1" title="note">1</a>))
+      .withMaximumAngularVelocity(DegreesPerSecond.of(<a data-footnote-ref href="#user-content-fn-2" title="note">360</a>))
       // Ignore a stick that is barely off center.
-      .withDeadband(0.05)
+      .withDeadband(<a data-footnote-ref href="#user-content-fn-3" title="note">0.05</a>)
       // Cube the sticks, for finer control at low speed.
       .withCubeTranslationControllerAxis()
       .withCubeRotationControllerAxis()
       // Publish the stream's inputs and outputs, and allow live tuning of it.
       .withTelemetry("Driver", TelemetryVerbosity.HIGH);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/SwerveMechanism.java`:
 
-{% code title="mechanisms/SwerveMechanism.java" %}
-```java
-/** Drive with field relative chassis speeds. */
-public Command driveFieldRelative(Supplier<ChassisVelocities> speedsSupplier) {
-  return run(coroutine -> {
+<pre class="language-java" data-title="mechanisms/SwerveMechanism.java"><code class="lang-java">/** Drive with field relative chassis speeds. */
+public Command driveFieldRelative(Supplier&lt;ChassisVelocities&gt; speedsSupplier) {
+  return run(coroutine -&gt; {
     while (true) {
       drive.setFieldRelativeChassisSpeeds(speedsSupplier.get());
       coroutine.yield();
@@ -81,18 +76,17 @@ public SwerveInputStream getChassisSpeedsSupplier(DoubleSupplier translationX, D
   return SwerveInputStream.of(drive, translationX, translationY)
       .withControllerRotationAxis(rotation)
       // What a full stick means. 1 m/s is slow on purpose, for the first drives.
-      .withMaximumLinearVelocity(MetersPerSecond.of(1))
-      .withMaximumAngularVelocity(DegreesPerSecond.of(360))
+      .withMaximumLinearVelocity(MetersPerSecond.of(<a data-footnote-ref href="#user-content-fn-1" title="note">1</a>))
+      .withMaximumAngularVelocity(DegreesPerSecond.of(<a data-footnote-ref href="#user-content-fn-2" title="note">360</a>))
       // Ignore a stick that is barely off center.
-      .withDeadband(0.05)
+      .withDeadband(<a data-footnote-ref href="#user-content-fn-3" title="note">0.05</a>)
       // Cube the sticks, for finer control at low speed.
       .withCubeTranslationControllerAxis()
       .withCubeRotationControllerAxis()
       // Publish the stream's inputs and outputs, and allow live tuning of it.
       .withTelemetry("Driver", TelemetryVerbosity.HIGH);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -112,34 +106,29 @@ std::optional<yams::mechanisms::swerve::utility::SwerveInputStream<4>> m_inputSt
 
 In `cpp/subsystems/SwerveSubsystem.cpp`:
 
-{% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
-```cpp
-wpi::cmd::CommandPtr SwerveSubsystem::DriveWithSticks(std::function<double()> translationX,
-                                                      std::function<double()> translationY,
-                                                      std::function<double()> rotation) {
+<pre class="language-cpp" data-title="cpp/subsystems/SwerveSubsystem.cpp"><code class="lang-cpp">wpi::cmd::CommandPtr SwerveSubsystem::DriveWithSticks(std::function&lt;double()&gt; translationX,
+                                                      std::function&lt;double()&gt; translationY,
+                                                      std::function&lt;double()&gt; rotation) {
   m_inputStream.emplace(
-      utility::SwerveInputStream<4>::Of(m_drive.value(), translationX, translationY)
+      utility::SwerveInputStream&lt;4&gt;::Of(m_drive.value(), translationX, translationY)
           .WithControllerRotationAxis(rotation)
           // What a full stick means. 1 m/s is slow on purpose, for the first drives.
-          .WithMaximumLinearVelocity(1_mps)
-          .WithMaximumAngularVelocity(360_deg_per_s)
+          .WithMaximumLinearVelocity(<a data-footnote-ref href="#user-content-fn-1" title="note">1_mps</a>)
+          .WithMaximumAngularVelocity(<a data-footnote-ref href="#user-content-fn-2" title="note">360_deg_per_s</a>)
           // Ignore a stick that is barely off center.
-          .WithDeadband(0.05)
+          .WithDeadband(<a data-footnote-ref href="#user-content-fn-3" title="note">0.05</a>)
           // Cube the sticks, for finer control at low speed.
           .WithCubeTranslationControllerAxis()
           .WithCubeRotationControllerAxis()
           // Publish the stream's inputs and outputs, and allow live tuning of it.
           .WithTelemetry("Driver", Cfg::TelemetryVerbosity::HIGH));
 
-  return Run([this] { m_drive->SetFieldRelativeChassisSpeeds(m_inputStream->Get()); })
+  return Run([this] { m_drive-&gt;SetFieldRelativeChassisSpeeds(m_inputStream-&gt;Get()); })
       .WithName("Field Oriented Drive");
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Set the two maximum velocities to what a full stick should mean on your robot. Keep 1 m/s until the robot has driven on the ground in [Step 5](real-robot.md), then raise it.
 
 Want the details? [Swerve Input Stream](../../reference/swerve-input-stream/)
 
@@ -291,40 +280,34 @@ drive.setDefaultCommand(drive.driveFieldRelative(
 
 In `RobotContainer.java`, in `configureBindings()`:
 
-{% code title="RobotContainer.java: in configureBindings()" %}
-```java
-// Drive to a pose on the field while the left bumper is held.
+<pre class="language-java" data-title="RobotContainer.java: in configureBindings()"><code class="lang-java">// Drive to a pose on the field while the left bumper is held.
 driverController.leftBumper().whileTrue(drive.driveToPose(
-    new Pose2d(Meters.of(3), Meters.of(3), Rotation2d.fromDegrees(30))));
+    new Pose2d(Meters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">3</a>), Meters.of(<a data-footnote-ref href="#user-content-fn-6" title="note">3</a>), Rotation2d.fromDegrees(<a data-footnote-ref href="#user-content-fn-7" title="note">30</a>))));
 
 // Press the top face button to make the way the robot faces now "forward".
-driverController.faceUp().onTrue(drive.zeroOdometryHeading());
-```
-{% endcode %}
+driverController.faceUp().onTrue(drive.<a data-footnote-ref href="#user-content-fn-5">zeroOdometryHeading</a>());
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `ExampleTeleop.java`, in the constructor `ExampleTeleop(Robot robot)`:
 
-{% code title="ExampleTeleop.java: in the constructor, ExampleTeleop(Robot robot)" %}
-```java
-// The left stick translates and the right stick's X axis rotates.
+<pre class="language-java" data-title="ExampleTeleop.java: in the constructor, ExampleTeleop(Robot robot)"><code class="lang-java">// The left stick translates and the right stick's X axis rotates.
 // Pushing a stick forward or left reads negative, so negate each axis to match
 // WPILib's convention: +X forward, +Y left, counterclockwise positive.
 robot.drive.setDefaultCommand(robot.drive.driveFieldRelative(
     robot.drive.getChassisSpeedsSupplier(
-        () -> -robot.exampleController.getLeftY(),
-        () -> -robot.exampleController.getLeftX(),
-        () -> -robot.exampleController.getRightX())));
+        () -&gt; -robot.exampleController.getLeftY(),
+        () -&gt; -robot.exampleController.getLeftX(),
+        () -&gt; -robot.exampleController.getRightX())));
 
 // Drive to a pose on the field while the left bumper is held.
 robot.exampleController.leftBumper().whileTrue(robot.drive.driveToPose(
-    new Pose2d(Meters.of(3), Meters.of(3), Rotation2d.fromDegrees(30))));
+    new Pose2d(Meters.of(<a data-footnote-ref href="#user-content-fn-4" title="note">3</a>), Meters.of(<a data-footnote-ref href="#user-content-fn-6" title="note">3</a>), Rotation2d.fromDegrees(<a data-footnote-ref href="#user-content-fn-7" title="note">30</a>))));
 
 // Press the top face button to make the way the robot faces now "forward".
-robot.exampleController.faceUp().onTrue(robot.drive.zeroOdometryHeading());
-```
-{% endcode %}
+robot.exampleController.faceUp().onTrue(robot.drive.<a data-footnote-ref href="#user-content-fn-5">zeroOdometryHeading</a>());
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -352,20 +335,15 @@ drive.SetDefaultCommand(drive.DriveWithSticks(
 
 In `cpp/RobotContainer.cpp`, in `ConfigureBindings()`:
 
-{% code title="cpp/RobotContainer.cpp: in ConfigureBindings()" %}
-```cpp
-// Drive to a pose on the field while the left bumper is held.
+<pre class="language-cpp" data-title="cpp/RobotContainer.cpp: in ConfigureBindings()"><code class="lang-cpp">// Drive to a pose on the field while the left bumper is held.
 driverController.LeftBumper().WhileTrue(
-    drive.DriveToPose(wpi::math::Pose2d{3_m, 3_m, wpi::math::Rotation2d{30_deg}}));
+    drive.DriveToPose(wpi::math::Pose2d{<a data-footnote-ref href="#user-content-fn-4" title="note">3_m</a>, <a data-footnote-ref href="#user-content-fn-6" title="note">3_m</a>, wpi::math::Rotation2d{<a data-footnote-ref href="#user-content-fn-7" title="note">30_deg</a>}}));
 
 // Press the top face button to make the way the robot faces now "forward".
-driverController.FaceUp().OnTrue(drive.ZeroOdometryHeading());
-```
-{% endcode %}
+driverController.FaceUp().OnTrue(drive.<a data-footnote-ref href="#user-content-fn-5">ZeroOdometryHeading</a>());
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Change the pose to somewhere useful on your field, and bind `lock()` to a button if you want it. The zero heading button can be any button the driver will not press by accident.
 {% endstep %}
 {% endstepper %}
 
@@ -1252,7 +1230,7 @@ In simulation, [`drive.getSimPose()`](https://yams.yassrobotics.com/api-referenc
 3. Show the field. In AdvantageScope (**File > Connect to Simulator**), drag `NT:/Mechanisms/swerve/pose` onto a **2D Field** tab. On an Elastic dashboard, add `NT:/Mechanisms/swerve/field` instead: it is the `Field2d` from [`drive.getField2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose).
 4. Press **Teleoperated** in the Sim GUI's **Robot State**. In Commands v3, pick the `ExampleTeleop` op mode first.
 
-**What you should see:** left stick forward drives the robot away from the blue alliance wall at up to 1 m/s. Left stick left drives it toward the left of the field as seen from the blue driver station, and right stick left turns it counter-clockwise. Hold the left bumper and it drives to (3, 3), facing 30 degrees.
+**What you should see:** left stick forward drives the robot toward the blue alliance (+X) at up to 1m/s. Left stick left drives it toward the scoring table (+Y), and right stick left turns it counter-clockwise. Hold the left bumper and it drives to (3, 3), facing 30 degrees.
 
 **If not:**
 
@@ -1268,3 +1246,17 @@ More fixes are on [Troubleshooting](../troubleshooting.md).
 
 * [Swerve Input Stream](../../reference/swerve-input-stream/): everything the stream can do, including heading control and aiming
 * [Swerve Drive](../../understanding/swerve-drive/): vision measurements, odometry, auto-align and more
+
+[^1]: 1m/s at full stick, slow for the first drives.
+
+[^2]: 360° per second at full stick.
+
+[^3]: Stick values under 5% count as 0.
+
+[^4]: 3m along X, toward the blue alliance. Pick a useful spot on your field.
+
+[^5]: Makes the way the robot faces now 0°.
+
+[^6]: 3m along Y, toward the scoring table.
+
+[^7]: 30°: the heading to face.

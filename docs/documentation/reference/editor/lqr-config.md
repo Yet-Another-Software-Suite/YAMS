@@ -120,15 +120,15 @@ Smaller `qelms` reaches speed faster. In C++: `WithFlywheelSystem(motor, moi, re
 
 ## `withControlEffort`
 
-The voltage the LQR treats as acceptable, its "relms". Default 12 V. Lower it for a gentler response that uses less voltage; raise it, up to 12 V, for a faster one. [`withRelms(...)`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods) is the same setting. In C++: `WithRElems({12.0})`.
+The voltage the LQR treats as acceptable, its "relms". Default 12V. Lower it for a gentler response that uses less voltage; raise it, up to 12V, for a faster one. [`withRelms(...)`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config#builder-methods) is the same setting. In C++: `WithRElems({12.0})`.
 
 ## `withMaxVoltage`
 
-The most voltage the LQR outputs. Default 12 V. Lower it to cap the output, for example to 10 V for headroom. In C++: `WithMaxVoltage(12_V)`.
+The most voltage the LQR outputs. Default 12V. Lower it to cap the output, for example to 10V for headroom. In C++: `WithMaxVoltage(12_V)`.
 
 ## The loop period
 
-The LQR's model is worked out for a 20 ms period, the default closed loop control period. Java has no setter, so keep the default period with an LQR. [`withClosedLoopControlPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) changes how often the loop runs, but not the period the LQR was built for. The Talon wrappers refuse it. In C++, `WithPeriod(...)` sets it.
+The LQR's model is worked out for a 20ms period, the default closed loop control period. Java has no setter, so keep the default period with an LQR. [`withClosedLoopControlPeriod`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) changes how often the loop runs, but not the period the LQR was built for. The Talon wrappers refuse it. In C++, `WithPeriod(...)` sets it.
 
 ## `withAggressiveness` and `withMeasurementDelay`
 

@@ -29,7 +29,7 @@ YAMS only measures the carriage's height, [`getHeight()`](https://yams.yassrobot
 
 In a cascading elevator, every stage is rigged to the one below it, so every stage moves at once. Use [`getCascadePose3d()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation). Each stage moves its share of the carriage's height (its travel divided by the total travel), on top of the stage below it.
 
-For example, take stages of 0.6 m, 0.6 m and 0.5 m. A carriage at 0.85 m (halfway) puts stage 1 at 0.3 m, stage 2 at 0.6 m, and the carriage at 0.85 m.
+For example, take stages of 0.6m, 0.6m and 0.5m. A carriage at 0.85m (halfway) puts stage 1 at 0.3m, stage 2 at 0.6m, and the carriage at 0.85m.
 
 <figure><img src="../../.gitbook/assets/howto-elevator-cascade-stages.gif" alt="Animation of a cascading elevator with a fixed stage, stage 1, stage 2 and a carriage, rising from 0 to 1.7 meters and back down. Every stage moves at the same time. A bar for each stage shows how far it has moved along the stage below it, and all three bars fill and empty together. At 0.9 meters stage 1 is at 0.32 meters, stage 2 at 0.64 meters and the carriage at 0.9 meters."><figcaption><p>A cascading elevator: every stage is always the same fraction of the way up the stage below it.</p></figcaption></figure>
 
@@ -39,13 +39,13 @@ In a continuous elevator one rope runs through every stage, so the stages move o
 
 **Carriage first: [`getContinuousPose3d(true)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation).** The carriage rises its whole travel first, then the stage below it, and so on out to the stage nearest the fixed stage. Going down, the stage nearest the fixed stage lowers first, and the carriage last.
 
-With the same stages, a carriage at 0.85 m has risen its whole 0.5 m, and stage 2 the other 0.35 m. So stage 1 is at 0 m, stage 2 at 0.35 m, and the carriage at 0.85 m.
+With the same stages, a carriage at 0.85m has risen its whole 0.5m, and stage 2 the other 0.35m. So stage 1 is at 0m, stage 2 at 0.35m, and the carriage at 0.85m.
 
 <figure><img src="../../.gitbook/assets/howto-elevator-continuous-stages.gif" alt="Animation of a continuous elevator with a fixed stage, stage 1, stage 2 and a carriage, rising from 0 to 1.7 meters and back down. The carriage rises its whole 0.5 meters first while the stages stay down, then stage 2 rises its 0.6 meters, then stage 1. Coming down, stage 1 lowers first, then stage 2, then the carriage."><figcaption><p>A continuous elevator that moves the carriage first: <code>getContinuousPose3d(true)</code>.</p></figcaption></figure>
 
 **Carriage last: [`getContinuousPose3d(false)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#visualization-and-simulation).** The stage nearest the fixed stage rises its whole travel first, then the next, and the carriage last. Going down, the carriage lowers first, and the stage nearest the fixed stage last.
 
-With the same stages, a carriage at 0.85 m has stage 1 at the top of its 0.6 m, and stage 2 has risen the other 0.25 m. So stage 1 is at 0.6 m, and stage 2 and the carriage are both at 0.85 m.
+With the same stages, a carriage at 0.85m has stage 1 at the top of its 0.6m, and stage 2 has risen the other 0.25m. So stage 1 is at 0.6m, and stage 2 and the carriage are both at 0.85m.
 
 <figure><img src="../../.gitbook/assets/howto-elevator-continuous-carriage-last-stages.gif" alt="Animation of a continuous elevator with a fixed stage, stage 1, stage 2 and a carriage, rising from 0 to 1.7 meters and back down. Stage 1 rises its whole 0.6 meters first, carrying stage 2 and the carriage with it, then stage 2 rises its 0.6 meters, then the carriage its 0.5 meters. Coming down, the carriage lowers first, then stage 2, then stage 1."><figcaption><p>A continuous elevator that moves the carriage last: <code>getContinuousPose3d(false)</code>.</p></figcaption></figure>
 {% endstep %}

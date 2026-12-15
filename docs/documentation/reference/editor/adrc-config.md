@@ -53,7 +53,7 @@ What kind of mechanism the ADRC drives. Required: there is no default, and build
 
 ## `withSettlingTime`
 
-How quickly the mechanism should reach its setpoint. Default 0.2 s; must be finite and positive.
+How quickly the mechanism should reach its setpoint. Default 0.2s; must be finite and positive.
 
 It sets the feedback bandwidth, `2 × (order + 1) ÷ settling time` radians per second, and the observer runs at four times that. It is the main thing to tune: see [Tune the settling time](../../how-to-tuning/how-do-i-use-adrc.md#tune-the-settling-time). Live tunable.
 

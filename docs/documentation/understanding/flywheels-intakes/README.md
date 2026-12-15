@@ -113,7 +113,7 @@ The gains (`kP` of 0.1, `kS` of 0.1, `kV` of 0.12) are placeholders. In simulati
 
 ## Control a flywheel
 
-A flywheel takes speed targets: [`flywheel.run(RPM.of(3000))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity) spins at 3000 RPM until interrupted, [`flywheel.runTo(RPM.of(3000), RPM.of(100))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#runto-angularvelocity-velocity-angularvelocity-tolerance) ends once it is at speed, and [`flywheel.getSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#state-queries) reads how fast it is going. [Mechanism commands and setpoints](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
+A flywheel takes speed targets: [`flywheel.run(RPM.of(3000))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity) spins at 3000RPM until interrupted, [`flywheel.runTo(RPM.of(3000), RPM.of(100))`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#runto-angularvelocity-velocity-angularvelocity-tolerance) ends once it is at speed, and [`flywheel.getSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#state-queries) reads how fast it is going. [Mechanism commands and setpoints](../../reference/controlling-a-mechanism.md) lists every command, setpoint function and check, and [When mechanism commands end](../run-vs-runto.md) explains how they work with a default command.
 
 A shooter subsystem usually wraps them in a few command factories:
 
@@ -193,7 +193,7 @@ controller.rightTrigger().whileTrue(shooter.spin(RPM.of(3000)));
 controller.rightTrigger().and(shooter.atSpeed(RPM.of(3000))).whileTrue(feeder.feed());
 ```
 
-While the trigger is held the shooter holds 3000 RPM, and the feeder only runs while the shooter is within 100 RPM of it. On release, both default commands take over. [How do I shoot with a shooter?](../../how-to-mechanisms/how-to-shoot-with-a-shooter.md) walks through it, and [Double FlyWheel](../../tutorials/double-flywheel/) covers two wheels spinning at different speeds.
+While the trigger is held the shooter holds 3000RPM, and the feeder only runs while the shooter is within 100RPM of it. On release, both default commands take over. [How do I shoot with a shooter?](../../how-to-mechanisms/how-to-shoot-with-a-shooter.md) walks through it, and [Double FlyWheel](../../tutorials/double-flywheel/) covers two wheels spinning at different speeds.
 
 ## When a flywheel will not reach its speed
 

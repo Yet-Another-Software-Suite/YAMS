@@ -14,32 +14,12 @@ Takes one of WPILib's three feedforward classes.
 
 <figure><img src="../../../.gitbook/assets/smc-feedforward-types.png" alt="Three feedforward types. SimpleMotorFeedforward, for flywheels, rollers and turrets, has kS, kV and kA and nothing to hold up. ArmFeedforward, for arms and pivots, adds kG times the cosine of the angle. ElevatorFeedforward, for elevators, adds a constant kG."><figcaption><p>The three feedforward types.</p></figcaption></figure>
 
-For example:
+For example, click an ⓘ or underlined name for what it is:
 
-```java
-.withFeedforward(new SimpleMotorFeedforward(0.1, 0.12, 0.01))   // kS, kV, kA
-.withFeedforward(new ArmFeedforward(0.1, 0.35, 1.2, 0.02))      // kS, kG, kV, kA
-.withFeedforward(new ElevatorFeedforward(0.1, 0.4, 3.5, 0.1))   // kS, kG, kV, kA
-```
-
-* **`kS`**
-  * What it is for: The voltage that just overcomes friction.
-  * How to find it: Raise the voltage in steps of about 0.05 V until the mechanism starts to move. [Drive a motor at a voltage](../../../how-to-tuning/live-tuning/#drive-a-motor-at-a-voltage) shows how.
-* **`kG`**
-  * What it is for: The voltage that holds the mechanism against gravity.
-  * How to find it: The voltage at which it neither rises nor falls. For an arm, measure it with the arm level.
-* **`kV`**
-  * What it is for: The voltage per unit of speed.
-  * How to find it: Volts above `kS` divided by the steady speed it gives.
-* **`kA`**
-  * What it is for: The voltage per unit of acceleration.
-  * How to find it: Usually small. Raise it if the mechanism lags at the start of a move.
-
-The units:
-
-* **`kS` and `kG`** are volts.
-* **`kV`** is volts per mechanism rotation per second for `ArmFeedforward` and `SimpleMotorFeedforward`, and volts per meter per second for `ElevatorFeedforward`. A `kV` of 2 on an arm adds 2 V for every rotation per second it moves.
-* **`kA`** is the same, per second squared.
+<pre class="language-java"><code class="lang-java">.withFeedforward(new SimpleMotorFeedforward(<a data-footnote-ref href="#user-content-fn-1" title="note">0.1</a>, <a data-footnote-ref href="#user-content-fn-2" title="note">0.12</a>, <a data-footnote-ref href="#user-content-fn-3" title="note">0.01</a>))
+.withFeedforward(new ArmFeedforward(<a data-footnote-ref href="#user-content-fn-1" title="note">0.1</a>, <a data-footnote-ref href="#user-content-fn-4" title="note">0.35</a>, <a data-footnote-ref href="#user-content-fn-2" title="note">1.2</a>, <a data-footnote-ref href="#user-content-fn-3" title="note">0.02</a>))
+.withFeedforward(new ElevatorFeedforward(<a data-footnote-ref href="#user-content-fn-1" title="note">0.1</a>, <a data-footnote-ref href="#user-content-fn-4" title="note">0.4</a>, <a data-footnote-ref href="#user-content-fn-5" title="note">3.5</a>, <a data-footnote-ref href="#user-content-fn-6" title="note">0.1</a>))
+</code></pre>
 
 Giving an `ElevatorFeedforward` makes the controller [distance based](closed-loop-control.md#withlinearclosedloopcontroller).
 
@@ -53,12 +33,12 @@ These are only places to start, so you can see which way to go. Tune `kS` and `k
 
 * **`kG`**
   * Start at: `0`
-  * Change it: Raise in 0.05 V steps until the arm (held level) or the elevator stays where it is.
+  * Change it: Raise in 0.05V steps until the arm (held level) or the elevator stays where it is.
 * **`kS`**
   * Start at: `0`
-  * Change it: Raise in 0.05 V steps until the mechanism is just about to move, then back off a little.
+  * Change it: Raise in 0.05V steps until the mechanism is just about to move, then back off a little.
 * **`kV`**
-  * Start at: 12 V divided by the mechanism's free speed.
+  * Start at: 12V divided by the mechanism's free speed.
   * Change it: Raise if the speed settles below the setpoint, lower if it settles above.
 * **`kA`**
   * Start at: `0`
@@ -97,13 +77,24 @@ A feedforward can be given a slot, so it switches together with the [PID gains i
 
 For example:
 
-```java
-.withFeedforward(new ArmFeedforward(0.1, 0.35, 1.2), ClosedLoopControllerSlot.SLOT_0)
+<pre class="language-java"><code class="lang-java">.withFeedforward(new ArmFeedforward(0.1, 0.35, 1.2), ClosedLoopControllerSlot.SLOT_0)
 .withFeedforward(new ArmFeedforward(0.1, 0.60, 1.2), ClosedLoopControllerSlot.SLOT_1) // holding a game piece
-```
+</code></pre>
 
 **Supported on:** every supported motor controller.
 
 ## Code reference
 
 * [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)
+
+[^1]: kS, in volts: just enough to overcome friction.
+
+[^2]: kV, in volts per rotation per second.
+
+[^3]: kA, in volts per rotation per second squared. Usually small.
+
+[^4]: kG, in volts: holds the mechanism against gravity.
+
+[^5]: kV, in volts per meter per second.
+
+[^6]: kA, in volts per meter per second squared. Usually small.

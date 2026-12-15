@@ -45,7 +45,7 @@ Open [tuning.yassrobotics.com](https://tuning.yassrobotics.com/), pick **Simulat
 
 <figure><img src="../../.gitbook/assets/live-tuner-tutorial-double-flywheel-mechanism.png" alt="The Mechanism step with UpperFlyWheel as the telemetry name, DoubleFlywheelSubsystem as the Live Tuning command, Flywheel as the type and LowerFlyWheel as the second flywheel"><figcaption><p>Both wheels of the tutorial's shooter, tuned through one <code>Live Tuning</code> command.</p></figcaption></figure>
 
-**Check it:** the telemetry card shows both wheels at 0 RPM.
+**Check it:** the telemetry card shows both wheels at 0RPM.
 {% endstep %}
 
 {% step %}
@@ -55,12 +55,12 @@ The inversions are checked one wheel at a time, starting with `UpperFlyWheel`.
 
 1. Tick every item on the pre-motion checklist, leave **Current trip (A)** at 40, and press **Continue**.
 2. Tick the confirmation and press **Start voltage control**.
-3. Drag the voltage slider to the right and hold it. The upper wheel spins up. Let go once **Positive voltage moves forward** is ticked: the slider goes back to 0 V.
-4. If the wheel does not spin with the slider all the way to the right, raise the number at the slider's right end a little. It starts at 1.00 V.
+3. Drag the voltage slider to the right and hold it. The upper wheel spins up. Let go once **Positive voltage moves forward** is ticked: the slider goes back to 0V.
+4. If the wheel does not spin with the slider all the way to the right, raise the number at the slider's right end a little. It starts at 1.00V.
 5. Press **Finish check**. `UpperFlyWheel` now reads **passed**.
 6. Choose `LowerFlyWheel` under **Wheel**, press **Start voltage control**, and do the same.
 
-<figure><img src="../../.gitbook/assets/live-tuner-tutorial-double-flywheel-inversions-upper.png" alt="Checking the upper wheel: the slider held at 1.00 V, the speed at 502 RPM, and Positive voltage moves forward ticked"><figcaption><p>The upper wheel spins forward at 1 V. The lower wheel is checked the same way next.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/live-tuner-tutorial-double-flywheel-inversions-upper.png" alt="Checking the upper wheel: the slider held at 1.00 V, the speed at 502 RPM, and Positive voltage moves forward ticked"><figcaption><p>The upper wheel spins forward at 1V. The lower wheel is checked the same way next.</p></figcaption></figure>
 
 **Check it:** both wheels read **passed**, and the Live tune card opens. If the Live Tuner warns that a wheel's speed went the wrong way, that wheel's [`withMotorInverted`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) in step 1 is wrong.
 {% endstep %}
@@ -73,11 +73,11 @@ Press **Start Live Tuning**. The speeds and gains you send are now applied to bo
 `kV` is how many volts the motor needs for each rotation per second of wheel speed. Get it right and the wheel reaches its speed on feedforward alone.
 
 1. On the Settings card, choose `UpperFlyWheel` under **Wheel**. On its **Gains** tab, type `0` into **kP** and `0` into **kS**. The simulation has no friction, so it needs no `kS`.
-2. On the **Setpoints** tab, press **Both 3000 RPM**.
-3. Watch the upper wheel, the solid line on the graph. Type `0.1` into **kV**: the wheel settles well below 3000 RPM.
+2. On the **Setpoints** tab, press **Both 3000RPM**.
+3. Watch the upper wheel, the solid line on the graph. Type `0.1` into **kV**: the wheel settles well below 3000RPM.
 4. Raise **kV** a little at a time until the measured speed settles on the setpoint. For a Kraken X60 at 1:1 it ends up near `0.12`. If the wheel settles above the setpoint, lower it.
 
-<figure><img src="../../.gitbook/assets/live-tuner-tutorial-double-flywheel-kv.png" alt="Both wheels at a 3000 RPM setpoint. The upper wheel, solid, sat near 2500 RPM with kV at 0.1, then rose to 3016 RPM when kV was raised to 0.12. The lower wheel, dashed, still has its starting gains and runs at 3035 RPM"><figcaption><p>The upper wheel's <code>kV</code> raised from 0.1 to 0.12: it climbs from about 2500 RPM onto 3000 RPM.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/live-tuner-tutorial-double-flywheel-kv.png" alt="Both wheels at a 3000 RPM setpoint. The upper wheel, solid, sat near 2500 RPM with kV at 0.1, then rose to 3016 RPM when kV was raised to 0.12. The lower wheel, dashed, still has its starting gains and runs at 3035 RPM"><figcaption><p>The upper wheel's <code>kV</code> raised from 0.1 to 0.12: it climbs from about 2500RPM onto 3000RPM.</p></figcaption></figure>
 
 **Check it:** the upper wheel settles within a few RPM of 3000, with `kP` still at 0.
 {% endstep %}
@@ -88,7 +88,7 @@ Press **Start Live Tuning**. The speeds and gains you send are now applied to bo
 The two wheels are alike, so the lower wheel needs the same gains.
 
 1. With `UpperFlyWheel` still chosen on the Settings card, press **Copy these gains to LowerFlyWheel**. It copies the feedback, the feedforward and the motion profile, but not the current limits.
-2. Press **Both 2000 RPM**, then **Both 3000 RPM**.
+2. Press **Both 2000RPM**, then **Both 3000RPM**.
 
 <figure><img src="../../.gitbook/assets/live-tuner-tutorial-double-flywheel-gains-copy.png" alt="The Settings card with UpperFlyWheel chosen: kP 0, kS 0 and kV 0.12, each with its old value under it, and the Copy these gains to LowerFlyWheel button"><figcaption><p>The upper wheel's gains, ready to copy to the lower wheel.</p></figcaption></figure>
 
@@ -105,7 +105,7 @@ The two wheels are alike, so the lower wheel needs the same gains.
 3. Raise **kP** a step at a time (0.2, 0.3, ...), copying it to the lower wheel each time. Each step should make the wheels reach the new speed a little faster.
 4. Stop, and press **was** to go back one step, when the speed overshoots the setpoint or the line gets jittery.
 
-<figure><img src="../../.gitbook/assets/live-tuner-tutorial-double-flywheel-alternate.png" alt="Alternate setpoints on, switching both wheels between 2000 and 3000 RPM with kP at 0.2: both lines follow each step"><figcaption><p><code>kP</code> 0.2 on both wheels, alternating between 2000 and 3000 RPM.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/live-tuner-tutorial-double-flywheel-alternate.png" alt="Alternate setpoints on, switching both wheels between 2000 and 3000 RPM with kP at 0.2: both lines follow each step"><figcaption><p><code>kP</code> 0.2 on both wheels, alternating between 2000 and 3000RPM.</p></figcaption></figure>
 
 **Check it:** both wheels reach each new speed quickly and settle on it without bouncing around it. Press **Space** to stop when you are done.
 {% endstep %}
@@ -126,7 +126,7 @@ One `Live Tuning` command covers both wheels, so start it once. Then:
 
 1. Type `0` into `closedloop/feedback/kP` and `closedloop/feedforward/kS` under both wheels.
 2. Type `3000` into `closedloop/setpoint/velocity` under both wheels.
-3. Raise `closedloop/feedforward/kV` under `UpperFlyWheel` until its `mechanism/velocity` settles on 50 (3000 RPM is 50 rotations per second). Type the same `kV` under `LowerFlyWheel`.
+3. Raise `closedloop/feedforward/kV` under `UpperFlyWheel` until its `mechanism/velocity` settles on 50 (3000RPM is 50 rotations per second). Type the same `kV` under `LowerFlyWheel`.
 4. Raise `closedloop/feedback/kP` on both wheels, a step at a time, while you move the setpoints between `2000` and `3000`.
 {% endtab %}
 {% endtabs %}
@@ -186,7 +186,7 @@ const Feedforward simFeedforward{0_V, wpi::units::unit_t<Feedforward::kv_unit>{0
 
 The numbers above are an example. Use the ones you found.
 
-**Check it:** restart the simulation and enable it. Press **A**: both wheels reach 3000 RPM quickly and hold it. Press **B** and **X**: each wheel reaches its own speed of the backspin or topspin shot.
+**Check it:** restart the simulation and enable it. Press **A**: both wheels reach 3000RPM quickly and hold it. Press **B** and **X**: each wheel reaches its own speed of the backspin or topspin shot.
 
 ## If it did not work
 
@@ -205,5 +205,5 @@ Put it on the robot with [the arm's step 6: Run it on the robot](../arm/robot.md
 * The CAN IDs are the two `TalonFX`s from step 1.
 * A flywheel has no starting position and no soft limits, so skip those parts.
 * For the direction check, positive should spin each wheel the way that throws a game piece **out**.
-* On the first enable, press **A** (3000 RPM on both wheels) before you try the spin shots.
+* On the first enable, press **A** (3000RPM on both wheels) before you try the spin shots.
 * Tune `kS`, then `kV`, then `kP` again on the robot. Friction means real wheels need some `kS`. Copy the robot's numbers into [`withClosedLoopController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control).

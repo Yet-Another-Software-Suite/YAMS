@@ -167,7 +167,7 @@ Only continuous wrapping makes the closed loop wrap: PID continuous input, Talon
 | Method                                                                                                                          | Description                                                       |
 | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | `WithSimMotor(wpi::math::DCMotor motor)`                                                                                        | Set the simulation motor model                                    |
-| `WithSimulationPeriod(wpi::units::second_t period)`                                                                             | Rate at which `SimIterate()` steps the physics (default 20 ms)    |
+| `WithSimulationPeriod(wpi::units::second_t period)`                                                                             | Rate at which `SimIterate()` steps the physics (default 20ms)    |
 | `WithMOI(wpi::units::kilogram_square_meter_t moi)`                                                                              | Moment of inertia for simulation                                  |
 | `WithMOI(wpi::units::meter_t length, wpi::units::kilogram_t mass)`                                                              | MOI estimated from arm length and mass                            |
 | `WithStartingPosition(wpi::units::degree_t startingAngle)`                                                                      | Seed position for angular mechanisms                              |

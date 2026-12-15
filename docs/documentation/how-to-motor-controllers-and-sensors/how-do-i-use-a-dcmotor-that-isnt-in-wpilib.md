@@ -16,7 +16,7 @@ First look for a ready-made one:
   * `YMotors.getA301(1)` for the motor inside a FIRST A301. In C++, use `YMotors::A301()` from `yams/motorcontrollers/YMotors.hpp`.
 
 {% hint style="info" %}
-[`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) takes no `DCMotor`. Every A301 has the same motor, so the wrapper always uses `YMotors.getA301(1)`: 13,500 RPM free and 0.078 N·m stalled at 12 V, before the A301's gearbox. FIRST does not publish its currents, so it uses the NEO 550's for now (100 A stalled, 1.4 A free).
+[`A301Wrapper`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/a301-wrapper) takes no `DCMotor`. Every A301 has the same motor, so the wrapper always uses `YMotors.getA301(1)`: 13,500RPM free and 0.078N·m stalled at 12V, before the A301's gearbox. FIRST does not publish its currents, so it uses the NEO 550's for now (100A stalled, 1.4A free).
 {% endhint %}
 
 Use one of those if your motor is listed, and skip the rest of this page. Each is just a call to the `DCMotor` constructor, which you can make yourself for any other motor.
@@ -25,7 +25,7 @@ Use one of those if your motor is listed, and skip the rest of this page. Each i
 {% step %}
 ### Find the datasheet values
 
-You need four numbers, measured at a nominal voltage (usually 12 V): stall torque, stall current, free current and free speed. Get them from the manufacturer's datasheet, or look the motor up on ReCalc:
+You need four numbers, measured at a nominal voltage (usually 12V): stall torque, stall current, free current and free speed. Get them from the manufacturer's datasheet, or look the motor up on ReCalc:
 
 {% embed url="https://www.reca.lc/motors" %}
 
@@ -98,7 +98,7 @@ private final SmartMotorController motor = new SparkWrapper(spark, minion, smcCo
 ## Check it
 
 1. Start the simulation and run the mechanism at full output (for example a [`set(1)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#set-double-dutycycle) command).
-2. Watch the motor's `rotor/velocity` under **NetworkTables > Mechanisms**. With little load it should level off near the motor's free speed: 7200 RPM is 120 rotations per second.
+2. Watch the motor's `rotor/velocity` under **NetworkTables > Mechanisms**. With little load it should level off near the motor's free speed: 7200RPM is 120 rotations per second.
 
 ## If it did not work
 

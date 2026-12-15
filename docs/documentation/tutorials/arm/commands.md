@@ -8,7 +8,7 @@ icon: gamepad
 The [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm) makes commands for you. Your class hands them out, and the buttons schedule them.
 
 {% hint style="success" %}
-**In a hurry?** Jump to [the complete file](commands.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](commands.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 {% stepper %}
@@ -113,8 +113,6 @@ wpi::cmd::CommandPtr ArmSubsystem::Set(double dutycycle) {
 {% endtab %}
 {% endtabs %}
 
-**For your robot:** Rename these to suit your robot, or add more. Each one is a single line.
-
 Want the details? [When mechanism commands end](../../understanding/run-vs-runto.md)
 {% endstep %}
 
@@ -127,16 +125,13 @@ The **default command** runs whenever no other command is using the arm. Here it
 {% tab title="Java, Commands v2" %}
 In `RobotContainer.java`:
 
-{% code title="RobotContainer.java" %}
-```java
-import first.robot.subsystems.ArmSubsystem;
+<pre class="language-java" data-title="RobotContainer.java"><code class="lang-java">import first.robot.subsystems.ArmSubsystem;
 
 private final ArmSubsystem arm = new ArmSubsystem();
 
 // When no other command is using the arm, hold it at 0 degrees.
-arm.setDefaultCommand(arm.run(Degrees.of(0)));
-```
-{% endcode %}
+arm.setDefaultCommand(arm.run(Degrees.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>)));
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
@@ -155,20 +150,17 @@ public Command hold(Angle angle) {
 
 In `Robot.java`:
 
-{% code title="Robot.java" %}
-```java
-public class Robot extends OpModeRobot {
+<pre class="language-java" data-title="Robot.java"><code class="lang-java">public class Robot extends OpModeRobot {
   // ...
 
   public Robot() {
     // When no other command is using the arm, hold it at 0 degrees.
-    arm.setDefaultCommand(arm.hold(Degrees.of(0)));
+    arm.setDefaultCommand(arm.hold(Degrees.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>)));
   }
 
   // ...
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -184,16 +176,11 @@ ArmSubsystem arm;
 
 In `cpp/RobotContainer.cpp`:
 
-{% code title="cpp/RobotContainer.cpp" %}
-```cpp
-// When no other command is using the arm, hold it at 0 degrees.
-arm.SetDefaultCommand(arm.Run(0_deg));
-```
-{% endcode %}
+<pre class="language-cpp" data-title="cpp/RobotContainer.cpp"><code class="lang-cpp">// When no other command is using the arm, hold it at 0 degrees.
+arm.SetDefaultCommand(arm.Run(<a data-footnote-ref href="#user-content-fn-1" title="note">0_deg</a>));
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Choose what your mechanism should do when nobody is asking anything of it.
 {% endstep %}
 
 {% step %}
@@ -207,50 +194,39 @@ arm.SetDefaultCommand(arm.Run(0_deg));
 {% tab title="Java, Commands v2" %}
 In `RobotContainer.java`:
 
-{% code title="RobotContainer.java" %}
-```java
-// Hold an angle while the bottom (A) or right (B) face button is held.
-driverController.faceDown().whileTrue(arm.run(Degrees.of(-5)));
-driverController.faceRight().whileTrue(arm.run(Degrees.of(15)));
+<pre class="language-java" data-title="RobotContainer.java"><code class="lang-java">// Hold an angle while the bottom (A) or right (B) face button is held.
+driverController.faceDown().whileTrue(arm.run(Degrees.of(<a data-footnote-ref href="#user-content-fn-2" title="note">-5</a>)));
+driverController.faceRight().<a data-footnote-ref href="#user-content-fn-4">whileTrue</a>(arm.run(Degrees.of(15)));
 // Drive the arm up or down while the left (X) or top (Y) face button is held.
-driverController.faceLeft().whileTrue(arm.set(0.3));
-driverController.faceUp().whileTrue(arm.set(-0.3));
-```
-{% endcode %}
+driverController.faceLeft().whileTrue(arm.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
+driverController.faceUp().whileTrue(arm.set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `ExampleTeleop.java`:
 
-{% code title="ExampleTeleop.java" %}
-```java
-// Hold an angle while the bottom (A) or right (B) face button is held.
-robot.exampleController.faceDown().whileTrue(robot.arm.setAngle(Degrees.of(-5)));
-robot.exampleController.faceRight().whileTrue(robot.arm.setAngle(Degrees.of(15)));
+<pre class="language-java" data-title="ExampleTeleop.java"><code class="lang-java">// Hold an angle while the bottom (A) or right (B) face button is held.
+robot.exampleController.faceDown().whileTrue(robot.arm.setAngle(Degrees.of(<a data-footnote-ref href="#user-content-fn-2" title="note">-5</a>)));
+robot.exampleController.faceRight().<a data-footnote-ref href="#user-content-fn-4">whileTrue</a>(robot.arm.setAngle(Degrees.of(15)));
 // Drive the arm up or down while the left (X) or top (Y) face button is held.
-robot.exampleController.faceLeft().whileTrue(robot.arm.set(0.3));
-robot.exampleController.faceUp().whileTrue(robot.arm.set(-0.3));
-```
-{% endcode %}
+robot.exampleController.faceLeft().whileTrue(robot.arm.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
+robot.exampleController.faceUp().whileTrue(robot.arm.set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `cpp/RobotContainer.cpp`:
 
-{% code title="cpp/RobotContainer.cpp" %}
-```cpp
-// Hold an angle while the bottom (A) or right (B) face button is held.
-driverController.FaceDown().WhileTrue(arm.Run(-5_deg));
-driverController.FaceRight().WhileTrue(arm.Run(15_deg));
+<pre class="language-cpp" data-title="cpp/RobotContainer.cpp"><code class="lang-cpp">// Hold an angle while the bottom (A) or right (B) face button is held.
+driverController.FaceDown().WhileTrue(arm.Run(<a data-footnote-ref href="#user-content-fn-2" title="note">-5_deg</a>));
+driverController.FaceRight().<a data-footnote-ref href="#user-content-fn-4">WhileTrue</a>(arm.Run(15_deg));
 // Drive the arm up or down while the left (X) or top (Y) face button is held.
-driverController.FaceLeft().WhileTrue(arm.Set(0.3));
-driverController.FaceUp().WhileTrue(arm.Set(-0.3));
-```
-{% endcode %}
+driverController.FaceLeft().WhileTrue(arm.Set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
+driverController.FaceUp().WhileTrue(arm.Set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Pick your own buttons and setpoints. Use `onTrue` instead if one press should start a command that keeps running after the button is released.
 {% endstep %}
 {% endstepper %}
 
@@ -860,3 +836,13 @@ The buttons here use the command that never ends, because a button that is held 
 ## Check it
 
 Build the code. If it builds, every button is bound. Next you run it and press them.
+
+[^1]: 0°, level: what the arm holds when idle.
+
+[^2]: -5°. Pick yours inside the soft limits.
+
+[^3]: 30% power, with the closed loop off.
+
+[^4]: Runs only while the button is held. `onTrue` keeps it running after one press.
+
+[^5]: 30% power the other way.

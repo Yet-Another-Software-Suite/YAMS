@@ -51,7 +51,7 @@ Read the first error in the Driver Station or the simulation console. YAMS names
 
 **It falls, or a flywheel coasts down, while the robot is disabled**
 
-* That is expected. A disabled robot's motors get no power, so the simulation gives them 0 V. When you enable, the closed loop starts from wherever the mechanism ended up.
+* That is expected. A disabled robot's motors get no power, so the simulation gives them 0V. When you enable, the closed loop starts from wherever the mechanism ended up.
 
 **It sags below its setpoint, or an elevator drifts down**
 

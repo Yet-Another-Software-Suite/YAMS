@@ -8,7 +8,7 @@ icon: gamepad
 The [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) makes commands for you. Your class hands them out, and the buttons schedule them.
 
 {% hint style="success" %}
-**In a hurry?** Jump to [the complete file](commands.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](commands.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 {% stepper %}
@@ -113,8 +113,6 @@ wpi::cmd::CommandPtr ElevatorSubsystem::Set(double dutycycle) {
 {% endtab %}
 {% endtabs %}
 
-**For your robot:** Rename these to suit your robot, or add more. Each one is a single line.
-
 Want the details? [When mechanism commands end](../../understanding/run-vs-runto.md)
 {% endstep %}
 
@@ -127,16 +125,13 @@ The **default command** runs whenever no other command is using the elevator. He
 {% tab title="Java, Commands v2" %}
 In `RobotContainer.java`:
 
-{% code title="RobotContainer.java" %}
-```java
-import first.robot.subsystems.ElevatorSubsystem;
+<pre class="language-java" data-title="RobotContainer.java"><code class="lang-java">import first.robot.subsystems.ElevatorSubsystem;
 
 private final ElevatorSubsystem elevator = new ElevatorSubsystem();
 
 // When no other command is using the elevator, hold it at the bottom.
-elevator.setDefaultCommand(elevator.run(Meters.of(0)));
-```
-{% endcode %}
+elevator.setDefaultCommand(elevator.run(Meters.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>)));
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
@@ -155,20 +150,17 @@ public Command hold(Distance height) {
 
 In `Robot.java`:
 
-{% code title="Robot.java" %}
-```java
-public class Robot extends OpModeRobot {
+<pre class="language-java" data-title="Robot.java"><code class="lang-java">public class Robot extends OpModeRobot {
   // ...
 
   public Robot() {
     // When no other command is using the elevator, hold it at the bottom.
-    elevator.setDefaultCommand(elevator.hold(Meters.of(0)));
+    elevator.setDefaultCommand(elevator.hold(Meters.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0</a>)));
   }
 
   // ...
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -184,16 +176,11 @@ ElevatorSubsystem elevator;
 
 In `cpp/RobotContainer.cpp`:
 
-{% code title="cpp/RobotContainer.cpp" %}
-```cpp
-// When no other command is using the elevator, hold it at the bottom.
-elevator.SetDefaultCommand(elevator.Run(0_m));
-```
-{% endcode %}
+<pre class="language-cpp" data-title="cpp/RobotContainer.cpp"><code class="lang-cpp">// When no other command is using the elevator, hold it at the bottom.
+elevator.SetDefaultCommand(elevator.Run(<a data-footnote-ref href="#user-content-fn-1" title="note">0_m</a>));
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Choose what your mechanism should do when nobody is asking anything of it.
 {% endstep %}
 
 {% step %}
@@ -207,50 +194,39 @@ elevator.SetDefaultCommand(elevator.Run(0_m));
 {% tab title="Java, Commands v2" %}
 In `RobotContainer.java`:
 
-{% code title="RobotContainer.java" %}
-```java
-// Hold a height while the bottom (A) or right (B) face button is held.
-driverController.faceDown().whileTrue(elevator.run(Meters.of(0.5)));
-driverController.faceRight().whileTrue(elevator.run(Meters.of(1)));
+<pre class="language-java" data-title="RobotContainer.java"><code class="lang-java">// Hold a height while the bottom (A) or right (B) face button is held.
+driverController.faceDown().whileTrue(elevator.run(Meters.of(<a data-footnote-ref href="#user-content-fn-2" title="note">0.5</a>)));
+driverController.faceRight().<a data-footnote-ref href="#user-content-fn-4">whileTrue</a>(elevator.run(Meters.of(1)));
 // Drive the elevator up or down while the left (X) or top (Y) face button is held.
-driverController.faceLeft().whileTrue(elevator.set(0.3));
-driverController.faceUp().whileTrue(elevator.set(-0.3));
-```
-{% endcode %}
+driverController.faceLeft().whileTrue(elevator.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
+driverController.faceUp().whileTrue(elevator.set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `ExampleTeleop.java`:
 
-{% code title="ExampleTeleop.java" %}
-```java
-// Hold a height while the bottom (A) or right (B) face button is held.
-robot.exampleController.faceDown().whileTrue(robot.elevator.setHeight(Meters.of(0.5)));
-robot.exampleController.faceRight().whileTrue(robot.elevator.setHeight(Meters.of(1)));
+<pre class="language-java" data-title="ExampleTeleop.java"><code class="lang-java">// Hold a height while the bottom (A) or right (B) face button is held.
+robot.exampleController.faceDown().whileTrue(robot.elevator.setHeight(Meters.of(<a data-footnote-ref href="#user-content-fn-2" title="note">0.5</a>)));
+robot.exampleController.faceRight().<a data-footnote-ref href="#user-content-fn-4">whileTrue</a>(robot.elevator.setHeight(Meters.of(1)));
 // Drive the elevator up or down while the left (X) or top (Y) face button is held.
-robot.exampleController.faceLeft().whileTrue(robot.elevator.set(0.3));
-robot.exampleController.faceUp().whileTrue(robot.elevator.set(-0.3));
-```
-{% endcode %}
+robot.exampleController.faceLeft().whileTrue(robot.elevator.set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
+robot.exampleController.faceUp().whileTrue(robot.elevator.set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
 In `cpp/RobotContainer.cpp`:
 
-{% code title="cpp/RobotContainer.cpp" %}
-```cpp
-// Hold a height while the bottom (A) or right (B) face button is held.
-driverController.FaceDown().WhileTrue(elevator.Run(0.5_m));
-driverController.FaceRight().WhileTrue(elevator.Run(1_m));
+<pre class="language-cpp" data-title="cpp/RobotContainer.cpp"><code class="lang-cpp">// Hold a height while the bottom (A) or right (B) face button is held.
+driverController.FaceDown().WhileTrue(elevator.Run(<a data-footnote-ref href="#user-content-fn-2" title="note">0.5_m</a>));
+driverController.FaceRight().<a data-footnote-ref href="#user-content-fn-4">WhileTrue</a>(elevator.Run(1_m));
 // Drive the elevator up or down while the left (X) or top (Y) face button is held.
-driverController.FaceLeft().WhileTrue(elevator.Set(0.3));
-driverController.FaceUp().WhileTrue(elevator.Set(-0.3));
-```
-{% endcode %}
+driverController.FaceLeft().WhileTrue(elevator.Set(<a data-footnote-ref href="#user-content-fn-3" title="note">0.3</a>));
+driverController.FaceUp().WhileTrue(elevator.Set(<a data-footnote-ref href="#user-content-fn-5" title="note">-0.3</a>));
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Pick your own buttons and setpoints. Use `onTrue` instead if one press should start a command that keeps running after the button is released.
 {% endstep %}
 {% endstepper %}
 
@@ -876,3 +852,13 @@ The buttons here use the command that never ends, because a button that is held 
 ## Check it
 
 Build the code. If it builds, every button is bound. Next you run it and press them.
+
+[^1]: 0m: where the carriage goes when idle.
+
+[^2]: 0.5m. Pick yours inside the soft limits.
+
+[^3]: 30% power, with the closed loop off.
+
+[^4]: Runs only while the button is held. `onTrue` keeps it running after one press.
+
+[^5]: 30% power the other way.

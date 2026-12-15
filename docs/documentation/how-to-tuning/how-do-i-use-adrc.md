@@ -21,7 +21,7 @@ This page sets one up and tunes it. [ADRC controllers](../understanding/adrc-con
 {% step %}
 ### Replace the gains with an ADRC
 
-On the motor config, swap [`withClosedLoopController(kP, kI, kD)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) for `withADRCController(...)`. This is the example arm: a NEO on a 60:1 reduction moving a 3 kg, 0.5 m arm.
+On the motor config, swap [`withClosedLoopController(kP, kI, kD)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) and [`withFeedforward(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) for `withADRCController(...)`. This is the example arm: a NEO on a 60:1 reduction moving a 3kg, 0.5m arm.
 
 {% tabs %}
 {% tab title="Commands v2" %}
@@ -140,8 +140,8 @@ An elevator also needs [`withLinearClosedLoopController(true)`](https://yams.yas
 * A short settling time drives the output to the limit at the start of every move.
 * Without a cap, it applies whatever the battery has.
 
-* **12 V for normal use,** as in the examples. A move then comes out the same on a fresh battery and a tired one.
-* **About 6 V the first time on the robot,** so a wrong setting can't slam the mechanism. Raise it once the mechanism behaves.
+* **12V for normal use,** as in the examples. A move then comes out the same on a fresh battery and a tired one.
+* **About 6V the first time on the robot,** so a wrong setting can't slam the mechanism. Raise it once the mechanism behaves.
 * **A lower limit needs a longer settling time.** The mechanism can't move as fast. If the voltage sits at the limit for most of a move, a shorter settling time only adds overshoot.
 
 [`withClosedLoopRampRate(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) limits how fast the voltage changes; leave it off unless the mechanism needs it, since it slows the response and adds overshoot.
@@ -176,9 +176,9 @@ These are the example robots' values, measured in simulation:
 
 | Mechanism                       | Settling time | Result                                               |
 | ------------------------------- | ------------- | ---------------------------------------------------- |
-| Arm, NEO 60:1                   | 0.3 s         | No overshoot, settles in 0.34 s (0.60 s at 0.6 s)    |
-| Elevator, NEO 12:1, 16 lb       | 0.3 s         | No overshoot. The motor's top speed limits big moves |
-| Shooter, NEO direct, 4 in wheel | 0.2 s         | 3 RPM overshoot. At 0.15 s, 46 RPM                   |
+| Arm, NEO 60:1                   | 0.3s         | No overshoot, settles in 0.34s (0.60s at 0.6s)    |
+| Elevator, NEO 12:1, 16lb       | 0.3s         | No overshoot. The motor's top speed limits big moves |
+| Shooter, NEO direct, 4in wheel | 0.2s         | 3RPM overshoot. At 0.15s, 46RPM                   |
 
 Leave a little margin from the fastest clean value: a real mechanism has friction and sensor noise the simulation does not.
 
@@ -200,19 +200,19 @@ The example arm, pivot, elevator and shooter in simulation, each stepping throug
 
 {% tabs %}
 {% tab title="Arm" %}
-<figure><img src="../.gitbook/assets/adrc-arm.gif" alt="Animation of the ADRC arm in SimGUI and an AdvantageScope graph. The arm moves to 45, 90, 0 and -20 degrees. The yellow measured angle reaches each blue setpoint step within about a third of a second without overshooting, while the red motor voltage spikes and settles."><figcaption><p>Arm, NEO 60:1, 0.3 s settling time.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/adrc-arm.gif" alt="Animation of the ADRC arm in SimGUI and an AdvantageScope graph. The arm moves to 45, 90, 0 and -20 degrees. The yellow measured angle reaches each blue setpoint step within about a third of a second without overshooting, while the red motor voltage spikes and settles."><figcaption><p>Arm, NEO 60:1, 0.3s settling time.</p></figcaption></figure>
 {% endtab %}
 
 {% tab title="Pivot" %}
-<figure><img src="../.gitbook/assets/adrc-pivot.gif" alt="Animation of an ADRC pivot in SimGUI and an AdvantageScope graph. The pivot turns to 90, -45, 135 and 0 degrees. The yellow measured angle follows each blue setpoint step closely without overshooting, while the red motor voltage briefly reaches 12 volts on each big move."><figcaption><p>Pivot, NEO 60:1, 0.3 s settling time.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/adrc-pivot.gif" alt="Animation of an ADRC pivot in SimGUI and an AdvantageScope graph. The pivot turns to 90, -45, 135 and 0 degrees. The yellow measured angle follows each blue setpoint step closely without overshooting, while the red motor voltage briefly reaches 12 volts on each big move."><figcaption><p>Pivot, NEO 60:1, 0.3s settling time.</p></figcaption></figure>
 {% endtab %}
 
 {% tab title="Elevator" %}
-<figure><img src="../.gitbook/assets/adrc-elevator.gif" alt="Animation of the ADRC elevator in SimGUI and an AdvantageScope graph. The carriage moves to 1, 0.4, 1.4 and 0.1 meters. The yellow measured height ramps to each blue setpoint at the motor&#x27;s top speed and stops on it without overshooting, while the red motor voltage stays at 12 volts during each move."><figcaption><p>Elevator, NEO 12:1, 0.3 s settling time. Big moves are limited by the motor's top speed.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/adrc-elevator.gif" alt="Animation of the ADRC elevator in SimGUI and an AdvantageScope graph. The carriage moves to 1, 0.4, 1.4 and 0.1 meters. The yellow measured height ramps to each blue setpoint at the motor&#x27;s top speed and stops on it without overshooting, while the red motor voltage stays at 12 volts during each move."><figcaption><p>Elevator, NEO 12:1, 0.3s settling time. Big moves are limited by the motor's top speed.</p></figcaption></figure>
 {% endtab %}
 
 {% tab title="Shooter" %}
-<figure><img src="../.gitbook/assets/adrc-shooter.gif" alt="Animation of the ADRC shooter in SimGUI and an AdvantageScope graph. The wheel spins up to 3000 RPM, down to 1500 and up to 4500. The yellow measured speed reaches each blue setpoint step within half a second, and the red motor voltage holds steady at the voltage each speed needs."><figcaption><p>Shooter, NEO direct drive, 0.2 s settling time.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/adrc-shooter.gif" alt="Animation of the ADRC shooter in SimGUI and an AdvantageScope graph. The wheel spins up to 3000 RPM, down to 1500 and up to 4500. The yellow measured speed reaches each blue setpoint step within half a second, and the red motor voltage holds steady at the voltage each speed needs."><figcaption><p>Shooter, NEO direct drive, 0.2s settling time.</p></figcaption></figure>
 {% endtab %}
 {% endtabs %}
 

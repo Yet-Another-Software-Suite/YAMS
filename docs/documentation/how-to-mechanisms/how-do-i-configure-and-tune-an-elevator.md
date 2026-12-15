@@ -44,7 +44,7 @@ Apply a small positive voltage. If the carriage goes down, flip [`withMotorInver
 {% step %}
 ### Check the distance
 
-Command a move of a known distance, such as 0.5 m, and measure the carriage with a tape. If it is off by a constant factor, fix the circumference or the stage count before going any further.
+Command a move of a known distance, such as 0.5m, and measure the carriage with a tape. If it is off by a constant factor, fix the circumference or the stage count before going any further.
 {% endstep %}
 
 {% step %}
@@ -94,7 +94,7 @@ Everything is measured at the carriage, which moves several times further than t
 
 * **Check the stage count first.** The distance check in the configuration steps is what catches a wrong [`withCascadingElevatorStages`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).
 * **Expect a larger kG.** The motor lifts the carriage through a mechanical disadvantage, and lifts the moving stages too. So it needs more voltage to hold than a single stage with the same carriage.
-* **Profile limits are the carriage's.** A maximum velocity of 1.5 m/s is the carriage moving at 1.5 m/s. The first stage moves at a fraction of that.
+* **Profile limits are the carriage's.** A maximum velocity of 1.5m/s is the carriage moving at 1.5m/s. The first stage moves at a fraction of that.
 * **Watch the current.** Because of the disadvantage, a cascading elevator draws more current for the same load. If it cannot reach the top, see [when tuning does not help](../tutorials/troubleshooting.md#when-tuning-does-not-help).
 {% endtab %}
 

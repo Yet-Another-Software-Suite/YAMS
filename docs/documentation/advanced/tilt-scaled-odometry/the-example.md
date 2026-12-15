@@ -38,7 +38,7 @@ Open AdvantageScope and add `NT:/Mechanisms/swerve/field` to a 2D field. It show
 
 **What you should see:** in simulation the robot is always flat, because YAMS's simulated gyro has no roll or pitch. `TiltDeg` stays at 0, `Scale` at 1, `VisionAllowed` stays true, and the `Tilt-Scaled Pose` sits on top of the robot wherever you drive. That shows the wiring works.
 
-To see the scaling itself, run the example's tests. `TiltOdometryScalerTest` feeds the scaler a tilted gyro and checks, for example, that 2 m of wheel travel at 60 degrees of tilt adds 1 m to the pose.
+To see the scaling itself, run the example's tests. `TiltOdometryScalerTest` feeds the scaler a tilted gyro and checks, for example, that 2m of wheel travel at 60 degrees of tilt adds 1m to the pose.
 
 ## Where each idea is in the code
 

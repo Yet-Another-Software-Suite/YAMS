@@ -23,7 +23,7 @@ Every wheel needs its own motor. To strafe left, the front left and back left wh
 
 <figure><img src="../.gitbook/assets/mech-mecanum-directions.png" alt="Three robots seen from above with the front up. Forward: every wheel spins forward. Strafe left: the front left and back right wheels spin back, the front right and back left forward. Turn counterclockwise: the left wheels spin back and the right wheels forward."><figcaption><p>Which way each wheel spins to drive forward, strafe left and turn.</p></figcaption></figure>
 
-Mecanum drives are most common on FTC robots, which weigh 30 lb or less. The examples on this page are for one: four FIRST A301s on their 27:1 gearbox, 104 mm wheels, and the wheels 14 inches apart each way.
+Mecanum drives are most common on FTC robots, which weigh 30lb or less. The examples on this page are for one: four FIRST A301s on their 27:1 gearbox, 104mm wheels, and the wheels 14 inches apart each way.
 
 ## The wheels
 
@@ -131,7 +131,7 @@ private SmartMotorControllerConfig wheelConfig(String name) {
 }
 ```
 
-An A301 has no current limits. On its 27:1 gearbox, a 104 mm wheel tops out at about 2.7 m/s, so [`withMaximumWheelSpeed`](../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds) is set a little under that.
+An A301 has no current limits. On its 27:1 gearbox, a 104mm wheel tops out at about 2.7m/s, so [`withMaximumWheelSpeed`](../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds) is set a little under that.
 
 {% hint style="info" %}
 The `ftc_robot` example ([Commands v2](../../../examples/commands2/ftc_robot), [Commands v3](../../../examples/commands3/ftc_robot)) is this drive in a complete FTC robot, with an intake and a flywheel, every motor an A301. It runs in simulation.
@@ -262,14 +262,14 @@ When a move asks a wheel to go faster than [`withMaximumWheelSpeed`](../referenc
 
 ## Gains from simulation
 
-The gains in the example were found by driving the drive in simulation and changing one gain at a time. [How do I tune a mecanum drive?](../how-to-tuning/live-tuning/mecanum-drive.md) does the same on a real robot. The robot weighs 30 lb, with 104 mm wheels 14 inches apart each way. Each motor's moment of inertia is a quarter of the robot's mass at the wheel's radius.
+The gains in the example were found by driving the drive in simulation and changing one gain at a time. [How do I tune a mecanum drive?](../how-to-tuning/live-tuning/mecanum-drive.md) does the same on a real robot. The robot weighs 30lb, with 104mm wheels 14 inches apart each way. Each motor's moment of inertia is a quarter of the robot's mass at the wheel's radius.
 
 | Wheel motors                        | Wheel kV | Wheel kP | Translation P | Rotation P |
 | ----------------------------------- | -------- | -------- | ------------- | ---------- |
 | FIRST A301, 27:1 gearbox            | 1.44     | 4        | 4             | 4          |
-| NEO 550 on a SPARK MAX, 20:1, 30 A  | 1.31     | 1        | 6             | 6          |
+| NEO 550 on a SPARK MAX, 20:1, 30A  | 1.31     | 1        | 6             | 6          |
 
-* **kV** is 12 V divided by the wheel's free speed in rotations per second. An A301 turns 13,500 RPM, so 8.33 wheel rotations per second through 27:1.
+* **kV** is 12V divided by the wheel's free speed in rotations per second. An A301 turns 13,500RPM, so 8.33 wheel rotations per second through 27:1.
 * **kV and kP** are in volts per wheel rotation per second.
 * **kS** is 0, because the simulation has no friction. Find it on the real robot.
 

@@ -21,7 +21,7 @@ Every swerve module has two motors, and they do different jobs:
 All four modules are built the same, so you write each config once and reuse it.
 
 {% hint style="success" %}
-**In a hurry?** Jump to [the complete file](module-motors.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](module-motors.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 ## Create the file
@@ -63,53 +63,47 @@ The gains are placeholders.
 {% tab title="Java, Commands v2" %}
 In `subsystems/SwerveSubsystem.java`:
 
-{% code title="subsystems/SwerveSubsystem.java" %}
-```java
-/** The config of one drive motor. Drive motors are velocity controlled. */
+<pre class="language-java" data-title="subsystems/SwerveSubsystem.java"><code class="lang-java">/** The config of one drive motor. Drive motors are velocity controlled. */
 private SmartMotorControllerConfig buildDriveCfg() {
   return new SmartMotorControllerConfig(this)
       // The wheel diameter turns wheel rotations into distance driven.
-      .withWheelDiameter(Inches.of(4))
+      .withWheelDiameter(Inches.of(<a data-footnote-ref href="#user-content-fn-1" title="note">4</a>))
       // kP trims the velocity error that is left after the feedforward.
-      .withClosedLoopController(0.3, 0, 0)
+      .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-2" title="note">0.3</a>, 0, 0)
       // Gearing from the motor rotor to the wheel: 6.75:1, an MK4 L2 module.
-      .withGearing(new MechanismGearing(6.75))
+      .withGearing(new MechanismGearing(<a data-footnote-ref href="#user-content-fn-3" title="note">6.75</a>))
       // kV, in volts per wheel rotation per second, does most of the work of holding a speed.
       // 0.85 is a placeholder, about right for a NEO on 6.75:1. Step 4 tunes it.
-      .withFeedforward(new SimpleMotorFeedforward(0, 0.85))
+      .withFeedforward(new SimpleMotorFeedforward(0, <a data-footnote-ref href="#user-content-fn-4" title="note">0.85</a>))
       // Set this to true if the wheel spins backward when it is told to drive forward.
-      .withMotorInverted(false)
-      .withStatorCurrentLimit(Amps.of(40))
+      .<a data-footnote-ref href="#user-content-fn-6">withMotorInverted</a>(false)
+      .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-5" title="note">40</a>))
       .withTelemetry("driveMotor", TelemetryVerbosity.HIGH);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/SwerveMechanism.java`:
 
-{% code title="mechanisms/SwerveMechanism.java" %}
-```java
-/** The config of one drive motor. Drive motors are velocity controlled. */
+<pre class="language-java" data-title="mechanisms/SwerveMechanism.java"><code class="lang-java">/** The config of one drive motor. Drive motors are velocity controlled. */
 private SmartMotorControllerConfig buildDriveCfg() {
   return new SmartMotorControllerConfig(this)
       // The wheel diameter turns wheel rotations into distance driven.
-      .withWheelDiameter(Inches.of(4))
+      .withWheelDiameter(Inches.of(<a data-footnote-ref href="#user-content-fn-1" title="note">4</a>))
       // kP trims the velocity error that is left after the feedforward.
-      .withClosedLoopController(0.3, 0, 0)
+      .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-2" title="note">0.3</a>, 0, 0)
       // Gearing from the motor rotor to the wheel: 6.75:1, an MK4 L2 module.
-      .withGearing(new MechanismGearing(6.75))
+      .withGearing(new MechanismGearing(<a data-footnote-ref href="#user-content-fn-3" title="note">6.75</a>))
       // kV, in volts per wheel rotation per second, does most of the work of holding a speed.
       // 0.85 is a placeholder, about right for a NEO on 6.75:1. Step 4 tunes it.
-      .withFeedforward(new SimpleMotorFeedforward(0, 0.85))
+      .withFeedforward(new SimpleMotorFeedforward(0, <a data-footnote-ref href="#user-content-fn-4" title="note">0.85</a>))
       // Set this to true if the wheel spins backward when it is told to drive forward.
-      .withMotorInverted(false)
-      .withStatorCurrentLimit(Amps.of(40))
+      .<a data-footnote-ref href="#user-content-fn-6">withMotorInverted</a>(false)
+      .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-5" title="note">40</a>))
       .withTelemetry("driveMotor", TelemetryVerbosity.HIGH);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -124,31 +118,26 @@ void ConfigureDrive(yams::motorcontrollers::SmartMotorControllerConfig& config);
 
 In `cpp/subsystems/SwerveSubsystem.cpp`:
 
-{% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
-```cpp
-void SwerveSubsystem::ConfigureDrive(Cfg& config) {
+<pre class="language-cpp" data-title="cpp/subsystems/SwerveSubsystem.cpp"><code class="lang-cpp">void SwerveSubsystem::ConfigureDrive(Cfg&amp; config) {
   config
       .WithSubsystem(this)
       // The wheel diameter turns wheel rotations into distance driven.
-      .WithMechanismDiameter(4_in)
+      .WithMechanismDiameter(<a data-footnote-ref href="#user-content-fn-1" title="note">4_in</a>)
       // kP trims the velocity error that is left after the feedforward.
-      .WithFeedback(0.3, 0, 0)
+      .WithFeedback(<a data-footnote-ref href="#user-content-fn-2" title="note">0.3</a>, 0, 0)
       // Gearing from the motor rotor to the wheel: 6.75:1, an MK4 L2 module.
-      .WithMotorGearing(6.75)
+      .WithMotorGearing(<a data-footnote-ref href="#user-content-fn-3" title="note">6.75</a>)
       // kV, in volts per wheel rotation per second, does most of the work of holding a speed.
       // 0.85 is a placeholder, about right for a NEO on 6.75:1. Step 4 tunes it.
-      .WithFeedforward(Feedforward{0_V, wpi::units::unit_t<Feedforward::kv_unit>{0.85}})
+      .WithFeedforward(Feedforward{0_V, wpi::units::unit_t&lt;Feedforward::kv_unit&gt;{<a data-footnote-ref href="#user-content-fn-4" title="note">0.85</a>}})
       // Set this to true if the wheel spins backward when it is told to drive forward.
-      .WithMotorInverted(false)
-      .WithStatorCurrentLimit(40_A)
+      .<a data-footnote-ref href="#user-content-fn-6">WithMotorInverted</a>(false)
+      .WithStatorCurrentLimit(<a data-footnote-ref href="#user-content-fn-5" title="note">40_A</a>)
       .WithTelemetry("driveMotor", Cfg::TelemetryVerbosity::HIGH);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Set your wheel diameter and your module's drive gear ratio. Your module's maker publishes the ratio: this tutorial uses an MK4 L2, which is 6.75:1. Leave [`withMotorInverted(false)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings) for now: [Step 5](real-robot.md#check-the-directions) checks which way the wheel spins and tells you when to change it.
 
 Want the details? [Live tuning](../../how-to-tuning/live-tuning/) has a section on tuning a swerve module's drive motor.
 {% endstep %}
@@ -165,51 +154,45 @@ The azimuth motor steers the module and is **position** controlled. Two settings
 {% tab title="Java, Commands v2" %}
 In `subsystems/SwerveSubsystem.java`:
 
-{% code title="subsystems/SwerveSubsystem.java" %}
-```java
-/** The config of one azimuth (steering) motor. Azimuth motors are position controlled. */
+<pre class="language-java" data-title="subsystems/SwerveSubsystem.java"><code class="lang-java">/** The config of one azimuth (steering) motor. Azimuth motors are position controlled. */
 private SmartMotorControllerConfig buildAzimuthCfg() {
   return new SmartMotorControllerConfig(this)
       // kP, in volts per rotation of angle error. A placeholder: Step 4 tunes it.
-      .withClosedLoopController(4, 0, 0)
+      .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-7" title="note">4</a>, 0, 0)
       // The wheel turns all the way round, so -180 and +180 degrees are the same angle.
       // Without this, a wheel at 170 degrees asked for -170 turns the long way round.
-      .withContinuousWrapping(Rotations.of(-0.5), Rotations.of(0.5))
+      .withContinuousWrapping(<a data-footnote-ref href="#user-content-fn-8" title="note">Rotations.of(-0.5)</a>, <a data-footnote-ref href="#user-content-fn-11" title="note">Rotations.of(0.5)</a>)
       // Gearing from the motor rotor to the module's steering axis: 12.8:1, an MK4 module.
-      .withGearing(new MechanismGearing(12.8))
+      .withGearing(new MechanismGearing(<a data-footnote-ref href="#user-content-fn-9" title="note">12.8</a>))
       // Set this to true if the wheel turns clockwise, seen from above, when told to turn counter-clockwise.
-      .withMotorInverted(false)
+      .<a data-footnote-ref href="#user-content-fn-6">withMotorInverted</a>(false)
       // The azimuth motor rarely works hard, so it gets a lower limit.
-      .withStatorCurrentLimit(Amps.of(20))
+      .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-10" title="note">20</a>))
       .withTelemetry("angleMotor", TelemetryVerbosity.HIGH);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/SwerveMechanism.java`:
 
-{% code title="mechanisms/SwerveMechanism.java" %}
-```java
-/** The config of one azimuth (steering) motor. Azimuth motors are position controlled. */
+<pre class="language-java" data-title="mechanisms/SwerveMechanism.java"><code class="lang-java">/** The config of one azimuth (steering) motor. Azimuth motors are position controlled. */
 private SmartMotorControllerConfig buildAzimuthCfg() {
   return new SmartMotorControllerConfig(this)
       // kP, in volts per rotation of angle error. A placeholder: Step 4 tunes it.
-      .withClosedLoopController(4, 0, 0)
+      .withClosedLoopController(<a data-footnote-ref href="#user-content-fn-7" title="note">4</a>, 0, 0)
       // The wheel turns all the way round, so -180 and +180 degrees are the same angle.
       // Without this, a wheel at 170 degrees asked for -170 turns the long way round.
-      .withContinuousWrapping(Rotations.of(-0.5), Rotations.of(0.5))
+      .withContinuousWrapping(<a data-footnote-ref href="#user-content-fn-8" title="note">Rotations.of(-0.5)</a>, <a data-footnote-ref href="#user-content-fn-11" title="note">Rotations.of(0.5)</a>)
       // Gearing from the motor rotor to the module's steering axis: 12.8:1, an MK4 module.
-      .withGearing(new MechanismGearing(12.8))
+      .withGearing(new MechanismGearing(<a data-footnote-ref href="#user-content-fn-9" title="note">12.8</a>))
       // Set this to true if the wheel turns clockwise, seen from above, when told to turn counter-clockwise.
-      .withMotorInverted(false)
+      .<a data-footnote-ref href="#user-content-fn-6">withMotorInverted</a>(false)
       // The azimuth motor rarely works hard, so it gets a lower limit.
-      .withStatorCurrentLimit(Amps.of(20))
+      .withStatorCurrentLimit(Amps.of(<a data-footnote-ref href="#user-content-fn-10" title="note">20</a>))
       .withTelemetry("angleMotor", TelemetryVerbosity.HIGH);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -224,30 +207,25 @@ void ConfigureAzimuth(yams::motorcontrollers::SmartMotorControllerConfig& config
 
 In `cpp/subsystems/SwerveSubsystem.cpp`:
 
-{% code title="cpp/subsystems/SwerveSubsystem.cpp" %}
-```cpp
-void SwerveSubsystem::ConfigureAzimuth(Cfg& config) {
+<pre class="language-cpp" data-title="cpp/subsystems/SwerveSubsystem.cpp"><code class="lang-cpp">void SwerveSubsystem::ConfigureAzimuth(Cfg&amp; config) {
   config
       .WithSubsystem(this)
       // kP, in volts per rotation of angle error. A placeholder: Step 4 tunes it.
-      .WithFeedback(4, 0, 0)
+      .WithFeedback(<a data-footnote-ref href="#user-content-fn-7" title="note">4</a>, 0, 0)
       // The wheel turns all the way round, so -180 and +180 degrees are the same angle.
       // Without this, a wheel at 170 degrees asked for -170 turns the long way round.
-      .WithContinuousWrapping(-0.5_tr, 0.5_tr)
+      .WithContinuousWrapping(<a data-footnote-ref href="#user-content-fn-8" title="note">-0.5_tr</a>, <a data-footnote-ref href="#user-content-fn-11" title="note">0.5_tr</a>)
       // Gearing from the motor rotor to the module's steering axis: 12.8:1, an MK4 module.
-      .WithMotorGearing(12.8)
+      .WithMotorGearing(<a data-footnote-ref href="#user-content-fn-9" title="note">12.8</a>)
       // Set this to true if the wheel turns clockwise, seen from above, when told to turn counter-clockwise.
-      .WithMotorInverted(false)
+      .<a data-footnote-ref href="#user-content-fn-6">WithMotorInverted</a>(false)
       // The azimuth motor rarely works hard, so it gets a lower limit.
-      .WithStatorCurrentLimit(20_A)
+      .WithStatorCurrentLimit(<a data-footnote-ref href="#user-content-fn-10" title="note">20_A</a>)
       .WithTelemetry("angleMotor", Cfg::TelemetryVerbosity::HIGH);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Set your module's steering gear ratio. An MK4 steers at 12.8:1. Other modules, such as an MK4i, use a different ratio: check your module maker's page.
 
 Want the details? [Swerve Module](../../understanding/swerve-drive/swerve-module.md)
 {% endstep %}
@@ -470,3 +448,29 @@ If it does not build:
 More fixes are on [Troubleshooting](../troubleshooting.md).
 
 Next: [Step 2: The modules and the drive](modules-and-drive.md).
+
+[^1]: 4in. Measure your wheels for the best odometry.
+
+[^2]: kP, in volts per wheel rotation per second of error. [Step 4](tune.md) tunes it.
+
+[^3]: An SDS MK4 L2. Other common drive ratios:
+
+    SDS L1: 8.14, SDS L2: 6.75, SDS L3: 6.12, REV MAXSwerve High: 4.71.
+
+[^4]: kV: 12V / 14 rotations per second ≈ 0.85.
+
+[^5]: 40A. Keep it within what your wiring and breaker allow.
+
+[^6]: Leave it `false`: [Step 5](real-robot.md#check-the-directions) tells you when to change it.
+
+[^7]: kP, in volts per module rotation of error. [Step 4](tune.md) tunes it.
+
+[^8]: -0.5 rotations: -180°.
+
+[^9]: An SDS MK4. Other common steering ratios:
+
+    SDS MK4: 12.8, SDS MK4n: 18.75, SDS MK4i: 21.43, Thrifty Swerve: 25, REV MAXSwerve: 46.42.
+
+[^10]: 20A: the azimuth only turns the wheel.
+
+[^11]: 0.5 rotations: 180°. The wheel takes the short way between.

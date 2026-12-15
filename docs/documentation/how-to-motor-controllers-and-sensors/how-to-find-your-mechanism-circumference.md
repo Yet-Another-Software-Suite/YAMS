@@ -91,7 +91,7 @@ The height YAMS reports is measured from where the carriage was when the robot t
 ## Check it
 
 1. Deploy (or start the simulation) and open the motor's `measurement/position` value under **NetworkTables > Mechanisms**. It is in meters.
-2. On the robot, disable it and move the carriage by hand a known distance, for example 0.5 m with a tape measure.
+2. On the robot, disable it and move the carriage by hand a known distance, for example 0.5m with a tape measure.
 3. `measurement/position` should change by the same amount. If it changes by twice as much, or half, the circumference or the gearing is wrong.
 
 ## If it did not work

@@ -11,15 +11,15 @@ Checks that an [`Arm`](https://javadocs.yassrobotics.com/yams/yams/core/mechanis
   * PID only
   * PID with a trapezoidal profile
   * PID with an exponential profile
-* The shared config uses a 12:1 gearbox, a kP of 5, an `ArmFeedforward` with a kG of 1, soft limits of -100° to 100°, a 40 A stator limit and brake mode. The arm is 4 inches long with hard limits of -100° to 200°.
+* The shared config uses a 12:1 gearbox, a kP of 5, an `ArmFeedforward` with a kG of 1, soft limits of -100° to 100°, a 40A stator limit and brake mode. The arm is 4 inches long with hard limits of -100° to 200°.
 * The Nova gets a trapezoidal profile in its PID only case, as a Nova applies its feedforward only with a motion profile. The A301 runs on its 64:1 gearbox without current limits.
 * The Talons are paced in real time, as Phoenix simulates them in real time.
 
 ## Tests
 
-* **`testSMCDutyCycle`**: Commanding the motor controller to a 0.5 duty cycle for 1.5 s makes it move: the velocity or position changes, or the reported duty cycle is not zero.
+* **`testSMCDutyCycle`**: Commanding the motor controller to a 0.5 duty cycle for 1.5s makes it move: the velocity or position changes, or the reported duty cycle is not zero.
 * **`testArmDutyCycle`**: The same check, through the arm's own `set(0.5)` command.
-* **`testSMCPositionPID`**: Commanding the motor controller to 80° for 1 s moves the arm more than 0.05°. For all but the Talons, a nonzero duty cycle while it runs also passes.
+* **`testSMCPositionPID`**: Commanding the motor controller to 80° for 1s moves the arm more than 0.05°. For all but the Talons, a nonzero duty cycle while it runs also passes.
 * **`testArmPositionPID`**: The same check, through the arm's `setAngle(80°)` command.
 * **`measurementSetpointIsEmptyWithoutACircumference`**: On a SPARK MAX, after `setMechanismPositionSetpoint(20°)` the arm has a mechanism setpoint but no measurement setpoint, as an arm has no circumference to turn it into a distance.
 

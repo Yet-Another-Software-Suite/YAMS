@@ -19,7 +19,7 @@ An arm tuned on the real robot needed `kS = 0.15 V` to get past friction and `kG
 .withSimFeedforward(new ArmFeedforward(0, 0.30, 1.2)) // simulation: no friction, a lighter arm
 ```
 
-With the real `kS` in simulation, the arm would push 0.15 V harder than it needs to and overshoot every small move. With the real `kG`, it would creep upward when it should hold still. Each set is right for its own mechanism.
+With the real `kS` in simulation, the arm would push 0.15V harder than it needs to and overshoot every small move. With the real `kG`, it would creep upward when it should hold still. Each set is right for its own mechanism.
 
 ## When you need it
 

@@ -36,15 +36,15 @@ WPILib has no `DCMotor` of the A301, so YAMS has one in `#include <yams/motorcon
 static constexpr wpi::math::DCMotor yams::motorcontrollers::YMotors::A301(int numMotors = 1);
 ```
 
-It's the motor inside the A301, before its gearbox, at 12 V, from [FIRST's announcement](https://www.firstinspires.org/community-blog/introducing-the-first-a301):
+It's the motor inside the A301, before its gearbox, at 12V, from [FIRST's announcement](https://www.firstinspires.org/community-blog/introducing-the-first-a301):
 
-* a 13,500 RPM free speed
-* a 0.078 Nm stall torque (twice the 5.27 Nm at peak power of FIRST's 135:1 gearbox, divided by 135)
-* the NEO 550's currents for now (100 A stalled, 1.4 A free), since FIRST doesn't publish its currents
+* a 13,500RPM free speed
+* a 0.078Nm stall torque (twice the 5.27Nm at peak power of FIRST's 135:1 gearbox, divided by 135)
+* the NEO 550's currents for now (100A stalled, 1.4A free), since FIRST doesn't publish its currents
 
 `YMotors` will be removed once WPILib has a model of the A301.
 
-The A301's peak power is about 28 W, much less than a NEO. So an arm needs a large reduction: for example, the 64:1 gearbox and a 3:1 chain (192:1) for an 18 in, 2 lb arm.
+The A301's peak power is about 28W, much less than a NEO. So an arm needs a large reduction: for example, the 64:1 gearbox and a 3:1 chain (192:1) for an 18in, 2lb arm.
 
 ***
 
@@ -56,7 +56,7 @@ The A301's peak power is about 28 W, much less than a NEO. So an arm needs a lar
 
 The A301 has no closed loop gains, so in closed loop mode YAMS always runs the PID, motion profile, feedforward or [LQR](../math/lqr-controller.md) on the SystemCore, in a notifier, and commands the A301 with voltage. Gains are per mechanism rotation, as for any loop on the SystemCore. YAMS raises an alert whenever the A301 is in closed loop mode (see [Alerts](a301-wrapper.md#alerts)).
 
-`WithClosedLoopControlPeriod(...)` (default 20 ms) sets the SystemCore's loop period; it is only valid in closed loop mode.
+`WithClosedLoopControlPeriod(...)` (default 20ms) sets the SystemCore's loop period; it is only valid in closed loop mode.
 
 ### Gearing
 

@@ -12,7 +12,7 @@ An LQR's **encoder trust** is how noisy the encoder is, as a standard deviation.
 * A way to get its log into AdvantageScope, as in [How do I view my DataLog in AdvantageScope?](../../how-to-simulation-and-logging/how-do-i-view-my-datalog-in-advantagescope.md).
 * AdvantageScope 2027, from the WPILib installer.
 
-The screenshots on this page use an example log with encoder noise added. It has an arm resting at -20° on a NEO with a 60:1 reduction, and a flywheel held at 3,000 RPM. Your numbers will differ.
+The screenshots on this page use an example log with encoder noise added. It has an arm resting at -20° on a NEO with a 60:1 reduction, and a flywheel held at 3,000RPM. Your numbers will differ.
 
 ## Measure it
 
@@ -93,9 +93,9 @@ Then convert it to the units the LQR's encoder trust takes:
 | Elevator   | `rotor/position`'s standard deviation ÷ `rotor/gearRatio` × `measurement/circumference` = meters |
 | Flywheel   | `mechanism/velocity`'s standard deviation × 60 = RPM                                             |
 
-For the example arm: 0.020 ÷ 60 × 360 = **0.12°**. For the example flywheel, 0.100 rotations per second × 60 = **6 RPM**:
+For the example arm: 0.020 ÷ 60 × 360 = **0.12°**. For the example flywheel, 0.100 rotations per second × 60 = **6RPM**:
 
-<figure><img src="../../.gitbook/assets/lqr-stats-6-read-flywheel.png" alt="AdvantageScope 2027&#x27;s Statistics tab with a flywheel&#x27;s mechanism/velocity, centered on 50 rotations per second. Box 1 is around its Standard Deviation, 0.100."><figcaption><p>A flywheel at 50 rotations per second: a standard deviation of 0.100, or 6 RPM.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/lqr-stats-6-read-flywheel.png" alt="AdvantageScope 2027&#x27;s Statistics tab with a flywheel&#x27;s mechanism/velocity, centered on 50 rotations per second. Box 1 is around its Standard Deviation, 0.100."><figcaption><p>A flywheel at 50 rotations per second: a standard deviation of 0.100, or 6RPM.</p></figcaption></figure>
 
 **Check it:** you have one number, in degrees, meters or RPM: your encoder trust.
 {% endstep %}

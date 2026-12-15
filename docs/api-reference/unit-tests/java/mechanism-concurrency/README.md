@@ -4,7 +4,7 @@ Every mechanism's `simIterate()` on a `Notifier` while the robot loop runs `upda
 
 ## Test classes
 
-* **[MechanismConcurrencyTest](mechanism-concurrency-test.md)** (6 tests): Checks that an arm, elevator, pivot, flywheel, double jointed arm and differential mechanism never lock up with their simulation stepped from a 1 ms `Notifier`.
+* **[MechanismConcurrencyTest](mechanism-concurrency-test.md)** (6 tests): Checks that an arm, elevator, pivot, flywheel, double jointed arm and differential mechanism never lock up with their simulation stepped from a 1ms `Notifier`.
 
 ## Run the group
 

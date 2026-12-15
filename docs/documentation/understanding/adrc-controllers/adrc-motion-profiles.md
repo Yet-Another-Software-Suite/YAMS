@@ -13,9 +13,9 @@ This page explains both. You don't need to do anything: YAMS does this for you w
 
 Every number here was measured in simulation with one pivot:
 
-* a NEO on a 12:1 reduction, with a 0.1 kg·m² moment of inertia
-* `SystemOrder.PIVOT` with a 0.3 s settling time
-* a trapezoidal profile that moves it 90° in about 0.4 s
+* a NEO on a 12:1 reduction, with a 0.1kg·m² moment of inertia
+* `SystemOrder.PIVOT` with a 0.3s settling time
+* a trapezoidal profile that moves it 90° in about 0.4s
 
 At 12:1, this pivot runs a [second order position loop](./#two-kinds-of-position-loop).
 
@@ -86,7 +86,7 @@ With what YAMS does, the pivot stayed within 0.1° to 1.5° of the profile while
 A Talon is simulated on CTRE's own real-time thread, whose timing shifts by up to a loop from run to run.
 
 * Following a profile there, the modeled back-EMF stayed within 2° to 5° of it, once that shift is allowed for.
-* But holding a setpoint in a [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) mechanism, a TalonFXS with the back-EMF modeled sometimes settled into a slow oscillation, about 3 Hz. The lumped observer only rarely did, and far less.
+* But holding a setpoint in a [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) mechanism, a TalonFXS with the back-EMF modeled sometimes settled into a slow oscillation, about 3Hz. The lumped observer only rarely did, and far less.
 * Nothing else reproduced it in a deterministic simulation: no fixed delay, jitter, sensor resolution, misreported voltage, or inertia error up to twice the real one. There, the modeled back-EMF did as well or better. So it's put down to that thread.
 
 {% hint style="info" %}
@@ -97,8 +97,8 @@ If a mechanism slowly oscillates around its setpoint while holding, with the bac
 
 A flywheel's speed loop lumps the back-EMF too, and the back-EMF is the whole voltage a spinning flywheel needs.
 
-* Modeling it let a flywheel settle up to twice as fast, at a settling time of 0.3 s or more.
-* But at 0.15 s on a Talon, it overshot by 6% to 7%, instead of under 1%.
+* Modeling it let a flywheel settle up to twice as fast, at a settling time of 0.3s or more.
+* But at 0.15s on a Talon, it overshot by 6% to 7%, instead of under 1%.
 
 So a `FLYWHEEL` still lumps the back-EMF, and keeps a short settling time.
 

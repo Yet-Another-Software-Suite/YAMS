@@ -9,20 +9,20 @@ Checks that a shooter (a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yam
 ## Setup
 
 * Most tests run once for each of SPARK MAX, SPARK Flex, TalonFXS, TalonFX, Nova and A301, each with no motion profile, a trapezoidal profile and an exponential profile. That is 17 cases (`DYNAMIC_SECTION`s), because the Nova has no case without a profile.
-* The motor controller has a kP of 100, a 12:1 reduction (3:1 then 4:1), coast mode, a simple feedforward with a kV of 1, and a 40 A current limit. An A301 uses the 3:1 launcher gearbox and no current limit.
-* The [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) tests add a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) with a 4 in roller.
+* The motor controller has a kP of 100, a 12:1 reduction (3:1 then 4:1), coast mode, a simple feedforward with a kV of 1, and a 40A current limit. An A301 uses the 3:1 launcher gearbox and no current limit.
+* The [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) tests add a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) with a 4in roller.
 * The movement tests pass if the shooter's speed or position changed, or the motor controller applied a nonzero duty cycle at any point. For the TalonFX and TalonFXS, a duty cycle test that sees no movement prints a warning instead of failing, because Phoenix simulates Talons in real time.
 
 ## Tests
 
-* **`ShooterTest.SMCDutyCycle`**: A 0.5 duty cycle command on the motor controller's subsystem spins the shooter within 1 s.
-* **`ShooterTest.SMCVelocityPID`**: A command that calls `SetVelocity(12000 deg/s)` (about 2000 RPM) on the motor controller changes the shooter's speed within 2 s, or 1 s on a Talon.
+* **`ShooterTest.SMCDutyCycle`**: A 0.5 duty cycle command on the motor controller's subsystem spins the shooter within 1s.
+* **`ShooterTest.SMCVelocityPID`**: A command that calls `SetVelocity(12000 deg/s)` (about 2000RPM) on the motor controller changes the shooter's speed within 2s, or 1s on a Talon.
 * **`ShooterTest.ShooterDutyCycle`**: With a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) and its `Set(0.5)` command scheduled, a 0.5 duty cycle command spins the shooter.
 * **`ShooterTest.SimIterateKeepsSharedBatteryVoltage`**: on a SPARK MAX without a profile:
-  * When something else draws 100 A from the simulated battery, the voltage drops by more than 1 V.
-  * The idle shooter's next `SimIterate()` leaves the simulated SystemCore voltage within 0.5 V of that shared value, instead of resetting it.
-* **`ShooterTest.ShooterVelocityPID`**: With a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) and its `RunTo(480 deg/s)` command (about 80 RPM) scheduled, the shooter's speed changes.
-* **`ShooterTest.FlyWheelNeverLocksUpWithASimulationThread`**: On a SPARK MAX, a `FlyWheel`'s `SimIterate()` runs on its own thread every millisecond while the robot loop drives the motor and runs `UpdateTelemetry()` 300 times. That loop finishes within 30 s and the simulation keeps stepping. A lockup ends the test run with a failure instead of hanging it.
+  * When something else draws 100A from the simulated battery, the voltage drops by more than 1V.
+  * The idle shooter's next `SimIterate()` leaves the simulated SystemCore voltage within 0.5V of that shared value, instead of resetting it.
+* **`ShooterTest.ShooterVelocityPID`**: With a [`FlyWheel`](https://javadocs.yassrobotics.com/yams/yams/core/mechanisms/velocity/FlyWheel.html) and its `RunTo(480 deg/s)` command (about 80RPM) scheduled, the shooter's speed changes.
+* **`ShooterTest.FlyWheelNeverLocksUpWithASimulationThread`**: On a SPARK MAX, a `FlyWheel`'s `SimIterate()` runs on its own thread every millisecond while the robot loop drives the motor and runs `UpdateTelemetry()` 300 times. That loop finishes within 30s and the simulation keeps stepping. A lockup ends the test run with a failure instead of hanging it.
 
 ## Run it
 

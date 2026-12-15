@@ -24,13 +24,13 @@ Simulation does not model a game piece, so this step has to be done on the real 
 2. Run the intake with nothing in it. Note the current once it is up to speed; a roller like this one often sits around 5 to 15 amps.
 3. Feed it a game piece and let it jam. Note how high the current goes and how long it stays there.
 
-Choose a threshold between the two, well clear of both: if it runs at 10 A empty and climbs to the 40 A limit with a game piece, try 25 A.
+Choose a threshold between the two, well clear of both: if it runs at 10A empty and climbs to the 40A limit with a game piece, try 25A.
 
 {% hint style="warning" %}
-**Keep the threshold below the stator current limit.** The limit ([`withStatorCurrentLimit(Amps.of(40))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings)) stops the current from going over 40 A, so a stalled roller reads at or just under 40 A. A threshold equal to the limit may never be reached, or flicker on and off.
+**Keep the threshold below the stator current limit.** The limit ([`withStatorCurrentLimit(Amps.of(40))`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-motor-settings)) stops the current from going over 40A, so a stalled roller reads at or just under 40A. A threshold equal to the limit may never be reached, or flicker on and off.
 {% endhint %}
 
-**Check it:** you have two readings, empty and jammed, at least 10 A apart, and a threshold between them.
+**Check it:** you have two readings, empty and jammed, at least 10A apart, and a threshold between them.
 {% endstep %}
 
 {% step %}

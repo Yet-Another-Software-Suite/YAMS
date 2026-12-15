@@ -54,14 +54,14 @@ No controller? The Sim GUI can use the keyboard as a joystick: drag **Keyboard 0
 The drawing is only updated 50 times a second. At shooter speeds the line turns most of a rotation between updates, so it can look slow, frozen, or even turning backward. To see the real speed, graph it:
 
 * In the Sim GUI, open **NetworkTables -> Mechanisms -> Shooter -> ShooterMotor -> mechanism** and find **velocity**. Or graph `NT:/Mechanisms/Shooter/ShooterMotor/mechanism/velocity` in [AdvantageScope](https://docs.advantagescope.org/).
-* It is in **rotations per second**. Multiply by 60 for RPM: 3000 RPM reads as `50`.
+* It is in **rotations per second**. Multiply by 60 for RPM: 3000RPM reads as `50`.
 {% endstep %}
 {% endstepper %}
 
 ## What you should see
 
 * Before you enable, and with no button held, the speed is 0.
-* Holding **A** spins the wheel up to 2000 RPM (about `33` on the graph), and holding **B** to 3000 RPM (`50`). It gets there in well under a second and stays within a few tens of RPM.
+* Holding **A** spins the wheel up to 2000RPM (about `33` on the graph), and holding **B** to 3000RPM (`50`). It gets there in well under a second and stays within a few tens of RPM.
 * Holding **X** drives it forward, and **Y** backward, at 30% duty cycle, with the closed loop off.
 * Let go of any button, and the default command sets a duty cycle of 0, so the wheel spins down.
 

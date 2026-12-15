@@ -19,9 +19,9 @@ Checks that the C++ [`A301Wrapper`](https://javadocs.yassrobotics.com/yams/yams/
 ## Tests
 
 * **`A301Parity.RejectsWhatTheA301DoesNotHave`**: building the wrapper throws for options the A301 doesn't have: a current limit, a ramp rate, voltage compensation, a vendor config, and an external encoder that isn't the A301's own absolute encoder.
-* **`A301Parity.ClosedLoopConvergesInSimulation`**: A position setpoint of 0.25 rotations is reached within 0.02 rotations after 3 s of closed loop and simulation steps.
+* **`A301Parity.ClosedLoopConvergesInSimulation`**: A position setpoint of 0.25 rotations is reached within 0.02 rotations after 3s of closed loop and simulation steps.
 * **`A301Parity.AbsoluteEncoderReadsInTheWrappingRange`**: With the A301's own absolute encoder and a starting position of -0.2 rotations, the position reads 0.8 in \[0, 1) without wrapping, and -0.2 with wrapping over \[-0.5, 0.5).
-* **`A301Parity.MotorIsTheA301s`**: `YMotors::A301()` has a 13,500 RPM free speed and 5.27 Nm at peak power through 135:1, and the wrapper's `GetDCMotor()` is that motor.
+* **`A301Parity.MotorIsTheA301s`**: `YMotors::A301()` has a 13,500RPM free speed and 5.27Nm at peak power through 135:1, and the wrapper's `GetDCMotor()` is that motor.
 
 ## Run it
 

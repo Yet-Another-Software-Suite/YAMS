@@ -31,7 +31,7 @@ Open AdvantageScope and graph these:
 
 The simulated Pigeon 2 doesn't feel the robot's acceleration. So in simulation the jerk stays near 0 and the count stays at 0, however you drive. Simulation only shows that the robot runs and publishes the values.
 
-`CollisionJerkMonitorTest` checks the detecting itself. It feeds the monitor a 0.9 g side hit, smooth 1.2 g driving, a robot resting on a ramp, and readings that aren't numbers. To see a real hit, run it on a robot, as in [Tune it for your robot](#tune-it-for-your-robot).
+`CollisionJerkMonitorTest` checks the detecting itself. It feeds the monitor a 0.9g side hit, smooth 1.2g driving, a robot resting on a ramp, and readings that aren't numbers. To see a real hit, run it on a robot, as in [Tune it for your robot](#tune-it-for-your-robot).
 
 ## Where each idea is in the code
 
@@ -55,30 +55,27 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `S
 
 ## The jerk check
 
-After `removeGravity(...)` gives this loop's linear acceleration, `update(...)` compares it with last loop's:
+After `removeGravity(...)` gives this loop's linear acceleration, `update(...)` compares it with last loop's. Click an ⓘ or underlined name for what it does:
 
-{% code title="CollisionJerkMonitor.java (from update)" %}
-```java
-double dtSeconds = nowSeconds - lastTimestampSeconds;
-if (dtSeconds >= MIN_DT_SECONDS) {
+<pre class="language-java" data-title="CollisionJerkMonitor.java (from update)"><code class="lang-java">double dtSeconds = nowSeconds - lastTimestampSeconds;
+if (dtSeconds &gt;= MIN_DT_SECONDS) {
   // How much the acceleration changed since last loop, divided by the time between them.
-  double jerkGsPerSec = linearAccelGs.minus(lastLinearAccelGs).getNorm() / dtSeconds;
+  double <a data-footnote-ref href="#user-content-fn-1">jerkGsPerSec</a> = linearAccelGs.minus(lastLinearAccelGs).getNorm() / dtSeconds;
   lastJerkGsPerSecond = jerkGsPerSec;
 
   boolean cooldownElapsed =
-      !hasLastCollision || (nowSeconds - lastCollisionTimestampSeconds) >= collisionCooldownSeconds;
+      !hasLastCollision || (nowSeconds - lastCollisionTimestampSeconds) &gt;= <a data-footnote-ref href="#user-content-fn-2">collisionCooldownSeconds</a>;
   if (cooldownElapsed
-      && jerkGsPerSec >= jerkThresholdGsPerSecond
-      && linearMagGs >= minImpactLinearAccelGs) {
+      &amp;&amp; jerkGsPerSec &gt;= jerkThresholdGsPerSecond
+      &amp;&amp; <a data-footnote-ref href="#user-content-fn-3">linearMagGs &gt;= minImpactLinearAccelGs</a>) {
     hasLastCollision = true;
     lastCollisionTimestampSeconds = nowSeconds;
     collisionCount++;
   }
 }
-```
-{% endcode %}
+</code></pre>
 
-A hit needs both a sharp change (the jerk) and a real push (the linear acceleration), so a small rattle with a high jerk does not count. Before this, `update(...)` returns early, keeping `bumpedRecently` as it was, if any reading is `NaN` or infinite. After it, `bumpedRecently` is set to whether the last hit was within `bumpLatchDuration`.
+Before this, `update(...)` returns early, keeping `bumpedRecently` as it was, if any reading is `NaN` or infinite. After it, `bumpedRecently` is set to whether the last hit was within `bumpLatchDuration`.
 
 ## The monitor in the drive
 
@@ -86,16 +83,14 @@ The drive owns the gyro, so it feeds the monitor in its `periodic()` and publish
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
-{% code title="SwerveSubsystem.java (fragment)" %}
-```java
-@Override
+<pre class="language-java" data-title="SwerveSubsystem.java (fragment)"><code class="lang-java">@Override
 public void periodic() {
   drive.updateTelemetry();
   collisionMonitor.update(
       Seconds.of(Timer.getTimestamp()),
       // The Pigeon 2's own attitude, in the same axes as its accelerations.
       gyro.getRotation3d(),
-      Gs.of(gyro.getAccelerationX().getValueAsDouble()),
+      <a data-footnote-ref href="#user-content-fn-4">Gs.of</a>(gyro.getAccelerationX().getValueAsDouble()),
       Gs.of(gyro.getAccelerationY().getValueAsDouble()),
       Gs.of(gyro.getAccelerationZ().getValueAsDouble()));
 
@@ -104,8 +99,7 @@ public void periodic() {
   bumpedPub.set(collisionMonitor.isBumpedRecently());
   collisionCountPub.set(collisionMonitor.getCollisionCount());
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
@@ -113,15 +107,13 @@ A Commands v3 `Mechanism` has no periodic hook, so `Robot.robotPeriodic()` calls
 
 Part of `SwerveMechanism.java`:
 
-{% code title="SwerveMechanism.java (fragment)" %}
-```java
-public void periodic() {
+<pre class="language-java" data-title="SwerveMechanism.java (fragment)"><code class="lang-java">public void periodic() {
   drive.updateTelemetry();
   collisionMonitor.update(
       Seconds.of(Timer.getTimestamp()),
       // The Pigeon 2's own attitude, in the same axes as its accelerations.
       gyro.getRotation3d(),
-      Gs.of(gyro.getAccelerationX().getValueAsDouble()),
+      <a data-footnote-ref href="#user-content-fn-4">Gs.of</a>(gyro.getAccelerationX().getValueAsDouble()),
       Gs.of(gyro.getAccelerationY().getValueAsDouble()),
       Gs.of(gyro.getAccelerationZ().getValueAsDouble()));
 
@@ -130,12 +122,11 @@ public void periodic() {
   bumpedPub.set(collisionMonitor.isBumpedRecently());
   collisionCountPub.set(collisionMonitor.getCollisionCount());
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
 
-The Pigeon 2 reports its acceleration in g, so each reading goes in as `Gs.of(...)`. To use the result elsewhere, `getCollisionMonitor()` on the drive returns the monitor, and `new Trigger(swerve.getCollisionMonitor()::isBumpedRecently)` turns the latch into a trigger, for example to rumble the driver's controller.
+To use the result elsewhere, `getCollisionMonitor()` on the drive returns the monitor, and `new Trigger(swerve.getCollisionMonitor()::isBumpedRecently)` turns the latch into a trigger, for example to rumble the driver's controller.
 
 ## Tune it for your robot
 
@@ -147,7 +138,7 @@ Every number in `CollisionConstants` stands in for a measurement from your robot
 
 With the robot sitting still and flat, graph `Collision/LinearAccelGs`.
 
-**Check it:** it reads close to 0 g. If it reads about 2 g, your IMU reports gravity as -1 g on Z: see [If it did not work](#if-it-did-not-work).
+**Check it:** it reads close to 0g. If it reads about 2g, your IMU reports gravity as -1g on Z: see [If it did not work](#if-it-did-not-work).
 {% endstep %}
 
 {% step %}
@@ -161,7 +152,7 @@ Drive full speed figure eights and hard stops, without hitting anything, while y
 {% step %}
 ### Check a real hit
 
-Drive slowly into a padded wall, then a little faster. If a hit is not counted, lower `JERK_THRESHOLD_GS_PER_SECOND` or `MIN_IMPACT_LINEAR_ACCEL_GS` (0.5 g in the example), and repeat the hard driving step to make sure driving still counts nothing.
+Drive slowly into a padded wall, then a little faster. If a hit is not counted, lower `JERK_THRESHOLD_GS_PER_SECOND` or `MIN_IMPACT_LINEAR_ACCEL_GS` (0.5g in the example), and repeat the hard driving step to make sure driving still counts nothing.
 
 **Check it:** each hit raises `Collision/CollisionCount` by one, and `Collision/BumpedRecently` turns true.
 {% endstep %}
@@ -178,10 +169,18 @@ Drive slowly into a padded wall, then a little faster. If a hit is not counted, 
 
 ## If it did not work
 
-* **`LinearAccelGs` reads about 2 g with the robot still on flat ground.** Your IMU reports gravity as -1 g on Z instead of +1 g, so subtracting +1 g doubles it. Negate the Z reading before passing it to `update(...)`.
+* **`LinearAccelGs` reads about 2g with the robot still on flat ground.** Your IMU reports gravity as -1g on Z instead of +1g, so subtracting +1g doubles it. Negate the Z reading before passing it to `update(...)`.
 * **`LinearAccelGs` isn't near 0 after you swap in your own gyro.** Give `update(...)` the attitude and the accelerations from the same IMU, in the same axes.
   * The example passes `gyro.getRotation3d()`, not [`drive.getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro).
   * Why: a gyro can be mounted on its side, with a [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis) other than `YAW` (see [How do I use a gyro mounted on its side?](../../how-to-motor-controllers-and-sensors/how-do-i-use-a-gyro-mounted-on-its-side.md)). Then the drive's attitude is turned into the robot's axes, but the accelerations stay in the gyro's. Gravity would then be subtracted along the wrong axes.
 * **Driving over a bump or a field element counts as a hit.** Going over a bump is a real up and down jerk. If you only want hits from walls and robots, compute the jerk from only the X and Y parts of the linear acceleration in `update(...)`.
 * **The count never goes up in simulation.** That is expected: the simulated gyro does not feel the robot's acceleration. See [Run it first](#run-it-first).
 * **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).
+
+[^1]: The jerk: how fast the acceleration changes, in g per second.
+
+[^2]: No new hit counts until the cooldown passes, so one collision counts once.
+
+[^3]: A hit also needs a real push, so a small rattle doesn't count.
+
+[^4]: The Pigeon 2 reports acceleration in g.

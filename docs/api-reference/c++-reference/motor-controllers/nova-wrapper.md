@@ -49,7 +49,7 @@ Where the closed loop runs depends on the controller (ThriftyLib 2027.0.0-alpha-
 * **An absolute encoder closing the loop read over a range other than `[0, 1)` without continuous wrapping, such as `WithWrapping(-0.5_tr, 0.5_tr)` on an arm**: On the SystemCore, for the same reason as the previous item. The Nova's `[0, 1)` wrapping point would fall inside the range.
 * **Continuous wrapping of an absolute encoder geared to the mechanism (external encoder gearing other than 1:1)**: On the SystemCore, for the same reason as the previous item. It wraps once per encoder rotation, inside the mechanism's range.
 
-The SystemCore wraps any range on any sensor. `GetClosedLoopControllerPeriod()` shows where the loop runs: 1 ms on the Nova, the closed loop control period (20 ms by default) on the SystemCore.
+The SystemCore wraps any range on any sensor. `GetClosedLoopControllerPeriod()` shows where the loop runs: 1ms on the Nova, the closed loop control period (20ms by default) on the SystemCore.
 
 When the Nova runs the loop, YAMS sends it a sensor-to-mechanism ratio, so targets, gains and soft limits are in mechanism rotations.
 
@@ -66,7 +66,7 @@ When the Nova runs the loop, YAMS sends it a sensor-to-mechanism ratio, so targe
 | Only one mechanism limit                                                                                                                 | The Nova's soft limits need both an upper and a lower limit. |
 | `WithTemperatureCutoff`, `WithClosedLoopControllerMaximumVoltage`, `WithFeedbackSynchronizationThreshold`, `WithClosedLoopControlPeriod` | Only the SystemCore's closed loop applies them.              |
 
-`WithClosedLoopControlPeriod(...)` (default 20 ms) sets the SystemCore's loop period; it is only valid in closed loop mode.
+`WithClosedLoopControlPeriod(...)` (default 20ms) sets the SystemCore's loop period; it is only valid in closed loop mode.
 
 ### Encoder reads
 

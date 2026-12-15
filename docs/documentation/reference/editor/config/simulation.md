@@ -39,7 +39,7 @@ It is most useful with an absolute encoder: the real robot reads its position fr
 
 ## `withMomentOfInertia`
 
-How hard the simulated load is to spin up. An [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) and [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) simulate with this value, and so does a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) simulated on its own. The default is 0.02 kg·m², so set it for anything heavier than a small roller. An [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) uses its carriage mass instead.
+How hard the simulated load is to spin up. An [`Arm`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm), [`Pivot`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/pivot) and [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) simulate with this value, and so does a [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) simulated on its own. The default is 0.02kg·m², so set it for anything heavier than a small roller. An [`Elevator`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator) uses its carriage mass instead.
 
 For example:
 
@@ -59,7 +59,7 @@ Set it once, with one of these.
 
 ## `withSimulationPeriod`
 
-How often the simulated physics are stepped. The default is 20 ms, and it is independent of [`withClosedLoopControlPeriod`](closed-loop-control.md#withclosedloopcontrolperiod).
+How often the simulated physics are stepped. The default is 20ms, and it is independent of [`withClosedLoopControlPeriod`](closed-loop-control.md#withclosedloopcontrolperiod).
 
 For example:
 
@@ -67,7 +67,7 @@ For example:
 .withSimulationPeriod(Milliseconds.of(5))
 ```
 
-Each [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) call steps the physics by exactly this period, so it must match how often [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) is called. To step every 1 ms, as fast as a closed loop on the motor controller runs, call it from a `Notifier`: see [How do I run a high fidelity simulation?](../../../how-to-simulation-and-logging/how-do-i-run-a-high-fidelity-simulation.md)
+Each [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) call steps the physics by exactly this period, so it must match how often [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#simulation) is called. To step every 1ms, as fast as a closed loop on the motor controller runs, call it from a `Notifier`: see [How do I run a high fidelity simulation?](../../../how-to-simulation-and-logging/how-do-i-run-a-high-fidelity-simulation.md)
 
 <figure><img src="../../../.gitbook/assets/smc-simulation.png" alt="Two graphs. Simulated speed: a small moment of inertia spins up quickly and a large one more slowly, set by withMomentOfInertia. Simulated position: 20 millisecond steps, the default, make a coarse staircase and 5 millisecond steps make a finer curve, set by withSimulationPeriod."><figcaption><p>Moment of inertia and simulation period.</p></figcaption></figure>
 
@@ -91,7 +91,7 @@ In Commands v3, call them from the methods `Robot.java` runs, as in [Where the t
 
 ### While the robot is disabled
 
-A disabled robot's motors get no power, and the simulation does the same: every simulated motor gets 0 V while the robot is disabled, whatever it was last sent. An arm or an elevator falls onto its lower hard limit, and a flywheel coasts to a stop.
+A disabled robot's motors get no power, and the simulation does the same: every simulated motor gets 0V while the robot is disabled, whatever it was last sent. An arm or an elevator falls onto its lower hard limit, and a flywheel coasts to a stop.
 
 A closed loop that runs on the SystemCore sends nothing while the robot is disabled. It follows the mechanism instead. So when you enable, its PID, motion profile and LQR start from where the mechanism is, not where it was when the robot was disabled, and the mechanism doesn't jump.
 

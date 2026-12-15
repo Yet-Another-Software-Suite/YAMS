@@ -21,9 +21,7 @@ The average of the two speeds stays at the base speed, so changing the spin does
 {% tab title="Java, Commands v2" %}
 In `subsystems/DoubleFlywheelSubsystem.java`:
 
-{% code title="subsystems/DoubleFlywheelSubsystem.java" %}
-```java
-/**
+<pre class="language-java" data-title="subsystems/DoubleFlywheelSubsystem.java"><code class="lang-java">/**
  * Spin both flywheels around a base speed, with a spin ratio between them.
  *
  * @param baseSpeed The average speed of the two flywheels.
@@ -32,20 +30,17 @@ In `subsystems/DoubleFlywheelSubsystem.java`:
 public Command setSpinShot(AngularVelocity baseSpeed, double spinRatio) {
   double ratio = Math.max(-1.0, Math.min(1.0, spinRatio));
   // At a ratio of 1 the lower flywheel runs 25% faster and the upper one 25% slower.
-  double upperMultiplier = 1.0 - ratio * 0.25;
+  double upperMultiplier = 1.0 - ratio * <a data-footnote-ref href="#user-content-fn-1" title="note">0.25</a>;
   double lowerMultiplier = 1.0 + ratio * 0.25;
   return setFlywheelSpeeds(baseSpeed.times(upperMultiplier), baseSpeed.times(lowerMultiplier));
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/DoubleFlywheelMechanism.java`:
 
-{% code title="mechanisms/DoubleFlywheelMechanism.java" %}
-```java
-/**
+<pre class="language-java" data-title="mechanisms/DoubleFlywheelMechanism.java"><code class="lang-java">/**
  * Spin both flywheels around a base speed, with a spin ratio between them.
  *
  * @param baseSpeed The average speed of the two flywheels.
@@ -54,12 +49,11 @@ In `mechanisms/DoubleFlywheelMechanism.java`:
 public Command setSpinShot(AngularVelocity baseSpeed, double spinRatio) {
   double ratio = Math.max(-1.0, Math.min(1.0, spinRatio));
   // At a ratio of 1 the lower flywheel runs 25% faster and the upper one 25% slower.
-  double upperMultiplier = 1.0 - ratio * 0.25;
+  double upperMultiplier = 1.0 - ratio * <a data-footnote-ref href="#user-content-fn-1" title="note">0.25</a>;
   double lowerMultiplier = 1.0 + ratio * 0.25;
   return setFlywheelSpeeds(baseSpeed.times(upperMultiplier), baseSpeed.times(lowerMultiplier));
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -79,26 +73,21 @@ wpi::cmd::CommandPtr SetSpinShot(wpi::units::revolutions_per_minute_t baseSpeed,
 
 In `cpp/subsystems/DoubleFlywheelSubsystem.cpp`:
 
-{% code title="cpp/subsystems/DoubleFlywheelSubsystem.cpp" %}
-```cpp
-wpi::cmd::CommandPtr DoubleFlywheelSubsystem::SetSpinShot(wpi::units::revolutions_per_minute_t baseSpeed,
+<pre class="language-cpp" data-title="cpp/subsystems/DoubleFlywheelSubsystem.cpp"><code class="lang-cpp">wpi::cmd::CommandPtr DoubleFlywheelSubsystem::SetSpinShot(wpi::units::revolutions_per_minute_t baseSpeed,
                                                           double spinRatio) {
   double ratio = std::clamp(spinRatio, -1.0, 1.0);
   // At a ratio of 1 the lower flywheel runs 25% faster and the upper one 25% slower.
-  double upperMultiplier = 1.0 - ratio * 0.25;
+  double upperMultiplier = 1.0 - ratio * <a data-footnote-ref href="#user-content-fn-1" title="note">0.25</a>;
   double lowerMultiplier = 1.0 + ratio * 0.25;
   return SetFlywheelSpeeds(baseSpeed * upperMultiplier, baseSpeed * lowerMultiplier);
 }
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
 
-**For your robot:** the 25% is how much the two wheels may differ at most. Raise it for more spin.
-
 ### Try it
 
-Bind it to a button to see it work. The right bumper here shoots at 3000 RPM with half the most backspin: the upper wheel at 2625 RPM and the lower at 3375 RPM.
+Bind it to a button to see it work. The right bumper here shoots at 3000RPM with half the most backspin: the upper wheel at 2625RPM and the lower at 3375RPM.
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -135,7 +124,7 @@ driverController.RightBumper().OnTrue(doubleFlywheel.SetSpinShot(3000_rpm, 0.5))
 {% endtab %}
 {% endtabs %}
 
-**Check it:** in simulation, graph the two speeds as in [step 2](commands.md#check-it-in-simulation) and press the right bumper. The upper line settles at about 44 rotations per second (2625 RPM) and the lower at about 56 (3375 RPM).
+**Check it:** in simulation, graph the two speeds as in [step 2](commands.md#check-it-in-simulation) and press the right bumper. The upper line settles at about 44 rotations per second (2625RPM) and the lower at about 56 (3375RPM).
 
 ### The complete file
 
@@ -760,3 +749,5 @@ The differences from a single flywheel are:
 1. Two [`SmartMotorControllerConfig`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config)s and two [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller)s, controlled directly instead of through a [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) mechanism
 2. The subsystem calls [`setupTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#telemetry), [`updateTelemetry()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) and [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation) on each [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller) itself
 3. One command sets both velocity setpoints
+
+[^1]: The most the wheels may differ: 25%. Raise it for more spin.

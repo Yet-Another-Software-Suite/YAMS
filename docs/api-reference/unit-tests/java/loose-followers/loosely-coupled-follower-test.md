@@ -7,13 +7,13 @@ Checks that a loosely coupled follower goes where its leader goes and stops when
 
 ## Setup
 
-* The leader and the follower each drive their own simulated pivot (60:1 gearbox, 1 lb at 4 inches, hard limits of -180° to 180°). So the follower only moves as its own closed loop drives it.
-* The config uses a kP of 40, a `SimpleMotorFeedforward` with all gains 0, a 40 A stator limit and brake mode. The Nova gets a trapezoidal profile, as it applies a feedforward only with a motion profile. The A301 runs on its 64:1 gearbox without current limits.
+* The leader and the follower each drive their own simulated pivot (60:1 gearbox, 1lb at 4 inches, hard limits of -180° to 180°). So the follower only moves as its own closed loop drives it.
+* The config uses a kP of 40, a `SimpleMotorFeedforward` with all gains 0, a 40A stator limit and brake mode. The Nova gets a trapezoidal profile, as it applies a feedforward only with a motion profile. The A301 runs on its 64:1 gearbox without current limits.
 
 ## Tests
 
 * **`followerFollowsAndStopsWithItsLeader`**:
-  1. The leader is sent to 45°, and the follower ends within 3° of it after 3 s.
+  1. The leader is sent to 45°, and the follower ends within 3° of it after 3s.
   2. The leader is sent back to 0° and stopped partway with a 0 duty cycle command. The follower's duty cycle stays under 0.01 for the next second, instead of driving on to 0°.
   3. Sent to 45° again, the follower follows again.
 

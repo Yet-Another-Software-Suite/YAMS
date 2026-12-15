@@ -29,9 +29,9 @@ You give the regulator two kinds of tolerance:
 * **The state tolerances, "qelms":** how large a position error (and a velocity error) you accept. A smaller tolerance makes an error more expensive, so the regulator pushes harder to remove it.
 * **The control effort, "relms":** how much voltage you are willing to use. A smaller effort makes voltage more expensive, so the regulator is gentler.
 
-LQR then finds the gains that minimize the total cost. Tightening the position tolerance raises kP, and the arm moves faster, until it asks for the full 12 V and can go no faster.
+LQR then finds the gains that minimize the total cost. Tightening the position tolerance raises kP, and the arm moves faster, until it asks for the full 12V and can go no faster.
 
-<figure><img src="../.gitbook/assets/lqr-gains.gif" alt="Animation sweeping an arm LQR&#x27;s position tolerance from 0.5 radians down to 0.01 radians. On the left, bars show the gains LQR computes: kP grows from about 4 to about 89 volts per radian, and kD from 0.04 to 0.40 volts per radian per second. On the right, the step response to 90 degrees gets faster with each tighter tolerance, from never quite reaching 90 degrees in 1.5 seconds to reaching it in about a quarter of a second, while the voltage it asks for rises until it sits at 12 volts at the start of every move."><figcaption><p>The same arm, with the position tolerance tightened step by step. Made with YAMS's LQRConfig on a simulated Kraken X60, 100:1, 0.5 kg·m² arm, with no gravity.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/lqr-gains.gif" alt="Animation sweeping an arm LQR&#x27;s position tolerance from 0.5 radians down to 0.01 radians. On the left, bars show the gains LQR computes: kP grows from about 4 to about 89 volts per radian, and kD from 0.04 to 0.40 volts per radian per second. On the right, the step response to 90 degrees gets faster with each tighter tolerance, from never quite reaching 90 degrees in 1.5 seconds to reaching it in about a quarter of a second, while the voltage it asks for rises until it sits at 12 volts at the start of every move."><figcaption><p>The same arm, with the position tolerance tightened step by step. Made with YAMS's LQRConfig on a simulated Kraken X60, 100:1, 0.5kg·m² arm, with no gravity.</p></figcaption></figure>
 
 ### The Kalman filter: an estimate better than the encoder
 
@@ -55,20 +55,20 @@ YAMS's LQR model has no gravity in it. So on an arm or elevator, LQR alone settl
 
 Add a feedforward with a kG, which supplies the voltage gravity needs. Then the LQR only has to handle the rest.
 
-<figure><img src="../.gitbook/assets/lqr-gravity.gif" alt="Animation of two LQR arms under gravity, both commanded from 0 to 45 degrees. The orange arm, LQR alone, rises to about 39 degrees and then slowly sags to about 36, ending 9.3 degrees short, while a faint orange arm and a dotted line show where its Kalman filter estimates it is: 44 degrees, almost at the setpoint. The green arm, LQR plus a kG feedforward, reaches 45 degrees and holds there. Both use the full 12 volts to start the move, then the green one holds with the 0.4 volts gravity needs."><figcaption><p>LQR alone ends 9.3° short, and its filter estimates it is almost there. A kG of 0.4 V fixes it. Made with YAMS's LQRConfig on the same simulated arm, with a 6 kg load 0.4 m out.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/lqr-gravity.gif" alt="Animation of two LQR arms under gravity, both commanded from 0 to 45 degrees. The orange arm, LQR alone, rises to about 39 degrees and then slowly sags to about 36, ending 9.3 degrees short, while a faint orange arm and a dotted line show where its Kalman filter estimates it is: 44 degrees, almost at the setpoint. The green arm, LQR plus a kG feedforward, reaches 45 degrees and holds there. Both use the full 12 volts to start the move, then the green one holds with the 0.4 volts gravity needs."><figcaption><p>LQR alone ends 9.3° short, and its filter estimates it is almost there. A kG of 0.4V fixes it. Made with YAMS's LQRConfig on the same simulated arm, with a 6kg load 0.4m out.</p></figcaption></figure>
 
 ## Where it runs
 
-No motor controller runs an LQR itself: it needs a model, matrix math and a Kalman filter, which motor controller firmware does not have. So YAMS always runs an LQR on the SystemCore, on every motor controller. The wrapper starts a `Notifier` that runs the closed loop every closed loop control period, 20 ms by default; you never call it yourself.
+No motor controller runs an LQR itself: it needs a model, matrix math and a Kalman filter, which motor controller firmware does not have. So YAMS always runs an LQR on the SystemCore, on every motor controller. The wrapper starts a `Notifier` that runs the closed loop every closed loop control period, 20ms by default; you never call it yourself.
 
 |                   | PID on the motor controller   | LQR on the SystemCore                           |
 | ----------------- | ----------------------------- | ----------------------------------------------- |
-| How often it runs | 1 kHz                         | 50 Hz by default                                |
-| Delay             | About 1 ms                    | A CAN round trip, about 5 to 20 ms              |
+| How often it runs | 1 kHz                         | 50Hz by default                                |
+| Delay             | About 1ms                    | A CAN round trip, about 5 to 20ms              |
 | SystemCore CPU    | None                          | A little                                        |
 | Best for          | Fast loops, simple mechanisms | Arms, elevators and flywheels with a good model |
 
-For most arms, elevators and flywheels, 50 Hz is enough.
+For most arms, elevators and flywheels, 50Hz is enough.
 
 ## Choose between LQR and PID
 

@@ -20,10 +20,10 @@ At the end of this tutorial you will have a `Shooter` that works in both real li
 This `Shooter` uses the following hardware and controls:
 
 * A `SparkMax` driving one NEO controls the `Shooter`
-* A `1.5:1` gearbox on the `Shooter`, so its top speed is about 5676 RPM (a NEO's free speed) / 1.5 = 3784 RPM
-* Two 4 inch flywheel wheels on one shaft, 1.5 lb in all
-* Holding the bottom face button (`A` on an Xbox controller) spins the `Shooter` at 2000 RPM
-* Holding the right face button (`B` on an Xbox controller) spins the `Shooter` at 3000 RPM
+* A `1.5:1` gearbox on the `Shooter`, so its top speed is about 5676RPM (a NEO's free speed) / 1.5 = 3784RPM
+* Two 4 inch flywheel wheels on one shaft, 1.5lb in all
+* Holding the bottom face button (`A` on an Xbox controller) spins the `Shooter` at 2000RPM
+* Holding the right face button (`B` on an Xbox controller) spins the `Shooter` at 3000RPM
 * Holding the left face button (`X` on an Xbox controller) drives the `Shooter` forward
 * Holding the top face button (`Y` on an Xbox controller) drives the `Shooter` backward
 * With no button held, the `Shooter` coasts

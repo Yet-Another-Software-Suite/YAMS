@@ -10,7 +10,7 @@ The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-re
 <figure><img src="../../.gitbook/assets/mech-two-configs.png" alt="A diagram. A mechanism config, which says what the mechanism is, such as its length, mass, hard stops and how it is drawn, and a SmartMotorControllerConfig, which says how its motor behaves, such as gearing, PID, feedforward, soft limits and current, both go into the mechanism class. The mechanism then drives the simulation&#x27;s physics and Mechanism2d, and the real robot&#x27;s commands and telemetry."><figcaption><p>Two configs go into one mechanism.</p></figcaption></figure>
 
 {% hint style="success" %}
-**In a hurry?** Jump to [the complete file](mechanism.md#the-complete-file), copy it, and change the values called out under **For your robot**. The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
+**In a hurry?** Click the ⓘ marks and underlined names in each step's code for what to change for your robot, then copy [the complete file](mechanism.md#the-complete-file). The numbered parts explain each piece in a sentence or two. You do not need to understand all of it to get moving: the pages under **Understanding** go deeper when you want them.
 {% endhint %}
 
 {% stepper %}
@@ -25,29 +25,23 @@ The [`SmartMotorController`](https://yams.yassrobotics.com/api-reference/java-re
 {% tab title="Java, Commands v2" %}
 In `subsystems/ShooterSubsystem.java`:
 
-{% code title="subsystems/ShooterSubsystem.java" %}
-```java
-private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
+<pre class="language-java" data-title="subsystems/ShooterSubsystem.java"><code class="lang-java">private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
     // The diameter of the flywheel: the size of its drawing, and what turns RPM into surface speed.
-    .withDiameter(Inches.of(4))
+    .withDiameter(Inches.of(<a data-footnote-ref href="#user-content-fn-1" title="note">4</a>))
     // Telemetry name and how much to publish.
     .withTelemetry("Shooter", TelemetryVerbosity.HIGH);
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
 In `mechanisms/ShooterMechanism.java`:
 
-{% code title="mechanisms/ShooterMechanism.java" %}
-```java
-private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
+<pre class="language-java" data-title="mechanisms/ShooterMechanism.java"><code class="lang-java">private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
     // The diameter of the flywheel: the size of its drawing, and what turns RPM into surface speed.
-    .withDiameter(Inches.of(4))
+    .withDiameter(Inches.of(<a data-footnote-ref href="#user-content-fn-1" title="note">4</a>))
     // Telemetry name and how much to publish.
     .withTelemetry("Shooter", TelemetryVerbosity.HIGH);
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 
 {% tab title="C++" %}
@@ -63,19 +57,14 @@ std::optional<yams::mechanisms::velocity::FlyWheel> m_shooter;
 
 In `cpp/subsystems/ShooterSubsystem.cpp`:
 
-{% code title="cpp/subsystems/ShooterSubsystem.cpp" %}
-```cpp
-m_shooterConfig
+<pre class="language-cpp" data-title="cpp/subsystems/ShooterSubsystem.cpp"><code class="lang-cpp">m_shooterConfig
     // The diameter of the flywheel: the size of its drawing, and what turns RPM into surface speed.
-    .WithRollerDiameter(4_in)
+    .WithRollerDiameter(<a data-footnote-ref href="#user-content-fn-1" title="note">4_in</a>)
     // Telemetry name.
     .WithTelemetryName("Shooter");
-```
-{% endcode %}
+</code></pre>
 {% endtab %}
 {% endtabs %}
-
-**For your robot:** Set the diameter of your wheel.
 
 Want the details? [Flywheels/Intakes](../../understanding/flywheels-intakes/README.md) and [FlyWheelConfig](../../reference/mechanism-configs/flywheel-config.md)
 {% endstep %}
@@ -562,3 +551,5 @@ ShooterSubsystem::ShooterSubsystem() {
 Build the code again. You can already run the simulation as in [step 4](simulate.md): the flywheel is drawn, standing still. It does not spin yet, because nothing gives it a setpoint.
 
 * **[`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) cannot be found:** the import is from the other command framework. Commands v2 uses `yams.commands2.mechanisms.FlyWheel`, Commands v3 uses `yams.commands3.mechanisms.FlyWheel`.
+
+[^1]: 4in: your wheel's diameter. Only for the dashboard drawing and surface speed.
