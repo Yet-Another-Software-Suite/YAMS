@@ -2,6 +2,7 @@ var classyams_1_1telemetry_1_1SmartMotorControllerTelemetryConfig =
 [
     [ "TelemetryVerbosity", "classyams_1_1telemetry_1_1SmartMotorControllerTelemetryConfig.html#a21b79dad9ac55c9604be67d6dd060617", null ],
     [ "SmartMotorControllerTelemetryConfig", "classyams_1_1telemetry_1_1SmartMotorControllerTelemetryConfig.html#a6e2d8266658bd79a69d5d70672a76a26", null ],
+    [ "SmartMotorControllerTelemetryConfig", "classyams_1_1telemetry_1_1SmartMotorControllerTelemetryConfig.html#acfb1a843ce9fc1e96af96e6e5a3bb1f8", null ],
     [ "GetBoolFields", "classyams_1_1telemetry_1_1SmartMotorControllerTelemetryConfig.html#ac72d400c3319dfa59548f62eb01536da", null ],
     [ "GetDataLogName", "classyams_1_1telemetry_1_1SmartMotorControllerTelemetryConfig.html#ade5fbd2b650543af47c65bb772695503", null ],
     [ "GetDoubleFields", "classyams_1_1telemetry_1_1SmartMotorControllerTelemetryConfig.html#aa09b58f4753561c51a2f98db618bac5c", null ],

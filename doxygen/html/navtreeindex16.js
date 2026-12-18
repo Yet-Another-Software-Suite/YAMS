@@ -1,5 +1,17 @@
 var NAVTREEINDEX16 =
 {
+"structyams_1_1math_1_1ADRCController_1_1Reference.html":[3,0,0,3,2,0],
+"structyams_1_1math_1_1ADRCController_1_1Reference.html#a70748e15b989f4cfb0206bedd011d5c9":[2,0,0,3,2,0,0],
+"structyams_1_1math_1_1ADRCController_1_1Reference.html#a70748e15b989f4cfb0206bedd011d5c9":[3,0,0,3,2,0,0],
+"structyams_1_1math_1_1ADRCController_1_1Reference.html#a77e545a5a884e1c822edc61564a7adfd":[2,0,0,3,2,0,1],
+"structyams_1_1math_1_1ADRCController_1_1Reference.html#a77e545a5a884e1c822edc61564a7adfd":[3,0,0,3,2,0,1],
+"structyams_1_1math_1_1ADRCGains.html":[2,0,0,3,0],
+"structyams_1_1math_1_1ADRCGains.html":[3,0,0,3,0],
+"structyams_1_1math_1_1ADRCGains.html#a0cc6f8e60aab5da3f627dbeec0e51105":[2,0,0,3,0,0],
+"structyams_1_1math_1_1ADRCGains.html#a0cc6f8e60aab5da3f627dbeec0e51105":[3,0,0,3,0,0],
+"structyams_1_1math_1_1ADRCGains.html#a0e43eb59540cf2e314cddc84bf5562d6":[2,0,0,3,0,5],
+"structyams_1_1math_1_1ADRCGains.html#a0e43eb59540cf2e314cddc84bf5562d6":[3,0,0,3,0,5],
+"structyams_1_1math_1_1ADRCGains.html#a3155f4cdb872dd69c2d9ce0636e88779":[2,0,0,3,0,3],
 "structyams_1_1math_1_1ADRCGains.html#a3155f4cdb872dd69c2d9ce0636e88779":[3,0,0,3,0,3],
 "structyams_1_1math_1_1ADRCGains.html#a31bf8eb49da65e4863ba6b6b5c83004e":[2,0,0,3,0,2],
 "structyams_1_1math_1_1ADRCGains.html#a31bf8eb49da65e4863ba6b6b5c83004e":[3,0,0,3,0,2],

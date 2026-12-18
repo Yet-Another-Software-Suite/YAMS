@@ -1,6 +1,7 @@
 var classyams_1_1mechanisms_1_1swerve_1_1SwerveModule =
 [
     [ "SwerveModule", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#a4a55dc289e24265726aff293be12ad81", null ],
+    [ "GetAbsoluteEncoderOffset", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#a94145422698b6e601e3f234528d88aaf", null ],
     [ "GetAzimuthMotorController", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#a42238e60a06fecc34240f8e850540857", null ],
     [ "GetConfig", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#abb315aee8dda7a6e06e046fe38f3b82d", null ],
     [ "GetCouplingVelocity", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#a7ec99e5a3e6e9c303ebb70a31dde66c7", null ],
@@ -11,6 +12,7 @@ var classyams_1_1mechanisms_1_1swerve_1_1SwerveModule =
     [ "GetRawAbsoluteEncoderAngle", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#ad77c79f9097a965df6785d19ad004045", null ],
     [ "GetState", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#a61e41618e397d0541310fb49a41e78fa", null ],
     [ "SeedAzimuthEncoder", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#aaf2817e114f192b47085cd9823bcd4a8", null ],
+    [ "SetAbsoluteEncoderOffset", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#a014efb8866ff721876a260926e3c55ed", null ],
     [ "SetAzimuthAngle", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#a687f39e4184906ca8f08f89e4017c850", null ],
     [ "SetSwerveModuleState", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#a0310c228f897cdf7004818dcaa0ad77a", null ],
     [ "SetSwerveModuleState", "classyams_1_1mechanisms_1_1swerve_1_1SwerveModule.html#a3645f932b20785600396da59c61fb421", null ],

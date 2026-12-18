@@ -116,6 +116,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4a55dc289e24265726aff293be12ad81" id="r_a4a55dc289e24265726aff293be12ad81"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a55dc289e24265726aff293be12ad81">SwerveModule</a> (<a class="el" href="classyams_1_1mechanisms_1_1config_1_1SwerveModuleConfig.html">config::SwerveModuleConfig</a> *<a class="el" href="namespaceyams_1_1mechanisms_1_1config.html">config</a>)</td></tr>
 <tr class="memitem:a26597742ece6410b9c2cbca44979fbcd" id="r_a26597742ece6410b9c2cbca44979fbcd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26597742ece6410b9c2cbca44979fbcd">SetupTelemetry</a> (const std::string &amp;mechName)</td></tr>
 <tr class="memitem:aaf2817e114f192b47085cd9823bcd4a8" id="r_aaf2817e114f192b47085cd9823bcd4a8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf2817e114f192b47085cd9823bcd4a8">SeedAzimuthEncoder</a> ()</td></tr>
+<tr class="memitem:a94145422698b6e601e3f234528d88aaf" id="r_a94145422698b6e601e3f234528d88aaf"><td class="memItemLeft" align="right" valign="top">wpi::units::degree_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94145422698b6e601e3f234528d88aaf">GetAbsoluteEncoderOffset</a> () const</td></tr>
+<tr class="memitem:a014efb8866ff721876a260926e3c55ed" id="r_a014efb8866ff721876a260926e3c55ed"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a014efb8866ff721876a260926e3c55ed">SetAbsoluteEncoderOffset</a> (wpi::units::degree_t offset)</td></tr>
 <tr class="memitem:ae1111dadbb61c798d4f0408792bfc88c" id="r_ae1111dadbb61c798d4f0408792bfc88c"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1111dadbb61c798d4f0408792bfc88c">GetName</a> () const</td></tr>
 <tr class="memitem:ad77c79f9097a965df6785d19ad004045" id="r_ad77c79f9097a965df6785d19ad004045"><td class="memItemLeft" align="right" valign="top">wpi::units::degree_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad77c79f9097a965df6785d19ad004045">GetRawAbsoluteEncoderAngle</a> () const</td></tr>
 <tr class="memitem:abb315aee8dda7a6e06e046fe38f3b82d" id="r_abb315aee8dda7a6e06e046fe38f3b82d"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classyams_1_1mechanisms_1_1config_1_1SwerveModuleConfig.html">config::SwerveModuleConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb315aee8dda7a6e06e046fe38f3b82d">GetConfig</a> () const</td></tr>
@@ -249,6 +251,25 @@ Example usage (inside a subsystem constructor)</h3>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a94145422698b6e601e3f234528d88aaf" name="a94145422698b6e601e3f234528d88aaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94145422698b6e601e3f234528d88aaf">&#9670;&#160;</a></span>GetAbsoluteEncoderOffset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">wpi::units::degree_t yams::mechanisms::swerve::SwerveModule::GetAbsoluteEncoderOffset </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get the absolute encoder offset, the reading with the wheel facing forwards and bevel to the left.</p>
+<dl class="section return"><dt>Returns</dt><dd>The offset, zero if none was set. </dd></dl>
+
+</div>
+</div>
 <a id="a42238e60a06fecc34240f8e850540857" name="a42238e60a06fecc34240f8e850540857"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a42238e60a06fecc34240f8e850540857">&#9670;&#160;</a></span>GetAzimuthMotorController()</h2>
 
@@ -426,6 +447,30 @@ Example usage (inside a subsystem constructor)</h3>
       </table>
 </div><div class="memdoc">
 <p>Seed the azimuth encoder from the absolute encoder reading (real robot only). </p>
+
+</div>
+</div>
+<a id="a014efb8866ff721876a260926e3c55ed" name="a014efb8866ff721876a260926e3c55ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a014efb8866ff721876a260926e3c55ed">&#9670;&#160;</a></span>SetAbsoluteEncoderOffset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void yams::mechanisms::swerve::SwerveModule::SetAbsoluteEncoderOffset </td>
+          <td>(</td>
+          <td class="paramtype">wpi::units::degree_t</td>          <td class="paramname"><span class="paramname"><em>offset</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Change the absolute encoder offset while the robot runs, such as from the absoluteEncoderOffset entry in the module's tuning table. With the absolute encoder plugged into the azimuth motor controller, its config is applied again with the new zero offset, which can take a moment, so change it with the robot disabled. The azimuth encoder is then seeded from the absolute encoder again.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">offset</td><td>The absolute encoder's reading with the wheel facing forwards and bevel to the left. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

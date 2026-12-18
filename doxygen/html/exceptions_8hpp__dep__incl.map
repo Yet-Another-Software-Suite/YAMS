@@ -1,18 +1,18 @@
 <map id="/home/runner/work/YAMS/YAMS/yams/cpp/include/yams/exceptions.hpp" name="/home/runner/work/YAMS/YAMS/yams/cpp/include/yams/exceptions.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="108,5,293,60"/>
-<area shape="rect" id="Node000002" href="$YAMS_8hpp.html" title=" " alt="" coords="52,350,237,405"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,70,116,100,78,136,44,179,18,226,8,261,10,276,18,293,29,310,44,325,78,348,75,352,41,329,25,313,13,296,5,277,3,260,13,224,39,176,74,133,112,96,149,66"/>
-<area shape="rect" id="Node000003" href="$SmartMath_8hpp.html" title=" " alt="" coords="28,233,232,287"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="178,73,161,109,143,175,135,233,130,232,138,174,156,107,173,71"/>
-<area shape="rect" id="Node000004" href="$SwerveDrive_8hpp.html" title=" " alt="" coords="170,108,370,177"/>
-<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="227,70,251,106,246,109,223,73"/>
-<area shape="rect" id="Node000005" href="$SwerveInputStream_8hpp.html" title=" " alt="" coords="307,225,531,295"/>
-<area shape="poly" id="edge10_Node000001_Node000005" title=" " alt="" coords="308,56,349,76,384,106,402,134,413,165,422,224,417,225,408,167,397,136,380,110,346,81,305,61"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="138,301,144,349,139,350,133,301"/>
-<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="273,191,266,243,258,271,246,296,221,327,191,352,187,348,217,324,241,293,253,269,260,242,267,191"/>
-<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="326,184,377,223,374,227,323,188"/>
-<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="328,303,208,352,206,347,326,298"/>
-<area shape="rect" id="Node000006" href="$SwerveInputStreamTelemetry_8hpp.html" title=" " alt="" coords="276,343,563,412"/>
-<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="413,309,414,342,409,343,408,309"/>
-<area shape="poly" id="edge9_Node000006_Node000005" title=" " alt="" coords="426,329,425,295,430,295,431,329"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="107,5,291,67"/>
+<area shape="rect" id="Node000002" href="$YAMS_8hpp.html" title=" " alt="" coords="52,377,237,438"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,79,113,111,77,149,44,194,19,243,8,282,10,299,19,319,44,350,77,375,72,377,40,354,14,322,5,300,3,281,14,241,39,191,73,146,110,107,148,75"/>
+<area shape="rect" id="Node000003" href="$SmartMath_8hpp.html" title=" " alt="" coords="28,250,231,312"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="173,78,159,116,142,187,134,250,129,249,136,186,154,114,171,83"/>
+<area shape="rect" id="Node000004" href="$SwerveDrive_8hpp.html" title=" " alt="" coords="169,115,368,194"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="225,77,248,115,243,115,224,83"/>
+<area shape="rect" id="Node000005" href="$SwerveInputStream_8hpp.html" title=" " alt="" coords="306,242,529,320"/>
+<area shape="poly" id="edge10_Node000001_Node000005" title=" " alt="" coords="306,61,348,83,382,113,401,143,413,177,421,242,416,240,408,178,396,146,378,117,345,87,306,67"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="137,325,143,377,138,376,133,329"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="271,207,265,265,257,294,245,322,222,353,193,379,190,374,218,349,241,319,252,293,260,264,268,211"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="327,201,374,241,369,241,326,207"/>
+<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="322,326,212,379,210,374,317,328"/>
+<area shape="rect" id="Node000006" href="$SwerveInputStreamTelemetry_8hpp.html" title=" " alt="" coords="275,368,561,447"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="411,334,412,369,407,366,407,338"/>
+<area shape="poly" id="edge9_Node000006_Node000005" title=" " alt="" coords="424,351,424,323,428,319,429,354"/>
 </map>

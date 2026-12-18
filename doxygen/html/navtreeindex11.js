@@ -1,5 +1,11 @@
 var NAVTREEINDEX11 =
 {
+"classyams_1_1motorcontrollers_1_1remote_1_1TalonFXSWrapper.html#ae40f12c1d3f5537c937ff418374e4691":[2,0,0,2,2,0,10],
+"classyams_1_1motorcontrollers_1_1remote_1_1TalonFXSWrapper.html#ae40f12c1d3f5537c937ff418374e4691":[3,0,0,2,2,0,10],
+"classyams_1_1motorcontrollers_1_1remote_1_1TalonFXSWrapper.html#ae4494c87c84676d91f063a2e6a8b84e8":[2,0,0,2,2,0,62],
+"classyams_1_1motorcontrollers_1_1remote_1_1TalonFXSWrapper.html#ae4494c87c84676d91f063a2e6a8b84e8":[3,0,0,2,2,0,62],
+"classyams_1_1motorcontrollers_1_1remote_1_1TalonFXSWrapper.html#ae88ffc9d87804d2c61a4f5a7dfc4a281":[2,0,0,2,2,0,76],
+"classyams_1_1motorcontrollers_1_1remote_1_1TalonFXSWrapper.html#ae88ffc9d87804d2c61a4f5a7dfc4a281":[3,0,0,2,2,0,76],
 "classyams_1_1motorcontrollers_1_1remote_1_1TalonFXSWrapper.html#af34bd33c7be0c52dbf55a19d9bc2da07":[2,0,0,2,2,0,63],
 "classyams_1_1motorcontrollers_1_1remote_1_1TalonFXSWrapper.html#af34bd33c7be0c52dbf55a19d9bc2da07":[3,0,0,2,2,0,63],
 "classyams_1_1motorcontrollers_1_1remote_1_1TalonFXSWrapper.html#af35cc2c1136fda183140b201382ec63e":[2,0,0,2,2,0,22],
@@ -243,11 +249,5 @@ var NAVTREEINDEX11 =
 "classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#a697900fabcc0ad40190d964a6dba913f":[2,0,0,2,0,2,17],
 "classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#a697900fabcc0ad40190d964a6dba913f":[3,0,0,2,0,2,17],
 "classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#a8989d6c496482e50678ac6dab67eca62":[2,0,0,2,0,2,16],
-"classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#a8989d6c496482e50678ac6dab67eca62":[3,0,0,2,0,2,16],
-"classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#a8fbb9fb7e66d05959601077aa536da67":[2,0,0,2,0,2,11],
-"classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#a8fbb9fb7e66d05959601077aa536da67":[3,0,0,2,0,2,11],
-"classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#aa012557ba866836eb2cef088ed8c0d98":[2,0,0,2,0,2,2],
-"classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#aa012557ba866836eb2cef088ed8c0d98":[3,0,0,2,0,2,2],
-"classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#aa6af17fe481f261c084ce9a9d76d089a":[2,0,0,2,0,2,6],
-"classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#aa6af17fe481f261c084ce9a9d76d089a":[3,0,0,2,0,2,6]
+"classyams_1_1motorcontrollers_1_1simulation_1_1DCMotorSimSupplier.html#a8989d6c496482e50678ac6dab67eca62":[3,0,0,2,0,2,16]
 };

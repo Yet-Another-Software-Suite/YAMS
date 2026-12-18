@@ -4,6 +4,7 @@ var classyams_1_1mechanisms_1_1config_1_1SwerveModuleConfig =
     [ "SwerveModuleConfig", "classyams_1_1mechanisms_1_1config_1_1SwerveModuleConfig.html#aefd00431f9a0ec44ac72aa8c31355604", null ],
     [ "SwerveModuleConfig", "classyams_1_1mechanisms_1_1config_1_1SwerveModuleConfig.html#a4fb3b6d86c9dcfa2eb1fe1c80957bf85", null ],
     [ "GetAbsoluteEncoderAngle", "classyams_1_1mechanisms_1_1config_1_1SwerveModuleConfig.html#a320d35e010dd98930784cd53fbfe5eef", null ],
+    [ "GetAbsoluteEncoderOffset", "classyams_1_1mechanisms_1_1config_1_1SwerveModuleConfig.html#a1e79953212b4ba510161258f98e3704c", null ],
     [ "GetAbsoluteEncoderSupplier", "classyams_1_1mechanisms_1_1config_1_1SwerveModuleConfig.html#aa11731be89deb16bb31c8d8bfad695e9", null ],
     [ "GetAzimuthMotor", "classyams_1_1mechanisms_1_1config_1_1SwerveModuleConfig.html#ab079525acf72d78d84d72608ab16da4b", null ],
     [ "GetCosineCompensationScalar", "classyams_1_1mechanisms_1_1config_1_1SwerveModuleConfig.html#a8abb0002e71dd1bcfec7e99c4a765471", null ],

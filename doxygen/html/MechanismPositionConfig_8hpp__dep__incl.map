@@ -1,29 +1,29 @@
 <map id="/home/runner/work/YAMS/YAMS/yams/cpp/include/yams/mechanisms/config/MechanismPositionConfig.hpp" name="/home/runner/work/YAMS/YAMS/yams/cpp/include/yams/mechanisms/config/MechanismPositionConfig.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="283,5,505,75"/>
-<area shape="rect" id="Node000002" href="$YAMS_8hpp.html" title=" " alt="" coords="375,357,560,412"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="270,61,149,88,100,105,68,125,31,169,18,192,11,215,8,238,11,261,21,284,37,308,59,324,91,339,179,359,280,372,375,378,374,384,279,377,178,365,89,344,56,329,33,311,16,287,6,262,3,238,5,213,13,190,26,166,64,121,98,100,148,83,269,56"/>
-<area shape="rect" id="Node000003" href="$ArmConfig_8hpp.html" title=" " alt="" coords="78,123,270,192"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="319,83,240,125,237,120,316,79"/>
-<area shape="rect" id="Node000005" href="$ElevatorConfig_8hpp.html" title=" " alt="" coords="298,123,490,192"/>
-<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="397,89,397,122,391,122,391,89"/>
-<area shape="rect" id="Node000007" href="$FlyWheelConfig_8hpp.html" title=" " alt="" coords="518,123,710,192"/>
-<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="472,79,551,120,548,125,469,83"/>
-<area shape="rect" id="Node000009" href="$PivotConfig_8hpp.html" title=" " alt="" coords="798,123,990,192"/>
-<area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="519,67,799,131,797,137,518,73"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="90,202,70,220,55,241,46,260,42,276,45,291,55,308,75,324,105,337,188,358,284,371,375,377,374,383,283,376,187,363,104,342,72,328,51,311,40,293,37,276,41,258,50,239,66,217,86,198"/>
-<area shape="rect" id="Node000004" href="$Arm_8hpp.html" title=" " alt="" coords="65,240,283,309"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="177,206,177,240,171,240,171,206"/>
-<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="279,311,397,355,395,360,277,316"/>
-<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="364,205,351,230,342,256,341,283,348,308,371,335,400,355,397,360,367,339,344,311,335,284,337,255,346,228,359,203"/>
-<area shape="rect" id="Node000006" href="$Elevator_8hpp.html" title=" " alt="" coords="359,240,576,309"/>
-<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="425,203,448,238,444,241,421,205"/>
-<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="470,323,470,357,465,357,465,323"/>
-<area shape="poly" id="edge11_Node000007_Node000002" title=" " alt="" coords="618,206,611,258,603,286,590,311,563,339,532,360,529,355,560,335,585,308,598,284,606,257,613,205"/>
-<area shape="rect" id="Node000008" href="$FlyWheel_8hpp.html" title=" " alt="" coords="651,240,857,309"/>
-<area shape="poly" id="edge12_Node000007_Node000008" title=" " alt="" coords="667,199,715,238,711,242,664,203"/>
-<area shape="poly" id="edge13_Node000008_Node000002" title=" " alt="" coords="653,317,538,360,536,355,651,312"/>
-<area shape="poly" id="edge15_Node000009_Node000002" title=" " alt="" coords="902,206,901,233,897,261,887,288,871,311,849,327,818,340,739,360,647,373,561,381,560,376,647,368,738,354,817,334,846,322,867,307,882,285,892,259,896,232,896,206"/>
-<area shape="rect" id="Node000010" href="$Pivot_8hpp.html" title=" " alt="" coords="932,240,1149,309"/>
-<area shape="poly" id="edge16_Node000009_Node000010" title=" " alt="" coords="949,198,999,238,996,242,946,203"/>
-<area shape="poly" id="edge17_Node000010_Node000002" title=" " alt="" coords="919,311,913,312,726,347,561,373,560,368,725,342,912,307,918,305"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="285,5,507,84"/>
+<area shape="rect" id="Node000002" href="$YAMS_8hpp.html" title=" " alt="" coords="377,385,561,447"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="268,68,152,96,104,114,72,134,32,183,19,208,11,233,8,258,12,284,23,310,41,336,62,352,94,367,181,388,282,402,379,411,374,412,282,407,180,394,92,372,59,357,37,339,18,312,7,285,3,259,5,232,14,206,28,180,69,130,101,109,150,91,271,64"/>
+<area shape="rect" id="Node000003" href="$ArmConfig_8hpp.html" title=" " alt="" coords="83,132,274,211"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="313,94,248,134,244,129,317,90"/>
+<area shape="rect" id="Node000005" href="$ElevatorConfig_8hpp.html" title=" " alt="" coords="300,132,492,211"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="397,97,398,133,393,130,395,102"/>
+<area shape="rect" id="Node000007" href="$FlyWheelConfig_8hpp.html" title=" " alt="" coords="519,132,710,211"/>
+<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="477,89,549,131,544,132,477,95"/>
+<area shape="rect" id="Node000009" href="$PivotConfig_8hpp.html" title=" " alt="" coords="799,132,990,211"/>
+<area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="522,75,801,145,796,147,522,80"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="89,223,74,240,61,260,51,281,47,300,49,317,61,336,81,352,111,365,192,387,287,400,379,410,374,411,286,406,191,392,109,370,78,356,57,339,44,319,42,299,46,279,56,257,70,236,91,218"/>
+<area shape="rect" id="Node000004" href="$Arm_8hpp.html" title=" " alt="" coords="70,259,287,337"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="180,224,181,259,176,257,177,229"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="290,341,396,384,391,385,289,346"/>
+<area shape="poly" id="edge7_Node000005_Node000002" title=" " alt="" coords="364,222,352,252,344,281,343,309,352,336,372,362,401,385,395,384,369,366,347,339,338,310,339,280,347,250,360,226"/>
+<area shape="rect" id="Node000006" href="$Elevator_8hpp.html" title=" " alt="" coords="361,259,577,337"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="427,222,449,259,444,258,425,227"/>
+<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="471,351,471,387,467,383,467,355"/>
+<area shape="poly" id="edge11_Node000007_Node000002" title=" " alt="" coords="619,224,614,283,605,312,591,339,567,366,538,387,536,382,564,362,587,336,600,310,608,282,615,228"/>
+<area shape="rect" id="Node000008" href="$FlyWheel_8hpp.html" title=" " alt="" coords="652,259,857,337"/>
+<area shape="poly" id="edge12_Node000007_Node000008" title=" " alt="" coords="670,219,714,259,708,258,669,224"/>
+<area shape="poly" id="edge13_Node000008_Node000002" title=" " alt="" coords="648,343,544,387,543,382,643,344"/>
+<area shape="poly" id="edge15_Node000009_Node000002" title=" " alt="" coords="903,224,903,255,899,285,889,314,871,339,850,355,819,368,740,389,648,403,562,412,561,406,648,398,739,384,818,363,847,350,867,335,884,312,893,284,898,255,899,228"/>
+<area shape="rect" id="Node000010" href="$Pivot_8hpp.html" title=" " alt="" coords="932,259,1148,337"/>
+<area shape="poly" id="edge16_Node000009_Node000010" title=" " alt="" coords="952,218,997,259,992,258,950,223"/>
+<area shape="poly" id="edge17_Node000010_Node000002" title=" " alt="" coords="919,336,914,340,727,378,562,405,561,399,726,373,913,335,914,337"/>
 </map>

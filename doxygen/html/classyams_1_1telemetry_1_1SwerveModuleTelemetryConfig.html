@@ -98,6 +98,7 @@ $(function(){initNavTree('classyams_1_1telemetry_1_1SwerveModuleTelemetryConfig.
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:a6f7b1249ea58d74982b82e90b31ee507" id="r_a6f7b1249ea58d74982b82e90b31ee507"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f7b1249ea58d74982b82e90b31ee507">DoubleTelemetryField</a> { <a class="el" href="#a6f7b1249ea58d74982b82e90b31ee507a9a91d391c7a1c57ef1263b61dfe9ed37">AbsoluteEncoder</a>
+, <a class="el" href="#a6f7b1249ea58d74982b82e90b31ee507a7dfaddb45da8ab4f8e6a5132c29f536a">AbsoluteEncoderOffset</a>
  }</td></tr>
 <tr class="memitem:a187f08aa9125f5a772017cdbf2c5c345" id="r_a187f08aa9125f5a772017cdbf2c5c345"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a187f08aa9125f5a772017cdbf2c5c345">StructTelemetryField</a> { <a class="el" href="#a187f08aa9125f5a772017cdbf2c5c345a46a2a41cc6e552044816a2d04634545d">State</a>
  }</td></tr>
@@ -112,6 +113,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab6fea042236fed7c93a09fc03bbabc48" id="r_ab6fea042236fed7c93a09fc03bbabc48"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a07f4cdffed081da2234b2776c90b2ca2">SwerveModuleTelemetryConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab6fea042236fed7c93a09fc03bbabc48">WithoutNetworkTables</a> ()</td></tr>
 <tr class="memitem:aa276299da83a6fed0539c00c326539bd" id="r_aa276299da83a6fed0539c00c326539bd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a07f4cdffed081da2234b2776c90b2ca2">SwerveModuleTelemetryConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa276299da83a6fed0539c00c326539bd">WithTelemetryVerbosity</a> (<a class="el" href="classyams_1_1motorcontrollers_1_1SmartMotorControllerConfig.html#a3f238a96c96348553cc916ab4525620c">TelemetryVerbosity</a> verbosity)</td></tr>
 <tr class="memitem:aaf391d3411206501ea459b11a786b08e" id="r_aaf391d3411206501ea459b11a786b08e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a07f4cdffed081da2234b2776c90b2ca2">SwerveModuleTelemetryConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf391d3411206501ea459b11a786b08e">WithAbsoluteEncoder</a> ()</td></tr>
+<tr class="memitem:aa2da009b1e7c4038e87a0e95604bf3b7" id="r_aa2da009b1e7c4038e87a0e95604bf3b7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a07f4cdffed081da2234b2776c90b2ca2">SwerveModuleTelemetryConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2da009b1e7c4038e87a0e95604bf3b7">WithAbsoluteEncoderOffset</a> ()</td></tr>
 <tr class="memitem:a18dc8018c134e1fa545fbbea8947d6e3" id="r_a18dc8018c134e1fa545fbbea8947d6e3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a07f4cdffed081da2234b2776c90b2ca2">SwerveModuleTelemetryConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18dc8018c134e1fa545fbbea8947d6e3">WithState</a> ()</td></tr>
 <tr class="memitem:ace4363bd623702a940deab7c7313c10e" id="r_ace4363bd623702a940deab7c7313c10e"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace4363bd623702a940deab7c7313c10e">GetDataLogName</a> () const</td></tr>
 <tr class="memitem:a1ca845caaa551c889100fdfe2a2e3a67" id="r_a1ca845caaa551c889100fdfe2a2e3a67"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ca845caaa551c889100fdfe2a2e3a67">GetNT4Enabled</a> () const</td></tr>
@@ -173,6 +175,8 @@ Example</h3>
 <p>Double telemetry field for a SwerveModule. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a6f7b1249ea58d74982b82e90b31ee507a9a91d391c7a1c57ef1263b61dfe9ed37" name="a6f7b1249ea58d74982b82e90b31ee507a9a91d391c7a1c57ef1263b61dfe9ed37"></a>AbsoluteEncoder&#160;</td><td class="fielddoc"><p>Absolute encoder angle, without offsets applied, in degrees. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a6f7b1249ea58d74982b82e90b31ee507a7dfaddb45da8ab4f8e6a5132c29f536a" name="a6f7b1249ea58d74982b82e90b31ee507a7dfaddb45da8ab4f8e6a5132c29f536a"></a>AbsoluteEncoderOffset&#160;</td><td class="fielddoc"><p>Absolute encoder offset, in degrees, tunable: the absolute encoder's reading with the wheel facing forwards and bevel to the left. A new value applies at once, robot enabled or not. </p>
 </td></tr>
 </table>
 
@@ -343,6 +347,24 @@ Example</h3>
       </table>
 </div><div class="memdoc">
 <p>Enables the absolute encoder angle logging. </p><dl class="section return"><dt>Returns</dt><dd>*this for chaining. </dd></dl>
+
+</div>
+</div>
+<a id="aa2da009b1e7c4038e87a0e95604bf3b7" name="aa2da009b1e7c4038e87a0e95604bf3b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2da009b1e7c4038e87a0e95604bf3b7">&#9670;&#160;</a></span>WithAbsoluteEncoderOffset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a07f4cdffed081da2234b2776c90b2ca2">SwerveModuleTelemetryConfig</a> &amp; yams::telemetry::SwerveModuleTelemetryConfig::WithAbsoluteEncoderOffset </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Enables the tunable absolute encoder offset, absoluteEncoderOffset in the module's tuning table. </p><dl class="section return"><dt>Returns</dt><dd>*this for chaining. </dd></dl>
 
 </div>
 </div>

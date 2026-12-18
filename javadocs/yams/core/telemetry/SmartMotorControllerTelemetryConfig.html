@@ -63,6 +63,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E()" tabindex="0">SmartMotorControllerTelemetryConfig()</a></li>
+<li><a href="#%3Cinit%3E(yams.core.telemetry.enums.TelemetryVerbosity)" tabindex="0">SmartMotorControllerTelemetryConfig(TelemetryVerbosity)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -124,7 +125,8 @@ loadScripts(document, 'script');</script>
 
 <p>Use this builder to select exactly which fields are published to NetworkTables and/or DataLog.
 Every field is disabled by default; call the individual <code>with*()</code> methods to opt in, or use
-<a href="#withTelemetryVerbosity(yams.core.telemetry.enums.TelemetryVerbosity)"><code>withTelemetryVerbosity(TelemetryVerbosity)</code></a> to enable a predefined set.
+<a href="#withTelemetryVerbosity(yams.core.telemetry.enums.TelemetryVerbosity)"><code>withTelemetryVerbosity(TelemetryVerbosity)</code></a> (or the constructor that takes a <a href="enums/TelemetryVerbosity.html" title="enum class in yams.core.telemetry.enums"><code>TelemetryVerbosity</code></a>) to
+enable a predefined set.
 
 <h2 id="example-heading">Example</h2>
 
@@ -172,6 +174,11 @@ Every field is disabled by default; call the individual <code>with*()</code> met
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">SmartMotorControllerTelemetryConfig</a>()</code></div>
 <div class="col-last even-row-color">
 <div class="block">Create a <a href="SmartMotorControllerTelemetryConfig.html" title="class in yams.core.telemetry"><code>SmartMotorControllerTelemetryConfig</code></a> with the default fields.</div>
+</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(yams.core.telemetry.enums.TelemetryVerbosity)" class="member-name-link">SmartMotorControllerTelemetryConfig</a><wbr>(<a href="enums/TelemetryVerbosity.html" title="enum class in yams.core.telemetry.enums">TelemetryVerbosity</a>&nbsp;verbosity)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Create a <a href="SmartMotorControllerTelemetryConfig.html" title="class in yams.core.telemetry"><code>SmartMotorControllerTelemetryConfig</code></a> with the fields of a verbosity level turned
+on.</div>
 </div>
 </div>
 </section>
@@ -396,6 +403,25 @@ rotor reading to the mechanism's.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">SmartMotorControllerTelemetryConfig</span>()</div>
 <div class="block">Create a <a href="SmartMotorControllerTelemetryConfig.html" title="class in yams.core.telemetry"><code>SmartMotorControllerTelemetryConfig</code></a> with the default fields.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(yams.core.telemetry.enums.TelemetryVerbosity)">
+<h3>SmartMotorControllerTelemetryConfig</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">SmartMotorControllerTelemetryConfig</span><wbr><span class="parameters">(<a href="enums/TelemetryVerbosity.html" title="enum class in yams.core.telemetry.enums">TelemetryVerbosity</a>&nbsp;verbosity)</span></div>
+<div class="block">Create a <a href="SmartMotorControllerTelemetryConfig.html" title="class in yams.core.telemetry"><code>SmartMotorControllerTelemetryConfig</code></a> with the fields of a verbosity level turned
+on. The same as <code>new SmartMotorControllerTelemetryConfig().withTelemetryVerbosity(verbosity)</code>,
+so it can be written inline:
+
+<pre><code>.withTelemetry("ArmMotor", new SmartMotorControllerTelemetryConfig(TelemetryVerbosity.MID)
+    .withDataLogName("Arm/ArmMotor"))
+</code></pre></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>verbosity</code> - Verbosity level whose fields to turn on.</dd>
+</dl>
 </div>
 </section>
 </li>

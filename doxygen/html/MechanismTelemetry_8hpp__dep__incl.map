@@ -1,24 +1,24 @@
 <map id="/home/runner/work/YAMS/YAMS/yams/cpp/include/yams/telemetry/MechanismTelemetry.hpp" name="/home/runner/work/YAMS/YAMS/yams/cpp/include/yams/telemetry/MechanismTelemetry.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,305,60"/>
-<area shape="rect" id="Node000002" href="$YAMS_8hpp.html" title=" " alt="" coords="123,585,308,639"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,73,105,111,81,156,64,206,57,259,57,379,60,411,70,441,84,471,102,498,143,546,183,583,179,586,139,550,97,502,79,473,65,443,55,412,51,379,51,258,58,205,76,154,100,108,124,70"/>
-<area shape="rect" id="Node000003" href="$SwerveDrive_8hpp.html" title=" " alt="" coords="142,343,342,412"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,73,183,177,208,267,233,342,228,343,203,268,178,178,158,74"/>
-<area shape="rect" id="Node000006" href="$SwerveModule_8hpp.html" title=" " alt="" coords="193,108,393,177"/>
-<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="201,67,251,106,248,110,198,71"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="239,426,221,585,216,584,234,425"/>
-<area shape="rect" id="Node000004" href="$SwerveInputStream_8hpp.html" title=" " alt="" coords="334,460,558,529"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="315,417,388,457,385,462,312,421"/>
-<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="368,538,269,587,267,582,365,533"/>
-<area shape="rect" id="Node000005" href="$SwerveInputStreamTelemetry_8hpp.html" title=" " alt="" coords="332,577,619,647"/>
-<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="452,542,461,576,456,578,447,544"/>
-<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="470,565,460,530,466,529,475,563"/>
-<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="244,189,213,220,182,257,154,299,133,344,125,377,125,411,131,445,141,478,169,538,198,583,193,586,164,540,136,479,125,446,120,411,120,376,127,342,149,296,178,254,209,216,240,185"/>
-<area shape="poly" id="edge10_Node000006_Node000003" title=" " alt="" coords="280,191,270,226,249,343,244,342,265,225,275,190"/>
-<area shape="rect" id="Node000007" href="$SwerveDriveConfig_8hpp.html" title=" " alt="" coords="279,225,479,295"/>
-<area shape="poly" id="edge11_Node000006_Node000007" title=" " alt="" coords="329,187,356,224,352,227,324,190"/>
-<area shape="poly" id="edge12_Node000007_Node000002" title=" " alt="" coords="379,309,372,360,356,413,236,586,232,583,352,411,367,359,374,308"/>
-<area shape="poly" id="edge13_Node000007_Node000003" title=" " alt="" coords="331,306,284,344,281,340,327,301"/>
-<area shape="poly" id="edge14_Node000007_Node000004" title=" " alt="" coords="395,308,439,459,434,461,390,309"/>
-<area shape="poly" id="edge15_Node000007_Node000005" title=" " alt="" coords="441,301,477,332,514,369,547,412,572,459,582,495,580,511,572,531,555,557,532,579,528,575,551,554,568,528,574,510,576,495,568,461,543,414,510,372,473,335,437,305"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,305,67"/>
+<area shape="rect" id="Node000002" href="$YAMS_8hpp.html" title=" " alt="" coords="115,630,299,692"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,82,104,121,81,170,63,224,56,280,56,409,60,442,69,475,82,506,99,536,138,588,176,629,171,630,134,591,94,539,77,509,64,477,54,443,51,409,51,280,58,223,76,168,99,119,126,77"/>
+<area shape="rect" id="Node000003" href="$SwerveDrive_8hpp.html" title=" " alt="" coords="142,368,341,447"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="161,80,183,193,207,287,232,368,226,368,202,289,178,194,160,85"/>
+<area shape="rect" id="Node000006" href="$SwerveModule_8hpp.html" title=" " alt="" coords="193,115,392,194"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="202,75,249,114,244,115,203,80"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="237,461,214,631,209,629,232,464"/>
+<area shape="rect" id="Node000004" href="$SwerveInputStream_8hpp.html" title=" " alt="" coords="341,495,564,574"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="320,452,390,494,384,495,320,458"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="365,580,268,632,265,627,360,582"/>
+<area shape="rect" id="Node000005" href="$SwerveInputStreamTelemetry_8hpp.html" title=" " alt="" coords="324,622,610,700"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="451,587,456,623,452,620,448,592"/>
+<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="467,605,464,576,467,572,472,607"/>
+<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="238,207,211,240,180,279,153,323,132,369,124,405,123,441,128,478,137,514,163,579,190,630,185,630,158,581,132,515,123,479,118,441,119,404,127,368,148,320,176,276,207,236,241,202"/>
+<area shape="poly" id="edge10_Node000006_Node000003" title=" " alt="" coords="277,206,270,242,249,369,244,367,264,241,275,211"/>
+<area shape="rect" id="Node000007" href="$SwerveDriveConfig_8hpp.html" title=" " alt="" coords="279,242,479,320"/>
+<area shape="poly" id="edge11_Node000006_Node000007" title=" " alt="" coords="328,204,355,241,349,241,328,209"/>
+<area shape="poly" id="edge12_Node000007_Node000002" title=" " alt="" coords="378,333,372,391,356,448,335,486,302,536,232,632,228,628,298,533,331,484,351,446,367,390,375,338"/>
+<area shape="poly" id="edge13_Node000007_Node000003" title=" " alt="" coords="323,333,286,370,282,366,327,329"/>
+<area shape="poly" id="edge14_Node000007_Node000004" title=" " alt="" coords="396,333,444,495,438,494,393,338"/>
+<area shape="poly" id="edge15_Node000007_Node000005" title=" " alt="" coords="444,328,483,361,520,400,553,445,579,494,586,516,590,535,587,553,579,575,560,602,536,624,534,619,556,598,574,572,582,552,584,535,581,517,574,496,549,448,516,404,479,365,444,333"/>
 </map>

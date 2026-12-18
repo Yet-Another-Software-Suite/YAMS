@@ -1,5 +1,11 @@
 var NAVTREEINDEX5 =
 {
+"classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#aa9c1d56ee5ffd60bcd69c8b9a99e2214":[2,0,0,4,2,0,1,53],
+"classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#aa9c1d56ee5ffd60bcd69c8b9a99e2214":[3,0,0,4,2,0,1,53],
+"classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#aae4973d51d4f05b4aa9416bfd996f372":[2,0,0,4,2,0,1,44],
+"classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#aae4973d51d4f05b4aa9416bfd996f372":[3,0,0,4,2,0,1,44],
+"classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#ab001a1404e607c45a196720edd7078b9":[2,0,0,4,2,0,1,36],
+"classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#ab001a1404e607c45a196720edd7078b9":[3,0,0,4,2,0,1,36],
 "classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#ab6059b7858ad84146390bc8620d76ee2":[2,0,0,4,2,0,1,1],
 "classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#ab6059b7858ad84146390bc8620d76ee2":[3,0,0,4,2,0,1,1],
 "classyams_1_1mechanisms_1_1swerve_1_1utility_1_1SwerveInputStream.html#ac4212ef749da864102f0153b854ee775":[2,0,0,4,2,0,1,33],
@@ -243,11 +249,5 @@ var NAVTREEINDEX5 =
 "classyams_1_1motorcontrollers_1_1SmartMotorController.html#a0cd7005a5633c5d1804c975baac60cf1":[2,0,0,2,4,135],
 "classyams_1_1motorcontrollers_1_1SmartMotorController.html#a0cd7005a5633c5d1804c975baac60cf1":[3,0,0,2,4,135],
 "classyams_1_1motorcontrollers_1_1SmartMotorController.html#a0d5202c2690e32efd9c4ab9f61fb31f5":[2,0,0,2,4,113],
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a0d5202c2690e32efd9c4ab9f61fb31f5":[3,0,0,2,4,113],
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a1236dab38dc06d341b2ef2b114d124ce":[2,0,0,2,4,138],
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a1236dab38dc06d341b2ef2b114d124ce":[3,0,0,2,4,138],
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a16215a9ff6b9e5d5bef45e716a5f1b48":[2,0,0,2,4,60],
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a16215a9ff6b9e5d5bef45e716a5f1b48":[3,0,0,2,4,60],
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a18475605501a4dfc2e8c992b91e87648":[2,0,0,2,4,10],
-"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a18475605501a4dfc2e8c992b91e87648":[3,0,0,2,4,10]
+"classyams_1_1motorcontrollers_1_1SmartMotorController.html#a0d5202c2690e32efd9c4ab9f61fb31f5":[3,0,0,2,4,113]
 };

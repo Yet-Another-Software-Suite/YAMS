@@ -77,6 +77,8 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#setupTelemetry(java.lang.String)" tabindex="0">setupTelemetry(String)</a></li>
 <li><a href="#getRawAbsoluteEncoderAngle()" tabindex="0">getRawAbsoluteEncoderAngle()</a></li>
+<li><a href="#getAbsoluteEncoderOffset()" tabindex="0">getAbsoluteEncoderOffset()</a></li>
+<li><a href="#setAbsoluteEncoderOffset(org.wpilib.units.measure.Angle)" tabindex="0">setAbsoluteEncoderOffset(Angle)</a></li>
 <li><a href="#seedAzimuthEncoder()" tabindex="0">seedAzimuthEncoder()</a></li>
 <li><a href="#getName()" tabindex="0">getName()</a></li>
 <li><a href="#getConfig()" tabindex="0">getConfig()</a></li>
@@ -206,50 +208,62 @@ SwerveModuleVelocity current = frontLeft.getState();
 <div class="block">Get the absolute encoder's vendor object (see <a href="../config/SwerveModuleConfig.html#getAbsoluteEncoder()"><code>SwerveModuleConfig.getAbsoluteEncoder()</code></a>),
 for settings YAMS does not cover.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers">SmartMotorController</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAzimuthMotorController()" class="member-name-link">getAzimuthMotorController</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.units.measure.Angle</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAbsoluteEncoderOffset()" class="member-name-link">getAbsoluteEncoderOffset</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Get the azimuth <a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a>.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../config/SwerveModuleConfig.html" title="class in yams.core.mechanisms.config">SwerveModuleConfig</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConfig()" class="member-name-link">getConfig</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Get the <a href="../config/SwerveModuleConfig.html" title="class in yams.core.mechanisms.config"><code>SwerveModuleConfig</code></a> for the module.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.units.measure.LinearVelocity</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCouplingVelocity()" class="member-name-link">getCouplingVelocity</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Wheel speed the drive gearing produces from the azimuth turning at its current rate.</div>
+<div class="block">Get the absolute encoder offset, the reading with the wheel facing forwards and bevel to the
+left.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers">SmartMotorController</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDriveMotorController()" class="member-name-link">getDriveMotorController</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAzimuthMotorController()" class="member-name-link">getAzimuthMotorController</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get the azimuth <a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../config/SwerveModuleConfig.html" title="class in yams.core.mechanisms.config">SwerveModuleConfig</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConfig()" class="member-name-link">getConfig</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Get the <a href="../config/SwerveModuleConfig.html" title="class in yams.core.mechanisms.config"><code>SwerveModuleConfig</code></a> for the module.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.units.measure.LinearVelocity</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCouplingVelocity()" class="member-name-link">getCouplingVelocity</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Wheel speed the drive gearing produces from the azimuth turning at its current rate.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers">SmartMotorController</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDriveMotorController()" class="member-name-link">getDriveMotorController</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the drive <a href="../../motorcontrollers/SmartMotorController.html" title="class in yams.core.motorcontrollers"><code>SmartMotorController</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getName()" class="member-name-link">getName</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getName()" class="member-name-link">getName</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the name of the module.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.math.kinematics.SwerveModulePosition</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPosition()" class="member-name-link">getPosition</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.math.kinematics.SwerveModulePosition</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPosition()" class="member-name-link">getPosition</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the <code>SwerveModulePosition</code> of the module.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.units.measure.Angle</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRawAbsoluteEncoderAngle()" class="member-name-link">getRawAbsoluteEncoderAngle</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.units.measure.Angle</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRawAbsoluteEncoderAngle()" class="member-name-link">getRawAbsoluteEncoderAngle</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the absolute encoder angle without any offsets applied.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleVelocityWithAzimuth.html" title="class in yams.core.mechanisms.swerve">SwerveModuleVelocityWithAzimuth</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getState()" class="member-name-link">getState</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleVelocityWithAzimuth.html" title="class in yams.core.mechanisms.swerve">SwerveModuleVelocityWithAzimuth</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getState()" class="member-name-link">getState</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get the <code>SwerveModuleVelocity</code> of the module, with how fast its azimuth is turning.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#seedAzimuthEncoder()" class="member-name-link">seedAzimuthEncoder</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#seedAzimuthEncoder()" class="member-name-link">seedAzimuthEncoder</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Seed the azimuth encoder with the absolute encoder angle.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAbsoluteEncoderOffset(org.wpilib.units.measure.Angle)" class="member-name-link">setAbsoluteEncoderOffset</a><wbr>(org.wpilib.units.measure.Angle&nbsp;offset)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Change the absolute encoder offset while the robot runs, such as from the
+<code>absoluteEncoderOffset</code> entry in the module's tuning table.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.wpilib.math.kinematics.SwerveModuleVelocity</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAzimuthAngle(org.wpilib.math.geometry.Rotation2d)" class="member-name-link">setAzimuthAngle</a><wbr>(org.wpilib.math.geometry.Rotation2d&nbsp;angle)</code></div>
@@ -393,6 +407,38 @@ default built from <a href="../config/SwerveModuleConfig.html#getTelemetryVerbos
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>Angle</code> of the absolute encoder without offsets.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getAbsoluteEncoderOffset()">
+<h3>getAbsoluteEncoderOffset</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">org.wpilib.units.measure.Angle</span>&nbsp;<span class="element-name">getAbsoluteEncoderOffset</span>()</div>
+<div class="block">Get the absolute encoder offset, the reading with the wheel facing forwards and bevel to the
+left.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The absolute encoder offset, zero if none was set.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setAbsoluteEncoderOffset(org.wpilib.units.measure.Angle)">
+<h3>setAbsoluteEncoderOffset</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setAbsoluteEncoderOffset</span><wbr><span class="parameters">(org.wpilib.units.measure.Angle&nbsp;offset)</span></div>
+<div class="block">Change the absolute encoder offset while the robot runs, such as from the
+<code>absoluteEncoderOffset</code> entry in the module's tuning table. With the absolute encoder
+plugged into the azimuth motor controller, its config is applied again with the new zero
+offset, which can take a moment, so change it with the robot disabled. The azimuth encoder is
+then seeded from the absolute encoder again.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>offset</code> - The absolute encoder's reading with the wheel facing forwards and bevel to the
+              left.</dd>
 </dl>
 </div>
 </section>

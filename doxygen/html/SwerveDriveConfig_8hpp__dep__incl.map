@@ -1,16 +1,16 @@
 <map id="/home/runner/work/YAMS/YAMS/yams/cpp/include/yams/mechanisms/swerve/SwerveDriveConfig.hpp" name="/home/runner/work/YAMS/YAMS/yams/cpp/include/yams/mechanisms/swerve/SwerveDriveConfig.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="178,5,378,75"/>
-<area shape="rect" id="Node000002" href="$YAMS_8hpp.html" title=" " alt="" coords="5,365,191,419"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,71,129,93,100,124,85,154,76,186,72,219,72,253,80,315,92,364,87,365,75,316,67,253,67,219,71,185,80,152,96,121,126,89,164,67"/>
-<area shape="rect" id="Node000003" href="$SwerveDrive_8hpp.html" title=" " alt="" coords="110,123,310,192"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="253,88,232,124,228,121,249,85"/>
-<area shape="rect" id="Node000004" href="$SwerveInputStream_8hpp.html" title=" " alt="" coords="161,240,385,309"/>
-<area shape="poly" id="edge8_Node000001_Node000004" title=" " alt="" coords="310,86,325,122,331,157,325,193,314,218,301,241,296,238,310,216,319,191,325,157,319,123,305,88"/>
-<area shape="rect" id="Node000005" href="$SwerveInputStreamTelemetry_8hpp.html" title=" " alt="" coords="215,357,501,427"/>
-<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="320,84,347,121,380,177,390,204,399,239,404,275,399,310,381,358,376,356,394,309,399,275,394,241,385,206,375,180,342,124,316,87"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="175,204,151,241,124,307,107,365,101,364,119,305,146,239,170,201"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="237,203,257,239,252,241,233,206"/>
-<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="212,319,139,367,136,362,209,315"/>
-<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="299,319,327,356,323,359,295,323"/>
-<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="331,348,304,311,308,308,336,344"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="178,5,377,84"/>
+<area shape="rect" id="Node000002" href="$YAMS_8hpp.html" title=" " alt="" coords="5,394,190,456"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,79,128,102,100,134,84,165,74,200,70,236,70,272,78,340,90,393,85,393,73,341,64,272,65,236,69,199,79,164,95,130,125,98,165,75"/>
+<area shape="rect" id="Node000003" href="$SwerveDrive_8hpp.html" title=" " alt="" coords="110,132,309,211"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="250,96,233,133,228,130,248,100"/>
+<area shape="rect" id="Node000004" href="$SwerveInputStream_8hpp.html" title=" " alt="" coords="160,259,384,337"/>
+<area shape="poly" id="edge8_Node000001_Node000004" title=" " alt="" coords="309,95,324,131,331,171,324,211,315,236,302,260,298,257,310,234,319,210,325,171,319,133,308,100"/>
+<area shape="rect" id="Node000005" href="$SwerveInputStreamTelemetry_8hpp.html" title=" " alt="" coords="214,385,501,464"/>
+<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="319,94,345,131,379,192,390,220,399,258,404,298,399,338,381,387,377,383,394,337,399,298,394,259,384,222,374,194,341,133,319,99"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="171,221,151,260,123,331,106,395,101,393,118,329,146,257,168,226"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="236,222,255,258,250,258,235,227"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="208,345,141,396,138,391,203,348"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="300,348,325,385,320,384,297,353"/>
+<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="329,372,306,340,308,335,334,373"/>
 </map>

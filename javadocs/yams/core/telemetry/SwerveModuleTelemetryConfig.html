@@ -77,6 +77,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#getDoubleFields()" tabindex="0">getDoubleFields()</a></li>
 <li><a href="#getStructFields()" tabindex="0">getStructFields()</a></li>
 <li><a href="#withAbsoluteEncoder()" tabindex="0">withAbsoluteEncoder()</a></li>
+<li><a href="#withAbsoluteEncoderOffset()" tabindex="0">withAbsoluteEncoderOffset()</a></li>
 <li><a href="#withState()" tabindex="0">withState()</a></li>
 <li><a href="#withCustom(yams.core.telemetry.SwerveModuleTelemetry.DoubleTelemetryField,boolean)" tabindex="0">withCustom(SwerveModuleTelemetry.DoubleTelemetryField, boolean)</a></li>
 <li><a href="#withCustom(yams.core.telemetry.SwerveModuleTelemetry.DoubleTelemetryField%5B%5D,boolean)" tabindex="0">withCustom(SwerveModuleTelemetry.DoubleTelemetryField[], boolean)</a></li>
@@ -177,52 +178,58 @@ Every field is disabled by default; call the individual <code>with*()</code> met
 <div class="block">Enables the absolute encoder angle logging.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withCustom(yams.core.telemetry.SwerveModuleTelemetry.DoubleTelemetryField%5B%5D,boolean)" class="member-name-link">withCustom</a><wbr>(<a href="SwerveModuleTelemetry.DoubleTelemetryField.html" title="enum class in yams.core.telemetry">SwerveModuleTelemetry.DoubleTelemetryField</a>[]&nbsp;field,
- boolean&nbsp;value)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withAbsoluteEncoderOffset()" class="member-name-link">withAbsoluteEncoderOffset</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Escape hatch for unimplemented fields which should be enabled or disabled.</div>
+<div class="block">Enables the tunable absolute encoder offset, <code>absoluteEncoderOffset</code> in the module's
+tuning table.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withCustom(yams.core.telemetry.SwerveModuleTelemetry.DoubleTelemetryField,boolean)" class="member-name-link">withCustom</a><wbr>(<a href="SwerveModuleTelemetry.DoubleTelemetryField.html" title="enum class in yams.core.telemetry">SwerveModuleTelemetry.DoubleTelemetryField</a>&nbsp;field,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withCustom(yams.core.telemetry.SwerveModuleTelemetry.DoubleTelemetryField%5B%5D,boolean)" class="member-name-link">withCustom</a><wbr>(<a href="SwerveModuleTelemetry.DoubleTelemetryField.html" title="enum class in yams.core.telemetry">SwerveModuleTelemetry.DoubleTelemetryField</a>[]&nbsp;field,
  boolean&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Escape hatch for unimplemented fields which should be enabled or disabled.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withCustom(yams.core.telemetry.SwerveModuleTelemetry.StructTelemetryField%5B%5D,boolean)" class="member-name-link">withCustom</a><wbr>(<a href="SwerveModuleTelemetry.StructTelemetryField.html" title="enum class in yams.core.telemetry">SwerveModuleTelemetry.StructTelemetryField</a>[]&nbsp;field,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withCustom(yams.core.telemetry.SwerveModuleTelemetry.DoubleTelemetryField,boolean)" class="member-name-link">withCustom</a><wbr>(<a href="SwerveModuleTelemetry.DoubleTelemetryField.html" title="enum class in yams.core.telemetry">SwerveModuleTelemetry.DoubleTelemetryField</a>&nbsp;field,
  boolean&nbsp;value)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Escape hatch for unimplemented fields which should be enabled or disabled.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withCustom(yams.core.telemetry.SwerveModuleTelemetry.StructTelemetryField,boolean)" class="member-name-link">withCustom</a><wbr>(<a href="SwerveModuleTelemetry.StructTelemetryField.html" title="enum class in yams.core.telemetry">SwerveModuleTelemetry.StructTelemetryField</a>&nbsp;field,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withCustom(yams.core.telemetry.SwerveModuleTelemetry.StructTelemetryField%5B%5D,boolean)" class="member-name-link">withCustom</a><wbr>(<a href="SwerveModuleTelemetry.StructTelemetryField.html" title="enum class in yams.core.telemetry">SwerveModuleTelemetry.StructTelemetryField</a>[]&nbsp;field,
  boolean&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Escape hatch for unimplemented fields which should be enabled or disabled.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withDataLogName(java.lang.String)" class="member-name-link">withDataLogName</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;dataLogName)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withCustom(yams.core.telemetry.SwerveModuleTelemetry.StructTelemetryField,boolean)" class="member-name-link">withCustom</a><wbr>(<a href="SwerveModuleTelemetry.StructTelemetryField.html" title="enum class in yams.core.telemetry">SwerveModuleTelemetry.StructTelemetryField</a>&nbsp;field,
+ boolean&nbsp;value)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Escape hatch for unimplemented fields which should be enabled or disabled.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withDataLogName(java.lang.String)" class="member-name-link">withDataLogName</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;dataLogName)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Set up a DataLog entry for this <a href="../mechanisms/swerve/SwerveModule.html" title="class in yams.core.mechanisms.swerve"><code>SwerveModule</code></a></div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withNetworkTables(boolean)" class="member-name-link">withNetworkTables</a><wbr>(boolean&nbsp;NT4Telemetry)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withNetworkTables(boolean)" class="member-name-link">withNetworkTables</a><wbr>(boolean&nbsp;NT4Telemetry)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Enable or disable NT4 Telemetry.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withoutNetworkTables()" class="member-name-link">withoutNetworkTables</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withoutNetworkTables()" class="member-name-link">withoutNetworkTables</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Disable NetworkTable output.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withState()" class="member-name-link">withState</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withState()" class="member-name-link">withState</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Enables the <code>SwerveModuleVelocity</code> logging.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withTelemetryVerbosity(yams.core.telemetry.enums.TelemetryVerbosity)" class="member-name-link">withTelemetryVerbosity</a><wbr>(<a href="enums/TelemetryVerbosity.html" title="enum class in yams.core.telemetry.enums">TelemetryVerbosity</a>&nbsp;verbosity)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withTelemetryVerbosity(yams.core.telemetry.enums.TelemetryVerbosity)" class="member-name-link">withTelemetryVerbosity</a><wbr>(<a href="enums/TelemetryVerbosity.html" title="enum class in yams.core.telemetry.enums">TelemetryVerbosity</a>&nbsp;verbosity)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Setup with <a href="enums/TelemetryVerbosity.html" title="enum class in yams.core.telemetry.enums"><code>TelemetryVerbosity</code></a></div>
 </div>
 </div>
@@ -389,6 +396,20 @@ advisable during competition matches.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></span>&nbsp;<span class="element-name">withAbsoluteEncoder</span>()</div>
 <div class="block">Enables the absolute encoder angle logging.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry"><code>SwerveModuleTelemetryConfig</code></a> for chaining.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="withAbsoluteEncoderOffset()">
+<h3>withAbsoluteEncoderOffset</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry">SwerveModuleTelemetryConfig</a></span>&nbsp;<span class="element-name">withAbsoluteEncoderOffset</span>()</div>
+<div class="block">Enables the tunable absolute encoder offset, <code>absoluteEncoderOffset</code> in the module's
+tuning table.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><a href="SwerveModuleTelemetryConfig.html" title="class in yams.core.telemetry"><code>SwerveModuleTelemetryConfig</code></a> for chaining.</dd>

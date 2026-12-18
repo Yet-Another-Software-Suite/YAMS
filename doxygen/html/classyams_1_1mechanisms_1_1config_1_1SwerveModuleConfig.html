@@ -112,6 +112,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4ead163e9f5152b127b06ddd8f1957d0" id="r_a4ead163e9f5152b127b06ddd8f1957d0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aefd00431f9a0ec44ac72aa8c31355604">SwerveModuleConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ead163e9f5152b127b06ddd8f1957d0">WithDistanceFromCenterOfRotation</a> (wpi::units::meter_t front, wpi::units::meter_t left)</td></tr>
 <tr class="memitem:ab356c0884e2a857fd29b7e91d49898c2" id="r_ab356c0884e2a857fd29b7e91d49898c2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aefd00431f9a0ec44ac72aa8c31355604">SwerveModuleConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab356c0884e2a857fd29b7e91d49898c2">WithAbsoluteEncoderGearing</a> (const <a class="el" href="classyams_1_1gearing_1_1GearBox.html">gearing::GearBox</a> &amp;<a class="el" href="namespaceyams_1_1gearing.html">gearing</a>)</td></tr>
 <tr class="memitem:a034853f66efb285f36befacafe2e2fac" id="r_a034853f66efb285f36befacafe2e2fac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aefd00431f9a0ec44ac72aa8c31355604">SwerveModuleConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a034853f66efb285f36befacafe2e2fac">WithAbsoluteEncoderOffset</a> (wpi::units::degree_t offset)</td></tr>
+<tr class="memitem:a1e79953212b4ba510161258f98e3704c" id="r_a1e79953212b4ba510161258f98e3704c"><td class="memItemLeft" align="right" valign="top">std::optional&lt; wpi::units::degree_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e79953212b4ba510161258f98e3704c">GetAbsoluteEncoderOffset</a> () const</td></tr>
 <tr class="memitem:af2a6db8bbdb55870f2e22531805dca79" id="r_af2a6db8bbdb55870f2e22531805dca79"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aefd00431f9a0ec44ac72aa8c31355604">SwerveModuleConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af2a6db8bbdb55870f2e22531805dca79">WithLocation</a> (wpi::math::Translation2d location)</td></tr>
 <tr class="memitem:a008965c25053fd0d37cf78e1c7c5f6f8" id="r_a008965c25053fd0d37cf78e1c7c5f6f8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aefd00431f9a0ec44ac72aa8c31355604">SwerveModuleConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a008965c25053fd0d37cf78e1c7c5f6f8">WithLocation</a> (wpi::units::meter_t front, wpi::units::meter_t left)</td></tr>
 <tr class="memitem:a379b4c1dbef77fa8ace3ae1bb2891ec5" id="r_a379b4c1dbef77fa8ace3ae1bb2891ec5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aefd00431f9a0ec44ac72aa8c31355604">SwerveModuleConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a379b4c1dbef77fa8ace3ae1bb2891ec5">WithLocation</a> (wpi::units::meter_t distance, wpi::units::degree_t angle)</td></tr>
@@ -229,6 +230,25 @@ Public Member Functions</h2></td></tr>
 <p>Get the current absolute encoder angle with gearing and offset applied.</p>
 <p>Falls back to the azimuth motor's mechanism position if no encoder supplier is set.</p>
 <dl class="section return"><dt>Returns</dt><dd>Absolute angle in degrees. </dd></dl>
+
+</div>
+</div>
+<a id="a1e79953212b4ba510161258f98e3704c" name="a1e79953212b4ba510161258f98e3704c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e79953212b4ba510161258f98e3704c">&#9670;&#160;</a></span>GetAbsoluteEncoderOffset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; wpi::units::degree_t &gt; yams::mechanisms::config::SwerveModuleConfig::GetAbsoluteEncoderOffset </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get the absolute encoder offset, the reading with the wheel facing forwards and bevel to the left.</p>
+<dl class="section return"><dt>Returns</dt><dd>The offset, or empty if none was set. </dd></dl>
 
 </div>
 </div>

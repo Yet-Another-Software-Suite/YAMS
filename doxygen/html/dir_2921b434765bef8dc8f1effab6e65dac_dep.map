@@ -1,10 +1,10 @@
 <map id="/home/runner/work/YAMS/YAMS/yams/cpp/include/yams/mechanisms/positional" name="/home/runner/work/YAMS/YAMS/yams/cpp/include/yams/mechanisms/positional">
-<area shape="rect" id="node1" href="dir_08ddf69bda02252c49be96897f7a52a0.html" title="config" alt="" coords="40,125,101,151"/>
-<area shape="rect" id="node2" href="dir_2921b434765bef8dc8f1effab6e65dac.html" title="positional" alt="" coords="27,52,114,77"/>
-<area shape="poly" id="edge1" href="dir_000008_000000.html" alt="" coords="73,78,73,112,68,112,68,78"/>
-<area shape="rect" id="edge1-headlabel" href="dir_000008_000000.html" title="3" alt="" coords="74,100,84,114"/>
-<area shape="rect" id="node3" href="dir_f436dd42978dfa7d62bab0186ed398ce.html" title="motorcontrollers" alt="" coords="136,125,267,151"/>
-<area shape="poly" id="edge2" href="dir_000008_000007.html" alt="" coords="93,75,169,116,167,121,90,80"/>
-<area shape="rect" id="edge2-headlabel" href="dir_000008_000007.html" title="1" alt="" coords="163,102,173,116"/>
-<area shape="rect" id="clust1" href="dir_f53690ccfc0562cd50b025a2482e616b.html" title="mechanisms" alt="" coords="16,16,125,161"/>
+<area shape="rect" id="node1" href="dir_08ddf69bda02252c49be96897f7a52a0.html" title="config" alt="" coords="39,130,100,158"/>
+<area shape="rect" id="node2" href="dir_2921b434765bef8dc8f1effab6e65dac.html" title="positional" alt="" coords="27,54,112,82"/>
+<area shape="poly" id="edge1" href="dir_000008_000000.html" alt="" coords="71,80,72,115,67,114,68,85"/>
+<area shape="rect" id="edge1-headlabel" href="dir_000008_000000.html" title="3" alt="" coords="74,103,82,120"/>
+<area shape="rect" id="node3" href="dir_f436dd42978dfa7d62bab0186ed398ce.html" title="motorcontrollers" alt="" coords="134,130,263,158"/>
+<area shape="poly" id="edge2" href="dir_000008_000007.html" alt="" coords="93,80,165,121,160,123,92,85"/>
+<area shape="rect" id="edge2-headlabel" href="dir_000008_000007.html" title="1" alt="" coords="160,105,168,122"/>
+<area shape="rect" id="clust1" href="dir_f53690ccfc0562cd50b025a2482e616b.html" title="mechanisms" alt="" coords="16,16,123,168"/>
 </map>

@@ -102,6 +102,7 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a6e2d8266658bd79a69d5d70672a76a26" id="r_a6e2d8266658bd79a69d5d70672a76a26"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e2d8266658bd79a69d5d70672a76a26">SmartMotorControllerTelemetryConfig</a> ()</td></tr>
+<tr class="memitem:acfb1a843ce9fc1e96af96e6e5a3bb1f8" id="r_acfb1a843ce9fc1e96af96e6e5a3bb1f8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acfb1a843ce9fc1e96af96e6e5a3bb1f8">SmartMotorControllerTelemetryConfig</a> (<a class="el" href="classyams_1_1motorcontrollers_1_1SmartMotorControllerConfig.html#a3f238a96c96348553cc916ab4525620c">TelemetryVerbosity</a> verbosity)</td></tr>
 <tr class="memitem:ae9b9b41288bc5bcf3c1c79b06296c554" id="r_ae9b9b41288bc5bcf3c1c79b06296c554"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a6e2d8266658bd79a69d5d70672a76a26">SmartMotorControllerTelemetryConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9b9b41288bc5bcf3c1c79b06296c554">WithDataLogName</a> (const std::string &amp;dataLogName)</td></tr>
 <tr class="memitem:a193294a94672b57e7c299ff484ed32c6" id="r_a193294a94672b57e7c299ff484ed32c6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a6e2d8266658bd79a69d5d70672a76a26">SmartMotorControllerTelemetryConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a193294a94672b57e7c299ff484ed32c6">WithNetworkTables</a> (bool enabled)</td></tr>
 <tr class="memitem:adaca9ff77e4dc9e61a5734143d12d3ca" id="r_adaca9ff77e4dc9e61a5734143d12d3ca"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a6e2d8266658bd79a69d5d70672a76a26">SmartMotorControllerTelemetryConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adaca9ff77e4dc9e61a5734143d12d3ca">WithoutNetworkTables</a> ()</td></tr>
@@ -148,7 +149,7 @@ Quick preset via SmartMotorControllerConfig</h3>
 <div class="line"><span class="comment">// This enables HIGH-verbosity telemetry automatically.</span></div>
 <div class="line">SmartMotorControllerConfig cfg;</div>
 <div class="line">cfg.WithTelemetry(<span class="stringliteral">&quot;ArmMotor&quot;</span>);                       <span class="comment">// HIGH verbosity (default)</span></div>
-<div class="line">cfg.WithTelemetry(<span class="stringliteral">&quot;ArmMotor&quot;</span>, Cfg::TelemetryVerbosity::MID);  <span class="comment">// or choose a level</span></div>
+<div class="line">cfg.WithTelemetry(<span class="stringliteral">&quot;ArmMotor&quot;</span>, Cfg::TelemetryVerbosity::MEDIUM);  <span class="comment">// or choose a level</span></div>
 </div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
 Fine-grained override via SmartMotorController::WithTelemetry()</h3>
 <div class="fragment"><div class="line"><span class="comment">// After constructing the SmartMotorController, supply an explicit config</span></div>
@@ -161,7 +162,7 @@ Fine-grained override via SmartMotorController::WithTelemetry()</h3>
 <div class="line"> </div>
 <div class="line">smc.WithTelemetry(</div>
 <div class="line">    TelCfg{}</div>
-<div class="line">        .WithTelemetryVerbosity(Cfg::TelemetryVerbosity::MID)</div>
+<div class="line">        .WithTelemetryVerbosity(Cfg::TelemetryVerbosity::MEDIUM)</div>
 <div class="line">        .<a class="code hl_function" href="#ac4f911e8b423f10f9135149e4dfaea16">WithMechanismPosition</a>()</div>
 <div class="line">        .<a class="code hl_function" href="#a5c18af95c78874fb1d41ef1b5eb9e5be">WithMechanismVelocity</a>()</div>
 <div class="line">        .<a class="code hl_function" href="#a465454afae4a4e4ce1201fb191fd53ea">WithStatorCurrent</a>()</div>
@@ -204,7 +205,7 @@ Logging-only (no NT4) with a custom field selection</h3>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a6e2d8266658bd79a69d5d70672a76a26" name="a6e2d8266658bd79a69d5d70672a76a26"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6e2d8266658bd79a69d5d70672a76a26">&#9670;&#160;</a></span>SmartMotorControllerTelemetryConfig()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e2d8266658bd79a69d5d70672a76a26">&#9670;&#160;</a></span>SmartMotorControllerTelemetryConfig() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -217,6 +218,39 @@ Logging-only (no NT4) with a custom field selection</h3>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="acfb1a843ce9fc1e96af96e6e5a3bb1f8" name="acfb1a843ce9fc1e96af96e6e5a3bb1f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfb1a843ce9fc1e96af96e6e5a3bb1f8">&#9670;&#160;</a></span>SmartMotorControllerTelemetryConfig() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">yams::telemetry::SmartMotorControllerTelemetryConfig::SmartMotorControllerTelemetryConfig </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classyams_1_1motorcontrollers_1_1SmartMotorControllerConfig.html#a3f238a96c96348553cc916ab4525620c">TelemetryVerbosity</a></td>          <td class="paramname"><span class="paramname"><em>verbosity</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Create a config with the fields of a verbosity level turned on. The same as <span class="tt"><a class="el" href="classyams_1_1telemetry_1_1SmartMotorControllerTelemetryConfig.html">SmartMotorControllerTelemetryConfig</a>{}.WithTelemetryVerbosity(verbosity)</span>, so it can be written inline:</p>
+<div class="fragment"><div class="line">cfg.WithTelemetry(<span class="stringliteral">&quot;ArmMotor&quot;</span>, TelCfg{Cfg::TelemetryVerbosity::MEDIUM}.WithDataLogName(<span class="stringliteral">&quot;Arm/ArmMotor&quot;</span>));</div>
+</div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">verbosity</td><td>Verbosity level whose fields to turn on. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -862,7 +896,7 @@ Logging-only (no NT4) with a custom field selection</h3>
       </table>
 </div><div class="memdoc">
 <p>Enable a preset bundle of fields based on verbosity level.</p>
-<p>HIGH includes all MID and LOW fields plus tunable gain entries. MID adds voltage and current fields. LOW enables the core position/velocity/setpoint fields.</p>
+<p>HIGH includes all MEDIUM and LOW fields plus tunable gain entries. MEDIUM adds voltage and current fields. LOW enables the core position/velocity/setpoint fields.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">verbosity</td><td>Verbosity level to apply. </td></tr>

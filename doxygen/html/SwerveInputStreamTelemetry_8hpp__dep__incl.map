@@ -1,8 +1,8 @@
 <map id="/home/runner/work/YAMS/YAMS/yams/cpp/include/yams/mechanisms/swerve/utility/SwerveInputStreamTelemetry.hpp" name="/home/runner/work/YAMS/YAMS/yams/cpp/include/yams/mechanisms/swerve/utility/SwerveInputStreamTelemetry.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,292,75"/>
-<area shape="rect" id="Node000002" href="$SwerveInputStream_8hpp.html" title=" " alt="" coords="37,123,261,192"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,89,143,122,138,123,137,89"/>
-<area shape="poly" id="edge3_Node000002_Node000001" title=" " alt="" coords="155,109,154,75,160,75,160,109"/>
-<area shape="rect" id="Node000003" href="$YAMS_8hpp.html" title=" " alt="" coords="56,240,241,295"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="151,206,151,240,146,240,146,206"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,292,84"/>
+<area shape="rect" id="Node000002" href="$SwerveInputStream_8hpp.html" title=" " alt="" coords="37,132,260,211"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,97,143,132,138,131,139,102"/>
+<area shape="poly" id="edge3_Node000002_Node000001" title=" " alt="" coords="155,116,156,87,158,82,160,117"/>
+<area shape="rect" id="Node000003" href="$YAMS_8hpp.html" title=" " alt="" coords="56,259,241,320"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="150,224,151,259,146,257,147,228"/>
 </map>

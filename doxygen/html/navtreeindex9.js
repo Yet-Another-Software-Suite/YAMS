@@ -1,5 +1,11 @@
 var NAVTREEINDEX9 =
 {
+"classyams_1_1motorcontrollers_1_1local_1_1A301Wrapper.html#ac6453ad4ae73e3254b283069362dead6":[2,0,0,2,1,0,71],
+"classyams_1_1motorcontrollers_1_1local_1_1A301Wrapper.html#ac6453ad4ae73e3254b283069362dead6":[3,0,0,2,1,0,71],
+"classyams_1_1motorcontrollers_1_1local_1_1A301Wrapper.html#aca9d5a6a1eb0aaacb85c762a8c47c64c":[2,0,0,2,1,0,10],
+"classyams_1_1motorcontrollers_1_1local_1_1A301Wrapper.html#aca9d5a6a1eb0aaacb85c762a8c47c64c":[3,0,0,2,1,0,10],
+"classyams_1_1motorcontrollers_1_1local_1_1A301Wrapper.html#acc1d7db2ab9230046a3a49ad518db369":[2,0,0,2,1,0,18],
+"classyams_1_1motorcontrollers_1_1local_1_1A301Wrapper.html#acc1d7db2ab9230046a3a49ad518db369":[3,0,0,2,1,0,18],
 "classyams_1_1motorcontrollers_1_1local_1_1A301Wrapper.html#acf68b5a7d1973971829d028a5c9e41b0":[2,0,0,2,1,0,7],
 "classyams_1_1motorcontrollers_1_1local_1_1A301Wrapper.html#acf68b5a7d1973971829d028a5c9e41b0":[3,0,0,2,1,0,7],
 "classyams_1_1motorcontrollers_1_1local_1_1A301Wrapper.html#acf78d0420d882df7341104d7d128d7e8":[2,0,0,2,1,0,24],
@@ -243,11 +249,5 @@ var NAVTREEINDEX9 =
 "classyams_1_1motorcontrollers_1_1local_1_1SparkWrapper.html#a6982d9c9712e56bd5a1db05916c8d47a":[2,0,0,2,1,2,54],
 "classyams_1_1motorcontrollers_1_1local_1_1SparkWrapper.html#a6982d9c9712e56bd5a1db05916c8d47a":[3,0,0,2,1,2,54],
 "classyams_1_1motorcontrollers_1_1local_1_1SparkWrapper.html#a6ae975ce438c949954758359ae37b534":[2,0,0,2,1,2,56],
-"classyams_1_1motorcontrollers_1_1local_1_1SparkWrapper.html#a6ae975ce438c949954758359ae37b534":[3,0,0,2,1,2,56],
-"classyams_1_1motorcontrollers_1_1local_1_1SparkWrapper.html#a6d4d2a5e809a0ba0a049c21adc2415b3":[2,0,0,2,1,2,8],
-"classyams_1_1motorcontrollers_1_1local_1_1SparkWrapper.html#a6d4d2a5e809a0ba0a049c21adc2415b3":[3,0,0,2,1,2,8],
-"classyams_1_1motorcontrollers_1_1local_1_1SparkWrapper.html#a7587368b4d08c29e0fc7633f896e05aa":[2,0,0,2,1,2,26],
-"classyams_1_1motorcontrollers_1_1local_1_1SparkWrapper.html#a7587368b4d08c29e0fc7633f896e05aa":[3,0,0,2,1,2,26],
-"classyams_1_1motorcontrollers_1_1local_1_1SparkWrapper.html#a76c54c51be779b8b2081d8f4ca4dd61e":[2,0,0,2,1,2,11],
-"classyams_1_1motorcontrollers_1_1local_1_1SparkWrapper.html#a76c54c51be779b8b2081d8f4ca4dd61e":[3,0,0,2,1,2,11]
+"classyams_1_1motorcontrollers_1_1local_1_1SparkWrapper.html#a6ae975ce438c949954758359ae37b534":[3,0,0,2,1,2,56]
 };
