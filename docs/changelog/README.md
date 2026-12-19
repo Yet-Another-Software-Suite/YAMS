@@ -45,14 +45,26 @@ It replaces the YAMS vendordep you have, and shows up as **Yet Another Mechanism
 Only the newest dev build is kept. If a build says it cannot find a dev version of YAMS, install the dev URL again to get the newest one. Use a release at competitions.
 {% endhint %}
 
+Nothing yet.
+
+## 2026.12.18
+
+Released December 18, 2026 ([release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/tag/v2026.12.18)). Download the example robot projects from the release.
+
 ### Added
 
 * `SmartMotorControllerTelemetryConfig` takes a `TelemetryVerbosity` in its constructor, so a telemetry config can be written inline: `.withTelemetry("ArmMotor", new SmartMotorControllerTelemetryConfig(TelemetryVerbosity.MID).withDataLogName("Arm/ArmMotor"))`. C++ has the same constructor. It turns on the same fields as `withTelemetryVerbosity(...)` (C++ `WithTelemetryVerbosity`).
 * Change a swerve module's absolute encoder offset while the robot runs: `SwerveModule.setAbsoluteEncoderOffset(Angle)` (C++ `SetAbsoluteEncoderOffset`), or the new `absoluteEncoderOffset` entry in each module's tuning table at `HIGH` verbosity, which starts at the module's offset. `SwerveModule.getAbsoluteEncoderOffset()` and `SwerveModuleConfig.getAbsoluteEncoderOffset()` read it. See [Changing the absolute encoder offset on the robot](https://yams.yassrobotics.com/documentation/understanding/swerve-drive/telemetry-and-tuning#changing-the-absolute-encoder-offset-on-the-robot).
 * `SwerveDrive.getGyro()` and `SwerveModule.getAbsoluteEncoder()` (Java) return the gyro and absolute encoder objects, such as a `Pigeon2` or `CANcoder`, for settings YAMS doesn't cover. Give the objects with the new `SwerveDriveConfig.withGyro(gyro, rotation)` and `SwerveModuleConfig.withAbsoluteEncoder(encoder, supplier)` overloads. Both return an empty `Optional` when only a supplier was given.
 
+### Changed
+
+* **Behavior change:** a TalonFX's `DCMotor` decides whether it drives with FOC. The FOC version of the Kraken X60, Kraken X44 or Falcon 500, such as `DCMotor.getKrakenX60Foc(1)`, drives with FOC, and the plain version, such as `DCMotor.getKrakenX60(1)`, drives without. Any other motor keeps Phoenix's default, FOC. On a Phoenix Pro device, pass the FOC motor to keep FOC. `enableFOC()` and `disableFOC()` switch the `DCMotor` to the matching version, so `getDCMotor()` and the simulation always match the requests. In C++ it's the same with `GetDCMotor()`. Before, a TalonFX always drove with FOC but was simulated with the motor passed in, so a stiff azimuth could overshoot and spin without end in simulation.
+* Telemetry fields publish their unit under the `"unit"` metadata key, which AdvantageScope and WPILib 2027's `Telemetry` read, in place of `"units"`. YAMS's own DataLog entries carry the same metadata, so units show up when you open a WPILOG in AdvantageScope too.
+
 ### Fixed
 
+* C++ telemetry topics carried no unit at all. They now have the same `"unit"` metadata as Java.
 * `SwerveInputStream` alliance relative control flipped only the translation on the red alliance, not the heading stick: with `withControllerHeadingAxis`, pushing the stick up turned a red driver's robot to face their own driver station. `withAllianceRelativeControl()` (C++ `WithAllianceRelativeControl()`) now turns the stick heading 180 degrees too, under the same rule as the translation: not while robot relative. A heading from `withHeading(...)` is field relative and isn't flipped.
 * Swerve azimuth live tuning turned the wheels to the opposite angle for any step over 90°: from 100°, a target of -100° went to 80° with the drive reversed. It now turns every wheel to exactly the typed angle.
 * Swerve drive live tuning couldn't drive a speed at or below the modules' velocity deadband, 0.1m/s by default: a 0.1m/s setpoint, as the YAGSL config generator offers, held the wheels at zero. Drive tuning now forces its states with the new `SwerveDrive.setSwerveModuleStates(states, force)` overload (C++ `SetSwerveModuleStates(states, force)`), and `SwerveModule.setSwerveModuleState(state, force)`. A forced state is sent exactly as given, without optimization, the deadband or cosine compensation. Tuning sends its setpoint once, so compensation worked out while a wheel was still turning had left it slower than the setpoint for good. Driving the robot still optimizes its states.
