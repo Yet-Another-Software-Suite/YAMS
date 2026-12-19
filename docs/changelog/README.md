@@ -45,7 +45,9 @@ It replaces the YAMS vendordep you have, and shows up as **Yet Another Mechanism
 Only the newest dev build is kept. If a build says it cannot find a dev version of YAMS, install the dev URL again to get the newest one. Use a release at competitions.
 {% endhint %}
 
-Nothing yet.
+### Changed
+
+* ThriftyLib `2027.0.0-alpha-7`. If your robot uses a Thrifty Nova, update ThriftyLib too: run **WPILib: Manage Vendor Libraries**, then **Check for updates (online)**.
 
 ## 2026.12.18
 

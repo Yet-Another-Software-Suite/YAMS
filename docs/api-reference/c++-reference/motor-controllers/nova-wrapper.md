@@ -35,7 +35,7 @@ A vendor config passed with `WithVendorConfig` must be a `thrifty::NovaConfigBat
 
 ### Closed loop control
 
-Where the closed loop runs depends on the controller (ThriftyLib 2027.0.0-alpha-6):
+Where the closed loop runs depends on the controller (ThriftyLib 2027.0.0-alpha-7):
 
 * **PID, with or without a trapezoidal position profile**: On the Nova: its `Pid0`/`Pid1` slots, and its `Mp0`/`Mp1` motion profile with the feedforward's kS, kV, kA and kG (cosine gravity for an arm feedforward).
 * **A feedforward without a motion profile, such as a swerve drive motor's or flywheel's kS and kV, or an arm's kG**: on the Nova.
