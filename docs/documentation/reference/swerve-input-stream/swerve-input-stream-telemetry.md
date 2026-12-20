@@ -92,18 +92,57 @@ To use them in your own code, such as to show the heading error to the driver, r
 
 ## Tune the stream live
 
-At `HIGH`, you can change the stream's settings from the dashboard while you drive. YAMS already puts the `Live Tuning` command on the dashboard, so there's no code to add:
+Change how the robot drives while you drive it, such as making it slower or the sticks less sensitive. With `TelemetryVerbosity.HIGH`, YAMS puts a `Live Tuning` command on the dashboard for you. There's no code to add.
 
-1. Start `/Tuning/SwerveInputStream/<name>/Live Tuning` from the dashboard:
-   * **AdvantageScope:** turn on [tuning mode](../../how-to-tuning/live-tuning/README.md#change-a-value), then set its `running` to `true`.
-   * **Elastic (Commands v2 and C++):** drag it onto your dashboard and press its button.
-   * **Elastic (Commands v3):** drag its `running` onto your dashboard and turn it on.
-2. Change a value under `/Tuning/SwerveInputStream/<name>/`. The stream uses it on the next loop.
-3. When the values feel right, copy them into the stream's `with*()` calls in code. Values changed live aren't saved.
+<figure><img src="../../.gitbook/assets/live-tuning-input-stream.gif" alt="In AdvantageScope, Tuning, SwerveInputStream, Driver is open in the sidebar. The user clicks the tuning mode button, clicks running under Live Tuning so it turns green, then types 0.4 over 0.8 in translationScale and presses Enter. On the graph, the robot&#x27;s desired speed drops from 3.2 to 1.6 meters per second."><figcaption><p>Halving <code>translationScale</code> on a simulated robot with the stick held forward. The graph is the speed the stream asks the drive for.</p></figcaption></figure>
 
-The command doesn't require your subsystem or mechanism, so it doesn't interrupt the command that drives with the stream.
+{% stepper %}
+{% step %}
+### Open the stream's settings
 
-While it runs, values stay in sync both ways. A change made in code shows on the dashboard, and the dashboard doesn't override it. For example, a slow mode button that calls [`withScaleTranslation`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#axis-configuration). A value outside its allowed range is replaced with the stream's current value.
+Enable the robot in Teleoperated. On the dashboard, open `NT:/Tuning/SwerveInputStream/<name>`. `<name>` is the name you gave `withTelemetry`, such as `Driver`.
+
+In AdvantageScope, also turn on **tuning mode**: click the sliders icon beside the search box.
+{% endstep %}
+
+{% step %}
+### Start Live Tuning
+
+* **AdvantageScope:** open `Live Tuning` and click `running`. It turns green.
+* **Elastic (Commands v2 and C++):** drag `Live Tuning` onto your dashboard and press its button.
+* **Elastic (Commands v3):** drag `Live Tuning/running` onto your dashboard and turn it on.
+
+You can keep driving while it runs.
+{% endstep %}
+
+{% step %}
+### Change a value and drive
+
+Type a new value and press Enter. The stream uses it right away. Start with these:
+
+* **Robot too fast or too slow:** `translationScale`. `0.5` is half speed.
+* **Turns too fast or too slow:** `rotationScale`.
+* **Robot creeps with the sticks let go:** raise `deadband` a little.
+* **Hard to make small moves:** turn on `translationCube` or `rotationCube`.
+
+[NetworkTables values](#networktables-values) lists every setting.
+{% endstep %}
+
+{% step %}
+### Copy the values into your code
+
+Values changed live are lost when the robot code restarts. Copy the ones you like into the stream:
+
+```java
+.withDeadband(0.05)
+.withScaleTranslation(0.4) // was 0.8
+```
+{% endstep %}
+{% endstepper %}
+
+{% hint style="info" %}
+**Does your code change the stream too?** For example, a slow mode button that calls [`withScaleTranslation`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#axis-configuration). The dashboard shows your code's new value and doesn't override it.
+{% endhint %}
 
 {% hint style="success" %}
 For competition, use `TelemetryVerbosity.LOW`.
@@ -131,4 +170,4 @@ The speeds the stream sends to the drive aren't published, since reading them wo
 
 * **Telemetry doesn't appear:** check the stream has [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning), and is read with [`get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) every loop.
 * **Changes don't apply:** start the `Live Tuning` command. It only exists at `HIGH`.
-* **A dashboard value snaps back:** it's outside its allowed range. See [NetworkTables values](#networktables-values).
+* **A dashboard value snaps back:** it's outside its allowed range, so the stream put its own value back. See [NetworkTables values](#networktables-values).
