@@ -139,20 +139,6 @@
 * [Telemetry](understanding/telemetry.md)
 * [DataLog best practices](understanding/datalog-best-practices.md)
 
-## Advanced
-
-* [Advanced features](advanced/README.md)
-* [Shoot on the move](advanced/shoot-on-the-move/README.md)
-  * [The shoot on the move example](advanced/shoot-on-the-move/the-example.md)
-* [Collision and jerk detection](advanced/collision-jerk-detection/README.md)
-  * [The collision and jerk detection example](advanced/collision-jerk-detection/the-example.md)
-* [Power health monitoring](advanced/power-health-monitoring/README.md)
-  * [The power health monitoring example](advanced/power-health-monitoring/the-example.md)
-* [Swerve skid detection](advanced/swerve-skid-detection/README.md)
-  * [The swerve skid detection example](advanced/swerve-skid-detection/the-example.md)
-* [Tilt-scaled odometry](advanced/tilt-scaled-odometry/README.md)
-  * [The tilt-scaled odometry example](advanced/tilt-scaled-odometry/the-example.md)
-
 ## Reference
 
 * [Smart motor controllers](reference/editor/README.md)
@@ -184,3 +170,16 @@
   * [Input stream telemetry and live tuning](reference/swerve-input-stream/swerve-input-stream-telemetry.md)
 * [Live tuning keys and units](reference/keys-and-units.md)
 
+## Advanced
+
+* [Advanced features](advanced/README.md)
+* [Shoot on the move](advanced/shoot-on-the-move/README.md)
+  * [The shoot on the move example](advanced/shoot-on-the-move/the-example.md)
+* [Collision and jerk detection](advanced/collision-jerk-detection/README.md)
+  * [The collision and jerk detection example](advanced/collision-jerk-detection/the-example.md)
+* [Power health monitoring](advanced/power-health-monitoring/README.md)
+  * [The power health monitoring example](advanced/power-health-monitoring/the-example.md)
+* [Swerve skid detection](advanced/swerve-skid-detection/README.md)
+  * [The swerve skid detection example](advanced/swerve-skid-detection/the-example.md)
+* [Tilt-scaled odometry](advanced/tilt-scaled-odometry/README.md)
+  * [The tilt-scaled odometry example](advanced/tilt-scaled-odometry/the-example.md)
