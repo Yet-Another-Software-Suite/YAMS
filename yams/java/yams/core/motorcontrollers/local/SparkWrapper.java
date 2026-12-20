@@ -117,7 +117,7 @@ import yams.core.telemetry.SmartMotorControllerTelemetry.DoubleTelemetryField;
  *     .withClosedLoopController(0.2,0,0)
  *     .withContinuousWrapping(Rotations.of(-0.5), Rotations.of(0.5));
  * SmartMotorController motor = new SparkWrapper( new SparkMax(3,
- * MotorType.kBrushless), DCMotor.getNEO(1), config); Arm arm = new Arm(new
+ * MotorType.kBrushless), DCMotor.getNeo(1), config); Arm arm = new Arm(new
  * ArmConfig(motor).withLength(Meters.of(0.6)));
  * }</pre>
  */

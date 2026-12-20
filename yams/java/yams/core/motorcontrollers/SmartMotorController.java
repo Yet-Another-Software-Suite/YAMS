@@ -76,7 +76,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  * SmartMotorControllerConfig config = new SmartMotorControllerConfig()
  *     .withClosedLoopController(0.1,0,0).withFeedforward(new
  * SimpleMotorFeedforward(0.05,0,0)).withStatorCurrentLimit(Amps.of(40)); SmartMotorController motor
- * = new SparkWrapper( new SparkMax(1, MotorType.kBrushless), DCMotor.getNEO(1), config);
+ * = new SparkWrapper( new SparkMax(1, MotorType.kBrushless), DCMotor.getNeo(1), config);
  *
  * // Use directly for duty-cycle or voltage control:
  * motor.setDutyCycle(0.5);

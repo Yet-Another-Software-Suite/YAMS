@@ -45,7 +45,7 @@ import yams.core.motorcontrollers.SmartMotorController;
  * <pre>{@code
  * // 1. Build the WPILib arm physics model
  * SingleJointedArmSim armPhysics = new SingleJointedArmSim(
- *     DCMotor.getNEO(1),
+ *     DCMotor.getNeo(1),
  *     SingleJointedArmSim.estimateMOI(0.5, 2.0), // moment of inertia (kg·m²)
  *     5.0,                                         // gear ratio (rotor/mechanism)
  *     0.5,                                         // arm length (meters)

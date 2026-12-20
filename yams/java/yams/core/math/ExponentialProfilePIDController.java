@@ -61,7 +61,7 @@ import yams.core.gearing.MechanismGearing;
  * ExponentialProfile.Constraints armConstraints =
  *     ExponentialProfilePIDController.createArmConstraints(
  *         Volts.of(12),
- *         DCMotor.getNEO(1),
+ *         DCMotor.getNeo(1),
  *         KilogramSquareMeters.of(0.25),
  *         MechanismGearing.ofReduction(60.0));
  *

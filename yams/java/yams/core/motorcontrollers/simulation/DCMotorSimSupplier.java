@@ -48,8 +48,8 @@ import yams.core.motorcontrollers.SmartMotorController;
  * <pre>{@code
  * // 1. Build the WPILib DC motor physics model (e.g. a flywheel with MOI 0.001 kg·m²)
  * DCMotorSim flywheelPhysics = new DCMotorSim(
- *     Models.angularPositionFromPhysicalConstants(DCMotor.getNEO(1), 0.001, 1.0),
- *     DCMotor.getNEO(1));
+ *     Models.angularPositionFromPhysicalConstants(DCMotor.getNeo(1), 0.001, 1.0),
+ *     DCMotor.getNeo(1));
  *
  * // 2. Configure and build the YAMS smart motor controller
  * SmartMotorController motor = new SparkMaxController(

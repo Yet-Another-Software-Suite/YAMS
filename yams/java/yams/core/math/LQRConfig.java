@@ -56,7 +56,7 @@ import yams.core.gearing.MechanismGearing;
  * import static org.wpilib.units.Units.*;
  *
  * LQRConfig config = new LQRConfig(
- *         DCMotor.getNEO(1),
+ *         DCMotor.getNeo(1),
  *         MechanismGearing.ofReduction(60.0),
  *         KilogramSquareMeters.of(0.25))
  *     .withArm(

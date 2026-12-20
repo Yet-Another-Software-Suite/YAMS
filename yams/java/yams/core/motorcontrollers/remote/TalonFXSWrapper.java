@@ -245,7 +245,7 @@ public class TalonFXSWrapper extends SmartMotorController {
         break;
       } else {
         m_talonConfig.Commutation.withAdvancedHallSupport(AdvancedHallSupportValue.Disabled);
-        if (isMotor(motor, DCMotor.getNEO(i))) {
+        if (isMotor(motor, DCMotor.getNeo(i))) {
           m_talonConfig.Commutation.withMotorArrangement(MotorArrangementValue.NEO_JST);
           found = true;
           break;

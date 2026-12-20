@@ -26,9 +26,9 @@ package yams.core.exceptions;
  *
  * <pre>{@code
  * ArmConfig lowerConfig = new ArmConfig()
- *     .withSmartMotorController(SmartMotorController.create(SPARK_MAX, DCMotor.getNEO(1),
+ *     .withSmartMotorController(SmartMotorController.create(SPARK_MAX, DCMotor.getNeo(1),
  * lowerMotorCfg)); ArmConfig upperConfig = new ArmConfig()
- *     .withSmartMotorController(SmartMotorController.create(SPARK_MAX, DCMotor.getNEO(1),
+ *     .withSmartMotorController(SmartMotorController.create(SPARK_MAX, DCMotor.getNeo(1),
  * upperMotorCfg)); DoubleJointedArm arm = new DoubleJointedArm(lowerConfig, upperConfig);
  * }</pre>
  *

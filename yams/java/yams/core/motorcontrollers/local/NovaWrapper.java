@@ -113,7 +113,7 @@ import yams.core.telemetry.SmartMotorControllerTelemetry.DoubleTelemetryField;
  *     .withClosedLoopController(0.2, 0, 0)
  *     .withVendorConfig(new NovaConfigBatch(NovaConfig.tempThrottleEnable(true)));
  * SmartMotorController motor = new NovaWrapper(new Nova(0, 3, MotorType.NEO),
- *     DCMotor.getNEO(1), config);
+ *     DCMotor.getNeo(1), config);
  * }</pre>
  */
 public class NovaWrapper extends SmartMotorController {

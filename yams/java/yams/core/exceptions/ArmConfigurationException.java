@@ -28,7 +28,7 @@ package yams.core.exceptions;
  *
  * <pre>{@code
  * ArmConfig config = new ArmConfig()
- *     .withSmartMotorController(SmartMotorController.create(SPARK_MAX, DCMotor.getNEO(1)))
+ *     .withSmartMotorController(SmartMotorController.create(SPARK_MAX, DCMotor.getNeo(1)))
  *     .withHardLimits(Degrees.of(-90), Degrees.of(90))
  *     .withLength(Inches.of(18));
  * Arm arm = new Arm(config);

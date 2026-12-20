@@ -48,7 +48,7 @@ import yams.core.motorcontrollers.SmartMotorControllerConfig;
  * <pre>{@code
  * // 1. Build the WPILib elevator physics model
  * ElevatorSim elevatorPhysics = new ElevatorSim(
- *     DCMotor.getNEO(1),
+ *     DCMotor.getNeo(1),
  *     10.0,                 // gear ratio (rotor/mechanism)
  *     5.0,                  // carriage mass (kg)
  *     Units.inchesToMeters(1.0), // drum radius (meters)
