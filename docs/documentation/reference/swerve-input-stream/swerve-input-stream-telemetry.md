@@ -94,7 +94,7 @@ To use them in your own code, such as to show the heading error to the driver, r
 
 Change how the robot drives while you drive it, such as making it slower or the sticks less sensitive. With `TelemetryVerbosity.HIGH`, YAMS puts a `Live Tuning` command on the dashboard for you. There's no code to add.
 
-<figure><img src="../../.gitbook/assets/live-tuning-input-stream.gif" alt="AdvantageScope, with the stream&#x27;s tuning keys beside a graph of the robot&#x27;s driving and turning speed. Below it are a swerve widget and an Xbox controller. The user turns on tuning mode and clicks running under Live Tuning, then changes each setting in turn. translationScale 0.5 and maxLinearVelocity 2 halve the driving speed. translationCube slows the robot at half stick but not at full stick. A deadband of 0.25 stops a drifting stick from moving the robot. rotationScale 0.5 and maxAngularVelocity 3.14 halve the turning speed. rotationCube slows turning at half stick but not at full stick. The last two show the robot on the field. With robotRelative off, pushing the stick forward drives away from the driver station, and with it on, toward the robot&#x27;s front. With allianceRelative off, forward drives one alliance&#x27;s robot toward its own driver station, and with it on, away from it."><figcaption><p>Every setting, one at a time, on a simulated robot. On the graph, the left axis is driving speed and the right axis is turning speed.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/live-tuning-input-stream.gif" alt="AdvantageScope, with the stream&#x27;s tuning keys beside a graph of the robot&#x27;s driving and turning speed. Below it are a swerve widget and an Xbox controller. The user turns on tuning mode and clicks running under Live Tuning, then changes each setting in turn. translationScale 0.5 and maxLinearVelocity 2 halve the driving speed. translationCube slows the robot at half stick but not at full stick. A deadband of 0.25 stops a drifting stick from moving the robot. rotationScale 0.5 and maxAngularVelocity 3.14 halve the turning speed. rotationCube slows turning at half stick but not at full stick. The last two show the robot on the field. The robot is field relative until robotRelative is turned on: pushing the stick forward drives away from the driver station, and then toward the robot&#x27;s front. With allianceRelative off, forward drives one alliance&#x27;s robot toward its own driver station, and with it on, away from it."><figcaption><p>Every setting, one at a time, on a simulated robot. On the graph, the left axis is driving speed and the right axis is turning speed.</p></figcaption></figure>
 
 ### What each setting does
 
@@ -182,9 +182,9 @@ Ignores small stick movement. Raise it a little if the robot creeps with the sti
 {% endtab %}
 
 {% tab title="robotRelative" %}
-Makes forward on the stick the robot's front, whichever way it faces. With it off, forward is a direction on the field. While it's on, `allianceRelative` does nothing.
+Switches from field relative to robot relative. The stream is field relative until you turn this on: forward on the stick is always the same direction on the field, whichever way the robot faces. Turn it on, and forward is the robot's front. While it's on, `allianceRelative` does nothing.
 
-<figure><img src="../../.gitbook/assets/live-tuning-robot-relative.gif" alt="On the field, the robot faces sideways. With robotRelative off, pushing the left stick forward drives it away from the driver station. With it on, the robot drives toward its own front."><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/live-tuning-robot-relative.gif" alt="On the field, the robot faces sideways. It starts field relative, so pushing the left stick forward drives it away from the driver station. When robotRelative is turned on, the robot drives toward its own front instead."><figcaption></figcaption></figure>
 
 * **On the dashboard:** `/Tuning/SwerveInputStream/<name>/robotRelative`
 * **Java:** [`.withRobotRelative()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#field-orientation)
