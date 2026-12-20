@@ -94,7 +94,7 @@ To use them in your own code, such as to show the heading error to the driver, r
 
 Change how the robot drives while you drive it, such as making it slower or the sticks less sensitive. With `TelemetryVerbosity.HIGH`, YAMS puts a `Live Tuning` command on the dashboard for you. There's no code to add.
 
-<figure><img src="../../.gitbook/assets/live-tuning-input-stream.gif" alt="AdvantageScope, with the stream&#x27;s tuning keys beside a graph of the robot&#x27;s speed. Below it are a swerve widget and an Xbox controller with the left stick held all the way forward. The user turns on tuning mode, clicks running under Live Tuning so it turns green, then types 0.4 over 0.8 in translationScale and presses Enter. The speed drops from 3.2 to 1.6 meters per second and the module arrows become half as long, while the stick stays where it was."><figcaption><p>Halving <code>translationScale</code> on a simulated robot. The stick doesn't move, but the robot drives at half the speed. On the graph, blue is the desired speed and yellow is the measured speed.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/live-tuning-input-stream.gif" alt="AdvantageScope, with the stream&#x27;s tuning keys beside a graph of the robot&#x27;s driving and turning speed. Below it are a swerve widget and an Xbox controller. The user turns on tuning mode and clicks running under Live Tuning, then changes each setting in turn. translationScale 0.5 and maxLinearVelocity 2 halve the driving speed. translationCube slows the robot at half stick but not at full stick. A deadband of 0.25 stops a drifting stick from moving the robot. rotationScale 0.5 and maxAngularVelocity 3.14 halve the turning speed. rotationCube slows turning at half stick but not at full stick. robotRelative makes the robot drive toward its own front. allianceRelative flips which way forward is."><figcaption><p>Every setting, one at a time, on a simulated robot. The left axis is driving speed and the right axis is turning speed.</p></figcaption></figure>
 
 {% stepper %}
 {% step %}
@@ -120,12 +120,12 @@ You can keep driving while it runs.
 
 Type a new value and press Enter. The stream uses it right away. Start with these:
 
-* **Robot too fast or too slow:** `translationScale`. `0.5` is half speed.
+* **Robot too fast or too slow:** `translationScale`. With `translationCube` off, `0.5` is half speed.
 * **Turns too fast or too slow:** `rotationScale`.
 * **Robot creeps with the sticks let go:** raise `deadband` a little.
 * **Hard to make small moves:** turn on `translationCube` or `rotationCube`.
 
-[NetworkTables values](#networktables-values) lists every setting.
+The GIF shows every setting, and [NetworkTables values](#networktables-values) lists them.
 {% endstep %}
 
 {% step %}
@@ -135,7 +135,7 @@ Values changed live are lost when the robot code restarts. Copy the ones you lik
 
 ```java
 .withDeadband(0.05)
-.withScaleTranslation(0.4) // was 0.8
+.withScaleTranslation(0.5) // was 0.8
 ```
 {% endstep %}
 {% endstepper %}
