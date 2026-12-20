@@ -118,6 +118,9 @@
   * [Intakes, rollers and feeders](understanding/flywheels-intakes/intakes-rollers-feeders.md)
 * [Swerve Drive](understanding/swerve-drive/README.md)
   * [Drive commands and functions](understanding/swerve-drive/driving.md)
+  * [Swerve Input Stream](understanding/swerve-drive/swerve-input-stream/README.md)
+    * [Heading and aim modes](understanding/swerve-drive/swerve-input-stream/swerve-input-stream-aim.md)
+    * [Input stream telemetry and live tuning](understanding/swerve-drive/swerve-input-stream/swerve-input-stream-telemetry.md)
   * [The gyro](understanding/swerve-drive/gyro.md)
   * [Auto-align and paths](understanding/swerve-drive/auto-align-and-paths.md)
   * [Telemetry and tuning](understanding/swerve-drive/telemetry-and-tuning.md)
@@ -165,9 +168,6 @@
   * [SwerveDriveConfig](reference/mechanism-configs/swerve-drive-config.md)
   * [SwerveModuleConfig](reference/mechanism-configs/swerve-module-config.md)
   * [MecanumDriveConfig](reference/mechanism-configs/mecanum-drive-config.md)
-* [Swerve Input Stream](reference/swerve-input-stream/README.md)
-  * [Heading and aim modes](reference/swerve-input-stream/swerve-input-stream-aim.md)
-  * [Input stream telemetry and live tuning](reference/swerve-input-stream/swerve-input-stream-telemetry.md)
 * [Live tuning keys and units](reference/keys-and-units.md)
 
 ## Advanced

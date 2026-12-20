@@ -108,7 +108,7 @@ Without [`withMaximumWheelSpeed`](../../../api-reference/java-reference/mecanum/
 
 These limit closed loop driving. Open loop driving is limited by the duty cycle instead, with [`setMaxOutput`](../../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-open-loop). The maximum wheel speed is also what turns open loop duty cycles into the `wheels/desired` telemetry.
 
-[`withMaximumChassisSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds) is also the starting value for a [`SwerveInputStream`](../swerve-input-stream/#velocity-limits)'s maximum velocities.
+[`withMaximumChassisSpeed`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#wheels-and-speeds) is also the starting value for a [`SwerveInputStream`](../../understanding/swerve-drive/swerve-input-stream/#velocity-limits)'s maximum velocities.
 
 ## Drive to pose controllers
 
@@ -121,7 +121,7 @@ config.withTranslationController(new PIDController(4, 0, 0))
 
 The translation controller takes meters from the target and outputs how fast to drive there. The rotation controller takes radians from the target heading and outputs how fast to turn, and wraps at 180 degrees for you.
 
-They are used by [`driveToPose`](../../../api-reference/java-reference/mecanum/mecanum-drive.md#commands) and by the heading, aim and translation-only modes of a [`SwerveInputStream`](../swerve-input-stream/swerve-input-stream-aim.md#modes-are-chosen-automatically), which throw a `MecanumDriveConfigurationException` if no rotation controller is set. Normal driving does not use them. With both set, the drive publishes its [live tuning command](../../how-to-tuning/live-tuning/mecanum-drive.md).
+They are used by [`driveToPose`](../../../api-reference/java-reference/mecanum/mecanum-drive.md#commands) and by the heading, aim and translation-only modes of a [`SwerveInputStream`](../../understanding/swerve-drive/swerve-input-stream/swerve-input-stream-aim.md#modes-are-chosen-automatically), which throw a `MecanumDriveConfigurationException` if no rotation controller is set. Normal driving does not use them. With both set, the drive publishes its [live tuning command](../../how-to-tuning/live-tuning/mecanum-drive.md).
 
 [`withSimTranslationController`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#drive-to-pose) and [`withSimRotationController`](../../../api-reference/java-reference/mecanum/mecanum-drive-config.md#drive-to-pose) give different gains for simulation only. The gains above were found in simulation for a 30lb FTC robot with A301 wheel motors: [Gains from simulation](../../understanding/mecanum-drive.md#gains-from-simulation) has them for an A301 and a NEO 550 drive.
 

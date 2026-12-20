@@ -218,7 +218,7 @@ public class SwerveSubsystem extends SubsystemBase {
 }
 ```
 
-The [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) output is field relative, so bind it through [`setFieldRelativeChassisSpeeds`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving). [`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) on the stream publishes its mode and configuration, and at `HIGH` adds a `Live Tuning` command (see [SwerveInputStream](../../reference/swerve-input-stream/)):
+The [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) output is field relative, so bind it through [`setFieldRelativeChassisSpeeds`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving). [`withTelemetry(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) on the stream publishes its mode and configuration, and at `HIGH` adds a `Live Tuning` command (see [SwerveInputStream](../../understanding/swerve-drive/swerve-input-stream/)):
 
 ```java
 // In RobotContainer

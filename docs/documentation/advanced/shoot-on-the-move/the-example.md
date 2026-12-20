@@ -48,8 +48,8 @@ The file names are the Commands v2 ones. In Commands v3, the subsystems are mech
 | A lookup table of shots that score, measured standing still | [Static Shooting via Look-Up Table](https://frc-docs--3242.org.readthedocs.build/en/3242/docs/software/advanced-controls/fire-control/static-shooting.html) | `FLYWHEEL_RPM` and `TIME_OF_FLIGHT` in `ShotCalculator`, with `timeOfFlight(Distance)` to read the second |
 | The lead, as a virtual target | [A primer: vector subtraction](../../understanding/flywheels-intakes/shooting-on-the-move.md#a-primer-vector-subtraction) | `ShotCalculator.recursive(...)` and `ShotCalculator.newton(...)` |
 | Picking a firing strategy | [The firing strategies](#the-firing-strategies) | `shot()` in `RobotContainer`, one line |
-| Turning to face the aim point while the driver keeps driving | [Aim at a target](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target) | `withAim(() -> shot().target(), ...)` on the drive's [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) |
-| Aiming from where the robot will be when the game piece leaves | [Aim lookahead](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-lookahead) | [`withAimLookahead(AIM_LOOKAHEAD)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes), set in `Constants` |
+| Turning to face the aim point while the driver keeps driving | [Aim at a target](../../understanding/swerve-drive/swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target) | `withAim(() -> shot().target(), ...)` on the drive's [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) |
+| Aiming from where the robot will be when the game piece leaves | [Aim lookahead](../../understanding/swerve-drive/swerve-input-stream/swerve-input-stream-aim.md#aim-lookahead) | [`withAimLookahead(AIM_LOOKAHEAD)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes), set in `Constants` |
 | A flywheel speed that changes every loop | [Shooting on the move](../../understanding/flywheels-intakes/shooting-on-the-move.md) | `track(Supplier)` in `ShooterSubsystem`, which uses [`FlyWheel.run(Supplier)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity) |
 | Only shooting when the shot is trustworthy | [When it shoots](#when-it-shoots-the-ready-trigger) | The `ready` trigger in `RobotContainer` |
 | A roller that pushes the game piece in | [How do I set up an intake roller?](../../how-to-mechanisms/how-do-i-set-up-an-intake-roller.md) | `FeederSubsystem`, a [`FlyWheel`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel) run by voltage |
@@ -106,7 +106,7 @@ A proportional heading controller asks for less and less turning as the robot ge
 * With a kP of 1, it asks for less than 0.12 radians per second once the robot is within about 0.12 radians (6.6 degrees). The robot stops there. That's outside the 2 degree `aimLock`, so `ready` never turns true.
 * With a kP of 5, the robot gets within about 1.3 degrees before it stops.
 
-On your robot, raise the kP until the robot settles inside your aim tolerance without overshooting back and forth. [`withAimFeedforward`](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-feedforward) helps the heading keep up while driving past the target.
+On your robot, raise the kP until the robot settles inside your aim tolerance without overshooting back and forth. [`withAimFeedforward`](../../understanding/swerve-drive/swerve-input-stream/swerve-input-stream-aim.md#aim-feedforward) helps the heading keep up while driving past the target.
 
 ## Make it yours
 
@@ -117,7 +117,7 @@ Every number in the example stands in for a measurement from your robot:
 3. **Swap in your mechanisms:** your drive, shooter and feeder, keeping [`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), [`getFieldRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose), `track(...)`, `atSpeed(...)` and `feed()`. Keep every table speed well below your shooter's top speed.
 4. **Tune, in this order:** the standing shot, then the rotation controller, then the lookahead (by driving straight across the front of the target), then the tolerances. [Tune the YAMS side](./#tune-the-yams-side) lists the settings that go with each piece of advice in the sources.
 
-If your shooter does not point out of the front of the robot, add [`withAimHeadingOffset`](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-heading-offset).
+If your shooter does not point out of the front of the robot, add [`withAimHeadingOffset`](../../understanding/swerve-drive/swerve-input-stream/swerve-input-stream-aim.md#aim-heading-offset).
 
 ## If it did not work
 
@@ -125,7 +125,7 @@ If your shooter does not point out of the front of the robot, add [`withAimHeadi
   * the drive's default command uses the stream with [`withAim`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#drive-modes)
   * the rotation controller in [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) has a kP
 
-  See [Aim at a target](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target).
+  See [Aim at a target](../../understanding/swerve-drive/swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target).
 * **The robot turns, but stops a few degrees short, and the feeder never runs.** The rotation controller's kP is too low for the velocity deadband: see [Why the heading controller's kP is 5](#why-the-heading-controllers-kp-is-5).
 * **The feeder never runs, and the robot faces the target.** The robot is out of range, or the flywheel never gets within its tolerance. Tune it with [How do I shoot with a shooter?](../../how-to-mechanisms/how-to-shoot-with-a-shooter.md)
 * **The flywheel's speed stays below its setpoint.** A table asks for more than the shooter can reach: keep the speeds well below its top speed, or change its gearing.

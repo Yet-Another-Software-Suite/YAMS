@@ -36,11 +36,11 @@ Two things follow from this, and every firing strategy has to deal with both. Th
 
 ## What `SwerveInputStream` does, and what it leaves to you
 
-The stream's aim mode uses the simplest method there is: **point at the pose**. [`withAim`](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target) takes a target pose and works out the direction from the robot to it. The drive's rotation PID controller turns the front of the robot that way, while the left stick keeps driving.
+The stream's aim mode uses the simplest method there is: **point at the pose**. [`withAim`](../swerve-drive/swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target) takes a target pose and works out the direction from the robot to it. The drive's rotation PID controller turns the front of the robot that way, while the left stick keeps driving.
 
 <figure><img src="../../.gitbook/assets/sis-aim.gif" alt="Animation of a robot driven left and right by the left stick while it stays facing a target on the field"><figcaption><p><code>withAim</code>: the left stick drives, and the robot keeps facing the target it is given.</p></figcaption></figure>
 
-Four options refine it: [`withAimLookahead`](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-lookahead), [`withAimFeedforward`](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-feedforward), [`withAimHeadingOffset`](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-heading-offset) and [`aimLock`](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-lock). The [Swerve Input Stream](../../reference/swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target) page explains each one.
+Four options refine it: [`withAimLookahead`](../swerve-drive/swerve-input-stream/swerve-input-stream-aim.md#aim-lookahead), [`withAimFeedforward`](../swerve-drive/swerve-input-stream/swerve-input-stream-aim.md#aim-feedforward), [`withAimHeadingOffset`](../swerve-drive/swerve-input-stream/swerve-input-stream-aim.md#aim-heading-offset) and [`aimLock`](../swerve-drive/swerve-input-stream/swerve-input-stream-aim.md#aim-lock). The [Swerve Input Stream](../swerve-drive/swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target) page explains each one.
 
 <figure><img src="../../.gitbook/assets/sis-aim-lookahead.gif" alt="Animation of a robot driving to the right with a faded copy of itself a short way ahead along its velocity. A grey dashed line runs from the robot to the target, and an orange dashed line runs from the faded copy to the target. The robot turns to the direction of the orange line."><figcaption><p><code>withAimLookahead</code>: the robot turns to the direction it will need a moment from now.</p></figcaption></figure>
 
