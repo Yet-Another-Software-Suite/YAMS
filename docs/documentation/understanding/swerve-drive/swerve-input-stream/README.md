@@ -398,7 +398,7 @@ SwerveInputStream headingStream = input.clone();
 ## Heading, aim and telemetry
 
 * [Heading and aim modes](swerve-input-stream-aim.md): [`withHeadingControl`](../../../../api-reference/java-reference/swerve/swerve-input-stream.md#drive-modes), [`withHeading`](../../../../api-reference/java-reference/swerve/swerve-input-stream.md#axis-configuration), [`withAim`](../../../../api-reference/java-reference/swerve/swerve-input-stream.md#drive-modes) and its options, and [`withTranslationOnly`](../../../../api-reference/java-reference/swerve/swerve-input-stream.md#drive-modes).
-* [Input stream telemetry and live tuning](swerve-input-stream-telemetry.md): [`withTelemetry`](../../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods), the rotation controller's inputs, and the `Live Tuning` command.
+* [Input stream telemetry and live tuning](swerve-input-stream-telemetry.md): [`withTelemetry`](../../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods) and the `Live Tuning` command.
 
 ## Code reference
 

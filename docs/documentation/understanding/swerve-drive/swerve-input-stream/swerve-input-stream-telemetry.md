@@ -4,7 +4,7 @@ icon: chart-line
 
 # Input stream telemetry and live tuning
 
-A [`SwerveInputStream`](./) can publish what it's doing, and let you change its deadband, scales and limits from a dashboard while you drive. Use it to tune how the robot feels to the driver, and to tune heading and aim control.
+A [`SwerveInputStream`](./) can publish what it's doing, and let you change its deadband, scales and limits from a dashboard while you drive. Use it to tune how the robot feels to the driver.
 
 **Before you begin:** you need a stream that drives your robot, such as the one from the [Swerve Drive tutorial](../../../tutorials/swerve-drive/driving.md).
 
@@ -15,7 +15,7 @@ Telemetry is off until you call [`withTelemetry(name, verbosity)`](https://yams.
 The verbosity sets what it publishes:
 
 * **`LOW`:** the current drive mode.
-* **`MID`:** also the stream's settings, read only, and the [rotation controller's values](#see-how-well-the-robot-turns-to-a-heading).
+* **`MID`:** also the stream's settings, read only, and the [rotation controller's values](swerve-input-stream-aim.md#see-how-well-the-robot-turns-to-a-heading).
 * **`HIGH`:** also editable copies of the settings, and a `Live Tuning` command on the dashboard.
 
 For example, with the tutorial's stream:
@@ -73,22 +73,6 @@ The stream is a value type, so ownership works differently from Java:
 {% endtabs %}
 
 To stop publishing, such as before replacing a stream with one of the same name, call [`getTelemetry().get().close()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning). Calling `withTelemetry` again replaces the stream's telemetry.
-
-## See how well the robot turns to a heading
-
-When the stream turns the robot to a heading, it shows how well it's getting there. That happens in `HEADING`, `AIM` and `TRANSLATION_ONLY` mode. At `MID` and above, it publishes two values under `SwerveInputStream/<name>/rotationController`:
-
-* **`measurement`:** the robot's heading on the field, in radians.
-* **`setpoint`:** the heading it's turning to, in radians. In `AIM`, that's the aim heading.
-
-Graph the two together while you hold the aim or heading button. The gap between them is the controller's error:
-
-* **Slow to reach the setpoint:** raise `kP`.
-* **Overshoots and wobbles:** lower `kP`, or add some `kD`.
-
-Set the gains in [`SwerveDriveConfig`](../../../reference/mechanism-configs/swerve-drive-config.md#auto-align-controllers). While you spin the robot with the stick, both values are `NaN`, so the graph shows a gap.
-
-To use them in your own code, such as to show the heading error to the driver, read [`getRotationControllerMeasurement()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) and [`getRotationControllerSetpoint()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods). They're empty while you spin the robot with the stick.
 
 ## Tune the stream live
 
