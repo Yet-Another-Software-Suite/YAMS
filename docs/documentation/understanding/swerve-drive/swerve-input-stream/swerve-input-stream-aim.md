@@ -4,7 +4,7 @@ icon: crosshairs
 
 # Heading and aim modes
 
-A [`SwerveInputStream`](./) normally turns the robot at the rate the rotation stick asks for. This page covers the other ways it can turn the robot: facing a heading, aiming at a target, and holding the heading while it drives. It ends with how to [see how well the robot turns to a heading](#see-how-well-the-robot-turns-to-a-heading). Build the stream first, as [Build a stream](./#build-a-stream) shows.
+A [`SwerveInputStream`](./) normally turns the robot at the rate the rotation stick asks for. This page covers the other ways it can turn the robot: facing a heading, aiming at a target, and holding the heading while it drives. Build the stream first, as [Build a stream](./#build-a-stream) shows.
 
 In the examples, `input` is your stream and `driverController` is the `CommandGamepad` from the [Swerve Drive tutorial](../../../tutorials/swerve-drive/). Its buttons are `Trigger`s, which can be passed wherever a `BooleanSupplier` is expected. The methods are the same in Commands v2 and Commands v3, and C++ has each one in PascalCase.
 
@@ -16,7 +16,7 @@ A stream is always in exactly one of four modes: `ANGULAR_VELOCITY` (the default
 * Priority, highest first: `TRANSLATION_ONLY` > `AIM` > `HEADING` > `ANGULAR_VELOCITY`.
 * [`getCurrentModeName()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) returns the mode the last `get()` used.
 
-`HEADING`, `AIM` and `TRANSLATION_ONLY` turn the robot with the rotation controller from [`SwerveDriveConfig.withRotationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), so configure one before using them.
+`HEADING`, `AIM` and `TRANSLATION_ONLY` turn the robot with the rotation controller from [`SwerveDriveConfig.withRotationController(...)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), so configure one before using them, then [tune it](../telemetry-and-tuning.md#tune-how-the-robot-turns-to-a-heading).
 
 {% hint style="info" %}
 [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) used to have a `DRIVE_TO_POSE` mode and a matching `atTargetPose(...)` method; both have been removed. Use [`SwerveDrive.driveToPose(...)`](../auto-align-and-paths.md#auto-align) for auto-align instead.
@@ -98,10 +98,10 @@ For example, click an ⓘ or underlined name for what it is:
 
 **How to use it:** hold the aim button and drive sideways past the target, while you watch the heading or [`aimLock`](swerve-input-stream-aim.md#aim-lock).
 
-* With telemetry at `MID` or above, graph the [rotation controller's measurement against its setpoint](#see-how-well-the-robot-turns-to-a-heading) to see the lag.
+* With telemetry at `MID` or above, graph the [rotation controller's measurement against its setpoint](../telemetry-and-tuning.md#tune-how-the-robot-turns-to-a-heading) to see the lag.
 * If the robot trails the target, start with a small `kV` and raise it until it keeps up. Too much makes the heading overshoot and wobble.
 
-The feedforward does not remove the lag completely, and it is no substitute for a rotation controller that is tuned well. Tune the controller in [`SwerveDriveConfig`](../../../reference/mechanism-configs/swerve-drive-config.md) first.
+The feedforward does not remove the lag completely, and it is no substitute for a rotation controller that is tuned well. [Tune the controller](../telemetry-and-tuning.md#tune-how-the-robot-turns-to-a-heading) first.
 
 ### Aim heading offset
 
@@ -148,22 +148,6 @@ For example:
 ```java
 input.withTranslationOnly(driverController.leftStick()); // while the left stick is pressed in
 ```
-
-## See how well the robot turns to a heading
-
-When the stream turns the robot to a heading, it shows how well it's getting there. That happens in `HEADING`, `AIM` and `TRANSLATION_ONLY` mode. With [telemetry](swerve-input-stream-telemetry.md#turn-on-telemetry) at `MID` or above, it publishes two values under `SwerveInputStream/<name>/rotationController`:
-
-* **`measurement`:** the robot's heading on the field, in radians.
-* **`setpoint`:** the heading it's turning to, in radians. In `AIM`, that's the aim heading.
-
-Graph the two together while you hold the aim or heading button. The gap between them is the controller's error:
-
-* **Slow to reach the setpoint:** raise `kP`.
-* **Overshoots and wobbles:** lower `kP`, or add some `kD`.
-
-Set the gains in [`SwerveDriveConfig`](../../../reference/mechanism-configs/swerve-drive-config.md#auto-align-controllers). While you spin the robot with the stick, both values are `NaN`, so the graph shows a gap.
-
-To use them in your own code, such as to show the heading error to the driver, read [`getRotationControllerMeasurement()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) and [`getRotationControllerSetpoint()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods). They're empty while you spin the robot with the stick.
 
 ## Code reference
 

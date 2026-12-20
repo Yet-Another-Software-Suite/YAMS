@@ -4,7 +4,7 @@ icon: chart-line
 
 # Input stream telemetry and live tuning
 
-A [`SwerveInputStream`](./) can publish what it's doing, and let you change its deadband, scales and limits from a dashboard while you drive. Use it to tune how the robot feels to the driver.
+A [`SwerveInputStream`](./) can publish what it's doing, and let you change its deadband, scales and limits from a dashboard while you drive. Use it to tune how the robot feels to the driver. To tune heading and aim control, see [Tune how the robot turns to a heading](../telemetry-and-tuning.md#tune-how-the-robot-turns-to-a-heading).
 
 **Before you begin:** you need a stream that drives your robot, such as the one from the [Swerve Drive tutorial](../../../tutorials/swerve-drive/driving.md).
 
@@ -15,7 +15,7 @@ Telemetry is off until you call [`withTelemetry(name, verbosity)`](https://yams.
 The verbosity sets what it publishes:
 
 * **`LOW`:** the current drive mode.
-* **`MID`:** also the stream's settings, read only, and the [rotation controller's values](swerve-input-stream-aim.md#see-how-well-the-robot-turns-to-a-heading).
+* **`MID`:** also the stream's settings, read only, and the [rotation controller's values](../telemetry-and-tuning.md#tune-how-the-robot-turns-to-a-heading).
 * **`HIGH`:** also editable copies of the settings, and a `Live Tuning` command on the dashboard.
 
 For example, with the tutorial's stream:

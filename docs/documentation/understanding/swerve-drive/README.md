@@ -123,7 +123,7 @@ Setting the encoder offsets, checking every direction, tuning the modules and th
 * **[Swerve Input Stream](swerve-input-stream/)**: Turning the controller sticks into robot speeds, heading and aim control, and tuning how the robot feels to drive.
 * **[The gyro](gyro.md)**: Giving the drive its gyro, inverting it, gyros mounted on their side, and reading the heading.
 * **[Auto-align and paths](auto-align-and-paths.md)**: Driving to a pose, and following PathPlanner paths with feedforward forces.
-* **[Telemetry and tuning](telemetry-and-tuning.md)**: What the drive and its modules publish at each verbosity, and the live tuning keys.
+* **[Telemetry and tuning](telemetry-and-tuning.md)**: What the drive and its modules publish at each verbosity, the live tuning keys, and tuning how the robot turns to a heading.
 * **[Swerve Module](swerve-module.md)**: One module: its absolute encoder, optimization, velocity deadband and coupling.
 
 ## Code reference
