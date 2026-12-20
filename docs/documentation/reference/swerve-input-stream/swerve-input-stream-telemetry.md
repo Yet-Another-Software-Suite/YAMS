@@ -98,7 +98,9 @@ Change how the robot drives while you drive it, such as making it slower or the 
 
 ### What each setting does
 
-Pick a setting to see it on its own, and which `SwerveInputStream` method sets it in your code:
+Pick a setting to see it on its own, and which `SwerveInputStream` method sets it in your code.
+
+#### Driving speed
 
 {% tabs %}
 {% tab title="translationScale" %}
@@ -111,26 +113,6 @@ Slows driving down. The left stick is multiplied by this number, so `0.5` is hal
 * **C++:** `.WithScaleTranslation(0.5)`
 {% endtab %}
 
-{% tab title="rotationScale" %}
-Slows turning down. The right stick is multiplied by this number, so `0.5` turns at half speed at full stick. With `rotationCube` on, `0.5` is much slower: an eighth of full speed.
-
-<figure><img src="../../.gitbook/assets/live-tuning-rotation-scale.gif" alt="rotationScale goes from 1 to 0.5 with the right stick held all the way left. The turning speed halves."><figcaption></figcaption></figure>
-
-* **On the dashboard:** `/Tuning/SwerveInputStream/<name>/rotationScale`
-* **Java:** [`.withScaleRotation(0.5)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#axis-configuration)
-* **C++:** `.WithScaleRotation(0.5)`
-{% endtab %}
-
-{% tab title="deadband" %}
-Ignores small stick movement. Raise it a little if the robot creeps with the sticks let go, since a worn stick doesn't return all the way to center. It applies to both sticks.
-
-<figure><img src="../../.gitbook/assets/live-tuning-deadband.gif" alt="The driver lets go of the left stick, but it stays slightly forward and the robot creeps. deadband goes from 0.05 to 0.25, and the robot stops."><figcaption></figcaption></figure>
-
-* **On the dashboard:** `/Tuning/SwerveInputStream/<name>/deadband`
-* **Java:** [`.withDeadband(0.25)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#axis-configuration)
-* **C++:** `.WithDeadband(0.25)`
-{% endtab %}
-
 {% tab title="translationCube" %}
 Makes small moves easier. Around the middle of the left stick, the robot drives much slower. Full stick is still full speed.
 
@@ -139,6 +121,30 @@ Makes small moves easier. Around the middle of the left stick, the robot drives 
 * **On the dashboard:** `/Tuning/SwerveInputStream/<name>/translationCube`
 * **Java:** [`.withCubeTranslationControllerAxis()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#input-curves)
 * **C++:** `.WithCubeTranslationControllerAxis()`
+{% endtab %}
+
+{% tab title="maxLinearVelocity" %}
+Sets how fast the robot drives at full stick, in m/s. It starts at your drive config's maximum.
+
+<figure><img src="../../.gitbook/assets/live-tuning-max-linear-velocity.gif" alt="maxLinearVelocity goes from 4 to 2 with the left stick held all the way forward. The driving speed drops from 4m/s to 2m/s."><figcaption></figcaption></figure>
+
+* **On the dashboard:** `/Tuning/SwerveInputStream/<name>/maxLinearVelocity`
+* **Java:** [`.withMaximumLinearVelocity(MetersPerSecond.of(2))`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#velocity-limits)
+* **C++:** `.WithMaximumLinearVelocity(2_mps)`
+{% endtab %}
+{% endtabs %}
+
+#### Turning speed
+
+{% tabs %}
+{% tab title="rotationScale" %}
+Slows turning down. The right stick is multiplied by this number, so `0.5` turns at half speed at full stick. With `rotationCube` on, `0.5` is much slower: an eighth of full speed.
+
+<figure><img src="../../.gitbook/assets/live-tuning-rotation-scale.gif" alt="rotationScale goes from 1 to 0.5 with the right stick held all the way left. The turning speed halves."><figcaption></figcaption></figure>
+
+* **On the dashboard:** `/Tuning/SwerveInputStream/<name>/rotationScale`
+* **Java:** [`.withScaleRotation(0.5)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#axis-configuration)
+* **C++:** `.WithScaleRotation(0.5)`
 {% endtab %}
 
 {% tab title="rotationCube" %}
@@ -151,16 +157,6 @@ Makes aiming easier. Around the middle of the right stick, the robot turns much 
 * **C++:** `.WithCubeRotationControllerAxis()`
 {% endtab %}
 
-{% tab title="maxLinearVelocity" %}
-Sets how fast the robot drives at full stick, in m/s. It starts at your drive config's maximum.
-
-<figure><img src="../../.gitbook/assets/live-tuning-max-linear-velocity.gif" alt="maxLinearVelocity goes from 4 to 2 with the left stick held all the way forward. The driving speed drops from 4m/s to 2m/s."><figcaption></figcaption></figure>
-
-* **On the dashboard:** `/Tuning/SwerveInputStream/<name>/maxLinearVelocity`
-* **Java:** [`.withMaximumLinearVelocity(MetersPerSecond.of(2))`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#velocity-limits)
-* **C++:** `.WithMaximumLinearVelocity(2_mps)`
-{% endtab %}
-
 {% tab title="maxAngularVelocity" %}
 Sets how fast the robot turns at full stick, in rad/s. `3.14` is half a turn per second. It starts at your drive config's maximum.
 
@@ -169,6 +165,20 @@ Sets how fast the robot turns at full stick, in rad/s. `3.14` is half a turn per
 * **On the dashboard:** `/Tuning/SwerveInputStream/<name>/maxAngularVelocity`
 * **Java:** [`.withMaximumAngularVelocity(RadiansPerSecond.of(3.14))`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#velocity-limits)
 * **C++:** `.WithMaximumAngularVelocity(3.14_rad_per_s)`
+{% endtab %}
+{% endtabs %}
+
+#### Stick drift and direction
+
+{% tabs %}
+{% tab title="deadband" %}
+Ignores small stick movement. Raise it a little if the robot creeps with the sticks let go, since a worn stick doesn't return all the way to center. It applies to both sticks.
+
+<figure><img src="../../.gitbook/assets/live-tuning-deadband.gif" alt="The driver lets go of the left stick, but it stays slightly forward and the robot creeps. deadband goes from 0.05 to 0.25, and the robot stops."><figcaption></figcaption></figure>
+
+* **On the dashboard:** `/Tuning/SwerveInputStream/<name>/deadband`
+* **Java:** [`.withDeadband(0.25)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#axis-configuration)
+* **C++:** `.WithDeadband(0.25)`
 {% endtab %}
 
 {% tab title="robotRelative" %}
