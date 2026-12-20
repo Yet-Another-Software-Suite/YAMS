@@ -4,7 +4,7 @@ icon: chart-line
 
 # Telemetry and tuning
 
-A [`SwerveDrive`](./) publishes its pose, speeds and module states for dashboards, and at `HIGH` verbosity the keys to tune it live. Each module publishes its own fields under the drive's table. [Telemetry](../telemetry.md) explains how verbosity and struct fields work across YAMS.
+A [`SwerveDrive`](./) publishes its pose, speeds and module states for dashboards, and at `HIGH` verbosity the keys to tune it live. This page covers both, and how to [tune the way the robot turns to a heading](#tune-how-the-robot-turns-to-a-heading). Each module publishes its own fields under the drive's table. [Telemetry](../telemetry.md) explains how verbosity and struct fields work across YAMS.
 
 ## Drive telemetry
 
@@ -149,6 +149,70 @@ Both behave like `DoubleTelemetry`: they can be enabled per field, sent to Netwo
 At `HIGH` verbosity the drive publishes a tuning command, `NT:/Tuning/<name>/Live Tuning`, and the tunable keys listed in [Drive telemetry](#drive-telemetry). While the command runs it can tune three things, one at a time: the drive motors, the azimuth motors, and auto-align. The module keys apply the same gains and setpoint to every module.
 
 [How do I tune a swerve drive?](../../how-to-tuning/live-tuning/swerve-drive.md) walks through each, in the order to do them.
+
+## Tune how the robot turns to a heading
+
+When your robot aims at a target, snaps to a heading, or holds its heading while it drives, the drive's rotation controller does the turning. Graph where the robot should face against where it does face, and you can see which gain to change.
+
+<figure><img src="../../.gitbook/assets/tune-heading-controller.gif" alt="AdvantageScope graphing the heading setpoint in blue and the robot&#x27;s heading in yellow, above a swerve widget and a controller. With p at 1, holding the heading button turns the robot slowly and it stops short of the setpoint. The user starts Live Tuning, changes p to 10 and stops Live Tuning. Now the robot overshoots and wobbles. The user changes d to 0.6 the same way, and the robot turns quickly and stops on the setpoint."><figcaption><p>Tuning a simulated robot. Blue is the heading to face, and yellow is the robot's heading. Your gains will be different.</p></figcaption></figure>
+
+**Before you begin:**
+
+* The drive needs a [`withTranslationController`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and a [`withRotationController`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods), and [telemetry](#drive-telemetry) at `HIGH`.
+* Your [`SwerveInputStream`](swerve-input-stream/) needs [telemetry](swerve-input-stream/swerve-input-stream-telemetry.md#turn-on-telemetry) at `MID` or above, and a button that turns the robot, such as [`withAim`](swerve-input-stream/swerve-input-stream-aim.md#aim-at-a-target) or [`withHeadingControl`](swerve-input-stream/swerve-input-stream-aim.md#withheadingcontrol).
+
+{% stepper %}
+{% step %}
+### Graph the two headings
+
+Enable the robot in Teleoperated. Put both of these on one line graph. `<stream>` is the name you gave the stream's `withTelemetry`, such as `Driver`:
+
+* **`NT:/SwerveInputStream/<stream>/rotationController/setpoint`:** the heading to face.
+* **`NT:/SwerveInputStream/<stream>/rotationController/measurement`:** the robot's heading.
+
+Both are in radians, so `1.57` is 90 degrees. They only have values while the button is held.
+{% endstep %}
+
+{% step %}
+### Hold the button and watch
+
+Turn the robot well away from the heading first, so it has a big turn to make. Then hold the button and compare the two lines:
+
+* **Slow, or stops short:** raise `p`.
+* **Overshoots and wobbles:** lower `p`, or add a little `d`.
+* **Quick, and stops on the line:** it's tuned. Go to the last step.
+{% endstep %}
+
+{% step %}
+### Change a gain
+
+1. Start the **drive's** `Live Tuning` command: in AdvantageScope, turn on tuning mode and click `running` under `NT:/Tuning/<drive>/Live Tuning`. The stream has its own `Live Tuning`, which doesn't change these gains.
+2. Under `NT:/Tuning/<drive>/autoalign/rotation`, type a new `p` or `d`, then click away from the field. Don't press Enter: it disables the robot.
+3. Stop `Live Tuning`. The sticks don't work while it runs, and the new gain stays after it stops.
+
+Then hold the button again. Change one gain at a time, and repeat until the lines meet quickly without a wobble.
+{% endstep %}
+
+{% step %}
+### Copy the gains into your code
+
+Gains you type are lost when the robot code restarts, so copy them into the drive's config:
+
+```java
+.withRotationController(new PIDController(10, 0, 0.6)) // p, i, d
+```
+
+[Auto-align](auto-align-and-paths.md#auto-align) uses this controller too, so check that it still lines up well.
+{% endstep %}
+{% endstepper %}
+
+{% hint style="info" %}
+**Does a line jump between 3.14 and -3.14?** Those are the same heading, 180 degrees. The robot still turns the short way.
+{% endhint %}
+
+**Trails a target while you drive past it?** That's a job for [aim feedforward](swerve-input-stream/swerve-input-stream-aim.md#aim-feedforward), once these gains are good.
+
+To use the two headings in your own code, such as to show the driver how far off the aim is, read [`getRotationControllerSetpoint()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) and [`getRotationControllerMeasurement()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) from the stream. They're empty while the driver turns with the stick.
 
 ## Module telemetry
 
