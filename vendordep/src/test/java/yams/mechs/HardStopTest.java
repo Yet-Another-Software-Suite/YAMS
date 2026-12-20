@@ -84,7 +84,7 @@ public class HardStopTest {
   }
 
   private static SmartMotorController sparkMax(String label) {
-    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), config(label));
+    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), config(label));
   }
 
   private static SmartMotorController sparkFlex(String label) {
@@ -92,7 +92,7 @@ public class HardStopTest {
   }
 
   private static SmartMotorController talonFXS(String label) {
-    return new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNEO(1), config(label));
+    return new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), config(label));
   }
 
   private static SmartMotorController talonFX(String label) {
@@ -100,7 +100,7 @@ public class HardStopTest {
   }
 
   private static SmartMotorController nova(String label) {
-    return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), DeviceCreator.withNovaProfile(config(label), false));
+    return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(config(label), false));
   }
 
   private static SmartMotorController a301(String label) {
@@ -202,7 +202,7 @@ public class HardStopTest {
   void pivotSimulationStartsAtItsStartingPosition() {
     // Without setupSimulation(), which seeds the motor controller's own simulation: the pivot's
     // simulation must start where the motor controller does, or its hard stops are off by as much.
-    SmartMotorController smc = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1),
+    SmartMotorController smc = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1),
         (SmartMotorControllerConfig) config("SparkMax(start)[" + (++offset) + "]").withStartingPosition(Degrees.of(45)));
     try {
       subsystem(smc).setSMC(smc);
@@ -217,7 +217,7 @@ public class HardStopTest {
   void continuousPivotTurnsPastWhereItWraps() throws InterruptedException {
     // A pivot that wraps continuously, such as a turret on a slip ring, has no hard stops: its hard
     // limits are the range it wraps over, and it turns on past them.
-    SmartMotorController smc = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1),
+    SmartMotorController smc = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1),
         (SmartMotorControllerConfig) config("SparkMax(wrap)[" + (++offset) + "]")
             .withContinuousWrapping(Rotations.of(0), Rotations.of(1))
             .withStartingPosition(Rotations.of(0.9)));

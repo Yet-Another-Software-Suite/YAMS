@@ -30,7 +30,7 @@ import org.wpilib.command2.CommandScheduler;
 import org.wpilib.math.interpolation.InterpolatingDoubleTreeMap;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.preferences.Preferences;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import org.wpilib.simulation.SimHooks;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.telemetry.SmartMotorControllerCommandRegistry;
@@ -89,7 +89,7 @@ public class BatterySimTest {
     smcs.add(
         new SparkWrapper(
             DeviceCreator.createSparkMax(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
                 .withTelemetry(
@@ -105,7 +105,7 @@ public class BatterySimTest {
     smcs.add(
         new TalonFXSWrapper(
             DeviceCreator.createTalonFXS(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
                 .withTelemetry(
@@ -121,7 +121,7 @@ public class BatterySimTest {
     smcs.add(
         new NovaWrapper(
             DeviceCreator.createNova(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
                 .withTelemetry(
@@ -209,7 +209,7 @@ public class BatterySimTest {
   }
 
   /**
-   * Track the lowest {@link RoboRioSim#getVInVoltage()} seen while cycling the scheduler for the
+   * Track the lowest {@link SystemcoreSim#getVInVoltage()} seen while cycling the scheduler for the
    * given duration. Each registered subsystem's {@code simulationPeriodic()} updates the shared
    * battery voltage sequentially within a tick, so a single instantaneous read after the fact is
    * noisy; the minimum over the whole window reliably captures the worst-case sag instead.
@@ -224,7 +224,7 @@ public class BatterySimTest {
     double[] minVoltage = {Double.POSITIVE_INFINITY};
     TestWithScheduler.cycle(
         Seconds.of(seconds),
-        () -> minVoltage[0] = Math.min(minVoltage[0], RoboRioSim.getVInVoltage()));
+        () -> minVoltage[0] = Math.min(minVoltage[0], SystemcoreSim.getVInVoltage()));
     return minVoltage[0];
   }
 

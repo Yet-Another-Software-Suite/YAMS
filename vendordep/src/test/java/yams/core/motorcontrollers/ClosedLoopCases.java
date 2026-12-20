@@ -101,7 +101,7 @@ final class ClosedLoopCases {
   static final Controller[] kControllers = {
     new Controller(
         "SparkMax",
-        DCMotor.getNEO(1),
+        DCMotor.getNeo(1),
         kRatio,
         4,
         false,
@@ -122,14 +122,14 @@ final class ClosedLoopCases {
         (motor, cfg) -> new TalonFXWrapper(DeviceCreator.createTalonFX(), motor, cfg)),
     new Controller(
         "TalonFXS",
-        DCMotor.getNEO(1),
+        DCMotor.getNeo(1),
         kRatio,
         3,
         true,
         (motor, cfg) -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), motor, cfg)),
     new Controller(
         "Nova",
-        DCMotor.getNEO(1),
+        DCMotor.getNeo(1),
         kRatio,
         2,
         false,

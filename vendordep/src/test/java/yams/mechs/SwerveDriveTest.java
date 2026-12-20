@@ -289,7 +289,7 @@ public class SwerveDriveTest {
    */
   private static DCMotor dcMotor(Motor motor) {
     return switch (motor) {
-      case SPARK_MAX, TALON_FXS, NOVA -> DCMotor.getNEO(1);
+      case SPARK_MAX, TALON_FXS, NOVA -> DCMotor.getNeo(1);
       case SPARK_FLEX -> DCMotor.getNeoVortex(1);
       case TALON_FX -> DCMotor.getKrakenX60(1);
       case A301 -> YMotors.getA301(1);
@@ -390,7 +390,7 @@ public class SwerveDriveTest {
             .withTelemetry(name + "Azimuth", TelemetryVerbosity.LOW);
     if (azimuthMotor == Motor.NOVA) {
       // A Nova wraps only over [0, 1) rotations of an absolute encoder on the mechanism, here a
-      // Thrifty CAN Encoder on the azimuth.
+      // Thrifty CAN QuadratureEncoder on the azimuth.
       azimuthCfg
           .withExternalEncoder(DeviceCreator.createCanEncoder())
           .withUseExternalFeedbackEncoder(true)

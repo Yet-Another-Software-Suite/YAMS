@@ -100,7 +100,7 @@ public class VoltageLiveTuningTest {
   }
 
   private static SmartMotorController sparkMax(SmartMotorControllerConfig cfg) {
-    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), cfg);
+    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg);
   }
 
   private static SmartMotorController sparkFlex(SmartMotorControllerConfig cfg) {
@@ -112,7 +112,7 @@ public class VoltageLiveTuningTest {
   }
 
   private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
-    return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), DeviceCreator.withNovaProfile(cfg, false));
+    return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false));
   }
 
   private static SmartMotorController a301(SmartMotorControllerConfig cfg) {

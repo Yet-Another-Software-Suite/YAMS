@@ -83,7 +83,7 @@ public class ArmFeedforwardTest {
         new Case(
             "SparkMax",
             cfg ->
-                new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), cfg) {
+                new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg) {
                   @Override
                   public void setVoltage(Voltage voltage) {
                     commandedVolts.set(voltage.in(Volts));
@@ -103,7 +103,7 @@ public class ArmFeedforwardTest {
         new Case(
             "TalonFXS",
             cfg ->
-                new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNEO(1), cfg) {
+                new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg) {
                   @Override
                   public void setVoltage(Voltage voltage) {
                     commandedVolts.set(voltage.in(Volts));
@@ -113,7 +113,7 @@ public class ArmFeedforwardTest {
         new Case(
             "Nova",
             cfg ->
-                new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), cfg) {
+                new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), cfg) {
                   @Override
                   public void setVoltage(Voltage voltage) {
                     commandedVolts.set(voltage.in(Volts));
@@ -134,7 +134,7 @@ public class ArmFeedforwardTest {
 
   private static LQRController lqr() {
     return new LQRController(
-        new LQRConfig(DCMotor.getNEO(1), kGearing, KilogramSquareMeters.of(0.02))
+        new LQRConfig(DCMotor.getNeo(1), kGearing, KilogramSquareMeters.of(0.02))
             .withArm(
                 Radians.of(0.01),
                 RadiansPerSecond.of(0.5),

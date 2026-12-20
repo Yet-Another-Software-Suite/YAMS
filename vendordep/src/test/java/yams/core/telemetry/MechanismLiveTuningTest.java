@@ -150,7 +150,7 @@ public class MechanismLiveTuningTest {
     SmartMotorController smc =
         new SparkWrapper(
             spark,
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             config
                 .withSubsystem(subsystem)
                 .withTelemetry("LiveTuningMotor" + name + offset, verbosity));

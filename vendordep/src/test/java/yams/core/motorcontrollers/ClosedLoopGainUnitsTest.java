@@ -101,7 +101,7 @@ public class ClosedLoopGainUnitsTest {
   @Test
   void sparkGetsArmGainsPerRpmOfItsEncoder() throws InterruptedException {
     final SparkMax spark = DeviceCreator.createSparkMax();
-    new SparkWrapper(spark, DCMotor.getNEO(1),
+    new SparkWrapper(spark, DCMotor.getNeo(1),
         config("SPARK").withFeedforward(new ArmFeedforward(0.1, 0.2, kVVoltsPerRotationPerSecond, kAVoltsPerRotationPerSecondSquared)));
     // The SPARK's encoder turns kGearRatio times per mechanism rotation, and counts in RPM.
     final double encoderRpmPerMechanismRotationPerSecond = RotationsPerSecond.of(kGearRatio).in(RPM);
@@ -144,7 +144,7 @@ public class ClosedLoopGainUnitsTest {
   @Test
   void systemCoreUsesArmGainsPerRotation() {
     final AtomicReference<Double> commandedVolts = new AtomicReference<>(Double.NaN);
-    final var smc = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), systemCoreArmConfig("Nova")) {
+    final var smc = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), systemCoreArmConfig("Nova")) {
       @Override
       public void setVoltage(Voltage voltage) {
         commandedVolts.set(voltage.in(Volts));
@@ -201,7 +201,7 @@ public class ClosedLoopGainUnitsTest {
   @Test
   void sparkGetsElevatorGainsPerEncoderRotation() throws InterruptedException {
     final SparkMax spark = DeviceCreator.createSparkMax();
-    new SparkWrapper(spark, DCMotor.getNEO(1), elevatorConfig("SPARK elevator"));
+    new SparkWrapper(spark, DCMotor.getNeo(1), elevatorConfig("SPARK elevator"));
     final double encoderRotationsPerMeter = mechanismRotationsPerMeter() * kGearRatio;
     final double encoderRpmPerMeterPerSecond = RotationsPerSecond.of(encoderRotationsPerMeter).in(RPM);
     // The SPARK's PID output is a fraction of the 12 V of full output; its feedforward is in volts.
@@ -227,7 +227,7 @@ public class ClosedLoopGainUnitsTest {
   @Test
   void novaGetsArmGainsPerMechanismRotation() throws InterruptedException {
     final Nova nova = DeviceCreator.createNova();
-    new NovaWrapper(nova, DCMotor.getNEO(1),
+    new NovaWrapper(nova, DCMotor.getNeo(1),
         config("Nova arm")
             .withClosedLoopController(8, 2, 0.5)
             .withFeedforward(new ArmFeedforward(0.1, 0.2, kVVoltsPerRotationPerSecond, kAVoltsPerRotationPerSecondSquared))
@@ -250,7 +250,7 @@ public class ClosedLoopGainUnitsTest {
   @Test
   void novaGetsElevatorGainsPerMechanismRotation() throws InterruptedException {
     final Nova nova = DeviceCreator.createNova();
-    new NovaWrapper(nova, DCMotor.getNEO(1),
+    new NovaWrapper(nova, DCMotor.getNeo(1),
         elevatorConfig("Nova elevator").withTrapezoidalProfile(MetersPerSecond.of(1), MetersPerSecondPerSecond.of(2)));
     final var status = nova.status();
     assertNova(kPVoltsPerMeter / mechanismRotationsPerMeter(), status.Pid0::getP, "kP per mechanism rotation");

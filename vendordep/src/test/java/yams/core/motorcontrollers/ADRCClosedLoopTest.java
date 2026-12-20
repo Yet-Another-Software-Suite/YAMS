@@ -24,7 +24,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.wpilib.math.trajectory.TrapezoidProfile;
 import org.wpilib.preferences.Preferences;
 import org.wpilib.simulation.ElevatorSim;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import org.wpilib.simulation.SingleJointedArmSim;
 import yams.core.math.ADRCConfig;
 import yams.core.math.ADRCConfig.SystemOrder;
@@ -67,7 +67,7 @@ public class ADRCClosedLoopTest {
   @BeforeEach
   void startTest() {
     MockHardwareExtension.beforeAll();
-    RoboRioSim.setVInVoltage(12.0);
+    SystemcoreSim.setVInVoltage(12.0);
   }
 
   @AfterEach

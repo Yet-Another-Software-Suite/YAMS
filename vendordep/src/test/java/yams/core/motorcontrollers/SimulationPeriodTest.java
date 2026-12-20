@@ -25,7 +25,7 @@ import org.wpilib.command2.CommandScheduler;
 import org.wpilib.math.controller.SimpleMotorFeedforward;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.preferences.Preferences;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import org.wpilib.units.measure.Angle;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.telemetry.SmartMotorControllerCommandRegistry;
@@ -75,7 +75,7 @@ public class SimulationPeriodTest {
         Arguments.of(
             new SparkWrapper(
                 DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
                     .withSubsystem(new SmartMotorControllerTestSubsystem())
                     .withTelemetry("SimulationPeriodTest SparkMax", TelemetryVerbosity.LOW))),
@@ -89,7 +89,7 @@ public class SimulationPeriodTest {
         Arguments.of(
             new TalonFXSWrapper(
                 DeviceCreator.createTalonFXS(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
                     .withSubsystem(new SmartMotorControllerTestSubsystem())
                     .withTelemetry("SimulationPeriodTest TalonFXS", TelemetryVerbosity.LOW))),
@@ -103,7 +103,7 @@ public class SimulationPeriodTest {
         Arguments.of(
             new NovaWrapper(
                 DeviceCreator.createNova(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
                     .withSubsystem(new SmartMotorControllerTestSubsystem())
                     .withTelemetry("SimulationPeriodTest Nova", TelemetryVerbosity.LOW), false))),
@@ -225,9 +225,9 @@ public class SimulationPeriodTest {
   void startTest() {
     MockHardwareExtension.beforeAll();
     // Guard against a sagged simulated battery voltage left behind by other test classes sharing
-    // this JVM's BatterySim/RoboRioSim static state, so this test's convergence isn't at the mercy
+    // this JVM's BatterySim/SystemcoreSim static state, so this test's convergence isn't at the mercy
     // of full-suite run order.
-    RoboRioSim.setVInVoltage(12.0);
+    SystemcoreSim.setVInVoltage(12.0);
   }
 
   @AfterEach

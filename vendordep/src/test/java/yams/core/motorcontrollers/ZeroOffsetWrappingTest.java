@@ -20,7 +20,7 @@ import org.wpilib.preferences.Preferences;
 import org.wpilib.units.measure.Angle;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.core.motorcontrollers.AbsoluteEncoderCases.Controller;
-import yams.core.motorcontrollers.AbsoluteEncoderCases.Encoder;
+import yams.core.motorcontrollers.AbsoluteEncoderCases.QuadratureEncoder;
 import yams.helpers.MockHardwareExtension;
 
 /**
@@ -56,7 +56,7 @@ public class ZeroOffsetWrappingTest {
   }
 
   /** An encoder, the continuous wrapping's maximum, and an angle to go to. */
-  private record Case(Encoder encoder, Angle wrappingMax, Angle setpoint) {
+  private record Case(QuadratureEncoder encoder, Angle wrappingMax, Angle setpoint) {
     String name() {
       return encoder
           + " wrapping maximum "
@@ -74,10 +74,10 @@ public class ZeroOffsetWrappingTest {
 
   private static Stream<Case> createCases() {
     final List<Case> cases = new ArrayList<>();
-    for (Encoder encoder : Encoder.values()) {
+    for (QuadratureEncoder encoder : QuadratureEncoder.values()) {
       // 120 degrees is only in [-180, 180) when the range moved with the zero offset.
       // A Nova closing its loop on an absolute encoder reads it over [0, 1) rotations only.
-      if (encoder != Encoder.NOVA_ABSOLUTE && encoder != Encoder.NOVA_CAN) {
+      if (encoder != QuadratureEncoder.NOVA_ABSOLUTE && encoder != QuadratureEncoder.NOVA_CAN) {
         cases.add(new Case(encoder, Rotations.of(0.5), Degrees.of(120)));
         cases.add(new Case(encoder, Rotations.of(0.5), Degrees.of(-120)));
       }

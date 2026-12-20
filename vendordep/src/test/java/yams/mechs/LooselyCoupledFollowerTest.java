@@ -101,14 +101,14 @@ public class LooselyCoupledFollowerTest {
 
   private static SmartMotorControllerConfig lqr(SmartMotorControllerConfig cfg) {
     return cfg.withClosedLoopController(new LQRController(
-        new LQRConfig(DCMotor.getNEO(1), GEARING, KilogramSquareMeters.of(0.02))
+        new LQRConfig(DCMotor.getNeo(1), GEARING, KilogramSquareMeters.of(0.02))
             .withArm(Radians.of(0.01), RadiansPerSecond.of(0.5), Radians.of(0.05), RadiansPerSecond.of(0.5), Radians.of(0.01))
             .withControlEffort(Volts.of(12))
             .withMaxVoltage(Volts.of(12))));
   }
 
   private static SmartMotorController sparkMax(SmartMotorControllerConfig cfg) {
-    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), cfg);
+    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg);
   }
 
   private static SmartMotorController sparkFlex(SmartMotorControllerConfig cfg) {
@@ -120,11 +120,11 @@ public class LooselyCoupledFollowerTest {
   }
 
   private static SmartMotorController talonFXS(SmartMotorControllerConfig cfg) {
-    return new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNEO(1), cfg);
+    return new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg);
   }
 
   private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
-    return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), DeviceCreator.withNovaProfile(cfg, false));
+    return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false));
   }
 
   private static SmartMotorController a301(SmartMotorControllerConfig cfg) {

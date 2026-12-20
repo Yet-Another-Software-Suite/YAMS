@@ -104,7 +104,7 @@ public class SparkDeviceConfigTest {
     final SmartMotorController smc =
         new SparkWrapper(
             sparkMax,
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             baseConfig("angular", kGearing).withSoftLimits(Rotations.of(-0.5), Rotations.of(0.75)));
     ((SmartMotorControllerTestSubsystem)
             ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
@@ -135,7 +135,7 @@ public class SparkDeviceConfigTest {
     final SmartMotorController smc =
         new SparkWrapper(
             sparkMax,
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             baseConfig("linear", kGearing)
                 .withMechanismCircumference(Meters.of(kCircumferenceMeters))
                 .withSoftLimits(Meters.of(-0.1), Meters.of(0.2)));
@@ -175,7 +175,7 @@ public class SparkDeviceConfigTest {
     final SmartMotorController smc =
         new SparkWrapper(
             sparkMax,
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             baseConfig("zero offset", new MechanismGearing(GearBox.fromReductionStages(1)))
                 .withExternalEncoder(sparkMax.getAbsoluteEncoder()));
     ((SmartMotorControllerTestSubsystem)
@@ -207,7 +207,7 @@ public class SparkDeviceConfigTest {
         () ->
             new SparkWrapper(
                 trapezoidSpark,
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 baseConfig("cutoff trapezoid", kGearing)
                     .withTrapezoidalProfile(RotationsPerSecond.of(1), RotationsPerSecondPerSecond.of(2))
                     .withTemperatureCutoff(Celsius.of(80))),
@@ -220,7 +220,7 @@ public class SparkDeviceConfigTest {
     final SmartMotorController smc =
         new SparkWrapper(
             exponentialSpark,
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             baseConfig("cutoff exponential", kGearing)
                 .withExponentialProfile(Volts.of(12), RotationsPerSecond.of(10), RotationsPerSecondPerSecond.of(40))
                 .withTemperatureCutoff(Celsius.of(80)));

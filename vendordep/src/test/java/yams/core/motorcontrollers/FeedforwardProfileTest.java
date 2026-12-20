@@ -32,7 +32,7 @@ import org.wpilib.math.system.DCMotor;
 import org.wpilib.math.trajectory.TrapezoidProfile;
 import org.wpilib.preferences.Preferences;
 import org.wpilib.simulation.ElevatorSim;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import org.wpilib.simulation.SingleJointedArmSim;
 import yams.core.motorcontrollers.ClosedLoopCases.Controller;
 import yams.core.motorcontrollers.SmartMotorController.ClosedLoopControllerSlot;
@@ -59,7 +59,7 @@ public class FeedforwardProfileTest {
   @BeforeEach
   void startTest() {
     MockHardwareExtension.beforeAll();
-    RoboRioSim.setVInVoltage(12.0);
+    SystemcoreSim.setVInVoltage(12.0);
   }
 
   @AfterEach

@@ -244,7 +244,7 @@ public class ContinuousWrappingTest {
 
   static LQRController lqr() {
     return new LQRController(
-        new LQRConfig(DCMotor.getNEO(1), kGearing, KilogramSquareMeters.of(0.02))
+        new LQRConfig(DCMotor.getNeo(1), kGearing, KilogramSquareMeters.of(0.02))
             .withArm(
                 Radians.of(0.01),
                 RadiansPerSecond.of(0.5),
@@ -300,7 +300,7 @@ public class ContinuousWrappingTest {
                 controller,
                 cfg ->
                     spark(
-                        DeviceCreator.createSparkMax(), DCMotor.getNEO(1), cfg, attachedEncoder)));
+                        DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg, attachedEncoder)));
         cases.add(
             new Case(
                 "SparkFlex" + suffix,
@@ -332,7 +332,7 @@ public class ContinuousWrappingTest {
                   final TalonFXS talon = DeviceCreator.createTalonFXS();
                   return new TalonFXSWrapper(
                       talon,
-                      DCMotor.getNEO(1),
+                      DCMotor.getNeo(1),
                       attachedEncoder
                           ? withEncoder(cfg, DeviceCreator.createCANcoderFor(talon))
                           : cfg);
@@ -348,7 +348,7 @@ public class ContinuousWrappingTest {
                   cfg ->
                       new NovaWrapper(
                           DeviceCreator.createNova(),
-                          DCMotor.getNEO(1),
+                          DCMotor.getNeo(1),
                           DeviceCreator.withNovaProfile(
                               attachedEncoder ? novaWrapping(withEncoder(cfg, FeedbackSensorType.ABS)) : cfg, false))));
         }
@@ -364,7 +364,7 @@ public class ContinuousWrappingTest {
                       a301, DeviceCreator.forA301(attachedEncoder ? withEncoder(cfg, a301) : cfg));
                 }));
       }
-      // A Through Bore Encoder on either SPARK, on the mechanism: its quadrature output, which is
+      // A Through Bore QuadratureEncoder on either SPARK, on the mechanism: its quadrature output, which is
       // not
       // absolute, or an absolute encoder on the CAN bus.
       for (ThroughBoreEncoderTest.Connection connection :
@@ -380,7 +380,7 @@ public class ContinuousWrappingTest {
                   final SparkMax spark = DeviceCreator.createSparkMax();
                   return new SparkWrapper(
                       spark,
-                      DCMotor.getNEO(1),
+                      DCMotor.getNeo(1),
                       ThroughBoreEncoderTest.withThroughBore(spark, connection, cfg)
                           .withUseExternalFeedbackEncoder(true));
                 }));
@@ -398,7 +398,7 @@ public class ContinuousWrappingTest {
                 }));
       }
       // A Nova with a quadrature encoder on its data port, which is not absolute, or a Thrifty CAN
-      // Encoder.
+      // QuadratureEncoder.
       if (systemCore(controller)) {
         cases.add(
             new Case(
@@ -407,7 +407,7 @@ public class ContinuousWrappingTest {
                 cfg ->
                     new NovaWrapper(
                         DeviceCreator.createNova(),
-                        DCMotor.getNEO(1),
+                        DCMotor.getNeo(1),
                         DeviceCreator.withNovaProfile(cfg.withExternalEncoder(FeedbackSensorType.QUAD)
                             .withUseExternalFeedbackEncoder(true), false))));
       }
@@ -418,7 +418,7 @@ public class ContinuousWrappingTest {
               cfg ->
                   new NovaWrapper(
                       DeviceCreator.createNova(),
-                      DCMotor.getNEO(1),
+                      DCMotor.getNeo(1),
                       DeviceCreator.withNovaProfile(novaWrapping(withEncoder(cfg, DeviceCreator.createCanEncoder())), false))));
       // A CANdi on either Talon, its encoder wired to PWM1.
       final String suffix = " " + controller + " with attached CANdi";
@@ -444,7 +444,7 @@ public class ContinuousWrappingTest {
                 final CANdi candi = DeviceCreator.createCANdiFor(talon);
                 return new TalonFXSWrapper(
                     talon,
-                    DCMotor.getNEO(1),
+                    DCMotor.getNeo(1),
                     withEncoder(
                         cfg.withVendorConfig(CANdiTest.vendorConfig(true, 1, candi)), candi));
               }));
@@ -576,7 +576,7 @@ public class ContinuousWrappingTest {
           withEncoder(cfg, sparkMax.getAbsoluteEncoder())
               .withUseExternalFeedbackEncoder(encoder == SparkEncoder.USED_FOR_FEEDBACK);
     }
-    final SmartMotorController smc = new SparkWrapper(sparkMax, DCMotor.getNEO(1), cfg);
+    final SmartMotorController smc = new SparkWrapper(sparkMax, DCMotor.getNeo(1), cfg);
     ((SmartMotorControllerTestSubsystem)
             ((yams.commands2.config.SmartMotorControllerConfig) cfg).getSubsystem())
         .setSMC(smc);
@@ -624,7 +624,7 @@ public class ContinuousWrappingTest {
           withEncoder(cfg, sparkMax.getAbsoluteEncoder())
               .withUseExternalFeedbackEncoder(encoder == SparkEncoder.USED_FOR_FEEDBACK);
     }
-    final SmartMotorController smc = new SparkWrapper(sparkMax, DCMotor.getNEO(1), cfg);
+    final SmartMotorController smc = new SparkWrapper(sparkMax, DCMotor.getNeo(1), cfg);
     ((SmartMotorControllerTestSubsystem)
             ((yams.commands2.config.SmartMotorControllerConfig) cfg).getSubsystem())
         .setSMC(smc);

@@ -47,7 +47,7 @@ import org.wpilib.command2.Command;
 import org.wpilib.command2.CommandScheduler;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.drive.MecanumDrive.WheelVelocities;
-import org.wpilib.hardware.rotation.Encoder;
+import org.wpilib.hardware.rotation.QuadratureEncoder;
 import org.wpilib.math.controller.PIDController;
 import org.wpilib.math.controller.SimpleMotorFeedforward;
 import org.wpilib.math.geometry.Pose2d;
@@ -62,7 +62,7 @@ import org.wpilib.math.system.DCMotor;
 import org.wpilib.networktables.NetworkTable;
 import org.wpilib.networktables.NetworkTableInstance;
 import org.wpilib.preferences.Preferences;
-import org.wpilib.simulation.EncoderSim;
+import org.wpilib.simulation.QuadratureEncoderSim;
 import org.wpilib.system.Notifier;
 import org.wpilib.system.Timer;
 import org.wpilib.units.measure.Distance;
@@ -176,7 +176,7 @@ public class MecanumDriveTest {
 
   private static DCMotor dcMotor(Motor motor) {
     return switch (motor) {
-      case SPARK_MAX, NOVA -> DCMotor.getNEO(1);
+      case SPARK_MAX, NOVA -> DCMotor.getNeo(1);
       case TALON_FX -> DCMotor.getKrakenX60(1);
     };
   }
@@ -305,7 +305,7 @@ public class MecanumDriveTest {
       runFor(0.3);
       subsystem.drive = null;
     }
-    podEncoders.forEach(Encoder::close);
+    podEncoders.forEach(QuadratureEncoder::close);
     podEncoders.clear();
     MockHardwareExtension.afterAll();
     Preferences.removeAll();
@@ -639,12 +639,12 @@ public class MecanumDriveTest {
   private static final double kPodPulsesPerRevolution = 500;
 
   /** Odometry pod encoders made by the test, closed after it. */
-  private final List<Encoder> podEncoders = new ArrayList<>();
+  private final List<QuadratureEncoder> podEncoders = new ArrayList<>();
 
   /** A pod encoder on the next two DIO ports, reading meters of pod wheel travel. */
-  private Encoder podEncoder() {
+  private QuadratureEncoder podEncoder() {
     final int channel = podEncoders.size() * 2;
-    final Encoder encoder = new Encoder(channel, channel + 1);
+    final QuadratureEncoder encoder = new QuadratureEncoder(channel, channel + 1);
     encoder.setDistancePerPulse(Math.PI * kPodWheel.in(Meters) / kPodPulsesPerRevolution);
     podEncoders.add(encoder);
     return encoder;
@@ -688,8 +688,8 @@ public class MecanumDriveTest {
   @Test
   void odometryPodsReadTheirEncoders() {
     final OdometryPods pods = twoPods();
-    final EncoderSim xSim = new EncoderSim(podEncoders.get(0));
-    final EncoderSim ySim = new EncoderSim(podEncoders.get(1));
+    final QuadratureEncoderSim xSim = new QuadratureEncoderSim(podEncoders.get(0));
+    final QuadratureEncoderSim ySim = new QuadratureEncoderSim(podEncoders.get(1));
     xSim.setCount(1250); // 2.5 turns of the pod wheel
     ySim.setCount(-500); // 1 turn back
     final Distance[] distances = pods.getDistances();
