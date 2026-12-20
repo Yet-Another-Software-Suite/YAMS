@@ -115,7 +115,7 @@ public class DCMotorSimSupplier implements SimSupplier {
         sim.setInputVoltage(0);
       }
       // Read before the step, which uses up the input voltage the current is drawn with.
-      statorCurrentAmps = sim.getCurrentDraw();
+      statorCurrentAmps = sim.getMotorCurrent();
       supplyCurrentAmps = supplyCurrentFilter.calculate(motorDutyCycleSupplier.get() * statorCurrentAmps);
       sim.update(simPeriod.in(Seconds));
       try {
