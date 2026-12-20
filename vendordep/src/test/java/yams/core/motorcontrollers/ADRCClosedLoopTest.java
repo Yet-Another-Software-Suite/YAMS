@@ -197,8 +197,8 @@ public class ADRCClosedLoopTest {
     // A cruise speed of 40% of the motor's free speed at the mechanism, reached in half a second.
     final double maxVelocity = 0.4 * controller.motor().freeSpeed / (2 * Math.PI) / controller.ratio();
     final double maxAcceleration = 2 * maxVelocity;
-    final TrapezoidProfile profile =
-        new TrapezoidProfile(new TrapezoidProfile.Constraints(maxVelocity, maxAcceleration));
+    final TrapezoidProfile.Constraints constraints =
+        new TrapezoidProfile.Constraints(maxVelocity, maxAcceleration);
     final SmartMotorController smc = ClosedLoopCases.create(controller,
         baseConfig("profiled pivot " + controller)
             .withMomentOfInertia(KilogramSquareMeters.of(0.1))
@@ -218,7 +218,9 @@ public class ADRCClosedLoopTest {
             // The loop that just ran aimed at this state. A Talon, simulated in real time, can report
             // its position up to a loop later, so it is also compared with the state before.
             final double previous = expected[0].position;
-            expected[0] = profile.calculate(ClosedLoopCases.kPeriod, expected[0], new TrapezoidProfile.State(goal, 0));
+            var sample = TrapezoidProfile.generate(constraints, expected[0], new TrapezoidProfile.State(goal, 0))
+                .sampleAt(ClosedLoopCases.kPeriod);
+            expected[0] = new TrapezoidProfile.State(sample.position, sample.velocity);
             final double error = Math.abs(position - expected[0].position);
             worst[0] = Math.max(worst[0],
                 controller.realTime() ? Math.min(error, Math.abs(position - previous)) : error);
