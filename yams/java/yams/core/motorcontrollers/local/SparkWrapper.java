@@ -54,7 +54,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.function.Supplier;
-import org.wpilib.driverstation.internal.DriverStationBackend;
+import org.wpilib.driverstation.RobotState;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.math.system.Models;
@@ -310,7 +310,7 @@ public class SparkWrapper extends SmartMotorController {
    */
   private boolean configureSpark(ClosedLoopConfig closedLoop) {
     m_closedLoopConfig.apply(closedLoop);
-    return configureSpark(() -> m_spark.configure(m_closedLoopConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters));
+    return configureSpark(() -> m_spark.configure(m_closedLoopConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters));
   }
 
   /**
@@ -322,7 +322,7 @@ public class SparkWrapper extends SmartMotorController {
    */
   private boolean configureSpark(FeedForwardConfig feedForward) {
     m_feedforwardConfig.closedLoop.apply(feedForward);
-    return configureSpark(() -> m_spark.configure(m_feedforwardConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters));
+    return configureSpark(() -> m_spark.configure(m_feedforwardConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters));
   }
 
   @Override
@@ -583,7 +583,7 @@ public class SparkWrapper extends SmartMotorController {
   @Override
   public void setZeroPower(MotorMode mode) {
     m_sparkBaseConfig.idleMode(mode == MotorMode.BRAKE ? IdleMode.kBrake : IdleMode.kCoast);
-    configureSpark(() -> m_spark.configure(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters), Milliseconds.of(100));
+    configureSpark(() -> m_spark.configure(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters), Milliseconds.of(100));
   }
 
   /**
@@ -1068,12 +1068,12 @@ public class SparkWrapper extends SmartMotorController {
         if (follower.getFirst() instanceof SparkMax) {
           var f_cfg = new SparkMaxConfig().follow(m_spark, follower.getSecond());
           m_config.getZeroPower().ifPresent(mode -> f_cfg.idleMode(mode == MotorMode.BRAKE ? IdleMode.kBrake : IdleMode.kCoast));
-          ((SparkMax) follower.getFirst()).configure(f_cfg, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+          ((SparkMax) follower.getFirst()).configure(f_cfg, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
 
         } else if (follower.getFirst() instanceof SparkFlex) {
           var f_cfg = new SparkFlexConfig().follow(m_spark, follower.getSecond());
           m_config.getZeroPower().ifPresent(mode -> f_cfg.idleMode(mode == MotorMode.BRAKE ? IdleMode.kBrake : IdleMode.kCoast));
-          ((SparkFlex) follower.getFirst()).configure(f_cfg, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+          ((SparkFlex) follower.getFirst()).configure(f_cfg, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
 
         } else {
           throw new IllegalArgumentException("[ERROR] Unknown follower type: " + follower.getFirst().getClass().getSimpleName());
@@ -1125,7 +1125,7 @@ public class SparkWrapper extends SmartMotorController {
     var resetMode = m_config.getResetPreviousConfig() ? ResetMode.kResetSafeParameters : ResetMode.kNoResetSafeParameters;
     config.validateBasicOptions();
     config.validateExternalEncoderOptions();
-    boolean configured = configureSpark(() -> m_spark.configure(m_sparkBaseConfig, resetMode, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters), Milliseconds.of(100));
+    boolean configured = configureSpark(() -> m_spark.configure(m_sparkBaseConfig, resetMode, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters), Milliseconds.of(100));
 
     // How far behind the measured velocity is, from the encoder's filtering, as WPILib's SysId works it
     // out for its REV presets: a backward difference over the measurement period is half the period
@@ -1324,7 +1324,7 @@ public class SparkWrapper extends SmartMotorController {
   public void setMotorInverted(boolean inverted) {
     m_config.withMotorInverted(inverted);
     m_sparkBaseConfig.inverted(inverted);
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
   }
 
   @Override
@@ -1336,7 +1336,7 @@ public class SparkWrapper extends SmartMotorController {
     //    }
     //    sparkBaseConfig.analogSensor.inverted(inverted);
     m_sparkBaseConfig.encoder.inverted(inverted);
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
   }
 
   /**
@@ -1354,7 +1354,7 @@ public class SparkWrapper extends SmartMotorController {
       m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
     }
     m_sparkBaseConfig.closedLoop.maxMotion.cruiseVelocity(m_config.convertToMechanism(maxVelocity).times(m_mechanismToFeedbackSensorRatio).in(RPM));
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
         f.setMotionProfileMaxVelocity(maxVelocity);
@@ -1377,7 +1377,7 @@ public class SparkWrapper extends SmartMotorController {
       m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
     }
     m_sparkBaseConfig.closedLoop.maxMotion.maxAcceleration(m_config.convertToMechanism(maxAcceleration).times(m_mechanismToFeedbackSensorRatio).in(RPM.per(Second)));
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
         f.setMotionProfileMaxAcceleration(maxAcceleration);
@@ -1394,7 +1394,7 @@ public class SparkWrapper extends SmartMotorController {
       m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
     }
     m_sparkBaseConfig.closedLoop.maxMotion.cruiseVelocity(maxVelocity.times(m_mechanismToFeedbackSensorRatio).in(RPM));
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
         f.setMotionProfileMaxVelocity(maxVelocity);
@@ -1411,7 +1411,7 @@ public class SparkWrapper extends SmartMotorController {
       m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
     }
     m_sparkBaseConfig.closedLoop.maxMotion.maxAcceleration(maxAcceleration.times(m_mechanismToFeedbackSensorRatio).in(RPM.per(Second)));
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
         f.setMotionProfileMaxAcceleration(maxAcceleration);
@@ -1433,7 +1433,7 @@ public class SparkWrapper extends SmartMotorController {
       m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
     }
     m_sparkBaseConfig.closedLoop.maxMotion.maxAcceleration(maxJerk.in(RPM.per(Second).per(Second)));
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
         f.setMotionProfileMaxJerk(maxJerk);
@@ -1543,7 +1543,7 @@ public class SparkWrapper extends SmartMotorController {
       simplePidController.setD(kD);
     });
     writeSparkPID(kP, kI, kD, m_closedLoopSlot);
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
         f.setFeedback(kP, kI, kD);
@@ -1683,7 +1683,7 @@ public class SparkWrapper extends SmartMotorController {
   public void setStatorCurrentLimit(Current currentLimit) {
     m_config.withStatorCurrentLimit(currentLimit);
     m_sparkBaseConfig.smartCurrentLimit((int) currentLimit.in(Amps));
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
         f.setStatorCurrentLimit(currentLimit);
@@ -1702,7 +1702,7 @@ public class SparkWrapper extends SmartMotorController {
   public void setClosedLoopRampRate(Time rampRate) {
     m_config.withClosedLoopRampRate(rampRate);
     m_sparkBaseConfig.closedLoopRampRate(rampRate.in(Seconds));
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
         f.setClosedLoopRampRate(rampRate);
@@ -1714,7 +1714,7 @@ public class SparkWrapper extends SmartMotorController {
   public void setOpenLoopRampRate(Time rampRate) {
     m_config.withOpenLoopRampRate(rampRate);
     m_sparkBaseConfig.openLoopRampRate(rampRate.in(Seconds));
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
         f.setOpenLoopRampRate(rampRate);
@@ -1734,7 +1734,7 @@ public class SparkWrapper extends SmartMotorController {
     if (m_config.getMechanismCircumference().isPresent() && m_config.getMechanismLowerLimit().isPresent()) {
       m_config.withSoftLimits(m_config.convertFromMechanism(m_config.getMechanismLowerLimit().get()), upperLimit);
       m_sparkBaseConfig.softLimit.forwardSoftLimit(m_config.convertToMechanism(upperLimit).times(m_mechanismToFeedbackSensorRatio).in(Rotations));
-      m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+      m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
       m_looseFollowers.ifPresent(smcs -> {
         for (var f : smcs) {
           f.setMeasurementUpperLimit(upperLimit);
@@ -1754,7 +1754,7 @@ public class SparkWrapper extends SmartMotorController {
     if (m_config.getMechanismCircumference().isPresent() && m_config.getMechanismUpperLimit().isPresent()) {
       m_config.withSoftLimits(lowerLimit, m_config.convertFromMechanism(m_config.getMechanismUpperLimit().get()));
       m_sparkBaseConfig.softLimit.reverseSoftLimit(m_config.convertToMechanism(lowerLimit).times(m_mechanismToFeedbackSensorRatio).in(Rotations));
-      m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+      m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
       m_looseFollowers.ifPresent(smcs -> {
         for (var f : smcs) {
           f.setMeasurementLowerLimit(lowerLimit);
@@ -1776,7 +1776,7 @@ public class SparkWrapper extends SmartMotorController {
       m_config.withSoftLimits(lowerLimit, upperLimit);
     });
     m_sparkBaseConfig.softLimit.forwardSoftLimit(upperLimit.times(m_mechanismToFeedbackSensorRatio).in(Rotations));
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
         f.setMechanismUpperLimit(upperLimit);
@@ -1796,7 +1796,7 @@ public class SparkWrapper extends SmartMotorController {
       m_config.withSoftLimits(lowerLimit, upperLimit);
     });
     m_sparkBaseConfig.softLimit.reverseSoftLimit(lowerLimit.times(m_mechanismToFeedbackSensorRatio).in(Rotations));
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
         f.setMechanismLowerLimit(lowerLimit);
@@ -1815,7 +1815,7 @@ public class SparkWrapper extends SmartMotorController {
   public void setMechanismLimits(Angle lower, Angle upper) {
     m_config.withSoftLimits(lower, upper);
     m_sparkBaseConfig.softLimit.reverseSoftLimit(lower.times(m_mechanismToFeedbackSensorRatio).in(Rotations)).forwardSoftLimit(upper.times(m_mechanismToFeedbackSensorRatio).in(Rotations));
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
         f.setMechanismLimits(lower, upper);
@@ -1826,7 +1826,7 @@ public class SparkWrapper extends SmartMotorController {
   @Override
   public void setMechanismLimitsEnabled(boolean enabled) {
     m_sparkBaseConfig.softLimit.forwardSoftLimitEnabled(enabled).reverseSoftLimitEnabled(enabled);
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
         f.setMechanismLimitsEnabled(enabled);

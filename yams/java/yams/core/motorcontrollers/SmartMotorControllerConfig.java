@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
-import org.wpilib.driverstation.internal.DriverStationBackend;
+import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.hardware.hal.HAL;
 import org.wpilib.math.controller.ArmFeedforward;
@@ -1680,11 +1680,11 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
    * @return {@link SmartMotorControllerConfig} for chaining.
    */
   public T withProfile(TrapezoidProfile.Constraints profile) {
-    DriverStationBackend.reportWarning(
+    DriverStationErrors.reportWarning(
         "Trapezoidal profile will be given rotations/s and rotations/s^2 "
             + "for rotational closed loop controllers.",
         true);
-    DriverStationBackend.reportWarning(
+    DriverStationErrors.reportWarning(
         "Trapezoidal profile will be given meters/s and meters/s^2 for "
             + "linear closed loop controllers.",
         true);
@@ -1764,11 +1764,11 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
    * @return {@link SmartMotorControllerConfig} for chaining.
    */
   public T withProfile(ExponentialProfile.Constraints profile) {
-    DriverStationBackend.reportWarning(
+    DriverStationErrors.reportWarning(
         "Exponential profile will be given rotations/s and rotations/s^2 "
             + "for rotational closed loop controllers.",
         true);
-    DriverStationBackend.reportWarning(
+    DriverStationErrors.reportWarning(
         "Exponential profile will be given meters/s and meters/s^2 for "
             + "linear closed loop controllers.",
         true);
@@ -2574,7 +2574,7 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
    */
   public T withExternalEncoderGearing(MechanismGearing externalEncoderGearing) {
     if (externalEncoderGearing.getMechanismToRotorRatio() > 1) {
-      DriverStationBackend.reportWarning(
+      DriverStationErrors.reportWarning(
           "[IMPORTANT] Your gearing is set in a way that the external "
               + "encoder will exceed the maximum reading, "
               + "this WILL result in multiple angle's being read as the same 'angle.\n\t"
@@ -2596,7 +2596,7 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
    */
   public T withExternalEncoderGearing(double reductionRatio) {
     if (reductionRatio > 1) {
-      DriverStationBackend.reportWarning(
+      DriverStationErrors.reportWarning(
           "[IMPORTANT] Your gearing is set in a way that the external "
               + "encoder will exceed the maximum reading, "
               + "this WILL result in multiple angle's being read as the same 'angle.\n\t"

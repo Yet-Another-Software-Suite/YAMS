@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalDouble;
-import org.wpilib.driverstation.internal.DriverStationBackend;
+import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.networktables.NetworkTable;
 import yams.core.exceptions.SmartMotorControllerConfigurationException;
 import yams.core.motorcontrollers.SmartMotorController.ClosedLoopControllerSlot;
@@ -429,7 +429,7 @@ public class SmartMotorControllerTelemetry {
                          .withMaxVoltage(Volts.of(doubleFields.get(DoubleTelemetryField.LQRMaxVoltage).get()));
                 lqr.retune(lqrConfig);
               } catch (RuntimeException e) {
-                DriverStationBackend.reportWarning("[WARNING] " + smartMotorController.getName() + " LQR not retuned: " + e.getMessage(), false);
+                DriverStationErrors.reportWarning("[WARNING] " + smartMotorController.getName() + " LQR not retuned: " + e.getMessage(), false);
               }
             }));
           }

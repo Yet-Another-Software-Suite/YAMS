@@ -20,7 +20,8 @@ import java.util.OptionalDouble;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 import org.wpilib.framework.RobotBase;
-import org.wpilib.driverstation.internal.DriverStationBackend;
+import org.wpilib.driverstation.DriverStationErrors;
+import org.wpilib.driverstation.RobotState;
 import org.wpilib.math.controller.ArmFeedforward;
 import org.wpilib.math.controller.ElevatorFeedforward;
 import org.wpilib.math.controller.PIDController;
@@ -525,7 +526,7 @@ public abstract class SmartMotorController {
       return;
     }
 
-    if (!DriverStationBackend.isEnabled()) {
+    if (!RobotState.isEnabled()) {
       // A disabled robot's motors get no power, so the mechanism can move, such as an arm falling.
       // Follow it, so the loop starts from where it is once the robot is enabled, rather than
       // from where it was.
@@ -544,14 +545,14 @@ public abstract class SmartMotorController {
     if (setpointPosition.isPresent()) {
       if (mechLowerLimit.isPresent()) {
         if (setpointPosition.get().lt(mechLowerLimit.get())) {
-          DriverStationBackend.reportWarning("[WARNING] Setpoint is lower than Mechanism " + (m_config.getTelemetryName().isPresent() ? m_config.getTelemetryName().get() : "Unnamed smart motor") + " lower limit, changing setpoint to lower limit.",
+          DriverStationErrors.reportWarning("[WARNING] Setpoint is lower than Mechanism " + (m_config.getTelemetryName().isPresent() ? m_config.getTelemetryName().get() : "Unnamed smart motor") + " lower limit, changing setpoint to lower limit.",
               false);
           setpointPosition = mechLowerLimit;
         }
       }
       if (mechUpperLimit.isPresent()) {
         if (setpointPosition.get().gt(mechUpperLimit.get())) {
-          DriverStationBackend.reportWarning("[WARNING] Setpoint is higher than Mechanism " + (m_config.getTelemetryName().isPresent() ? getName() : "Unnamed smart motor") + " upper limit, changing setpoint to upper limit.", false);
+          DriverStationErrors.reportWarning("[WARNING] Setpoint is higher than Mechanism " + (m_config.getTelemetryName().isPresent() ? getName() : "Unnamed smart motor") + " upper limit, changing setpoint to upper limit.", false);
           setpointPosition = mechUpperLimit;
         }
       }
