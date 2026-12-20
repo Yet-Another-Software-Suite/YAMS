@@ -694,7 +694,7 @@ public abstract class SmartMotorController {
       final double kVVoltsPerRadianPerSecond = armFeedforwardPerRotation.getKv() * Radians.of(1).in(Rotations);
       final double kAVoltsPerRadianPerSecondSquared = armFeedforwardPerRotation.getKa() * Radians.of(1).in(Rotations);
       final var ff = new ArmFeedforward(armFeedforwardPerRotation.getKs(), armFeedforwardPerRotation.getKg(),
-                                        kVVoltsPerRadianPerSecond, kAVoltsPerRadianPerSecondSquared, armFeedforwardPerRotation.getDt());
+                                        kVVoltsPerRadianPerSecond, kAVoltsPerRadianPerSecondSquared);
       var profiled = (m_expoProfile.isPresent() || m_trapezoidProfile.isPresent());
       if (profiled && !velocityTrapezoidalProfile.get()) {
         var currentVelocitySetpoint = RotationsPerSecond.of(m_trapState.isPresent() ? m_trapState.get().velocity : (m_expoState.isPresent() ? m_expoState.get().velocity : 0.0));

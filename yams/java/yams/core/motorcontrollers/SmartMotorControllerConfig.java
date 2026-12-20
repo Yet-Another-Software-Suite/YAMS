@@ -460,15 +460,15 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
   }
 
   private static SimpleMotorFeedforward copySimpleFeedforward(SimpleMotorFeedforward ff) {
-    return new SimpleMotorFeedforward(ff.getKs(), ff.getKv(), ff.getKa(), ff.getDt());
+    return new SimpleMotorFeedforward(ff.getKs(), ff.getKv(), ff.getKa());
   }
 
   private static ElevatorFeedforward copyElevatorFeedforward(ElevatorFeedforward ff) {
-    return new ElevatorFeedforward(ff.getKs(), ff.getKg(), ff.getKv(), ff.getKa(), ff.getDt());
+    return new ElevatorFeedforward(ff.getKs(), ff.getKg(), ff.getKv(), ff.getKa());
   }
 
   private static ArmFeedforward copyArmFeedforward(ArmFeedforward ff) {
-    return new ArmFeedforward(ff.getKs(), ff.getKg(), ff.getKv(), ff.getKa(), ff.getDt());
+    return new ArmFeedforward(ff.getKs(), ff.getKg(), ff.getKv(), ff.getKa());
   }
 
   private static LQRController copyLqr(LQRController lqr) {
