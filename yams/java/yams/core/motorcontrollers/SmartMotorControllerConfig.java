@@ -1787,7 +1787,7 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
    */
   public T withExponentialProfile(Voltage maxVolts, DCMotor motor, MomentOfInertia moi) {
     withMomentOfInertia(moi);
-    var sysid = Models.singleJointedArmFromPhysicalConstants(
+    var sysid = Models.angularPositionFromPhysicalConstants(
         motor, moi.in(KilogramSquareMeters), gearing.getMechanismToRotorRatio());
     // The arm model is [position, velocity]; the velocity row (A(1,1), B(1,0)) holds the dynamics.
     // A(0,0) and B(0,0) are always 0, which would make kV and kA NaN/infinite.
@@ -1813,7 +1813,7 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
    * @return {@link SmartMotorControllerConfig} for chaining.
    */
   public T withExponentialProfile(Voltage maxVolts, DCMotor motor, Mass mass, Distance drumRadius) {
-    var sysid = Models.elevatorFromPhysicalConstants(
+    var sysid = Models.linearPositionFromPhysicalConstants(
         motor, mass.in(Kilograms), drumRadius.in(Meters), gearing.getMechanismToRotorRatio());
     var circumference = (2.0 * Math.PI * drumRadius.in(Meters));
     // The elevator model is [position, velocity]; the velocity row (A(1,1), B(1,0)) holds the

@@ -177,7 +177,7 @@ public class A301Wrapper extends SmartMotorController {
   public void setupSimulation() {
     if (RobotBase.isSimulation()) {
       if (m_dcMotorSim.isEmpty()) {
-        var plant = Models.singleJointedArmFromPhysicalConstants(
+        var plant = Models.angularPositionFromPhysicalConstants(
             m_motor, m_config.getMOI(), m_config.getGearing().getMechanismToRotorRatio());
         m_dcMotorSim = Optional.of(new DCMotorSim(plant, m_motor));
         setSimSupplier(new DCMotorSimSupplier(m_dcMotorSim.get(), this));
@@ -585,7 +585,7 @@ public class A301Wrapper extends SmartMotorController {
       m_motor = YMotors.getA301(m_motorCount);
       if (RobotBase.isSimulation() && m_leader.isEmpty()) {
         // The simulated motor has every A301.
-        var plant = Models.singleJointedArmFromPhysicalConstants(
+        var plant = Models.angularPositionFromPhysicalConstants(
             m_motor, m_config.getMOI(), m_config.getGearing().getMechanismToRotorRatio());
         m_dcMotorSim = Optional.of(new DCMotorSim(plant, m_motor));
         setSimSupplier(new DCMotorSimSupplier(m_dcMotorSim.get(), this));
@@ -1211,7 +1211,7 @@ public class A301Wrapper extends SmartMotorController {
     m_config.withGearing(gearing);
     if (RobotBase.isSimulation()) {
       // The simulated motor's reduction comes from the gearing.
-      var plant = Models.singleJointedArmFromPhysicalConstants(
+      var plant = Models.angularPositionFromPhysicalConstants(
           m_motor, m_config.getMOI(), gearing.getMechanismToRotorRatio());
       m_dcMotorSim = Optional.of(new DCMotorSim(plant, m_motor));
       setSimSupplier(new DCMotorSimSupplier(m_dcMotorSim.get(), this));

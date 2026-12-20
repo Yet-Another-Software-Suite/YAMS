@@ -145,7 +145,7 @@ public class ExponentialProfilePIDController {
    *         loop control (which an {@code ElevatorFeedforward} turns on).
    */
   public static ExponentialProfile.Constraints createElevatorConstraints(Voltage maxVolts, DCMotor motor, Mass mass, Distance drumRadius, MechanismGearing gearing) {
-    var sysid = Models.elevatorFromPhysicalConstants(motor, mass.in(Kilograms), drumRadius.in(Meters), gearing.getMechanismToRotorRatio());
+    var sysid = Models.linearPositionFromPhysicalConstants(motor, mass.in(Kilograms), drumRadius.in(Meters), gearing.getMechanismToRotorRatio());
     // The elevator model is [position, velocity]; the velocity row (A(1,1), B(1,0)) holds the
     // dynamics. A(0,0) and B(0,0) are always 0, which would make kV and kA NaN or infinite.
     var A = sysid.getA(1, 1);
@@ -166,7 +166,7 @@ public class ExponentialProfilePIDController {
    * @return {@link ExponentialProfile.Constraints}
    */
   public static ExponentialProfile.Constraints createArmConstraints(Voltage maxVolts, DCMotor motor, MomentOfInertia moi, MechanismGearing gearing) {
-    var sysid = Models.singleJointedArmFromPhysicalConstants(motor, moi.in(KilogramSquareMeters), gearing.getMechanismToRotorRatio());
+    var sysid = Models.angularPositionFromPhysicalConstants(motor, moi.in(KilogramSquareMeters), gearing.getMechanismToRotorRatio());
     var A = sysid.getA(0, 0); // radians
     var B = sysid.getB(0, 0); // radians
     var kV = RadiansPerSecond.of(-A / B);

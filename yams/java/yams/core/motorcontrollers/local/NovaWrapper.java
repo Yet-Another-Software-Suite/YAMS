@@ -224,7 +224,7 @@ public class NovaWrapper extends SmartMotorController {
     if (RobotBase.isSimulation()) {
       if (m_dcMotorSim.isEmpty()) {
         m_dcMotorSim = Optional.of(
-            new DCMotorSim(Models.singleJointedArmFromPhysicalConstants(m_motor, m_config.getMOI(),
+            new DCMotorSim(Models.angularPositionFromPhysicalConstants(m_motor, m_config.getMOI(),
                                m_config.getGearing().getMechanismToRotorRatio()),
                 m_motor));
         setSimSupplier(new DCMotorSimSupplier(m_dcMotorSim.get(), this));
@@ -1670,7 +1670,7 @@ public class NovaWrapper extends SmartMotorController {
     }
     if (RobotBase.isSimulation()) {
       m_dcMotorSim =
-          Optional.of(new DCMotorSim(Models.singleJointedArmFromPhysicalConstants(m_motor,
+          Optional.of(new DCMotorSim(Models.angularPositionFromPhysicalConstants(m_motor,
                                          m_config.getMOI(), gearing.getMechanismToRotorRatio()),
               m_motor));
       setSimSupplier(new DCMotorSimSupplier(m_dcMotorSim.get(), this));

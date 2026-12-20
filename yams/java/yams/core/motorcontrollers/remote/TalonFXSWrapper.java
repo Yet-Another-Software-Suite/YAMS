@@ -367,7 +367,7 @@ public class TalonFXSWrapper extends SmartMotorController {
     if (RobotBase.isSimulation()) {
       var setupRan = m_dcmotorSim.isPresent();
       if (!setupRan) {
-        m_dcmotorSim = Optional.of(new DCMotorSim(Models.singleJointedArmFromPhysicalConstants(m_dcmotor, m_config.getMOI(), m_config.getGearing().getMechanismToRotorRatio()), m_dcmotor));
+        m_dcmotorSim = Optional.of(new DCMotorSim(Models.angularPositionFromPhysicalConstants(m_dcmotor, m_config.getMOI(), m_config.getGearing().getMechanismToRotorRatio()), m_dcmotor));
         setSimSupplier(new DCMotorSimSupplier(m_dcmotorSim.get(), this));
         m_defaultMomentOfInertiaAlert.set(!m_config.isMomentOfInertiaConfigured());
       }

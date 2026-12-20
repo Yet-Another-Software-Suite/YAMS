@@ -269,7 +269,7 @@ public class TalonFXWrapper extends SmartMotorController {
 
   /** Create the {@link DCMotorSim} for {@link #m_dcmotor}. */
   private DCMotorSim createDCMotorSim() {
-    return new DCMotorSim(Models.singleJointedArmFromPhysicalConstants(m_dcmotor, m_config.getMOI(), m_config.getGearing().getMechanismToRotorRatio()), m_dcmotor);
+    return new DCMotorSim(Models.angularPositionFromPhysicalConstants(m_dcmotor, m_config.getMOI(), m_config.getGearing().getMechanismToRotorRatio()), m_dcmotor);
   }
 
   /**
