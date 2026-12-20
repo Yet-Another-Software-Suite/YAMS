@@ -94,7 +94,7 @@ To use them in your own code, such as to show the heading error to the driver, r
 
 Change how the robot drives while you drive it, such as making it slower or the sticks less sensitive. With `TelemetryVerbosity.HIGH`, YAMS puts a `Live Tuning` command on the dashboard for you. There's no code to add.
 
-<figure><img src="../../.gitbook/assets/live-tuning-input-stream.gif" alt="In AdvantageScope, Tuning, SwerveInputStream, Driver is open in the sidebar. The user clicks the tuning mode button, clicks running under Live Tuning so it turns green, then types 0.4 over 0.8 in translationScale and presses Enter. On the graph, the robot&#x27;s desired speed drops from 3.2 to 1.6 meters per second."><figcaption><p>Halving <code>translationScale</code> on a simulated robot with the stick held forward. The graph is the speed the stream asks the drive for.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/live-tuning-input-stream.gif" alt="Three AdvantageScope panels: the stream&#x27;s tuning keys beside a graph of the robot&#x27;s speed, a swerve widget, and an Xbox controller with the left stick held all the way forward. The user turns on tuning mode, clicks running under Live Tuning so it turns green, then types 0.4 over 0.8 in translationScale and presses Enter. The speed drops from 3.2 to 1.6 meters per second and the module arrows become half as long, while the stick stays where it was."><figcaption><p>Halving <code>translationScale</code> on a simulated robot. The stick doesn't move, but the robot drives at half the speed. On the graph, blue is the desired speed and yellow is the measured speed.</p></figcaption></figure>
 
 {% stepper %}
 {% step %}
