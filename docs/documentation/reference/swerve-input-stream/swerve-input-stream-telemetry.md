@@ -92,15 +92,167 @@ To use them in your own code, such as to show the heading error to the driver, r
 
 ## Tune the stream live
 
-At `HIGH`, you can change the stream's settings from the dashboard while you drive:
+Change how the robot drives while you drive it, such as making it slower or the sticks less sensitive. With `TelemetryVerbosity.HIGH`, YAMS puts a `Live Tuning` command on the dashboard for you. There's no code to add.
 
-1. Start the `Live Tuning` command from the dashboard, or bind [`getTelemetry().get().getLiveTuningCommand()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning) to a button.
-2. Change a value under `/Tuning/SwerveInputStream/<name>/`. The stream uses it on the next loop.
-3. When the values feel right, copy them into the stream's `with*()` calls in code. Values changed live aren't saved.
+<figure><img src="../../.gitbook/assets/live-tuning-input-stream.gif" alt="AdvantageScope, with the stream&#x27;s tuning keys beside a graph of the robot&#x27;s driving and turning speed. Below it are a swerve widget and an Xbox controller. The user turns on tuning mode and clicks running under Live Tuning, then changes each setting in turn. translationScale 0.5 and maxLinearVelocity 2 halve the driving speed. translationCube slows the robot at half stick but not at full stick. A deadband of 0.25 stops a drifting stick from moving the robot. rotationScale 0.5 and maxAngularVelocity 3.14 halve the turning speed. rotationCube slows turning at half stick but not at full stick. The last two show the robot on the field. With robotRelative off, pushing the stick forward drives away from the driver station, and with it on, toward the robot&#x27;s front. With allianceRelative off, forward drives one alliance&#x27;s robot toward its own driver station, and with it on, away from it."><figcaption><p>Every setting, one at a time, on a simulated robot. On the graph, the left axis is driving speed and the right axis is turning speed.</p></figcaption></figure>
 
-The command doesn't require your subsystem or mechanism, so it doesn't interrupt the command that drives with the stream.
+### What each setting does
 
-While it runs, values stay in sync both ways. A change made in code shows on the dashboard, and the dashboard doesn't override it. For example, a slow mode button that calls [`withScaleTranslation`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#axis-configuration). A value outside its allowed range is replaced with the stream's current value.
+Pick a setting to see it on its own, and which `SwerveInputStream` method sets it in your code.
+
+#### Driving speed
+
+{% tabs %}
+{% tab title="translationScale" %}
+Slows driving down. The left stick is multiplied by this number, so `0.5` is half speed at full stick. With `translationCube` on, `0.5` is much slower: an eighth of full speed.
+
+<figure><img src="../../.gitbook/assets/live-tuning-translation-scale.gif" alt="translationScale goes from 1 to 0.5 with the left stick held all the way forward. The driving speed drops from 4m/s to 2m/s."><figcaption></figcaption></figure>
+
+* **On the dashboard:** `/Tuning/SwerveInputStream/<name>/translationScale`
+* **Java:** [`.withScaleTranslation(0.5)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#axis-configuration)
+* **C++:** `.WithScaleTranslation(0.5)`
+{% endtab %}
+
+{% tab title="translationCube" %}
+Makes small moves easier. Around the middle of the left stick, the robot drives much slower. Full stick is still full speed.
+
+<figure><img src="../../.gitbook/assets/live-tuning-translation-cube.gif" alt="translationCube is turned on with the left stick halfway forward, and the robot slows down a lot. The stick is then pushed all the way forward, and the robot drives at full speed."><figcaption></figcaption></figure>
+
+* **On the dashboard:** `/Tuning/SwerveInputStream/<name>/translationCube`
+* **Java:** [`.withCubeTranslationControllerAxis()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#input-curves)
+* **C++:** `.WithCubeTranslationControllerAxis()`
+{% endtab %}
+
+{% tab title="maxLinearVelocity" %}
+Sets how fast the robot drives at full stick, in m/s. It starts at your drive config's maximum.
+
+<figure><img src="../../.gitbook/assets/live-tuning-max-linear-velocity.gif" alt="maxLinearVelocity goes from 4 to 2 with the left stick held all the way forward. The driving speed drops from 4m/s to 2m/s."><figcaption></figcaption></figure>
+
+* **On the dashboard:** `/Tuning/SwerveInputStream/<name>/maxLinearVelocity`
+* **Java:** [`.withMaximumLinearVelocity(MetersPerSecond.of(2))`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#velocity-limits)
+* **C++:** `.WithMaximumLinearVelocity(2_mps)`
+{% endtab %}
+{% endtabs %}
+
+#### Turning speed
+
+{% tabs %}
+{% tab title="rotationScale" %}
+Slows turning down. The right stick is multiplied by this number, so `0.5` turns at half speed at full stick. With `rotationCube` on, `0.5` is much slower: an eighth of full speed.
+
+<figure><img src="../../.gitbook/assets/live-tuning-rotation-scale.gif" alt="rotationScale goes from 1 to 0.5 with the right stick held all the way left. The turning speed halves."><figcaption></figcaption></figure>
+
+* **On the dashboard:** `/Tuning/SwerveInputStream/<name>/rotationScale`
+* **Java:** [`.withScaleRotation(0.5)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#axis-configuration)
+* **C++:** `.WithScaleRotation(0.5)`
+{% endtab %}
+
+{% tab title="rotationCube" %}
+Makes aiming easier. Around the middle of the right stick, the robot turns much slower. Full stick is still full turning speed.
+
+<figure><img src="../../.gitbook/assets/live-tuning-rotation-cube.gif" alt="rotationCube is turned on with the right stick halfway left, and the robot turns much slower. The stick is then pushed all the way left, and the robot turns at full speed."><figcaption></figcaption></figure>
+
+* **On the dashboard:** `/Tuning/SwerveInputStream/<name>/rotationCube`
+* **Java:** [`.withCubeRotationControllerAxis()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#input-curves)
+* **C++:** `.WithCubeRotationControllerAxis()`
+{% endtab %}
+
+{% tab title="maxAngularVelocity" %}
+Sets how fast the robot turns at full stick, in rad/s. `3.14` is half a turn per second. It starts at your drive config's maximum.
+
+<figure><img src="../../.gitbook/assets/live-tuning-max-angular-velocity.gif" alt="maxAngularVelocity goes from 6.283 to 3.14 with the right stick held all the way left. The turning speed halves."><figcaption></figcaption></figure>
+
+* **On the dashboard:** `/Tuning/SwerveInputStream/<name>/maxAngularVelocity`
+* **Java:** [`.withMaximumAngularVelocity(RadiansPerSecond.of(3.14))`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#velocity-limits)
+* **C++:** `.WithMaximumAngularVelocity(3.14_rad_per_s)`
+{% endtab %}
+{% endtabs %}
+
+#### Stick drift and direction
+
+{% tabs %}
+{% tab title="deadband" %}
+Ignores small stick movement. Raise it a little if the robot creeps with the sticks let go, since a worn stick doesn't return all the way to center. It applies to both sticks.
+
+<figure><img src="../../.gitbook/assets/live-tuning-deadband.gif" alt="The driver lets go of the left stick, but it stays slightly forward and the robot creeps. deadband goes from 0.05 to 0.25, and the robot stops."><figcaption></figcaption></figure>
+
+* **On the dashboard:** `/Tuning/SwerveInputStream/<name>/deadband`
+* **Java:** [`.withDeadband(0.25)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#axis-configuration)
+* **C++:** `.WithDeadband(0.25)`
+{% endtab %}
+
+{% tab title="robotRelative" %}
+Makes forward on the stick the robot's front, whichever way it faces. With it off, forward is a direction on the field. While it's on, `allianceRelative` does nothing.
+
+<figure><img src="../../.gitbook/assets/live-tuning-robot-relative.gif" alt="On the field, the robot faces sideways. With robotRelative off, pushing the left stick forward drives it away from the driver station. With it on, the robot drives toward its own front."><figcaption></figcaption></figure>
+
+* **On the dashboard:** `/Tuning/SwerveInputStream/<name>/robotRelative`
+* **Java:** [`.withRobotRelative()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#field-orientation)
+* **C++:** `.WithRobotRelative()`
+{% endtab %}
+
+{% tab title="allianceRelative" %}
+Makes forward on the stick drive away from your driver station on both alliances. With it off, forward drives the same way on the field for both, so one alliance's robot drives toward its own drivers.
+
+<figure><img src="../../.gitbook/assets/live-tuning-alliance-relative.gif" alt="On the field, with allianceRelative off, pushing the left stick forward drives the robot toward its own driver station. With it on, the robot drives away from it."><figcaption></figcaption></figure>
+
+* **On the dashboard:** `/Tuning/SwerveInputStream/<name>/allianceRelative`
+* **Java:** [`.withAllianceRelativeControl()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#field-orientation)
+* **C++:** `.WithAllianceRelativeControl()`
+{% endtab %}
+{% endtabs %}
+
+### How to tune it
+
+{% stepper %}
+{% step %}
+#### Open the stream's settings
+
+Enable the robot in Teleoperated. On the dashboard, open `NT:/Tuning/SwerveInputStream/<name>`. `<name>` is the name you gave `withTelemetry`, such as `Driver`.
+
+In AdvantageScope, also turn on **tuning mode**: click the sliders icon beside the search box.
+{% endstep %}
+
+{% step %}
+#### Start Live Tuning
+
+* **AdvantageScope:** open `Live Tuning` and click `running`. It turns green.
+* **Elastic (Commands v2 and C++):** drag `Live Tuning` onto your dashboard and press its button.
+* **Elastic (Commands v3):** drag `Live Tuning/running` onto your dashboard and turn it on.
+
+You can keep driving while it runs.
+{% endstep %}
+
+{% step %}
+#### Change a value and drive
+
+Type a new value, then click away from the field. The stream uses it right away. Don't press Enter: it disables the robot.
+
+Start with these:
+
+* **Robot too fast or too slow:** `translationScale`. With `translationCube` off, `0.5` is half speed.
+* **Turns too fast or too slow:** `rotationScale`.
+* **Robot creeps with the sticks let go:** raise `deadband` a little.
+* **Hard to make small moves:** turn on `translationCube` or `rotationCube`.
+
+[What each setting does](#what-each-setting-does) shows all nine, and [NetworkTables values](#networktables-values) lists their allowed ranges.
+{% endstep %}
+
+{% step %}
+#### Copy the values into your code
+
+Values changed live are lost when the robot code restarts. Copy the ones you like into the stream:
+
+```java
+.withDeadband(0.05)
+.withScaleTranslation(0.5) // was 0.8
+```
+{% endstep %}
+{% endstepper %}
+
+{% hint style="info" %}
+**Does your code change the stream too?** For example, a slow mode button that calls [`withScaleTranslation`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#axis-configuration). The dashboard shows your code's new value and doesn't override it.
+{% endhint %}
 
 {% hint style="success" %}
 For competition, use `TelemetryVerbosity.LOW`.
@@ -128,4 +280,4 @@ The speeds the stream sends to the drive aren't published, since reading them wo
 
 * **Telemetry doesn't appear:** check the stream has [`withTelemetry`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning), and is read with [`get()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#output-methods) every loop.
 * **Changes don't apply:** start the `Live Tuning` command. It only exists at `HIGH`.
-* **A dashboard value snaps back:** it's outside its allowed range. See [NetworkTables values](#networktables-values).
+* **A dashboard value snaps back:** it's outside its allowed range, so the stream put its own value back. See [NetworkTables values](#networktables-values).

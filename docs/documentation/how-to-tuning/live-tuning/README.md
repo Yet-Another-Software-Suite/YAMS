@@ -121,19 +121,6 @@ It is a regular WPILib Commands v2 `Command` that requires the subsystem, publis
 
 * **Elastic:** drag `NT:/Tuning/ArmSubsystem/Live Tuning` onto your dashboard and press its button.
 * **AdvantageScope:** turn on tuning mode (see [Change a value](./#change-a-value)), then set `running` under `NT:/Tuning/ArmSubsystem/Live Tuning` to `true`. Set it to `false` to stop the command.
-
-Or bind it to a controller button in `RobotContainer`:
-
-```java
-import yams.commands2.telemetry.SmartMotorControllerCommandRegistry;
-
-// In configureBindings(), after the subsystem is created.
-// getCommand returns an Optional<Command>: it is empty if no Live Tuning command was registered.
-SmartMotorControllerCommandRegistry.getCommand("Live Tuning", arm)
-    .ifPresent(liveTuning -> driverController.rightStick().toggleOnTrue(liveTuning));
-```
-
-Pressing the right stick starts it, and pressing it again stops it.
 {% endtab %}
 
 {% tab title="Commands v3" %}

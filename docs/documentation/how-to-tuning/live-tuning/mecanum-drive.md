@@ -37,7 +37,7 @@ The tuning command is only published when both a translation and a rotation cont
 
 {% tabs %}
 {% tab title="Commands v2" %}
-In Elastic, drag `NT:/Tuning/<name>/Live Tuning` onto your dashboard and click its button. In AdvantageScope, turn on tuning mode and set `running` under `NT:/Tuning/<name>/Live Tuning` to `true`. You can also bind it to a controller button.
+In Elastic, drag `NT:/Tuning/<name>/Live Tuning` onto your dashboard and click its button. In AdvantageScope, turn on tuning mode and set `running` under `NT:/Tuning/<name>/Live Tuning` to `true`.
 {% endtab %}
 
 {% tab title="Commands v3" %}
