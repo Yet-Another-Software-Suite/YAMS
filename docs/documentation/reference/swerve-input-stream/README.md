@@ -385,28 +385,6 @@ For example:
 input.withTranslationHeadingOffset(Rotation2d.fromDegrees(90));
 ```
 
-## Center of rotation
-
-The stream outputs a rotation rate, and the drive decides which point the robot rotates around. That point is not part of the stream: it is [`SwerveDriveConfig.withCenterOfRotation(...)`](../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods). The default is the center of the robot.
-
-<figure><img src="../../.gitbook/assets/swerve-center-of-rotation.gif" alt="Animation of two robots spinning with the same right stick input. The first spins around its own center. The second spins around its front left corner, so the rest of the robot swings around that corner"><figcaption><p>The same turn around two different points.</p></figcaption></figure>
-
-For example:
-
-```java
-// 0, 0 is the center of the robot. X is forward and Y is left.
-SwerveDriveConfig config = new SwerveDriveConfig(this, fl, fr, bl, br)
-    .withCenterOfRotation(Meters.of(0.3), Meters.of(0.3)); // the front left corner
-```
-
-Like the stream, the config is mutable, and the drive reads the center of rotation every loop. Changing it on the running drive's config takes effect on the next loop, for example to pivot around a corner while a button is held:
-
-```java
-driverController.leftBumper()
-    .onTrue(Commands.runOnce(() -> drive.getConfig().withCenterOfRotation(Meters.of(0.3), Meters.of(0.3))))
-    .onFalse(Commands.runOnce(() -> drive.getConfig().withCenterOfRotation(Meters.of(0), Meters.of(0))));
-```
-
 ## Copy a stream
 
 [`clone()`](../../../api-reference/java-reference/swerve/swerve-input-stream.md#utility) is the only method on this page that doesn't mutate the original; it returns an independent copy that shares the base stream's configuration at the moment it was called. Changing the copy afterward, or changing the original, doesn't affect the other. A clone has no [telemetry](swerve-input-stream-telemetry.md); call [`withTelemetry`](../../../api-reference/java-reference/swerve/swerve-drive-config.md#builder-methods) on it if it needs its own.
