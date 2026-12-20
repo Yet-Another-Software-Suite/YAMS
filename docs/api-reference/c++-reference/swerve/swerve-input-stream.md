@@ -178,7 +178,7 @@ Telemetry is off until you call `WithTelemetry(name, verbosity)` on a stream. It
 
 The tunable values are `deadband` `[0, 1)`, `translationScale` `(0, 1]`, `rotationScale` `(0, 1]`, `maxLinearVelocity` (m/s, > 0), `maxAngularVelocity` (rad/s, > 0), and the booleans `translationCube`, `rotationCube`, `allianceRelative` and `robotRelative`. The output velocities are not published (reading them would run the heading controller a second time each loop); log the speeds you send to the drive instead.
 
-At `HIGH`, dashboard edits are applied to the stream every loop while the `Live Tuning` command runs. Start and stop it from the dashboard, or bind it to a button through `SwerveInputStreamTelemetry::GetLiveTuningCommand()`.
+At `HIGH`, dashboard edits are applied to the stream every loop while the `Live Tuning` command runs. YAMS publishes the command for you, so start and stop it from the dashboard.
 
 * Values stay in sync both ways. A change made in code (for example, a slow mode binding calling `WithScaleTranslation`) is published to the dashboard and isn't overridden.
 * A dashboard value outside its allowed range is replaced with the stream's current value.

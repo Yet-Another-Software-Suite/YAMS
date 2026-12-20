@@ -92,9 +92,12 @@ To use them in your own code, such as to show the heading error to the driver, r
 
 ## Tune the stream live
 
-At `HIGH`, you can change the stream's settings from the dashboard while you drive:
+At `HIGH`, you can change the stream's settings from the dashboard while you drive. YAMS already puts the `Live Tuning` command on the dashboard, so there's no code to add:
 
-1. Start the `Live Tuning` command from the dashboard, or bind [`getTelemetry().get().getLiveTuningCommand()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream#telemetry-and-live-tuning) to a button.
+1. Start `/Tuning/SwerveInputStream/<name>/Live Tuning` from the dashboard:
+   * **AdvantageScope:** turn on [tuning mode](../../how-to-tuning/live-tuning/README.md#change-a-value), then set its `running` to `true`.
+   * **Elastic (Commands v2 and C++):** drag it onto your dashboard and press its button.
+   * **Elastic (Commands v3):** drag its `running` onto your dashboard and turn it on.
 2. Change a value under `/Tuning/SwerveInputStream/<name>/`. The stream uses it on the next loop.
 3. When the values feel right, copy them into the stream's `with*()` calls in code. Values changed live aren't saved.
 
