@@ -94,7 +94,7 @@ To use them in your own code, such as to show the heading error to the driver, r
 
 Change how the robot drives while you drive it, such as making it slower or the sticks less sensitive. With `TelemetryVerbosity.HIGH`, YAMS puts a `Live Tuning` command on the dashboard for you. There's no code to add.
 
-<figure><img src="../../.gitbook/assets/live-tuning-input-stream.gif" alt="AdvantageScope, with the stream&#x27;s tuning keys beside a graph of the robot&#x27;s driving and turning speed. Below it are a swerve widget and an Xbox controller. The user turns on tuning mode and clicks running under Live Tuning, then changes each setting in turn. translationScale 0.5 and maxLinearVelocity 2 halve the driving speed. translationCube slows the robot at half stick but not at full stick. A deadband of 0.25 stops a drifting stick from moving the robot. rotationScale 0.5 and maxAngularVelocity 3.14 halve the turning speed. rotationCube slows turning at half stick but not at full stick. robotRelative makes the robot drive toward its own front. allianceRelative flips which way forward is."><figcaption><p>Every setting, one at a time, on a simulated robot. The left axis is driving speed and the right axis is turning speed.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/live-tuning-input-stream.gif" alt="AdvantageScope, with the stream&#x27;s tuning keys beside a graph of the robot&#x27;s driving and turning speed. Below it are a swerve widget and an Xbox controller. The user turns on tuning mode and clicks running under Live Tuning, then changes each setting in turn. translationScale 0.5 and maxLinearVelocity 2 halve the driving speed. translationCube slows the robot at half stick but not at full stick. A deadband of 0.25 stops a drifting stick from moving the robot. rotationScale 0.5 and maxAngularVelocity 3.14 halve the turning speed. rotationCube slows turning at half stick but not at full stick. The last two show the robot on the field. With robotRelative off, pushing the stick forward drives away from the driver station, and with it on, toward the robot&#x27;s front. With allianceRelative off, forward drives one alliance&#x27;s robot toward its own driver station, and with it on, away from it."><figcaption><p>Every setting, one at a time, on a simulated robot. On the graph, the left axis is driving speed and the right axis is turning speed.</p></figcaption></figure>
 
 {% stepper %}
 {% step %}
@@ -118,7 +118,9 @@ You can keep driving while it runs.
 {% step %}
 ### Change a value and drive
 
-Type a new value and press Enter. The stream uses it right away. Start with these:
+Type a new value, then click away from the field. The stream uses it right away. Don't press Enter: it disables the robot.
+
+Start with these:
 
 * **Robot too fast or too slow:** `translationScale`. With `translationCube` off, `0.5` is half speed.
 * **Turns too fast or too slow:** `rotationScale`.
