@@ -18,4 +18,8 @@ redirects:
   understanding/exponential-profiles/tune: how-to-tuning/how-do-i-tune-an-exponential-profile.md
   reference/swerve-input-stream/swerve-input-stream-aim: understanding/swerve-drive/swerve-input-stream/swerve-input-stream-aim.md
   reference/swerve-input-stream/swerve-input-stream-telemetry: understanding/swerve-drive/swerve-input-stream/swerve-input-stream-telemetry.md
-  reference/swerve-input-stream: understanding/swerve-drive/swerve-input-stream/README.md
+  reference/swerve-input-stream: understanding/swerve-drive/swerve-input-stream
+  reference/test-a: understanding/swerve-drive/swerve-input-stream/README.md
+  reference/test-b: understanding/swerve-drive/swerve-input-stream
+  reference/test-c: understanding/swerve-drive/swerve-input-stream/
+  reference/swerve-input-stream/README: understanding/swerve-drive/swerve-input-stream/README.md
