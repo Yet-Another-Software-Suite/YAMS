@@ -65,7 +65,7 @@ For example, click an ⓘ or underlined name for what it is:
 
 Without [`withMaximumModuleSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) nothing is limited, and wheels asked to go too fast each fall short by a different amount, which bends the robot's path.
 
-[`withMaximumChassisSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) is also the starting value for a [`SwerveInputStream`](../swerve-input-stream/#velocity-limits)'s maximum velocities.
+[`withMaximumChassisSpeed`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) is also the starting value for a [`SwerveInputStream`](../../understanding/swerve-drive/swerve-input-stream/#velocity-limits)'s maximum velocities.
 
 ## Auto-align controllers
 
@@ -78,7 +78,7 @@ config.withTranslationController(new PIDController(4, 0, 0))
       .withRotationController(new PIDController(5, 0, 0));
 ```
 
-They are used by [auto-align](../../understanding/swerve-drive/auto-align-and-paths.md#auto-align) and by the heading, aim and translation-only modes of a [`SwerveInputStream`](../swerve-input-stream/swerve-input-stream-aim.md#modes-are-chosen-automatically), which throw a `SwerveDriveConfigurationException` if no rotation controller is set. Normal stick driving does not use them.
+They are used by [auto-align](../../understanding/swerve-drive/auto-align-and-paths.md#auto-align) and by the heading, aim and translation-only modes of a [`SwerveInputStream`](../../understanding/swerve-drive/swerve-input-stream/swerve-input-stream-aim.md#modes-are-chosen-automatically), which throw a `SwerveDriveConfigurationException` if no rotation controller is set. Normal stick driving does not use them.
 
 [`withSimTranslationController`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) and [`withSimRotationController`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config#builder-methods) give different gains for simulation only. [How do I tune a swerve drive?](../../how-to-tuning/live-tuning/swerve-drive.md#tune-auto-align) shows how to find the values.
 

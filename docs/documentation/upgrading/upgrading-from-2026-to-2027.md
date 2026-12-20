@@ -232,6 +232,6 @@ Optional<Angle> angle = new EasyCRT(100, 19, 21).solve(encoderA.get(), encoderB.
 * A gyro mounted on its side: add `.withGyroHeadingAxis(GyroAxis.ROLL)` or `GyroAxis.PITCH` (`yams.core.mechanisms.config.enums.GyroAxis`).
 * Swerve methods take `ChassisVelocities` and `SwerveModuleVelocity`, for example [`drive.setRobotRelativeChassisSpeeds(ChassisVelocities)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving).
 * [`lockPose()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#driving) now points every module at the robot's center (the X pattern) and holds it.
-* [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) can publish telemetry and live tuning values with `.withTelemetry(name, verbosity)`. See [Swerve Input Stream](../reference/swerve-input-stream/).
+* [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) can publish telemetry and live tuning values with `.withTelemetry(name, verbosity)`. See [Swerve Input Stream](../understanding/swerve-drive/swerve-input-stream/).
 
 The C++ swerve API still uses `GetGyroAngle()`, and has no [`GyroAxis`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/gyro-axis) yet.

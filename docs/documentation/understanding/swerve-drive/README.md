@@ -120,6 +120,7 @@ Setting the encoder offsets, checking every direction, tuning the modules and th
 ## The rest of the drive
 
 * **[Drive commands and functions](driving.md)**: The commands, the driving functions, field and robot relative speeds, driving from a controller, locking the wheels, and asking the drive where it is.
+* **[Swerve Input Stream](swerve-input-stream/)**: Turning the controller sticks into robot speeds, heading and aim control, and tuning how the robot feels to drive.
 * **[The gyro](gyro.md)**: Giving the drive its gyro, inverting it, gyros mounted on their side, and reading the heading.
 * **[Auto-align and paths](auto-align-and-paths.md)**: Driving to a pose, and following PathPlanner paths with feedforward forces.
 * **[Telemetry and tuning](telemetry-and-tuning.md)**: What the drive and its modules publish at each verbosity, and the live tuning keys.

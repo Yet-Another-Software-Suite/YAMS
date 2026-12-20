@@ -177,7 +177,7 @@ An A301 always runs its closed loop on the SystemCore, and a Thrifty Nova can to
 * **[`isNear(Pose2d, Distance, Angle)`](../../api-reference/java-reference/mecanum/mecanum-drive.md#auto-align-drive-to-pose):** Whether the robot is within the tolerances of a pose.
 * **[`stop()`](../../api-reference/java-reference/mecanum/mecanum-drive.md#drive-closed-loop):** Commands zero speed, closed loop.
 
-A [`SwerveInputStream`](../reference/swerve-input-stream/) drives a [`MecanumDrive`](../../api-reference/java-reference/mecanum/mecanum-drive.md) too, with the same deadbands, scaling and heading modes as on a swerve drive: [`SwerveInputStream.of(drive, x, y, rotation)`](../../api-reference/java-reference/swerve/swerve-input-stream.md).
+A [`SwerveInputStream`](swerve-drive/swerve-input-stream/) drives a [`MecanumDrive`](../../api-reference/java-reference/mecanum/mecanum-drive.md) too, with the same deadbands, scaling and heading modes as on a swerve drive: [`SwerveInputStream.of(drive, x, y, rotation)`](../../api-reference/java-reference/swerve/swerve-input-stream.md).
 
 These are outlines of the class: `config` is the [`MecanumDriveConfig`](../../api-reference/java-reference/mecanum/mecanum-drive-config.md) from above.
 

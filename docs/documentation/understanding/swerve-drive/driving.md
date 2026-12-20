@@ -25,7 +25,7 @@ This page covers how to drive a [`SwerveDrive`](./):
 | [`isNear(Pose2d, Distance, Angle)`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands)      | ✅           | ✅           | Whether the robot is within the tolerances of a pose.                                                                                                                        |
 | [`stop()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#commands)                               | ✅           | ✅           | Commands zero speed.                                                                                                                                                         |
 
-Field relative driving from a controller is a command you write around a [`SwerveInputStream`](../../reference/swerve-input-stream/). These are outlines of the class: `config` is the [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) from above.
+Field relative driving from a controller is a command you write around a [`SwerveInputStream`](swerve-input-stream/). These are outlines of the class: `config` is the [`SwerveDriveConfig`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive-config) from above.
 
 {% tabs %}
 {% tab title="Commands v2" %}
@@ -118,7 +118,7 @@ drive.setFieldRelativeChassisSpeeds(new ChassisVelocities(1.0, 0, 0));
 ```
 
 {% hint style="info" %}
-[`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) is the recommended way to turn raw joystick axes into a field-relative `ChassisVelocities` supplier. It handles deadbanding, axis cubing and alliance-relative flipping, so you don't have to write that math by hand. See [Swerve Input Stream](../../reference/swerve-input-stream/) for the full picture, or the [tutorial](../../tutorials/swerve-drive/) for a worked example.
+[`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) is the recommended way to turn raw joystick axes into a field-relative `ChassisVelocities` supplier. It handles deadbanding, axis cubing and alliance-relative flipping, so you don't have to write that math by hand. See [Swerve Input Stream](swerve-input-stream/) for the full picture, or the [tutorial](../../tutorials/swerve-drive/) for a worked example.
 {% endhint %}
 
 A Commands v2 fragment, in the subsystem's constructor. `controller` is a `CommandGamepad`:
