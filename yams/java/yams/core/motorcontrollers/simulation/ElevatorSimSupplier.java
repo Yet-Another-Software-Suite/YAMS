@@ -19,7 +19,7 @@ import org.wpilib.driverstation.RobotState;
 import org.wpilib.math.filter.LinearFilter;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.simulation.ElevatorSim;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.AngularAcceleration;
 import org.wpilib.units.measure.AngularVelocity;
@@ -118,8 +118,8 @@ public class ElevatorSimSupplier implements SimSupplier {
   @Override
   public void updateSimState() {
     if (!isInputFed()) {
-      sim.setInputVoltage(motorDutyCycleSupplier.get() * RoboRioSim.getVInVoltage());
-      RoboRioSim.setVInVoltage(BatterySim.calculateVoltage(uuid, getSupplyCurrent()));
+      sim.setInputVoltage(motorDutyCycleSupplier.get() * SystemcoreSim.getVInVoltage());
+      SystemcoreSim.setVInVoltage(BatterySim.calculateVoltage(uuid, getSupplyCurrent()));
     }
     if (!simUpdated) {
       starveInput();
@@ -173,7 +173,7 @@ public class ElevatorSimSupplier implements SimSupplier {
 
   @Override
   public Voltage getMechanismSupplyVoltage() {
-    return Volts.of(RoboRioSim.getVInVoltage());
+    return Volts.of(SystemcoreSim.getVInVoltage());
   }
 
   @Override

@@ -66,7 +66,6 @@ import org.wpilib.math.trajectory.ExponentialProfile;
 import org.wpilib.math.trajectory.TrapezoidProfile;
 import org.wpilib.math.trajectory.TrapezoidProfile.Constraints;
 import org.wpilib.simulation.DCMotorSim;
-import org.wpilib.simulation.RoboRioSim;
 import org.wpilib.system.Notifier;
 import org.wpilib.system.Timer;
 import org.wpilib.units.AngularAccelerationUnit;
@@ -401,7 +400,7 @@ public class TalonFXSWrapper extends SmartMotorController {
       var talonFXSim = m_talonfxs.getSimState();
 
       // set the supply voltage of the TalonFX
-      talonFXSim.setSupplyVoltage(m_simSupplier.get().getMechanismSupplyVoltage()); // RoboRioSim.getVInVoltage()
+      talonFXSim.setSupplyVoltage(m_simSupplier.get().getMechanismSupplyVoltage()); // SystemcoreSim.getVInVoltage()
 
       // get the motor voltage of the TalonFX
       var motorVoltage = talonFXSim.getMotorVoltageMeasure();
