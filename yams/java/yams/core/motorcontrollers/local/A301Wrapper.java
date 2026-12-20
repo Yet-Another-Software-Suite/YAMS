@@ -435,8 +435,8 @@ public class A301Wrapper extends SmartMotorController {
     config.getResetPreviousConfig();
 
     // Motion profiles and feedforwards run in the closed loop controller, on the SystemCore.
-    m_expoProfile = config.getExponentialProfile().map(ExponentialProfile::new);
-    m_trapezoidProfile = config.getTrapezoidProfile().map(TrapezoidProfile::new);
+    m_expoProfileConstraints = config.getExponentialProfile();
+    m_trapezoidProfileConstraints = config.getTrapezoidProfile();
     for (var closedLoopControlSlot : ClosedLoopControllerSlot.values()) {
       config.getPID(closedLoopControlSlot);
       config.getArmFeedforward(closedLoopControlSlot);
@@ -836,12 +836,12 @@ public class A301Wrapper extends SmartMotorController {
    */
   @Override
   public void setMotionProfileMaxVelocity(LinearVelocity maxVelocity) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints = new Constraints(maxVelocity.in(MetersPerSecond),
           m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
@@ -858,13 +858,13 @@ public class A301Wrapper extends SmartMotorController {
    */
   @Override
   public void setMotionProfileMaxAcceleration(LinearAcceleration maxAcceleration) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints =
           new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity,
               maxAcceleration.in(MetersPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
@@ -875,12 +875,12 @@ public class A301Wrapper extends SmartMotorController {
 
   @Override
   public void setMotionProfileMaxVelocity(AngularVelocity maxVelocity) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints = new Constraints(maxVelocity.in(RotationsPerSecond),
           m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
@@ -891,13 +891,13 @@ public class A301Wrapper extends SmartMotorController {
 
   @Override
   public void setMotionProfileMaxAcceleration(AngularAcceleration maxAcceleration) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints =
           new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity,
               maxAcceleration.in(RotationsPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
@@ -910,13 +910,13 @@ public class A301Wrapper extends SmartMotorController {
   public void setMotionProfileMaxJerk(Velocity<AngularAccelerationUnit> maxJerk) {
     // Only meaningful when the trapezoid profile is velocity based, where its velocity is the
     // mechanism's acceleration and its acceleration the mechanism's jerk.
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints =
           new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity,
               maxJerk.in(RotationsPerSecondPerSecond.per(Second)));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
@@ -928,7 +928,7 @@ public class A301Wrapper extends SmartMotorController {
   @Override
   public void setExponentialProfile(
       OptionalDouble kV, OptionalDouble kA, Optional<Voltage> maxInput) {
-    if (m_expoProfile.isPresent() && m_config.getExponentialProfile().isPresent()) {
+    if (m_expoProfileConstraints.isPresent() && m_config.getExponentialProfile().isPresent()) {
       var exp = m_config.getExponentialProfile().get();
       // kV and kA are in the profile's units, like its constraints.
       var defaultkV = -exp.A / exp.B;
@@ -940,7 +940,7 @@ public class A301Wrapper extends SmartMotorController {
               kA.orElse(defaultkA));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withExponentialProfile(constraints);
-      m_expoProfile = Optional.of(new ExponentialProfile(constraints));
+      m_expoProfileConstraints = Optional.of(constraints);
       m_looseFollowers.ifPresent(smcs -> {
         for (var f : smcs) {
           f.setExponentialProfile(kV, kA, maxInput);

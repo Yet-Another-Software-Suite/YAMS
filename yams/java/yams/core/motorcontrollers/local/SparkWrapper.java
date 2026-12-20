@@ -458,8 +458,8 @@ public class SparkWrapper extends SmartMotorController {
    * adds the gravity itself.
    */
   private void iterateSimulatedArmGravity() {
-    final boolean simulatingMaxMotion = m_trapezoidProfile.isPresent() && !m_config.getVelocityTrapezoidalProfileInUse();
-    if (!RobotBase.isSimulation() || m_config.getArmFeedforward(m_slot).isEmpty() || setpointPosition.isEmpty() || simulatingMaxMotion || m_expoProfile.isPresent() || usesSystemCoreController()) {
+    final boolean simulatingMaxMotion = m_trapezoidProfileConstraints.isPresent() && !m_config.getVelocityTrapezoidalProfileInUse();
+    if (!RobotBase.isSimulation() || m_config.getArmFeedforward(m_slot).isEmpty() || setpointPosition.isEmpty() || simulatingMaxMotion || m_expoProfileConstraints.isPresent() || usesSystemCoreController()) {
       return;
     }
     final Angle setpoint = setpointPosition.get();
@@ -477,7 +477,7 @@ public class SparkWrapper extends SmartMotorController {
    * profile, nor an arm's kCos in simulation.
    */
   private void iterateSimulatedMaxMotionPosition() {
-    if (!(RobotBase.isSimulation() && m_trapezoidProfile.isPresent() && !m_config.getVelocityTrapezoidalProfileInUse() && m_expoProfile.isEmpty() && !usesSystemCoreController()) || setpointPosition.isEmpty()) {
+    if (!(RobotBase.isSimulation() && m_trapezoidProfileConstraints.isPresent() && !m_config.getVelocityTrapezoidalProfileInUse() && m_expoProfileConstraints.isEmpty() && !usesSystemCoreController()) || setpointPosition.isEmpty()) {
       m_simMaxMotionState = Optional.empty();
       return;
     }
@@ -489,11 +489,11 @@ public class SparkWrapper extends SmartMotorController {
     // The profile runs in mechanism rotations, like MAXMotion; a linear profile's constraints are in
     // meters.
     final Constraints constraints = m_config.getTrapezoidProfile().orElseThrow();
-    final TrapezoidProfile profile = m_config.getLinearClosedLoopControllerUse()
-                                     ? new TrapezoidProfile(new Constraints(m_config.convertToMechanism(MetersPerSecond.of(constraints.maxVelocity)).in(RotationsPerSecond),
-                                                                            m_config.convertToMechanism(MetersPerSecondPerSecond.of(constraints.maxAcceleration)).in(RotationsPerSecondPerSecond)))
-                                     : m_trapezoidProfile.get();
-    final TrapezoidProfile.State next = profile.calculate(m_config.getSimulationPeriod().in(Seconds), state, new TrapezoidProfile.State(goal.in(Rotations), 0));
+    final Constraints profileConstraints = m_config.getLinearClosedLoopControllerUse()
+                                     ? new Constraints(m_config.convertToMechanism(MetersPerSecond.of(constraints.maxVelocity)).in(RotationsPerSecond),
+                                                                            m_config.convertToMechanism(MetersPerSecondPerSecond.of(constraints.maxAcceleration)).in(RotationsPerSecondPerSecond))
+                                     : m_trapezoidProfileConstraints.get();
+    final TrapezoidProfile.State next = stepTrapezoidProfile(profileConstraints, m_config.getSimulationPeriod().in(Seconds), state, new TrapezoidProfile.State(goal.in(Rotations), 0));
     m_simMaxMotionState = Optional.of(next);
 
     double kV = 0;
@@ -659,8 +659,8 @@ public class SparkWrapper extends SmartMotorController {
     setpointFeedforwardForce = Optional.empty();
     setpointPosition = Optional.ofNullable(angle);
     // While simulating MAXMotion, simIterate() follows the profile to this setpoint instead.
-    final boolean simulatingMaxMotion = RobotBase.isSimulation() && m_trapezoidProfile.isPresent() && !m_config.getVelocityTrapezoidalProfileInUse();
-    if (m_expoProfile.isEmpty() && !usesSystemCoreController() && angle != null && !simulatingMaxMotion) {
+    final boolean simulatingMaxMotion = RobotBase.isSimulation() && m_trapezoidProfileConstraints.isPresent() && !m_config.getVelocityTrapezoidalProfileInUse();
+    if (m_expoProfileConstraints.isEmpty() && !usesSystemCoreController() && angle != null && !simulatingMaxMotion) {
       useVelocityGains(false);
       // The SPARK wraps the setpoint over the continuous wrapping range itself.
       configureSpark(() -> m_sparkPidController.setSetpoint(angle.times(m_mechanismToFeedbackSensorRatio).in(Rotations), m_positionControlType, m_closedLoopSlot));
@@ -803,10 +803,10 @@ public class SparkWrapper extends SmartMotorController {
 
     // Handle motion profile
     m_config.getExponentialProfile().ifPresent(expProfile -> {
-      m_expoProfile = Optional.of(new ExponentialProfile(expProfile));
+      m_expoProfileConstraints = Optional.of(expProfile);
     });
     m_config.getTrapezoidProfile().ifPresent(trapProfile -> {
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(trapProfile));
+      m_trapezoidProfileConstraints = Optional.of(trapProfile);
       m_sparkBaseConfig.closedLoop.maxMotion.positionMode(MAXMotionPositionMode.kMAXMotionTrapezoidal);
       if (m_config.getLinearClosedLoopControllerUse()) {
         m_sparkBaseConfig.closedLoop.maxMotion.cruiseVelocity(m_config.convertToMechanism(MetersPerSecond.of(trapProfile.maxVelocity)).times(m_mechanismToFeedbackSensorRatio).in(RPM)).maxAcceleration(m_config.convertToMechanism(MetersPerSecondPerSecond.of(trapProfile.maxAcceleration)).times(m_mechanismToFeedbackSensorRatio).in(
@@ -816,7 +816,7 @@ public class SparkWrapper extends SmartMotorController {
       }
       m_positionControlType = ControlType.kMAXMotionPositionControl;
       m_velocityControlType = ControlType.kMAXMotionVelocityControl;
-      if (RobotBase.isSimulation() && !m_config.getVelocityTrapezoidalProfileInUse() && m_expoProfile.isEmpty() && !usesSystemCoreController()) {
+      if (RobotBase.isSimulation() && !m_config.getVelocityTrapezoidalProfileInUse() && m_expoProfileConstraints.isEmpty() && !usesSystemCoreController()) {
         // REVLib's MAXMotion simulation does not follow the profile (REVLib 2027.0.0-alpha-7): it
         // passes the cruise velocity and the setpoint. In simulation, simIterate() runs the profile
         // and the SPARK holds each point of it with position control instead.
@@ -825,7 +825,7 @@ public class SparkWrapper extends SmartMotorController {
     });
 
     // Handle closed loop controller thread
-    if (m_expoProfile.isPresent() || usesSystemCoreController()) {
+    if (m_expoProfileConstraints.isPresent() || usesSystemCoreController()) {
       m_systemCoreClosedLoopAlert.ifPresent(alert -> alert.set(true));
       iterateClosedLoopController();
 
@@ -1094,22 +1094,22 @@ public class SparkWrapper extends SmartMotorController {
       throw new SmartMotorControllerConfigurationException("External encoder gearing is not supported when there is no external encoder", "External encoder gearing could not be set", "withExternalEncoderGearing");
     }
 
-    if (config.getClosedLoopControlPeriod().isPresent() && m_expoProfile.isEmpty() && !usesSystemCoreController()) {
+    if (config.getClosedLoopControlPeriod().isPresent() && m_expoProfileConstraints.isEmpty() && !usesSystemCoreController()) {
       throw new SmartMotorControllerConfigurationException("Closed loop control period is unsupported without Exponential Profiles", "Closed loop control period does not take affect", ".withClosedLoopControlPeriod");
     }
 
-    if (config.getClosedLoopControllerMaximumVoltage().isPresent() && m_expoProfile.isEmpty() && !usesSystemCoreController()) {
+    if (config.getClosedLoopControllerMaximumVoltage().isPresent() && m_expoProfileConstraints.isEmpty() && !usesSystemCoreController()) {
       throw new SmartMotorControllerConfigurationException("Closed loop controller maximum voltage is only available for Exponential Profiled " + "closed loop controllers", "Closed loop controller maximum voltage could not be applied",
           "withClosedLoopControllerMaximumVoltage");
     }
 
     // The cutoff is checked by iterateClosedLoopController(), which only runs with an exponential
     // profile or a SystemCore controller: a trapezoidal profile runs on the SPARK and never reaches it.
-    if (config.getTemperatureCutoff().isPresent() && m_expoProfile.isEmpty() && !usesSystemCoreController()) {
+    if (config.getTemperatureCutoff().isPresent() && m_expoProfileConstraints.isEmpty() && !usesSystemCoreController()) {
       throw new SmartMotorControllerConfigurationException("Temperature cutoff is only available for exponentially profiled or LQR closed loop controllers", "Temperature cutoff could not be applied", "withTemperatureCutoff");
     }
 
-    if (config.getFeedbackSynchronizationThreshold().isPresent() && m_expoProfile.isEmpty() && !usesSystemCoreController()) {
+    if (config.getFeedbackSynchronizationThreshold().isPresent() && m_expoProfileConstraints.isEmpty() && !usesSystemCoreController()) {
       throw new SmartMotorControllerConfigurationException("Feedback synchronization threshold is only available for exponentially profiled closed " + "loop controllers", "Feedback synchronization threshold could not be applied",
           "withFeedbackSynchronizationThreshold");
     }
@@ -1347,11 +1347,11 @@ public class SparkWrapper extends SmartMotorController {
    */
   @Override
   public void setMotionProfileMaxVelocity(LinearVelocity maxVelocity) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints = new Constraints(maxVelocity.in(MetersPerSecond), m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     m_sparkBaseConfig.closedLoop.maxMotion.cruiseVelocity(m_config.convertToMechanism(maxVelocity).times(m_mechanismToFeedbackSensorRatio).in(RPM));
     m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
@@ -1370,11 +1370,11 @@ public class SparkWrapper extends SmartMotorController {
    */
   @Override
   public void setMotionProfileMaxAcceleration(LinearAcceleration maxAcceleration) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints = new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity, maxAcceleration.in(MetersPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     m_sparkBaseConfig.closedLoop.maxMotion.maxAcceleration(m_config.convertToMechanism(maxAcceleration).times(m_mechanismToFeedbackSensorRatio).in(RPM.per(Second)));
     m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
@@ -1387,11 +1387,11 @@ public class SparkWrapper extends SmartMotorController {
 
   @Override
   public void setMotionProfileMaxVelocity(AngularVelocity maxVelocity) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints = new Constraints(maxVelocity.in(RotationsPerSecond), m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     m_sparkBaseConfig.closedLoop.maxMotion.cruiseVelocity(maxVelocity.times(m_mechanismToFeedbackSensorRatio).in(RPM));
     m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
@@ -1404,11 +1404,11 @@ public class SparkWrapper extends SmartMotorController {
 
   @Override
   public void setMotionProfileMaxAcceleration(AngularAcceleration maxAcceleration) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints = new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity, maxAcceleration.in(RotationsPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     m_sparkBaseConfig.closedLoop.maxMotion.maxAcceleration(maxAcceleration.times(m_mechanismToFeedbackSensorRatio).in(RPM.per(Second)));
     m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
@@ -1426,11 +1426,11 @@ public class SparkWrapper extends SmartMotorController {
     // maxVelocity == maxAcceleration
     // maxAcceleration == maxJerk
     // TODO: Find a way to throw a wanring on this if trapezoidal profile isnt velocity based.
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints = new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity, maxJerk.in(RotationsPerSecondPerSecond.per(Second)));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     m_sparkBaseConfig.closedLoop.maxMotion.maxAcceleration(maxJerk.in(RPM.per(Second).per(Second)));
     m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, RobotState.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
@@ -1450,7 +1450,7 @@ public class SparkWrapper extends SmartMotorController {
    */
   @Override
   public void setExponentialProfile(OptionalDouble kV, OptionalDouble kA, Optional<Voltage> maxInput) {
-    if (m_expoProfile.isPresent() && m_config.getExponentialProfile().isPresent()) {
+    if (m_expoProfileConstraints.isPresent() && m_config.getExponentialProfile().isPresent()) {
       var exp = m_config.getExponentialProfile().get();
       // kV and kA are in the profile's units, like its constraints.
       var defaultkV = -exp.A / exp.B;
@@ -1459,7 +1459,7 @@ public class SparkWrapper extends SmartMotorController {
       final ExponentialProfile.Constraints constraints = ExponentialProfile.Constraints.fromCharacteristics(maxInput.orElse(Volts.of(defaultMaxInput)).in(Volts), kV.orElse(defaultkV), kA.orElse(defaultkA));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withExponentialProfile(constraints);
-      m_expoProfile = Optional.of(new ExponentialProfile(constraints));
+      m_expoProfileConstraints = Optional.of(constraints);
       m_looseFollowers.ifPresent(smcs -> {
         for (var f : smcs) {
           f.setExponentialProfile(kV, kA, maxInput);

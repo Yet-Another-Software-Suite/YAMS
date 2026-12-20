@@ -89,10 +89,6 @@ public class ExponentialProfilePIDController {
    */
   private final PIDController                controller;
   /**
-   * The wrapped profile.
-   */
-  private ExponentialProfile                 profile      = null;
-  /**
    * The current state from {@link ExponentialProfile}
    */
   private ExponentialProfile.State           currentState = new State();
@@ -118,7 +114,6 @@ public class ExponentialProfilePIDController {
   public ExponentialProfilePIDController(PIDController controller, Constraints constraints) {
     this.controller = controller;
     this.constraints = constraints;
-    this.profile = new ExponentialProfile(constraints);
   }
 
   /**
@@ -302,7 +297,6 @@ public class ExponentialProfilePIDController {
    */
   public void setConstraints(Constraints constraints) {
     this.constraints = constraints;
-    profile = new ExponentialProfile(constraints);
   }
 
   /**
@@ -410,7 +404,8 @@ public class ExponentialProfilePIDController {
     timer.start();
     var feedback = controller.calculate(measurementPosition, currentState.position);
     nextState.ifPresent(state -> currentState = state);
-    nextState = Optional.of(profile.calculate(loopTime.in(Seconds), currentState, new State(setpointPosition, setpointVelocity)));
+    var sample = ExponentialProfile.generate(constraints, currentState, new State(setpointPosition, setpointVelocity)).sampleAt(loopTime.in(Seconds));
+    nextState = Optional.of(new State(sample.position, sample.velocity));
     return feedback;
   }
 

@@ -438,7 +438,7 @@ public class NovaWrapper extends SmartMotorController {
       // its soft limits itself.
       final double target = novaPositionTarget(angle);
       final MotorControlRequest request =
-          (m_trapezoidProfile.isPresent() ? MotorControl.motionProfile(target)
+          (m_trapezoidProfileConstraints.isPresent() ? MotorControl.motionProfile(target)
                                           : MotorControl.voltagePosition(target))
               .withSlot(m_novaSlot);
       m_nova.control(request);
@@ -521,20 +521,20 @@ public class NovaWrapper extends SmartMotorController {
    * absolute encoder geared to the mechanism. The SystemCore runs those instead, as it can any
    * closed loop.
    *
-   * @param config The config being applied. {@link #m_lqr}, {@link #m_adrc}, {@link #m_expoProfile}
-   *               and {@link #m_trapezoidProfile} are already set from it.
+   * @param config The config being applied. {@link #m_lqr}, {@link #m_adrc}, {@link #m_expoProfileConstraints}
+   *               and {@link #m_trapezoidProfileConstraints} are already set from it.
    * @return Whether the Nova runs the closed loop.
    */
   private boolean novaCanRunClosedLoop(SmartMotorControllerConfig<?> config) {
     final Optional<Angle> wrappingMax = config.getWrappingMax();
     final boolean continuousWrapping = config.isWrappingContinuous();
-    if (usesSystemCoreController() || m_expoProfile.isPresent()
-        || (m_trapezoidProfile.isPresent() && config.getVelocityTrapezoidalProfileInUse())) {
+    if (usesSystemCoreController() || m_expoProfileConstraints.isPresent()
+        || (m_trapezoidProfileConstraints.isPresent() && config.getVelocityTrapezoidalProfileInUse())) {
       return false;
     }
     // The Nova applies its motion profile slot's kS, kV, kA and kG only in a motion profile, not
     // in its plain position and velocity control.
-    if (m_trapezoidProfile.isEmpty() && hasFeedforward(config)) {
+    if (m_trapezoidProfileConstraints.isEmpty() && hasFeedforward(config)) {
       return false;
     }
     if (wrappingMax.isEmpty()) {
@@ -633,8 +633,8 @@ public class NovaWrapper extends SmartMotorController {
     m_pid = config.getPID(m_slot);
     applyADRCConfig(config);
     m_looseFollowers = config.getLooselyCoupledFollowers();
-    m_expoProfile = config.getExponentialProfile().map(ExponentialProfile::new);
-    m_trapezoidProfile = config.getTrapezoidProfile().map(TrapezoidProfile::new);
+    m_expoProfileConstraints = config.getExponentialProfile();
+    m_trapezoidProfileConstraints = config.getTrapezoidProfile();
     final boolean closedLoopMode = config.getMotorControllerMode() == ControlMode.CLOSED_LOOP;
     // Checked in open loop too, as it reads the options the config validation tracks.
     final boolean novaCanRunClosedLoop = novaCanRunClosedLoop(config);
@@ -642,7 +642,7 @@ public class NovaWrapper extends SmartMotorController {
     // Only when the feedforward is what keeps the loop off the Nova: an LQR, an ADRC or an
     // exponential profile runs on the SystemCore anyway.
     m_feedforwardWithoutProfileAlert.set(closedLoopMode && !usesSystemCoreController()
-        && m_expoProfile.isEmpty() && m_trapezoidProfile.isEmpty() && hasFeedforward(config));
+        && m_expoProfileConstraints.isEmpty() && m_trapezoidProfileConstraints.isEmpty() && hasFeedforward(config));
     m_novaSlot = m_slot == ClosedLoopControllerSlot.SLOT_1 ? Motor.Slot.SLOT1 : Motor.Slot.SLOT0;
     // Gains of a linear mechanism are per meter; the Nova's are per mechanism rotation.
     m_rotationsPerGainUnit = m_closedLoopOnNova && config.getLinearClosedLoopControllerUse()
@@ -1163,12 +1163,12 @@ public class NovaWrapper extends SmartMotorController {
    */
   @Override
   public void setMotionProfileMaxVelocity(LinearVelocity maxVelocity) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints = new Constraints(maxVelocity.in(MetersPerSecond),
           m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
       if (m_closedLoopOnNova) {
         final double novaMaxVelocity = constraints.maxVelocity * m_rotationsPerGainUnit;
         final double novaMaxAcceleration = constraints.maxAcceleration * m_rotationsPerGainUnit;
@@ -1192,13 +1192,13 @@ public class NovaWrapper extends SmartMotorController {
    */
   @Override
   public void setMotionProfileMaxAcceleration(LinearAcceleration maxAcceleration) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints =
           new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity,
               maxAcceleration.in(MetersPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
       if (m_closedLoopOnNova) {
         final double novaMaxVelocity = constraints.maxVelocity * m_rotationsPerGainUnit;
         final double novaMaxAcceleration = constraints.maxAcceleration * m_rotationsPerGainUnit;
@@ -1216,12 +1216,12 @@ public class NovaWrapper extends SmartMotorController {
 
   @Override
   public void setMotionProfileMaxVelocity(AngularVelocity maxVelocity) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints = new Constraints(maxVelocity.in(RotationsPerSecond),
           m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
       if (m_closedLoopOnNova) {
         final double novaMaxVelocity = constraints.maxVelocity * m_rotationsPerGainUnit;
         final double novaMaxAcceleration = constraints.maxAcceleration * m_rotationsPerGainUnit;
@@ -1239,13 +1239,13 @@ public class NovaWrapper extends SmartMotorController {
 
   @Override
   public void setMotionProfileMaxAcceleration(AngularAcceleration maxAcceleration) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints =
           new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity,
               maxAcceleration.in(RotationsPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
       if (m_closedLoopOnNova) {
         final double novaMaxVelocity = constraints.maxVelocity * m_rotationsPerGainUnit;
         final double novaMaxAcceleration = constraints.maxAcceleration * m_rotationsPerGainUnit;
@@ -1265,13 +1265,13 @@ public class NovaWrapper extends SmartMotorController {
   public void setMotionProfileMaxJerk(Velocity<AngularAccelerationUnit> maxJerk) {
     // Only meaningful when the trapezoid profile is velocity based, where its velocity is the
     // mechanism's acceleration and its acceleration the mechanism's jerk.
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints =
           new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity,
               maxJerk.in(RotationsPerSecondPerSecond.per(Second)));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
@@ -1283,7 +1283,7 @@ public class NovaWrapper extends SmartMotorController {
   @Override
   public void setExponentialProfile(
       OptionalDouble kV, OptionalDouble kA, Optional<Voltage> maxInput) {
-    if (m_expoProfile.isPresent() && m_config.getExponentialProfile().isPresent()) {
+    if (m_expoProfileConstraints.isPresent() && m_config.getExponentialProfile().isPresent()) {
       var exp = m_config.getExponentialProfile().get();
       // kV and kA are in the profile's units, like its constraints.
       var defaultkV = -exp.A / exp.B;
@@ -1295,7 +1295,7 @@ public class NovaWrapper extends SmartMotorController {
               kA.orElse(defaultkA));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withExponentialProfile(constraints);
-      m_expoProfile = Optional.of(new ExponentialProfile(constraints));
+      m_expoProfileConstraints = Optional.of(constraints);
       m_looseFollowers.ifPresent(smcs -> {
         for (var f : smcs) {
           f.setExponentialProfile(kV, kA, maxInput);
