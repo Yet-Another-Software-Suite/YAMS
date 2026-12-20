@@ -137,7 +137,15 @@ For example:
 <pre class="language-java"><code class="lang-java">config.withCenterOfRotation(Meters.of(0.3), Meters.of(0.3)); // forward, left
 </code></pre>
 
-It can be changed while driving: see [Center of Rotation](../swerve-input-stream/#center-of-rotation).
+You can also change it while driving, since the drive reads it every loop. For example, in Commands v2, to spin around the front left corner while a button is held:
+
+```java
+driverController.leftBumper()
+    .onTrue(Commands.runOnce(() -> drive.getConfig().withCenterOfRotation(Meters.of(0.3), Meters.of(0.3))))
+    .onFalse(Commands.runOnce(() -> drive.getConfig().withCenterOfRotation(Meters.of(0), Meters.of(0))));
+```
+
+`driverController` is your `CommandGamepad`, and `drive` is your YAMS `SwerveDrive`.
 
 ## Start and telemetry
 
