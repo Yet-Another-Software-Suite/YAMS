@@ -18,7 +18,7 @@ import static org.wpilib.units.Units.Seconds;
 // import com.revrobotics.spark.A301; // Needs REVLib
 // import com.revrobotics.spark.SparkFlex; // Needs REVLib
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import com.thrifty.nova.Nova;
 import java.util.Arrays;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
@@ -42,7 +42,7 @@ import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 // import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
-// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.NovaWrapper;
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
 // import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
@@ -108,11 +108,9 @@ public class HardStopTest {
   // }
   // End of what needs Phoenix 6.
 
-  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController nova(String label) {
-    // return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(config(label), false));
-  // }
-  // End of what needs ThriftyLib.
+  private static SmartMotorController nova(String label) {
+    return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(config(label), false));
+  }
 
   // Needs REVLib: uncomment with its 2027.1 beta vendordep.
   // private static SmartMotorController a301(String label) {
@@ -135,9 +133,7 @@ public class HardStopTest {
       // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
       // Arguments.of("TalonFX", (Supplier<SmartMotorController>) () -> talonFX("TalonFX(hardStop)[" + offset + "]")),
       // End of what needs Phoenix 6.
-      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of("Nova", (Supplier<SmartMotorController>) () -> nova("Nova(hardStop)[" + offset + "]")),
-      // End of what needs ThriftyLib.
+      Arguments.of("Nova", (Supplier<SmartMotorController>) () -> nova("Nova(hardStop)[" + offset + "]")),
       // Needs REVLib: uncomment with its 2027.1 beta vendordep.
       // Arguments.of("A301", (Supplier<SmartMotorController>) () -> a301("A301(hardStop)[" + offset + "]")),
       // End of what needs REVLib.

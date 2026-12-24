@@ -29,8 +29,8 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.hardware.TalonFXS;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
-// import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import com.thrifty.canEncoder.CanEncoder;
+import com.thrifty.nova.Nova;
 import java.lang.management.ManagementFactory;
 import java.lang.management.ThreadMXBean;
 import java.time.Duration;
@@ -79,7 +79,7 @@ import yams.core.mechanisms.swerve.SwerveModule;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.YMotors;
 import yams.core.motorcontrollers.local.A301Wrapper;
-// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.NovaWrapper;
 import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.motorcontrollers.remote.TalonFXSWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
@@ -111,7 +111,7 @@ public class SwerveDriveTest {
     SPARK_FLEX,
     TALON_FXS,
     TALON_FX,
-    // NOVA, // Needs ThriftyLib
+    NOVA,
     A301,
   }
 
@@ -140,7 +140,7 @@ public class SwerveDriveTest {
   private static final Motor SFLEX = Motor.SPARK_FLEX;
   private static final Motor TFXS = Motor.TALON_FXS;
   private static final Motor TFX = Motor.TALON_FX;
-  // private static final Motor NOVA = Motor.NOVA; // Needs ThriftyLib
+  private static final Motor NOVA = Motor.NOVA;
   private static final Motor A301 = Motor.A301;
 
   /** TalonFX drive motors and SPARK MAX azimuth motors. */
@@ -166,14 +166,12 @@ public class SwerveDriveTest {
           "Pigeon2, mixed: SMAX/SMAX, SFLEX/SFLEX, TFXS/TFXS, TFX/TFX",
           new Motor[] {SMAX, SFLEX, TFXS, TFX},
           new Motor[] {SMAX, SFLEX, TFXS, TFX}),
-      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-      // Layout.uniform("Pigeon2, Nova drive, Nova azimuth", NOVA, NOVA),
-      // // A Nova paired with every other motor controller, as the drive and as the azimuth.
-      // new Layout(
-          // "Pigeon2, mixed: NOVA/SMAX, SFLEX/NOVA, NOVA/TFXS, TFX/NOVA",
-          // new Motor[] {NOVA, SFLEX, NOVA, TFX},
-          // new Motor[] {SMAX, NOVA, TFXS, NOVA}),
-      // End of what needs ThriftyLib.
+      Layout.uniform("Pigeon2, Nova drive, Nova azimuth", NOVA, NOVA),
+      // A Nova paired with every other motor controller, as the drive and as the azimuth.
+      new Layout(
+          "Pigeon2, mixed: NOVA/SMAX, SFLEX/NOVA, NOVA/TFXS, TFX/NOVA",
+          new Motor[] {NOVA, SFLEX, NOVA, TFX},
+          new Motor[] {SMAX, NOVA, TFXS, NOVA}),
       Layout.uniform("Pigeon2, A301 drive, A301 azimuth", A301, A301),
       // An A301 azimuth paired with every other motor controller's drive. An A301 drive has a
       // tenth of the others' power, so it drives only beside other A301s: next to them it would
@@ -264,16 +262,14 @@ public class SwerveDriveTest {
           case SparkFlex spark -> spark.close();
           case TalonFXS talon -> talon.close();
           case TalonFX talon -> talon.close();
-          // case Nova nova -> nova.close(); // Needs ThriftyLib
+          case Nova nova -> nova.close();
           case com.revrobotics.spark.A301 a301 -> a301.close();
           default -> {}
         }
         smc.getConfig().getExternalEncoder().ifPresent(encoder -> {
-          // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-          // if (encoder instanceof CanEncoder canEncoder) {
-            // canEncoder.close();
-          // }
-          // End of what needs ThriftyLib.
+          if (encoder instanceof CanEncoder canEncoder) {
+            canEncoder.close();
+          }
         });
       }
       DeviceCreator.silence(pigeon);
@@ -296,7 +292,7 @@ public class SwerveDriveTest {
   private static DCMotor dcMotor(Motor motor) {
     return switch (motor) {
       case SPARK_MAX, TALON_FXS -> DCMotor.getNeo(1);
-      // case NOVA -> DCMotor.getNeo(1); // Needs ThriftyLib
+      case NOVA -> DCMotor.getNeo(1);
       case SPARK_FLEX -> DCMotor.getNeoVortex(1);
       case TALON_FX -> DCMotor.getKrakenX60(1);
       case A301 -> YMotors.getA301(1);
@@ -316,7 +312,7 @@ public class SwerveDriveTest {
               new TalonFXSWrapper(DeviceCreator.createTalonFXS(), dcMotor(motor), config);
           case TALON_FX ->
               new TalonFXWrapper(DeviceCreator.createTalonFX(), dcMotor(motor), config);
-          // case NOVA -> new NovaWrapper(DeviceCreator.createNova(), dcMotor(motor), DeviceCreator.withNovaProfile(config, true)); // Needs ThriftyLib
+          case NOVA -> new NovaWrapper(DeviceCreator.createNova(), dcMotor(motor), DeviceCreator.withNovaProfile(config, true));
         };
     hardware.motorControllers.add(smc);
     return smc;
@@ -395,16 +391,14 @@ public class SwerveDriveTest {
             .withGearing(new MechanismGearing(GearBox.fromReductionStages(azimuthReduction(azimuthMotor))))
             .withStatorCurrentLimit(Amps.of(40))
             .withTelemetry(name + "Azimuth", TelemetryVerbosity.LOW);
-    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-    // if (azimuthMotor == Motor.NOVA) {
-      // // A Nova wraps only over [0, 1) rotations of an absolute encoder on the mechanism, here a
-      // // Thrifty CAN QuadratureEncoder on the azimuth.
-      // azimuthCfg
-          // .withExternalEncoder(DeviceCreator.createCanEncoder())
-          // .withUseExternalFeedbackEncoder(true)
-          // .withContinuousWrapping(Rotations.of(0), Rotations.of(1));
-    // }
-    // End of what needs ThriftyLib.
+    if (azimuthMotor == Motor.NOVA) {
+      // A Nova wraps only over [0, 1) rotations of an absolute encoder on the mechanism, here a
+      // Thrifty CAN QuadratureEncoder on the azimuth.
+      azimuthCfg
+          .withExternalEncoder(DeviceCreator.createCanEncoder())
+          .withUseExternalFeedbackEncoder(true)
+          .withContinuousWrapping(Rotations.of(0), Rotations.of(1));
+    }
     SwerveModuleConfig moduleCfg =
         new SwerveModuleConfig(
                 createMotor(hardware, driveMotor, driveCfg),

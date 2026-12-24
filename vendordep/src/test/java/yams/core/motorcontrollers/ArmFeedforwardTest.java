@@ -16,7 +16,7 @@ import static org.wpilib.units.Units.Volts;
 // import com.revrobotics.spark.A301; // Needs REVLib
 // import com.revrobotics.spark.SparkFlex; // Needs REVLib
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import com.thrifty.nova.Nova;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
@@ -39,7 +39,7 @@ import yams.core.math.LQRController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 // import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
-// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.NovaWrapper;
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
 // import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
@@ -117,18 +117,16 @@ public class ArmFeedforwardTest {
                 // }
               // }),
       // End of what needs Phoenix 6.
-      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-      // new Case(
-          // "Nova",
-          // cfg ->
-              // new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), cfg) {
-                // @Override
-                // public void setVoltage(Voltage voltage) {
-                  // commandedVolts.set(voltage.in(Volts));
-                  // super.setVoltage(voltage);
-                // }
-              // }),
-      // End of what needs ThriftyLib.
+      new Case(
+          "Nova",
+          cfg ->
+              new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), cfg) {
+                @Override
+                public void setVoltage(Voltage voltage) {
+                  commandedVolts.set(voltage.in(Volts));
+                  super.setVoltage(voltage);
+                }
+              }),
       // Needs REVLib: uncomment with its 2027.1 beta vendordep.
       // new Case(
           // "A301",

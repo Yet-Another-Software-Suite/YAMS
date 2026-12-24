@@ -19,8 +19,8 @@ import static org.wpilib.units.Units.Volts;
 // import com.ctre.phoenix6.configs.Slot0Configs; // Needs Phoenix 6
 // import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
-// import com.thrifty.core.MotorConfig.MPGravityType; // Needs ThriftyLib
+import com.thrifty.nova.Nova;
+import com.thrifty.core.MotorConfig.MPGravityType;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.DoubleSupplier;
 import org.junit.jupiter.api.AfterEach;
@@ -37,7 +37,7 @@ import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 // import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
-// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.NovaWrapper;
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -144,21 +144,19 @@ public class ClosedLoopGainUnitsTest {
     assertEquals(kSystemCoreKa * accelerationRotationsPerSecondSquared, commandedVolts.get(), 0.1, "volts from kA per rotation per second squared");
   }
 
-  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-  // /** A Nova's velocity profile runs on the SystemCore. */
-  // @Test
-  // void systemCoreUsesArmGainsPerRotation() {
-    // final AtomicReference<Double> commandedVolts = new AtomicReference<>(Double.NaN);
-    // final var smc = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), systemCoreArmConfig("Nova")) {
-      // @Override
-      // public void setVoltage(Voltage voltage) {
-        // commandedVolts.set(voltage.in(Volts));
-        // super.setVoltage(voltage);
-      // }
-    // };
-    // assertSystemCoreUsesArmGainsPerRotation(smc, commandedVolts);
-  // }
-  // End of what needs ThriftyLib.
+  /** A Nova's velocity profile runs on the SystemCore. */
+  @Test
+  void systemCoreUsesArmGainsPerRotation() {
+    final AtomicReference<Double> commandedVolts = new AtomicReference<>(Double.NaN);
+    final var smc = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), systemCoreArmConfig("Nova")) {
+      @Override
+      public void setVoltage(Voltage voltage) {
+        commandedVolts.set(voltage.in(Volts));
+        super.setVoltage(voltage);
+      }
+    };
+    assertSystemCoreUsesArmGainsPerRotation(smc, commandedVolts);
+  }
 
   // Needs REVLib: uncomment with its 2027.1 beta vendordep.
   // /** An A301's closed loop always runs on the SystemCore. */
@@ -225,58 +223,52 @@ public class ClosedLoopGainUnitsTest {
   // }
   // End of what needs REVLib.
 
-  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-  // /** Wait for the Nova to report a value it was configured with. */
-  // private static void assertNova(double expected, DoubleSupplier actual, String what) throws InterruptedException {
-    // assertTrue(
-        // AbsoluteEncoderCases.eventually(() -> Math.abs(actual.getAsDouble() - expected) <= 1e-4 * Math.max(1, Math.abs(expected))),
-        // what + ": expected " + expected + " on the Nova but was " + actual.getAsDouble());
-  // }
-  // End of what needs ThriftyLib.
+  /** Wait for the Nova to report a value it was configured with. */
+  private static void assertNova(double expected, DoubleSupplier actual, String what) throws InterruptedException {
+    assertTrue(
+        AbsoluteEncoderCases.eventually(() -> Math.abs(actual.getAsDouble() - expected) <= 1e-4 * Math.max(1, Math.abs(expected))),
+        what + ": expected " + expected + " on the Nova but was " + actual.getAsDouble());
+  }
 
-  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-  // /**
-   // * The Nova runs the closed loop in mechanism rotations, with its sensor-to-mechanism ratio, so an
-   // * arm's gains, integral and derivative too, are sent per rotation as they are. Its feedforward is its motion profile's, with cosine gravity.
-   // */
-  // @Test
-  // void novaGetsArmGainsPerMechanismRotation() throws InterruptedException {
-    // // final Nova nova = DeviceCreator.createNova(); // Needs ThriftyLib
-    // new NovaWrapper(nova, DCMotor.getNeo(1),
-        // config("Nova arm")
-            // .withClosedLoopController(8, 2, 0.5)
-            // .withFeedforward(new ArmFeedforward(0.1, 0.2, kVVoltsPerRotationPerSecond, kAVoltsPerRotationPerSecondSquared))
-            // .withTrapezoidalProfile(RotationsPerSecond.of(2), RotationsPerSecondPerSecond.of(4)));
-    // final var status = nova.status();
-    // assertNova(kGearRatio, status::getSensorToMechanismRatio, "motor rotations per mechanism rotation");
-    // assertNova(8, status.Pid0::getP, "kP per mechanism rotation");
-    // assertNova(2, status.Pid0::getI, "kI per second");
-    // assertNova(0.5, status.Pid0::getD, "kD per second");
-    // assertNova(2, status.Mp0::getMaxVel, "maximum velocity in rotations per second");
-    // assertNova(4, status.Mp0::getMaxAccel, "maximum acceleration in rotations per second squared");
-    // assertNova(kVVoltsPerRotationPerSecond, status.Mp0::getKV, "kV per rotation per second");
-    // assertNova(kAVoltsPerRotationPerSecondSquared, status.Mp0::getKA, "kA per rotation per second squared");
-    // assertNova(0.1, status.Mp0::getKS, "kS is in volts");
-    // assertNova(0.2, status.Mp0::getKG, "kG is in volts");
-    // assertEquals(MPGravityType.COSINE, status.Mp0.getGravType(), "an arm's gravity is cosine");
-  // }
-  // End of what needs ThriftyLib.
+  /**
+   * The Nova runs the closed loop in mechanism rotations, with its sensor-to-mechanism ratio, so an
+   * arm's gains, integral and derivative too, are sent per rotation as they are. Its feedforward is its motion profile's, with cosine gravity.
+   */
+  @Test
+  void novaGetsArmGainsPerMechanismRotation() throws InterruptedException {
+    final Nova nova = DeviceCreator.createNova();
+    new NovaWrapper(nova, DCMotor.getNeo(1),
+        config("Nova arm")
+            .withClosedLoopController(8, 2, 0.5)
+            .withFeedforward(new ArmFeedforward(0.1, 0.2, kVVoltsPerRotationPerSecond, kAVoltsPerRotationPerSecondSquared))
+            .withTrapezoidalProfile(RotationsPerSecond.of(2), RotationsPerSecondPerSecond.of(4)));
+    final var status = nova.status();
+    assertNova(kGearRatio, status::getSensorToMechanismRatio, "motor rotations per mechanism rotation");
+    assertNova(8, status.Pid0::getP, "kP per mechanism rotation");
+    assertNova(2, status.Pid0::getI, "kI per second");
+    assertNova(0.5, status.Pid0::getD, "kD per second");
+    assertNova(2, status.Mp0::getMaxVel, "maximum velocity in rotations per second");
+    assertNova(4, status.Mp0::getMaxAccel, "maximum acceleration in rotations per second squared");
+    assertNova(kVVoltsPerRotationPerSecond, status.Mp0::getKV, "kV per rotation per second");
+    assertNova(kAVoltsPerRotationPerSecondSquared, status.Mp0::getKA, "kA per rotation per second squared");
+    assertNova(0.1, status.Mp0::getKS, "kS is in volts");
+    assertNova(0.2, status.Mp0::getKG, "kG is in volts");
+    assertEquals(MPGravityType.COSINE, status.Mp0.getGravType(), "an arm's gravity is cosine");
+  }
 
-  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-  // /** An elevator's gains and feedforward are per meter; the Nova's per mechanism rotation. */
-  // @Test
-  // void novaGetsElevatorGainsPerMechanismRotation() throws InterruptedException {
-    // // final Nova nova = DeviceCreator.createNova(); // Needs ThriftyLib
-    // new NovaWrapper(nova, DCMotor.getNeo(1),
-        // elevatorConfig("Nova elevator").withTrapezoidalProfile(MetersPerSecond.of(1), MetersPerSecondPerSecond.of(2)));
-    // final var status = nova.status();
-    // assertNova(kPVoltsPerMeter / mechanismRotationsPerMeter(), status.Pid0::getP, "kP per mechanism rotation");
-    // assertNova(1 * mechanismRotationsPerMeter(), status.Mp0::getMaxVel, "maximum velocity in mechanism rotations per second");
-    // assertNova(kVVoltsPerMeterPerSecond / mechanismRotationsPerMeter(), status.Mp0::getKV, "kV per mechanism rotation per second");
-    // assertNova(kAVoltsPerMeterPerSecondSquared / mechanismRotationsPerMeter(), status.Mp0::getKA, "kA per mechanism rotation per second squared");
-    // assertNova(0.1, status.Mp0::getKS, "kS is in volts");
-    // assertNova(0.2, status.Mp0::getKG, "kG is in volts");
-    // assertEquals(MPGravityType.CONSTANT, status.Mp0.getGravType(), "an elevator's gravity is constant");
-  // }
-  // End of what needs ThriftyLib.
+  /** An elevator's gains and feedforward are per meter; the Nova's per mechanism rotation. */
+  @Test
+  void novaGetsElevatorGainsPerMechanismRotation() throws InterruptedException {
+    final Nova nova = DeviceCreator.createNova();
+    new NovaWrapper(nova, DCMotor.getNeo(1),
+        elevatorConfig("Nova elevator").withTrapezoidalProfile(MetersPerSecond.of(1), MetersPerSecondPerSecond.of(2)));
+    final var status = nova.status();
+    assertNova(kPVoltsPerMeter / mechanismRotationsPerMeter(), status.Pid0::getP, "kP per mechanism rotation");
+    assertNova(1 * mechanismRotationsPerMeter(), status.Mp0::getMaxVel, "maximum velocity in mechanism rotations per second");
+    assertNova(kVVoltsPerMeterPerSecond / mechanismRotationsPerMeter(), status.Mp0::getKV, "kV per mechanism rotation per second");
+    assertNova(kAVoltsPerMeterPerSecondSquared / mechanismRotationsPerMeter(), status.Mp0::getKA, "kA per mechanism rotation per second squared");
+    assertNova(0.1, status.Mp0::getKS, "kS is in volts");
+    assertNova(0.2, status.Mp0::getKG, "kG is in volts");
+    assertEquals(MPGravityType.CONSTANT, status.Mp0.getGravType(), "an elevator's gravity is constant");
+  }
 }

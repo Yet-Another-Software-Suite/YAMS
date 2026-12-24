@@ -19,7 +19,7 @@ import static org.wpilib.units.Units.Volts;
 // import com.revrobotics.spark.A301; // Needs REVLib
 // import com.revrobotics.spark.SparkFlex; // Needs REVLib
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import com.thrifty.nova.Nova;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Stream;
@@ -46,7 +46,7 @@ import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 // import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
-// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.NovaWrapper;
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
 // import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
@@ -116,7 +116,7 @@ public class ShooterTest {
       }
       // SparkMax smax = DeviceCreator.createSparkMax(); // Needs REVLib
       // SparkFlex sflex = DeviceCreator.createSparkFlex(); // Needs REVLib
-      // Nova nova = DeviceCreator.createNova(); // Needs ThriftyLib
+      Nova nova = DeviceCreator.createNova();
       // TalonFXS tfxs = DeviceCreator.createTalonFXS(); // Needs Phoenix 6
       // TalonFX tfx = DeviceCreator.createTalonFX(); // Needs Phoenix 6
       // Needs REVLib: uncomment with its 2027.1 beta vendordep.
@@ -171,22 +171,20 @@ public class ShooterTest {
                               // "TalonFX(" + (40 + offset) + "[" + i + "]) Kraken",
                               // TelemetryVerbosity.HIGH)))));
       // End of what needs Phoenix 6.
-      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-      // smcList.add(
-          // Arguments.of(
-              // setupTestSubsystem(
-                  // new NovaWrapper(
-                      // nova,
-                      // DCMotor.getNeo(1),
-                      // // A Nova applies its feedforward only with a motion profile, and a velocity
-                      // // profile runs on the SystemCore.
-                      // ((yams.commands2.config.SmartMotorControllerConfig)
-                              // (i == 0 || i == 3 ? addVelocityProfile(smcConfig.clone()) : smcConfig.clone()))
-                          // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                          // .withTelemetry(
-                              // "Nova(" + (50 + offset) + "[" + i + "]) NEO",
-                              // TelemetryVerbosity.HIGH)))));
-      // End of what needs ThriftyLib.
+      smcList.add(
+          Arguments.of(
+              setupTestSubsystem(
+                  new NovaWrapper(
+                      nova,
+                      DCMotor.getNeo(1),
+                      // A Nova applies its feedforward only with a motion profile, and a velocity
+                      // profile runs on the SystemCore.
+                      ((yams.commands2.config.SmartMotorControllerConfig)
+                              (i == 0 || i == 3 ? addVelocityProfile(smcConfig.clone()) : smcConfig.clone()))
+                          .withSubsystem(new SmartMotorControllerTestSubsystem())
+                          .withTelemetry(
+                              "Nova(" + (50 + offset) + "[" + i + "]) NEO",
+                              TelemetryVerbosity.HIGH)))));
       // A shooter's A301 has the 3:1 launcher gearbox.
       // Needs REVLib: uncomment with its 2027.1 beta vendordep.
       // smcList.add(

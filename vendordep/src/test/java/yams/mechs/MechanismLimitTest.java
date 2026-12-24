@@ -18,7 +18,7 @@ import static org.wpilib.units.Units.Pounds;
 // import com.revrobotics.spark.A301; // Needs REVLib
 // import com.revrobotics.spark.SparkFlex; // Needs REVLib
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import com.thrifty.nova.Nova;
 import java.util.ArrayList;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterEach;
@@ -52,7 +52,7 @@ import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 // import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
-// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.NovaWrapper;
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
 // import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
@@ -234,18 +234,16 @@ public class MechanismLimitTest {
   // }
   // End of what needs Phoenix 6.
 
-  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController makePivotNova(Angle startPos, String label) {
-    // return setupTestSubsystem(
-        // new NovaWrapper(
-            // DeviceCreator.createNova(),
-            // DCMotor.getNeo(1),
-            // DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
-                    // pivotBase().withStartingPosition(startPos))
-                // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                // .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
-  // }
-  // End of what needs ThriftyLib.
+  private static SmartMotorController makePivotNova(Angle startPos, String label) {
+    return setupTestSubsystem(
+        new NovaWrapper(
+            DeviceCreator.createNova(),
+            DCMotor.getNeo(1),
+            DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
+                    pivotBase().withStartingPosition(startPos))
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
+  }
 
   // Needs REVLib: uncomment with its 2027.1 beta vendordep.
   // private static SmartMotorController makePivotA301(Angle startPos, String label) {
@@ -311,18 +309,16 @@ public class MechanismLimitTest {
   // }
   // End of what needs Phoenix 6.
 
-  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController makeArmNova(Angle startPos, String label) {
-    // return setupTestSubsystem(
-        // new NovaWrapper(
-            // DeviceCreator.createNova(),
-            // DCMotor.getNeo(1),
-            // DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
-                    // armBase().withStartingPosition(startPos))
-                // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                // .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
-  // }
-  // End of what needs ThriftyLib.
+  private static SmartMotorController makeArmNova(Angle startPos, String label) {
+    return setupTestSubsystem(
+        new NovaWrapper(
+            DeviceCreator.createNova(),
+            DCMotor.getNeo(1),
+            DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
+                    armBase().withStartingPosition(startPos))
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
+  }
 
   // Needs REVLib: uncomment with its 2027.1 beta vendordep.
   // private static SmartMotorController makeArmA301(Angle startPos, String label) {
@@ -388,18 +384,16 @@ public class MechanismLimitTest {
   // }
   // End of what needs Phoenix 6.
 
-  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController makeElevNova(Distance startHeight, String label) {
-    // return setupTestSubsystem(
-        // new NovaWrapper(
-            // DeviceCreator.createNova(),
-            // DCMotor.getNeo(1),
-            // DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
-                    // elevatorBase().withStartingPosition(startHeight))
-                // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                // .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
-  // }
-  // End of what needs ThriftyLib.
+  private static SmartMotorController makeElevNova(Distance startHeight, String label) {
+    return setupTestSubsystem(
+        new NovaWrapper(
+            DeviceCreator.createNova(),
+            DCMotor.getNeo(1),
+            DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
+                    elevatorBase().withStartingPosition(startHeight))
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
+  }
 
   // Needs REVLib: uncomment with its 2027.1 beta vendordep.
   // private static SmartMotorController makeElevA301(Distance startHeight, String label) {
@@ -455,9 +449,7 @@ public class MechanismLimitTest {
           // Arguments.of(
               // makePivotTalonFX(pos, "TalonFX(pMin" + sfx + ")[" + offset + "]"), expected));
       // End of what needs Phoenix 6.
-      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-      // args.add(Arguments.of(makePivotNova(pos, "Nova(pMin" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs ThriftyLib.
+      args.add(Arguments.of(makePivotNova(pos, "Nova(pMin" + sfx + ")[" + offset + "]"), expected));
       // Needs REVLib: uncomment with its 2027.1 beta vendordep.
       // args.add(Arguments.of(makePivotA301(pos, "A301(pMin" + sfx + ")[" + offset + "]"), expected));
       // End of what needs REVLib.
@@ -498,9 +490,7 @@ public class MechanismLimitTest {
           // Arguments.of(
               // makePivotTalonFX(pos, "TalonFX(pMax" + sfx + ")[" + offset + "]"), expected));
       // End of what needs Phoenix 6.
-      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-      // args.add(Arguments.of(makePivotNova(pos, "Nova(pMax" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs ThriftyLib.
+      args.add(Arguments.of(makePivotNova(pos, "Nova(pMax" + sfx + ")[" + offset + "]"), expected));
       // Needs REVLib: uncomment with its 2027.1 beta vendordep.
       // args.add(Arguments.of(makePivotA301(pos, "A301(pMax" + sfx + ")[" + offset + "]"), expected));
       // End of what needs REVLib.
@@ -540,9 +530,7 @@ public class MechanismLimitTest {
       // args.add(
           // Arguments.of(makeArmTalonFX(pos, "TalonFX(aMin" + sfx + ")[" + offset + "]"), expected));
       // End of what needs Phoenix 6.
-      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-      // args.add(Arguments.of(makeArmNova(pos, "Nova(aMin" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs ThriftyLib.
+      args.add(Arguments.of(makeArmNova(pos, "Nova(aMin" + sfx + ")[" + offset + "]"), expected));
       // Needs REVLib: uncomment with its 2027.1 beta vendordep.
       // args.add(Arguments.of(makeArmA301(pos, "A301(aMin" + sfx + ")[" + offset + "]"), expected));
       // End of what needs REVLib.
@@ -583,9 +571,7 @@ public class MechanismLimitTest {
       // args.add(
           // Arguments.of(makeArmTalonFX(pos, "TalonFX(aMax" + sfx + ")[" + offset + "]"), expected));
       // End of what needs Phoenix 6.
-      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-      // args.add(Arguments.of(makeArmNova(pos, "Nova(aMax" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs ThriftyLib.
+      args.add(Arguments.of(makeArmNova(pos, "Nova(aMax" + sfx + ")[" + offset + "]"), expected));
       // Needs REVLib: uncomment with its 2027.1 beta vendordep.
       // args.add(Arguments.of(makeArmA301(pos, "A301(aMax" + sfx + ")[" + offset + "]"), expected));
       // End of what needs REVLib.
@@ -625,9 +611,7 @@ public class MechanismLimitTest {
       // args.add(
           // Arguments.of(makeElevTalonFX(pos, "TalonFX(eMin" + sfx + ")[" + offset + "]"), expected));
       // End of what needs Phoenix 6.
-      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-      // args.add(Arguments.of(makeElevNova(pos, "Nova(eMin" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs ThriftyLib.
+      args.add(Arguments.of(makeElevNova(pos, "Nova(eMin" + sfx + ")[" + offset + "]"), expected));
       // Needs REVLib: uncomment with its 2027.1 beta vendordep.
       // args.add(Arguments.of(makeElevA301(pos, "A301(eMin" + sfx + ")[" + offset + "]"), expected));
       // End of what needs REVLib.
@@ -667,9 +651,7 @@ public class MechanismLimitTest {
       // args.add(
           // Arguments.of(makeElevTalonFX(pos, "TalonFX(eMax" + sfx + ")[" + offset + "]"), expected));
       // End of what needs Phoenix 6.
-      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-      // args.add(Arguments.of(makeElevNova(pos, "Nova(eMax" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs ThriftyLib.
+      args.add(Arguments.of(makeElevNova(pos, "Nova(eMax" + sfx + ")[" + offset + "]"), expected));
       // Needs REVLib: uncomment with its 2027.1 beta vendordep.
       // args.add(Arguments.of(makeElevA301(pos, "A301(eMax" + sfx + ")[" + offset + "]"), expected));
       // End of what needs REVLib.
@@ -692,9 +674,7 @@ public class MechanismLimitTest {
     // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
     // args.add(Arguments.of(makePivotTalonFX(Degrees.of(45), "TalonFX(spos)[" + offset + "]")));
     // End of what needs Phoenix 6.
-    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-    // args.add(Arguments.of(makePivotNova(Degrees.of(45), "Nova(spos)[" + offset + "]")));
-    // End of what needs ThriftyLib.
+    args.add(Arguments.of(makePivotNova(Degrees.of(45), "Nova(spos)[" + offset + "]")));
     // Needs REVLib: uncomment with its 2027.1 beta vendordep.
     // args.add(Arguments.of(makePivotA301(Degrees.of(45), "A301(spos)[" + offset + "]")));
     // End of what needs REVLib.

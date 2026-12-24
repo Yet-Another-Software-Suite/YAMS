@@ -18,7 +18,7 @@ import static org.wpilib.units.Units.Volts;
 // import com.revrobotics.spark.A301; // Needs REVLib
 // import com.revrobotics.spark.SparkFlex; // Needs REVLib
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import com.thrifty.nova.Nova;
 import java.util.Arrays;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterEach;
@@ -38,7 +38,7 @@ import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 // import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
-// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.NovaWrapper;
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
 // import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
@@ -148,16 +148,14 @@ public class ForceFeedforwardTest {
                   // .withTelemetry(
                       // "ForceFeedforwardTest TalonFXS(" + offset + ")", TelemetryVerbosity.LOW))),
       // End of what needs Phoenix 6.
-      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of(
-          // new NovaWrapper(
-              // DeviceCreator.createNova(),
-              // DCMotor.getNeo(1),
-              // DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig) cfg.clone())
-                  // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                  // .withTelemetry(
-                      // "ForceFeedforwardTest Nova(" + offset + ")", TelemetryVerbosity.LOW), true))),
-      // End of what needs ThriftyLib.
+      Arguments.of(
+          new NovaWrapper(
+              DeviceCreator.createNova(),
+              DCMotor.getNeo(1),
+              DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig) cfg.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry(
+                      "ForceFeedforwardTest Nova(" + offset + ")", TelemetryVerbosity.LOW), true))),
       // Needs REVLib: uncomment with its 2027.1 beta vendordep.
       // Arguments.of(
           // new A301Wrapper(

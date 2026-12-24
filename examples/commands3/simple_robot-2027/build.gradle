@@ -20,7 +20,7 @@ sourceSets {
             srcDirs '../../../../yams/java'
             // Commands v3 examples only build YAMS core and the commands3 layer.
             exclude 'yams/commands2/**'
-            // REVLib, Phoenix 6 and ThriftyLib have no WPILib 2027.1 beta vendordeps here yet. Each vendor's
+            // REVLib and Phoenix 6 have no WPILib 2027.1 beta vendordeps here yet. Each vendor's
             // PR adds its JSON to vendordeps/ and removes its lines.
             // REVLib
             exclude 'yams/core/motorcontrollers/local/SparkWrapper.java'
@@ -28,9 +28,6 @@ sourceSets {
             // Phoenix 6
             exclude 'yams/core/motorcontrollers/remote/TalonFXWrapper.java'
             exclude 'yams/core/motorcontrollers/remote/TalonFXSWrapper.java'
-            // ThriftyLib
-            exclude 'yams/core/motorcontrollers/local/NovaWrapper.java'
-            exclude 'yams/core/motorcontrollers/simulation/NovaSimSupplier.java'
             // END_YAMS_TESTING
         }
     }

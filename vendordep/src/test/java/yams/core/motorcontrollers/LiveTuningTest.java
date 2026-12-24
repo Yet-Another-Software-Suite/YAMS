@@ -28,7 +28,7 @@ import static org.wpilib.units.Units.Second;
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
 // import com.revrobotics.spark.config.SparkFlexConfig; // Needs REVLib
 // import com.revrobotics.spark.config.SparkMaxConfig; // Needs REVLib
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import com.thrifty.nova.Nova;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -53,7 +53,7 @@ import yams.core.motorcontrollers.SmartMotorController.ClosedLoopControllerSlot;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 // import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
-// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.NovaWrapper;
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
 // import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
@@ -156,14 +156,12 @@ public class LiveTuningTest {
                 // cfg ->
                     // new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)));
         // End of what needs Phoenix 6.
-        // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-        // cases.add(
-            // new Case(
-                // "Nova" + suffix,
-                // controller,
-                // linear,
-                // cfg -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false))));
-        // End of what needs ThriftyLib.
+        cases.add(
+            new Case(
+                "Nova" + suffix,
+                controller,
+                linear,
+                cfg -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false))));
         // Needs REVLib: uncomment with its 2027.1 beta vendordep.
         // cases.add(
             // new Case(
@@ -248,13 +246,11 @@ public class LiveTuningTest {
       // talonFX.close();
     // }
     // End of what needs Phoenix 6.
-    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-    // if (motorController instanceof Nova nova) {
-      // // The Nova's closed loop runs on the SystemCore, so it holds no gains to put back to
-      // // defaults.
-      // nova.close();
-    // }
-    // End of what needs ThriftyLib.
+    if (motorController instanceof Nova nova) {
+      // The Nova's closed loop runs on the SystemCore, so it holds no gains to put back to
+      // defaults.
+      nova.close();
+    }
   }
 
   private static void assertShown(NetworkTable tuning, String key, double expected, String name) {

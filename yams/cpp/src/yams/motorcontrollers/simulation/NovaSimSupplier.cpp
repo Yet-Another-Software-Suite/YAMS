@@ -91,14 +91,17 @@ void NovaSimSupplier::UpdateSim() {
           Profile::State{wpi::units::turn_t{position}, wpi::units::turns_per_second_t{velocity}});
       // A profile without a positive velocity and acceleration, such as before the Nova reports the
       // motion profile it was sent, holds where it is.
-      const Profile::State next =
-          maxVelocity > 0.0 && maxAcceleration > 0.0
-              ? Profile{Profile::Constraints{wpi::units::turns_per_second_t{maxVelocity},
-                                             wpi::units::turns_per_second_squared_t{maxAcceleration}}}
-                    .Calculate(wpi::units::second_t{m_periodSeconds}, state,
-                               Profile::State{wpi::units::turn_t{positionTarget},
-                                              wpi::units::turns_per_second_t{0.0}})
-              : Profile::State{state.position, wpi::units::turns_per_second_t{0.0}};
+      Profile::State next{state.position, wpi::units::turns_per_second_t{0.0}};
+      if (maxVelocity > 0.0 && maxAcceleration > 0.0) {
+        const auto sample =
+            Profile::Generate(Profile::Constraints{wpi::units::turns_per_second_t{maxVelocity},
+                                                   wpi::units::turns_per_second_squared_t{maxAcceleration}},
+                              state,
+                              Profile::State{wpi::units::turn_t{positionTarget},
+                                             wpi::units::turns_per_second_t{0.0}})
+                .SampleAt(wpi::units::second_t{m_periodSeconds});
+        next = Profile::State{sample.position, sample.velocity};
+      }
       m_profileState = next;
       // kG is the gravity with the mechanism at 0, horizontal for an arm.
       feedforward += kS * Sign(next.velocity.value()) + kV * next.velocity.value() +

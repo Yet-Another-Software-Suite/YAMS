@@ -18,8 +18,8 @@ import static org.wpilib.units.Units.Seconds;
 // import com.revrobotics.spark.SparkBase; // Needs REVLib
 // import com.revrobotics.spark.SparkFlex; // Needs REVLib
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
-// import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
-// import com.thrifty.core.Motor.FeedbackSensorType; // Needs ThriftyLib
+import com.thrifty.canEncoder.CanEncoder;
+import com.thrifty.core.Motor.FeedbackSensorType;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
@@ -133,13 +133,11 @@ public class AbsoluteEncoderRangeTest {
       // return;
     // }
     // End of what needs Phoenix 6.
-    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-    // if (encoder instanceof CanEncoder || encoder == FeedbackSensorType.ABS) {
-      // // A Nova's encoders have no range of their own: its wrapper wraps their readings, which the
-      // // test checks below.
-      // return;
-    // }
-    // End of what needs ThriftyLib.
+    if (encoder instanceof CanEncoder || encoder == FeedbackSensorType.ABS) {
+      // A Nova's encoders have no range of their own: its wrapper wraps their readings, which the
+      // test checks below.
+      return;
+    }
     // Needs REVLib: uncomment with its 2027.1 beta vendordep.
     // if (encoder instanceof A301) {
       // // An A301's encoder has no range of its own either.

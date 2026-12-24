@@ -25,7 +25,7 @@ import static org.wpilib.units.Units.Volts;
 
 // import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import com.thrifty.nova.Nova;
 import java.lang.management.ManagementFactory;
 import java.lang.management.ThreadMXBean;
 import java.time.Duration;
@@ -77,7 +77,7 @@ import yams.core.gearing.GearBox;
 import yams.core.gearing.MechanismGearing;
 import yams.core.mechanisms.mecanum.OdometryPods;
 import yams.core.motorcontrollers.SmartMotorController;
-// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.NovaWrapper;
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -109,7 +109,7 @@ public class MecanumDriveTest {
   enum Motor {
     // SPARK_MAX, // Needs REVLib
     // TALON_FX, // Needs Phoenix 6
-    // NOVA, // Needs ThriftyLib
+    NOVA,
   }
 
   static Stream<Motor> layouts() {
@@ -160,7 +160,7 @@ public class MecanumDriveTest {
         switch (smc.getMotorController()) {
           // case SparkMax spark -> spark.close(); // Needs REVLib
           // case TalonFX talon -> talon.close(); // Needs Phoenix 6
-          // case Nova nova -> nova.close(); // Needs ThriftyLib
+          case Nova nova -> nova.close();
           default -> {}
         }
       }
@@ -201,13 +201,11 @@ public class MecanumDriveTest {
         switch (motor) {
           // case SPARK_MAX -> new SparkWrapper(DeviceCreator.createSparkMax(), dcMotor(motor), cfg); // Needs REVLib
           // case TALON_FX -> new TalonFXWrapper(DeviceCreator.createTalonFX(), dcMotor(motor), cfg); // Needs Phoenix 6
-          // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-          // case NOVA ->
-              // new NovaWrapper(
-                  // DeviceCreator.createNova(),
-                  // dcMotor(motor),
-                  // DeviceCreator.withNovaProfile(cfg, true));
-          // End of what needs ThriftyLib.
+          case NOVA ->
+              new NovaWrapper(
+                  DeviceCreator.createNova(),
+                  dcMotor(motor),
+                  DeviceCreator.withNovaProfile(cfg, true));
           default -> noVendor(motor);
         };
     hardware.motorControllers.add(smc);
