@@ -117,7 +117,7 @@ public class VendorConfigTest {
         vendor.MotorOutput.DutyCycleNeutralDeadband = kVendorDeadband;
         cfg.withVendorConfig(vendor);
       }
-      return new TalonFXSWrapper(talon, DCMotor.getNEO(1), cfg);
+      return new TalonFXSWrapper(talon, DCMotor.getNeo(1), cfg);
     }
     final TalonFX talon = DeviceCreator.createTalonFX();
     saveDeadband(talon);

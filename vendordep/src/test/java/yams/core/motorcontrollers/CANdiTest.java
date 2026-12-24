@@ -165,7 +165,7 @@ public class CANdiTest {
       final TalonFXS talon = DeviceCreator.createTalonFXS();
       return new TalonFXSWrapper(
           talon,
-          DCMotor.getNEO(1),
+          DCMotor.getNeo(1),
           withCANdi(config(name), testCase, DeviceCreator.createCANdiFor(talon)));
     }
     final TalonFX talon = DeviceCreator.createTalonFX();
@@ -367,7 +367,7 @@ public class CANdiTest {
           SmartMotorControllerConfigurationException.class,
           () -> {
             if (talon instanceof TalonFXS fxs) {
-              new TalonFXSWrapper(fxs, DCMotor.getNEO(1), config);
+              new TalonFXSWrapper(fxs, DCMotor.getNeo(1), config);
             } else {
               new TalonFXWrapper((TalonFX) talon, DCMotor.getKrakenX60(1), config);
             }

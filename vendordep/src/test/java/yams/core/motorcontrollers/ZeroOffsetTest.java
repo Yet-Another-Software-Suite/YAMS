@@ -36,7 +36,7 @@ import org.wpilib.units.measure.Angle;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.core.exceptions.SmartMotorControllerConfigurationException;
 import yams.core.motorcontrollers.AbsoluteEncoderCases.Controller;
-import yams.core.motorcontrollers.AbsoluteEncoderCases.Encoder;
+import yams.core.motorcontrollers.AbsoluteEncoderCases.QuadratureEncoder;
 import yams.core.motorcontrollers.AbsoluteEncoderCases.RelativeFeedback;
 import yams.core.motorcontrollers.local.A301Wrapper;
 import yams.helpers.DeviceCreator;
@@ -72,7 +72,7 @@ public class ZeroOffsetTest {
   }
 
   /** An encoder and a closed loop controller. */
-  private record Case(Encoder encoder, Controller controller) {
+  private record Case(QuadratureEncoder encoder, Controller controller) {
     String name() {
       return encoder + " " + controller;
     }
@@ -85,7 +85,7 @@ public class ZeroOffsetTest {
 
   private static Stream<Case> createCases() {
     final List<Case> cases = new ArrayList<>();
-    for (Encoder encoder : Encoder.values()) {
+    for (QuadratureEncoder encoder : QuadratureEncoder.values()) {
       for (Controller controller : Controller.values()) {
         cases.add(new Case(encoder, controller));
       }

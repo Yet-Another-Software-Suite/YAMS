@@ -72,7 +72,7 @@ public class ForceFeedforwardTest {
   @Test
   void testConvertToVoltageMatchesDCMotorPhysics() {
     SmartMotorControllerConfig config = configWithGearingAndWheel();
-    DCMotor motor = DCMotor.getNEO(1);
+    DCMotor motor = DCMotor.getNeo(1);
     Force feedforwardForce = Newtons.of(10);
 
     // Only the voltage that produces the force: the velocity feedforward it is added to already
@@ -120,7 +120,7 @@ public class ForceFeedforwardTest {
         Arguments.of(
             new SparkWrapper(
                 DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig) cfg.clone())
                     .withSubsystem(new SmartMotorControllerTestSubsystem())
                     .withTelemetry(
@@ -136,7 +136,7 @@ public class ForceFeedforwardTest {
         Arguments.of(
             new TalonFXSWrapper(
                 DeviceCreator.createTalonFXS(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig) cfg.clone())
                     .withSubsystem(new SmartMotorControllerTestSubsystem())
                     .withTelemetry(
@@ -144,7 +144,7 @@ public class ForceFeedforwardTest {
         Arguments.of(
             new NovaWrapper(
                 DeviceCreator.createNova(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig) cfg.clone())
                     .withSubsystem(new SmartMotorControllerTestSubsystem())
                     .withTelemetry(

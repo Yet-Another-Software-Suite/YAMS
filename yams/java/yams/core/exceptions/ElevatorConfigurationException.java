@@ -26,7 +26,7 @@ package yams.core.exceptions;
  *
  * <pre>{@code
  * ElevatorConfig config = new ElevatorConfig()
- *     .withSmartMotorController(SmartMotorController.create(SPARK_MAX, DCMotor.getNEO(1)))
+ *     .withSmartMotorController(SmartMotorController.create(SPARK_MAX, DCMotor.getNeo(1)))
  *     .withHardLimits(Inches.of(0), Inches.of(48))
  *     .withMass(Pounds.of(10))
  *     .withStartingHeight(Inches.of(0));

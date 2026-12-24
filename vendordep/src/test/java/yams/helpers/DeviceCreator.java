@@ -144,7 +144,7 @@ public class DeviceCreator {
 
   // Creates an encoder a SPARK reads over CAN. REVLib's only detached encoder model is the
   // MAXSpline
-  // Encoder.
+  // QuadratureEncoder.
   // Detached encoders take CAN IDs 1 to 62 and are closed by the test that creates them, so their
   // IDs
   // are reused.
@@ -180,7 +180,7 @@ public class DeviceCreator {
   }
 
   /**
-   * Create a Thrifty CAN Encoder. CAN encoders take their buses and IDs in turn like
+   * Create a Thrifty CAN QuadratureEncoder. CAN encoders take their buses and IDs in turn like
    * {@link #createNova()}, from a counter of their own, so no two in a run share a bus and ID until
    * all of them are used. ThriftyLib's simulation does not link a CAN encoder to a Nova, so it need
    * not share the Nova's bus.

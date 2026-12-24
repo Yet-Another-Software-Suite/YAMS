@@ -1,7 +1,7 @@
 import org.gradle.internal.os.OperatingSystem
 
 nativeUtils.addWpiNativeUtils()
-nativeUtils.withCrossSystemCore()
+nativeUtils.withCrossSystemcore()
 nativeUtils.withCrossLinuxArm64()
 
 nativeUtils {

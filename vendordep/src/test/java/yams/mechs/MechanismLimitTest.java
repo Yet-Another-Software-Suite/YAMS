@@ -186,7 +186,7 @@ public class MechanismLimitTest {
     return setupTestSubsystem(
         new SparkWrapper(
             DeviceCreator.createSparkMax(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig)
                     pivotBase().withStartingPosition(startPos))
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -208,7 +208,7 @@ public class MechanismLimitTest {
     return setupTestSubsystem(
         new TalonFXSWrapper(
             DeviceCreator.createTalonFXS(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig)
                     pivotBase().withStartingPosition(startPos))
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -230,7 +230,7 @@ public class MechanismLimitTest {
     return setupTestSubsystem(
         new NovaWrapper(
             DeviceCreator.createNova(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
                     pivotBase().withStartingPosition(startPos))
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -251,7 +251,7 @@ public class MechanismLimitTest {
     return setupTestSubsystem(
         new SparkWrapper(
             DeviceCreator.createSparkMax(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig)
                     armBase().withStartingPosition(startPos))
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -273,7 +273,7 @@ public class MechanismLimitTest {
     return setupTestSubsystem(
         new TalonFXSWrapper(
             DeviceCreator.createTalonFXS(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig)
                     armBase().withStartingPosition(startPos))
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -295,7 +295,7 @@ public class MechanismLimitTest {
     return setupTestSubsystem(
         new NovaWrapper(
             DeviceCreator.createNova(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
                     armBase().withStartingPosition(startPos))
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -316,7 +316,7 @@ public class MechanismLimitTest {
     return setupTestSubsystem(
         new SparkWrapper(
             DeviceCreator.createSparkMax(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig)
                     elevatorBase().withStartingPosition(startHeight))
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -338,7 +338,7 @@ public class MechanismLimitTest {
     return setupTestSubsystem(
         new TalonFXSWrapper(
             DeviceCreator.createTalonFXS(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig)
                     elevatorBase().withStartingPosition(startHeight))
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -360,7 +360,7 @@ public class MechanismLimitTest {
     return setupTestSubsystem(
         new NovaWrapper(
             DeviceCreator.createNova(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
                     elevatorBase().withStartingPosition(startHeight))
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -775,7 +775,7 @@ public class MechanismLimitTest {
         setupTestSubsystem(
             new SparkWrapper(
                 DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig)
                         pivotBase().withStartingPosition(Degrees.of(-200)))
                     .withSubsystem(new SmartMotorControllerTestSubsystem())));
@@ -796,7 +796,7 @@ public class MechanismLimitTest {
         setupTestSubsystem(
             new SparkWrapper(
                 DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig)
                         pivotBase().withStartingPosition(Degrees.of(200)))
                     .withSubsystem(new SmartMotorControllerTestSubsystem())));
@@ -817,7 +817,7 @@ public class MechanismLimitTest {
         setupTestSubsystem(
             new SparkWrapper(
                 DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig)
                         armBase().withStartingPosition(Degrees.of(-200)))
                     .withSubsystem(new SmartMotorControllerTestSubsystem())));
@@ -841,7 +841,7 @@ public class MechanismLimitTest {
         setupTestSubsystem(
             new SparkWrapper(
                 DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig)
                         armBase().withStartingPosition(Degrees.of(300)))
                     .withSubsystem(new SmartMotorControllerTestSubsystem())));
@@ -865,7 +865,7 @@ public class MechanismLimitTest {
         setupTestSubsystem(
             new SparkWrapper(
                 DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig) elevatorBase())
                     .withSubsystem(new SmartMotorControllerTestSubsystem())
                     .withStartingPosition(Meters.of(-1))));
@@ -889,7 +889,7 @@ public class MechanismLimitTest {
         setupTestSubsystem(
             new SparkWrapper(
                 DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig) elevatorBase())
                     .withSubsystem(new SmartMotorControllerTestSubsystem())
                     .withStartingPosition(Meters.of(7))));

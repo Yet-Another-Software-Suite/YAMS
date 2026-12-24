@@ -25,7 +25,7 @@ import yams.core.motorcontrollers.SmartMotorController;
  * <pre>{@code
  * // Build and construct
  * SmartMotorController motor = new SparkWrapper(
- *     new SparkMax(1, MotorType.kBrushless), DCMotor.getNEO(1),
+ *     new SparkMax(1, MotorType.kBrushless), DCMotor.getNeo(1),
  *     new
  * SmartMotorControllerConfig(this).withClosedLoopController(0.2,0,0).withStatorCurrentLimit(Amps.of(40)));
  * ArmConfig armConfig = new ArmConfig().withLength(Meters.of(0.5));

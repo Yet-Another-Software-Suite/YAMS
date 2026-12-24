@@ -6,7 +6,7 @@ package yams.helpers;
 import org.wpilib.hardware.hal.HAL;
 import org.wpilib.hardware.hal.RobotMode;
 import org.wpilib.simulation.DriverStationSim;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import org.wpilib.simulation.SimHooks;
 import yams.core.motorcontrollers.simulation.BatterySim;
 
@@ -20,7 +20,7 @@ public final class MockHardwareExtension {
   }
 
   public static void afterAll() {
-    RoboRioSim.resetData();
+    SystemcoreSim.resetData();
     DriverStationSim.resetData();
     DriverStationSim.notifyNewData();
     // Without this, a SmartMotorController that wasn't (or couldn't be) closed by an earlier

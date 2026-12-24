@@ -52,8 +52,8 @@ final class AbsoluteEncoderCases {
   private AbsoluteEncoderCases() {}
 
   /** An absolute external encoder on a motor controller. */
-  enum Encoder {
-    /** A SPARK MAX's absolute encoder, such as a wired Through Bore Encoder's duty cycle output. */
+  enum QuadratureEncoder {
+    /** A SPARK MAX's absolute encoder, such as a wired Through Bore QuadratureEncoder's duty cycle output. */
     SPARK_MAX_ABSOLUTE("SparkMax absolute encoder"),
     /** A SPARK Flex's absolute encoder. */
     SPARK_FLEX_ABSOLUTE("SparkFlex absolute encoder"),
@@ -71,14 +71,14 @@ final class AbsoluteEncoderCases {
     TALONFXS_CANDI("TalonFXS CANdi"),
     /** An absolute encoder wired to a Nova's data port. */
     NOVA_ABSOLUTE("Nova absolute encoder"),
-    /** A Thrifty CAN Encoder a Nova reads over CAN. */
+    /** A Thrifty CAN QuadratureEncoder a Nova reads over CAN. */
     NOVA_CAN("Nova CAN encoder"),
     /** An A301's own absolute encoder, on its output shaft. */
     A301_ABSOLUTE("A301 absolute encoder");
 
     private final String name;
 
-    Encoder(String name) {
+    QuadratureEncoder(String name) {
       this.name = name;
     }
 
@@ -103,9 +103,9 @@ final class AbsoluteEncoderCases {
     TALONFX("TalonFX motor encoder"),
     /** A TalonFXS on its motor's encoder. */
     TALONFXS("TalonFXS motor encoder"),
-    /** A Through Bore Encoder's quadrature output on a SPARK MAX's alternate encoder port. */
+    /** A Through Bore QuadratureEncoder's quadrature output on a SPARK MAX's alternate encoder port. */
     SPARK_MAX_QUADRATURE("SparkMax quadrature Through Bore"),
-    /** A Through Bore Encoder's quadrature output on a SPARK Flex's external encoder port. */
+    /** A Through Bore QuadratureEncoder's quadrature output on a SPARK Flex's external encoder port. */
     SPARK_FLEX_QUADRATURE("SparkFlex quadrature Through Bore"),
     /** A Nova on its motor's encoder. */
     NOVA("Nova motor encoder"),
@@ -182,34 +182,34 @@ final class AbsoluteEncoderCases {
   /**
    * Create the motor controller and its encoder, closing the loop on the encoder.
    *
-   * @param encoder        Encoder.
+   * @param encoder        QuadratureEncoder.
    * @param config         Mechanism config.
    * @param encoderOptions Options for the encoder, such as its continuous wrapping or zero offset.
    * @return The motor controller.
    */
   static SmartMotorController create(
-      Encoder encoder,
+      QuadratureEncoder encoder,
       SmartMotorControllerConfig config,
       UnaryOperator<SmartMotorControllerConfig> encoderOptions) {
     return switch (encoder) {
       case SPARK_MAX_ABSOLUTE, SPARK_FLEX_ABSOLUTE, SPARK_MAX_CAN, SPARK_FLEX_CAN -> {
         final boolean flex =
-            encoder == Encoder.SPARK_FLEX_ABSOLUTE || encoder == Encoder.SPARK_FLEX_CAN;
+            encoder == QuadratureEncoder.SPARK_FLEX_ABSOLUTE || encoder == QuadratureEncoder.SPARK_FLEX_CAN;
         final SparkBase spark =
             flex ? DeviceCreator.createSparkFlex() : DeviceCreator.createSparkMax();
         final Object absoluteEncoder =
-            encoder == Encoder.SPARK_MAX_CAN || encoder == Encoder.SPARK_FLEX_CAN
+            encoder == QuadratureEncoder.SPARK_MAX_CAN || encoder == QuadratureEncoder.SPARK_FLEX_CAN
                 ? DeviceCreator.createDetachedEncoder()
                 : spark.getAbsoluteEncoder();
         yield new SparkWrapper(
             spark,
-            flex ? DCMotor.getNeoVortex(1) : DCMotor.getNEO(1),
+            flex ? DCMotor.getNeoVortex(1) : DCMotor.getNeo(1),
             encoderOptions.apply(
                 config.withExternalEncoder(absoluteEncoder).withUseExternalFeedbackEncoder(true)));
       }
       case TALONFX_CANCODER, TALONFX_CANDI -> {
         final TalonFX talon = DeviceCreator.createTalonFX();
-        if (encoder == Encoder.TALONFX_CANDI) {
+        if (encoder == QuadratureEncoder.TALONFX_CANDI) {
           final CANdi candi = DeviceCreator.createCANdiFor(talon);
           config =
               config
@@ -225,7 +225,7 @@ final class AbsoluteEncoderCases {
       }
       case TALONFXS_CANCODER, TALONFXS_CANDI -> {
         final TalonFXS talon = DeviceCreator.createTalonFXS();
-        if (encoder == Encoder.TALONFXS_CANDI) {
+        if (encoder == QuadratureEncoder.TALONFXS_CANDI) {
           final CANdi candi = DeviceCreator.createCANdiFor(talon);
           config =
               config
@@ -236,16 +236,16 @@ final class AbsoluteEncoderCases {
         }
         yield new TalonFXSWrapper(
             talon,
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             encoderOptions.apply(config.withUseExternalFeedbackEncoder(true)));
       }
       case NOVA_ABSOLUTE, NOVA_CAN -> {
         final Nova nova = DeviceCreator.createNova();
         final Object absoluteEncoder =
-            encoder == Encoder.NOVA_CAN ? DeviceCreator.createCanEncoder() : FeedbackSensorType.ABS;
+            encoder == QuadratureEncoder.NOVA_CAN ? DeviceCreator.createCanEncoder() : FeedbackSensorType.ABS;
         yield new NovaWrapper(
             nova,
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             DeviceCreator.withNovaProfile(encoderOptions.apply(
                 config.withExternalEncoder(absoluteEncoder).withUseExternalFeedbackEncoder(true)), false));
       }
@@ -272,14 +272,14 @@ final class AbsoluteEncoderCases {
     if (feedback.talon()) {
       return feedback == RelativeFeedback.TALONFX
           ? new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), config)
-          : new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNEO(1), config);
+          : new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), config);
     }
     if (feedback == RelativeFeedback.NOVA || feedback == RelativeFeedback.NOVA_QUADRATURE) {
       final Nova nova = DeviceCreator.createNova();
       try {
         return new NovaWrapper(
             nova,
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             DeviceCreator.withNovaProfile(feedback == RelativeFeedback.NOVA_QUADRATURE
                 ? config
                     .withExternalEncoder(FeedbackSensorType.QUAD)
@@ -313,7 +313,7 @@ final class AbsoluteEncoderCases {
               || feedback == RelativeFeedback.SPARK_FLEX_QUADRATURE;
       return new SparkWrapper(
           spark,
-          flex ? DCMotor.getNeoVortex(1) : DCMotor.getNEO(1),
+          flex ? DCMotor.getNeoVortex(1) : DCMotor.getNeo(1),
           quadrature
               ? ThroughBoreEncoderTest.withThroughBore(
                       spark, ThroughBoreEncoderTest.Connection.QUADRATURE, config)
@@ -364,7 +364,7 @@ final class AbsoluteEncoderCases {
    * @param setpoint Mechanism position setpoint.
    * @param duration How long to hold it.
    */
-  static void runTo(SmartMotorController smc, Encoder encoder, Angle setpoint, Time duration) {
+  static void runTo(SmartMotorController smc, QuadratureEncoder encoder, Angle setpoint, Time duration) {
     run(smc, encoder.talon(), Optional.of(setpoint), duration);
   }
 

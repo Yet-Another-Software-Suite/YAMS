@@ -99,9 +99,9 @@ public class SwerveInputStreamTelemetryTest {
             .withGearing(new MechanismGearing(GearBox.fromReductionStages(12.8)))
             .withTelemetry(name + "Azimuth", TelemetryVerbosity.LOW);
     SmartMotorController driveMotor =
-        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), driveCfg);
+        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), driveCfg);
     SmartMotorController azimuthMotor =
-        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), azimuthCfg);
+        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), azimuthCfg);
     motorControllers.add(driveMotor);
     motorControllers.add(azimuthMotor);
     return new SwerveModule(

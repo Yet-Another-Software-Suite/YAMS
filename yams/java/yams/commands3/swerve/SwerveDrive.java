@@ -34,7 +34,7 @@ import yams.core.telemetry.NetworkTablesBackends;
  *         drive = new SwerveDrive(new SwerveDriveConfig(this, modules)....);
  *     }
  *
- *     public Command driveWithJoystick(CommandNiDsXboxController controller) {
+ *     public Command driveWithJoystick(CommandXboxController controller) {
  *         return drive.drive(() -> new ChassisVelocities(...));
  *     }
  *

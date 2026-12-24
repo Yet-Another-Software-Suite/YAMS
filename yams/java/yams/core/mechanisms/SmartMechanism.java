@@ -52,7 +52,7 @@ import yams.core.telemetry.NetworkTablesBackends;
  * ArmFeedforawrd(0.05,0,0)).withStatorCurrentLimit(Amps.of(40));
  * // 2. Motor
  * SmartMotorController motor = new SparkWrapper(
- *     new SparkMax(1, MotorType.kBrushless), DCMotor.getNEO(1), motorConfig);
+ *     new SparkMax(1, MotorType.kBrushless), DCMotor.getNeo(1), motorConfig);
  * // 3. Mechanism config + 4. Mechanism
  * Arm arm = new Arm(new ArmConfig(motor).withLength(Meters.of(0.5)));
  * // 5. Schedule a command (in a subsystem or robot container)

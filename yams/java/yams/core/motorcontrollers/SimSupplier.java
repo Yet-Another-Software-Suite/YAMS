@@ -32,7 +32,7 @@ import org.wpilib.units.measure.Voltage;
  * <pre>{@code
  * // Create the WPILib physics model
  * SingleJointedArmSim armPhysics = new SingleJointedArmSim(
- *     DCMotor.getNEO(1),
+ *     DCMotor.getNeo(1),
  *     SingleJointedArmSim.estimateMOI(0.5, 2.0),
  *     5.0,
  *     0.5,

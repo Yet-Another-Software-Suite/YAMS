@@ -28,7 +28,7 @@ import org.wpilib.math.controller.ArmFeedforward;
 import org.wpilib.math.controller.ElevatorFeedforward;
 import org.wpilib.math.controller.SimpleMotorFeedforward;
 import org.wpilib.preferences.Preferences;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import yams.core.motorcontrollers.ClosedLoopCases.Controller;
 import yams.helpers.MockHardwareExtension;
 
@@ -56,7 +56,7 @@ public class FeedforwardTest {
   @BeforeEach
   void startTest() {
     MockHardwareExtension.beforeAll();
-    RoboRioSim.setVInVoltage(12.0);
+    SystemcoreSim.setVInVoltage(12.0);
   }
 
   @AfterEach

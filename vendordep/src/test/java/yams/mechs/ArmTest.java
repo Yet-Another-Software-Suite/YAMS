@@ -123,7 +123,7 @@ public class ArmTest {
               setupTestSubsystem(
                   new SparkWrapper(
                       smax,
-                      DCMotor.getNEO(1),
+                      DCMotor.getNeo(1),
                       ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
                           .withSubsystem(new SmartMotorControllerTestSubsystem())
                           .withTelemetry(
@@ -145,7 +145,7 @@ public class ArmTest {
               setupTestSubsystem(
                   new TalonFXSWrapper(
                       tfxs,
-                      DCMotor.getNEO(1),
+                      DCMotor.getNeo(1),
                       ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
                           .withSubsystem(new SmartMotorControllerTestSubsystem())
                           .withTelemetry(
@@ -167,7 +167,7 @@ public class ArmTest {
               setupTestSubsystem(
                   new NovaWrapper(
                       nova,
-                      DCMotor.getNEO(1),
+                      DCMotor.getNeo(1),
                       // A Nova applies its feedforward only with a motion profile.
                       ((yams.commands2.config.SmartMotorControllerConfig)
                               (i == 0 ? addTrapezoidalProfile(smcConfig.clone()) : smcConfig.clone()))
@@ -414,7 +414,7 @@ public class ArmTest {
         setupTestSubsystem(
             new SparkWrapper(
                 DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig) createPIDSMCConfig())
                     .withSubsystem(new SmartMotorControllerTestSubsystem())
                     .withTelemetry("MeasurementSetpoint Arm SparkMax", TelemetryVerbosity.LOW)));

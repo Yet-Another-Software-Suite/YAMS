@@ -20,7 +20,7 @@ import org.wpilib.preferences.Preferences;
 import org.wpilib.units.measure.Angle;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.core.motorcontrollers.AbsoluteEncoderCases.Controller;
-import yams.core.motorcontrollers.AbsoluteEncoderCases.Encoder;
+import yams.core.motorcontrollers.AbsoluteEncoderCases.QuadratureEncoder;
 import yams.core.motorcontrollers.AbsoluteEncoderCases.RelativeFeedback;
 import yams.helpers.MockHardwareExtension;
 
@@ -58,7 +58,7 @@ public class StartingPositionTest {
   }
 
   /** What the mechanism's position comes from: an absolute encoder, or not. */
-  private record Feedback(RelativeFeedback relative, Encoder absoluteEncoder) {
+  private record Feedback(RelativeFeedback relative, QuadratureEncoder absoluteEncoder) {
     boolean talon() {
       return absoluteEncoder != null ? absoluteEncoder.talon() : relative.talon();
     }
@@ -83,7 +83,7 @@ public class StartingPositionTest {
     for (RelativeFeedback relative : RelativeFeedback.values()) {
       feedbacks.add(new Feedback(relative, null));
     }
-    for (Encoder absoluteEncoder : Encoder.values()) {
+    for (QuadratureEncoder absoluteEncoder : QuadratureEncoder.values()) {
       feedbacks.add(new Feedback(null, absoluteEncoder));
     }
     for (Feedback feedback : feedbacks) {

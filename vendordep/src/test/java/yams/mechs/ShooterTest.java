@@ -124,7 +124,7 @@ public class ShooterTest {
               setupTestSubsystem(
                   new SparkWrapper(
                       smax,
-                      DCMotor.getNEO(1),
+                      DCMotor.getNeo(1),
                       ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
                           .withSubsystem(new SmartMotorControllerTestSubsystem())
                           .withTelemetry(
@@ -146,7 +146,7 @@ public class ShooterTest {
               setupTestSubsystem(
                   new TalonFXSWrapper(
                       tfxs,
-                      DCMotor.getNEO(2),
+                      DCMotor.getNeo(2),
                       ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
                           .withSubsystem(new SmartMotorControllerTestSubsystem())
                           .withTelemetry(
@@ -168,7 +168,7 @@ public class ShooterTest {
               setupTestSubsystem(
                   new NovaWrapper(
                       nova,
-                      DCMotor.getNEO(1),
+                      DCMotor.getNeo(1),
                       // A Nova applies its feedforward only with a motion profile, and a velocity
                       // profile runs on the SystemCore.
                       ((yams.commands2.config.SmartMotorControllerConfig)

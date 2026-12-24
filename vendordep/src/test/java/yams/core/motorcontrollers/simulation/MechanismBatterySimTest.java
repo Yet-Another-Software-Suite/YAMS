@@ -28,7 +28,7 @@ import org.wpilib.math.controller.ElevatorFeedforward;
 import org.wpilib.math.controller.SimpleMotorFeedforward;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.preferences.Preferences;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.Arm;
 import yams.commands2.mechanisms.Elevator;
@@ -157,7 +157,7 @@ public class MechanismBatterySimTest {
     SmartMotorController smc =
         new SparkWrapper(
             spark,
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             config
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
                 .withTelemetry("BatteryShared" + name + offset, TelemetryVerbosity.LOW));
@@ -167,7 +167,7 @@ public class MechanismBatterySimTest {
     try {
       // The mechanism is idle, so the voltage without any other load is the resting voltage.
       simIterate.run();
-      double restingVoltage = RoboRioSim.getVInVoltage();
+      double restingVoltage = SystemcoreSim.getVInVoltage();
 
       // Something else on the robot starts drawing a lot of current from the same battery.
       double sharedVoltage = BatterySim.calculateVoltage(restOfRobot, OTHER_LOAD_AMPS);
@@ -179,7 +179,7 @@ public class MechanismBatterySimTest {
       simIterate.run();
       assertEquals(
           sharedVoltage,
-          RoboRioSim.getVInVoltage(),
+          SystemcoreSim.getVInVoltage(),
           0.5,
           name + ".simIterate() replaced the shared battery voltage with its own.");
     } finally {

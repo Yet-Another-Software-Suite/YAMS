@@ -32,7 +32,7 @@ import org.wpilib.preferences.Preferences;
 import org.wpilib.units.measure.Angle;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.core.motorcontrollers.AbsoluteEncoderCases.Controller;
-import yams.core.motorcontrollers.AbsoluteEncoderCases.Encoder;
+import yams.core.motorcontrollers.AbsoluteEncoderCases.QuadratureEncoder;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
 
@@ -62,7 +62,7 @@ public class AbsoluteEncoderRangeTest {
   }
 
   /** An encoder, a closed loop controller, and the continuous wrapping's maximum. */
-  private record Case(Encoder encoder, Controller controller, Angle wrappingMax) {
+  private record Case(QuadratureEncoder encoder, Controller controller, Angle wrappingMax) {
     String name() {
       return encoder
           + " "
@@ -87,13 +87,13 @@ public class AbsoluteEncoderRangeTest {
 
   private static Stream<Case> createCases() {
     final List<Case> cases = new ArrayList<>();
-    for (Encoder encoder : Encoder.values()) {
+    for (QuadratureEncoder encoder : QuadratureEncoder.values()) {
       for (Controller controller : Controller.values()) {
         for (Angle wrappingMax : new Angle[] {Rotations.of(0.5), Rotations.of(1)}) {
           // A Nova closing its own loop on an absolute encoder reads it over [0, 1) rotations only;
           // it runs an exponential profile and an LQR on the SystemCore, which takes either.
           final boolean novaClosedLoop =
-              (encoder == Encoder.NOVA_ABSOLUTE || encoder == Encoder.NOVA_CAN)
+              (encoder == QuadratureEncoder.NOVA_ABSOLUTE || encoder == QuadratureEncoder.NOVA_CAN)
                   && (controller == Controller.PID || controller == Controller.TRAPEZOIDAL_PROFILE);
           if (novaClosedLoop && wrappingMax.isEquivalent(Rotations.of(0.5))) {
             continue;

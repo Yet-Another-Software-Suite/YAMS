@@ -124,7 +124,7 @@ public class LiveTuningTest {
                 "SparkMax" + suffix,
                 controller,
                 linear,
-                cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), cfg)));
+                cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)));
         cases.add(
             new Case(
                 "SparkFlex" + suffix,
@@ -147,13 +147,13 @@ public class LiveTuningTest {
                 controller,
                 linear,
                 cfg ->
-                    new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNEO(1), cfg)));
+                    new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)));
         cases.add(
             new Case(
                 "Nova" + suffix,
                 controller,
                 linear,
-                cfg -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), DeviceCreator.withNovaProfile(cfg, false))));
+                cfg -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false))));
         cases.add(
             new Case(
                 "A301" + suffix,

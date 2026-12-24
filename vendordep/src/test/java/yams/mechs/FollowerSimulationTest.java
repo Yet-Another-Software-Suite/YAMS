@@ -31,7 +31,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.wpilib.command2.CommandScheduler;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.preferences.Preferences;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import org.wpilib.util.Pair;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.Pivot;
@@ -112,7 +112,7 @@ public class FollowerSimulationTest {
   }
 
   private static SmartMotorController sparkMax(SmartMotorControllerConfig cfg) {
-    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), cfg);
+    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg);
   }
 
   private static SmartMotorController talonFX(SmartMotorControllerConfig cfg) {
@@ -120,7 +120,7 @@ public class FollowerSimulationTest {
   }
 
   private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
-    return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), DeviceCreator.withNovaProfile(cfg, false));
+    return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false));
   }
 
   private static SmartMotorController looseA301(SmartMotorControllerConfig cfg) {
@@ -244,14 +244,14 @@ public class FollowerSimulationTest {
         (SmartMotorControllerConfig) config("MechanismLeader").withLooselyCoupledFollowers(follower));
     try {
       // Two NEOs on the pivot.
-      DCMotor two = DCMotor.getNEO(2);
+      DCMotor two = DCMotor.getNeo(2);
       DCMotor mechanism = leader.getMechanismDCMotor();
       assertEquals(two.stallTorque, mechanism.stallTorque, 1e-9);
       assertEquals(two.stallCurrent, mechanism.stallCurrent, 1e-9);
       assertEquals(two.freeCurrent, mechanism.freeCurrent, 1e-9);
       assertEquals(two.freeSpeed, mechanism.freeSpeed, 1e-9);
       // The leader's own motor model is still its own.
-      assertEquals(DCMotor.getNEO(1).stallTorque, leader.getDCMotor().stallTorque, 1e-9);
+      assertEquals(DCMotor.getNeo(1).stallTorque, leader.getDCMotor().stallTorque, 1e-9);
 
       SmartMotorControllerTestSubsystem leaderSubsys = pivot(leader);
       assertTrue(follower.getSimSupplier().orElseThrow() instanceof FollowerSimSupplier);
@@ -338,7 +338,7 @@ public class FollowerSimulationTest {
       }
       // The battery while the pivot accelerates, when the motors draw the most.
       if (loops[0] == 5) {
-        trace[20] = RoboRioSim.getVInVoltage();
+        trace[20] = SystemcoreSim.getVInVoltage();
       }
     });
     return trace;
@@ -367,7 +367,7 @@ public class FollowerSimulationTest {
       }
       // The battery while the pivot accelerates, when the motors draw the most.
       if (loops[0] == 5) {
-        trace[20] = RoboRioSim.getVInVoltage();
+        trace[20] = SystemcoreSim.getVInVoltage();
       }
     });
     return trace;
@@ -376,7 +376,7 @@ public class FollowerSimulationTest {
   /** A full battery: BatterySim's draws cleared, and the robot's input voltage back to 12 V. */
   private static void resetBattery() {
     BatterySim.reset();
-    RoboRioSim.setVInVoltage(12.0);
+    SystemcoreSim.setVInVoltage(12.0);
   }
 
   /** Pump a loosely coupled follower's simIterate and telemetry, as robot code does. */
@@ -405,7 +405,7 @@ public class FollowerSimulationTest {
   @Test
   void looseFollowerWithItsOwnFollowerSimulatesEveryMotorOfSparks() throws InterruptedException {
     SmartMotorController reference =
-        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(4), (SmartMotorControllerConfig) unlimitedConfig("FourNeos").withStatorCurrentLimit(Amps.of(80)));
+        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(4), (SmartMotorControllerConfig) unlimitedConfig("FourNeos").withStatorCurrentLimit(Amps.of(80)));
     double[] expected;
     try {
       expected = runToSetpoint(pivot(reference), reference);
@@ -416,14 +416,14 @@ public class FollowerSimulationTest {
 
     SparkMax leaderGearboxFollower = DeviceCreator.createSparkMax();
     SparkMax looseGearboxFollower = DeviceCreator.createSparkMax();
-    SmartMotorController loose = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(2),
+    SmartMotorController loose = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(2),
         (SmartMotorControllerConfig) ((SmartMotorControllerConfig) unlimitedConfig("LooseTwoNeos").withStatorCurrentLimit(Amps.of(40))).withFollowers(Pair.of(looseGearboxFollower, false)));
-    SmartMotorController leader = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(2),
+    SmartMotorController leader = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(2),
         (SmartMotorControllerConfig) ((SmartMotorControllerConfig) unlimitedConfig("LeaderTwoNeos").withStatorCurrentLimit(Amps.of(40)))
             .withFollowers(Pair.of(leaderGearboxFollower, false))
             .withLooselyCoupledFollowers(loose));
     try {
-      DCMotor four = DCMotor.getNEO(4);
+      DCMotor four = DCMotor.getNeo(4);
       assertEquals(four.stallTorque, leader.getMechanismDCMotor().stallTorque, 1e-9);
       assertEquals(four.stallCurrent, leader.getMechanismDCMotor().stallCurrent, 1e-9);
       assertEquals(four.freeCurrent, leader.getMechanismDCMotor().freeCurrent, 1e-9);
@@ -550,7 +550,7 @@ public class FollowerSimulationTest {
         .withGearing(new MechanismGearing(GearBox.fromReductionStages(60)))
         .withLooselyCoupledFollowers(follower));
     try {
-      DCMotor neo = DCMotor.getNEO(1);
+      DCMotor neo = DCMotor.getNeo(1);
       assertEquals(1.5 * neo.stallTorque, leader.getMechanismDCMotor().stallTorque, 1e-9);
       assertEquals(2 * neo.stallCurrent, leader.getMechanismDCMotor().stallCurrent, 1e-9);
       assertEquals(neo.freeSpeed, leader.getMechanismDCMotor().freeSpeed, 1e-9);
@@ -588,7 +588,7 @@ public class FollowerSimulationTest {
   void beforeTest() {
     offset++;
     MockHardwareExtension.beforeAll();
-    RoboRioSim.setVInVoltage(12.0);
+    SystemcoreSim.setVInVoltage(12.0);
     TestWithScheduler.schedulerStart();
     TestWithScheduler.schedulerClear();
     BatterySim.reset();

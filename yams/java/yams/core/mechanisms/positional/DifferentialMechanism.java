@@ -151,8 +151,8 @@ public class DifferentialMechanism extends SmartPositionalMechanism {
       m_tiltRoot = new Translation2d(m_armLength.in(Meters), 0);
 
       // Setup Sim
-      m_leftSim = Optional.of(new DCMotorSim(Models.singleJointedArmFromPhysicalConstants(m_leftSMC.getMechanismDCMotor(), m_config.getMOI(), m_leftSMC.getConfig().getGearing().getMechanismToRotorRatio()), m_leftSMC.getMechanismDCMotor()));
-      m_rightSim = Optional.of(new DCMotorSim(Models.singleJointedArmFromPhysicalConstants(m_rightSMC.getMechanismDCMotor(), m_config.getMOI(), m_rightSMC.getConfig().getGearing().getMechanismToRotorRatio()), m_rightSMC.getMechanismDCMotor()));
+      m_leftSim = Optional.of(new DCMotorSim(Models.angularPositionFromPhysicalConstants(m_leftSMC.getMechanismDCMotor(), m_config.getMOI(), m_leftSMC.getConfig().getGearing().getMechanismToRotorRatio()), m_leftSMC.getMechanismDCMotor()));
+      m_rightSim = Optional.of(new DCMotorSim(Models.angularPositionFromPhysicalConstants(m_rightSMC.getMechanismDCMotor(), m_config.getMOI(), m_rightSMC.getConfig().getGearing().getMechanismToRotorRatio()), m_rightSMC.getMechanismDCMotor()));
       m_leftSMC.setMechanismSimSupplier(new DCMotorSimSupplier(m_leftSim.get(), m_leftSMC));
       m_rightSMC.setMechanismSimSupplier(new DCMotorSimSupplier(m_rightSim.get(), m_rightSMC));
 

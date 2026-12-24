@@ -28,7 +28,7 @@ package yams.core.exceptions;
  * SmartMotorControllerConfig motorCfg = new SmartMotorControllerConfig()
  *     .withMomentOfInertia(Inches.of(10), Pounds.of(2));
  * PivotConfig config = new PivotConfig()
- *     .withSmartMotorController(SmartMotorController.create(SPARK_MAX, DCMotor.getNEO(1),
+ *     .withSmartMotorController(SmartMotorController.create(SPARK_MAX, DCMotor.getNeo(1),
  * motorCfg)); Pivot pivot = new Pivot(config);
  * }</pre>
  *

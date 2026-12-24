@@ -74,13 +74,13 @@ class DefaultMomentOfInertiaAlertTest {
   static Stream<Arguments> motorControllers() {
     return Stream.of(
         Arguments.of("Spark", (Function<SmartMotorControllerConfig, SmartMotorController>)
-            cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), cfg)),
+            cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)),
         Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>)
             cfg -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)),
         Arguments.of("TalonFXS", (Function<SmartMotorControllerConfig, SmartMotorController>)
-            cfg -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNEO(1), cfg)),
+            cfg -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)),
         Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>)
-            cfg -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1),
+            cfg -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
                 DeviceCreator.withNovaProfile(cfg, false))),
         Arguments.of("A301", (Function<SmartMotorControllerConfig, SmartMotorController>)
             cfg -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg))));
