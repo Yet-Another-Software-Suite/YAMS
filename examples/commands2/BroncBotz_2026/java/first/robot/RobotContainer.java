@@ -30,7 +30,7 @@ import first.robot.subsystems.Turret;
 import java.util.stream.Stream;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
@@ -56,12 +56,12 @@ public class RobotContainer {
     private final Hood hood = new Hood();
     private final Turret turret = new Turret();
 
-    private final CommandNiDsXboxController driver = new CommandNiDsXboxController(OperatorConstants.kDriverControllerPort);
-    private final CommandNiDsXboxController operator = new CommandNiDsXboxController(OperatorConstants.kOperatorControllerPort);
+    private final CommandXboxController driver = new CommandXboxController(OperatorConstants.kDriverControllerPort);
+    private final CommandXboxController operator = new CommandXboxController(OperatorConstants.kOperatorControllerPort);
 
     private final SuperstructureCommands superstructure =
         new SuperstructureCommands(swerve, shooter, kicker, indexer, agitator, hood, intakeRoller);
-    private final HubTracker hubTracker = new HubTracker(driver.getNiDsXboxController());
+    private final HubTracker hubTracker = new HubTracker(driver.getXboxController());
 
     private final Selectable<Command> autoChooser;
 

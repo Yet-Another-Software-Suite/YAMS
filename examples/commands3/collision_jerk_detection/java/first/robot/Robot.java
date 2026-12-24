@@ -9,14 +9,14 @@ import first.robot.mechanisms.SwerveMechanism;
 import java.util.ArrayList;
 import java.util.List;
 import org.wpilib.command3.Scheduler;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.system.Notifier;
 
 public class Robot extends OpModeRobot {
   public final SwerveMechanism drive = new SwerveMechanism();
-  public final CommandNiDsXboxController driverController =
-      new CommandNiDsXboxController(DRIVER_CONTROLLER_PORT);
+  public final CommandXboxController driverController =
+      new CommandXboxController(DRIVER_CONTROLLER_PORT);
   private final List<Notifier> simulationNotifiers = new ArrayList<>();
 
   @Override

@@ -9,7 +9,7 @@ import first.robot.mechanisms.DriveMechanism;
 import first.robot.mechanisms.IntakeMechanism;
 import first.robot.mechanisms.ShooterMechanism;
 import org.wpilib.command3.Scheduler;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.system.Notifier;
 import yams.commands3.swerve.SwerveInputStream;
@@ -25,8 +25,8 @@ public class Robot extends OpModeRobot {
   public final IntakeMechanism intake = new IntakeMechanism();
   public final ShooterMechanism shooter = new ShooterMechanism();
 
-  public final CommandNiDsXboxController driverController = new CommandNiDsXboxController(DRIVER_CONTROLLER_PORT);
-  public final CommandNiDsXboxController operatorController = new CommandNiDsXboxController(OPERATOR_CONTROLLER_PORT);
+  public final CommandXboxController driverController = new CommandXboxController(DRIVER_CONTROLLER_PORT);
+  public final CommandXboxController operatorController = new CommandXboxController(OPERATOR_CONTROLLER_PORT);
 
   /**
    * Field relative speeds from the driver's sticks: left stick to drive, right stick to turn. A stick's forward is

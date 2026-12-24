@@ -108,8 +108,8 @@ public class Swerve extends SubsystemBase {
             .withMotorInverted(false)
             .withTelemetry("angleMotor", TelemetryVerbosity.HIGH);
 
-        final SmartMotorController driveController = new SparkWrapper(driveMotor, DCMotor.getNEO(1), driveConfig);
-        final SmartMotorController angleController = new SparkWrapper(angleMotor, DCMotor.getNEO(1), angleConfig);
+        final SmartMotorController driveController = new SparkWrapper(driveMotor, DCMotor.getNeo(1), driveConfig);
+        final SmartMotorController angleController = new SparkWrapper(angleMotor, DCMotor.getNeo(1), angleConfig);
 
         return new SwerveModule(new SwerveModuleConfig(driveController, angleController)
             // The absolute encoder seeds the angle motor's encoder; the SPARK closes the loop on that.

@@ -9,7 +9,7 @@ import static org.wpilib.units.Units.RPM;
 import first.robot.subsystems.LQRArmSubsystem;
 import first.robot.subsystems.LQRFlyWheelSubsystem;
 import org.wpilib.command2.CommandScheduler;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.framework.TimedRobot;
 
 /**
@@ -20,7 +20,7 @@ public class Robot extends TimedRobot {
   public final LQRArmSubsystem arm = new LQRArmSubsystem();
   public final LQRFlyWheelSubsystem flyWheel = new LQRFlyWheelSubsystem();
 
-  private final CommandNiDsXboxController operatorController = new CommandNiDsXboxController(Constants.OPERATOR_CONTROLLER_PORT);
+  private final CommandXboxController operatorController = new CommandXboxController(Constants.OPERATOR_CONTROLLER_PORT);
 
   public Robot() {
     // A raises the arm level, B stows it.

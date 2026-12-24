@@ -12,7 +12,7 @@ import first.robot.mechanisms.IntakeLauncherMechanism;
 import java.util.ArrayList;
 import java.util.List;
 import org.wpilib.command3.Scheduler;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.system.Notifier;
 
@@ -33,10 +33,10 @@ public class Robot extends OpModeRobot {
   public final ClimberMechanism climber = new ClimberMechanism();
 
   // The driver's controller
-  public final CommandNiDsXboxController driverController = new CommandNiDsXboxController(DRIVER_CONTROLLER_PORT);
+  public final CommandXboxController driverController = new CommandXboxController(DRIVER_CONTROLLER_PORT);
 
   // The operator's controller, by default it is setup to use a single controller
-  public final CommandNiDsXboxController operatorController = new CommandNiDsXboxController(OPERATOR_CONTROLLER_PORT);
+  public final CommandXboxController operatorController = new CommandXboxController(OPERATOR_CONTROLLER_PORT);
 
   /**
    * This function is run when the robot is first started up and should be used for any

@@ -11,7 +11,7 @@ import first.robot.mechanisms.SwerveMechanism;
 import java.util.ArrayList;
 import java.util.List;
 import org.wpilib.command3.Scheduler;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
@@ -28,7 +28,7 @@ public class Robot extends OpModeRobot {
   public final ShooterMechanism shooter = new ShooterMechanism();
   public final FeederMechanism feeder = new FeederMechanism();
 
-  public final CommandNiDsXboxController driverController = new CommandNiDsXboxController(DRIVER_CONTROLLER_PORT);
+  public final CommandXboxController driverController = new CommandXboxController(DRIVER_CONTROLLER_PORT);
 
   /** Each mechanism's simulation Notifier, kept so that it is not garbage collected. */
   private final List<Notifier> simulationNotifiers = new ArrayList<>();

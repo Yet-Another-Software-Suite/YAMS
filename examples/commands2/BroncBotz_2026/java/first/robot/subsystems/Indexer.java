@@ -43,7 +43,7 @@ public class Indexer extends SubsystemBase {
         .withMomentOfInertia(Inches.of(4), Pounds.of(1))
         .withTelemetry("IndexerMotor", TelemetryVerbosity.HIGH);
 
-    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNEO(1), motorConfig);
+    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNeo(1), motorConfig);
 
     private final FlyWheel indexer = new FlyWheel(new FlyWheelConfig()
         .withTelemetry("Indexer", TelemetryVerbosity.HIGH),

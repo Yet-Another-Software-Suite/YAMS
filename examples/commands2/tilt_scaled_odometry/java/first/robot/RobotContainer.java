@@ -7,13 +7,13 @@ import first.robot.Constants.OperatorConstants;
 import first.robot.subsystems.SwerveSubsystem;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 import yams.commands2.swerve.SwerveInputStream;
 
 public class RobotContainer {
   private final SwerveSubsystem drive = new SwerveSubsystem();
-  private final CommandNiDsXboxController driverController =
-      new CommandNiDsXboxController(OperatorConstants.DRIVER_CONTROLLER_PORT);
+  private final CommandXboxController driverController =
+      new CommandXboxController(OperatorConstants.DRIVER_CONTROLLER_PORT);
 
   public RobotContainer() {
     SwerveInputStream input =

@@ -49,7 +49,7 @@ public class CoralWrist implements Mechanism {
         .withMomentOfInertia(KilogramSquareMeters.of(kWristMomentOfInertia))
         .withTelemetry("CoralWristMotor", TelemetryVerbosity.HIGH);
 
-    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNEO(1), motorConfig);
+    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNeo(1), motorConfig);
 
     private final Pivot wrist = new Pivot(new PivotConfig()
         .withHardLimits(Rotations.of(0), Rotations.of(1))

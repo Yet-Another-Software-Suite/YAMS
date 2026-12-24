@@ -53,7 +53,7 @@ public class Hood implements Mechanism {
         .withMomentOfInertia(KilogramSquareMeters.of(Pounds.of(306.068).in(Kilograms) * Inches.of(1).in(Meters) * Inches.of(1).in(Meters)))
         .withTelemetry("HoodMotor", TelemetryVerbosity.HIGH);
 
-    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNEO(1), motorConfig);
+    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNeo(1), motorConfig);
 
     private final Pivot hood = new Pivot(new PivotConfig()
         .withHardLimits(HoodConstants.kMin, HoodConstants.kMax)

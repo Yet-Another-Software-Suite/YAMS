@@ -16,7 +16,7 @@ import first.robot.util.ReefTargeting.Level;
 import first.robot.util.ReefTargeting.Side;
 import java.util.function.BooleanSupplier;
 import org.wpilib.command3.Command;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.util.Color;
 
 /**
@@ -40,7 +40,7 @@ final class TeleopBindings {
         configureLaunchpadBindings(robot, robot.launchpad);
     }
 
-    private static void configureDriverBindings(Robot robot, CommandNiDsXboxController driver) {
+    private static void configureDriverBindings(Robot robot, CommandXboxController driver) {
         // Slow translation while the left bumper is held.
         driver.leftBumper().whileTrue(Command.noRequirements(coroutine -> {
             robot.swerve.getInputStream().setTranslationAxisScale(OperatorConstants.kSlowTranslationScale);
@@ -65,7 +65,7 @@ final class TeleopBindings {
         }).named("Sync AlgaeArm"));
     }
 
-    private static void configureOperatorBindings(Robot robot, CommandNiDsXboxController operator) {
+    private static void configureOperatorBindings(Robot robot, CommandXboxController operator) {
         operator.a().whileTrue(robot.coralCommands.coralLevel(Level.L1, CoralIntakeConstants.kRest));
         operator.b().whileTrue(robot.coralCommands.coralLevel(Level.L2, CoralIntakeConstants.kActive));
         operator.x().whileTrue(robot.coralCommands.coralLevel(Level.L3, CoralIntakeConstants.kActive));

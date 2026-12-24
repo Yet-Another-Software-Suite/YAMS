@@ -25,7 +25,7 @@ import org.littletonrobotics.junction.wpilog.WPILOGReader;
 import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Scheduler;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.driverstation.internal.DriverStationBackend;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.math.geometry.Pose2d;
@@ -83,7 +83,7 @@ public class Robot extends LoggedOpModeRobot {
   private static final Angle           ARM_TOLERANCE     = Degrees.of(3);
   private static final Distance        HEIGHT_TOLERANCE  = Meters.of(0.05);
 
-  public final CommandNiDsXboxController xboxController = new CommandNiDsXboxController(0);
+  public final CommandXboxController xboxController = new CommandXboxController(0);
 
   public Robot() {
     switch (currentMode) {

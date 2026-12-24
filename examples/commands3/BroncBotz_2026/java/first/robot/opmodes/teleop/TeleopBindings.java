@@ -9,7 +9,7 @@ import static first.robot.Constants.FeedConstants.kAgitatorBackOff;
 import first.robot.Constants.ShooterConstants;
 import first.robot.Field;
 import first.robot.Robot;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 
 /**
  * The original's driver and operator bindings, shared by every teleop opmode. Call from an opmode constructor so they
@@ -31,7 +31,7 @@ final class TeleopBindings {
         bindOperator(robot, robot.operator);
     }
 
-    private static void bindDriver(Robot robot, CommandNiDsXboxController driver) {
+    private static void bindDriver(Robot robot, CommandXboxController driver) {
         driver.a().whileTrue(robot.swerve.aimAtHub());
         driver.rightBumper().whileTrue(robot.swerve.slowMode());
         driver.leftBumper().whileTrue(robot.swerve.lockPose());
@@ -41,7 +41,7 @@ final class TeleopBindings {
         driver.getHID().povUp().onTrue(robot.swerve.resetOdometryCommand(Field.kBlueRobotPoseAtHub));
     }
 
-    private static void bindOperator(Robot robot, CommandNiDsXboxController operator) {
+    private static void bindOperator(Robot robot, CommandXboxController operator) {
         operator.getHID().povRight().whileTrue(robot.superstructure.shootAt(ShooterConstants.kCloseShot));
         operator.x().whileTrue(robot.superstructure.shootAt(ShooterConstants.kMidShot));
         operator.y().whileTrue(robot.superstructure.shootAt(ShooterConstants.kFarShot));

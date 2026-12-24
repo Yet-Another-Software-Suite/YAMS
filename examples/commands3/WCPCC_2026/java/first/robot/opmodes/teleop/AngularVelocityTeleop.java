@@ -13,7 +13,7 @@ import first.robot.mechanisms.Swerve;
 import java.util.Optional;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Trigger;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.opmode.OpMode;
@@ -39,7 +39,7 @@ public class AngularVelocityTeleop implements OpMode {
      * @param robot The robot instance to control.
      */
     public AngularVelocityTeleop(Robot robot) {
-        final CommandNiDsXboxController driver = robot.driver;
+        final CommandXboxController driver = robot.driver;
         final Swerve swerve = robot.swerve;
 
         final Trigger aimAtHub = driver.rightTrigger();

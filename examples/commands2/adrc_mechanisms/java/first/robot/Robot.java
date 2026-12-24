@@ -11,7 +11,7 @@ import first.robot.subsystems.ADRCArmSubsystem;
 import first.robot.subsystems.ADRCElevatorSubsystem;
 import first.robot.subsystems.ADRCShooterSubsystem;
 import org.wpilib.command2.CommandScheduler;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.framework.TimedRobot;
 
 /**
@@ -23,7 +23,7 @@ public class Robot extends TimedRobot {
   public final ADRCElevatorSubsystem elevator = new ADRCElevatorSubsystem();
   public final ADRCShooterSubsystem shooter = new ADRCShooterSubsystem();
 
-  private final CommandNiDsXboxController operatorController = new CommandNiDsXboxController(Constants.OPERATOR_CONTROLLER_PORT);
+  private final CommandXboxController operatorController = new CommandXboxController(Constants.OPERATOR_CONTROLLER_PORT);
 
   public Robot() {
     // A raises the arm level, B stows it.

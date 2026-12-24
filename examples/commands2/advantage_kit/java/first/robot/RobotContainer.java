@@ -14,7 +14,7 @@ import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.driverstation.internal.DriverStationBackend;
 import org.wpilib.command2.Command;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 import first.robot.subsystems.ArmSubsystem;
 import first.robot.subsystems.ElevatorSubsystem;
 import first.robot.subsystems.ShooterSubsystem;
@@ -28,7 +28,7 @@ public class RobotContainer
   private final ElevatorSubsystem elevator = new ElevatorSubsystem();
   private final ShooterSubsystem  shooter  = new ShooterSubsystem();
 
-  private final CommandNiDsXboxController xboxController = new CommandNiDsXboxController(0);
+  private final CommandXboxController xboxController = new CommandXboxController(0);
 
   public RobotContainer()
   {

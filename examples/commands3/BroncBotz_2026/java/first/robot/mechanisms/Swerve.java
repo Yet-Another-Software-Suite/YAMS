@@ -132,8 +132,8 @@ public class Swerve implements Mechanism {
             .withMotorInverted(kSteerInverted)
             .withTelemetry("angleMotor", TelemetryVerbosity.HIGH);
 
-        final SmartMotorController driveController = new SparkWrapper(driveMotor, DCMotor.getNEO(1), driveConfig);
-        final SmartMotorController steerController = new SparkWrapper(steerMotor, DCMotor.getNEO(1), steerConfig);
+        final SmartMotorController driveController = new SparkWrapper(driveMotor, DCMotor.getNeo(1), driveConfig);
+        final SmartMotorController steerController = new SparkWrapper(steerMotor, DCMotor.getNeo(1), steerConfig);
 
         return new SwerveModule(new SwerveModuleConfig(driveController, steerController)
             .withLocation(location)

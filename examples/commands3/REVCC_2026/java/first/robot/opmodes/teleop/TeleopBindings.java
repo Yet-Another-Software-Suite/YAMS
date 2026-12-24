@@ -6,7 +6,7 @@ package first.robot.opmodes.teleop;
 import first.robot.Constants.OIConstants;
 import first.robot.Robot;
 import first.robot.commands.FuelCommands;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 
 /** Bindings shared by every teleop opmode. Call from an opmode constructor so they are opmode-scoped. */
 final class TeleopBindings
@@ -23,7 +23,7 @@ final class TeleopBindings
    */
   static void bind(Robot robot)
   {
-    CommandNiDsXboxController controller = robot.driverController;
+    CommandXboxController controller = robot.driverController;
 
     // Left Stick Button -> Set swerve to X
     controller.leftStick().whileTrue(robot.drive.lockWheels());

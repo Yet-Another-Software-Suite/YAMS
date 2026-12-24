@@ -9,7 +9,7 @@ import first.robot.mechanisms.ADRCShooterMechanism;
 import java.util.ArrayList;
 import java.util.List;
 import org.wpilib.command3.Scheduler;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.system.Notifier;
 
@@ -24,7 +24,7 @@ public class Robot extends OpModeRobot {
   public final ADRCElevatorMechanism elevator = new ADRCElevatorMechanism();
   public final ADRCShooterMechanism shooter = new ADRCShooterMechanism();
 
-  public final CommandNiDsXboxController operatorController = new CommandNiDsXboxController(Constants.OPERATOR_CONTROLLER_PORT);
+  public final CommandXboxController operatorController = new CommandXboxController(Constants.OPERATOR_CONTROLLER_PORT);
 
   /** Notifiers running each mechanism's simulation, kept so they are not garbage collected. */
   private final List<Notifier> simulationNotifiers = new ArrayList<>();

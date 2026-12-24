@@ -13,15 +13,20 @@ GENERATED_DIR := $(EXAMPLES_DIR)/generated
 find-examples = $(shell find $(1) -maxdepth 1 -mindepth 1 -type d \
 	-not -name 'generated' -not -name '*cpp*' \
 	| xargs -I{} bash -c '[ -d {}/java ] && basename {}' | sort)
-EXAMPLE_PROJECTS := $(call find-examples,$(COMMANDS2_DIR))
-EXAMPLE3_PROJECTS := $(addprefix commands3-,$(call find-examples,$(COMMANDS3_DIR)))
+ALL_EXAMPLE_PROJECTS := $(call find-examples,$(COMMANDS2_DIR))
+ALL_EXAMPLE3_PROJECTS := $(addprefix commands3-,$(call find-examples,$(COMMANDS3_DIR)))
+# Examples that can build with the vendordeps there are: see buildable.sh. The others are skipped.
+buildable = $(shell bash $(EXAMPLES_DIR)/buildable.sh $(1) $(2) >/dev/null 2>&1 && echo yes)
+EXAMPLE_PROJECTS := $(foreach proj,$(ALL_EXAMPLE_PROJECTS),$(if $(call buildable,$(COMMANDS2_DIR)/$(proj),$(SKELETON2_DIR)),$(proj)))
+EXAMPLE3_PROJECTS := $(foreach proj,$(ALL_EXAMPLE3_PROJECTS),$(if $(call buildable,$(COMMANDS3_DIR)/$(patsubst commands3-%,%,$(proj)),$(SKELETON3_DIR)),$(proj)))
+SKIPPED_PROJECTS := $(filter-out $(EXAMPLE_PROJECTS) $(EXAMPLE3_PROJECTS),$(ALL_EXAMPLE_PROJECTS) $(ALL_EXAMPLE3_PROJECTS))
 # Examples with their own unit tests (a test/ folder). Their tests simulate devices, so CI builds
 # each one in its own job; the examples without tests are built together.
 TESTED_PROJECTS := $(foreach proj,$(EXAMPLE_PROJECTS),$(if $(wildcard $(COMMANDS2_DIR)/$(proj)/test),$(proj))) \
 	$(foreach proj,$(EXAMPLE3_PROJECTS),$(if $(wildcard $(COMMANDS3_DIR)/$(patsubst commands3-%,%,$(proj))/test),$(proj)))
 UNTESTED_PROJECTS := $(filter-out $(TESTED_PROJECTS),$(EXAMPLE_PROJECTS) $(EXAMPLE3_PROJECTS))
 
-.PHONY: all examples build build-one build-untested list list-tested clean simulate $(EXAMPLE_PROJECTS) $(EXAMPLE3_PROJECTS)
+.PHONY: all examples build build-one build-untested list list-tested list-skipped clean simulate $(EXAMPLE_PROJECTS) $(EXAMPLE3_PROJECTS)
 
 all: examples
 
@@ -42,8 +47,17 @@ list:
 list-tested:
 	@printf '%s\n' $(TESTED_PROJECTS)
 
+# The examples that cannot build yet, one per line, with the reason.
+list-skipped:
+	@for proj in $(patsubst commands3-%,%,$(filter-out commands3-%,$(SKIPPED_PROJECTS))); do \
+		echo "$$proj: $$(bash $(EXAMPLES_DIR)/buildable.sh $(COMMANDS2_DIR)/$$proj $(SKELETON2_DIR))"; \
+	done
+	@for proj in $(patsubst commands3-%,%,$(filter commands3-%,$(SKIPPED_PROJECTS))); do \
+		echo "commands3-$$proj: $$(bash $(EXAMPLES_DIR)/buildable.sh $(COMMANDS3_DIR)/$$proj $(SKELETON3_DIR))"; \
+	done
+
 # Generate and build every example without its own unit tests.
-build-untested:
+build-untested: list-skipped
 	@for proj in $(UNTESTED_PROJECTS); do \
 		echo "Building $$proj..."; \
 		$(MAKE) --no-print-directory build-one EXAMPLE=$$proj || exit 1; \

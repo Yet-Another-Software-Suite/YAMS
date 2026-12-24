@@ -7,13 +7,13 @@ import static first.robot.Constants.DoubleFlyWheelConstants.*;
 import static first.robot.Constants.OperatorConstants.*;
 
 import first.robot.subsystems.DoubleFlyWheelSubsystem;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 
 /** Holds the double flywheel and binds it to the operator's controller. */
 public class RobotContainer {
   public final DoubleFlyWheelSubsystem doubleFlyWheel = new DoubleFlyWheelSubsystem();
 
-  private final CommandNiDsXboxController operatorController = new CommandNiDsXboxController(OPERATOR_CONTROLLER_PORT);
+  private final CommandXboxController operatorController = new CommandXboxController(OPERATOR_CONTROLLER_PORT);
 
   public RobotContainer() {
     configureBindings();

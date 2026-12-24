@@ -63,7 +63,7 @@ public class CoralArm implements Mechanism {
         .withMomentOfInertia(kLength, kMass)
         .withTelemetry("CoralArmMotor", TelemetryVerbosity.HIGH);
 
-    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNEO(1), motorConfig);
+    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNeo(1), motorConfig);
 
     private final Arm arm = new Arm(new ArmConfig()
         .withHardLimits(kMinAngle, kMaxAngle)

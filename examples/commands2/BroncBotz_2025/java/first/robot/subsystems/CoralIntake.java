@@ -55,7 +55,7 @@ public class CoralIntake extends SubsystemBase {
         .withMomentOfInertia(KilogramSquareMeters.of(kWristMomentOfInertia))
         .withTelemetry("CoralWristMotor", TelemetryVerbosity.HIGH);
 
-    private final SmartMotorController wristController = new SparkWrapper(wristMotor, DCMotor.getNEO(1), wristConfig);
+    private final SmartMotorController wristController = new SparkWrapper(wristMotor, DCMotor.getNeo(1), wristConfig);
 
     private final Pivot wrist = new Pivot(new PivotConfig()
         .withHardLimits(Rotations.of(0), Rotations.of(1))
@@ -71,7 +71,7 @@ public class CoralIntake extends SubsystemBase {
         .withMomentOfInertia(KilogramSquareMeters.of(kWristMomentOfInertia))
         .withTelemetry("CoralRollerMotor", TelemetryVerbosity.HIGH);
 
-    private final SmartMotorController rollerController = new SparkWrapper(rollerMotor, DCMotor.getNEO(1), rollerConfig);
+    private final SmartMotorController rollerController = new SparkWrapper(rollerMotor, DCMotor.getNeo(1), rollerConfig);
 
     private final FlyWheel roller = new FlyWheel(new FlyWheelConfig()
         .withTelemetry("CoralRoller", TelemetryVerbosity.HIGH),

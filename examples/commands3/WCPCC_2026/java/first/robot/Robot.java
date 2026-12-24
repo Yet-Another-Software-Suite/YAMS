@@ -23,7 +23,7 @@ import java.util.Optional;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.button.RobotModeTriggers;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.system.Notifier;
@@ -46,7 +46,7 @@ public class Robot extends OpModeRobot {
     public final Hanger hanger = new Hanger();
     public final Limelight limelight = new Limelight("limelight");
 
-    public final CommandNiDsXboxController driver = new CommandNiDsXboxController(0);
+    public final CommandXboxController driver = new CommandXboxController(0);
 
     /** Commands that use several mechanisms, shared by teleop and autonomous. */
     public final MechanismCommands mechanismCommands = new MechanismCommands(

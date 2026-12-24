@@ -13,7 +13,7 @@ import first.robot.mechanisms.ShooterMechanism;
 import java.util.ArrayList;
 import java.util.List;
 import org.wpilib.command3.Scheduler;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.system.Notifier;
 import org.wpilib.system.RobotController;
@@ -38,8 +38,8 @@ public class Robot extends OpModeRobot
   public final FeederMechanism   feeder   = new FeederMechanism();
 
   // The driver's controller
-  public final CommandNiDsXboxController driverController =
-      new CommandNiDsXboxController(OIConstants.kDriverControllerPort);
+  public final CommandXboxController driverController =
+      new CommandXboxController(OIConstants.kDriverControllerPort);
 
   private final Scheduler scheduler = Scheduler.getDefault();
   /** Notifiers running each mechanism's simulation, kept so they are not garbage collected. */

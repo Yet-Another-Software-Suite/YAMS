@@ -52,7 +52,7 @@ public class IntakeLauncherMechanism implements Mechanism {
       // Left side is inverted so that positive values are used for both intaking and launching
       .withFollowers(Pair.of(leftIntakeLauncherMotor, true));
 
-  private final SmartMotorController intakeLauncherMotorController = new SparkWrapper(rightIntakeLauncherMotor, DCMotor.getNEO(2), launcherConfig);
+  private final SmartMotorController intakeLauncherMotorController = new SparkWrapper(rightIntakeLauncherMotor, DCMotor.getNeo(2), launcherConfig);
 
   // Diameter is an estimate; it only affects telemetry and the simulation display.
   private final FlyWheel intakeLauncher = new FlyWheel(new FlyWheelConfig()

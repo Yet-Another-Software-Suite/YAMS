@@ -140,8 +140,8 @@ public class SwerveSubsystem extends SubsystemBase
         .withStatorCurrentLimit(Amps.of(20))
         .withTelemetry("angleMotor", TelemetryVerbosity.HIGH);
 
-    SmartMotorController driveSMC   = new SparkWrapper(drive, DCMotor.getNEO(1), driveCfg);
-    SmartMotorController azimuthSMC = new SparkWrapper(azimuth, DCMotor.getNEO(1), azimuthCfg);
+    SmartMotorController driveSMC   = new SparkWrapper(drive, DCMotor.getNeo(1), driveCfg);
+    SmartMotorController azimuthSMC = new SparkWrapper(azimuth, DCMotor.getNeo(1), azimuthCfg);
 
     SwerveModuleConfig moduleConfig = new SwerveModuleConfig(driveSMC, azimuthSMC)
         .withAbsoluteEncoder(absoluteEncoder.getAbsolutePosition().asSupplier())

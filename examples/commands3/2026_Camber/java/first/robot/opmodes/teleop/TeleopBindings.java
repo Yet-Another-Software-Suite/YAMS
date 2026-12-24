@@ -13,7 +13,7 @@ import first.robot.mechanisms.ShooterMechanism;
 import first.robot.mechanisms.SwerveMechanism;
 import first.robot.utils.AllianceFlipUtil;
 import first.robot.utils.FieldConstants.Hub;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 
@@ -33,8 +33,8 @@ final class TeleopBindings
    */
   static void bind(Robot robot)
   {
-    CommandNiDsXboxController driverController   = robot.driverController;
-    CommandNiDsXboxController operatorController = robot.operatorController;
+    CommandXboxController driverController   = robot.driverController;
+    CommandXboxController operatorController = robot.operatorController;
     ShooterCommands           shooterCommands    = robot.shooterCommands;
     ShooterMechanism          shooter            = robot.shooter;
     IndexerMechanism          indexer            = robot.indexer;

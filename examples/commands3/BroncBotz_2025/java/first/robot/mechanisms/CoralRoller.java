@@ -37,7 +37,7 @@ public class CoralRoller implements Mechanism {
         .withMomentOfInertia(KilogramSquareMeters.of(kWristMomentOfInertia))
         .withTelemetry("CoralRollerMotor", TelemetryVerbosity.HIGH);
 
-    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNEO(1), motorConfig);
+    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNeo(1), motorConfig);
 
     private final FlyWheel roller = new FlyWheel(new FlyWheelConfig()
         .withTelemetry("CoralRoller", TelemetryVerbosity.HIGH),

@@ -8,7 +8,7 @@ import first.robot.Robot;
 import first.robot.mechanisms.Hanger;
 import first.robot.mechanisms.IntakePivot;
 import org.wpilib.command3.Command;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 
 /**
  * Bindings shared by every teleop opmode, with the original WCP buttons. Call from an opmode constructor so they are
@@ -25,7 +25,7 @@ final class TeleopBindings {
      * @param robot The robot.
      */
     static void bindMechanisms(Robot robot) {
-        final CommandNiDsXboxController driver = robot.driver;
+        final CommandXboxController driver = robot.driver;
 
         // The drive input stream aims at the hub while the right trigger is held.
         driver.rightTrigger().whileTrue(robot.mechanismCommands.shootWhenAimed());

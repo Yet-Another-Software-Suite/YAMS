@@ -48,7 +48,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 public class ADRCElevatorSubsystem extends SubsystemBase {
   /** 3:1 then 4:1, 12 motor rotations per sprocket rotation. */
   private static final MechanismGearing GEARING = new MechanismGearing(GearBox.fromReductionStages(3, 4));
-  private static final DCMotor MOTOR = DCMotor.getNEO(1);
+  private static final DCMotor MOTOR = DCMotor.getNeo(1);
   /** A 22 tooth sprocket on 1/4 in pitch chain moves the carriage 5.5 in per rotation. */
   private static final Distance CIRCUMFERENCE = Inches.of(0.25).times(22);
 

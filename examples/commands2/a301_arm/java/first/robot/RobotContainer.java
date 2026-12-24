@@ -9,14 +9,14 @@ import static first.robot.Constants.OperatorConstants.*;
 import first.robot.subsystems.ArmSubsystem;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.units.measure.Angle;
 
 /** Holds the arm and binds it to the operator's controller. */
 public class RobotContainer {
   public final ArmSubsystem arm = new ArmSubsystem();
 
-  private final CommandNiDsXboxController operatorController = new CommandNiDsXboxController(OPERATOR_CONTROLLER_PORT);
+  private final CommandXboxController operatorController = new CommandXboxController(OPERATOR_CONTROLLER_PORT);
 
   public RobotContainer() {
     // With nothing else running, the arm holds its stowed angle.

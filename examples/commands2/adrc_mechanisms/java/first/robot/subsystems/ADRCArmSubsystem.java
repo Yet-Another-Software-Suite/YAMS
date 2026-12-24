@@ -47,7 +47,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  */
 public class ADRCArmSubsystem extends SubsystemBase {
   private static final MechanismGearing GEARING = new MechanismGearing(60);
-  private static final DCMotor MOTOR = DCMotor.getNEO(1);
+  private static final DCMotor MOTOR = DCMotor.getNeo(1);
 
   private final SmartMotorController motor = new SparkWrapper(
       new SparkMax(CANPort.CAN_S0, Constants.ARM_MOTOR_ID, MotorType.kBrushless),

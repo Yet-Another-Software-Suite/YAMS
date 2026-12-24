@@ -8,7 +8,7 @@ import first.robot.Constants.Driving;
 import first.robot.Landmarks;
 import first.robot.Robot;
 import first.robot.mechanisms.Swerve;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.opmode.OpMode;
@@ -29,7 +29,7 @@ public class HeadingTeleop implements OpMode {
      * @param robot The robot instance to control.
      */
     public HeadingTeleop(Robot robot) {
-        final CommandNiDsXboxController driver = robot.driver;
+        final CommandXboxController driver = robot.driver;
         final Swerve swerve = robot.swerve;
 
         final SwerveInputStream inputStream = SwerveInputStream.of(

@@ -27,7 +27,7 @@ import java.util.List;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.Trigger;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.hardware.hal.AllianceStationID;
@@ -52,8 +52,8 @@ public class Robot extends OpModeRobot {
     public final AlgaeIntake algaeIntake = new AlgaeIntake();
     public final ReefTargeting targeting = new ReefTargeting();
 
-    public final CommandNiDsXboxController driver = new CommandNiDsXboxController(OperatorConstants.kDriverControllerPort);
-    public final CommandNiDsXboxController operator = new CommandNiDsXboxController(OperatorConstants.kOperatorControllerPort);
+    public final CommandXboxController driver = new CommandXboxController(OperatorConstants.kDriverControllerPort);
+    public final CommandXboxController operator = new CommandXboxController(OperatorConstants.kOperatorControllerPort);
     public final Launchpad launchpad = new Launchpad(OperatorConstants.kLaunchpadPort1, OperatorConstants.kLaunchpadPort2,
         OperatorConstants.kLaunchpadPort3, Launchpad.kPressed);
 

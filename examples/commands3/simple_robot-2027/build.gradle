@@ -1,7 +1,7 @@
 plugins {
     id "java"
     id "application"
-    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-7"
+    id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
 }
 
 java {
@@ -20,6 +20,18 @@ sourceSets {
             srcDirs '../../../../yams/java'
             // Commands v3 examples only build YAMS core and the commands3 layer.
             exclude 'yams/commands2/**'
+            // YAMS's wrappers of vendors without a vendordep JSON here, which WPILib's beta GradleRIO
+            // needs for each (see vendordep/vendors.gradle).
+            def vendordepNames = (file('vendordeps').listFiles() ?: []).collect { it.name }
+            if (!vendordepNames.any { it.startsWith('REVLib') }) {
+                exclude 'yams/core/motorcontrollers/local/SparkWrapper.java', 'yams/core/motorcontrollers/local/A301Wrapper.java'
+            }
+            if (!vendordepNames.any { it.startsWith('Phoenix6') }) {
+                exclude 'yams/core/motorcontrollers/remote/TalonFXWrapper.java', 'yams/core/motorcontrollers/remote/TalonFXSWrapper.java'
+            }
+            if (!vendordepNames.any { it.startsWith('ThriftyLib') }) {
+                exclude 'yams/core/motorcontrollers/local/NovaWrapper.java', 'yams/core/motorcontrollers/simulation/NovaSimSupplier.java'
+            }
             // END_YAMS_TESTING
         }
     }
@@ -31,7 +43,7 @@ def ROBOT_MAIN_CLASS = "first.Main"
 // This is added by GradleRIO's backing project DeployUtils.
 deploy {
     targets {
-        systemcore(getTargetTypeClass('SystemCore')) {
+        systemcore(getTargetTypeClass('Systemcore')) {
             // Team number is loaded either from the .wpilib/wpilib_preferences.json
             // or from command line. If not found an exception will be thrown.
             // You can use getTeamOrDefault(team) instead of getTeamNumber if you
@@ -68,8 +80,6 @@ def deployArtifact = deploy.targets.systemcore.artifacts.wpilibJava
 // Set to true to use debug for simulation including JNI
 wpi.java.runSimWithDebugJni = false
 
-// Set this to true to enable desktop support.
-def includeDesktopSupport = true
 
 // Defining my dependencies. In this case, WPILib (+ friends), and vendor libraries.
 // Also defines JUnit 5.

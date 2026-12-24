@@ -43,7 +43,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  */
 public class LQRArmSubsystem extends SubsystemBase {
   private static final MechanismGearing GEARING = new MechanismGearing(60);
-  private static final DCMotor MOTOR = DCMotor.getNEO(1);
+  private static final DCMotor MOTOR = DCMotor.getNeo(1);
 
   /** The arm's LQR. Its tolerances start loose, so there is something to tune. */
   private final LQRController lqr = new LQRController(new LQRConfig(MOTOR, GEARING, KilogramSquareMeters.of(0.25))

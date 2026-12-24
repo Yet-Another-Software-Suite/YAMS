@@ -12,7 +12,7 @@ import first.robot.subsystems.ShooterSubsystem;
 import first.robot.subsystems.SwerveSubsystem;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.command2.button.Trigger;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
@@ -24,8 +24,8 @@ public class RobotContainer {
   private final ShooterSubsystem shooter = new ShooterSubsystem();
   private final FeederSubsystem feeder = new FeederSubsystem();
 
-  private final CommandNiDsXboxController driverController =
-      new CommandNiDsXboxController(OperatorConstants.DRIVER_CONTROLLER_PORT);
+  private final CommandXboxController driverController =
+      new CommandXboxController(OperatorConstants.DRIVER_CONTROLLER_PORT);
 
   /**
    * The shot for where the robot is, and how it is moving, right now. To try another strategy, change this one line:
