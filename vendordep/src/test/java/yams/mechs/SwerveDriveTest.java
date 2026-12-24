@@ -355,7 +355,6 @@ public class SwerveDriveTest {
 
   private static final double kA301AzimuthGearbox = 13.5;
 
-  // vendor:rev
   /**
    * Drive kP, volts per wheel rotation per second of error. An A301 drive makes a tenth of the
    * others' torque per volt at the wheel, so it is tuned ten times higher.
@@ -363,9 +362,7 @@ public class SwerveDriveTest {
   private static double driveKP(Motor motor) {
     return motor == A301 ? 4 : 0.4;
   }
-  // end vendor:rev
 
-  // vendor:rev
   /**
    * Azimuth gains scale, as a multiple of the others'. An A301 azimuth makes 0.4 times the others'
    * torque per volt, so its gains are 2.5 times higher.
@@ -373,21 +370,16 @@ public class SwerveDriveTest {
   private static double azimuthGainScale(Motor motor) {
     return motor == A301 ? 2.5 : 1;
   }
-  // end vendor:rev
 
-  // vendor:rev
   /** Motor rotations per wheel rotation. */
   private static double driveReduction(Motor motor) {
     return motor == A301 ? kA301DriveGearbox * kDriveReduction : kDriveReduction;
   }
-  // end vendor:rev
 
-  // vendor:rev
   /** Motor rotations per azimuth rotation. */
   private static double azimuthReduction(Motor motor) {
     return motor == A301 ? kA301AzimuthGearbox * kAzimuthReduction : kAzimuthReduction;
   }
-  // end vendor:rev
 
   /**
    * Drive velocity feedforward, volts per wheel rotation per second: 12 V over the motor's free
@@ -398,7 +390,6 @@ public class SwerveDriveTest {
     return 12.0 / (dcMotor(motor).freeSpeed / (2 * Math.PI) / driveReduction(motor));
   }
 
-  // vendor:thrifty
   private static SwerveModule createModule(
       Hardware hardware,
       String name,
@@ -422,6 +413,7 @@ public class SwerveDriveTest {
             .withGearing(new MechanismGearing(GearBox.fromReductionStages(azimuthReduction(azimuthMotor))))
             .withStatorCurrentLimit(Amps.of(40))
             .withTelemetry(name + "Azimuth", TelemetryVerbosity.LOW);
+    // vendor:thrifty
     if (azimuthMotor == Motor.NOVA) {
       // A Nova wraps only over [0, 1) rotations of an absolute encoder on the mechanism, here a
       // Thrifty CAN QuadratureEncoder on the azimuth.
@@ -430,6 +422,7 @@ public class SwerveDriveTest {
           .withUseExternalFeedbackEncoder(true)
           .withContinuousWrapping(Rotations.of(0), Rotations.of(1));
     }
+    // end vendor:thrifty
     SwerveModuleConfig moduleCfg =
         new SwerveModuleConfig(
                 createMotor(hardware, driveMotor, driveCfg),
@@ -441,7 +434,6 @@ public class SwerveDriveTest {
             .withTelemetry(name, TelemetryVerbosity.LOW);
     return new SwerveModule(moduleCfg);
   }
-  // end vendor:thrifty
 
   /** A drive config for the layout's modules and Pigeon2, with no translation or rotation controller. */
   private SwerveDriveConfig baseConfig() {
