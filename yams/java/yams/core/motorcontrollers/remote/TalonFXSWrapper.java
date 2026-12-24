@@ -425,7 +425,7 @@ public class TalonFXSWrapper extends SmartMotorController {
         cancoderSim.setVelocity(m_simSupplier.get().getMechanismVelocity().times(m_config.getExternalEncoderGearing().orElse(MechanismGearing.kOne).getMechanismToRotorRatio()));
         cancoderSim.setRawPosition(m_simSupplier.get().getMechanismPosition().times(m_config.getExternalEncoderGearing().orElse(MechanismGearing.kOne).getMechanismToRotorRatio()).minus(m_config.getExternalEncoderZeroOffset().orElse(Rotations
             .zero())));
-        cancoderSim.setMagnetHealth(MagnetHealthValue.Magnet_Green);
+        cancoderSim.setMagnetHealth(MagnetHealthValue.Green);
       }
       if (m_candi.isPresent()) {
         var candiSim = m_candi.get().getSimState();
@@ -1023,7 +1023,7 @@ public class TalonFXSWrapper extends SmartMotorController {
           m_talonConfig.ExternalFeedback.AbsoluteSensorOffset = 0;
         }
         // The encoder reads the wrapping range.
-        config.getWrappingMax().ifPresent(cfg.MagnetSensor::withAbsoluteSensorDiscontinuityPoint);
+        config.getWrappingMax().ifPresent(max -> cfg.MagnetSensor.withAbsoluteSensorDiscontinuityPoint(max.in(Rotations)));
         configurator.apply(cfg);
       } else if (config.getExternalEncoder().get() instanceof CANdi encoder) {
         m_candi = Optional.of((CANdi) config.getExternalEncoder().get());
@@ -1047,7 +1047,7 @@ public class TalonFXSWrapper extends SmartMotorController {
             m_talonConfig.ExternalFeedback.AbsoluteSensorOffset = 0;
           }
           // The encoder reads the wrapping range.
-          config.getWrappingMax().ifPresent(cfg.PWM1::withAbsoluteSensorDiscontinuityPoint);
+          config.getWrappingMax().ifPresent(max -> cfg.PWM1.withAbsoluteSensorDiscontinuityPoint(max.in(Rotations)));
         } else if (useCANdiPWM2()) {
           config.getExternalEncoderInverted().ifPresent(cfg.PWM2::withSensorDirection);
           // Zero offset
@@ -1056,7 +1056,7 @@ public class TalonFXSWrapper extends SmartMotorController {
             m_talonConfig.ExternalFeedback.AbsoluteSensorOffset = 0;
           }
           // The encoder reads the wrapping range.
-          config.getWrappingMax().ifPresent(cfg.PWM2::withAbsoluteSensorDiscontinuityPoint);
+          config.getWrappingMax().ifPresent(max -> cfg.PWM2.withAbsoluteSensorDiscontinuityPoint(max.in(Rotations)));
         } else {
           throw new SmartMotorControllerConfigurationException("CANdi is the external feedback encoder but no PWM input is selected", "The CANdi cannot be used as the feedback sensor!", "withVendorConfig() with the feedback sensor source set to SyncCANdiPWM1 or SyncCANdiPWM2");
         }

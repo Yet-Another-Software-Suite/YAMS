@@ -994,7 +994,7 @@ public class SwerveDriveTest {
     for (int i = 0; i < modules.length; i++) {
       // A Nova's and an A301's closed loops run on the SystemCore, every other one on the motor
       // controller.
-      double expected = layout.drives()[i] == NOVA || layout.drives()[i] == A301 ? 0.02 : 0.001;
+      double expected = layout.drives()[i].name().equals("NOVA") || layout.drives()[i] == A301 ? 0.02 : 0.001;
       assertEquals(expected, modules[i].getDriveMotorController().getClosedLoopControllerPeriod().in(Seconds), 1e-9, modules[i].getName() + " drive period");
     }
   }

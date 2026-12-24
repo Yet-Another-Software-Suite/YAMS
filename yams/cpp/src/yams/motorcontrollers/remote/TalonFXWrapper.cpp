@@ -658,7 +658,7 @@ void TalonFXWrapper::ApplyExternalEncoder(const SmartMotorControllerConfig& conf
       }
       // The CANcoder reads the wrapping range.
       if (auto max = config.GetWrappingMax(); max)
-        cancoderConfig.MagnetSensor.AbsoluteSensorDiscontinuityPoint = *max;
+        cancoderConfig.MagnetSensor.AbsoluteSensorDiscontinuityPoint = max->value();
       configurator.Apply(cancoderConfig);
     } else if (auto* pp = std::any_cast<hardware::CANdi*>(&*encoder); pp && *pp) {
       m_candi = *pp;
@@ -681,7 +681,7 @@ void TalonFXWrapper::ApplyExternalEncoder(const SmartMotorControllerConfig& conf
           m_talonConfig.Feedback.FeedbackRotorOffset = 0_tr;
         }
         // The CANdi reads the wrapping range.
-        if (auto max = config.GetWrappingMax(); max) pwm.AbsoluteSensorDiscontinuityPoint = *max;
+        if (auto max = config.GetWrappingMax(); max) pwm.AbsoluteSensorDiscontinuityPoint = max->value();
       };
       if (UseCANdiPWM1()) {
         configurePWM(candiConfig.PWM1);
@@ -906,7 +906,7 @@ void TalonFXWrapper::SimIterate() {
     cancoderSim.SetSupplyVoltage(m_simSupplier->GetMechanismSupplyVoltage());
     cancoderSim.SetVelocity(sensorVelocity);
     cancoderSim.SetRawPosition(sensorPosition);
-    cancoderSim.SetMagnetHealth(signals::MagnetHealthValue::Magnet_Green);
+    cancoderSim.SetMagnetHealth(signals::MagnetHealthValue::Green);
   }
   if (m_candi) {
     // Phoenix does not wrap a simulated CANdi's PWM position: report it in the range the CANdi
