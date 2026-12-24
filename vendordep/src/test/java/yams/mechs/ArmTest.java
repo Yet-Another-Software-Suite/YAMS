@@ -18,9 +18,9 @@ import static org.wpilib.units.Units.Volts;
 
 // import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
 // import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
-// import com.revrobotics.spark.A301; // Needs REVLib
-// import com.revrobotics.spark.SparkFlex; // Needs REVLib
-// import com.revrobotics.spark.SparkMax; // Needs REVLib
+import com.revrobotics.spark.A301;
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkMax;
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -48,9 +48,9 @@ import yams.core.mechanisms.config.ArmConfig;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
-// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.SparkWrapper;
 // import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -113,37 +113,33 @@ public class ArmTest {
           smcConfig = addExponentialProfile(smcConfig);
           break;
       }
-      // SparkMax smax = DeviceCreator.createSparkMax(); // Needs REVLib
-      // SparkFlex sflex = DeviceCreator.createSparkFlex(); // Needs REVLib
+      SparkMax smax = DeviceCreator.createSparkMax();
+      SparkFlex sflex = DeviceCreator.createSparkFlex();
       // Nova nova = DeviceCreator.createNova(); // Needs ThriftyLib
       // TalonFXS tfxs = DeviceCreator.createTalonFXS(); // Needs Phoenix 6
       // TalonFX tfx = DeviceCreator.createTalonFX(); // Needs Phoenix 6
-      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-      // smcList.add(
-          // Arguments.of(
-              // setupTestSubsystem(
-                  // new SparkWrapper(
-                      // smax,
-                      // DCMotor.getNeo(1),
-                      // ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
-                          // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                          // .withTelemetry(
-                              // "SparkMax(" + (10 + offset) + "[" + i + "]) NEO",
-                              // TelemetryVerbosity.HIGH)))));
-      // End of what needs REVLib.
-      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-      // smcList.add(
-          // Arguments.of(
-              // setupTestSubsystem(
-                  // new SparkWrapper(
-                      // sflex,
-                      // DCMotor.getNeoVortex(1),
-                      // ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
-                          // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                          // .withTelemetry(
-                              // "SparkFlex(" + (20 + offset) + "[" + i + "]) Vortex",
-                              // TelemetryVerbosity.HIGH)))));
-      // End of what needs REVLib.
+      smcList.add(
+          Arguments.of(
+              setupTestSubsystem(
+                  new SparkWrapper(
+                      smax,
+                      DCMotor.getNeo(1),
+                      ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
+                          .withSubsystem(new SmartMotorControllerTestSubsystem())
+                          .withTelemetry(
+                              "SparkMax(" + (10 + offset) + "[" + i + "]) NEO",
+                              TelemetryVerbosity.HIGH)))));
+      smcList.add(
+          Arguments.of(
+              setupTestSubsystem(
+                  new SparkWrapper(
+                      sflex,
+                      DCMotor.getNeoVortex(1),
+                      ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
+                          .withSubsystem(new SmartMotorControllerTestSubsystem())
+                          .withTelemetry(
+                              "SparkFlex(" + (20 + offset) + "[" + i + "]) Vortex",
+                              TelemetryVerbosity.HIGH)))));
       // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
       // smcList.add(
           // Arguments.of(
@@ -185,18 +181,16 @@ public class ArmTest {
                               // "Nova(" + (50 + offset) + "[" + i + "]) NEO",
                               // TelemetryVerbosity.HIGH)))));
       // End of what needs ThriftyLib.
-      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-      // smcList.add(
-          // Arguments.of(
-              // setupTestSubsystem(
-                  // new A301Wrapper(
-                      // DeviceCreator.createA301(),
-                      // DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
-                              // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                              // .withTelemetry(
-                                  // "A301(" + (60 + offset) + "[" + i + "])",
-                                  // TelemetryVerbosity.HIGH))))));
-      // End of what needs REVLib.
+      smcList.add(
+          Arguments.of(
+              setupTestSubsystem(
+                  new A301Wrapper(
+                      DeviceCreator.createA301(),
+                      DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
+                              .withSubsystem(new SmartMotorControllerTestSubsystem())
+                              .withTelemetry(
+                                  "A301(" + (60 + offset) + "[" + i + "])",
+                                  TelemetryVerbosity.HIGH))))));
     }
 
     return smcList.stream();
@@ -404,31 +398,29 @@ public class ArmTest {
     }
   }
 
-  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-  // /**
-   // * An arm has no mechanism circumference, so its setpoint cannot be given as a distance: the
-   // * measurement setpoint stays empty while the mechanism setpoint is set.
-   // */
-  // @Test
-  // void measurementSetpointIsEmptyWithoutACircumference() {
-    // final SmartMotorController smc =
-        // setupTestSubsystem(
-            // new SparkWrapper(
-                // DeviceCreator.createSparkMax(),
-                // DCMotor.getNeo(1),
-                // ((yams.commands2.config.SmartMotorControllerConfig) createPIDSMCConfig())
-                    // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                    // .withTelemetry("MeasurementSetpoint Arm SparkMax", TelemetryVerbosity.LOW)));
-    // try {
-      // final Arm arm = createArm(smc);
-      // arm.setMechanismPositionSetpoint(Degrees.of(20));
-      // assertTrue(arm.getMechanismSetpoint().isPresent());
-      // assertTrue(arm.getMeasurementSetpoint().isEmpty());
-    // } finally {
-      // closeSMC(smc);
-    // }
-  // }
-  // End of what needs REVLib.
+  /**
+   * An arm has no mechanism circumference, so its setpoint cannot be given as a distance: the
+   * measurement setpoint stays empty while the mechanism setpoint is set.
+   */
+  @Test
+  void measurementSetpointIsEmptyWithoutACircumference() {
+    final SmartMotorController smc =
+        setupTestSubsystem(
+            new SparkWrapper(
+                DeviceCreator.createSparkMax(),
+                DCMotor.getNeo(1),
+                ((yams.commands2.config.SmartMotorControllerConfig) createPIDSMCConfig())
+                    .withSubsystem(new SmartMotorControllerTestSubsystem())
+                    .withTelemetry("MeasurementSetpoint Arm SparkMax", TelemetryVerbosity.LOW)));
+    try {
+      final Arm arm = createArm(smc);
+      arm.setMechanismPositionSetpoint(Degrees.of(20));
+      assertTrue(arm.getMechanismSetpoint().isPresent());
+      assertTrue(arm.getMeasurementSetpoint().isEmpty());
+    } finally {
+      closeSMC(smc);
+    }
+  }
 
   @BeforeEach
   void startTest() {

@@ -416,8 +416,8 @@ public class FollowerSimulationTest {
     }
     resetBattery();
 
-    // SparkMax leaderGearboxFollower = DeviceCreator.createSparkMax(); // Needs REVLib
-    // SparkMax looseGearboxFollower = DeviceCreator.createSparkMax(); // Needs REVLib
+    SparkMax leaderGearboxFollower = DeviceCreator.createSparkMax();
+    SparkMax looseGearboxFollower = DeviceCreator.createSparkMax();
     SmartMotorController loose = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(2),
         (SmartMotorControllerConfig) ((SmartMotorControllerConfig) unlimitedConfig("LooseTwoNeos").withStatorCurrentLimit(Amps.of(40))).withFollowers(Pair.of(looseGearboxFollower, false)));
     SmartMotorController leader = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(2),

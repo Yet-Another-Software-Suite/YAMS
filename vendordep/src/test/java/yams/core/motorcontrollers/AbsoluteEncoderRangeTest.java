@@ -13,11 +13,11 @@ import static org.wpilib.units.Units.Seconds;
 // import com.ctre.phoenix6.configs.CANdiConfiguration; // Needs Phoenix 6
 // import com.ctre.phoenix6.hardware.CANcoder; // Needs Phoenix 6
 // import com.ctre.phoenix6.hardware.CANdi; // Needs Phoenix 6
-// import com.revrobotics.encoder.DetachedEncoder; // Needs REVLib
-// import com.revrobotics.spark.A301; // Needs REVLib
-// import com.revrobotics.spark.SparkBase; // Needs REVLib
-// import com.revrobotics.spark.SparkFlex; // Needs REVLib
-// import com.revrobotics.spark.SparkMax; // Needs REVLib
+import com.revrobotics.encoder.DetachedEncoder;
+import com.revrobotics.spark.A301;
+import com.revrobotics.spark.SparkBase;
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkMax;
 // import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
 // import com.thrifty.core.Motor.FeedbackSensorType; // Needs ThriftyLib
 import java.util.ArrayList;
@@ -140,36 +140,34 @@ public class AbsoluteEncoderRangeTest {
       // return;
     // }
     // End of what needs ThriftyLib.
-    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-    // if (encoder instanceof A301) {
-      // // An A301's encoder has no range of its own either.
-      // return;
-    // }
-    // if (encoder instanceof DetachedEncoder detachedEncoder) {
-      // assertEquals(
-          // point == 0.5,
-          // detachedEncoder.detachedEncoderAccessor.isDutyCycleZeroCentered(),
-          // name + ": CAN encoder zero-centered");
-    // } else {
-      // // REVLib's range offset is the middle of the range the encoder reports.
-      // // final SparkBase spark = (SparkBase) smc.getMotorController(); // Needs REVLib
-      // final double[] rangeOffset = new double[1];
-      // assertTrue(
-          // AbsoluteEncoderCases.eventually(
-              // () -> {
-                // rangeOffset[0] =
-                    // spark instanceof SparkMax sparkMax
-                        // ? sparkMax.configAccessor.absoluteEncoder.getRangeOffset()
-                        // : ((SparkFlex) spark).configAccessor.absoluteEncoder.getRangeOffset();
-                // return Math.abs(rangeOffset[0] - (point - 0.5)) < 1e-6;
-              // }),
-          // name
-              // + ": SPARK absolute encoder range offset expected "
-              // + (point - 0.5)
-              // + " but was "
-              // + rangeOffset[0]);
-    // }
-    // End of what needs REVLib.
+    if (encoder instanceof A301) {
+      // An A301's encoder has no range of its own either.
+      return;
+    }
+    if (encoder instanceof DetachedEncoder detachedEncoder) {
+      assertEquals(
+          point == 0.5,
+          detachedEncoder.detachedEncoderAccessor.isDutyCycleZeroCentered(),
+          name + ": CAN encoder zero-centered");
+    } else {
+      // REVLib's range offset is the middle of the range the encoder reports.
+      final SparkBase spark = (SparkBase) smc.getMotorController();
+      final double[] rangeOffset = new double[1];
+      assertTrue(
+          AbsoluteEncoderCases.eventually(
+              () -> {
+                rangeOffset[0] =
+                    spark instanceof SparkMax sparkMax
+                        ? sparkMax.configAccessor.absoluteEncoder.getRangeOffset()
+                        : ((SparkFlex) spark).configAccessor.absoluteEncoder.getRangeOffset();
+                return Math.abs(rangeOffset[0] - (point - 0.5)) < 1e-6;
+              }),
+          name
+              + ": SPARK absolute encoder range offset expected "
+              + (point - 0.5)
+              + " but was "
+              + rangeOffset[0]);
+    }
   }
 
   @ParameterizedTest(name = "{0}")

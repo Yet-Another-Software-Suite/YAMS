@@ -11,9 +11,9 @@ import static org.wpilib.units.Units.Seconds;
 
 // import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
 // import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
-// import com.revrobotics.spark.A301; // Needs REVLib
-// import com.revrobotics.spark.SparkFlex; // Needs REVLib
-// import com.revrobotics.spark.SparkMax; // Needs REVLib
+import com.revrobotics.spark.A301;
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkMax;
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.Arrays;
 import java.util.stream.Stream;
@@ -34,9 +34,9 @@ import yams.core.gearing.GearBox;
 import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
-// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.SparkWrapper;
 // import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -73,24 +73,20 @@ public class SimulationPeriodTest {
             .withStartingPosition(Degrees.of(0));
 
     return Arrays.stream(new Arguments[] {
-      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of(
-          // new SparkWrapper(
-              // DeviceCreator.createSparkMax(),
-              // DCMotor.getNeo(1),
-              // ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                  // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                  // .withTelemetry("SimulationPeriodTest SparkMax", TelemetryVerbosity.LOW))),
-      // End of what needs REVLib.
-      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of(
-          // new SparkWrapper(
-              // DeviceCreator.createSparkFlex(),
-              // DCMotor.getNeoVortex(1),
-              // ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                  // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                  // .withTelemetry("SimulationPeriodTest SparkFlex", TelemetryVerbosity.LOW))),
-      // End of what needs REVLib.
+      Arguments.of(
+          new SparkWrapper(
+              DeviceCreator.createSparkMax(),
+              DCMotor.getNeo(1),
+              ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry("SimulationPeriodTest SparkMax", TelemetryVerbosity.LOW))),
+      Arguments.of(
+          new SparkWrapper(
+              DeviceCreator.createSparkFlex(),
+              DCMotor.getNeoVortex(1),
+              ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry("SimulationPeriodTest SparkFlex", TelemetryVerbosity.LOW))),
       // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
       // Arguments.of(
           // new TalonFXSWrapper(
@@ -118,14 +114,12 @@ public class SimulationPeriodTest {
                   // .withSubsystem(new SmartMotorControllerTestSubsystem())
                   // .withTelemetry("SimulationPeriodTest Nova", TelemetryVerbosity.LOW), false))),
       // End of what needs ThriftyLib.
-      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of(
-          // new A301Wrapper(
-              // DeviceCreator.createA301(),
-              // DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                  // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                  // .withTelemetry("SimulationPeriodTest A301", TelemetryVerbosity.LOW)))),
-      // End of what needs REVLib.
+      Arguments.of(
+          new A301Wrapper(
+              DeviceCreator.createA301(),
+              DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry("SimulationPeriodTest A301", TelemetryVerbosity.LOW)))),
     });
   }
 

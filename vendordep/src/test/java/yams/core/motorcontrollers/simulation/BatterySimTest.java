@@ -13,9 +13,9 @@ import static org.wpilib.units.Units.Volts;
 
 // import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
 // import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
-// import com.revrobotics.spark.A301; // Needs REVLib
-// import com.revrobotics.spark.SparkFlex; // Needs REVLib
-// import com.revrobotics.spark.SparkMax; // Needs REVLib
+import com.revrobotics.spark.A301;
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkMax;
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.ArrayList;
 import java.util.Collections;
@@ -39,9 +39,9 @@ import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
-// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.SparkWrapper;
 // import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -86,26 +86,22 @@ public class BatterySimTest {
             .withMomentOfInertia(KilogramSquareMeters.of(2.0));
 
     List<SmartMotorController> smcs = new ArrayList<>();
-    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-    // smcs.add(
-        // new SparkWrapper(
-            // DeviceCreator.createSparkMax(),
-            // DCMotor.getNeo(1),
-            // ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                // .withTelemetry(
-                    // "BatterySim SparkMax(" + (10 + offset) + ") NEO", TelemetryVerbosity.LOW)));
-    // End of what needs REVLib.
-    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-    // smcs.add(
-        // new SparkWrapper(
-            // DeviceCreator.createSparkFlex(),
-            // DCMotor.getNeoVortex(1),
-            // ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                // .withTelemetry(
-                    // "BatterySim SparkFlex(" + (20 + offset) + ") Vortex", TelemetryVerbosity.LOW)));
-    // End of what needs REVLib.
+    smcs.add(
+        new SparkWrapper(
+            DeviceCreator.createSparkMax(),
+            DCMotor.getNeo(1),
+            ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withTelemetry(
+                    "BatterySim SparkMax(" + (10 + offset) + ") NEO", TelemetryVerbosity.LOW)));
+    smcs.add(
+        new SparkWrapper(
+            DeviceCreator.createSparkFlex(),
+            DCMotor.getNeoVortex(1),
+            ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withTelemetry(
+                    "BatterySim SparkFlex(" + (20 + offset) + ") Vortex", TelemetryVerbosity.LOW)));
     // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
     // smcs.add(
         // new TalonFXSWrapper(
@@ -136,14 +132,12 @@ public class BatterySimTest {
                 // .withTelemetry(
                     // "BatterySim Nova(" + (50 + offset) + ") NEO", TelemetryVerbosity.LOW), false)));
     // End of what needs ThriftyLib.
-    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-    // smcs.add(
-        // new A301Wrapper(
-            // DeviceCreator.createA301(),
-            // DeviceCreator.withoutCurrentLimits(((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                // .withTelemetry("BatterySim A301(" + (60 + offset) + ")", TelemetryVerbosity.LOW))));
-    // End of what needs REVLib.
+    smcs.add(
+        new A301Wrapper(
+            DeviceCreator.createA301(),
+            DeviceCreator.withoutCurrentLimits(((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withTelemetry("BatterySim A301(" + (60 + offset) + ")", TelemetryVerbosity.LOW))));
 
     for (SmartMotorController smc : smcs) {
       SmartMotorControllerTestSubsystem subsys =
@@ -228,39 +222,37 @@ public class BatterySimTest {
     return minVoltage[0];
   }
 
-  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-  // @Test
-  // void testHeavyLoadFromMultipleSmcsSagsBatteryVoltage() throws InterruptedException {
-    // List<SmartMotorController> smcs = createHeavyLoadSmcs();
-    // try {
-      // // Let the sim settle at idle (zero duty cycle) and record the baseline voltage.
-      // double idleVoltage = minVoltageOverCycle(0.5);
+  @Test
+  void testHeavyLoadFromMultipleSmcsSagsBatteryVoltage() throws InterruptedException {
+    List<SmartMotorController> smcs = createHeavyLoadSmcs();
+    try {
+      // Let the sim settle at idle (zero duty cycle) and record the baseline voltage.
+      double idleVoltage = minVoltageOverCycle(0.5);
 
-      // // Command a single motor to a heavy duty cycle and measure the resulting sag.
-      // TestWithScheduler.schedule(heavyLoadCommand(smcs.get(0)));
-      // double singleMotorVoltage = minVoltageOverCycle(0.3);
+      // Command a single motor to a heavy duty cycle and measure the resulting sag.
+      TestWithScheduler.schedule(heavyLoadCommand(smcs.get(0)));
+      double singleMotorVoltage = minVoltageOverCycle(0.3);
 
-      // // Now command every remaining motor to a heavy duty cycle at the same time.
-      // for (int i = 1; i < smcs.size(); i++) {
-        // TestWithScheduler.schedule(heavyLoadCommand(smcs.get(i)));
-      // }
-      // double allMotorsVoltage = minVoltageOverCycle(0.3);
+      // Now command every remaining motor to a heavy duty cycle at the same time.
+      for (int i = 1; i < smcs.size(); i++) {
+        TestWithScheduler.schedule(heavyLoadCommand(smcs.get(i)));
+      }
+      double allMotorsVoltage = minVoltageOverCycle(0.3);
 
-      // System.out.println("Idle voltage: " + idleVoltage);
-      // System.out.println("Single motor heavy load voltage: " + singleMotorVoltage);
-      // System.out.println("All motors heavy load voltage: " + allMotorsVoltage);
+      System.out.println("Idle voltage: " + idleVoltage);
+      System.out.println("Single motor heavy load voltage: " + singleMotorVoltage);
+      System.out.println("All motors heavy load voltage: " + allMotorsVoltage);
 
-      // assertTrue(
-          // singleMotorVoltage < idleVoltage,
-          // "Voltage should sag below idle once a single motor is drawing heavy current.");
-      // assertTrue(
-          // allMotorsVoltage < singleMotorVoltage,
-          // "Voltage should sag further once every motor is drawing heavy current simultaneously.");
-    // } finally {
-      // smcs.forEach(BatterySimTest::closeSmc);
-    // }
-  // }
-  // End of what needs REVLib.
+      assertTrue(
+          singleMotorVoltage < idleVoltage,
+          "Voltage should sag below idle once a single motor is drawing heavy current.");
+      assertTrue(
+          allMotorsVoltage < singleMotorVoltage,
+          "Voltage should sag further once every motor is drawing heavy current simultaneously.");
+    } finally {
+      smcs.forEach(BatterySimTest::closeSmc);
+    }
+  }
 
   @Test
   void testSustainedHeavyLoadDrainsBatteryStateOfCharge() throws InterruptedException {
@@ -292,65 +284,61 @@ public class BatterySimTest {
     }
   }
 
-  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-  // @Test
-  // void testFullyChargedBatteryVoltage() throws InterruptedException {
-    // BatterySim.enableDischarge(2.0, Volts.of(12.0), MilliOhms.of(20));
-    // List<SmartMotorController> smcs = createHeavyLoadSmcs();
-    // try {
-      // assertTrue(BatterySim.getStateOfCharge() == 1.0, "Battery should start fully charged.");
+  @Test
+  void testFullyChargedBatteryVoltage() throws InterruptedException {
+    BatterySim.enableDischarge(2.0, Volts.of(12.0), MilliOhms.of(20));
+    List<SmartMotorController> smcs = createHeavyLoadSmcs();
+    try {
+      assertTrue(BatterySim.getStateOfCharge() == 1.0, "Battery should start fully charged.");
 
-      // // A fresh, fully charged battery sits at the top of BatterySim's discharge curve, above the
-      // // flat 12 V used when discharge simulation is disabled.
-      // double idleVoltage = minVoltageOverCycle(0.2);
-      // System.out.println("Fully charged idle voltage: " + idleVoltage);
-      // assertTrue(
-          // idleVoltage > 12.0, "A fully charged, unloaded battery should read above nominal 12V.");
+      // A fresh, fully charged battery sits at the top of BatterySim's discharge curve, above the
+      // flat 12 V used when discharge simulation is disabled.
+      double idleVoltage = minVoltageOverCycle(0.2);
+      System.out.println("Fully charged idle voltage: " + idleVoltage);
+      assertTrue(
+          idleVoltage > 12.0, "A fully charged, unloaded battery should read above nominal 12V.");
 
-      // for (SmartMotorController smc : smcs) {
-        // TestWithScheduler.schedule(heavyLoadCommand(smc));
-      // }
-      // double loadedVoltage = minVoltageOverCycle(0.2);
-      // System.out.println("Fully charged voltage under heavy load: " + loadedVoltage);
+      for (SmartMotorController smc : smcs) {
+        TestWithScheduler.schedule(heavyLoadCommand(smc));
+      }
+      double loadedVoltage = minVoltageOverCycle(0.2);
+      System.out.println("Fully charged voltage under heavy load: " + loadedVoltage);
 
-      // assertTrue(
-          // loadedVoltage < idleVoltage,
-          // "Voltage should sag from nominal once multiple motors draw heavy current, even on a full "
-              // + "battery.");
-      // assertTrue(
-          // BatterySim.getStateOfCharge() < 1.0,
-          // "Drawing current from a fully charged battery should begin depleting its state of "
-              // + "charge.");
-    // } finally {
-      // smcs.forEach(BatterySimTest::closeSmc);
-      // BatterySim.disableDischarge();
-    // }
-  // }
-  // End of what needs REVLib.
+      assertTrue(
+          loadedVoltage < idleVoltage,
+          "Voltage should sag from nominal once multiple motors draw heavy current, even on a full "
+              + "battery.");
+      assertTrue(
+          BatterySim.getStateOfCharge() < 1.0,
+          "Drawing current from a fully charged battery should begin depleting its state of "
+              + "charge.");
+    } finally {
+      smcs.forEach(BatterySimTest::closeSmc);
+      BatterySim.disableDischarge();
+    }
+  }
 
-  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-  // @Test
-  // void testEmptyBatteryVoltage() throws InterruptedException {
-    // List<SmartMotorController> smcs = drainBatteryToEmpty();
-    // try {
-      // assertTrue(BatterySim.getStateOfCharge() == 0.0, "Battery should be fully depleted.");
+  @Test
+  void testEmptyBatteryVoltage() throws InterruptedException {
+    List<SmartMotorController> smcs = drainBatteryToEmpty();
+    try {
+      assertTrue(BatterySim.getStateOfCharge() == 0.0, "Battery should be fully depleted.");
 
-      // // Stop drawing current and let the depleted battery settle towards its empty open-circuit
-      // // voltage, which BatterySim's discharge curve puts well below a healthy battery's ~12 V.
-      // for (SmartMotorController smc : smcs) {
-        // TestWithScheduler.schedule(dutyCycleCommand(smc, 0.0));
-      // }
-      // double deadIdleVoltage = minVoltageOverCycle(0.2);
-      // System.out.println("Depleted battery idle voltage: " + deadIdleVoltage);
-      // assertTrue(
-          // deadIdleVoltage < 10.0,
-          // "A fully depleted battery should sag well below a healthy battery's nominal voltage.");
-    // } finally {
-      // smcs.forEach(BatterySimTest::closeSmc);
-      // BatterySim.disableDischarge();
-    // }
-  // }
-  // End of what needs REVLib.
+      // Stop drawing current and let the depleted battery settle towards its empty open-circuit
+      // voltage, which BatterySim's discharge curve puts well below a healthy battery's ~12 V.
+      for (SmartMotorController smc : smcs) {
+        TestWithScheduler.schedule(dutyCycleCommand(smc, 0.0));
+      }
+      double deadIdleVoltage = minVoltageOverCycle(0.2);
+      System.out.println("Depleted battery idle voltage: " + deadIdleVoltage);
+      assertTrue(
+          deadIdleVoltage < 10.0,
+          "A fully depleted battery should sag well below a healthy battery's nominal voltage.");
+    } finally {
+      smcs.forEach(BatterySimTest::closeSmc);
+      BatterySim.disableDischarge();
+    }
+  }
 
   /**
    * Restore {@link BatterySim}'s default current &rarr; capacity fraction curve after a test

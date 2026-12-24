@@ -17,12 +17,12 @@ import static org.wpilib.units.Units.Second;
 // import com.ctre.phoenix6.hardware.Pigeon2; // Needs Phoenix 6
 // import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
 // import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
-// import com.revrobotics.encoder.SplineEncoder; // Needs REVLib
-// import com.revrobotics.spark.A301; // Needs REVLib
-// import com.revrobotics.spark.SparkFlex; // Needs REVLib
-// import com.revrobotics.spark.SparkLowLevel.MotorType; // Needs REVLib
-// import com.revrobotics.spark.SparkMax; // Needs REVLib
-// import com.revrobotics.util.CANPorts; // Needs REVLib
+import com.revrobotics.encoder.SplineEncoder;
+import com.revrobotics.spark.A301;
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.SparkMax;
+import com.revrobotics.util.CANPorts;
 // import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.concurrent.atomic.AtomicInteger;
@@ -71,33 +71,31 @@ public class DeviceCreator {
     CANPort.CAN_S0, CANPort.CAN_S1, CANPort.CAN_S2, CANPort.CAN_S3, CANPort.CAN_S4
   };
 
-  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-  // public static SparkMax createSparkMax() {
-    // int id = revId.getAndIncrement();
-    // if (id > MAX_REV_ID) {
-      // revId.setRelease(1);
-      // System.err.println("Warning: used maximum device IDs, resetting to 0");
-    // }
-    // return new SparkMax(CANPorts.fromBusId(1), id, MotorType.kBrushless);
-  // }
+  public static SparkMax createSparkMax() {
+    int id = revId.getAndIncrement();
+    if (id > MAX_REV_ID) {
+      revId.setRelease(1);
+      System.err.println("Warning: used maximum device IDs, resetting to 0");
+    }
+    return new SparkMax(CANPorts.fromBusId(1), id, MotorType.kBrushless);
+  }
 
-  // public static SparkFlex createSparkFlex() {
-    // int id = revId.getAndIncrement();
-    // if (id > MAX_REV_ID) {
-      // revId.setRelease(1);
-      // System.err.println("Warning: used maximum device IDs, resetting to 0");
-    // }
-    // return new SparkFlex(CANPorts.fromBusId(1), id, MotorType.kBrushless);
-  // }
+  public static SparkFlex createSparkFlex() {
+    int id = revId.getAndIncrement();
+    if (id > MAX_REV_ID) {
+      revId.setRelease(1);
+      System.err.println("Warning: used maximum device IDs, resetting to 0");
+    }
+    return new SparkFlex(CANPorts.fromBusId(1), id, MotorType.kBrushless);
+  }
 
-  // /** Next A301 CAN ID. Like SPARKs, simulated A301s take any ID, so none is reused in a run. */
-  // private static final AtomicInteger a301Id = new AtomicInteger(1);
+  /** Next A301 CAN ID. Like SPARKs, simulated A301s take any ID, so none is reused in a run. */
+  private static final AtomicInteger a301Id = new AtomicInteger(1);
 
-  // /** Create an A301, on a bus no other device uses. */
-  // public static A301 createA301() {
-    // return new A301(CANPorts.fromBusId(2), a301Id.getAndIncrement());
-  // }
-  // End of what needs REVLib.
+  /** Create an A301, on a bus no other device uses. */
+  public static A301 createA301() {
+    return new A301(CANPorts.fromBusId(2), a301Id.getAndIncrement());
+  }
 
   /**
    * Motor rotations per output shaft rotation of the A301's 64:1 gearbox, for arms and general use.
@@ -144,18 +142,16 @@ public class DeviceCreator {
     return cfg;
   }
 
-  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-  // // Creates an encoder a SPARK reads over CAN. REVLib's only detached encoder model is the
-  // // MAXSpline
-  // // QuadratureEncoder.
-  // // Detached encoders take CAN IDs 1 to 62 and are closed by the test that creates them, so their
-  // // IDs
-  // // are reused.
-  // public static SplineEncoder createDetachedEncoder() {
-    // return new SplineEncoder(
-        // CANPorts.fromBusId(1), detachedId.getAndIncrement() % MAX_DETACHED_ID + 1);
-  // }
-  // End of what needs REVLib.
+  // Creates an encoder a SPARK reads over CAN. REVLib's only detached encoder model is the
+  // MAXSpline
+  // QuadratureEncoder.
+  // Detached encoders take CAN IDs 1 to 62 and are closed by the test that creates them, so their
+  // IDs
+  // are reused.
+  public static SplineEncoder createDetachedEncoder() {
+    return new SplineEncoder(
+        CANPorts.fromBusId(1), detachedId.getAndIncrement() % MAX_DETACHED_ID + 1);
+  }
 
   // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
   // public static TalonFX createTalonFX() {
@@ -291,17 +287,15 @@ public class DeviceCreator {
    * @param motorController The device, such as {@link SmartMotorController#getMotorController()}.
    */
   public static void closeMotorController(Object motorController) {
-    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-    // if (motorController instanceof SparkMax sparkMax) {
-      // sparkMax.close();
-    // }
-    // if (motorController instanceof SparkFlex sparkFlex) {
-      // sparkFlex.close();
-    // }
-    // if (motorController instanceof A301 a301) {
-      // a301.close();
-    // }
-    // End of what needs REVLib.
+    if (motorController instanceof SparkMax sparkMax) {
+      sparkMax.close();
+    }
+    if (motorController instanceof SparkFlex sparkFlex) {
+      sparkFlex.close();
+    }
+    if (motorController instanceof A301 a301) {
+      a301.close();
+    }
     // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
     // if (motorController instanceof TalonFXS talonFXS) {
       // talonFXS.close();

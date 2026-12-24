@@ -13,9 +13,9 @@ import static org.wpilib.units.Units.Volts;
 
 // import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
 // import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
-// import com.revrobotics.spark.A301; // Needs REVLib
-// import com.revrobotics.spark.SparkFlex; // Needs REVLib
-// import com.revrobotics.spark.SparkMax; // Needs REVLib
+import com.revrobotics.spark.A301;
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkMax;
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
@@ -38,9 +38,9 @@ import yams.core.math.LQRConfig;
 import yams.core.math.LQRController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
-// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.SparkWrapper;
 // import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -81,18 +81,16 @@ public class ArmFeedforwardTest {
 
   private static Stream<Case> createControllers() {
     return Arrays.stream(new Case[] {
-      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-      // new Case(
-          // "SparkMax",
-          // cfg ->
-              // new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg) {
-                // @Override
-                // public void setVoltage(Voltage voltage) {
-                  // commandedVolts.set(voltage.in(Volts));
-                  // super.setVoltage(voltage);
-                // }
-              // }),
-      // End of what needs REVLib.
+      new Case(
+          "SparkMax",
+          cfg ->
+              new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg) {
+                @Override
+                public void setVoltage(Voltage voltage) {
+                  commandedVolts.set(voltage.in(Volts));
+                  super.setVoltage(voltage);
+                }
+              }),
       // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
       // new Case(
           // "TalonFX",
@@ -129,18 +127,16 @@ public class ArmFeedforwardTest {
                 // }
               // }),
       // End of what needs ThriftyLib.
-      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-      // new Case(
-          // "A301",
-          // cfg ->
-              // new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.withoutCurrentLimits(cfg)) {
-                // @Override
-                // public void setVoltage(Voltage voltage) {
-                  // commandedVolts.set(voltage.in(Volts));
-                  // super.setVoltage(voltage);
-                // }
-              // }),
-      // End of what needs REVLib.
+      new Case(
+          "A301",
+          cfg ->
+              new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.withoutCurrentLimits(cfg)) {
+                @Override
+                public void setVoltage(Voltage voltage) {
+                  commandedVolts.set(voltage.in(Volts));
+                  super.setVoltage(voltage);
+                }
+              }),
     });
   }
 

@@ -438,7 +438,7 @@ class SparkWrapper : public SmartMotorController {
   void Init(rev::spark::SparkBase* spark, wpi::math::DCMotor motor,
             SmartMotorControllerConfig* config);
   /** @return The SparkMaxConfig or SparkFlexConfig this wrapper owns. */
-  rev::spark::SparkBaseConfig& SparkConfig();
+  rev::spark::SparkExtendedConfig& SparkConfig();
   /** Run a SPARK call until it returns kOk, retrying silently for up to retryFor. */
   bool ConfigureSpark(const std::function<rev::REVLibError()>& call,
                       wpi::units::second_t retryFor = wpi::units::second_t{0.015});

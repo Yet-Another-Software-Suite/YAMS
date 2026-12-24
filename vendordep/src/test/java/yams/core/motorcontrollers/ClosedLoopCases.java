@@ -9,9 +9,9 @@ import static org.wpilib.units.Units.Volts;
 
 // import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
 // import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
-// import com.revrobotics.spark.SparkFlex; // Needs REVLib
-// import com.revrobotics.spark.SparkMax; // Needs REVLib
-// import com.revrobotics.spark.A301; // Needs REVLib
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.A301;
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.function.BiFunction;
 import java.util.function.DoubleConsumer;
@@ -27,9 +27,9 @@ import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.SmartMotorController.ClosedLoopControllerSlot;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
-// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.SparkWrapper;
 // import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -99,24 +99,20 @@ final class ClosedLoopCases {
   }
 
   static final Controller[] kControllers = {
-    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-    // new Controller(
-        // "SparkMax",
-        // DCMotor.getNeo(1),
-        // kRatio,
-        // 4,
-        // false,
-        // (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkMax(), motor, cfg)),
-    // End of what needs REVLib.
-    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-    // new Controller(
-        // "SparkFlex",
-        // DCMotor.getNeoVortex(1),
-        // kRatio,
-        // 4,
-        // false,
-        // (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkFlex(), motor, cfg)),
-    // End of what needs REVLib.
+    new Controller(
+        "SparkMax",
+        DCMotor.getNeo(1),
+        kRatio,
+        4,
+        false,
+        (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkMax(), motor, cfg)),
+    new Controller(
+        "SparkFlex",
+        DCMotor.getNeoVortex(1),
+        kRatio,
+        4,
+        false,
+        (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkFlex(), motor, cfg)),
     // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
     // new Controller(
         // "TalonFX",
@@ -144,15 +140,13 @@ final class ClosedLoopCases {
         // false,
         // (motor, cfg) -> new NovaWrapper(DeviceCreator.createNova(), motor, DeviceCreator.withNovaProfile(cfg, false))),
     // End of what needs ThriftyLib.
-    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-    // new Controller(
-        // "A301",
-        // YMotors.getA301(1),
-        // kA301Ratio,
-        // 4,
-        // false,
-        // (motor, cfg) -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg))),
-    // End of what needs REVLib.
+    new Controller(
+        "A301",
+        YMotors.getA301(1),
+        kA301Ratio,
+        4,
+        false,
+        (motor, cfg) -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg))),
   };
 
   /** Every motor controller. */

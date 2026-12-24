@@ -11,8 +11,8 @@ import static org.wpilib.units.Units.Pounds;
 
 // import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
 // import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
-// import com.revrobotics.spark.A301; // Needs REVLib
-// import com.revrobotics.spark.SparkMax; // Needs REVLib
+import com.revrobotics.spark.A301;
+import com.revrobotics.spark.SparkMax;
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.Arrays;
 import java.util.function.Function;
@@ -34,9 +34,9 @@ import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
-// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.SparkWrapper;
 // import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -73,10 +73,8 @@ class DefaultMomentOfInertiaAlertTest {
 
   static Stream<Arguments> motorControllers() {
     return Arrays.stream(new Arguments[] {
-      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of("Spark", (Function<SmartMotorControllerConfig, SmartMotorController>)
-          // cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)),
-      // End of what needs REVLib.
+      Arguments.of("Spark", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)),
       // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
       // Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>)
           // cfg -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)),
@@ -90,10 +88,8 @@ class DefaultMomentOfInertiaAlertTest {
           // cfg -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
               // DeviceCreator.withNovaProfile(cfg, false))),
       // End of what needs ThriftyLib.
-      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of("A301", (Function<SmartMotorControllerConfig, SmartMotorController>)
-          // cfg -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg))),
-      // End of what needs REVLib.
+      Arguments.of("A301", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg))),
     });
   }
 

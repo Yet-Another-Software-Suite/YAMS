@@ -18,25 +18,6 @@ ALL_EXAMPLE3_PROJECTS := $(addprefix commands3-,$(call find-examples,$(COMMANDS3
 # Examples that cannot build on WPILib's beta until their vendor libraries have beta vendordeps.
 # Each vendor's PR removes its examples from these lists.
 
-# Need REVLib
-DISABLED_REVLIB := 2025_UQ \
-	Everybot_2026 \
-	Kitbot_2026 \
-	REVCC_2026 \
-	a301_arm \
-	adrc_mechanisms \
-	double_flywheel \
-	ftc_robot \
-	lqr_mechanisms \
-	commands3-Everybot_2026 \
-	commands3-Kitbot_2026 \
-	commands3-REVCC_2026 \
-	commands3-a301_arm \
-	commands3-adrc_mechanisms \
-	commands3-double_flywheel \
-	commands3-ftc_robot \
-	commands3-lqr_mechanisms
-
 # Need REVLib and Phoenix 6
 DISABLED_REVLIB_PHOENIX6 := advantage_kit \
 	collision_jerk_detection \
@@ -65,7 +46,7 @@ DISABLED_NO_BETA := 2026_Camber \
 	commands3-BroncBotz_2026 \
 	commands3-WCPCC_2026
 
-DISABLED_PROJECTS := $(DISABLED_REVLIB) $(DISABLED_REVLIB_PHOENIX6) $(DISABLED_THRIFTYLIB) $(DISABLED_NO_BETA)
+DISABLED_PROJECTS := $(DISABLED_REVLIB_PHOENIX6) $(DISABLED_THRIFTYLIB) $(DISABLED_NO_BETA)
 EXAMPLE_PROJECTS := $(filter-out $(DISABLED_PROJECTS),$(ALL_EXAMPLE_PROJECTS))
 EXAMPLE3_PROJECTS := $(filter-out $(DISABLED_PROJECTS),$(ALL_EXAMPLE3_PROJECTS))
 # Examples with their own unit tests (a test/ folder). Their tests simulate devices, so CI builds
