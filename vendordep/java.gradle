@@ -94,6 +94,10 @@ dependencies {
 // Set up java tests
 test {
     useJUnitPlatform()
+    // CI runs groups of test classes; a group of a vendor this build leaves out has none.
+    filter {
+        failOnNoMatchingTests = false
+    }
     systemProperty 'junit.jupiter.extensions.autodetection.enabled', 'true'
     testLogging {
         events "failed"
