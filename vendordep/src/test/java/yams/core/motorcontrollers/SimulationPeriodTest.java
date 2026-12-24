@@ -9,12 +9,13 @@ import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Milliseconds;
 import static org.wpilib.units.Units.Seconds;
 
-import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.hardware.TalonFXS;
-import com.revrobotics.spark.A301;
-import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.SparkMax;
-import com.thrifty.nova.Nova;
+import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
+import com.ctre.phoenix6.hardware.TalonFXS; // vendor:ctre
+import com.revrobotics.spark.A301; // vendor:rev
+import com.revrobotics.spark.SparkFlex; // vendor:rev
+import com.revrobotics.spark.SparkMax; // vendor:rev
+import com.thrifty.nova.Nova; // vendor:thrifty
+import java.util.Arrays;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -33,11 +34,11 @@ import yams.core.gearing.GearBox;
 import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
-import yams.core.motorcontrollers.local.SparkWrapper;
-import yams.core.motorcontrollers.remote.TalonFXSWrapper;
-import yams.core.motorcontrollers.remote.TalonFXWrapper;
+import yams.core.motorcontrollers.local.A301Wrapper; // vendor:rev
+import yams.core.motorcontrollers.local.NovaWrapper; // vendor:thrifty
+import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
+import yams.core.motorcontrollers.remote.TalonFXSWrapper; // vendor:ctre
+import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -71,48 +72,61 @@ public class SimulationPeriodTest {
             .withSimulationPeriod(Milliseconds.of(10))
             .withStartingPosition(Degrees.of(0));
 
-    return Stream.of(
-        Arguments.of(
-            new SparkWrapper(
-                DeviceCreator.createSparkMax(),
-                DCMotor.getNeo(1),
-                ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())
-                    .withTelemetry("SimulationPeriodTest SparkMax", TelemetryVerbosity.LOW))),
-        Arguments.of(
-            new SparkWrapper(
-                DeviceCreator.createSparkFlex(),
-                DCMotor.getNeoVortex(1),
-                ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())
-                    .withTelemetry("SimulationPeriodTest SparkFlex", TelemetryVerbosity.LOW))),
-        Arguments.of(
-            new TalonFXSWrapper(
-                DeviceCreator.createTalonFXS(),
-                DCMotor.getNeo(1),
-                ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())
-                    .withTelemetry("SimulationPeriodTest TalonFXS", TelemetryVerbosity.LOW))),
-        Arguments.of(
-            new TalonFXWrapper(
-                DeviceCreator.createTalonFX(),
-                DCMotor.getKrakenX60(1),
-                ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())
-                    .withTelemetry("SimulationPeriodTest TalonFX", TelemetryVerbosity.LOW))),
-        Arguments.of(
-            new NovaWrapper(
-                DeviceCreator.createNova(),
-                DCMotor.getNeo(1),
-                DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())
-                    .withTelemetry("SimulationPeriodTest Nova", TelemetryVerbosity.LOW), false))),
-        Arguments.of(
-            new A301Wrapper(
-                DeviceCreator.createA301(),
-                DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())
-                    .withTelemetry("SimulationPeriodTest A301", TelemetryVerbosity.LOW)))));
+    return Arrays.stream(new Arguments[] {
+      // vendor:rev
+      Arguments.of(
+          new SparkWrapper(
+              DeviceCreator.createSparkMax(),
+              DCMotor.getNeo(1),
+              ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry("SimulationPeriodTest SparkMax", TelemetryVerbosity.LOW))),
+      // end vendor:rev
+      // vendor:rev
+      Arguments.of(
+          new SparkWrapper(
+              DeviceCreator.createSparkFlex(),
+              DCMotor.getNeoVortex(1),
+              ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry("SimulationPeriodTest SparkFlex", TelemetryVerbosity.LOW))),
+      // end vendor:rev
+      // vendor:ctre
+      Arguments.of(
+          new TalonFXSWrapper(
+              DeviceCreator.createTalonFXS(),
+              DCMotor.getNeo(1),
+              ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry("SimulationPeriodTest TalonFXS", TelemetryVerbosity.LOW))),
+      // end vendor:ctre
+      // vendor:ctre
+      Arguments.of(
+          new TalonFXWrapper(
+              DeviceCreator.createTalonFX(),
+              DCMotor.getKrakenX60(1),
+              ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry("SimulationPeriodTest TalonFX", TelemetryVerbosity.LOW))),
+      // end vendor:ctre
+      // vendor:thrifty
+      Arguments.of(
+          new NovaWrapper(
+              DeviceCreator.createNova(),
+              DCMotor.getNeo(1),
+              DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry("SimulationPeriodTest Nova", TelemetryVerbosity.LOW), false))),
+      // end vendor:thrifty
+      // vendor:rev
+      Arguments.of(
+          new A301Wrapper(
+              DeviceCreator.createA301(),
+              DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry("SimulationPeriodTest A301", TelemetryVerbosity.LOW)))),
+      // end vendor:rev
+    });
   }
 
   private static void closeSmc(SmartMotorController smc) {
@@ -126,19 +140,7 @@ public class SimulationPeriodTest {
     DeviceCreator.silence(smc);
 
     Object motorController = smc.getMotorController();
-    if (motorController instanceof SparkMax) {
-      ((SparkMax) motorController).close();
-    } else if (motorController instanceof SparkFlex) {
-      ((SparkFlex) motorController).close();
-    } else if (motorController instanceof TalonFXS) {
-      ((TalonFXS) motorController).close();
-    } else if (motorController instanceof TalonFX) {
-      ((TalonFX) motorController).close();
-    } else if (motorController instanceof Nova) {
-      ((Nova) motorController).close();
-    } else if (motorController instanceof A301 a301) {
-      a301.close();
-    }
+    DeviceCreator.closeMotorController(motorController);
   }
 
   @ParameterizedTest

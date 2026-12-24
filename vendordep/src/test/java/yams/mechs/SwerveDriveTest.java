@@ -24,17 +24,18 @@ import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-import com.ctre.phoenix6.hardware.Pigeon2;
-import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.hardware.TalonFXS;
-import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.SparkMax;
-import com.thrifty.canEncoder.CanEncoder;
-import com.thrifty.nova.Nova;
+import com.ctre.phoenix6.hardware.Pigeon2; // vendor:ctre
+import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
+import com.ctre.phoenix6.hardware.TalonFXS; // vendor:ctre
+import com.revrobotics.spark.SparkFlex; // vendor:rev
+import com.revrobotics.spark.SparkMax; // vendor:rev
+import com.thrifty.canEncoder.CanEncoder; // vendor:thrifty
+import com.thrifty.nova.Nova; // vendor:thrifty
 import java.lang.management.ManagementFactory;
 import java.lang.management.ThreadMXBean;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -77,13 +78,14 @@ import yams.core.mechanisms.config.SwerveModuleConfig;
 import yams.core.mechanisms.swerve.SwerveModule;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.YMotors;
-import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
-import yams.core.motorcontrollers.local.SparkWrapper;
-import yams.core.motorcontrollers.remote.TalonFXSWrapper;
-import yams.core.motorcontrollers.remote.TalonFXWrapper;
+import yams.core.motorcontrollers.local.A301Wrapper; // vendor:rev
+import yams.core.motorcontrollers.local.NovaWrapper; // vendor:thrifty
+import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
+import yams.core.motorcontrollers.remote.TalonFXSWrapper; // vendor:ctre
+import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
+import yams.helpers.Vendors;
 import yams.helpers.MockHardwareExtension;
 import yams.helpers.TestWithScheduler;
 
@@ -106,12 +108,23 @@ public class SwerveDriveTest {
 
   /** Motor controllers a module's drive or azimuth motor can use. */
   enum Motor {
-    SPARK_MAX,
-    SPARK_FLEX,
-    TALON_FXS,
-    TALON_FX,
-    NOVA,
-    A301
+    SPARK_MAX(Vendors.REV),
+    SPARK_FLEX(Vendors.REV),
+    TALON_FXS(Vendors.CTRE),
+    TALON_FX(Vendors.CTRE),
+    NOVA(Vendors.THRIFTY),
+    A301(Vendors.REV);
+
+    private final String vendor;
+
+    Motor(String vendor) {
+      this.vendor = vendor;
+    }
+
+    /** The motor controller's vendor, a {@link Vendors} name. */
+    String vendor() {
+      return vendor;
+    }
   }
 
   /**
@@ -127,6 +140,12 @@ public class SwerveDriveTest {
           name,
           new Motor[] {drive, drive, drive, drive},
           new Motor[] {azimuth, azimuth, azimuth, azimuth});
+    }
+
+    /** Whether this build has the vendors of all of the layout's motor controllers. */
+    boolean available() {
+      return Stream.concat(Arrays.stream(drives), Arrays.stream(azimuths))
+          .allMatch(motor -> Vendors.has(motor.vendor()));
     }
 
     @Override
@@ -178,7 +197,8 @@ public class SwerveDriveTest {
         new Layout(
             "Pigeon2, mixed: SMAX/A301, SFLEX/A301, TFXS/A301, TFX/A301",
             new Motor[] {SMAX, SFLEX, TFXS, TFX},
-            new Motor[] {A301, A301, A301, A301}));
+            new Motor[] {A301, A301, A301, A301}))
+        .filter(Layout::available);
   }
 
   /** Subsystem that runs the drive's telemetry and simulation, like a robot's swerve subsystem. */
@@ -211,7 +231,7 @@ public class SwerveDriveTest {
    */
   private static final class Hardware {
     final SwerveTestSubsystem subsystem = new SwerveTestSubsystem();
-    final Pigeon2 pigeon = DeviceCreator.createPigeon2();
+    final Pigeon2 pigeon = DeviceCreator.createPigeon2(); // vendor:ctre
     final List<SmartMotorController> motorControllers = new ArrayList<>();
     final SwerveModule[] modules;
 
@@ -256,18 +276,20 @@ public class SwerveDriveTest {
         smc.close();
         DeviceCreator.silence(smc);
         switch (smc.getMotorController()) {
-          case SparkMax spark -> spark.close();
-          case SparkFlex spark -> spark.close();
+          case SparkMax spark -> spark.close(); // vendor:rev
+          case SparkFlex spark -> spark.close(); // vendor:rev
           case TalonFXS talon -> talon.close();
           case TalonFX talon -> talon.close();
-          case Nova nova -> nova.close();
-          case com.revrobotics.spark.A301 a301 -> a301.close();
+          case Nova nova -> nova.close(); // vendor:thrifty
+          case com.revrobotics.spark.A301 a301 -> a301.close(); // vendor:rev
           default -> {}
         }
         smc.getConfig().getExternalEncoder().ifPresent(encoder -> {
+          // vendor:thrifty
           if (encoder instanceof CanEncoder canEncoder) {
             canEncoder.close();
           }
+          // end vendor:thrifty
         });
       }
       DeviceCreator.silence(pigeon);
@@ -300,16 +322,19 @@ public class SwerveDriveTest {
       Hardware hardware, Motor motor, SmartMotorControllerConfig config) {
     final SmartMotorController smc =
         switch (motor) {
+          // vendor:rev
           case SPARK_MAX ->
               new SparkWrapper(DeviceCreator.createSparkMax(), dcMotor(motor), config);
           case SPARK_FLEX ->
               new SparkWrapper(DeviceCreator.createSparkFlex(), dcMotor(motor), config);
+          case A301 -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.withoutCurrentLimits(config));
+          // end vendor:rev
           case TALON_FXS ->
               new TalonFXSWrapper(DeviceCreator.createTalonFXS(), dcMotor(motor), config);
           case TALON_FX ->
               new TalonFXWrapper(DeviceCreator.createTalonFX(), dcMotor(motor), config);
-          case NOVA -> new NovaWrapper(DeviceCreator.createNova(), dcMotor(motor), DeviceCreator.withNovaProfile(config, true));
-          case A301 -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.withoutCurrentLimits(config));
+          case NOVA -> new NovaWrapper(DeviceCreator.createNova(), dcMotor(motor), DeviceCreator.withNovaProfile(config, true)); // vendor:thrifty
+          default -> Vendors.missing(motor.vendor());
         };
     hardware.motorControllers.add(smc);
     return smc;
@@ -330,6 +355,7 @@ public class SwerveDriveTest {
 
   private static final double kA301AzimuthGearbox = 13.5;
 
+  // vendor:rev
   /**
    * Drive kP, volts per wheel rotation per second of error. An A301 drive makes a tenth of the
    * others' torque per volt at the wheel, so it is tuned ten times higher.
@@ -337,7 +363,9 @@ public class SwerveDriveTest {
   private static double driveKP(Motor motor) {
     return motor == A301 ? 4 : 0.4;
   }
+  // end vendor:rev
 
+  // vendor:rev
   /**
    * Azimuth gains scale, as a multiple of the others'. An A301 azimuth makes 0.4 times the others'
    * torque per volt, so its gains are 2.5 times higher.
@@ -345,16 +373,21 @@ public class SwerveDriveTest {
   private static double azimuthGainScale(Motor motor) {
     return motor == A301 ? 2.5 : 1;
   }
+  // end vendor:rev
 
+  // vendor:rev
   /** Motor rotations per wheel rotation. */
   private static double driveReduction(Motor motor) {
     return motor == A301 ? kA301DriveGearbox * kDriveReduction : kDriveReduction;
   }
+  // end vendor:rev
 
+  // vendor:rev
   /** Motor rotations per azimuth rotation. */
   private static double azimuthReduction(Motor motor) {
     return motor == A301 ? kA301AzimuthGearbox * kAzimuthReduction : kAzimuthReduction;
   }
+  // end vendor:rev
 
   /**
    * Drive velocity feedforward, volts per wheel rotation per second: 12 V over the motor's free
@@ -365,6 +398,7 @@ public class SwerveDriveTest {
     return 12.0 / (dcMotor(motor).freeSpeed / (2 * Math.PI) / driveReduction(motor));
   }
 
+  // vendor:thrifty
   private static SwerveModule createModule(
       Hardware hardware,
       String name,
@@ -407,6 +441,7 @@ public class SwerveDriveTest {
             .withTelemetry(name, TelemetryVerbosity.LOW);
     return new SwerveModule(moduleCfg);
   }
+  // end vendor:thrifty
 
   /** A drive config for the layout's modules and Pigeon2, with no translation or rotation controller. */
   private SwerveDriveConfig baseConfig() {
@@ -521,6 +556,7 @@ public class SwerveDriveTest {
     assertDoesNotThrow(() -> runFor(0.5));
   }
 
+  // vendor:ctre
   @ParameterizedTest(name = "{0}")
   @MethodSource("layouts")
   void configReadsThePigeon2(Layout layout) throws InterruptedException {
@@ -538,6 +574,7 @@ public class SwerveDriveTest {
     assertEquals(30, Math.toDegrees(attitude.getZ()), 0.5, "yaw from the Pigeon2");
     assertEquals(5, Math.toDegrees(attitude.getY()), 0.5, "pitch from the Pigeon2");
   }
+  // end vendor:ctre
 
   /**
    * How far the modules are from moving as one rigid body: the chassis motion that best fits their
@@ -978,6 +1015,7 @@ public class SwerveDriveTest {
     tuning.getEntry("autoalign/enabled").setBoolean(false);
   }
 
+  // vendor:rev
   @ParameterizedTest(name = "{0}")
   @MethodSource("layouts")
   void closedLoopPeriodIsWhereTheClosedLoopRuns(Layout layout) {
@@ -989,6 +1027,7 @@ public class SwerveDriveTest {
       assertEquals(expected, modules[i].getDriveMotorController().getClosedLoopControllerPeriod().in(Seconds), 1e-9, modules[i].getName() + " drive period");
     }
   }
+  // end vendor:rev
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("layouts")

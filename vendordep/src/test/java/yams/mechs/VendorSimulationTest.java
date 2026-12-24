@@ -14,10 +14,11 @@ import static org.wpilib.units.Units.Pounds;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.hardware.TalonFXS;
-import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.SparkMax;
+import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
+import com.ctre.phoenix6.hardware.TalonFXS; // vendor:ctre
+import com.revrobotics.spark.SparkFlex; // vendor:rev
+import com.revrobotics.spark.SparkMax; // vendor:rev
+import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiFunction;
@@ -45,9 +46,9 @@ import yams.core.motorcontrollers.SimSupplier;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.SparkWrapper;
-import yams.core.motorcontrollers.remote.TalonFXSWrapper;
-import yams.core.motorcontrollers.remote.TalonFXWrapper;
+import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
+import yams.core.motorcontrollers.remote.TalonFXSWrapper; // vendor:ctre
+import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
 import yams.core.motorcontrollers.simulation.BatterySim;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
@@ -128,16 +129,25 @@ public class VendorSimulationTest {
   }
 
   private static Stream<Arguments> vendorSimulated() {
-    return Stream.of(
-        Arguments.of("SPARK MAX", (Function<SmartMotorControllerConfig, SmartMotorController>)
-            cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)),
-        Arguments.of("SPARK Flex", (Function<SmartMotorControllerConfig, SmartMotorController>)
-            cfg -> new SparkWrapper(DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg)),
-        // Phoenix runs a Talon's simulation in real time.
-        Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>)
-            cfg -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)),
-        Arguments.of("TalonFXS", (Function<SmartMotorControllerConfig, SmartMotorController>)
-            cfg -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)));
+    return Arrays.stream(new Arguments[] {
+      // vendor:rev
+      Arguments.of("SPARK MAX", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)),
+      // end vendor:rev
+      // vendor:rev
+      Arguments.of("SPARK Flex", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new SparkWrapper(DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg)),
+      // end vendor:rev
+      // vendor:ctre
+      // Phoenix runs a Talon's simulation in real time.
+      Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)),
+      // end vendor:ctre
+      // vendor:ctre
+      Arguments.of("TalonFXS", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)),
+      // end vendor:ctre
+    });
   }
 
   /** A pivot on the motor controller, simulated and pumped by its test subsystem. */
@@ -171,15 +181,7 @@ public class VendorSimulationTest {
     smc.close();
     DeviceCreator.silence(smc);
     Object motor = smc.getMotorController();
-    if (motor instanceof SparkMax spark) {
-      spark.close();
-    } else if (motor instanceof SparkFlex spark) {
-      spark.close();
-    } else if (motor instanceof TalonFX talon) {
-      talon.close();
-    } else if (motor instanceof TalonFXS talon) {
-      talon.close();
-    }
+    DeviceCreator.closeMotorController(motor);
   }
 
   /**
@@ -199,7 +201,7 @@ public class VendorSimulationTest {
   void vendorEncoderFollowsTheMechanism(
       String name, Function<SmartMotorControllerConfig, SmartMotorController> create) throws InterruptedException {
     SmartMotorController smc = create.apply(config("QuadratureEncoder(" + name + ")", ControlMode.OPEN_LOOP, 40));
-    s_realTime = smc instanceof TalonFXWrapper || smc instanceof TalonFXSWrapper;
+    s_realTime = DeviceCreator.isTalon(smc);
     try {
       pivot(smc);
       double degrees = runAtVoltage(smc, 2, 0.5, () -> {});
@@ -219,7 +221,7 @@ public class VendorSimulationTest {
   void mechanismIsGivenTheVendorOutput(
       String name, Function<SmartMotorControllerConfig, SmartMotorController> create) throws InterruptedException {
     SmartMotorController smc = create.apply(config("Output(" + name + ")", ControlMode.OPEN_LOOP, 40));
-    s_realTime = smc instanceof TalonFXWrapper || smc instanceof TalonFXSWrapper;
+    s_realTime = DeviceCreator.isTalon(smc);
     try {
       pivot(smc);
       double[] largestError = {0};
@@ -254,7 +256,7 @@ public class VendorSimulationTest {
       SmartMotorController smc =
           // A heavy pivot, so the motor is still slow, and drawing a high current, at 100 ms.
           create.apply(config("Limit" + (int) limitsAmps[i] + "(" + name + ")", ControlMode.OPEN_LOOP, limitsAmps[i], 36, 30));
-      s_realTime = smc instanceof TalonFXWrapper || smc instanceof TalonFXSWrapper;
+      s_realTime = DeviceCreator.isTalon(smc);
       try {
         pivot(smc);
         // From a standstill at 12 V, a motor draws far more than 10 A, until it is near its free speed.
@@ -284,15 +286,20 @@ public class VendorSimulationTest {
       Supplier<Object> device,
       DCMotor motor) {}
 
-  private static final List<Vendor> VENDORS = List.of(
+  private static final List<Vendor> VENDORS = List.of(new Vendor[] {
+      // vendor:rev
       new Vendor("SPARK MAX", (cfg, motors) -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(motors), cfg),
           DeviceCreator::createSparkMax, DCMotor.getNeo(1)),
       new Vendor("SPARK Flex", (cfg, motors) -> new SparkWrapper(DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(motors), cfg),
           DeviceCreator::createSparkFlex, DCMotor.getNeoVortex(1)),
+      // end vendor:rev
+      // vendor:ctre
       new Vendor("TalonFX", (cfg, motors) -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(motors), cfg),
           DeviceCreator::createTalonFX, DCMotor.getKrakenX60(1)),
       new Vendor("TalonFXS", (cfg, motors) -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(motors), cfg),
-          DeviceCreator::createTalonFXS, DCMotor.getNeo(1)));
+          DeviceCreator::createTalonFXS, DCMotor.getNeo(1)),
+      // end vendor:ctre
+  });
 
   /** How the closed loop gets to the setpoint. */
   private enum Control { PID, FEEDFORWARD, EXPONENTIAL_PROFILE }
@@ -354,15 +361,7 @@ public class VendorSimulationTest {
   }
 
   private static void closeDevice(Object device) {
-    if (device instanceof SparkMax spark) {
-      spark.close();
-    } else if (device instanceof SparkFlex spark) {
-      spark.close();
-    } else if (device instanceof TalonFX talon) {
-      talon.close();
-    } else if (device instanceof TalonFXS talon) {
-      talon.close();
-    }
+    DeviceCreator.closeMotorController(device);
   }
 
   @ParameterizedTest(name = "{0}")
@@ -382,7 +381,7 @@ public class VendorSimulationTest {
       cfg.withLooselyCoupledFollowers(looseFollower);
     }
     SmartMotorController smc = vendor.create().apply(cfg, motors);
-    s_realTime = smc instanceof TalonFXWrapper || smc instanceof TalonFXSWrapper;
+    s_realTime = DeviceCreator.isTalon(smc);
     try {
       SmartMotorControllerTestSubsystem subsys = pivot(smc);
       Reacted leader = new Reacted();

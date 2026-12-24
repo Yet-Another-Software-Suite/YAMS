@@ -1,0 +1,129 @@
+// The vendor libraries YAMS wraps, and the files that need each one. Applied from build.gradle.
+//
+// WPILib's beta GradleRIO refuses to build while any vendordep is still an alpha one. So a vendor's
+// JSON stays out of vendordeps/ until that vendor ships a beta, and this build leaves out the
+// wrappers, tests and test cases that need it. Put the JSON back and they build again.
+//
+// In Java tests that mix vendors, mark a vendor's code with
+//     // vendor:rev
+//     ...
+//     // end vendor:rev
+// or end a single line with "// vendor:rev". Those lines are blanked when the vendor is missing.
+// C++ tests use #if YAMS_WITH_REV (YAMS_WITH_CTRE, YAMS_WITH_THRIFTY) instead.
+
+def vendordepNames = (file("$rootDir/vendordeps").listFiles() ?: []).collect { it.name }
+
+def hasVendordep = { String prefix ->
+    vendordepNames.any { it.startsWith(prefix) && it.endsWith('.json') }
+}
+
+ext.yamsVendors = [
+    rev: [
+        present: hasVendordep('REVLib'),
+        define: 'YAMS_WITH_REV',
+        java: [
+            'yams/core/motorcontrollers/local/SparkWrapper.java',
+            'yams/core/motorcontrollers/local/A301Wrapper.java'
+        ],
+        cpp: ['yams/motorcontrollers/local/SparkWrapper.cpp'],
+        javaTests: [
+            'yams/commands2/mechanisms/RunToSupplierTest.java',
+            'yams/commands2/swerve/SwerveInputStreamAimTest.java',
+            'yams/commands2/swerve/SwerveInputStreamHeadingTest.java',
+            'yams/commands2/telemetry/SwerveInputStreamTelemetryTest.java',
+            'yams/commands3/swerve/SwerveInputStreamAimTest.java',
+            'yams/commands3/swerve/SwerveInputStreamHeadingTest.java',
+            'yams/commands3/telemetry/SwerveInputStreamTelemetryTest.java',
+            'yams/core/mechanisms/MechanismPoseTest.java',
+            'yams/core/mechanisms/swerve/SwerveModuleAbsoluteEncoderOffsetTest.java',
+            'yams/core/motorcontrollers/A301WrapperTest.java',
+            'yams/core/motorcontrollers/ClosedLoopSlotTest.java',
+            'yams/core/motorcontrollers/SparkAbsoluteEncoderTest.java',
+            'yams/core/motorcontrollers/SparkDeviceConfigTest.java',
+            'yams/core/motorcontrollers/ThroughBoreEncoderTest.java',
+            'yams/core/motorcontrollers/simulation/MechanismBatterySimTest.java',
+            'yams/core/telemetry/MechanismLiveTuningTest.java',
+            'yams/mechs/MechanismConcurrencyTest.java'
+        ],
+        cppTests: [
+            'DefaultMomentOfInertiaAlertTest.cpp',
+            'SmartMotorControllerRegressionTest.cpp',
+            'SparkWrapperParityTest.cpp'
+        ]
+    ],
+    ctre: [
+        present: hasVendordep('Phoenix6'),
+        define: 'YAMS_WITH_CTRE',
+        java: [
+            'yams/core/motorcontrollers/remote/TalonFXWrapper.java',
+            'yams/core/motorcontrollers/remote/TalonFXSWrapper.java'
+        ],
+        cpp: [
+            'yams/motorcontrollers/remote/TalonFXWrapper.cpp',
+            'yams/motorcontrollers/remote/TalonFXSWrapper.cpp'
+        ],
+        javaTests: [
+            'yams/core/motorcontrollers/AzimuthLiveTuningTest.java',
+            'yams/core/motorcontrollers/CANcoderTest.java',
+            'yams/core/motorcontrollers/CANdiTest.java',
+            'yams/core/motorcontrollers/TalonDeviceConfigTest.java',
+            'yams/core/motorcontrollers/TalonFXSMotorArrangementTest.java',
+            'yams/core/motorcontrollers/VendorConfigTest.java',
+            // Every layout reads a Pigeon2.
+            'yams/mechs/SwerveDriveTest.java'
+        ],
+        cppTests: [
+            'TalonWrapperApiTest.cpp',
+            'TalonWrapperParityTest.cpp'
+        ]
+    ],
+    thrifty: [
+        present: hasVendordep('ThriftyLib'),
+        define: 'YAMS_WITH_THRIFTY',
+        java: [
+            'yams/core/motorcontrollers/local/NovaWrapper.java',
+            'yams/core/motorcontrollers/simulation/NovaSimSupplier.java'
+        ],
+        cpp: [
+            'yams/motorcontrollers/local/NovaWrapper.cpp',
+            'yams/motorcontrollers/simulation/NovaSimSupplier.cpp'
+        ],
+        javaTests: ['yams/core/motorcontrollers/NovaConfigTest.java'],
+        cppTests: ['NovaWrapperParityTest.cpp']
+    ]
+]
+
+ext.yamsMissingVendors = yamsVendors.findAll { !it.value.present }.collect { it.key }.sort()
+
+if (!yamsMissingVendors.isEmpty()) {
+    logger.lifecycle("Building without ${yamsMissingVendors.join(', ')}: no vendordep JSON for them in vendordeps/")
+}
+
+/**
+ * Blank the lines of a vendor that is missing, as marked in the file header above. Blank rather than
+ * remove them, so compiler errors keep their line numbers.
+ */
+ext.yamsVendorLineFilter = { Collection<String> missing ->
+    def skipping = null
+    return { String line ->
+        def trimmed = line.trim()
+        def begin = trimmed =~ /^\/\/ vendor:(\w+)$/
+        if (skipping == null && begin.matches()) {
+            if (missing.contains(begin.group(1))) {
+                skipping = begin.group(1)
+            }
+            return line
+        }
+        if (skipping != null) {
+            if (trimmed == "// end vendor:${skipping}") {
+                skipping = null
+            }
+            return ''
+        }
+        def single = line =~ /\S.*\/\/ vendor:(\w+)\s*$/
+        if (single.find() && missing.contains(single.group(1))) {
+            return ''
+        }
+        return line
+    }
+}

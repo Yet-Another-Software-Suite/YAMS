@@ -74,7 +74,7 @@ public class ZeroOffsetWrappingTest {
 
   private static Stream<Case> createCases() {
     final List<Case> cases = new ArrayList<>();
-    for (QuadratureEncoder encoder : QuadratureEncoder.values()) {
+    for (QuadratureEncoder encoder : QuadratureEncoder.available()) {
       // 120 degrees is only in [-180, 180) when the range moved with the zero offset.
       // A Nova closing its loop on an absolute encoder reads it over [0, 1) rotations only.
       if (encoder != QuadratureEncoder.NOVA_ABSOLUTE && encoder != QuadratureEncoder.NOVA_CAN) {

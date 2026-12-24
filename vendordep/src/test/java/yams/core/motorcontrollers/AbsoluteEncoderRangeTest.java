@@ -9,17 +9,17 @@ import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.Seconds;
 
-import com.ctre.phoenix6.configs.CANcoderConfiguration;
-import com.ctre.phoenix6.configs.CANdiConfiguration;
-import com.ctre.phoenix6.hardware.CANcoder;
-import com.ctre.phoenix6.hardware.CANdi;
-import com.revrobotics.encoder.DetachedEncoder;
-import com.revrobotics.spark.A301;
-import com.revrobotics.spark.SparkBase;
-import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.SparkMax;
-import com.thrifty.canEncoder.CanEncoder;
-import com.thrifty.core.Motor.FeedbackSensorType;
+import com.ctre.phoenix6.configs.CANcoderConfiguration; // vendor:ctre
+import com.ctre.phoenix6.configs.CANdiConfiguration; // vendor:ctre
+import com.ctre.phoenix6.hardware.CANcoder; // vendor:ctre
+import com.ctre.phoenix6.hardware.CANdi; // vendor:ctre
+import com.revrobotics.encoder.DetachedEncoder; // vendor:rev
+import com.revrobotics.spark.A301; // vendor:rev
+import com.revrobotics.spark.SparkBase; // vendor:rev
+import com.revrobotics.spark.SparkFlex; // vendor:rev
+import com.revrobotics.spark.SparkMax; // vendor:rev
+import com.thrifty.canEncoder.CanEncoder; // vendor:thrifty
+import com.thrifty.core.Motor.FeedbackSensorType; // vendor:thrifty
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
@@ -87,7 +87,7 @@ public class AbsoluteEncoderRangeTest {
 
   private static Stream<Case> createCases() {
     final List<Case> cases = new ArrayList<>();
-    for (QuadratureEncoder encoder : QuadratureEncoder.values()) {
+    for (QuadratureEncoder encoder : QuadratureEncoder.available()) {
       for (Controller controller : Controller.values()) {
         for (Angle wrappingMax : new Angle[] {Rotations.of(0.5), Rotations.of(1)}) {
           // A Nova closing its own loop on an absolute encoder reads it over [0, 1) rotations only;
@@ -111,6 +111,7 @@ public class AbsoluteEncoderRangeTest {
     final String name = testCase.name();
     final double point = testCase.wrappingMax().in(Rotations);
     final Object encoder = smc.getConfig().getExternalEncoder().orElseThrow();
+    // vendor:ctre
     if (encoder instanceof CANcoder cancoder) {
       final CANcoderConfiguration config = new CANcoderConfiguration();
       DeviceCreator.refreshConfig(() -> cancoder.getConfigurator().refresh(config, 1.0));
@@ -119,7 +120,9 @@ public class AbsoluteEncoderRangeTest {
           config.MagnetSensor.AbsoluteSensorDiscontinuityPoint,
           1e-9,
           name + ": CANcoder AbsoluteSensorDiscontinuityPoint");
-    } else if (encoder instanceof CANdi candi) {
+      return;
+    }
+    if (encoder instanceof CANdi candi) {
       final CANdiConfiguration config = new CANdiConfiguration();
       DeviceCreator.refreshConfig(() -> candi.getConfigurator().refresh(config, 1.0));
       assertEquals(
@@ -127,19 +130,29 @@ public class AbsoluteEncoderRangeTest {
           config.PWM1.AbsoluteSensorDiscontinuityPoint,
           1e-9,
           name + ": CANdi AbsoluteSensorDiscontinuityPoint");
-    } else if (encoder instanceof DetachedEncoder detachedEncoder) {
+      return;
+    }
+    // end vendor:ctre
+    // vendor:thrifty
+    if (encoder instanceof CanEncoder || encoder == FeedbackSensorType.ABS) {
+      // A Nova's encoders have no range of their own: its wrapper wraps their readings, which the
+      // test checks below.
+      return;
+    }
+    // end vendor:thrifty
+    // vendor:rev
+    if (encoder instanceof A301) {
+      // An A301's encoder has no range of its own either.
+      return;
+    }
+    if (encoder instanceof DetachedEncoder detachedEncoder) {
       assertEquals(
           point == 0.5,
           detachedEncoder.detachedEncoderAccessor.isDutyCycleZeroCentered(),
           name + ": CAN encoder zero-centered");
-    } else if (encoder instanceof CanEncoder
-        || encoder == FeedbackSensorType.ABS
-        || encoder instanceof A301) {
-      // A Nova's and an A301's encoders have no range of their own: their wrappers wrap their
-      // readings, which the test checks below.
     } else {
       // REVLib's range offset is the middle of the range the encoder reports.
-      final SparkBase spark = (SparkBase) smc.getMotorController();
+      final SparkBase spark = (SparkBase) smc.getMotorController(); // vendor:rev
       final double[] rangeOffset = new double[1];
       assertTrue(
           AbsoluteEncoderCases.eventually(
@@ -156,6 +169,7 @@ public class AbsoluteEncoderRangeTest {
               + " but was "
               + rangeOffset[0]);
     }
+    // end vendor:rev
   }
 
   @ParameterizedTest(name = "{0}")

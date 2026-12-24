@@ -9,22 +9,22 @@ import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.MetersPerSecondPerSecond;
 import static org.wpilib.units.Units.Second;
 
-import com.ctre.phoenix6.CANBus;
-import com.ctre.phoenix6.StatusCode;
-import com.ctre.phoenix6.hardware.CANcoder;
-import com.ctre.phoenix6.hardware.CANdi;
-import com.ctre.phoenix6.hardware.ParentDevice;
-import com.ctre.phoenix6.hardware.Pigeon2;
-import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.hardware.TalonFXS;
-import com.revrobotics.encoder.SplineEncoder;
-import com.revrobotics.spark.A301;
-import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.SparkMax;
-import com.revrobotics.util.CANPorts;
-import com.thrifty.canEncoder.CanEncoder;
-import com.thrifty.nova.Nova;
+import com.ctre.phoenix6.CANBus; // vendor:ctre
+import com.ctre.phoenix6.StatusCode; // vendor:ctre
+import com.ctre.phoenix6.hardware.CANcoder; // vendor:ctre
+import com.ctre.phoenix6.hardware.CANdi; // vendor:ctre
+import com.ctre.phoenix6.hardware.ParentDevice; // vendor:ctre
+import com.ctre.phoenix6.hardware.Pigeon2; // vendor:ctre
+import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
+import com.ctre.phoenix6.hardware.TalonFXS; // vendor:ctre
+import com.revrobotics.encoder.SplineEncoder; // vendor:rev
+import com.revrobotics.spark.A301; // vendor:rev
+import com.revrobotics.spark.SparkFlex; // vendor:rev
+import com.revrobotics.spark.SparkLowLevel.MotorType; // vendor:rev
+import com.revrobotics.spark.SparkMax; // vendor:rev
+import com.revrobotics.util.CANPorts; // vendor:rev
+import com.thrifty.canEncoder.CanEncoder; // vendor:thrifty
+import com.thrifty.nova.Nova; // vendor:thrifty
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import org.wpilib.hardware.bus.CANPort;
@@ -71,6 +71,7 @@ public class DeviceCreator {
     CANPort.CAN_S0, CANPort.CAN_S1, CANPort.CAN_S2, CANPort.CAN_S3, CANPort.CAN_S4
   };
 
+  // vendor:rev
   public static SparkMax createSparkMax() {
     int id = revId.getAndIncrement();
     if (id > MAX_REV_ID) {
@@ -96,6 +97,7 @@ public class DeviceCreator {
   public static A301 createA301() {
     return new A301(CANPorts.fromBusId(2), a301Id.getAndIncrement());
   }
+  // end vendor:rev
 
   /**
    * Motor rotations per output shaft rotation of the A301's 64:1 gearbox, for arms and general use.
@@ -142,6 +144,7 @@ public class DeviceCreator {
     return cfg;
   }
 
+  // vendor:rev
   // Creates an encoder a SPARK reads over CAN. REVLib's only detached encoder model is the
   // MAXSpline
   // QuadratureEncoder.
@@ -152,7 +155,9 @@ public class DeviceCreator {
     return new SplineEncoder(
         CANPorts.fromBusId(1), detachedId.getAndIncrement() % MAX_DETACHED_ID + 1);
   }
+  // end vendor:rev
 
+  // vendor:ctre
   public static TalonFX createTalonFX() {
     final int device = ctreId.getAndIncrement();
     return fresh(new TalonFX(ctreDeviceId(device), ctreBus(device)));
@@ -162,7 +167,9 @@ public class DeviceCreator {
     final int device = ctreId.getAndIncrement();
     return fresh(new TalonFXS(ctreDeviceId(device), ctreBus(device)));
   }
+  // end vendor:ctre
 
+  // vendor:thrifty
   /**
    * Create a Thrifty Nova. Like CTRE devices, every CAN ID of a bus is used before the next bus, so
    * no two Novas in a run share a bus and ID until all of them are used.
@@ -193,7 +200,9 @@ public class DeviceCreator {
     }
     return new CanEncoder(device / idsPerBus % kThriftyBuses, device % idsPerBus);
   }
+  // end vendor:thrifty
 
+  // vendor:ctre
   public static Pigeon2 createPigeon2() {
     final int device = ctreId.getAndIncrement();
     return fresh(new Pigeon2(ctreDeviceId(device), ctreBus(device)));
@@ -245,6 +254,7 @@ public class DeviceCreator {
   public static CANdi createCANdiFor(TalonFXS talon) {
     return fresh(new CANdi(talon.getDeviceID(), talon.getNetwork()));
   }
+  // end vendor:ctre
 
   /**
    * Stop a closed motor controller's CTRE devices, the Talon and its CANcoder or CANdi, from sending
@@ -265,14 +275,119 @@ public class DeviceCreator {
    * @param device Closed device. Devices of other vendors are left as they are.
    */
   public static void silence(Object device) {
+    // vendor:ctre
     if (device instanceof ParentDevice ctreDevice) {
       // Bus utilization optimization keeps the signals given an update frequency, as YAMS gives the
       // signals it reads in simulation, so forget their frequencies first.
       ctreDevice.resetSignalFrequencies();
       ctreDevice.optimizeBusUtilization(0);
     }
+    // end vendor:ctre
   }
 
+  /**
+   * Close a test's motor controller device, whichever vendor's it is.
+   *
+   * @param motorController The device, such as {@link SmartMotorController#getMotorController()}.
+   */
+  public static void closeMotorController(Object motorController) {
+    // vendor:rev
+    if (motorController instanceof SparkMax sparkMax) {
+      sparkMax.close();
+    }
+    if (motorController instanceof SparkFlex sparkFlex) {
+      sparkFlex.close();
+    }
+    if (motorController instanceof A301 a301) {
+      a301.close();
+    }
+    // end vendor:rev
+    // vendor:ctre
+    if (motorController instanceof TalonFXS talonFXS) {
+      talonFXS.close();
+    }
+    if (motorController instanceof TalonFX talonFX) {
+      talonFX.close();
+    }
+    // end vendor:ctre
+    // vendor:thrifty
+    if (motorController instanceof Nova nova) {
+      nova.close();
+    }
+    // end vendor:thrifty
+  }
+
+  /**
+   * Whether a motor controller wraps a SPARK MAX or SPARK Flex.
+   *
+   * @param smc Motor controller.
+   * @return Whether it is a SparkWrapper.
+   */
+  public static boolean isSpark(SmartMotorController smc) {
+    return isWrapper(smc, "SparkWrapper");
+  }
+
+  /**
+   * Whether a motor controller wraps a Thrifty Nova.
+   *
+   * @param smc Motor controller.
+   * @return Whether it is a NovaWrapper.
+   */
+  public static boolean isNova(SmartMotorController smc) {
+    return isWrapper(smc, "NovaWrapper");
+  }
+
+  /**
+   * Whether a motor controller wraps an A301.
+   *
+   * @param smc Motor controller.
+   * @return Whether it is an A301Wrapper.
+   */
+  public static boolean isA301(SmartMotorController smc) {
+    return isWrapper(smc, "A301Wrapper");
+  }
+
+  /** Whether a motor controller is the wrapper, or a test's subclass of it. */
+  private static boolean isWrapper(SmartMotorController smc, String wrapper) {
+    for (Class<?> c = smc.getClass(); c != null; c = c.getSuperclass()) {
+      if (c.getSimpleName().equals(wrapper)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Whether a motor controller is a TalonFX or TalonFXS, which Phoenix simulates in real time.
+   *
+   * @param smc Motor controller.
+   * @return Whether it wraps a TalonFX or TalonFXS.
+   */
+  public static boolean isTalon(SmartMotorController smc) {
+    return isTalonFX(smc) || isTalonFXS(smc);
+  }
+
+  /**
+   * Whether a motor controller wraps a TalonFX.
+   *
+   * @param smc Motor controller.
+   * @return Whether it is a TalonFXWrapper.
+   */
+  public static boolean isTalonFX(SmartMotorController smc) {
+    return isWrapper(smc, "TalonFXWrapper");
+  }
+
+  /**
+   * Whether a motor controller wraps a TalonFXS.
+   *
+   * @param smc Motor controller.
+   * @return Whether it is a TalonFXSWrapper.
+   */
+  public static boolean isTalonFXS(SmartMotorController smc) {
+    return isWrapper(smc, "TalonFXSWrapper");
+  }
+
+  // vendor:ctre
   /**
    * Read a CTRE device's configuration, retrying while it times out. A loaded machine can take
    * longer than Phoenix's default timeout to answer, which leaves the configuration read as its
@@ -292,6 +407,7 @@ public class DeviceCreator {
     }
     throw new AssertionError("Could not read the device's configuration: " + status);
   }
+  // end vendor:ctre
 
   /**
    * Give a config for a Nova the motion profile its feedforward needs, as a Nova applies a

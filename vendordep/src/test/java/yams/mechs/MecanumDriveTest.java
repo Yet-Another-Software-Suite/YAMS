@@ -23,9 +23,9 @@ import static org.wpilib.units.Units.Newtons;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-import com.ctre.phoenix6.hardware.TalonFX;
-import com.revrobotics.spark.SparkMax;
-import com.thrifty.nova.Nova;
+import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
+import com.revrobotics.spark.SparkMax; // vendor:rev
+import com.thrifty.nova.Nova; // vendor:thrifty
 import java.lang.management.ManagementFactory;
 import java.lang.management.ThreadMXBean;
 import java.time.Duration;
@@ -37,6 +37,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -77,11 +78,12 @@ import yams.core.gearing.GearBox;
 import yams.core.gearing.MechanismGearing;
 import yams.core.mechanisms.mecanum.OdometryPods;
 import yams.core.motorcontrollers.SmartMotorController;
-import yams.core.motorcontrollers.local.NovaWrapper;
-import yams.core.motorcontrollers.local.SparkWrapper;
-import yams.core.motorcontrollers.remote.TalonFXWrapper;
+import yams.core.motorcontrollers.local.NovaWrapper; // vendor:thrifty
+import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
+import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
+import yams.helpers.Vendors;
 import yams.helpers.MockHardwareExtension;
 import yams.helpers.TestWithScheduler;
 
@@ -107,13 +109,25 @@ public class MecanumDriveTest {
 
   /** Motor controllers a wheel can use. */
   enum Motor {
-    SPARK_MAX,
-    TALON_FX,
-    NOVA
+    SPARK_MAX(Vendors.REV),
+    TALON_FX(Vendors.CTRE),
+    NOVA(Vendors.THRIFTY);
+
+    private final String vendor;
+
+    Motor(String vendor) {
+      this.vendor = vendor;
+    }
+
+    /** The motor controller's vendor, a {@link Vendors} name. */
+    String vendor() {
+      return vendor;
+    }
   }
 
+  /** The layouts of the vendors this build has. */
   static Stream<Motor> layouts() {
-    return Stream.of(Motor.SPARK_MAX, Motor.TALON_FX, Motor.NOVA);
+    return Stream.of(Motor.SPARK_MAX, Motor.TALON_FX, Motor.NOVA).filter(m -> Vendors.has(m.vendor()));
   }
 
   /** Subsystem that runs the drive's telemetry and simulation, like a robot's drive subsystem. */
@@ -158,9 +172,9 @@ public class MecanumDriveTest {
         smc.close();
         DeviceCreator.silence(smc);
         switch (smc.getMotorController()) {
-          case SparkMax spark -> spark.close();
-          case TalonFX talon -> talon.close();
-          case Nova nova -> nova.close();
+          case SparkMax spark -> spark.close(); // vendor:rev
+          case TalonFX talon -> talon.close(); // vendor:ctre
+          case Nova nova -> nova.close(); // vendor:thrifty
           default -> {}
         }
       }
@@ -196,13 +210,16 @@ public class MecanumDriveTest {
             .withTelemetry(name, TelemetryVerbosity.LOW);
     final SmartMotorController smc =
         switch (motor) {
-          case SPARK_MAX -> new SparkWrapper(DeviceCreator.createSparkMax(), dcMotor(motor), cfg);
-          case TALON_FX -> new TalonFXWrapper(DeviceCreator.createTalonFX(), dcMotor(motor), cfg);
+          case SPARK_MAX -> new SparkWrapper(DeviceCreator.createSparkMax(), dcMotor(motor), cfg); // vendor:rev
+          case TALON_FX -> new TalonFXWrapper(DeviceCreator.createTalonFX(), dcMotor(motor), cfg); // vendor:ctre
+          // vendor:thrifty
           case NOVA ->
               new NovaWrapper(
                   DeviceCreator.createNova(),
                   dcMotor(motor),
                   DeviceCreator.withNovaProfile(cfg, true));
+          // end vendor:thrifty
+          default -> Vendors.missing(motor.vendor());
         };
     hardware.motorControllers.add(smc);
     return smc;
@@ -712,6 +729,7 @@ public class MecanumDriveTest {
   @ParameterizedTest(name = "{0}")
   @MethodSource("podLayouts")
   void odometryPodsTrackTheSimulatedPose(String layout) {
+    Assumptions.assumeTrue(Vendors.has(Vendors.REV), "The odometry pod test drives SPARK MAXs");
     final Hardware hardware = HARDWARE.computeIfAbsent(Motor.SPARK_MAX, Hardware::new);
     subsystem = hardware.subsystem;
     motors = hardware.motors;

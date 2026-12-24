@@ -11,12 +11,12 @@ import static org.wpilib.units.Units.MilliOhms;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.hardware.TalonFXS;
-import com.revrobotics.spark.A301;
-import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.SparkMax;
-import com.thrifty.nova.Nova;
+import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
+import com.ctre.phoenix6.hardware.TalonFXS; // vendor:ctre
+import com.revrobotics.spark.A301; // vendor:rev
+import com.revrobotics.spark.SparkFlex; // vendor:rev
+import com.revrobotics.spark.SparkMax; // vendor:rev
+import com.thrifty.nova.Nova; // vendor:thrifty
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -39,11 +39,11 @@ import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
-import yams.core.motorcontrollers.local.SparkWrapper;
-import yams.core.motorcontrollers.remote.TalonFXSWrapper;
-import yams.core.motorcontrollers.remote.TalonFXWrapper;
+import yams.core.motorcontrollers.local.A301Wrapper; // vendor:rev
+import yams.core.motorcontrollers.local.NovaWrapper; // vendor:thrifty
+import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
+import yams.core.motorcontrollers.remote.TalonFXSWrapper; // vendor:ctre
+import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -86,6 +86,7 @@ public class BatterySimTest {
             .withMomentOfInertia(KilogramSquareMeters.of(2.0));
 
     List<SmartMotorController> smcs = new ArrayList<>();
+    // vendor:rev
     smcs.add(
         new SparkWrapper(
             DeviceCreator.createSparkMax(),
@@ -94,6 +95,8 @@ public class BatterySimTest {
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
                 .withTelemetry(
                     "BatterySim SparkMax(" + (10 + offset) + ") NEO", TelemetryVerbosity.LOW)));
+    // end vendor:rev
+    // vendor:rev
     smcs.add(
         new SparkWrapper(
             DeviceCreator.createSparkFlex(),
@@ -102,6 +105,8 @@ public class BatterySimTest {
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
                 .withTelemetry(
                     "BatterySim SparkFlex(" + (20 + offset) + ") Vortex", TelemetryVerbosity.LOW)));
+    // end vendor:rev
+    // vendor:ctre
     smcs.add(
         new TalonFXSWrapper(
             DeviceCreator.createTalonFXS(),
@@ -110,6 +115,8 @@ public class BatterySimTest {
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
                 .withTelemetry(
                     "BatterySim TalonFXS(" + (30 + offset) + ") NEO", TelemetryVerbosity.LOW)));
+    // end vendor:ctre
+    // vendor:ctre
     smcs.add(
         new TalonFXWrapper(
             DeviceCreator.createTalonFX(),
@@ -118,6 +125,8 @@ public class BatterySimTest {
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
                 .withTelemetry(
                     "BatterySim TalonFX(" + (40 + offset) + ") Kraken", TelemetryVerbosity.LOW)));
+    // end vendor:ctre
+    // vendor:thrifty
     smcs.add(
         new NovaWrapper(
             DeviceCreator.createNova(),
@@ -126,12 +135,15 @@ public class BatterySimTest {
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
                 .withTelemetry(
                     "BatterySim Nova(" + (50 + offset) + ") NEO", TelemetryVerbosity.LOW), false)));
+    // end vendor:thrifty
+    // vendor:rev
     smcs.add(
         new A301Wrapper(
             DeviceCreator.createA301(),
             DeviceCreator.withoutCurrentLimits(((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
                 .withTelemetry("BatterySim A301(" + (60 + offset) + ")", TelemetryVerbosity.LOW))));
+    // end vendor:rev
 
     for (SmartMotorController smc : smcs) {
       SmartMotorControllerTestSubsystem subsys =
@@ -193,19 +205,7 @@ public class BatterySimTest {
     DeviceCreator.silence(smc);
 
     Object motorController = smc.getMotorController();
-    if (motorController instanceof SparkMax) {
-      ((SparkMax) motorController).close();
-    } else if (motorController instanceof SparkFlex) {
-      ((SparkFlex) motorController).close();
-    } else if (motorController instanceof TalonFXS) {
-      ((TalonFXS) motorController).close();
-    } else if (motorController instanceof TalonFX) {
-      ((TalonFX) motorController).close();
-    } else if (motorController instanceof Nova) {
-      ((Nova) motorController).close();
-    } else if (motorController instanceof A301 a301) {
-      a301.close();
-    }
+    DeviceCreator.closeMotorController(motorController);
   }
 
   /**

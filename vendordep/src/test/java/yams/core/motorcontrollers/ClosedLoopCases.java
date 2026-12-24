@@ -7,12 +7,12 @@ import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.hardware.TalonFXS;
-import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.A301;
-import com.thrifty.nova.Nova;
+import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
+import com.ctre.phoenix6.hardware.TalonFXS; // vendor:ctre
+import com.revrobotics.spark.SparkFlex; // vendor:rev
+import com.revrobotics.spark.SparkMax; // vendor:rev
+import com.revrobotics.spark.A301; // vendor:rev
+import com.thrifty.nova.Nova; // vendor:thrifty
 import java.util.function.BiFunction;
 import java.util.function.DoubleConsumer;
 import java.util.stream.Stream;
@@ -27,11 +27,11 @@ import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.SmartMotorController.ClosedLoopControllerSlot;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
-import yams.core.motorcontrollers.local.SparkWrapper;
-import yams.core.motorcontrollers.remote.TalonFXSWrapper;
-import yams.core.motorcontrollers.remote.TalonFXWrapper;
+import yams.core.motorcontrollers.local.A301Wrapper; // vendor:rev
+import yams.core.motorcontrollers.local.NovaWrapper; // vendor:thrifty
+import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
+import yams.core.motorcontrollers.remote.TalonFXSWrapper; // vendor:ctre
+import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.PeriodicScheduler;
@@ -99,6 +99,7 @@ final class ClosedLoopCases {
   }
 
   static final Controller[] kControllers = {
+    // vendor:rev
     new Controller(
         "SparkMax",
         DCMotor.getNeo(1),
@@ -106,6 +107,8 @@ final class ClosedLoopCases {
         4,
         false,
         (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkMax(), motor, cfg)),
+    // end vendor:rev
+    // vendor:rev
     new Controller(
         "SparkFlex",
         DCMotor.getNeoVortex(1),
@@ -113,6 +116,8 @@ final class ClosedLoopCases {
         4,
         false,
         (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkFlex(), motor, cfg)),
+    // end vendor:rev
+    // vendor:ctre
     new Controller(
         "TalonFX",
         DCMotor.getKrakenX60(1),
@@ -120,6 +125,8 @@ final class ClosedLoopCases {
         3,
         true,
         (motor, cfg) -> new TalonFXWrapper(DeviceCreator.createTalonFX(), motor, cfg)),
+    // end vendor:ctre
+    // vendor:ctre
     new Controller(
         "TalonFXS",
         DCMotor.getNeo(1),
@@ -127,6 +134,8 @@ final class ClosedLoopCases {
         3,
         true,
         (motor, cfg) -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), motor, cfg)),
+    // end vendor:ctre
+    // vendor:thrifty
     new Controller(
         "Nova",
         DCMotor.getNeo(1),
@@ -134,6 +143,8 @@ final class ClosedLoopCases {
         2,
         false,
         (motor, cfg) -> new NovaWrapper(DeviceCreator.createNova(), motor, DeviceCreator.withNovaProfile(cfg, false))),
+    // end vendor:thrifty
+    // vendor:rev
     new Controller(
         "A301",
         YMotors.getA301(1),
@@ -141,6 +152,7 @@ final class ClosedLoopCases {
         4,
         false,
         (motor, cfg) -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg))),
+    // end vendor:rev
   };
 
   /** Every motor controller. */
@@ -193,19 +205,7 @@ final class ClosedLoopCases {
     smc.close();
     DeviceCreator.silence(smc);
     Object motorController = smc.getMotorController();
-    if (motorController instanceof SparkMax sparkMax) {
-      sparkMax.close();
-    } else if (motorController instanceof SparkFlex sparkFlex) {
-      sparkFlex.close();
-    } else if (motorController instanceof TalonFXS talonFXS) {
-      talonFXS.close();
-    } else if (motorController instanceof TalonFX talonFX) {
-      talonFX.close();
-    } else if (motorController instanceof Nova nova) {
-      nova.close();
-    } else if (motorController instanceof A301 a301) {
-      a301.close();
-    }
+    DeviceCreator.closeMotorController(motorController);
   }
 
   /**

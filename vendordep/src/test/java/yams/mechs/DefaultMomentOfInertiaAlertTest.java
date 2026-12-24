@@ -9,11 +9,11 @@ import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Inches;
 import static org.wpilib.units.Units.Pounds;
 
-import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.hardware.TalonFXS;
-import com.revrobotics.spark.A301;
-import com.revrobotics.spark.SparkMax;
-import com.thrifty.nova.Nova;
+import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
+import com.ctre.phoenix6.hardware.TalonFXS; // vendor:ctre
+import com.revrobotics.spark.A301; // vendor:rev
+import com.revrobotics.spark.SparkMax; // vendor:rev
+import com.thrifty.nova.Nova; // vendor:thrifty
 import java.util.Arrays;
 import java.util.function.Function;
 import java.util.stream.Stream;
@@ -34,11 +34,11 @@ import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
-import yams.core.motorcontrollers.local.SparkWrapper;
-import yams.core.motorcontrollers.remote.TalonFXSWrapper;
-import yams.core.motorcontrollers.remote.TalonFXWrapper;
+import yams.core.motorcontrollers.local.A301Wrapper; // vendor:rev
+import yams.core.motorcontrollers.local.NovaWrapper; // vendor:thrifty
+import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
+import yams.core.motorcontrollers.remote.TalonFXSWrapper; // vendor:ctre
+import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -72,18 +72,29 @@ class DefaultMomentOfInertiaAlertTest {
   }
 
   static Stream<Arguments> motorControllers() {
-    return Stream.of(
-        Arguments.of("Spark", (Function<SmartMotorControllerConfig, SmartMotorController>)
-            cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)),
-        Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>)
-            cfg -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)),
-        Arguments.of("TalonFXS", (Function<SmartMotorControllerConfig, SmartMotorController>)
-            cfg -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)),
-        Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>)
-            cfg -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
-                DeviceCreator.withNovaProfile(cfg, false))),
-        Arguments.of("A301", (Function<SmartMotorControllerConfig, SmartMotorController>)
-            cfg -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg))));
+    return Arrays.stream(new Arguments[] {
+      // vendor:rev
+      Arguments.of("Spark", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)),
+      // end vendor:rev
+      // vendor:ctre
+      Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)),
+      // end vendor:ctre
+      // vendor:ctre
+      Arguments.of("TalonFXS", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)),
+      // end vendor:ctre
+      // vendor:thrifty
+      Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
+              DeviceCreator.withNovaProfile(cfg, false))),
+      // end vendor:thrifty
+      // vendor:rev
+      Arguments.of("A301", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg))),
+      // end vendor:rev
+    });
   }
 
   /** How many active default moment of inertia alerts there are for a telemetry name. */
@@ -135,17 +146,7 @@ class DefaultMomentOfInertiaAlertTest {
     smc.close();
     DeviceCreator.silence(smc);
     Object motor = smc.getMotorController();
-    if (motor instanceof SparkMax spark) {
-      spark.close();
-    } else if (motor instanceof TalonFXS talon) {
-      talon.close();
-    } else if (motor instanceof TalonFX talon) {
-      talon.close();
-    } else if (motor instanceof Nova nova) {
-      nova.close();
-    } else if (motor instanceof A301 a301) {
-      a301.close();
-    }
+    DeviceCreator.closeMotorController(motor);
   }
 
   @BeforeEach

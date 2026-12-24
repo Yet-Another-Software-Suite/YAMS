@@ -16,12 +16,12 @@ import static org.wpilib.units.Units.RotationsPerSecondPerSecond;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.hardware.TalonFXS;
-import com.revrobotics.spark.A301;
-import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.SparkMax;
-import com.thrifty.nova.Nova;
+import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
+import com.ctre.phoenix6.hardware.TalonFXS; // vendor:ctre
+import com.revrobotics.spark.A301; // vendor:rev
+import com.revrobotics.spark.SparkFlex; // vendor:rev
+import com.revrobotics.spark.SparkMax; // vendor:rev
+import com.thrifty.nova.Nova; // vendor:thrifty
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Stream;
@@ -48,11 +48,11 @@ import yams.core.mechanisms.config.ArmConfig;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
-import yams.core.motorcontrollers.local.SparkWrapper;
-import yams.core.motorcontrollers.remote.TalonFXSWrapper;
-import yams.core.motorcontrollers.remote.TalonFXWrapper;
+import yams.core.motorcontrollers.local.A301Wrapper; // vendor:rev
+import yams.core.motorcontrollers.local.NovaWrapper; // vendor:thrifty
+import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
+import yams.core.motorcontrollers.remote.TalonFXSWrapper; // vendor:ctre
+import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -113,11 +113,12 @@ public class ArmTest {
           smcConfig = addExponentialProfile(smcConfig);
           break;
       }
-      SparkMax smax = DeviceCreator.createSparkMax();
-      SparkFlex sflex = DeviceCreator.createSparkFlex();
-      Nova nova = DeviceCreator.createNova();
-      TalonFXS tfxs = DeviceCreator.createTalonFXS();
-      TalonFX tfx = DeviceCreator.createTalonFX();
+      SparkMax smax = DeviceCreator.createSparkMax(); // vendor:rev
+      SparkFlex sflex = DeviceCreator.createSparkFlex(); // vendor:rev
+      Nova nova = DeviceCreator.createNova(); // vendor:thrifty
+      TalonFXS tfxs = DeviceCreator.createTalonFXS(); // vendor:ctre
+      TalonFX tfx = DeviceCreator.createTalonFX(); // vendor:ctre
+      // vendor:rev
       smcList.add(
           Arguments.of(
               setupTestSubsystem(
@@ -129,6 +130,8 @@ public class ArmTest {
                           .withTelemetry(
                               "SparkMax(" + (10 + offset) + "[" + i + "]) NEO",
                               TelemetryVerbosity.HIGH)))));
+      // end vendor:rev
+      // vendor:rev
       smcList.add(
           Arguments.of(
               setupTestSubsystem(
@@ -140,6 +143,8 @@ public class ArmTest {
                           .withTelemetry(
                               "SparkFlex(" + (20 + offset) + "[" + i + "]) Vortex",
                               TelemetryVerbosity.HIGH)))));
+      // end vendor:rev
+      // vendor:ctre
       smcList.add(
           Arguments.of(
               setupTestSubsystem(
@@ -151,6 +156,8 @@ public class ArmTest {
                           .withTelemetry(
                               "TalonFXS(" + (30 + offset) + "[" + i + "]) NEO",
                               TelemetryVerbosity.HIGH)))));
+      // end vendor:ctre
+      // vendor:ctre
       smcList.add(
           Arguments.of(
               setupTestSubsystem(
@@ -162,6 +169,8 @@ public class ArmTest {
                           .withTelemetry(
                               "TalonFX(" + (40 + offset) + "[" + i + "]) Kraken",
                               TelemetryVerbosity.HIGH)))));
+      // end vendor:ctre
+      // vendor:thrifty
       smcList.add(
           Arguments.of(
               setupTestSubsystem(
@@ -175,6 +184,8 @@ public class ArmTest {
                           .withTelemetry(
                               "Nova(" + (50 + offset) + "[" + i + "]) NEO",
                               TelemetryVerbosity.HIGH)))));
+      // end vendor:thrifty
+      // vendor:rev
       smcList.add(
           Arguments.of(
               setupTestSubsystem(
@@ -185,6 +196,7 @@ public class ArmTest {
                               .withTelemetry(
                                   "A301(" + (60 + offset) + "[" + i + "])",
                                   TelemetryVerbosity.HIGH))))));
+      // end vendor:rev
     }
 
     return smcList.stream();
@@ -209,19 +221,7 @@ public class ArmTest {
     //
     //    }
     Object motorController = smc.getMotorController();
-    if (motorController instanceof SparkMax) {
-      ((SparkMax) motorController).close();
-    } else if (motorController instanceof SparkFlex) {
-      ((SparkFlex) motorController).close();
-    } else if (motorController instanceof TalonFXS) {
-      ((TalonFXS) motorController).close();
-    } else if (motorController instanceof TalonFX) {
-      ((TalonFX) motorController).close();
-    } else if (motorController instanceof Nova) {
-      ((Nova) motorController).close();
-    } else if (motorController instanceof A301 a301) {
-      a301.close();
-    }
+    DeviceCreator.closeMotorController(motorController);
   }
 
   private static void positionPidTest(
@@ -233,7 +233,7 @@ public class ArmTest {
 
     TestWithScheduler.schedule(highPIDSetCommand);
 
-    if (smc instanceof TalonFXSWrapper || smc instanceof TalonFXWrapper) {
+    if (DeviceCreator.isTalon(smc)) {
       TestWithScheduler.cycle(
           Seconds.of(1),
           () -> {
@@ -301,7 +301,7 @@ public class ArmTest {
             testPassed.set(true);
           }
         });
-    if (smc instanceof TalonFXSWrapper || smc instanceof TalonFXWrapper) {
+    if (DeviceCreator.isTalon(smc)) {
       Thread.sleep(20);
       TestWithScheduler.cycle(Seconds.of(1));
     }
@@ -404,6 +404,7 @@ public class ArmTest {
     }
   }
 
+  // vendor:rev
   /**
    * An arm has no mechanism circumference, so its setpoint cannot be given as a distance: the
    * measurement setpoint stays empty while the mechanism setpoint is set.
@@ -427,6 +428,7 @@ public class ArmTest {
       closeSMC(smc);
     }
   }
+  // end vendor:rev
 
   @BeforeEach
   void startTest() {

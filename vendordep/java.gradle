@@ -1,10 +1,33 @@
 // Java build configuration: sourceSets, dependencies, tests, and javadoc.
 // Applied from build.gradle.
 
+// Java tests, with the files and marked lines of missing vendors left out (see vendors.gradle).
+def vendorFilteredTestSources = tasks.register('vendorFilteredTestSources', Sync) {
+    def missing = yamsMissingVendors
+    def lineFilter = yamsVendorLineFilter
+    inputs.property('missingVendors', missing.join(','))
+    from 'src/test/java'
+    into layout.buildDirectory.dir('generated/sources/vendorFilteredTests/java')
+    missing.each { vendor -> exclude yamsVendors[vendor].javaTests }
+    if (!missing.isEmpty()) {
+        eachFile { details ->
+            if (details.name.endsWith('.java')) {
+                details.filter(lineFilter(missing))
+            }
+        }
+    }
+}
+
 sourceSets {
     main {
         java {
             srcDir "$rootDir/../yams/java/"
+            yamsMissingVendors.each { vendor -> exclude yamsVendors[vendor].java }
+        }
+    }
+    test {
+        java {
+            srcDirs = [vendorFilteredTestSources]
         }
     }
 }
@@ -112,6 +135,10 @@ javadoc {
                 'implSpec:a:Implementation Requirements:',
                 'implNote:a:Implementation Note:'
         overview "$rootDir/../yams/java/overview.html"
+        // The docs link every wrapper, including those of vendors this build leaves out.
+        if (!yamsMissingVendors.isEmpty()) {
+            addBooleanOption('Xdoclint:all,-reference', true)
+        }
     }
 }
 
