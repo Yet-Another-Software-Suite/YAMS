@@ -24,6 +24,6 @@ public class RobotContainer {
     operatorController.rightBumper().whileTrue(doubleFlyWheel.spinUp(SHOT_LOWER_SPEED, SHOT_UPPER_SPEED));
     // Press Start to live tune both wheels from code, the same command the YAMS Live Tuner starts. Press it again to
     // stop.
-    operatorController.start().toggleOnTrue(doubleFlyWheel.liveTune());
+    operatorController.menu().toggleOnTrue(doubleFlyWheel.liveTune());
   }
 }

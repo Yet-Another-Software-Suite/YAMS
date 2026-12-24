@@ -70,7 +70,7 @@ public class FeederMechanism implements Mechanism {
     feeder.updateTelemetry();
   }
 
-  /** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+  /** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
   public void simulationPeriodic() {
     feeder.simIterate();
   }

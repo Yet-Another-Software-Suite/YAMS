@@ -50,13 +50,13 @@ public class Robot extends TimedRobot {
 
     /** This autonomous runs the autonomous command selected by your {@link RobotContainer} class. */
     @Override
-    public void autonomousInit() {
+    public void autonomousStart() {
         m_autonomousCommand = m_robotContainer.getAutonomousCommand();
         CommandScheduler.getInstance().schedule(m_autonomousCommand);
     }
 
     @Override
-    public void teleopInit() {
+    public void teleopStart() {
         // This makes sure that the autonomous stops running when teleop starts running.
         if (m_autonomousCommand != null) {
             m_autonomousCommand.cancel();
@@ -64,7 +64,7 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void utilityInit() {
+    public void utilityStart() {
         // Cancels all running commands at the start of utility (formerly test) mode.
         CommandScheduler.getInstance().cancelAll();
     }
@@ -74,7 +74,7 @@ public class Robot extends TimedRobot {
      * Blue 1; another alliance can still be picked in the simulated driver station.
      */
     @Override
-    public void simulationInit() {
+    public void simulationStart() {
         if (DriverStationSim.getAllianceStationId() == AllianceStationID.UNKNOWN) {
             DriverStationSim.setAllianceStationId(AllianceStationID.BLUE_1);
             DriverStationSim.notifyNewData();

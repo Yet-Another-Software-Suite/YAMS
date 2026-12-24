@@ -90,7 +90,7 @@ public class Shooter implements Mechanism {
         shooter.updateTelemetry();
     }
 
-    /** Run in its own Notifier, started in {@code Robot.simulationInit()}. */
+    /** Run in its own Notifier, started in {@code Robot.simulationStart()}. */
     public void simulationPeriodic() {
         shooter.simIterate();
     }

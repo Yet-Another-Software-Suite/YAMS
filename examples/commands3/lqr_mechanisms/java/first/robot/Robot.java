@@ -40,7 +40,7 @@ public class Robot extends OpModeRobot {
 
   /** Runs each mechanism's simulation in its own Notifier, every robot loop period. */
   @Override
-  public void simulationInit() {
+  public void simulationStart() {
     startSimulation("LQR Arm", arm::simulationPeriodic);
     startSimulation("LQR FlyWheel", flyWheel::simulationPeriodic);
   }

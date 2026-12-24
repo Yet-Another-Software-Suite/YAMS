@@ -197,7 +197,7 @@ public class SwerveMechanism implements Mechanism {
     drive.updateTelemetry();
   }
 
-  /** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+  /** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
   public void simulationPeriodic() {
     // Runs the physics simulation of all eight motors.
     drive.simIterate();

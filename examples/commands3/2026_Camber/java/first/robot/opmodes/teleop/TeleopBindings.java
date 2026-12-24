@@ -63,7 +63,7 @@ final class TeleopBindings
 
     // Prevents Swerve Drive from moving by making an X
     driverController.x().whileTrue(drivebase.lock());
-    driverController.back().and(driverController.start()).onTrue(drivebase.zeroGyroWithAllianceCommand());
+    driverController.view().and(driverController.menu()).onTrue(drivebase.zeroGyroWithAllianceCommand());
     // Reset odom on field to known points.
     driverController.getHID().povUp().onTrue(drivebase.resetOdometryCommand(SwerveDrive.Setpoints.robotPoseAtHub));
     driverController.getHID().povDown().onTrue(drivebase.resetOdometryCommand(SwerveDrive.Setpoints.robotPoseAtOutpost));

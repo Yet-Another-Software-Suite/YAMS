@@ -45,7 +45,7 @@ public class Robot extends TimedRobot {
 
     /** This autonomous runs the autonomous command selected by your {@link RobotContainer} class. */
     @Override
-    public void autonomousInit() {
+    public void autonomousStart() {
         m_autonomousCommand = m_robotContainer.getAutonomousCommand();
         if (m_autonomousCommand != null) {
             CommandScheduler.getInstance().schedule(m_autonomousCommand);
@@ -53,7 +53,7 @@ public class Robot extends TimedRobot {
     }
 
     @Override
-    public void teleopInit() {
+    public void teleopStart() {
         // Stop the autonomous routine and anything its event markers started, such as the intake.
         CommandScheduler.getInstance().cancelAll();
     }

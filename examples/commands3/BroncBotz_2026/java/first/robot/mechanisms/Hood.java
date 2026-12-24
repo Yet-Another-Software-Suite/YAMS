@@ -89,7 +89,7 @@ public class Hood implements Mechanism {
         hood.updateTelemetry();
     }
 
-    /** Run in its own Notifier, started in {@code Robot.simulationInit()}. */
+    /** Run in its own Notifier, started in {@code Robot.simulationStart()}. */
     public void simulationPeriodic() {
         hood.simIterate();
     }

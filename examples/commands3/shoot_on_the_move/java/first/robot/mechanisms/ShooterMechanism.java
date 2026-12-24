@@ -101,7 +101,7 @@ public class ShooterMechanism implements Mechanism {
     shooter.updateTelemetry();
   }
 
-  /** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+  /** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
   public void simulationPeriodic() {
     // Runs the flywheel's physics simulation.
     shooter.simIterate();

@@ -60,7 +60,7 @@ public class Robot extends OpModeRobot {
   }
 
   @Override
-  public void simulationInit() {
+  public void simulationStart() {
     // Run each mechanism's simulation in its own Notifier, every robot loop.
     startSimulation("Drive", drive::simulationPeriodic);
     startSimulation("Shooter", shooter::simulationPeriodic);

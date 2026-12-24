@@ -22,7 +22,7 @@ for Commands v3.
   `deploy/pathplanner` files removed; see below.
 - It was migrated to the WPILib 2027 APIs (`org.wpilib.*`):
   - `TimedRobot` became `OpModeRobot`, and `CommandScheduler` became the Commands v3 `Scheduler`.
-  - `CommandXboxController` became the Commands v3 `CommandNiDsXboxController`.
+  - The controller is the Commands v3 `CommandXboxController`.
   - `SmartDashboard.putNumber` became `Telemetry.log`.
 - `RobotContainer` was removed. The mechanisms, controllers and shooter commands are fields on
   `Robot`, which also sets the shooter and indexer default commands.

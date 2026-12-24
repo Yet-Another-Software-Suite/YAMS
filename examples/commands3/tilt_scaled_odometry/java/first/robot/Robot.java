@@ -26,7 +26,7 @@ public class Robot extends OpModeRobot {
   }
 
   @Override
-  public void simulationInit() {
+  public void simulationStart() {
     Notifier notifier = new Notifier(drive::simulationPeriodic);
     notifier.setName("Drive Simulation");
     notifier.startPeriodic(getPeriod());

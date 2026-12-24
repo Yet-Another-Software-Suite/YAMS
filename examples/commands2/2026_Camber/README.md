@@ -16,7 +16,7 @@ shooter robot with a distance-based shot table, Limelight pose estimation and Pa
   unchanged. The YAGSL JSON files in `deploy/swerve` were removed; their values are now in
   `Constants.SwerveDrive.Modules`.
 - It was migrated to the WPILib 2027 APIs (`org.wpilib.*`):
-  - `CommandXboxController` became `CommandNiDsXboxController`. The D-pad is reached through
+  - The controller is `CommandXboxController`. The D-pad is reached through
     `getHID().povUp()` and so on.
   - Driver station: `MatchState`/`RobotState`. `silenceJoystickConnectionWarning` became
     `DriverStationBackend.silenceJoystickConnectionAlert`.

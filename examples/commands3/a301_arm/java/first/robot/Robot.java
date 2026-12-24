@@ -34,7 +34,7 @@ public class Robot extends OpModeRobot {
 
   /** Runs the arm's simulation in its own Notifier, every robot loop period. */
   @Override
-  public void simulationInit() {
+  public void simulationStart() {
     simulationNotifier = new Notifier(arm::simulationPeriodic);
     simulationNotifier.setName("Arm Simulation");
     simulationNotifier.startPeriodic(getPeriod());

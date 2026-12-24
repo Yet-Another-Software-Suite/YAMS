@@ -102,7 +102,7 @@ public class Floor implements Mechanism {
         floor.updateTelemetry();
     }
 
-    /** Run in its own Notifier, started in {@code Robot.simulationInit()}. */
+    /** Run in its own Notifier, started in {@code Robot.simulationStart()}. */
     public void simulationPeriodic() {
         floor.simIterate();
     }

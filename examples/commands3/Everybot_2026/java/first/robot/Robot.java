@@ -74,7 +74,7 @@ public class Robot extends OpModeRobot {
    * {@code simulationPeriodic()} on the main robot loop.
    */
   @Override
-  public void simulationInit() {
+  public void simulationStart() {
     startSimulation("Drive", drive::simIterate);
     startSimulation("Intake Launcher", intakeLauncher::simIterate);
     startSimulation("Indexer", indexer::simIterate);

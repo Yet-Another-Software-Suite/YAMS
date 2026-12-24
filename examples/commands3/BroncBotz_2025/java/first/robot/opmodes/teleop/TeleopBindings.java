@@ -79,7 +79,7 @@ final class TeleopBindings {
         operator.getHID().povRight().whileTrue(robot.algaeCommands.processor());
         operator.getHID().povDown().whileTrue(robot.algaeCommands.algaeReefPosition(Level.L2));
         operator.getHID().povUp().whileTrue(robot.algaeCommands.algaeReefPosition(Level.L3));
-        operator.start().whileTrue(robot.superstructure.stowArms());
+        operator.menu().whileTrue(robot.superstructure.stowArms());
     }
 
     /** Pick a coral level, target the closest branch, and highlight the level. */

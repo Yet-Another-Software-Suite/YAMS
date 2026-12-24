@@ -13,7 +13,7 @@ A port of BroncBotz 3481's 2025 Reefscape robot code (the `comp` branch) to WPIL
 - The package changed from `frc.robot` to `first.robot`. `Main.java` moved to `first/Main.java`.
 - It was migrated to the WPILib 2027 APIs (`org.wpilib.*`) and to Commands v3 (`org.wpilib.command3.*`):
   - Robot: `OpModeRobot` with `@Teleop` and `@Autonomous` opmodes in place of `TimedRobot` and `RobotContainer`.
-  - Controllers: `CommandNiDsXboxController`, with the D-pad reached through `getHID().povLeft()` and so on.
+  - Controllers: `CommandXboxController`, with the D-pad reached through `getHID().povLeft()` and so on.
   - Driver station: `MatchState`.
   - Renamed members: `Rotation2d.ZERO`, `ChassisVelocities`, `Color.RED` and so on.
   - Dashboard: the scheduler is logged with `Telemetry.log`.

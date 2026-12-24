@@ -49,7 +49,7 @@ public class RobotContainer {
         () -> -driverController.getLeftX(),
         () -> -driverController.getRightX()).withName("Drive Open Loop"));
     // Start makes the way the robot faces the field's forward.
-    driverController.start().onTrue(drive.zeroGyro());
+    driverController.menu().onTrue(drive.zeroGyro());
 
     // Hold the right trigger to intake, the left trigger to eject.
     operatorController.rightTrigger().whileTrue(intake.intake());

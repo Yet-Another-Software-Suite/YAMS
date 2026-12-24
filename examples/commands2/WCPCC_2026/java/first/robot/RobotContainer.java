@@ -113,7 +113,7 @@ public class RobotContainer {
         driver.b().onTrue(Commands.runOnce(() -> manualDrive.setLockedHeading(Rotation2d.CW_90DEG)));
         driver.x().onTrue(Commands.runOnce(() -> manualDrive.setLockedHeading(Rotation2d.CCW_90DEG)));
         driver.y().onTrue(Commands.runOnce(() -> manualDrive.setLockedHeading(Rotation2d.ZERO)));
-        driver.back().onTrue(Commands.runOnce(() -> manualDrive.seedFieldCentric()));
+        driver.view().onTrue(Commands.runOnce(() -> manualDrive.seedFieldCentric()));
     }
 
     private Command updateVisionCommand() {

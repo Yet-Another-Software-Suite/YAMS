@@ -60,7 +60,7 @@ public class Robot extends OpModeRobot {
 
   /** Runs the simulation in its own Notifier, every robot loop period. */
   @Override
-  public void simulationInit() {
+  public void simulationStart() {
     simulationNotifier = new Notifier(() -> {
       drive.simulationPeriodic();
       intake.simulationPeriodic();

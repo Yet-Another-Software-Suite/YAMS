@@ -35,7 +35,7 @@ final class TeleopBindings {
         driver.a().whileTrue(robot.swerve.aimAtHub());
         driver.rightBumper().whileTrue(robot.swerve.slowMode());
         driver.leftBumper().whileTrue(robot.swerve.lockPose());
-        driver.start().and(driver.back()).onTrue(robot.swerve.zeroGyroWithAlliance());
+        driver.menu().and(driver.view()).onTrue(robot.swerve.zeroGyroWithAlliance());
         driver.x().whileTrue(robot.agitator.runAt(kAgitatorBackOff));
         // The D-pad triggers live on the generic HID in 2027.
         driver.getHID().povUp().onTrue(robot.swerve.resetOdometryCommand(Field.kBlueRobotPoseAtHub));
@@ -56,6 +56,6 @@ final class TeleopBindings {
         operator.rightBumper().whileTrue(robot.intakeArm.agitate());
         operator.getHID().povDown().onTrue(robot.intakeArm.toDown());
         operator.getHID().povUp().onTrue(robot.intakeArm.toUp());
-        operator.start().and(operator.back()).onTrue(robot.intakeArm.resetEncoder());
+        operator.menu().and(operator.view()).onTrue(robot.intakeArm.resetEncoder());
     }
 }

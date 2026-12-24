@@ -36,7 +36,7 @@ final class TeleopBindings {
         driver.getHID().povUp().onTrue(robot.hanger.moveTo(Hanger.Position.HANGING));
         driver.getHID().povDown().onTrue(robot.hanger.moveTo(Hanger.Position.HUNG));
         // Make the direction the robot is facing "forward".
-        driver.back().onTrue(Command.noRequirements(coroutine -> robot.swerve.seedFieldCentric())
+        driver.view().onTrue(Command.noRequirements(coroutine -> robot.swerve.seedFieldCentric())
             .named("Seed Field Centric"));
     }
 }

@@ -29,7 +29,7 @@ final class TeleopBindings
     controller.leftStick().whileTrue(robot.drive.lockWheels());
 
     // Start Button -> Zero swerve heading
-    controller.start().onTrue(robot.drive.zeroHeading());
+    controller.menu().onTrue(robot.drive.zeroHeading());
 
     // Right Trigger -> Run fuel intake
     controller

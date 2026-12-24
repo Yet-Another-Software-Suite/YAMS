@@ -115,7 +115,7 @@ public class RobotContainer {
         operator.getHID().povRight().whileTrue(algaeArm.moveTo(AlgaeArmConstants.PROCESSOR).alongWith(algaeIntake.outtake()));
         operator.getHID().povDown().whileTrue(superstructure.algaeReefPosition(Level.L2));
         operator.getHID().povUp().whileTrue(superstructure.algaeReefPosition(Level.L3));
-        operator.start().whileTrue(superstructure.stowArms());
+        operator.menu().whileTrue(superstructure.stowArms());
     }
 
     /** Pick a coral level, target the closest branch, and highlight the level. */

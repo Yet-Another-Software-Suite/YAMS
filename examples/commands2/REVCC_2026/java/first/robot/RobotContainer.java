@@ -77,7 +77,7 @@ public class RobotContainer
     m_driverController.leftStick().whileTrue(m_robotDrive.setXCommand());
 
     // Start Button -> Zero swerve heading
-    m_driverController.start().onTrue(m_robotDrive.zeroHeadingCommand());
+    m_driverController.menu().onTrue(m_robotDrive.zeroHeadingCommand());
 
     // Right Trigger -> Run fuel intake
     m_driverController

@@ -125,7 +125,7 @@ public class Robot extends OpModeRobot {
      * {@code simulationPeriodic()} on the main robot loop.
      */
     @Override
-    public void simulationInit() {
+    public void simulationStart() {
         startSimulation("Swerve", swerve::simulationPeriodic);
         startSimulation("Intake Roller", intakeRoller::simulationPeriodic);
         startSimulation("Intake Arm", intakeArm::simulationPeriodic);

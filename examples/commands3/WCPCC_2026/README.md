@@ -15,7 +15,7 @@ A port of the West Coast Products 2026 Competitive Concept robot code to WPILib 
 - The sources now live in `java/` and `deploy/`. The Choreo project and `OutpostAndDepotTrajectory.traj` are unchanged, except that the project's codegen no longer includes the ChoreoLib helpers (`"useChoreoLib": false`).
 - It was migrated to the WPILib 2027 APIs (`org.wpilib.*`) and to Commands v3 (`org.wpilib.command3.*`):
   - Robot: `OpModeRobot` with `@Teleop` and `@Autonomous` opmodes in place of `TimedRobot` and `RobotContainer`.
-  - Controller: the Commands v3 `CommandNiDsXboxController`, with the D-pad reached through `getHID().povUp()/povDown()`.
+  - Controller: the Commands v3 `CommandXboxController`, with the D-pad reached through `getHID().povUp()/povDown()`.
   - Driver station: `MatchState`/`RobotState`.
   - Renamed members: `Rotation2d.ZERO`, `ChassisVelocities` and so on.
   - Dashboard: the scheduler is logged with `Telemetry.log`; other entries use `Tunables`.

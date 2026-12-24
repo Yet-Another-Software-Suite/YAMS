@@ -198,7 +198,7 @@ public class IntakeArm implements Mechanism {
         followerController.updateTelemetry();
     }
 
-    /** Run in its own Notifier, started in {@code Robot.simulationInit()}. */
+    /** Run in its own Notifier, started in {@code Robot.simulationStart()}. */
     public void simulationPeriodic() {
         arm.simIterate();
         followerController.simIterate();

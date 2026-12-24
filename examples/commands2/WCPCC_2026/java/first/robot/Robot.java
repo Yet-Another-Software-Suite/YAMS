@@ -61,7 +61,7 @@ public class Robot extends TimedRobot {
      * alliance can still be picked in the simulated driver station.
      */
     @Override
-    public void simulationInit() {
+    public void simulationStart() {
         if (DriverStationSim.getAllianceStationId() == AllianceStationID.UNKNOWN) {
             DriverStationSim.setAllianceStationId(AllianceStationID.BLUE_1);
             DriverStationSim.notifyNewData();

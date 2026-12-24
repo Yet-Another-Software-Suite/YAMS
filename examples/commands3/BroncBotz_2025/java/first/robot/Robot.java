@@ -155,7 +155,7 @@ public class Robot extends OpModeRobot {
      * to Blue 1; another alliance can still be picked in the simulated driver station.
      */
     @Override
-    public void simulationInit() {
+    public void simulationStart() {
         startSimulation("Swerve", swerve::simulationPeriodic);
         startSimulation("Elevator", elevator::simulationPeriodic);
         startSimulation("Coral Arm", coralArm::simulationPeriodic);

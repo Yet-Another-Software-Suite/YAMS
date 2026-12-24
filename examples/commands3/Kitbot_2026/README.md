@@ -15,7 +15,7 @@ A port of the FIRST 2026 KitBot code to WPILib 2027, Commands v3 and YAMS.
 - The sources now live in `java/` and `deploy/` instead of `src/main/java` and `src/main/deploy`.
 - It was migrated to the WPILib 2027 APIs (`org.wpilib.*`):
   - `TimedRobot` became `OpModeRobot`, and `CommandScheduler` became the Commands v3 `Scheduler`.
-  - `CommandXboxController` became the Commands v3 `CommandNiDsXboxController`.
+  - The controller is the Commands v3 `CommandXboxController`.
   - `robotInit()` became the `Robot()` constructor.
 - `RobotContainer` was removed. The mechanisms, fuel commands and controllers are fields on `Robot`.
 - `SendableChooser` was removed because 2027 uses opmodes. The teleop bindings are the `KitBot Teleop` opmode and the one example auto is the `Example Auto` opmode.

@@ -142,7 +142,7 @@ public class RobotContainer {
             .withTelemetry("Driver Slow", TelemetryVerbosity.HIGH))
             .withName("Slow Mode"));
         driver.leftBumper().whileTrue(swerve.lockPose());
-        driver.start().and(driver.back()).onTrue(swerve.zeroGyroWithAlliance());
+        driver.menu().and(driver.view()).onTrue(swerve.zeroGyroWithAlliance());
         driver.x().whileTrue(agitator.runAt(kAgitatorBackOff));
         // The D-pad triggers live on the generic HID in 2027.
         driver.getHID().povUp().onTrue(swerve.resetOdometryCommand(Field.kBlueRobotPoseAtHub));
@@ -163,7 +163,7 @@ public class RobotContainer {
         operator.rightBumper().whileTrue(intakeArm.agitate());
         operator.getHID().povDown().onTrue(intakeArm.toDown());
         operator.getHID().povUp().onTrue(intakeArm.toUp());
-        operator.start().and(operator.back()).onTrue(intakeArm.resetEncoder());
+        operator.menu().and(operator.view()).onTrue(intakeArm.resetEncoder());
     }
 
     /** @return The autonomous command selected on the dashboard. */

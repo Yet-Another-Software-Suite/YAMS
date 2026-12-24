@@ -142,7 +142,7 @@ public class IntakeLauncherMechanism implements Mechanism {
     intakeLauncher.updateTelemetry();
   }
 
-  /** Steps the YAMS simulation. Run in its own Notifier, started in {@code Robot.simulationInit()}. */
+  /** Steps the YAMS simulation. Run in its own Notifier, started in {@code Robot.simulationStart()}. */
   public void simIterate() {
     intakeLauncher.simIterate();
   }

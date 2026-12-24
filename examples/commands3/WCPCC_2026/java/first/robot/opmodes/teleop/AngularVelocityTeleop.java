@@ -74,7 +74,7 @@ public class AngularVelocityTeleop implements OpMode {
         driver.x().and(aimAtHub.negate()).onTrue(snapTo(Rotation2d.CCW_90DEG));
         driver.y().and(aimAtHub.negate()).onTrue(snapTo(Rotation2d.ZERO));
         // Rotating manually, aiming, or resetting field centric cancels a picked heading.
-        rotating.or(aimAtHub).or(driver.back()).onTrue(clearSnapHeading());
+        rotating.or(aimAtHub).or(driver.view()).onTrue(clearSnapHeading());
 
         TeleopBindings.bindMechanisms(robot);
     }
