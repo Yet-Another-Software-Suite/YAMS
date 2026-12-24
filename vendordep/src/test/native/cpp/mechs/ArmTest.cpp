@@ -220,15 +220,17 @@ TEST_CASE_METHOD(ArmTestFixture, "ArmTest.ArmPositionPID", "[ArmTest]") {
 
 // The arm's SimIterate() on its own thread every millisecond, as a Notifier steps it, while the robot loop
 // drives the motor and runs UpdateTelemetry(), never locks up.
-TEST_CASE_METHOD(ArmTestFixture, "ArmTest.ArmNeverLocksUpWithASimulationThread", "[ArmTest]") {
-  MotorTestParam param{HardwareType::SparkMax, ProfileType::None, "ConcurrentArm"};
-  auto cfg = MakeArmSMCConfig(param.profile, param.hardware, nullptr, param.name);
-  auto bundle = MakeBundle(param, cfg);
-  bundle.smc->SetupSimulation();
-  auto* mechanism = CreateArm(bundle.smc, bundle.subsystem.get(), IsCTRE(bundle));
-  CheckMechanismNeverLocksUp(*mechanism, bundle.smc);
-  CloseBundle(bundle);
-  delete mechanism;
-}
+// Needs REVLib: uncomment with its 2027.1 beta vendordep.
+// TEST_CASE_METHOD(ArmTestFixture, "ArmTest.ArmNeverLocksUpWithASimulationThread", "[ArmTest]") {
+  // MotorTestParam param{HardwareType::SparkMax, ProfileType::None, "ConcurrentArm"};
+  // auto cfg = MakeArmSMCConfig(param.profile, param.hardware, nullptr, param.name);
+  // auto bundle = MakeBundle(param, cfg);
+  // bundle.smc->SetupSimulation();
+  // auto* mechanism = CreateArm(bundle.smc, bundle.subsystem.get(), IsCTRE(bundle));
+  // CheckMechanismNeverLocksUp(*mechanism, bundle.smc);
+  // CloseBundle(bundle);
+  // delete mechanism;
+// }
+// End of what needs REVLib.
 
 }  // namespace yams::test

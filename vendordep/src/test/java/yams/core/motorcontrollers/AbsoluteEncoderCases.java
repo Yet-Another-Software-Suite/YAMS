@@ -9,17 +9,17 @@ import static org.wpilib.units.Units.DegreesPerSecondPerSecond;
 import static org.wpilib.units.Units.Milliseconds;
 import static org.wpilib.units.Units.Volts;
 
-import com.ctre.phoenix6.configs.CANcoderConfiguration; // vendor:ctre
-import com.ctre.phoenix6.hardware.CANcoder; // vendor:ctre
-import com.ctre.phoenix6.hardware.CANdi; // vendor:ctre
-import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
-import com.ctre.phoenix6.hardware.TalonFXS; // vendor:ctre
-import com.revrobotics.encoder.DetachedEncoder; // vendor:rev
-import com.revrobotics.spark.A301; // vendor:rev
-import com.revrobotics.spark.SparkBase; // vendor:rev
-import com.thrifty.canEncoder.CanEncoder; // vendor:thrifty
-import com.thrifty.core.Motor.FeedbackSensorType; // vendor:thrifty
-import com.thrifty.nova.Nova; // vendor:thrifty
+// import com.ctre.phoenix6.configs.CANcoderConfiguration; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.CANcoder; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.CANdi; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+// import com.revrobotics.encoder.DetachedEncoder; // Needs REVLib
+// import com.revrobotics.spark.A301; // Needs REVLib
+// import com.revrobotics.spark.SparkBase; // Needs REVLib
+// import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
+// import com.thrifty.core.Motor.FeedbackSensorType; // Needs ThriftyLib
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.function.BooleanSupplier;
@@ -33,14 +33,13 @@ import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.telemetry.SmartMotorControllerCommandRegistry;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.A301Wrapper; // vendor:rev
-import yams.core.motorcontrollers.local.NovaWrapper; // vendor:thrifty
-import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
-import yams.core.motorcontrollers.remote.TalonFXSWrapper; // vendor:ctre
-import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
+// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
+// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
-import yams.helpers.Vendors;
 import yams.helpers.PeriodicScheduler;
 import yams.helpers.SmartMotorControllerTestSubsystem;
 
@@ -55,28 +54,51 @@ final class AbsoluteEncoderCases {
 
   /** An absolute external encoder on a motor controller. */
   enum QuadratureEncoder {
-    /** A SPARK MAX's absolute encoder, such as a wired Through Bore QuadratureEncoder's duty cycle output. */
-    SPARK_MAX_ABSOLUTE("SparkMax absolute encoder"),
-    /** A SPARK Flex's absolute encoder. */
-    SPARK_FLEX_ABSOLUTE("SparkFlex absolute encoder"),
-    /** An absolute encoder a SPARK MAX reads over CAN. */
-    SPARK_MAX_CAN("SparkMax CAN encoder"),
-    /** An absolute encoder a SPARK Flex reads over CAN. */
-    SPARK_FLEX_CAN("SparkFlex CAN encoder"),
-    /** A CANcoder on a TalonFX. */
-    TALONFX_CANCODER("TalonFX CANcoder"),
-    /** A CANcoder on a TalonFXS. */
-    TALONFXS_CANCODER("TalonFXS CANcoder"),
-    /** A CANdi on a TalonFX, its encoder wired to PWM1. */
-    TALONFX_CANDI("TalonFX CANdi"),
-    /** A CANdi on a TalonFXS, its encoder wired to PWM1. */
-    TALONFXS_CANDI("TalonFXS CANdi"),
-    /** An absolute encoder wired to a Nova's data port. */
-    NOVA_ABSOLUTE("Nova absolute encoder"),
-    /** A Thrifty CAN QuadratureEncoder a Nova reads over CAN. */
-    NOVA_CAN("Nova CAN encoder"),
-    /** An A301's own absolute encoder, on its output shaft. */
-    A301_ABSOLUTE("A301 absolute encoder");
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // /** A SPARK MAX's absolute encoder, such as a wired Through Bore QuadratureEncoder's duty cycle output. */
+    // SPARK_MAX_ABSOLUTE("SparkMax absolute encoder"),
+    // End of what needs REVLib.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // /** A SPARK Flex's absolute encoder. */
+    // SPARK_FLEX_ABSOLUTE("SparkFlex absolute encoder"),
+    // End of what needs REVLib.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // /** An absolute encoder a SPARK MAX reads over CAN. */
+    // SPARK_MAX_CAN("SparkMax CAN encoder"),
+    // End of what needs REVLib.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // /** An absolute encoder a SPARK Flex reads over CAN. */
+    // SPARK_FLEX_CAN("SparkFlex CAN encoder"),
+    // End of what needs REVLib.
+    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+    // /** A CANcoder on a TalonFX. */
+    // TALONFX_CANCODER("TalonFX CANcoder"),
+    // End of what needs Phoenix 6.
+    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+    // /** A CANcoder on a TalonFXS. */
+    // TALONFXS_CANCODER("TalonFXS CANcoder"),
+    // End of what needs Phoenix 6.
+    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+    // /** A CANdi on a TalonFX, its encoder wired to PWM1. */
+    // TALONFX_CANDI("TalonFX CANdi"),
+    // End of what needs Phoenix 6.
+    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+    // /** A CANdi on a TalonFXS, its encoder wired to PWM1. */
+    // TALONFXS_CANDI("TalonFXS CANdi"),
+    // End of what needs Phoenix 6.
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // /** An absolute encoder wired to a Nova's data port. */
+    // NOVA_ABSOLUTE("Nova absolute encoder"),
+    // End of what needs ThriftyLib.
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // /** A Thrifty CAN QuadratureEncoder a Nova reads over CAN. */
+    // NOVA_CAN("Nova CAN encoder"),
+    // End of what needs ThriftyLib.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // /** An A301's own absolute encoder, on its output shaft. */
+    // A301_ABSOLUTE("A301 absolute encoder"),
+    // End of what needs REVLib.
+    ;
 
     private final String name;
 
@@ -89,15 +111,6 @@ final class AbsoluteEncoderCases {
       return name.startsWith("Talon");
     }
 
-    /** The motor controller's vendor, a {@link Vendors} name. */
-    String vendor() {
-      return talon() ? Vendors.CTRE : name.startsWith("Nova") ? Vendors.THRIFTY : Vendors.REV;
-    }
-
-    /** The encoders of the vendors this build has. */
-    static QuadratureEncoder[] available() {
-      return Arrays.stream(values()).filter(e -> Vendors.has(e.vendor())).toArray(QuadratureEncoder[]::new);
-    }
 
     @Override
     public String toString() {
@@ -107,24 +120,43 @@ final class AbsoluteEncoderCases {
 
   /** A motor controller without an absolute encoder. */
   enum RelativeFeedback {
-    /** A SPARK MAX on its motor's encoder. */
-    SPARK_MAX("SparkMax motor encoder"),
-    /** A SPARK Flex on its motor's encoder. */
-    SPARK_FLEX("SparkFlex motor encoder"),
-    /** A TalonFX on its motor's encoder. */
-    TALONFX("TalonFX motor encoder"),
-    /** A TalonFXS on its motor's encoder. */
-    TALONFXS("TalonFXS motor encoder"),
-    /** A Through Bore QuadratureEncoder's quadrature output on a SPARK MAX's alternate encoder port. */
-    SPARK_MAX_QUADRATURE("SparkMax quadrature Through Bore"),
-    /** A Through Bore QuadratureEncoder's quadrature output on a SPARK Flex's external encoder port. */
-    SPARK_FLEX_QUADRATURE("SparkFlex quadrature Through Bore"),
-    /** A Nova on its motor's encoder. */
-    NOVA("Nova motor encoder"),
-    /** A quadrature encoder on a Nova's data port. */
-    NOVA_QUADRATURE("Nova quadrature encoder"),
-    /** An A301 on its motor's encoder. */
-    A301("A301 motor encoder");
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // /** A SPARK MAX on its motor's encoder. */
+    // SPARK_MAX("SparkMax motor encoder"),
+    // End of what needs REVLib.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // /** A SPARK Flex on its motor's encoder. */
+    // SPARK_FLEX("SparkFlex motor encoder"),
+    // End of what needs REVLib.
+    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+    // /** A TalonFX on its motor's encoder. */
+    // TALONFX("TalonFX motor encoder"),
+    // End of what needs Phoenix 6.
+    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+    // /** A TalonFXS on its motor's encoder. */
+    // TALONFXS("TalonFXS motor encoder"),
+    // End of what needs Phoenix 6.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // /** A Through Bore QuadratureEncoder's quadrature output on a SPARK MAX's alternate encoder port. */
+    // SPARK_MAX_QUADRATURE("SparkMax quadrature Through Bore"),
+    // End of what needs REVLib.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // /** A Through Bore QuadratureEncoder's quadrature output on a SPARK Flex's external encoder port. */
+    // SPARK_FLEX_QUADRATURE("SparkFlex quadrature Through Bore"),
+    // End of what needs REVLib.
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // /** A Nova on its motor's encoder. */
+    // NOVA("Nova motor encoder"),
+    // End of what needs ThriftyLib.
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // /** A quadrature encoder on a Nova's data port. */
+    // NOVA_QUADRATURE("Nova quadrature encoder"),
+    // End of what needs ThriftyLib.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // /** An A301 on its motor's encoder. */
+    // A301("A301 motor encoder"),
+    // End of what needs REVLib.
+    ;
 
     private final String name;
 
@@ -134,18 +166,9 @@ final class AbsoluteEncoderCases {
 
     /** Whether the motor controller is a Talon, which Phoenix simulates in real time. */
     boolean talon() {
-      return this == TALONFX || this == TALONFXS;
+      return name.startsWith("Talon");
     }
 
-    /** The motor controller's vendor, a {@link Vendors} name. */
-    String vendor() {
-      return talon() ? Vendors.CTRE : name.startsWith("Nova") ? Vendors.THRIFTY : Vendors.REV;
-    }
-
-    /** The feedback sensors of the vendors this build has. */
-    static RelativeFeedback[] available() {
-      return Arrays.stream(values()).filter(e -> Vendors.has(e.vendor())).toArray(RelativeFeedback[]::new);
-    }
 
     @Override
     public String toString() {
@@ -214,82 +237,87 @@ final class AbsoluteEncoderCases {
       SmartMotorControllerConfig config,
       UnaryOperator<SmartMotorControllerConfig> encoderOptions) {
     return switch (encoder) {
-      // vendor:rev
-      case SPARK_MAX_ABSOLUTE, SPARK_FLEX_ABSOLUTE, SPARK_MAX_CAN, SPARK_FLEX_CAN -> {
-        final boolean flex =
-            encoder == QuadratureEncoder.SPARK_FLEX_ABSOLUTE || encoder == QuadratureEncoder.SPARK_FLEX_CAN;
-        final SparkBase spark =
-            flex ? DeviceCreator.createSparkFlex() : DeviceCreator.createSparkMax();
-        final Object absoluteEncoder =
-            encoder == QuadratureEncoder.SPARK_MAX_CAN || encoder == QuadratureEncoder.SPARK_FLEX_CAN
-                ? DeviceCreator.createDetachedEncoder()
-                : spark.getAbsoluteEncoder();
-        yield new SparkWrapper(
-            spark,
-            flex ? DCMotor.getNeoVortex(1) : DCMotor.getNeo(1),
-            encoderOptions.apply(
-                config.withExternalEncoder(absoluteEncoder).withUseExternalFeedbackEncoder(true)));
-      }
-      // end vendor:rev
-      // vendor:ctre
-      case TALONFX_CANCODER, TALONFX_CANDI -> {
-        final TalonFX talon = DeviceCreator.createTalonFX(); // vendor:ctre
-        if (encoder == QuadratureEncoder.TALONFX_CANDI) {
-          final CANdi candi = DeviceCreator.createCANdiFor(talon); // vendor:ctre
-          config =
-              config
-                  .withVendorConfig(CANdiTest.vendorConfig(false, 1, candi))
-                  .withExternalEncoder(candi);
-        } else {
-          config = config.withExternalEncoder(DeviceCreator.createCANcoderFor(talon));
-        }
-        yield new TalonFXWrapper(
-            talon,
-            DCMotor.getKrakenX60(1),
-            encoderOptions.apply(config.withUseExternalFeedbackEncoder(true)));
-      }
-      case TALONFXS_CANCODER, TALONFXS_CANDI -> {
-        final TalonFXS talon = DeviceCreator.createTalonFXS(); // vendor:ctre
-        if (encoder == QuadratureEncoder.TALONFXS_CANDI) {
-          final CANdi candi = DeviceCreator.createCANdiFor(talon); // vendor:ctre
-          config =
-              config
-                  .withVendorConfig(CANdiTest.vendorConfig(true, 1, candi))
-                  .withExternalEncoder(candi);
-        } else {
-          config = config.withExternalEncoder(DeviceCreator.createCANcoderFor(talon));
-        }
-        yield new TalonFXSWrapper(
-            talon,
-            DCMotor.getNeo(1),
-            encoderOptions.apply(config.withUseExternalFeedbackEncoder(true)));
-      }
-      // end vendor:ctre
-      // vendor:thrifty
-      case NOVA_ABSOLUTE, NOVA_CAN -> {
-        final Nova nova = DeviceCreator.createNova(); // vendor:thrifty
-        final Object absoluteEncoder =
-            encoder == QuadratureEncoder.NOVA_CAN ? DeviceCreator.createCanEncoder() : FeedbackSensorType.ABS;
-        yield new NovaWrapper(
-            nova,
-            DCMotor.getNeo(1),
-            DeviceCreator.withNovaProfile(encoderOptions.apply(
-                config.withExternalEncoder(absoluteEncoder).withUseExternalFeedbackEncoder(true)), false));
-      }
-      // end vendor:thrifty
-      // vendor:rev
-      case A301_ABSOLUTE -> {
-        final A301 a301 = DeviceCreator.createA301(); // vendor:rev
-        yield new A301Wrapper(
-            a301,
-            encoderOptions.apply(
-                DeviceCreator.forA301(config)
-                    .withExternalEncoder(a301)
-                    .withUseExternalFeedbackEncoder(true)));
-      }
-      // end vendor:rev
-      default -> Vendors.skip(encoder.vendor());
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // case SPARK_MAX_ABSOLUTE, SPARK_FLEX_ABSOLUTE, SPARK_MAX_CAN, SPARK_FLEX_CAN -> {
+        // final boolean flex =
+            // encoder == QuadratureEncoder.SPARK_FLEX_ABSOLUTE || encoder == QuadratureEncoder.SPARK_FLEX_CAN;
+        // final SparkBase spark =
+            // flex ? DeviceCreator.createSparkFlex() : DeviceCreator.createSparkMax();
+        // final Object absoluteEncoder =
+            // encoder == QuadratureEncoder.SPARK_MAX_CAN || encoder == QuadratureEncoder.SPARK_FLEX_CAN
+                // ? DeviceCreator.createDetachedEncoder()
+                // : spark.getAbsoluteEncoder();
+        // yield new SparkWrapper(
+            // spark,
+            // flex ? DCMotor.getNeoVortex(1) : DCMotor.getNeo(1),
+            // encoderOptions.apply(
+                // config.withExternalEncoder(absoluteEncoder).withUseExternalFeedbackEncoder(true)));
+      // }
+      // End of what needs REVLib.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // case TALONFX_CANCODER, TALONFX_CANDI -> {
+        // // final TalonFX talon = DeviceCreator.createTalonFX(); // Needs Phoenix 6
+        // if (encoder == QuadratureEncoder.TALONFX_CANDI) {
+          // // final CANdi candi = DeviceCreator.createCANdiFor(talon); // Needs Phoenix 6
+          // config =
+              // config
+                  // .withVendorConfig(CANdiTest.vendorConfig(false, 1, candi))
+                  // .withExternalEncoder(candi);
+        // } else {
+          // config = config.withExternalEncoder(DeviceCreator.createCANcoderFor(talon));
+        // }
+        // yield new TalonFXWrapper(
+            // talon,
+            // DCMotor.getKrakenX60(1),
+            // encoderOptions.apply(config.withUseExternalFeedbackEncoder(true)));
+      // }
+      // case TALONFXS_CANCODER, TALONFXS_CANDI -> {
+        // // final TalonFXS talon = DeviceCreator.createTalonFXS(); // Needs Phoenix 6
+        // if (encoder == QuadratureEncoder.TALONFXS_CANDI) {
+          // // final CANdi candi = DeviceCreator.createCANdiFor(talon); // Needs Phoenix 6
+          // config =
+              // config
+                  // .withVendorConfig(CANdiTest.vendorConfig(true, 1, candi))
+                  // .withExternalEncoder(candi);
+        // } else {
+          // config = config.withExternalEncoder(DeviceCreator.createCANcoderFor(talon));
+        // }
+        // yield new TalonFXSWrapper(
+            // talon,
+            // DCMotor.getNeo(1),
+            // encoderOptions.apply(config.withUseExternalFeedbackEncoder(true)));
+      // }
+      // End of what needs Phoenix 6.
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // case NOVA_ABSOLUTE, NOVA_CAN -> {
+        // // final Nova nova = DeviceCreator.createNova(); // Needs ThriftyLib
+        // final Object absoluteEncoder =
+            // encoder == QuadratureEncoder.NOVA_CAN ? DeviceCreator.createCanEncoder() : FeedbackSensorType.ABS;
+        // yield new NovaWrapper(
+            // nova,
+            // DCMotor.getNeo(1),
+            // DeviceCreator.withNovaProfile(encoderOptions.apply(
+                // config.withExternalEncoder(absoluteEncoder).withUseExternalFeedbackEncoder(true)), false));
+      // }
+      // End of what needs ThriftyLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // case A301_ABSOLUTE -> {
+        // // final A301 a301 = DeviceCreator.createA301(); // Needs REVLib
+        // yield new A301Wrapper(
+            // a301,
+            // encoderOptions.apply(
+                // DeviceCreator.forA301(config)
+                    // .withExternalEncoder(a301)
+                    // .withUseExternalFeedbackEncoder(true)));
+      // }
+      // End of what needs REVLib.
+      default -> noVendor(encoder);
     };
+  }
+
+  /** For a case whose motor controller's vendor is commented out, which none is given for. */
+  private static SmartMotorController noVendor(Object testCase) {
+    throw new IllegalStateException("No vendordep for " + testCase);
   }
 
   /**
@@ -300,72 +328,72 @@ final class AbsoluteEncoderCases {
    * @return The motor controller.
    */
   static SmartMotorController create(RelativeFeedback feedback, SmartMotorControllerConfig config) {
-    // vendor:ctre
-    if (feedback.talon()) {
-      return feedback == RelativeFeedback.TALONFX
-          ? new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), config)
-          : new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), config);
-    }
-    // end vendor:ctre
-    // vendor:thrifty
-    if (feedback == RelativeFeedback.NOVA || feedback == RelativeFeedback.NOVA_QUADRATURE) {
-      final Nova nova = DeviceCreator.createNova(); // vendor:thrifty
-      try {
-        return new NovaWrapper(
-            nova,
-            DCMotor.getNeo(1),
-            DeviceCreator.withNovaProfile(feedback == RelativeFeedback.NOVA_QUADRATURE
-                ? config
-                    .withExternalEncoder(FeedbackSensorType.QUAD)
-                    .withUseExternalFeedbackEncoder(true)
-                : config, false));
-      } catch (RuntimeException e) {
-        // The Nova rejected the config; release it for the tests after this one.
-        CommandScheduler.getInstance().unregisterSubsystem(config.getSubsystem());
-        nova.close();
-        throw e;
-      }
-    }
-    // end vendor:thrifty
-    // vendor:rev
-    if (feedback == RelativeFeedback.A301) {
-      final A301 a301 = DeviceCreator.createA301(); // vendor:rev
-      try {
-        return new A301Wrapper(a301, DeviceCreator.forA301(config));
-      } catch (RuntimeException e) {
-        // The A301 rejected the config; release it for the tests after this one.
-        CommandScheduler.getInstance().unregisterSubsystem(config.getSubsystem());
-        a301.close();
-        throw e;
-      }
-    }
-    if (feedback.vendor().equals(Vendors.REV)) {
-      final boolean flex =
-          feedback == RelativeFeedback.SPARK_FLEX
-              || feedback == RelativeFeedback.SPARK_FLEX_QUADRATURE;
-      final SparkBase spark = flex ? DeviceCreator.createSparkFlex() : DeviceCreator.createSparkMax(); // vendor:rev
-      try {
-        final boolean quadrature =
-            feedback == RelativeFeedback.SPARK_MAX_QUADRATURE
-                || feedback == RelativeFeedback.SPARK_FLEX_QUADRATURE;
-        return new SparkWrapper(
-            spark,
-            flex ? DCMotor.getNeoVortex(1) : DCMotor.getNeo(1),
-            quadrature
-                ? ThroughBoreEncoderTest.withThroughBore(
-                        spark, ThroughBoreEncoderTest.Connection.QUADRATURE, config)
-                    .withUseExternalFeedbackEncoder(true)
-                : config);
-      } catch (RuntimeException e) {
-        // The SPARK rejected the config; put it back to factory defaults for the tests after this
-        // one.
-        CommandScheduler.getInstance().unregisterSubsystem(config.getSubsystem());
-        ThroughBoreEncoderTest.closeDevices(spark, null);
-        throw e;
-      }
-    }
-    // end vendor:rev
-    throw new IllegalStateException("This build has no " + feedback.vendor() + " vendordep");
+    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+    // if (feedback.talon()) {
+      // return feedback == RelativeFeedback.TALONFX
+          // ? new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), config)
+          // : new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), config);
+    // }
+    // End of what needs Phoenix 6.
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // if (feedback == RelativeFeedback.NOVA || feedback == RelativeFeedback.NOVA_QUADRATURE) {
+      // // final Nova nova = DeviceCreator.createNova(); // Needs ThriftyLib
+      // try {
+        // return new NovaWrapper(
+            // nova,
+            // DCMotor.getNeo(1),
+            // DeviceCreator.withNovaProfile(feedback == RelativeFeedback.NOVA_QUADRATURE
+                // ? config
+                    // .withExternalEncoder(FeedbackSensorType.QUAD)
+                    // .withUseExternalFeedbackEncoder(true)
+                // : config, false));
+      // } catch (RuntimeException e) {
+        // // The Nova rejected the config; release it for the tests after this one.
+        // CommandScheduler.getInstance().unregisterSubsystem(config.getSubsystem());
+        // nova.close();
+        // throw e;
+      // }
+    // }
+    // End of what needs ThriftyLib.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // if (feedback == RelativeFeedback.A301) {
+      // // final A301 a301 = DeviceCreator.createA301(); // Needs REVLib
+      // try {
+        // return new A301Wrapper(a301, DeviceCreator.forA301(config));
+      // } catch (RuntimeException e) {
+        // // The A301 rejected the config; release it for the tests after this one.
+        // CommandScheduler.getInstance().unregisterSubsystem(config.getSubsystem());
+        // a301.close();
+        // throw e;
+      // }
+    // }
+    // if (feedback.name().startsWith("SPARK")) {
+      // final boolean flex =
+          // feedback == RelativeFeedback.SPARK_FLEX
+              // || feedback == RelativeFeedback.SPARK_FLEX_QUADRATURE;
+      // // final SparkBase spark = flex ? DeviceCreator.createSparkFlex() : DeviceCreator.createSparkMax(); // Needs REVLib
+      // try {
+        // final boolean quadrature =
+            // feedback == RelativeFeedback.SPARK_MAX_QUADRATURE
+                // || feedback == RelativeFeedback.SPARK_FLEX_QUADRATURE;
+        // return new SparkWrapper(
+            // spark,
+            // flex ? DCMotor.getNeoVortex(1) : DCMotor.getNeo(1),
+            // quadrature
+                // ? ThroughBoreEncoderTest.withThroughBore(
+                        // spark, ThroughBoreEncoderTest.Connection.QUADRATURE, config)
+                    // .withUseExternalFeedbackEncoder(true)
+                // : config);
+      // } catch (RuntimeException e) {
+        // // The SPARK rejected the config; put it back to factory defaults for the tests after this
+        // // one.
+        // CommandScheduler.getInstance().unregisterSubsystem(config.getSubsystem());
+        // ThroughBoreEncoderTest.closeDevices(spark, null);
+        // throw e;
+      // }
+    // }
+    // End of what needs REVLib.
+    return noVendor(feedback);
   }
 
   /**
@@ -378,14 +406,14 @@ final class AbsoluteEncoderCases {
    */
   static Angle absoluteAngle(SmartMotorController smc) {
     final Object encoder = smc.getConfig().getExternalEncoder().orElseThrow();
-    // vendor:ctre
-    if (encoder instanceof CANcoder cancoder) {
-      return cancoder.getAbsolutePosition().refresh().getValue();
-    }
-    if (encoder instanceof CANdi candi) {
-      return candi.getPWM1Position().refresh().getValue();
-    }
-    // end vendor:ctre
+    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+    // if (encoder instanceof CANcoder cancoder) {
+      // return cancoder.getAbsolutePosition().refresh().getValue();
+    // }
+    // if (encoder instanceof CANdi candi) {
+      // return candi.getPWM1Position().refresh().getValue();
+    // }
+    // End of what needs Phoenix 6.
     return smc.getExternalEncoderMechanismPosition().orElseThrow();
   }
 
@@ -474,39 +502,39 @@ final class AbsoluteEncoderCases {
     smc.close();
     DeviceCreator.silence(smc);
     final Object encoder = smc.getConfig().getExternalEncoder().orElse(null);
-    // vendor:ctre
-    if (encoder instanceof CANcoder cancoder) {
-      cancoder.getConfigurator().apply(new CANcoderConfiguration());
-      cancoder.close();
-    }
-    if (encoder instanceof CANdi candi) {
-      CANdiTest.closeDevices(smc.getMotorController(), candi);
-      return;
-    }
-    if (smc.getMotorController() instanceof TalonFXS talonFXS) {
-      talonFXS.getConfigurator().apply(new com.ctre.phoenix6.configs.TalonFXSConfiguration());
-      talonFXS.close();
-    }
-    if (smc.getMotorController() instanceof TalonFX talonFX) {
-      talonFX.getConfigurator().apply(new com.ctre.phoenix6.configs.TalonFXConfiguration());
-      talonFX.close();
-    }
-    // end vendor:ctre
-    // vendor:thrifty
-    if (encoder instanceof CanEncoder canEncoder) {
-      canEncoder.close();
-    }
-    if (smc.getMotorController() instanceof Nova nova) {
-      // A Nova is put back to factory defaults when YAMS configures it, so only close it.
-      nova.close();
-    }
-    // end vendor:thrifty
-    // vendor:rev
-    if (encoder instanceof DetachedEncoder || DeviceCreator.isSpark(smc)) {
-      ThroughBoreEncoderTest.closeDevices(smc.getMotorController(), encoder);
-    } else if (smc.getMotorController() instanceof A301 a301) {
-      a301.close();
-    }
-    // end vendor:rev
+    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+    // if (encoder instanceof CANcoder cancoder) {
+      // cancoder.getConfigurator().apply(new CANcoderConfiguration());
+      // cancoder.close();
+    // }
+    // if (encoder instanceof CANdi candi) {
+      // CANdiTest.closeDevices(smc.getMotorController(), candi);
+      // return;
+    // }
+    // if (smc.getMotorController() instanceof TalonFXS talonFXS) {
+      // talonFXS.getConfigurator().apply(new com.ctre.phoenix6.configs.TalonFXSConfiguration());
+      // talonFXS.close();
+    // }
+    // if (smc.getMotorController() instanceof TalonFX talonFX) {
+      // talonFX.getConfigurator().apply(new com.ctre.phoenix6.configs.TalonFXConfiguration());
+      // talonFX.close();
+    // }
+    // End of what needs Phoenix 6.
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // if (encoder instanceof CanEncoder canEncoder) {
+      // canEncoder.close();
+    // }
+    // if (smc.getMotorController() instanceof Nova nova) {
+      // // A Nova is put back to factory defaults when YAMS configures it, so only close it.
+      // nova.close();
+    // }
+    // End of what needs ThriftyLib.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // if (encoder instanceof DetachedEncoder || DeviceCreator.isSpark(smc)) {
+      // ThroughBoreEncoderTest.closeDevices(smc.getMotorController(), encoder);
+    // } else if (smc.getMotorController() instanceof A301 a301) {
+      // a301.close();
+    // }
+    // End of what needs REVLib.
   }
 }

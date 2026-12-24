@@ -6,26 +6,23 @@
 // Factory helpers used by all mechanism tests to create SmartMotorController
 // instances for each (HardwareType × ProfileType) combination.
 
-// The build defines YAMS_WITH_REV, YAMS_WITH_CTRE and YAMS_WITH_THRIFTY for the vendors it has
-// (see vendors.gradle), and the parameters cover only those.
-#if YAMS_WITH_REV
-#include <first/A301.h>
-#include <rev/SparkFlex.h>
-#include <rev/SparkMax.h>
-#endif
-#if YAMS_WITH_THRIFTY
-#include <thrifty/nova/Nova.h>
-#endif
+// Needs REVLib: uncomment with its 2027.1 beta vendordep.
+// #include <first/A301.h>
+// #include <rev/SparkFlex.h>
+// #include <rev/SparkMax.h>
+// End of what needs REVLib.
+// Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+// #include <thrifty/nova/Nova.h>
+// End of what needs ThriftyLib.
 
 #include <atomic>
-#include <catch2/catch_test_macros.hpp>
 #include <stdexcept>
 #include <wpi/hardware/bus/CANPort.hpp>
 #include <wpi/math/system/DCMotor.hpp>
-#if YAMS_WITH_CTRE
-#include <ctre/phoenix6/TalonFX.hpp>
-#include <ctre/phoenix6/TalonFXS.hpp>
-#endif
+// Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+// #include <ctre/phoenix6/TalonFX.hpp>
+// #include <ctre/phoenix6/TalonFXS.hpp>
+// End of what needs Phoenix 6.
 #include <memory>
 #include <string>
 #include <vector>
@@ -36,17 +33,17 @@
 #include "yams/motorcontrollers/SmartMotorControllerCommandRegistry.hpp"
 #include "yams/motorcontrollers/SmartMotorControllerConfig.hpp"
 #include "yams/motorcontrollers/YMotors.hpp"
-#if YAMS_WITH_REV
-#include "yams/motorcontrollers/local/A301Wrapper.hpp"
-#include "yams/motorcontrollers/local/SparkWrapper.hpp"
-#endif
-#if YAMS_WITH_THRIFTY
-#include "yams/motorcontrollers/local/NovaWrapper.hpp"
-#endif
-#if YAMS_WITH_CTRE
-#include "yams/motorcontrollers/remote/TalonFXSWrapper.hpp"
-#include "yams/motorcontrollers/remote/TalonFXWrapper.hpp"
-#endif
+// Needs REVLib: uncomment with its 2027.1 beta vendordep.
+// #include "yams/motorcontrollers/local/A301Wrapper.hpp"
+// #include "yams/motorcontrollers/local/SparkWrapper.hpp"
+// End of what needs REVLib.
+// Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+// #include "yams/motorcontrollers/local/NovaWrapper.hpp"
+// End of what needs ThriftyLib.
+// Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+// #include "yams/motorcontrollers/remote/TalonFXSWrapper.hpp"
+// #include "yams/motorcontrollers/remote/TalonFXWrapper.hpp"
+// End of what needs Phoenix 6.
 
 namespace yams::test {
 
@@ -95,19 +92,20 @@ struct MotorTestParam {
 
 // Concrete hardware objects that must outlive the wrapper.
 struct HardwareBundle {
+  HardwareType hardware{};
   // Only one of these is non-null per bundle.
-#if YAMS_WITH_REV
-  std::unique_ptr<rev::spark::SparkMax> sparkMax;
-  std::unique_ptr<rev::spark::SparkFlex> sparkFlex;
-  std::unique_ptr<first::a301::A301> a301;
-#endif
-#if YAMS_WITH_CTRE
-  std::unique_ptr<ctre::phoenix6::hardware::TalonFXS> talonFXS;
-  std::unique_ptr<ctre::phoenix6::hardware::TalonFX> talonFX;
-#endif
-#if YAMS_WITH_THRIFTY
-  std::unique_ptr<thrifty::Nova> nova;
-#endif
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // std::unique_ptr<rev::spark::SparkMax> sparkMax;
+  // std::unique_ptr<rev::spark::SparkFlex> sparkFlex;
+  // std::unique_ptr<first::a301::A301> a301;
+  // End of what needs REVLib.
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // std::unique_ptr<ctre::phoenix6::hardware::TalonFXS> talonFXS;
+  // std::unique_ptr<ctre::phoenix6::hardware::TalonFX> talonFX;
+  // End of what needs Phoenix 6.
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // std::unique_ptr<thrifty::Nova> nova;
+  // End of what needs ThriftyLib.
 
   // Config must outlive the wrapper; stored here so its address stays stable.
   SmartMotorControllerConfig cfg;
@@ -180,106 +178,62 @@ inline HardwareBundle MakeBundle(const MotorTestParam& param, SmartMotorControll
   // the lifetime of the bundle (the wrapper stores a SmartMotorControllerConfig*).
   bundle.cfg = std::move(cfg);
 
-#if YAMS_WITH_REV || YAMS_WITH_CTRE || YAMS_WITH_THRIFTY
-  int canId = param.hardware == HardwareType::A301 ? NextA301CanId() : NextCanId();
+  bundle.hardware = param.hardware;
+  [[maybe_unused]] int canId = param.hardware == HardwareType::A301 ? NextA301CanId() : NextCanId();
 
-  switch (param.hardware) {
-#if YAMS_WITH_REV
-    case HardwareType::SparkMax: {
-      bundle.sparkMax = std::make_unique<rev::spark::SparkMax>(
-          wpi::CANPort::CAN_S0, canId, rev::spark::SparkLowLevel::MotorType::kBrushless);
-      bundle.smc = new local::SparkWrapper(bundle.sparkMax.get(), MotorForHardware(param.hardware),
-                                           &bundle.cfg);
-      break;
-    }
-    case HardwareType::SparkFlex: {
-      bundle.sparkFlex = std::make_unique<rev::spark::SparkFlex>(
-          wpi::CANPort::CAN_S0, canId, rev::spark::SparkLowLevel::MotorType::kBrushless);
-      bundle.smc = new local::SparkWrapper(bundle.sparkFlex.get(), MotorForHardware(param.hardware),
-                                           &bundle.cfg);
-      break;
-    }
-    case HardwareType::A301: {
-      // A301s are on a bus of their own.
-      bundle.a301 = std::make_unique<first::a301::A301>(wpi::CANPort::CAN_S2, canId);
-      bundle.smc = new local::A301Wrapper(bundle.a301.get(), &bundle.cfg);
-      break;
-    }
-#endif
-#if YAMS_WITH_CTRE
-    case HardwareType::TalonFXS: {
-      bundle.talonFXS = std::make_unique<ctre::phoenix6::hardware::TalonFXS>(
-          canId, ctre::phoenix6::CANBus{});
-      bundle.smc =
-          new remote::TalonFXSWrapper(bundle.talonFXS.get(), MotorForHardware(param.hardware),
-                                      remote::TalonFXSWrapper::MotorArrangement::NEO, &bundle.cfg);
-      break;
-    }
-    case HardwareType::TalonFX: {
-      bundle.talonFX = std::make_unique<ctre::phoenix6::hardware::TalonFX>(
-          canId, ctre::phoenix6::CANBus{});
-      bundle.smc = new remote::TalonFXWrapper(bundle.talonFX.get(),
-                                              MotorForHardware(param.hardware), &bundle.cfg);
-      break;
-    }
-#endif
-#if YAMS_WITH_THRIFTY
-    case HardwareType::Nova: {
-      // Thrifty devices take a bus and a CAN ID; only Novas use the Thrifty simulation on bus 0.
-      bundle.nova = std::make_unique<thrifty::Nova>(0, canId, thrifty::Motor::NEO);
-      bundle.smc = new local::NovaWrapper(bundle.nova.get(), MotorForHardware(param.hardware),
-                                          &bundle.cfg);
-      break;
-    }
-#endif
-    default:
-      // A test that asks for a motor controller of a vendor this build leaves out is skipped.
-      SKIP("This build has no vendordep for " << param.name);
-  }
-#else
-  SKIP("This build has no vendordep for " << param.name);
-#endif
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // if (param.hardware == HardwareType::SparkMax) {
+    // bundle.sparkMax = std::make_unique<rev::spark::SparkMax>(
+        // wpi::CANPort::CAN_S0, canId, rev::spark::SparkLowLevel::MotorType::kBrushless);
+    // bundle.smc = new local::SparkWrapper(bundle.sparkMax.get(), MotorForHardware(param.hardware),
+                                         // &bundle.cfg);
+  // }
+  // if (param.hardware == HardwareType::SparkFlex) {
+    // bundle.sparkFlex = std::make_unique<rev::spark::SparkFlex>(
+        // wpi::CANPort::CAN_S0, canId, rev::spark::SparkLowLevel::MotorType::kBrushless);
+    // bundle.smc = new local::SparkWrapper(bundle.sparkFlex.get(), MotorForHardware(param.hardware),
+                                         // &bundle.cfg);
+  // }
+  // if (param.hardware == HardwareType::A301) {
+    // // A301s are on a bus of their own.
+    // bundle.a301 = std::make_unique<first::a301::A301>(wpi::CANPort::CAN_S2, canId);
+    // bundle.smc = new local::A301Wrapper(bundle.a301.get(), &bundle.cfg);
+  // }
+  // End of what needs REVLib.
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // if (param.hardware == HardwareType::TalonFXS) {
+    // bundle.talonFXS = std::make_unique<ctre::phoenix6::hardware::TalonFXS>(
+        // canId, ctre::phoenix6::CANBus{});
+    // bundle.smc =
+        // new remote::TalonFXSWrapper(bundle.talonFXS.get(), MotorForHardware(param.hardware),
+                                    // remote::TalonFXSWrapper::MotorArrangement::NEO, &bundle.cfg);
+  // }
+  // if (param.hardware == HardwareType::TalonFX) {
+    // bundle.talonFX = std::make_unique<ctre::phoenix6::hardware::TalonFX>(
+        // canId, ctre::phoenix6::CANBus{});
+    // bundle.smc = new remote::TalonFXWrapper(bundle.talonFX.get(),
+                                            // MotorForHardware(param.hardware), &bundle.cfg);
+  // }
+  // End of what needs Phoenix 6.
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // if (param.hardware == HardwareType::Nova) {
+    // // Thrifty devices take a bus and a CAN ID; only Novas use the Thrifty simulation on bus 0.
+    // bundle.nova = std::make_unique<thrifty::Nova>(0, canId, thrifty::Motor::NEO);
+    // bundle.smc = new local::NovaWrapper(bundle.nova.get(), MotorForHardware(param.hardware),
+                                        // &bundle.cfg);
+  // }
+  // End of what needs ThriftyLib.
+  if (!bundle.smc) throw std::runtime_error("No vendordep for " + param.name);
 
   bundle.subsystem->SetSMC(bundle.smc);
   return bundle;
 }
 
 // True if the bundle wraps a CTRE TalonFX or TalonFXS.
-inline bool IsCTRE([[maybe_unused]] const HardwareBundle& b) {
-#if YAMS_WITH_CTRE
-  return b.talonFXS || b.talonFX;
-#else
-  return false;
-#endif
+inline bool IsCTRE(const HardwareBundle& b) {
+  return b.hardware == HardwareType::TalonFXS || b.hardware == HardwareType::TalonFX;
 }
 
-// Whether this build has the vendor of a motor controller.
-inline bool HasVendor(HardwareType hw) {
-  switch (hw) {
-    case HardwareType::SparkMax:
-    case HardwareType::SparkFlex:
-    case HardwareType::A301:
-#if YAMS_WITH_REV
-      return true;
-#else
-      return false;
-#endif
-    case HardwareType::TalonFXS:
-    case HardwareType::TalonFX:
-#if YAMS_WITH_CTRE
-      return true;
-#else
-      return false;
-#endif
-    case HardwareType::Nova:
-#if YAMS_WITH_THRIFTY
-      return true;
-#else
-      return false;
-#endif
-  }
-  return false;
-}
 
 // Standard teardown: unregister subsystem, close SMC, delete wrapper.
 inline void CloseBundle(HardwareBundle& b) {
@@ -293,13 +247,25 @@ inline void CloseBundle(HardwareBundle& b) {
 // All (hardware × profile) combinations used by each mechanism test suite.
 inline std::vector<MotorTestParam> AllMotorParams() {
   std::vector<MotorTestParam> params;
-  for (auto hw : {HardwareType::SparkMax, HardwareType::SparkFlex, HardwareType::TalonFXS,
-                  HardwareType::TalonFX, HardwareType::Nova, HardwareType::A301}) {
+  const std::vector<HardwareType> hardware{
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // HardwareType::SparkMax, HardwareType::SparkFlex,
+      // End of what needs REVLib.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // HardwareType::TalonFXS, HardwareType::TalonFX,
+      // End of what needs Phoenix 6.
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // HardwareType::Nova,
+      // End of what needs ThriftyLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // HardwareType::A301,
+      // End of what needs REVLib.
+  };
+  for (auto hw : hardware) {
     for (auto prof : {ProfileType::None, ProfileType::Trapezoid, ProfileType::Exponential}) {
       // A Nova applies the mechanisms' feedforward only with a motion profile, so it has no case
       // without one; its trapezoidal profile case runs its closed loop on the Nova.
       if (hw == HardwareType::Nova && prof == ProfileType::None) continue;
-      if (!HasVendor(hw)) continue;
       std::string hwName;
       switch (hw) {
         case HardwareType::SparkMax:

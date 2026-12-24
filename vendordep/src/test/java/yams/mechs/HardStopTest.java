@@ -13,12 +13,12 @@ import static org.wpilib.units.Units.Pounds;
 import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.Seconds;
 
-import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
-import com.ctre.phoenix6.hardware.TalonFXS; // vendor:ctre
-import com.revrobotics.spark.A301; // vendor:rev
-import com.revrobotics.spark.SparkFlex; // vendor:rev
-import com.revrobotics.spark.SparkMax; // vendor:rev
-import com.thrifty.nova.Nova; // vendor:thrifty
+// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+// import com.revrobotics.spark.A301; // Needs REVLib
+// import com.revrobotics.spark.SparkFlex; // Needs REVLib
+// import com.revrobotics.spark.SparkMax; // Needs REVLib
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.Arrays;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
@@ -41,14 +41,13 @@ import yams.core.mechanisms.config.PivotConfig;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.A301Wrapper; // vendor:rev
-import yams.core.motorcontrollers.local.NovaWrapper; // vendor:thrifty
-import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
-import yams.core.motorcontrollers.remote.TalonFXSWrapper; // vendor:ctre
-import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
+// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
+// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
-import yams.helpers.Vendors;
 import yams.helpers.MockHardwareExtension;
 import yams.helpers.SmartMotorControllerTestSubsystem;
 import yams.helpers.TestWithScheduler;
@@ -85,92 +84,74 @@ public class HardStopTest {
         .withTelemetry(label, TelemetryVerbosity.HIGH);
   }
 
-  private static SmartMotorController sparkMax(String label) {
-    if (Vendors.has(Vendors.REV)) {
-      // vendor:rev
-      return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), config(label));
-      // end vendor:rev
-    }
-    return Vendors.skip(Vendors.REV);
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController sparkMax(String label) {
+    // return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), config(label));
+  // }
+  // End of what needs REVLib.
 
-  private static SmartMotorController sparkFlex(String label) {
-    if (Vendors.has(Vendors.REV)) {
-      // vendor:rev
-      return new SparkWrapper(DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), config(label));
-      // end vendor:rev
-    }
-    return Vendors.skip(Vendors.REV);
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController sparkFlex(String label) {
+    // return new SparkWrapper(DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), config(label));
+  // }
+  // End of what needs REVLib.
 
-  private static SmartMotorController talonFXS(String label) {
-    if (Vendors.has(Vendors.CTRE)) {
-      // vendor:ctre
-      return new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), config(label));
-      // end vendor:ctre
-    }
-    return Vendors.skip(Vendors.CTRE);
-  }
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController talonFXS(String label) {
+    // return new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), config(label));
+  // }
+  // End of what needs Phoenix 6.
 
-  private static SmartMotorController talonFX(String label) {
-    if (Vendors.has(Vendors.CTRE)) {
-      // vendor:ctre
-      return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), config(label));
-      // end vendor:ctre
-    }
-    return Vendors.skip(Vendors.CTRE);
-  }
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController talonFX(String label) {
+    // return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), config(label));
+  // }
+  // End of what needs Phoenix 6.
 
-  private static SmartMotorController nova(String label) {
-    if (Vendors.has(Vendors.THRIFTY)) {
-      // vendor:thrifty
-      return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(config(label), false));
-      // end vendor:thrifty
-    }
-    return Vendors.skip(Vendors.THRIFTY);
-  }
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController nova(String label) {
+    // return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(config(label), false));
+  // }
+  // End of what needs ThriftyLib.
 
-  private static SmartMotorController a301(String label) {
-    if (Vendors.has(Vendors.REV)) {
-      // vendor:rev
-      return new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(config(label)));
-      // end vendor:rev
-    }
-    return Vendors.skip(Vendors.REV);
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController a301(String label) {
+    // return new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(config(label)));
+  // }
+  // End of what needs REVLib.
 
   private static Stream<Arguments> everyMotorController() {
     offset++;
     return Arrays.stream(new Arguments[] {
-      // vendor:rev
-      Arguments.of("SPARK MAX", (Supplier<SmartMotorController>) () -> sparkMax("SparkMax(hardStop)[" + offset + "]")),
-      // end vendor:rev
-      // vendor:rev
-      Arguments.of("SPARK Flex", (Supplier<SmartMotorController>) () -> sparkFlex("SparkFlex(hardStop)[" + offset + "]")),
-      // end vendor:rev
-      // vendor:ctre
-      Arguments.of("TalonFXS", (Supplier<SmartMotorController>) () -> talonFXS("TalonFXS(hardStop)[" + offset + "]")),
-      // end vendor:ctre
-      // vendor:ctre
-      Arguments.of("TalonFX", (Supplier<SmartMotorController>) () -> talonFX("TalonFX(hardStop)[" + offset + "]")),
-      // end vendor:ctre
-      // vendor:thrifty
-      Arguments.of("Nova", (Supplier<SmartMotorController>) () -> nova("Nova(hardStop)[" + offset + "]")),
-      // end vendor:thrifty
-      // vendor:rev
-      Arguments.of("A301", (Supplier<SmartMotorController>) () -> a301("A301(hardStop)[" + offset + "]")),
-      // end vendor:rev
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // Arguments.of("SPARK MAX", (Supplier<SmartMotorController>) () -> sparkMax("SparkMax(hardStop)[" + offset + "]")),
+      // End of what needs REVLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // Arguments.of("SPARK Flex", (Supplier<SmartMotorController>) () -> sparkFlex("SparkFlex(hardStop)[" + offset + "]")),
+      // End of what needs REVLib.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // Arguments.of("TalonFXS", (Supplier<SmartMotorController>) () -> talonFXS("TalonFXS(hardStop)[" + offset + "]")),
+      // End of what needs Phoenix 6.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // Arguments.of("TalonFX", (Supplier<SmartMotorController>) () -> talonFX("TalonFX(hardStop)[" + offset + "]")),
+      // End of what needs Phoenix 6.
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // Arguments.of("Nova", (Supplier<SmartMotorController>) () -> nova("Nova(hardStop)[" + offset + "]")),
+      // End of what needs ThriftyLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // Arguments.of("A301", (Supplier<SmartMotorController>) () -> a301("A301(hardStop)[" + offset + "]")),
+      // End of what needs REVLib.
     });
   }
 
-  // vendor:ctre
-  private static Stream<Arguments> talons() {
-    offset++;
-    return Stream.of(
-        Arguments.of("TalonFXS", (Supplier<SmartMotorController>) () -> talonFXS("TalonFXS(setEncoder)[" + offset + "]")),
-        Arguments.of("TalonFX", (Supplier<SmartMotorController>) () -> talonFX("TalonFX(setEncoder)[" + offset + "]")));
-  }
-  // end vendor:ctre
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // private static Stream<Arguments> talons() {
+    // offset++;
+    // return Stream.of(
+        // Arguments.of("TalonFXS", (Supplier<SmartMotorController>) () -> talonFXS("TalonFXS(setEncoder)[" + offset + "]")),
+        // Arguments.of("TalonFX", (Supplier<SmartMotorController>) () -> talonFX("TalonFX(setEncoder)[" + offset + "]")));
+  // }
+  // End of what needs Phoenix 6.
 
   /** A pivot on the motor controller, simulated and pumped by its test subsystem. */
   private static SmartMotorControllerTestSubsystem pivot(SmartMotorController smc) {
@@ -245,48 +226,48 @@ public class HardStopTest {
     }
   }
 
-  // vendor:rev
-  @Test
-  void pivotSimulationStartsAtItsStartingPosition() {
-    // Without setupSimulation(), which seeds the motor controller's own simulation: the pivot's
-    // simulation must start where the motor controller does, or its hard stops are off by as much.
-    SmartMotorController smc = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1),
-        (SmartMotorControllerConfig) config("SparkMax(start)[" + (++offset) + "]").withStartingPosition(Degrees.of(45)));
-    try {
-      subsystem(smc).setSMC(smc);
-      new Pivot(new PivotConfig().withHardLimits(Degrees.of(LOWER_HARD_STOP_DEGREES), Degrees.of(UPPER_HARD_STOP_DEGREES)), smc);
-      assertEquals(45, simulatedDegrees(smc), 1e-6, "simulated pivot at its starting position");
-    } finally {
-      close(smc);
-    }
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void pivotSimulationStartsAtItsStartingPosition() {
+    // // Without setupSimulation(), which seeds the motor controller's own simulation: the pivot's
+    // // simulation must start where the motor controller does, or its hard stops are off by as much.
+    // SmartMotorController smc = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1),
+        // (SmartMotorControllerConfig) config("SparkMax(start)[" + (++offset) + "]").withStartingPosition(Degrees.of(45)));
+    // try {
+      // subsystem(smc).setSMC(smc);
+      // new Pivot(new PivotConfig().withHardLimits(Degrees.of(LOWER_HARD_STOP_DEGREES), Degrees.of(UPPER_HARD_STOP_DEGREES)), smc);
+      // assertEquals(45, simulatedDegrees(smc), 1e-6, "simulated pivot at its starting position");
+    // } finally {
+      // close(smc);
+    // }
+  // }
+  // End of what needs REVLib.
 
-  // vendor:rev
-  @Test
-  void continuousPivotTurnsPastWhereItWraps() throws InterruptedException {
-    // A pivot that wraps continuously, such as a turret on a slip ring, has no hard stops: its hard
-    // limits are the range it wraps over, and it turns on past them.
-    SmartMotorController smc = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1),
-        (SmartMotorControllerConfig) config("SparkMax(wrap)[" + (++offset) + "]")
-            .withContinuousWrapping(Rotations.of(0), Rotations.of(1))
-            .withStartingPosition(Rotations.of(0.9)));
-    try {
-      SmartMotorControllerTestSubsystem subsys = subsystem(smc);
-      subsys.setSMC(smc);
-      Pivot pivot = new Pivot(new PivotConfig().withHardLimits(Rotations.of(0), Rotations.of(1)), smc);
-      subsys.mechSimPeriodic = pivot::simIterate;
-      subsys.mechUpdateTelemetry = pivot::updateTelemetry;
-      subsys.testRunning = true;
-      TestWithScheduler.schedule(subsys.setDutyCycle(0.5));
-      TestWithScheduler.cycle(Seconds.of(1));
-      double rotations = smc.getSimSupplier().orElseThrow().getMechanismPosition().in(Rotations);
-      assertTrue(rotations > 1.05, "continuous pivot stopped at " + rotations + " rotations, where it wraps");
-    } finally {
-      close(smc);
-    }
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void continuousPivotTurnsPastWhereItWraps() throws InterruptedException {
+    // // A pivot that wraps continuously, such as a turret on a slip ring, has no hard stops: its hard
+    // // limits are the range it wraps over, and it turns on past them.
+    // SmartMotorController smc = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1),
+        // (SmartMotorControllerConfig) config("SparkMax(wrap)[" + (++offset) + "]")
+            // .withContinuousWrapping(Rotations.of(0), Rotations.of(1))
+            // .withStartingPosition(Rotations.of(0.9)));
+    // try {
+      // SmartMotorControllerTestSubsystem subsys = subsystem(smc);
+      // subsys.setSMC(smc);
+      // Pivot pivot = new Pivot(new PivotConfig().withHardLimits(Rotations.of(0), Rotations.of(1)), smc);
+      // subsys.mechSimPeriodic = pivot::simIterate;
+      // subsys.mechUpdateTelemetry = pivot::updateTelemetry;
+      // subsys.testRunning = true;
+      // TestWithScheduler.schedule(subsys.setDutyCycle(0.5));
+      // TestWithScheduler.cycle(Seconds.of(1));
+      // double rotations = smc.getSimSupplier().orElseThrow().getMechanismPosition().in(Rotations);
+      // assertTrue(rotations > 1.05, "continuous pivot stopped at " + rotations + " rotations, where it wraps");
+    // } finally {
+      // close(smc);
+    // }
+  // }
+  // End of what needs REVLib.
 
   private static void close(SmartMotorController smc) {
     SmartMotorControllerTestSubsystem subsys = subsystem(smc);

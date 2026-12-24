@@ -13,12 +13,12 @@ import static org.wpilib.units.Units.Meters;
 import static org.wpilib.units.Units.Milliseconds;
 import static org.wpilib.units.Units.Pounds;
 
-import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
-import com.ctre.phoenix6.hardware.TalonFXS; // vendor:ctre
-import com.revrobotics.spark.A301; // vendor:rev
-import com.revrobotics.spark.SparkFlex; // vendor:rev
-import com.revrobotics.spark.SparkMax; // vendor:rev
-import com.thrifty.nova.Nova; // vendor:thrifty
+// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+// import com.revrobotics.spark.A301; // Needs REVLib
+// import com.revrobotics.spark.SparkFlex; // Needs REVLib
+// import com.revrobotics.spark.SparkMax; // Needs REVLib
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.ArrayList;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterEach;
@@ -51,11 +51,11 @@ import yams.core.mechanisms.config.PivotConfig;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.A301Wrapper; // vendor:rev
-import yams.core.motorcontrollers.local.NovaWrapper; // vendor:thrifty
-import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
-import yams.core.motorcontrollers.remote.TalonFXSWrapper; // vendor:ctre
-import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
+// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
+// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -182,236 +182,236 @@ public class MechanismLimitTest {
   // SMC builder helpers
   // ──────────────────────────────────────────────
 
-  // vendor:rev
-  private static SmartMotorController makePivotSparkMax(Angle startPos, String label) {
-    return setupTestSubsystem(
-        new SparkWrapper(
-            DeviceCreator.createSparkMax(),
-            DCMotor.getNeo(1),
-            ((yams.commands2.config.SmartMotorControllerConfig)
-                    pivotBase().withStartingPosition(startPos))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makePivotSparkMax(Angle startPos, String label) {
+    // return setupTestSubsystem(
+        // new SparkWrapper(
+            // DeviceCreator.createSparkMax(),
+            // DCMotor.getNeo(1),
+            // ((yams.commands2.config.SmartMotorControllerConfig)
+                    // pivotBase().withStartingPosition(startPos))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  // }
+  // End of what needs REVLib.
 
-  // vendor:rev
-  private static SmartMotorController makePivotSparkFlex(Angle startPos, String label) {
-    return setupTestSubsystem(
-        new SparkWrapper(
-            DeviceCreator.createSparkFlex(),
-            DCMotor.getNeoVortex(1),
-            ((yams.commands2.config.SmartMotorControllerConfig)
-                    pivotBase().withStartingPosition(startPos))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makePivotSparkFlex(Angle startPos, String label) {
+    // return setupTestSubsystem(
+        // new SparkWrapper(
+            // DeviceCreator.createSparkFlex(),
+            // DCMotor.getNeoVortex(1),
+            // ((yams.commands2.config.SmartMotorControllerConfig)
+                    // pivotBase().withStartingPosition(startPos))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  // }
+  // End of what needs REVLib.
 
-  // vendor:ctre
-  private static SmartMotorController makePivotTalonFXS(Angle startPos, String label) {
-    return setupTestSubsystem(
-        new TalonFXSWrapper(
-            DeviceCreator.createTalonFXS(),
-            DCMotor.getNeo(1),
-            ((yams.commands2.config.SmartMotorControllerConfig)
-                    pivotBase().withStartingPosition(startPos))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  }
-  // end vendor:ctre
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makePivotTalonFXS(Angle startPos, String label) {
+    // return setupTestSubsystem(
+        // new TalonFXSWrapper(
+            // DeviceCreator.createTalonFXS(),
+            // DCMotor.getNeo(1),
+            // ((yams.commands2.config.SmartMotorControllerConfig)
+                    // pivotBase().withStartingPosition(startPos))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  // }
+  // End of what needs Phoenix 6.
 
-  // vendor:ctre
-  private static SmartMotorController makePivotTalonFX(Angle startPos, String label) {
-    return setupTestSubsystem(
-        new TalonFXWrapper(
-            DeviceCreator.createTalonFX(),
-            DCMotor.getKrakenX60(1),
-            ((yams.commands2.config.SmartMotorControllerConfig)
-                    pivotBase().withStartingPosition(startPos))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  }
-  // end vendor:ctre
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makePivotTalonFX(Angle startPos, String label) {
+    // return setupTestSubsystem(
+        // new TalonFXWrapper(
+            // DeviceCreator.createTalonFX(),
+            // DCMotor.getKrakenX60(1),
+            // ((yams.commands2.config.SmartMotorControllerConfig)
+                    // pivotBase().withStartingPosition(startPos))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  // }
+  // End of what needs Phoenix 6.
 
-  // vendor:thrifty
-  private static SmartMotorController makePivotNova(Angle startPos, String label) {
-    return setupTestSubsystem(
-        new NovaWrapper(
-            DeviceCreator.createNova(),
-            DCMotor.getNeo(1),
-            DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
-                    pivotBase().withStartingPosition(startPos))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
-  }
-  // end vendor:thrifty
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makePivotNova(Angle startPos, String label) {
+    // return setupTestSubsystem(
+        // new NovaWrapper(
+            // DeviceCreator.createNova(),
+            // DCMotor.getNeo(1),
+            // DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
+                    // pivotBase().withStartingPosition(startPos))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
+  // }
+  // End of what needs ThriftyLib.
 
-  // vendor:rev
-  private static SmartMotorController makePivotA301(Angle startPos, String label) {
-    return setupTestSubsystem(
-        new A301Wrapper(
-            DeviceCreator.createA301(),
-            DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig)
-                    pivotBase().withStartingPosition(startPos))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH))));
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makePivotA301(Angle startPos, String label) {
+    // return setupTestSubsystem(
+        // new A301Wrapper(
+            // DeviceCreator.createA301(),
+            // DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig)
+                    // pivotBase().withStartingPosition(startPos))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH))));
+  // }
+  // End of what needs REVLib.
 
-  // vendor:rev
-  private static SmartMotorController makeArmSparkMax(Angle startPos, String label) {
-    return setupTestSubsystem(
-        new SparkWrapper(
-            DeviceCreator.createSparkMax(),
-            DCMotor.getNeo(1),
-            ((yams.commands2.config.SmartMotorControllerConfig)
-                    armBase().withStartingPosition(startPos))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makeArmSparkMax(Angle startPos, String label) {
+    // return setupTestSubsystem(
+        // new SparkWrapper(
+            // DeviceCreator.createSparkMax(),
+            // DCMotor.getNeo(1),
+            // ((yams.commands2.config.SmartMotorControllerConfig)
+                    // armBase().withStartingPosition(startPos))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  // }
+  // End of what needs REVLib.
 
-  // vendor:rev
-  private static SmartMotorController makeArmSparkFlex(Angle startPos, String label) {
-    return setupTestSubsystem(
-        new SparkWrapper(
-            DeviceCreator.createSparkFlex(),
-            DCMotor.getNeoVortex(1),
-            ((yams.commands2.config.SmartMotorControllerConfig)
-                    armBase().withStartingPosition(startPos))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makeArmSparkFlex(Angle startPos, String label) {
+    // return setupTestSubsystem(
+        // new SparkWrapper(
+            // DeviceCreator.createSparkFlex(),
+            // DCMotor.getNeoVortex(1),
+            // ((yams.commands2.config.SmartMotorControllerConfig)
+                    // armBase().withStartingPosition(startPos))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  // }
+  // End of what needs REVLib.
 
-  // vendor:ctre
-  private static SmartMotorController makeArmTalonFXS(Angle startPos, String label) {
-    return setupTestSubsystem(
-        new TalonFXSWrapper(
-            DeviceCreator.createTalonFXS(),
-            DCMotor.getNeo(1),
-            ((yams.commands2.config.SmartMotorControllerConfig)
-                    armBase().withStartingPosition(startPos))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  }
-  // end vendor:ctre
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makeArmTalonFXS(Angle startPos, String label) {
+    // return setupTestSubsystem(
+        // new TalonFXSWrapper(
+            // DeviceCreator.createTalonFXS(),
+            // DCMotor.getNeo(1),
+            // ((yams.commands2.config.SmartMotorControllerConfig)
+                    // armBase().withStartingPosition(startPos))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  // }
+  // End of what needs Phoenix 6.
 
-  // vendor:ctre
-  private static SmartMotorController makeArmTalonFX(Angle startPos, String label) {
-    return setupTestSubsystem(
-        new TalonFXWrapper(
-            DeviceCreator.createTalonFX(),
-            DCMotor.getKrakenX60(1),
-            ((yams.commands2.config.SmartMotorControllerConfig)
-                    armBase().withStartingPosition(startPos))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  }
-  // end vendor:ctre
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makeArmTalonFX(Angle startPos, String label) {
+    // return setupTestSubsystem(
+        // new TalonFXWrapper(
+            // DeviceCreator.createTalonFX(),
+            // DCMotor.getKrakenX60(1),
+            // ((yams.commands2.config.SmartMotorControllerConfig)
+                    // armBase().withStartingPosition(startPos))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  // }
+  // End of what needs Phoenix 6.
 
-  // vendor:thrifty
-  private static SmartMotorController makeArmNova(Angle startPos, String label) {
-    return setupTestSubsystem(
-        new NovaWrapper(
-            DeviceCreator.createNova(),
-            DCMotor.getNeo(1),
-            DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
-                    armBase().withStartingPosition(startPos))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
-  }
-  // end vendor:thrifty
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makeArmNova(Angle startPos, String label) {
+    // return setupTestSubsystem(
+        // new NovaWrapper(
+            // DeviceCreator.createNova(),
+            // DCMotor.getNeo(1),
+            // DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
+                    // armBase().withStartingPosition(startPos))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
+  // }
+  // End of what needs ThriftyLib.
 
-  // vendor:rev
-  private static SmartMotorController makeArmA301(Angle startPos, String label) {
-    return setupTestSubsystem(
-        new A301Wrapper(
-            DeviceCreator.createA301(),
-            DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig)
-                    armBase().withStartingPosition(startPos))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH))));
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makeArmA301(Angle startPos, String label) {
+    // return setupTestSubsystem(
+        // new A301Wrapper(
+            // DeviceCreator.createA301(),
+            // DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig)
+                    // armBase().withStartingPosition(startPos))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH))));
+  // }
+  // End of what needs REVLib.
 
-  // vendor:rev
-  private static SmartMotorController makeElevSparkMax(Distance startHeight, String label) {
-    return setupTestSubsystem(
-        new SparkWrapper(
-            DeviceCreator.createSparkMax(),
-            DCMotor.getNeo(1),
-            ((yams.commands2.config.SmartMotorControllerConfig)
-                    elevatorBase().withStartingPosition(startHeight))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makeElevSparkMax(Distance startHeight, String label) {
+    // return setupTestSubsystem(
+        // new SparkWrapper(
+            // DeviceCreator.createSparkMax(),
+            // DCMotor.getNeo(1),
+            // ((yams.commands2.config.SmartMotorControllerConfig)
+                    // elevatorBase().withStartingPosition(startHeight))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  // }
+  // End of what needs REVLib.
 
-  // vendor:rev
-  private static SmartMotorController makeElevSparkFlex(Distance startHeight, String label) {
-    return setupTestSubsystem(
-        new SparkWrapper(
-            DeviceCreator.createSparkFlex(),
-            DCMotor.getNeoVortex(1),
-            ((yams.commands2.config.SmartMotorControllerConfig)
-                    elevatorBase().withStartingPosition(startHeight))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makeElevSparkFlex(Distance startHeight, String label) {
+    // return setupTestSubsystem(
+        // new SparkWrapper(
+            // DeviceCreator.createSparkFlex(),
+            // DCMotor.getNeoVortex(1),
+            // ((yams.commands2.config.SmartMotorControllerConfig)
+                    // elevatorBase().withStartingPosition(startHeight))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  // }
+  // End of what needs REVLib.
 
-  // vendor:ctre
-  private static SmartMotorController makeElevTalonFXS(Distance startHeight, String label) {
-    return setupTestSubsystem(
-        new TalonFXSWrapper(
-            DeviceCreator.createTalonFXS(),
-            DCMotor.getNeo(1),
-            ((yams.commands2.config.SmartMotorControllerConfig)
-                    elevatorBase().withStartingPosition(startHeight))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  }
-  // end vendor:ctre
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makeElevTalonFXS(Distance startHeight, String label) {
+    // return setupTestSubsystem(
+        // new TalonFXSWrapper(
+            // DeviceCreator.createTalonFXS(),
+            // DCMotor.getNeo(1),
+            // ((yams.commands2.config.SmartMotorControllerConfig)
+                    // elevatorBase().withStartingPosition(startHeight))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  // }
+  // End of what needs Phoenix 6.
 
-  // vendor:ctre
-  private static SmartMotorController makeElevTalonFX(Distance startHeight, String label) {
-    return setupTestSubsystem(
-        new TalonFXWrapper(
-            DeviceCreator.createTalonFX(),
-            DCMotor.getKrakenX60(1),
-            ((yams.commands2.config.SmartMotorControllerConfig)
-                    elevatorBase().withStartingPosition(startHeight))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  }
-  // end vendor:ctre
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makeElevTalonFX(Distance startHeight, String label) {
+    // return setupTestSubsystem(
+        // new TalonFXWrapper(
+            // DeviceCreator.createTalonFX(),
+            // DCMotor.getKrakenX60(1),
+            // ((yams.commands2.config.SmartMotorControllerConfig)
+                    // elevatorBase().withStartingPosition(startHeight))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  // }
+  // End of what needs Phoenix 6.
 
-  // vendor:thrifty
-  private static SmartMotorController makeElevNova(Distance startHeight, String label) {
-    return setupTestSubsystem(
-        new NovaWrapper(
-            DeviceCreator.createNova(),
-            DCMotor.getNeo(1),
-            DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
-                    elevatorBase().withStartingPosition(startHeight))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
-  }
-  // end vendor:thrifty
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makeElevNova(Distance startHeight, String label) {
+    // return setupTestSubsystem(
+        // new NovaWrapper(
+            // DeviceCreator.createNova(),
+            // DCMotor.getNeo(1),
+            // DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
+                    // elevatorBase().withStartingPosition(startHeight))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
+  // }
+  // End of what needs ThriftyLib.
 
-  // vendor:rev
-  private static SmartMotorController makeElevA301(Distance startHeight, String label) {
-    return setupTestSubsystem(
-        new A301Wrapper(
-            DeviceCreator.createA301(),
-            DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig)
-                    elevatorBase().withStartingPosition(startHeight))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH))));
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makeElevA301(Distance startHeight, String label) {
+    // return setupTestSubsystem(
+        // new A301Wrapper(
+            // DeviceCreator.createA301(),
+            // DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig)
+                    // elevatorBase().withStartingPosition(startHeight))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH))));
+  // }
+  // End of what needs REVLib.
 
   // ──────────────────────────────────────────────
   // Argument stream factories
@@ -435,32 +435,32 @@ public class MechanismLimitTest {
       Angle pos = (Angle) row[0];
       boolean expected = (boolean) row[1];
       String sfx = (String) row[2];
-      // vendor:rev
-      args.add(
-          Arguments.of(
-              makePivotSparkMax(pos, "SparkMax(pMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
-      // vendor:rev
-      args.add(
-          Arguments.of(
-              makePivotSparkFlex(pos, "SparkFlex(pMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
-      // vendor:ctre
-      args.add(
-          Arguments.of(
-              makePivotTalonFXS(pos, "TalonFXS(pMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:ctre
-      // vendor:ctre
-      args.add(
-          Arguments.of(
-              makePivotTalonFX(pos, "TalonFX(pMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:ctre
-      // vendor:thrifty
-      args.add(Arguments.of(makePivotNova(pos, "Nova(pMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:thrifty
-      // vendor:rev
-      args.add(Arguments.of(makePivotA301(pos, "A301(pMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makePivotSparkMax(pos, "SparkMax(pMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makePivotSparkFlex(pos, "SparkFlex(pMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makePivotTalonFXS(pos, "TalonFXS(pMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs Phoenix 6.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makePivotTalonFX(pos, "TalonFX(pMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs Phoenix 6.
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makePivotNova(pos, "Nova(pMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs ThriftyLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makePivotA301(pos, "A301(pMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
     }
     return args.stream();
   }
@@ -478,32 +478,32 @@ public class MechanismLimitTest {
       Angle pos = (Angle) row[0];
       boolean expected = (boolean) row[1];
       String sfx = (String) row[2];
-      // vendor:rev
-      args.add(
-          Arguments.of(
-              makePivotSparkMax(pos, "SparkMax(pMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
-      // vendor:rev
-      args.add(
-          Arguments.of(
-              makePivotSparkFlex(pos, "SparkFlex(pMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
-      // vendor:ctre
-      args.add(
-          Arguments.of(
-              makePivotTalonFXS(pos, "TalonFXS(pMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:ctre
-      // vendor:ctre
-      args.add(
-          Arguments.of(
-              makePivotTalonFX(pos, "TalonFX(pMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:ctre
-      // vendor:thrifty
-      args.add(Arguments.of(makePivotNova(pos, "Nova(pMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:thrifty
-      // vendor:rev
-      args.add(Arguments.of(makePivotA301(pos, "A301(pMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makePivotSparkMax(pos, "SparkMax(pMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makePivotSparkFlex(pos, "SparkFlex(pMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makePivotTalonFXS(pos, "TalonFXS(pMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs Phoenix 6.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makePivotTalonFX(pos, "TalonFX(pMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs Phoenix 6.
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makePivotNova(pos, "Nova(pMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs ThriftyLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makePivotA301(pos, "A301(pMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
     }
     return args.stream();
   }
@@ -521,31 +521,31 @@ public class MechanismLimitTest {
       Angle pos = (Angle) row[0];
       boolean expected = (boolean) row[1];
       String sfx = (String) row[2];
-      // vendor:rev
-      args.add(
-          Arguments.of(
-              makeArmSparkMax(pos, "SparkMax(aMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
-      // vendor:rev
-      args.add(
-          Arguments.of(
-              makeArmSparkFlex(pos, "SparkFlex(aMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
-      // vendor:ctre
-      args.add(
-          Arguments.of(
-              makeArmTalonFXS(pos, "TalonFXS(aMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:ctre
-      // vendor:ctre
-      args.add(
-          Arguments.of(makeArmTalonFX(pos, "TalonFX(aMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:ctre
-      // vendor:thrifty
-      args.add(Arguments.of(makeArmNova(pos, "Nova(aMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:thrifty
-      // vendor:rev
-      args.add(Arguments.of(makeArmA301(pos, "A301(aMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makeArmSparkMax(pos, "SparkMax(aMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makeArmSparkFlex(pos, "SparkFlex(aMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makeArmTalonFXS(pos, "TalonFXS(aMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs Phoenix 6.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(makeArmTalonFX(pos, "TalonFX(aMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs Phoenix 6.
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makeArmNova(pos, "Nova(aMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs ThriftyLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makeArmA301(pos, "A301(aMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
     }
     return args.stream();
   }
@@ -564,31 +564,31 @@ public class MechanismLimitTest {
       Angle pos = (Angle) row[0];
       boolean expected = (boolean) row[1];
       String sfx = (String) row[2];
-      // vendor:rev
-      args.add(
-          Arguments.of(
-              makeArmSparkMax(pos, "SparkMax(aMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
-      // vendor:rev
-      args.add(
-          Arguments.of(
-              makeArmSparkFlex(pos, "SparkFlex(aMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
-      // vendor:ctre
-      args.add(
-          Arguments.of(
-              makeArmTalonFXS(pos, "TalonFXS(aMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:ctre
-      // vendor:ctre
-      args.add(
-          Arguments.of(makeArmTalonFX(pos, "TalonFX(aMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:ctre
-      // vendor:thrifty
-      args.add(Arguments.of(makeArmNova(pos, "Nova(aMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:thrifty
-      // vendor:rev
-      args.add(Arguments.of(makeArmA301(pos, "A301(aMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makeArmSparkMax(pos, "SparkMax(aMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makeArmSparkFlex(pos, "SparkFlex(aMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makeArmTalonFXS(pos, "TalonFXS(aMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs Phoenix 6.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(makeArmTalonFX(pos, "TalonFX(aMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs Phoenix 6.
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makeArmNova(pos, "Nova(aMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs ThriftyLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makeArmA301(pos, "A301(aMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
     }
     return args.stream();
   }
@@ -606,31 +606,31 @@ public class MechanismLimitTest {
       Distance pos = (Distance) row[0];
       boolean expected = (boolean) row[1];
       String sfx = (String) row[2];
-      // vendor:rev
-      args.add(
-          Arguments.of(
-              makeElevSparkMax(pos, "SparkMax(eMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
-      // vendor:rev
-      args.add(
-          Arguments.of(
-              makeElevSparkFlex(pos, "SparkFlex(eMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
-      // vendor:ctre
-      args.add(
-          Arguments.of(
-              makeElevTalonFXS(pos, "TalonFXS(eMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:ctre
-      // vendor:ctre
-      args.add(
-          Arguments.of(makeElevTalonFX(pos, "TalonFX(eMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:ctre
-      // vendor:thrifty
-      args.add(Arguments.of(makeElevNova(pos, "Nova(eMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:thrifty
-      // vendor:rev
-      args.add(Arguments.of(makeElevA301(pos, "A301(eMin" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makeElevSparkMax(pos, "SparkMax(eMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makeElevSparkFlex(pos, "SparkFlex(eMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makeElevTalonFXS(pos, "TalonFXS(eMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs Phoenix 6.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(makeElevTalonFX(pos, "TalonFX(eMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs Phoenix 6.
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makeElevNova(pos, "Nova(eMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs ThriftyLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makeElevA301(pos, "A301(eMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
     }
     return args.stream();
   }
@@ -648,31 +648,31 @@ public class MechanismLimitTest {
       Distance pos = (Distance) row[0];
       boolean expected = (boolean) row[1];
       String sfx = (String) row[2];
-      // vendor:rev
-      args.add(
-          Arguments.of(
-              makeElevSparkMax(pos, "SparkMax(eMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
-      // vendor:rev
-      args.add(
-          Arguments.of(
-              makeElevSparkFlex(pos, "SparkFlex(eMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
-      // vendor:ctre
-      args.add(
-          Arguments.of(
-              makeElevTalonFXS(pos, "TalonFXS(eMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:ctre
-      // vendor:ctre
-      args.add(
-          Arguments.of(makeElevTalonFX(pos, "TalonFX(eMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:ctre
-      // vendor:thrifty
-      args.add(Arguments.of(makeElevNova(pos, "Nova(eMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:thrifty
-      // vendor:rev
-      args.add(Arguments.of(makeElevA301(pos, "A301(eMax" + sfx + ")[" + offset + "]"), expected));
-      // end vendor:rev
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makeElevSparkMax(pos, "SparkMax(eMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makeElevSparkFlex(pos, "SparkFlex(eMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(
+              // makeElevTalonFXS(pos, "TalonFXS(eMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs Phoenix 6.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // args.add(
+          // Arguments.of(makeElevTalonFX(pos, "TalonFX(eMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs Phoenix 6.
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makeElevNova(pos, "Nova(eMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs ThriftyLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makeElevA301(pos, "A301(eMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs REVLib.
     }
     return args.stream();
   }
@@ -680,24 +680,24 @@ public class MechanismLimitTest {
   private static Stream<Arguments> createStartingPosConfigs() {
     offset++;
     var args = new ArrayList<Arguments>();
-    // vendor:rev
-    args.add(Arguments.of(makePivotSparkMax(Degrees.of(45), "SparkMax(spos)[" + offset + "]")));
-    // end vendor:rev
-    // vendor:rev
-    args.add(Arguments.of(makePivotSparkFlex(Degrees.of(45), "SparkFlex(spos)[" + offset + "]")));
-    // end vendor:rev
-    // vendor:ctre
-    args.add(Arguments.of(makePivotTalonFXS(Degrees.of(45), "TalonFXS(spos)[" + offset + "]")));
-    // end vendor:ctre
-    // vendor:ctre
-    args.add(Arguments.of(makePivotTalonFX(Degrees.of(45), "TalonFX(spos)[" + offset + "]")));
-    // end vendor:ctre
-    // vendor:thrifty
-    args.add(Arguments.of(makePivotNova(Degrees.of(45), "Nova(spos)[" + offset + "]")));
-    // end vendor:thrifty
-    // vendor:rev
-    args.add(Arguments.of(makePivotA301(Degrees.of(45), "A301(spos)[" + offset + "]")));
-    // end vendor:rev
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // args.add(Arguments.of(makePivotSparkMax(Degrees.of(45), "SparkMax(spos)[" + offset + "]")));
+    // End of what needs REVLib.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // args.add(Arguments.of(makePivotSparkFlex(Degrees.of(45), "SparkFlex(spos)[" + offset + "]")));
+    // End of what needs REVLib.
+    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+    // args.add(Arguments.of(makePivotTalonFXS(Degrees.of(45), "TalonFXS(spos)[" + offset + "]")));
+    // End of what needs Phoenix 6.
+    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+    // args.add(Arguments.of(makePivotTalonFX(Degrees.of(45), "TalonFX(spos)[" + offset + "]")));
+    // End of what needs Phoenix 6.
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // args.add(Arguments.of(makePivotNova(Degrees.of(45), "Nova(spos)[" + offset + "]")));
+    // End of what needs ThriftyLib.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // args.add(Arguments.of(makePivotA301(Degrees.of(45), "A301(spos)[" + offset + "]")));
+    // End of what needs REVLib.
     return args.stream();
   }
 
@@ -877,155 +877,155 @@ public class MechanismLimitTest {
   // Starting position out-of-bounds exception tests
   // ──────────────────────────────────────────────
 
-  // vendor:rev
-  @Test
-  void testPivotThrowsWhenStartingPositionBelowLowerLimit() {
-    SmartMotorController motor =
-        setupTestSubsystem(
-            new SparkWrapper(
-                DeviceCreator.createSparkMax(),
-                DCMotor.getNeo(1),
-                ((yams.commands2.config.SmartMotorControllerConfig)
-                        pivotBase().withStartingPosition(Degrees.of(-200)))
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())));
-    try {
-      assertThrows(
-          PivotConfigurationException.class,
-          () ->
-              new Pivot(
-                  new PivotConfig().withHardLimits(Degrees.of(-100), Degrees.of(150)), motor));
-    } finally {
-      closeSMC(motor);
-    }
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void testPivotThrowsWhenStartingPositionBelowLowerLimit() {
+    // SmartMotorController motor =
+        // setupTestSubsystem(
+            // new SparkWrapper(
+                // DeviceCreator.createSparkMax(),
+                // DCMotor.getNeo(1),
+                // ((yams.commands2.config.SmartMotorControllerConfig)
+                        // pivotBase().withStartingPosition(Degrees.of(-200)))
+                    // .withSubsystem(new SmartMotorControllerTestSubsystem())));
+    // try {
+      // assertThrows(
+          // PivotConfigurationException.class,
+          // () ->
+              // new Pivot(
+                  // new PivotConfig().withHardLimits(Degrees.of(-100), Degrees.of(150)), motor));
+    // } finally {
+      // closeSMC(motor);
+    // }
+  // }
+  // End of what needs REVLib.
 
-  // vendor:rev
-  @Test
-  void testPivotThrowsWhenStartingPositionAboveUpperLimit() {
-    SmartMotorController motor =
-        setupTestSubsystem(
-            new SparkWrapper(
-                DeviceCreator.createSparkMax(),
-                DCMotor.getNeo(1),
-                ((yams.commands2.config.SmartMotorControllerConfig)
-                        pivotBase().withStartingPosition(Degrees.of(200)))
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())));
-    try {
-      assertThrows(
-          PivotConfigurationException.class,
-          () ->
-              new Pivot(
-                  new PivotConfig().withHardLimits(Degrees.of(-100), Degrees.of(150)), motor));
-    } finally {
-      closeSMC(motor);
-    }
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void testPivotThrowsWhenStartingPositionAboveUpperLimit() {
+    // SmartMotorController motor =
+        // setupTestSubsystem(
+            // new SparkWrapper(
+                // DeviceCreator.createSparkMax(),
+                // DCMotor.getNeo(1),
+                // ((yams.commands2.config.SmartMotorControllerConfig)
+                        // pivotBase().withStartingPosition(Degrees.of(200)))
+                    // .withSubsystem(new SmartMotorControllerTestSubsystem())));
+    // try {
+      // assertThrows(
+          // PivotConfigurationException.class,
+          // () ->
+              // new Pivot(
+                  // new PivotConfig().withHardLimits(Degrees.of(-100), Degrees.of(150)), motor));
+    // } finally {
+      // closeSMC(motor);
+    // }
+  // }
+  // End of what needs REVLib.
 
-  // vendor:rev
-  @Test
-  void testArmThrowsWhenStartingPositionBelowLowerLimit() {
-    SmartMotorController motor =
-        setupTestSubsystem(
-            new SparkWrapper(
-                DeviceCreator.createSparkMax(),
-                DCMotor.getNeo(1),
-                ((yams.commands2.config.SmartMotorControllerConfig)
-                        armBase().withStartingPosition(Degrees.of(-200)))
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())));
-    try {
-      assertThrows(
-          ArmConfigurationException.class,
-          () ->
-              new Arm(
-                  new ArmConfig()
-                      .withLength(Inches.of(4))
-                      .withHardLimits(Degrees.of(-100), Degrees.of(200)),
-                  motor));
-    } finally {
-      closeSMC(motor);
-    }
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void testArmThrowsWhenStartingPositionBelowLowerLimit() {
+    // SmartMotorController motor =
+        // setupTestSubsystem(
+            // new SparkWrapper(
+                // DeviceCreator.createSparkMax(),
+                // DCMotor.getNeo(1),
+                // ((yams.commands2.config.SmartMotorControllerConfig)
+                        // armBase().withStartingPosition(Degrees.of(-200)))
+                    // .withSubsystem(new SmartMotorControllerTestSubsystem())));
+    // try {
+      // assertThrows(
+          // ArmConfigurationException.class,
+          // () ->
+              // new Arm(
+                  // new ArmConfig()
+                      // .withLength(Inches.of(4))
+                      // .withHardLimits(Degrees.of(-100), Degrees.of(200)),
+                  // motor));
+    // } finally {
+      // closeSMC(motor);
+    // }
+  // }
+  // End of what needs REVLib.
 
-  // vendor:rev
-  @Test
-  void testArmThrowsWhenStartingPositionAboveUpperLimit() {
-    SmartMotorController motor =
-        setupTestSubsystem(
-            new SparkWrapper(
-                DeviceCreator.createSparkMax(),
-                DCMotor.getNeo(1),
-                ((yams.commands2.config.SmartMotorControllerConfig)
-                        armBase().withStartingPosition(Degrees.of(300)))
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())));
-    try {
-      assertThrows(
-          ArmConfigurationException.class,
-          () ->
-              new Arm(
-                  new ArmConfig()
-                      .withLength(Inches.of(4))
-                      .withHardLimits(Degrees.of(-100), Degrees.of(200)),
-                  motor));
-    } finally {
-      closeSMC(motor);
-    }
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void testArmThrowsWhenStartingPositionAboveUpperLimit() {
+    // SmartMotorController motor =
+        // setupTestSubsystem(
+            // new SparkWrapper(
+                // DeviceCreator.createSparkMax(),
+                // DCMotor.getNeo(1),
+                // ((yams.commands2.config.SmartMotorControllerConfig)
+                        // armBase().withStartingPosition(Degrees.of(300)))
+                    // .withSubsystem(new SmartMotorControllerTestSubsystem())));
+    // try {
+      // assertThrows(
+          // ArmConfigurationException.class,
+          // () ->
+              // new Arm(
+                  // new ArmConfig()
+                      // .withLength(Inches.of(4))
+                      // .withHardLimits(Degrees.of(-100), Degrees.of(200)),
+                  // motor));
+    // } finally {
+      // closeSMC(motor);
+    // }
+  // }
+  // End of what needs REVLib.
 
-  // vendor:rev
-  @Test
-  void testElevatorThrowsWhenStartingHeightBelowMinimum() {
-    SmartMotorController motor =
-        setupTestSubsystem(
-            new SparkWrapper(
-                DeviceCreator.createSparkMax(),
-                DCMotor.getNeo(1),
-                ((yams.commands2.config.SmartMotorControllerConfig) elevatorBase())
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())
-                    .withStartingPosition(Meters.of(-1))));
-    try {
-      assertThrows(
-          SmartMotorControllerConfigurationException.class,
-          () ->
-              new Elevator(
-                  new ElevatorConfig()
-                      .withHardLimits(Meters.of(0), Meters.of(6))
-                      .withCarriageWeight(Pounds.of(16)),
-                  motor));
-    } finally {
-      closeSMC(motor);
-    }
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void testElevatorThrowsWhenStartingHeightBelowMinimum() {
+    // SmartMotorController motor =
+        // setupTestSubsystem(
+            // new SparkWrapper(
+                // DeviceCreator.createSparkMax(),
+                // DCMotor.getNeo(1),
+                // ((yams.commands2.config.SmartMotorControllerConfig) elevatorBase())
+                    // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                    // .withStartingPosition(Meters.of(-1))));
+    // try {
+      // assertThrows(
+          // SmartMotorControllerConfigurationException.class,
+          // () ->
+              // new Elevator(
+                  // new ElevatorConfig()
+                      // .withHardLimits(Meters.of(0), Meters.of(6))
+                      // .withCarriageWeight(Pounds.of(16)),
+                  // motor));
+    // } finally {
+      // closeSMC(motor);
+    // }
+  // }
+  // End of what needs REVLib.
 
-  // vendor:rev
-  @Test
-  void testElevatorThrowsWhenStartingHeightAboveMaximum() {
-    SmartMotorController motor =
-        setupTestSubsystem(
-            new SparkWrapper(
-                DeviceCreator.createSparkMax(),
-                DCMotor.getNeo(1),
-                ((yams.commands2.config.SmartMotorControllerConfig) elevatorBase())
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())
-                    .withStartingPosition(Meters.of(7))));
-    try {
-      assertThrows(
-          SmartMotorControllerConfigurationException.class,
-          () ->
-              new Elevator(
-                  new ElevatorConfig()
-                      .withHardLimits(Meters.of(0), Meters.of(6))
-                      .withCarriageWeight(Pounds.of(16)),
-                  motor));
-    } finally {
-      closeSMC(motor);
-    }
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void testElevatorThrowsWhenStartingHeightAboveMaximum() {
+    // SmartMotorController motor =
+        // setupTestSubsystem(
+            // new SparkWrapper(
+                // DeviceCreator.createSparkMax(),
+                // DCMotor.getNeo(1),
+                // ((yams.commands2.config.SmartMotorControllerConfig) elevatorBase())
+                    // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                    // .withStartingPosition(Meters.of(7))));
+    // try {
+      // assertThrows(
+          // SmartMotorControllerConfigurationException.class,
+          // () ->
+              // new Elevator(
+                  // new ElevatorConfig()
+                      // .withHardLimits(Meters.of(0), Meters.of(6))
+                      // .withCarriageWeight(Pounds.of(16)),
+                  // motor));
+    // } finally {
+      // closeSMC(motor);
+    // }
+  // }
+  // End of what needs REVLib.
 
   // ──────────────────────────────────────────────
   // Lifecycle

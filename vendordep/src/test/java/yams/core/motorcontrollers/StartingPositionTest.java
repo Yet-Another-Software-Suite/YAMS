@@ -80,10 +80,10 @@ public class StartingPositionTest {
   private static Stream<Case> createCases() {
     final List<Case> cases = new ArrayList<>();
     final List<Feedback> feedbacks = new ArrayList<>();
-    for (RelativeFeedback relative : RelativeFeedback.available()) {
+    for (RelativeFeedback relative : RelativeFeedback.values()) {
       feedbacks.add(new Feedback(relative, null));
     }
-    for (QuadratureEncoder absoluteEncoder : QuadratureEncoder.available()) {
+    for (QuadratureEncoder absoluteEncoder : QuadratureEncoder.values()) {
       feedbacks.add(new Feedback(null, absoluteEncoder));
     }
     for (Feedback feedback : feedbacks) {

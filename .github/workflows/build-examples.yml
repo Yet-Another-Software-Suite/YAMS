@@ -31,7 +31,7 @@ jobs:
       - name: List java examples with unit tests
         id: list
         # The examples/commands2 and examples/commands3 projects with their own unit tests, as a JSON
-        # array for the matrix. Examples whose vendor libraries have no beta release yet are skipped.
+        # array for the matrix. The examples in the Makefile's DISABLED_PROJECTS are skipped.
         run: |
           set -o pipefail
           make --no-print-directory list-skipped

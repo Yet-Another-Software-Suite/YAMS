@@ -9,17 +9,17 @@ import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.Seconds;
 
-import com.ctre.phoenix6.configs.CANcoderConfiguration; // vendor:ctre
-import com.ctre.phoenix6.configs.CANdiConfiguration; // vendor:ctre
-import com.ctre.phoenix6.hardware.CANcoder; // vendor:ctre
-import com.ctre.phoenix6.hardware.CANdi; // vendor:ctre
-import com.revrobotics.encoder.DetachedEncoder; // vendor:rev
-import com.revrobotics.spark.A301; // vendor:rev
-import com.revrobotics.spark.SparkBase; // vendor:rev
-import com.revrobotics.spark.SparkFlex; // vendor:rev
-import com.revrobotics.spark.SparkMax; // vendor:rev
-import com.thrifty.canEncoder.CanEncoder; // vendor:thrifty
-import com.thrifty.core.Motor.FeedbackSensorType; // vendor:thrifty
+// import com.ctre.phoenix6.configs.CANcoderConfiguration; // Needs Phoenix 6
+// import com.ctre.phoenix6.configs.CANdiConfiguration; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.CANcoder; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.CANdi; // Needs Phoenix 6
+// import com.revrobotics.encoder.DetachedEncoder; // Needs REVLib
+// import com.revrobotics.spark.A301; // Needs REVLib
+// import com.revrobotics.spark.SparkBase; // Needs REVLib
+// import com.revrobotics.spark.SparkFlex; // Needs REVLib
+// import com.revrobotics.spark.SparkMax; // Needs REVLib
+// import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
+// import com.thrifty.core.Motor.FeedbackSensorType; // Needs ThriftyLib
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
@@ -87,13 +87,13 @@ public class AbsoluteEncoderRangeTest {
 
   private static Stream<Case> createCases() {
     final List<Case> cases = new ArrayList<>();
-    for (QuadratureEncoder encoder : QuadratureEncoder.available()) {
+    for (QuadratureEncoder encoder : QuadratureEncoder.values()) {
       for (Controller controller : Controller.values()) {
         for (Angle wrappingMax : new Angle[] {Rotations.of(0.5), Rotations.of(1)}) {
           // A Nova closing its own loop on an absolute encoder reads it over [0, 1) rotations only;
           // it runs an exponential profile and an LQR on the SystemCore, which takes either.
           final boolean novaClosedLoop =
-              (encoder == QuadratureEncoder.NOVA_ABSOLUTE || encoder == QuadratureEncoder.NOVA_CAN)
+              encoder.name().startsWith("NOVA")
                   && (controller == Controller.PID || controller == Controller.TRAPEZOIDAL_PROFILE);
           if (novaClosedLoop && wrappingMax.isEquivalent(Rotations.of(0.5))) {
             continue;
@@ -111,65 +111,65 @@ public class AbsoluteEncoderRangeTest {
     final String name = testCase.name();
     final double point = testCase.wrappingMax().in(Rotations);
     final Object encoder = smc.getConfig().getExternalEncoder().orElseThrow();
-    // vendor:ctre
-    if (encoder instanceof CANcoder cancoder) {
-      final CANcoderConfiguration config = new CANcoderConfiguration();
-      DeviceCreator.refreshConfig(() -> cancoder.getConfigurator().refresh(config, 1.0));
-      assertEquals(
-          point,
-          config.MagnetSensor.AbsoluteSensorDiscontinuityPoint,
-          1e-9,
-          name + ": CANcoder AbsoluteSensorDiscontinuityPoint");
-      return;
-    }
-    if (encoder instanceof CANdi candi) {
-      final CANdiConfiguration config = new CANdiConfiguration();
-      DeviceCreator.refreshConfig(() -> candi.getConfigurator().refresh(config, 1.0));
-      assertEquals(
-          point,
-          config.PWM1.AbsoluteSensorDiscontinuityPoint,
-          1e-9,
-          name + ": CANdi AbsoluteSensorDiscontinuityPoint");
-      return;
-    }
-    // end vendor:ctre
-    // vendor:thrifty
-    if (encoder instanceof CanEncoder || encoder == FeedbackSensorType.ABS) {
-      // A Nova's encoders have no range of their own: its wrapper wraps their readings, which the
-      // test checks below.
-      return;
-    }
-    // end vendor:thrifty
-    // vendor:rev
-    if (encoder instanceof A301) {
-      // An A301's encoder has no range of its own either.
-      return;
-    }
-    if (encoder instanceof DetachedEncoder detachedEncoder) {
-      assertEquals(
-          point == 0.5,
-          detachedEncoder.detachedEncoderAccessor.isDutyCycleZeroCentered(),
-          name + ": CAN encoder zero-centered");
-    } else {
-      // REVLib's range offset is the middle of the range the encoder reports.
-      final SparkBase spark = (SparkBase) smc.getMotorController(); // vendor:rev
-      final double[] rangeOffset = new double[1];
-      assertTrue(
-          AbsoluteEncoderCases.eventually(
-              () -> {
-                rangeOffset[0] =
-                    spark instanceof SparkMax sparkMax
-                        ? sparkMax.configAccessor.absoluteEncoder.getRangeOffset()
-                        : ((SparkFlex) spark).configAccessor.absoluteEncoder.getRangeOffset();
-                return Math.abs(rangeOffset[0] - (point - 0.5)) < 1e-6;
-              }),
-          name
-              + ": SPARK absolute encoder range offset expected "
-              + (point - 0.5)
-              + " but was "
-              + rangeOffset[0]);
-    }
-    // end vendor:rev
+    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+    // if (encoder instanceof CANcoder cancoder) {
+      // final CANcoderConfiguration config = new CANcoderConfiguration();
+      // DeviceCreator.refreshConfig(() -> cancoder.getConfigurator().refresh(config, 1.0));
+      // assertEquals(
+          // point,
+          // config.MagnetSensor.AbsoluteSensorDiscontinuityPoint,
+          // 1e-9,
+          // name + ": CANcoder AbsoluteSensorDiscontinuityPoint");
+      // return;
+    // }
+    // if (encoder instanceof CANdi candi) {
+      // final CANdiConfiguration config = new CANdiConfiguration();
+      // DeviceCreator.refreshConfig(() -> candi.getConfigurator().refresh(config, 1.0));
+      // assertEquals(
+          // point,
+          // config.PWM1.AbsoluteSensorDiscontinuityPoint,
+          // 1e-9,
+          // name + ": CANdi AbsoluteSensorDiscontinuityPoint");
+      // return;
+    // }
+    // End of what needs Phoenix 6.
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // if (encoder instanceof CanEncoder || encoder == FeedbackSensorType.ABS) {
+      // // A Nova's encoders have no range of their own: its wrapper wraps their readings, which the
+      // // test checks below.
+      // return;
+    // }
+    // End of what needs ThriftyLib.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // if (encoder instanceof A301) {
+      // // An A301's encoder has no range of its own either.
+      // return;
+    // }
+    // if (encoder instanceof DetachedEncoder detachedEncoder) {
+      // assertEquals(
+          // point == 0.5,
+          // detachedEncoder.detachedEncoderAccessor.isDutyCycleZeroCentered(),
+          // name + ": CAN encoder zero-centered");
+    // } else {
+      // // REVLib's range offset is the middle of the range the encoder reports.
+      // // final SparkBase spark = (SparkBase) smc.getMotorController(); // Needs REVLib
+      // final double[] rangeOffset = new double[1];
+      // assertTrue(
+          // AbsoluteEncoderCases.eventually(
+              // () -> {
+                // rangeOffset[0] =
+                    // spark instanceof SparkMax sparkMax
+                        // ? sparkMax.configAccessor.absoluteEncoder.getRangeOffset()
+                        // : ((SparkFlex) spark).configAccessor.absoluteEncoder.getRangeOffset();
+                // return Math.abs(rangeOffset[0] - (point - 0.5)) < 1e-6;
+              // }),
+          // name
+              // + ": SPARK absolute encoder range offset expected "
+              // + (point - 0.5)
+              // + " but was "
+              // + rangeOffset[0]);
+    // }
+    // End of what needs REVLib.
   }
 
   @ParameterizedTest(name = "{0}")

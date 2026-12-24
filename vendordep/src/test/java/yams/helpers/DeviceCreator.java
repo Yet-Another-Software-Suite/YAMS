@@ -9,22 +9,22 @@ import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.MetersPerSecondPerSecond;
 import static org.wpilib.units.Units.Second;
 
-import com.ctre.phoenix6.CANBus; // vendor:ctre
-import com.ctre.phoenix6.StatusCode; // vendor:ctre
-import com.ctre.phoenix6.hardware.CANcoder; // vendor:ctre
-import com.ctre.phoenix6.hardware.CANdi; // vendor:ctre
-import com.ctre.phoenix6.hardware.ParentDevice; // vendor:ctre
-import com.ctre.phoenix6.hardware.Pigeon2; // vendor:ctre
-import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
-import com.ctre.phoenix6.hardware.TalonFXS; // vendor:ctre
-import com.revrobotics.encoder.SplineEncoder; // vendor:rev
-import com.revrobotics.spark.A301; // vendor:rev
-import com.revrobotics.spark.SparkFlex; // vendor:rev
-import com.revrobotics.spark.SparkLowLevel.MotorType; // vendor:rev
-import com.revrobotics.spark.SparkMax; // vendor:rev
-import com.revrobotics.util.CANPorts; // vendor:rev
-import com.thrifty.canEncoder.CanEncoder; // vendor:thrifty
-import com.thrifty.nova.Nova; // vendor:thrifty
+// import com.ctre.phoenix6.CANBus; // Needs Phoenix 6
+// import com.ctre.phoenix6.StatusCode; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.CANcoder; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.CANdi; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.ParentDevice; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.Pigeon2; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+// import com.revrobotics.encoder.SplineEncoder; // Needs REVLib
+// import com.revrobotics.spark.A301; // Needs REVLib
+// import com.revrobotics.spark.SparkFlex; // Needs REVLib
+// import com.revrobotics.spark.SparkLowLevel.MotorType; // Needs REVLib
+// import com.revrobotics.spark.SparkMax; // Needs REVLib
+// import com.revrobotics.util.CANPorts; // Needs REVLib
+// import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import org.wpilib.hardware.bus.CANPort;
@@ -71,33 +71,33 @@ public class DeviceCreator {
     CANPort.CAN_S0, CANPort.CAN_S1, CANPort.CAN_S2, CANPort.CAN_S3, CANPort.CAN_S4
   };
 
-  // vendor:rev
-  public static SparkMax createSparkMax() {
-    int id = revId.getAndIncrement();
-    if (id > MAX_REV_ID) {
-      revId.setRelease(1);
-      System.err.println("Warning: used maximum device IDs, resetting to 0");
-    }
-    return new SparkMax(CANPorts.fromBusId(1), id, MotorType.kBrushless);
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // public static SparkMax createSparkMax() {
+    // int id = revId.getAndIncrement();
+    // if (id > MAX_REV_ID) {
+      // revId.setRelease(1);
+      // System.err.println("Warning: used maximum device IDs, resetting to 0");
+    // }
+    // return new SparkMax(CANPorts.fromBusId(1), id, MotorType.kBrushless);
+  // }
 
-  public static SparkFlex createSparkFlex() {
-    int id = revId.getAndIncrement();
-    if (id > MAX_REV_ID) {
-      revId.setRelease(1);
-      System.err.println("Warning: used maximum device IDs, resetting to 0");
-    }
-    return new SparkFlex(CANPorts.fromBusId(1), id, MotorType.kBrushless);
-  }
+  // public static SparkFlex createSparkFlex() {
+    // int id = revId.getAndIncrement();
+    // if (id > MAX_REV_ID) {
+      // revId.setRelease(1);
+      // System.err.println("Warning: used maximum device IDs, resetting to 0");
+    // }
+    // return new SparkFlex(CANPorts.fromBusId(1), id, MotorType.kBrushless);
+  // }
 
-  /** Next A301 CAN ID. Like SPARKs, simulated A301s take any ID, so none is reused in a run. */
-  private static final AtomicInteger a301Id = new AtomicInteger(1);
+  // /** Next A301 CAN ID. Like SPARKs, simulated A301s take any ID, so none is reused in a run. */
+  // private static final AtomicInteger a301Id = new AtomicInteger(1);
 
-  /** Create an A301, on a bus no other device uses. */
-  public static A301 createA301() {
-    return new A301(CANPorts.fromBusId(2), a301Id.getAndIncrement());
-  }
-  // end vendor:rev
+  // /** Create an A301, on a bus no other device uses. */
+  // public static A301 createA301() {
+    // return new A301(CANPorts.fromBusId(2), a301Id.getAndIncrement());
+  // }
+  // End of what needs REVLib.
 
   /**
    * Motor rotations per output shaft rotation of the A301's 64:1 gearbox, for arms and general use.
@@ -144,117 +144,117 @@ public class DeviceCreator {
     return cfg;
   }
 
-  // vendor:rev
-  // Creates an encoder a SPARK reads over CAN. REVLib's only detached encoder model is the
-  // MAXSpline
-  // QuadratureEncoder.
-  // Detached encoders take CAN IDs 1 to 62 and are closed by the test that creates them, so their
-  // IDs
-  // are reused.
-  public static SplineEncoder createDetachedEncoder() {
-    return new SplineEncoder(
-        CANPorts.fromBusId(1), detachedId.getAndIncrement() % MAX_DETACHED_ID + 1);
-  }
-  // end vendor:rev
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // // Creates an encoder a SPARK reads over CAN. REVLib's only detached encoder model is the
+  // // MAXSpline
+  // // QuadratureEncoder.
+  // // Detached encoders take CAN IDs 1 to 62 and are closed by the test that creates them, so their
+  // // IDs
+  // // are reused.
+  // public static SplineEncoder createDetachedEncoder() {
+    // return new SplineEncoder(
+        // CANPorts.fromBusId(1), detachedId.getAndIncrement() % MAX_DETACHED_ID + 1);
+  // }
+  // End of what needs REVLib.
 
-  // vendor:ctre
-  public static TalonFX createTalonFX() {
-    final int device = ctreId.getAndIncrement();
-    return fresh(new TalonFX(ctreDeviceId(device), ctreBus(device)));
-  }
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // public static TalonFX createTalonFX() {
+    // final int device = ctreId.getAndIncrement();
+    // return fresh(new TalonFX(ctreDeviceId(device), ctreBus(device)));
+  // }
 
-  public static TalonFXS createTalonFXS() {
-    final int device = ctreId.getAndIncrement();
-    return fresh(new TalonFXS(ctreDeviceId(device), ctreBus(device)));
-  }
-  // end vendor:ctre
+  // public static TalonFXS createTalonFXS() {
+    // final int device = ctreId.getAndIncrement();
+    // return fresh(new TalonFXS(ctreDeviceId(device), ctreBus(device)));
+  // }
+  // End of what needs Phoenix 6.
 
-  // vendor:thrifty
-  /**
-   * Create a Thrifty Nova. Like CTRE devices, every CAN ID of a bus is used before the next bus, so
-   * no two Novas in a run share a bus and ID until all of them are used.
-   */
-  public static Nova createNova() {
-    final int device = thriftyId.getAndIncrement();
-    final int idsPerBus = MAX_THRIFTY_ID + 1;
-    if (device > 0 && device % (idsPerBus * kThriftyBuses) == 0) {
-      System.err.println("Warning: used every Thrifty device ID on every bus, reusing them");
-    }
-    return new Nova(
-        device / idsPerBus % kThriftyBuses,
-        device % idsPerBus,
-        com.thrifty.core.Motor.MotorType.NEO);
-  }
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // /**
+   // * Create a Thrifty Nova. Like CTRE devices, every CAN ID of a bus is used before the next bus, so
+   // * no two Novas in a run share a bus and ID until all of them are used.
+   // */
+  // public static Nova createNova() {
+    // final int device = thriftyId.getAndIncrement();
+    // final int idsPerBus = MAX_THRIFTY_ID + 1;
+    // if (device > 0 && device % (idsPerBus * kThriftyBuses) == 0) {
+      // System.err.println("Warning: used every Thrifty device ID on every bus, reusing them");
+    // }
+    // return new Nova(
+        // device / idsPerBus % kThriftyBuses,
+        // device % idsPerBus,
+        // com.thrifty.core.Motor.MotorType.NEO);
+  // }
 
-  /**
-   * Create a Thrifty CAN QuadratureEncoder. CAN encoders take their buses and IDs in turn like
-   * {@link #createNova()}, from a counter of their own, so no two in a run share a bus and ID until
-   * all of them are used. ThriftyLib's simulation does not link a CAN encoder to a Nova, so it need
-   * not share the Nova's bus.
-   */
-  public static CanEncoder createCanEncoder() {
-    final int device = thriftyEncoderId.getAndIncrement();
-    final int idsPerBus = MAX_THRIFTY_ID + 1;
-    if (device > 0 && device % (idsPerBus * kThriftyBuses) == 0) {
-      System.err.println("Warning: used every Thrifty CAN encoder ID on every bus, reusing them");
-    }
-    return new CanEncoder(device / idsPerBus % kThriftyBuses, device % idsPerBus);
-  }
-  // end vendor:thrifty
+  // /**
+   // * Create a Thrifty CAN QuadratureEncoder. CAN encoders take their buses and IDs in turn like
+   // * {@link #createNova()}, from a counter of their own, so no two in a run share a bus and ID until
+   // * all of them are used. ThriftyLib's simulation does not link a CAN encoder to a Nova, so it need
+   // * not share the Nova's bus.
+   // */
+  // public static CanEncoder createCanEncoder() {
+    // final int device = thriftyEncoderId.getAndIncrement();
+    // final int idsPerBus = MAX_THRIFTY_ID + 1;
+    // if (device > 0 && device % (idsPerBus * kThriftyBuses) == 0) {
+      // System.err.println("Warning: used every Thrifty CAN encoder ID on every bus, reusing them");
+    // }
+    // return new CanEncoder(device / idsPerBus % kThriftyBuses, device % idsPerBus);
+  // }
+  // End of what needs ThriftyLib.
 
-  // vendor:ctre
-  public static Pigeon2 createPigeon2() {
-    final int device = ctreId.getAndIncrement();
-    return fresh(new Pigeon2(ctreDeviceId(device), ctreBus(device)));
-  }
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // public static Pigeon2 createPigeon2() {
+    // final int device = ctreId.getAndIncrement();
+    // return fresh(new Pigeon2(ctreDeviceId(device), ctreBus(device)));
+  // }
 
-  /**
-   * Start a CTRE device from its default status signal frequencies, in case an earlier device with
-   * its bus and ID was {@link #silence(Object) silenced}.
-   */
-  private static <T extends ParentDevice> T fresh(T device) {
-    device.resetSignalFrequencies();
-    return device;
-  }
+  // /**
+   // * Start a CTRE device from its default status signal frequencies, in case an earlier device with
+   // * its bus and ID was {@link #silence(Object) silenced}.
+   // */
+  // private static <T extends ParentDevice> T fresh(T device) {
+    // device.resetSignalFrequencies();
+    // return device;
+  // }
 
-  /** CAN ID of the {@code device}th CTRE device. */
-  private static int ctreDeviceId(int device) {
-    return device % MAX_CTRE_ID + 1;
-  }
+  // /** CAN ID of the {@code device}th CTRE device. */
+  // private static int ctreDeviceId(int device) {
+    // return device % MAX_CTRE_ID + 1;
+  // }
 
-  /**
-   * CAN bus of the {@code device}th CTRE device: every bus's IDs are used before the next bus, so
-   * no two devices in a run share a bus and ID until all of them are used. A simulated device keeps
-   * its state for the rest of the run, and a later device with its bus and ID would start from it.
-   */
-  private static CANBus ctreBus(int device) {
-    final int bus = device / MAX_CTRE_ID % kCtreBuses.length;
-    if (device > 0 && device % (MAX_CTRE_ID * kCtreBuses.length) == 0) {
-      System.err.println("Warning: used every CTRE device ID on every bus, reusing them");
-    }
-    return new CANBus(kCtreBuses[bus]);
-  }
+  // /**
+   // * CAN bus of the {@code device}th CTRE device: every bus's IDs are used before the next bus, so
+   // * no two devices in a run share a bus and ID until all of them are used. A simulated device keeps
+   // * its state for the rest of the run, and a later device with its bus and ID would start from it.
+   // */
+  // private static CANBus ctreBus(int device) {
+    // final int bus = device / MAX_CTRE_ID % kCtreBuses.length;
+    // if (device > 0 && device % (MAX_CTRE_ID * kCtreBuses.length) == 0) {
+      // System.err.println("Warning: used every CTRE device ID on every bus, reusing them");
+    // }
+    // return new CANBus(kCtreBuses[bus]);
+  // }
 
-  // Creates a CANcoder sharing the same CAN ID as the given TalonFX.
-  public static CANcoder createCANcoderFor(TalonFX talon) {
-    return fresh(new CANcoder(talon.getDeviceID(), talon.getNetwork()));
-  }
+  // // Creates a CANcoder sharing the same CAN ID as the given TalonFX.
+  // public static CANcoder createCANcoderFor(TalonFX talon) {
+    // return fresh(new CANcoder(talon.getDeviceID(), talon.getNetwork()));
+  // }
 
-  // Creates a CANcoder sharing the same CAN ID as the given TalonFXS.
-  public static CANcoder createCANcoderFor(TalonFXS talon) {
-    return fresh(new CANcoder(talon.getDeviceID(), talon.getNetwork()));
-  }
+  // // Creates a CANcoder sharing the same CAN ID as the given TalonFXS.
+  // public static CANcoder createCANcoderFor(TalonFXS talon) {
+    // return fresh(new CANcoder(talon.getDeviceID(), talon.getNetwork()));
+  // }
 
-  // Creates a CANdi sharing the same CAN ID as the given TalonFX.
-  public static CANdi createCANdiFor(TalonFX talon) {
-    return fresh(new CANdi(talon.getDeviceID(), talon.getNetwork()));
-  }
+  // // Creates a CANdi sharing the same CAN ID as the given TalonFX.
+  // public static CANdi createCANdiFor(TalonFX talon) {
+    // return fresh(new CANdi(talon.getDeviceID(), talon.getNetwork()));
+  // }
 
-  // Creates a CANdi sharing the same CAN ID as the given TalonFXS.
-  public static CANdi createCANdiFor(TalonFXS talon) {
-    return fresh(new CANdi(talon.getDeviceID(), talon.getNetwork()));
-  }
-  // end vendor:ctre
+  // // Creates a CANdi sharing the same CAN ID as the given TalonFXS.
+  // public static CANdi createCANdiFor(TalonFXS talon) {
+    // return fresh(new CANdi(talon.getDeviceID(), talon.getNetwork()));
+  // }
+  // End of what needs Phoenix 6.
 
   /**
    * Stop a closed motor controller's CTRE devices, the Talon and its CANcoder or CANdi, from sending
@@ -275,14 +275,14 @@ public class DeviceCreator {
    * @param device Closed device. Devices of other vendors are left as they are.
    */
   public static void silence(Object device) {
-    // vendor:ctre
-    if (device instanceof ParentDevice ctreDevice) {
-      // Bus utilization optimization keeps the signals given an update frequency, as YAMS gives the
-      // signals it reads in simulation, so forget their frequencies first.
-      ctreDevice.resetSignalFrequencies();
-      ctreDevice.optimizeBusUtilization(0);
-    }
-    // end vendor:ctre
+    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+    // if (device instanceof ParentDevice ctreDevice) {
+      // // Bus utilization optimization keeps the signals given an update frequency, as YAMS gives the
+      // // signals it reads in simulation, so forget their frequencies first.
+      // ctreDevice.resetSignalFrequencies();
+      // ctreDevice.optimizeBusUtilization(0);
+    // }
+    // End of what needs Phoenix 6.
   }
 
   /**
@@ -291,30 +291,30 @@ public class DeviceCreator {
    * @param motorController The device, such as {@link SmartMotorController#getMotorController()}.
    */
   public static void closeMotorController(Object motorController) {
-    // vendor:rev
-    if (motorController instanceof SparkMax sparkMax) {
-      sparkMax.close();
-    }
-    if (motorController instanceof SparkFlex sparkFlex) {
-      sparkFlex.close();
-    }
-    if (motorController instanceof A301 a301) {
-      a301.close();
-    }
-    // end vendor:rev
-    // vendor:ctre
-    if (motorController instanceof TalonFXS talonFXS) {
-      talonFXS.close();
-    }
-    if (motorController instanceof TalonFX talonFX) {
-      talonFX.close();
-    }
-    // end vendor:ctre
-    // vendor:thrifty
-    if (motorController instanceof Nova nova) {
-      nova.close();
-    }
-    // end vendor:thrifty
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // if (motorController instanceof SparkMax sparkMax) {
+      // sparkMax.close();
+    // }
+    // if (motorController instanceof SparkFlex sparkFlex) {
+      // sparkFlex.close();
+    // }
+    // if (motorController instanceof A301 a301) {
+      // a301.close();
+    // }
+    // End of what needs REVLib.
+    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+    // if (motorController instanceof TalonFXS talonFXS) {
+      // talonFXS.close();
+    // }
+    // if (motorController instanceof TalonFX talonFX) {
+      // talonFX.close();
+    // }
+    // End of what needs Phoenix 6.
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // if (motorController instanceof Nova nova) {
+      // nova.close();
+    // }
+    // End of what needs ThriftyLib.
   }
 
   /**
@@ -387,27 +387,27 @@ public class DeviceCreator {
     return isWrapper(smc, "TalonFXSWrapper");
   }
 
-  // vendor:ctre
-  /**
-   * Read a CTRE device's configuration, retrying while it times out. A loaded machine can take
-   * longer than Phoenix's default timeout to answer, which leaves the configuration read as its
-   * defaults.
-   *
-   * @param read Reads the configuration with a timeout, such as
-   *             {@code () -> talon.getConfigurator().refresh(config, 1.0)}.
-   * @throws AssertionError if no read succeeds.
-   */
-  public static void refreshConfig(Supplier<StatusCode> read) {
-    StatusCode status = StatusCode.OK;
-    for (int attempt = 0; attempt < 5; attempt++) {
-      status = read.get();
-      if (status.isOK()) {
-        return;
-      }
-    }
-    throw new AssertionError("Could not read the device's configuration: " + status);
-  }
-  // end vendor:ctre
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // /**
+   // * Read a CTRE device's configuration, retrying while it times out. A loaded machine can take
+   // * longer than Phoenix's default timeout to answer, which leaves the configuration read as its
+   // * defaults.
+   // *
+   // * @param read Reads the configuration with a timeout, such as
+   // *             {@code () -> talon.getConfigurator().refresh(config, 1.0)}.
+   // * @throws AssertionError if no read succeeds.
+   // */
+  // public static void refreshConfig(Supplier<StatusCode> read) {
+    // StatusCode status = StatusCode.OK;
+    // for (int attempt = 0; attempt < 5; attempt++) {
+      // status = read.get();
+      // if (status.isOK()) {
+        // return;
+      // }
+    // }
+    // throw new AssertionError("Could not read the device's configuration: " + status);
+  // }
+  // End of what needs Phoenix 6.
 
   /**
    * Give a config for a Nova the motion profile its feedforward needs, as a Nova applies a

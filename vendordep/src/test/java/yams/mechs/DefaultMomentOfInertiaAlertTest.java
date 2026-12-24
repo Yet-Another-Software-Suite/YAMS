@@ -9,11 +9,11 @@ import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Inches;
 import static org.wpilib.units.Units.Pounds;
 
-import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
-import com.ctre.phoenix6.hardware.TalonFXS; // vendor:ctre
-import com.revrobotics.spark.A301; // vendor:rev
-import com.revrobotics.spark.SparkMax; // vendor:rev
-import com.thrifty.nova.Nova; // vendor:thrifty
+// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+// import com.revrobotics.spark.A301; // Needs REVLib
+// import com.revrobotics.spark.SparkMax; // Needs REVLib
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.Arrays;
 import java.util.function.Function;
 import java.util.stream.Stream;
@@ -34,11 +34,11 @@ import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.A301Wrapper; // vendor:rev
-import yams.core.motorcontrollers.local.NovaWrapper; // vendor:thrifty
-import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
-import yams.core.motorcontrollers.remote.TalonFXSWrapper; // vendor:ctre
-import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
+// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
+// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -73,27 +73,27 @@ class DefaultMomentOfInertiaAlertTest {
 
   static Stream<Arguments> motorControllers() {
     return Arrays.stream(new Arguments[] {
-      // vendor:rev
-      Arguments.of("Spark", (Function<SmartMotorControllerConfig, SmartMotorController>)
-          cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)),
-      // end vendor:rev
-      // vendor:ctre
-      Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>)
-          cfg -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)),
-      // end vendor:ctre
-      // vendor:ctre
-      Arguments.of("TalonFXS", (Function<SmartMotorControllerConfig, SmartMotorController>)
-          cfg -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)),
-      // end vendor:ctre
-      // vendor:thrifty
-      Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>)
-          cfg -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
-              DeviceCreator.withNovaProfile(cfg, false))),
-      // end vendor:thrifty
-      // vendor:rev
-      Arguments.of("A301", (Function<SmartMotorControllerConfig, SmartMotorController>)
-          cfg -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg))),
-      // end vendor:rev
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // Arguments.of("Spark", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          // cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)),
+      // End of what needs REVLib.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          // cfg -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)),
+      // End of what needs Phoenix 6.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // Arguments.of("TalonFXS", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          // cfg -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)),
+      // End of what needs Phoenix 6.
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          // cfg -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
+              // DeviceCreator.withNovaProfile(cfg, false))),
+      // End of what needs ThriftyLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // Arguments.of("A301", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          // cfg -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg))),
+      // End of what needs REVLib.
     });
   }
 

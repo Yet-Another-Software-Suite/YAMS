@@ -15,13 +15,12 @@ import static org.wpilib.units.Units.Pounds;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
-import com.revrobotics.spark.A301; // vendor:rev
-import com.revrobotics.spark.SparkFlex; // vendor:rev
-import com.revrobotics.spark.SparkMax; // vendor:rev
-import com.thrifty.nova.Nova; // vendor:thrifty
+// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
+import com.revrobotics.spark.A301;
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkMax;
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.Arrays;
-import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterEach;
@@ -45,13 +44,12 @@ import yams.core.mechanisms.config.PivotConfig;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.A301Wrapper; // vendor:rev
-import yams.core.motorcontrollers.local.NovaWrapper; // vendor:thrifty
-import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
-import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
+import yams.core.motorcontrollers.local.A301Wrapper;
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.SparkWrapper;
+// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
-import yams.helpers.Vendors;
 import yams.helpers.MockHardwareExtension;
 import yams.helpers.SmartMotorControllerTestSubsystem;
 import yams.helpers.TestWithScheduler;
@@ -102,64 +100,51 @@ public class VoltageLiveTuningTest {
   }
 
   private static SmartMotorController sparkMax(SmartMotorControllerConfig cfg) {
-    SmartMotorController smc = null;
-    smc = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg); // vendor:rev
-    return smc;
+    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg);
   }
 
   private static SmartMotorController sparkFlex(SmartMotorControllerConfig cfg) {
-    SmartMotorController smc = null;
-    smc = new SparkWrapper(DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg); // vendor:rev
-    return smc;
+    return new SparkWrapper(DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg);
   }
 
-  private static SmartMotorController talonFX(SmartMotorControllerConfig cfg) {
-    SmartMotorController smc = null;
-    smc = new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg); // vendor:ctre
-    return smc;
-  }
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController talonFX(SmartMotorControllerConfig cfg) {
+    // return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg);
+  // }
+  // End of what needs Phoenix 6.
 
-  private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
-    SmartMotorController smc = null;
-    smc = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false)); // vendor:thrifty
-    return smc;
-  }
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
+    // return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false));
+  // }
+  // End of what needs ThriftyLib.
 
   private static SmartMotorController a301(SmartMotorControllerConfig cfg) {
-    SmartMotorController smc = null;
-    smc = new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg)); // vendor:rev
-    return smc;
+    return new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg));
   }
 
   private static Arguments pair(
       String name,
       Function<SmartMotorControllerConfig, SmartMotorController> leader,
       Function<SmartMotorControllerConfig, SmartMotorControllerConfig> leaderConfig,
-      Function<SmartMotorControllerConfig, SmartMotorController> follower,
-      String... vendors) {
-    // A pair of a vendor this build leaves out is left out too.
-    return Arrays.stream(vendors).allMatch(Vendors::has)
-        ? Arguments.of(name, leader, leaderConfig, follower)
-        : null;
+      Function<SmartMotorControllerConfig, SmartMotorController> follower) {
+    return Arguments.of(name, leader, leaderConfig, follower);
   }
 
   private static Stream<Arguments> leadersAndFollowers() {
     offset++;
     return Stream.of(
         // The closed loops run on the motor controllers.
-        pair("SPARK Flex leading a SPARK MAX", VoltageLiveTuningTest::sparkFlex, cfg -> cfg, VoltageLiveTuningTest::sparkMax,
-            Vendors.REV),
-        pair("TalonFX leading a SPARK MAX", VoltageLiveTuningTest::talonFX, cfg -> cfg, VoltageLiveTuningTest::sparkMax,
-            Vendors.CTRE, Vendors.REV),
+        pair("SPARK Flex leading a SPARK MAX", VoltageLiveTuningTest::sparkFlex, cfg -> cfg, VoltageLiveTuningTest::sparkMax),
+        // pair("TalonFX leading a SPARK MAX", VoltageLiveTuningTest::talonFX, cfg -> cfg, VoltageLiveTuningTest::sparkMax), // Needs Phoenix 6
         // The leader's closed loop runs on the SystemCore, and so does the Nova follower's.
-        pair("SPARK MAX with an exponential profile leading a Nova", VoltageLiveTuningTest::sparkMax, VoltageLiveTuningTest::exponentialProfile,
-            VoltageLiveTuningTest::nova, Vendors.REV, Vendors.THRIFTY),
+        // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+        // pair("SPARK MAX with an exponential profile leading a Nova", VoltageLiveTuningTest::sparkMax, VoltageLiveTuningTest::exponentialProfile,
+            // VoltageLiveTuningTest::nova),
+        // End of what needs ThriftyLib.
         // An A301's closed loop always runs on the SystemCore, as a leader or a follower.
-        pair("SPARK Flex leading an A301", VoltageLiveTuningTest::sparkFlex, cfg -> cfg, VoltageLiveTuningTest::a301,
-            Vendors.REV),
-        pair("A301 leading a SPARK MAX", VoltageLiveTuningTest::a301, cfg -> cfg, VoltageLiveTuningTest::sparkMax,
-            Vendors.REV))
-        .filter(Objects::nonNull);
+        pair("SPARK Flex leading an A301", VoltageLiveTuningTest::sparkFlex, cfg -> cfg, VoltageLiveTuningTest::a301),
+        pair("A301 leading a SPARK MAX", VoltageLiveTuningTest::a301, cfg -> cfg, VoltageLiveTuningTest::sparkMax));
   }
 
   /** A pivot on the motor controller, simulated and pumped by its test subsystem. */

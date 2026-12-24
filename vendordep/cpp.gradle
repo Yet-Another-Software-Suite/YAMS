@@ -21,7 +21,7 @@ tasks.whenTaskAdded { task ->
         // Print to the console as before, and write a JUnit report, which CI summarizes.
         def junitReport = project.layout.buildDirectory.file("test-results/catch2/${task.name}.xml").get().asFile
         task.args '--reporter', 'console', '--reporter', "JUnit::out=${junitReport}"
-        // A filter whose tests are all of vendors this build leaves out matches none.
+        // A filter whose tests are all left out matches none.
         task.args '--allow-running-no-tests'
         task.doFirst { junitReport.parentFile.mkdirs() }
         if (task.name.contains(wpi.platforms.desktop.toString().capitalize()) && task.name.contains('Debug')) {
@@ -71,8 +71,17 @@ model {
                     source {
                         srcDirs "$rootDir/../yams/cpp/src"
                         include '**/*.cpp'
-                        // Wrappers of vendors this build leaves out (see vendors.gradle).
-                        yamsMissingVendors.each { vendor -> exclude yamsVendors[vendor].cpp }
+                        // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib, Phoenix 6 and ThriftyLib are out
+                        // until their beta vendordeps are in. Each vendor's PR adds its JSON back and removes its lines.
+                        // REVLib
+                        exclude 'yams/motorcontrollers/local/SparkWrapper.cpp'
+                        exclude 'yams/motorcontrollers/local/A301Wrapper.cpp'
+                        // Phoenix 6
+                        exclude 'yams/motorcontrollers/remote/TalonFXWrapper.cpp'
+                        exclude 'yams/motorcontrollers/remote/TalonFXSWrapper.cpp'
+                        // ThriftyLib
+                        exclude 'yams/motorcontrollers/local/NovaWrapper.cpp'
+                        exclude 'yams/motorcontrollers/simulation/NovaSimSupplier.cpp'
                     }
                     exportedHeaders {
                         srcDirs "$rootDir/../yams/cpp/include"
@@ -99,7 +108,21 @@ model {
                 source {
                     srcDir 'src/test/native/cpp'
                     include '**/*.cpp'
-                    yamsMissingVendors.each { vendor -> exclude yamsVendors[vendor].cppTests }
+                    // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib, Phoenix 6 and ThriftyLib are out
+                    // until their beta vendordeps are in. Each vendor's PR adds its JSON back and removes its lines.
+                    // REVLib
+                    exclude 'DefaultMomentOfInertiaAlertTest.cpp'
+                    exclude 'SmartMotorControllerRegressionTest.cpp'
+                    exclude 'SparkWrapperParityTest.cpp'
+                    exclude 'A301WrapperParityTest.cpp'
+                    exclude 'FollowerSimulationTest.cpp'
+                    exclude 'MechanismPoseTest.cpp'
+                    // Phoenix 6
+                    exclude 'TalonWrapperApiTest.cpp'
+                    exclude 'TalonWrapperParityTest.cpp'
+                    exclude 'mechs/SwerveDriveTest.cpp'
+                    // ThriftyLib
+                    exclude 'NovaWrapperParityTest.cpp'
                 }
                 exportedHeaders {
                     srcDirs 'src/test/native/include'
@@ -119,17 +142,11 @@ model {
              }*/
 
             nativeUtils.useRequiredLibrary(it, "wpilib_shared", "catch2_static")
-            // YAMS_WITH_REV, YAMS_WITH_CTRE and YAMS_WITH_THRIFTY for the vendors this build has.
             binaries.all {
                 // With REVLib's libraries in, ld on Linux otherwise stops at a WPILib library that
                 // another one needs without naming it ("DSO missing from command line").
                 if (targetPlatform.operatingSystem.isLinux()) {
                     linker.args '-Wl,--copy-dt-needed-entries'
-                }
-                yamsVendors.each { vendor, info ->
-                    if (info.present) {
-                        cppCompiler.define info.define
-                    }
                 }
             }
             wpi.vendor.nativeVendor.cpp(it)

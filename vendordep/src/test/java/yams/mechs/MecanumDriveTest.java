@@ -23,9 +23,9 @@ import static org.wpilib.units.Units.Newtons;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
-import com.revrobotics.spark.SparkMax; // vendor:rev
-import com.thrifty.nova.Nova; // vendor:thrifty
+// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
+// import com.revrobotics.spark.SparkMax; // Needs REVLib
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.lang.management.ManagementFactory;
 import java.lang.management.ThreadMXBean;
 import java.time.Duration;
@@ -37,7 +37,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
-import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -78,12 +77,11 @@ import yams.core.gearing.GearBox;
 import yams.core.gearing.MechanismGearing;
 import yams.core.mechanisms.mecanum.OdometryPods;
 import yams.core.motorcontrollers.SmartMotorController;
-import yams.core.motorcontrollers.local.NovaWrapper; // vendor:thrifty
-import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
-import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
-import yams.helpers.Vendors;
 import yams.helpers.MockHardwareExtension;
 import yams.helpers.TestWithScheduler;
 
@@ -109,25 +107,13 @@ public class MecanumDriveTest {
 
   /** Motor controllers a wheel can use. */
   enum Motor {
-    SPARK_MAX(Vendors.REV),
-    TALON_FX(Vendors.CTRE),
-    NOVA(Vendors.THRIFTY);
-
-    private final String vendor;
-
-    Motor(String vendor) {
-      this.vendor = vendor;
-    }
-
-    /** The motor controller's vendor, a {@link Vendors} name. */
-    String vendor() {
-      return vendor;
-    }
+    // SPARK_MAX, // Needs REVLib
+    // TALON_FX, // Needs Phoenix 6
+    // NOVA, // Needs ThriftyLib
   }
 
-  /** The layouts of the vendors this build has. */
   static Stream<Motor> layouts() {
-    return Stream.of(Motor.SPARK_MAX, Motor.TALON_FX, Motor.NOVA).filter(m -> Vendors.has(m.vendor()));
+    return Stream.of(Motor.values());
   }
 
   /** Subsystem that runs the drive's telemetry and simulation, like a robot's drive subsystem. */
@@ -172,9 +158,9 @@ public class MecanumDriveTest {
         smc.close();
         DeviceCreator.silence(smc);
         switch (smc.getMotorController()) {
-          case SparkMax spark -> spark.close(); // vendor:rev
-          case TalonFX talon -> talon.close(); // vendor:ctre
-          case Nova nova -> nova.close(); // vendor:thrifty
+          // case SparkMax spark -> spark.close(); // Needs REVLib
+          // case TalonFX talon -> talon.close(); // Needs Phoenix 6
+          // case Nova nova -> nova.close(); // Needs ThriftyLib
           default -> {}
         }
       }
@@ -189,15 +175,18 @@ public class MecanumDriveTest {
   private MecanumDrive drive;
 
   private static DCMotor dcMotor(Motor motor) {
-    return switch (motor) {
-      case SPARK_MAX, NOVA -> DCMotor.getNeo(1);
-      case TALON_FX -> DCMotor.getKrakenX60(1);
-    };
+    // A Kraken X60 on a TalonFX, and a NEO on the others.
+    return motor.name().equals("TALON_FX") ? DCMotor.getKrakenX60(1) : DCMotor.getNeo(1);
   }
 
   /** Drive velocity feedforward, volts per wheel rotation per second. */
   private static double driveKV(Motor motor) {
     return 12.0 / (dcMotor(motor).freeSpeed / (2 * Math.PI) / kDriveReduction);
+  }
+
+  /** For a layout whose vendor is commented out, which none is given for. */
+  private static SmartMotorController noVendor(Motor motor) {
+    throw new IllegalStateException("No vendordep for " + motor);
   }
 
   private static SmartMotorController createMotor(Hardware hardware, String name, Motor motor) {
@@ -210,16 +199,16 @@ public class MecanumDriveTest {
             .withTelemetry(name, TelemetryVerbosity.LOW);
     final SmartMotorController smc =
         switch (motor) {
-          case SPARK_MAX -> new SparkWrapper(DeviceCreator.createSparkMax(), dcMotor(motor), cfg); // vendor:rev
-          case TALON_FX -> new TalonFXWrapper(DeviceCreator.createTalonFX(), dcMotor(motor), cfg); // vendor:ctre
-          // vendor:thrifty
-          case NOVA ->
-              new NovaWrapper(
-                  DeviceCreator.createNova(),
-                  dcMotor(motor),
-                  DeviceCreator.withNovaProfile(cfg, true));
-          // end vendor:thrifty
-          default -> Vendors.skip(motor.vendor());
+          // case SPARK_MAX -> new SparkWrapper(DeviceCreator.createSparkMax(), dcMotor(motor), cfg); // Needs REVLib
+          // case TALON_FX -> new TalonFXWrapper(DeviceCreator.createTalonFX(), dcMotor(motor), cfg); // Needs Phoenix 6
+          // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+          // case NOVA ->
+              // new NovaWrapper(
+                  // DeviceCreator.createNova(),
+                  // dcMotor(motor),
+                  // DeviceCreator.withNovaProfile(cfg, true));
+          // End of what needs ThriftyLib.
+          default -> noVendor(motor);
         };
     hardware.motorControllers.add(smc);
     return smc;
@@ -508,144 +497,158 @@ public class MecanumDriveTest {
     assertEquals(right.frontRight, fieldRelative.frontRight, kTolerance);
   }
 
-  @Test
-  void driveCartesianAppliesTheDeadbandAndMaxOutput() {
-    build(Motor.SPARK_MAX);
-    drive.driveCartesian(0.01, 0.01, 0);
-    runFor(0.04);
-    for (SmartMotorController smc : motors) {
-      assertEquals(
-          0,
-          smc.getDutyCycle(),
-          kTolerance,
-          smc.getName() + " in the deadband");
-    }
-    drive.setMaxOutput(0.5);
-    drive.driveCartesian(1, 0, 0);
-    runFor(0.04);
-    for (SmartMotorController smc : motors) {
-      assertEquals(
-          0.5,
-          smc.getDutyCycle(),
-          kDutyCycleTolerance,
-          smc.getName() + " at half output");
-    }
-    drive.setDeadband(0);
-    drive.setMaxOutput(1);
-    drive.driveCartesian(0.1, 0, 0);
-    runFor(0.04);
-    assertEquals(0.1, motors[0].getDutyCycle(), kDutyCycleTolerance);
-    drive.stopMotor();
-    runFor(0.04);
-    for (SmartMotorController smc : motors) {
-      assertEquals(
-          0,
-          smc.getDutyCycle(),
-          kTolerance,
-          smc.getName() + " stopped");
-    }
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void driveCartesianAppliesTheDeadbandAndMaxOutput() {
+    // build(Motor.SPARK_MAX);
+    // drive.driveCartesian(0.01, 0.01, 0);
+    // runFor(0.04);
+    // for (SmartMotorController smc : motors) {
+      // assertEquals(
+          // 0,
+          // smc.getDutyCycle(),
+          // kTolerance,
+          // smc.getName() + " in the deadband");
+    // }
+    // drive.setMaxOutput(0.5);
+    // drive.driveCartesian(1, 0, 0);
+    // runFor(0.04);
+    // for (SmartMotorController smc : motors) {
+      // assertEquals(
+          // 0.5,
+          // smc.getDutyCycle(),
+          // kDutyCycleTolerance,
+          // smc.getName() + " at half output");
+    // }
+    // drive.setDeadband(0);
+    // drive.setMaxOutput(1);
+    // drive.driveCartesian(0.1, 0, 0);
+    // runFor(0.04);
+    // assertEquals(0.1, motors[0].getDutyCycle(), kDutyCycleTolerance);
+    // drive.stopMotor();
+    // runFor(0.04);
+    // for (SmartMotorController smc : motors) {
+      // assertEquals(
+          // 0,
+          // smc.getDutyCycle(),
+          // kTolerance,
+          // smc.getName() + " stopped");
+    // }
+  // }
+  // End of what needs REVLib.
 
-  @Test
-  void drivePolarDrivesAtTheAngle() {
-    build(Motor.SPARK_MAX);
-    // Half output, so the 40 A current limit does not cut the duty cycle of a stalled wheel.
-    drive.drivePolar(0.5, Rotation2d.fromDegrees(90), 0);
-    runFor(0.04);
-    WheelVelocities left = yams.core.mechanisms.mecanum.MecanumDrive.driveCartesianIK(0, 0.5, 0);
-    assertEquals(-0.5, left.frontLeft, 1e-6);
-    assertEquals(
-        left.frontLeft, motors[0].getDutyCycle(), kDutyCycleTolerance);
-    assertEquals(
-        left.frontRight, motors[1].getDutyCycle(), kDutyCycleTolerance);
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void drivePolarDrivesAtTheAngle() {
+    // build(Motor.SPARK_MAX);
+    // // Half output, so the 40 A current limit does not cut the duty cycle of a stalled wheel.
+    // drive.drivePolar(0.5, Rotation2d.fromDegrees(90), 0);
+    // runFor(0.04);
+    // WheelVelocities left = yams.core.mechanisms.mecanum.MecanumDrive.driveCartesianIK(0, 0.5, 0);
+    // assertEquals(-0.5, left.frontLeft, 1e-6);
+    // assertEquals(
+        // left.frontLeft, motors[0].getDutyCycle(), kDutyCycleTolerance);
+    // assertEquals(
+        // left.frontRight, motors[1].getDutyCycle(), kDutyCycleTolerance);
+  // }
+  // End of what needs REVLib.
 
   // ---- Closed loop kinematics ----------------------------------------------------------------
 
-  @Test
-  void wheelVelocitiesAreDesaturatedKeepingTheDirection() {
-    build(Motor.SPARK_MAX);
-    MecanumDrive limited =
-        new MecanumDrive(
-            baseConfig(TelemetryVerbosity.LOW).withMaximumWheelSpeed(MetersPerSecond.of(2)));
-    MecanumDriveWheelVelocities velocities =
-        // 2.8 m/s diagonally, under the 3.5 m/s chassis maximum, asks 4 m/s of two wheels.
-        limited.getWheelVelocitiesFromRobotRelativeChassisSpeeds(new ChassisVelocities(2, 2, 0));
-    double[] speeds = {
-      velocities.frontLeft, velocities.frontRight, velocities.rearLeft, velocities.rearRight
-    };
-    for (double speed : speeds) {
-      assertTrue(Math.abs(speed) <= 2 + 1e-9, "no wheel should exceed 2 m/s, but one is " + speed);
-    }
-    ChassisVelocities result = limited.getRobotRelativeChassisSpeedsFromWheelVelocities(velocities);
-    assertEquals(result.vx, result.vy, 1e-9, "should keep driving diagonally");
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void wheelVelocitiesAreDesaturatedKeepingTheDirection() {
+    // build(Motor.SPARK_MAX);
+    // MecanumDrive limited =
+        // new MecanumDrive(
+            // baseConfig(TelemetryVerbosity.LOW).withMaximumWheelSpeed(MetersPerSecond.of(2)));
+    // MecanumDriveWheelVelocities velocities =
+        // // 2.8 m/s diagonally, under the 3.5 m/s chassis maximum, asks 4 m/s of two wheels.
+        // limited.getWheelVelocitiesFromRobotRelativeChassisSpeeds(new ChassisVelocities(2, 2, 0));
+    // double[] speeds = {
+      // velocities.frontLeft, velocities.frontRight, velocities.rearLeft, velocities.rearRight
+    // };
+    // for (double speed : speeds) {
+      // assertTrue(Math.abs(speed) <= 2 + 1e-9, "no wheel should exceed 2 m/s, but one is " + speed);
+    // }
+    // ChassisVelocities result = limited.getRobotRelativeChassisSpeedsFromWheelVelocities(velocities);
+    // assertEquals(result.vx, result.vy, 1e-9, "should keep driving diagonally");
+  // }
+  // End of what needs REVLib.
 
-  @Test
-  void needsFourMotorsAndWheelLocations() {
-    build(Motor.SPARK_MAX);
-    assertThrows(
-        IllegalArgumentException.class,
-        () ->
-            new MecanumDrive(
-                new MecanumDriveConfig(
-                    subsystem,
-                    Pair.of(motors[0], location(kFrontInches, kLeftInches)),
-                    Pair.of(motors[1], location(kFrontInches, -kLeftInches)),
-                    Pair.of(motors[2], location(-kFrontInches, kLeftInches)),
-                    Pair.of(null, location(-kFrontInches, -kLeftInches)))));
-    assertThrows(
-        IllegalArgumentException.class,
-        () ->
-            new MecanumDrive(
-                new MecanumDriveConfig(
-                    subsystem,
-                    Pair.of(motors[0], location(kFrontInches, kLeftInches)),
-                    Pair.of(motors[1], location(kFrontInches, -kLeftInches)),
-                    Pair.of(motors[2], location(-kFrontInches, kLeftInches)),
-                    Pair.of(motors[3], null))));
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void needsFourMotorsAndWheelLocations() {
+    // build(Motor.SPARK_MAX);
+    // assertThrows(
+        // IllegalArgumentException.class,
+        // () ->
+            // new MecanumDrive(
+                // new MecanumDriveConfig(
+                    // subsystem,
+                    // Pair.of(motors[0], location(kFrontInches, kLeftInches)),
+                    // Pair.of(motors[1], location(kFrontInches, -kLeftInches)),
+                    // Pair.of(motors[2], location(-kFrontInches, kLeftInches)),
+                    // Pair.of(null, location(-kFrontInches, -kLeftInches)))));
+    // assertThrows(
+        // IllegalArgumentException.class,
+        // () ->
+            // new MecanumDrive(
+                // new MecanumDriveConfig(
+                    // subsystem,
+                    // Pair.of(motors[0], location(kFrontInches, kLeftInches)),
+                    // Pair.of(motors[1], location(kFrontInches, -kLeftInches)),
+                    // Pair.of(motors[2], location(-kFrontInches, kLeftInches)),
+                    // Pair.of(motors[3], null))));
+  // }
+  // End of what needs REVLib.
 
-  @Test
-  void configWheelsAreFixed() {
-    build(Motor.SPARK_MAX);
-    MecanumDriveConfig config = baseConfig(TelemetryVerbosity.LOW);
-    assertEquals(4, config.getWheels().size());
-    assertSame(motors[3], config.getWheels().get(3).getFirst());
-    assertEquals(location(-kFrontInches, -kLeftInches), config.getWheels().get(3).getSecond());
-    assertThrows(
-        UnsupportedOperationException.class,
-        () -> config.getWheels().set(0, Pair.of(motors[1], location(0, 0))));
-    assertEquals(config.getWheels(), config.clone().getWheels(), "a clone keeps the wheels");
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void configWheelsAreFixed() {
+    // build(Motor.SPARK_MAX);
+    // MecanumDriveConfig config = baseConfig(TelemetryVerbosity.LOW);
+    // assertEquals(4, config.getWheels().size());
+    // assertSame(motors[3], config.getWheels().get(3).getFirst());
+    // assertEquals(location(-kFrontInches, -kLeftInches), config.getWheels().get(3).getSecond());
+    // assertThrows(
+        // UnsupportedOperationException.class,
+        // () -> config.getWheels().set(0, Pair.of(motors[1], location(0, 0))));
+    // assertEquals(config.getWheels(), config.clone().getWheels(), "a clone keeps the wheels");
+  // }
+  // End of what needs REVLib.
 
-  @Test
-  void feedforwardForcesNeedOnePerWheel() {
-    build(Motor.SPARK_MAX);
-    assertThrows(
-        IllegalArgumentException.class,
-        () ->
-            drive.setRobotRelativeChassisSpeeds(
-                new ChassisVelocities(1, 0, 0), new Force[] {Newtons.of(1)}));
-    Force[] forces = {Newtons.of(1), Newtons.of(1), Newtons.of(1), Newtons.of(1)};
-    assertDoesNotThrow(
-        () -> drive.setRobotRelativeChassisSpeeds(new ChassisVelocities(1, 0, 0), forces));
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void feedforwardForcesNeedOnePerWheel() {
+    // build(Motor.SPARK_MAX);
+    // assertThrows(
+        // IllegalArgumentException.class,
+        // () ->
+            // drive.setRobotRelativeChassisSpeeds(
+                // new ChassisVelocities(1, 0, 0), new Force[] {Newtons.of(1)}));
+    // Force[] forces = {Newtons.of(1), Newtons.of(1), Newtons.of(1), Newtons.of(1)};
+    // assertDoesNotThrow(
+        // () -> drive.setRobotRelativeChassisSpeeds(new ChassisVelocities(1, 0, 0), forces));
+  // }
+  // End of what needs REVLib.
 
   // ---- Odometry and poses --------------------------------------------------------------------
 
-  @Test
-  void resetOdometryLeavesTheGyro() {
-    build(Motor.SPARK_MAX);
-    double gyroBefore = drive.getGyroRotation3d().getZ();
-    drive.resetOdometry(new Pose2d(1, 2, Rotation2d.fromDegrees(90)));
-    assertEquals(gyroBefore, drive.getGyroRotation3d().getZ(), 1e-6);
-    assertEquals(90, drive.getRotation().getDegrees(), 0.1);
-    drive.zeroGyro();
-    assertEquals(0, drive.getRotation().getDegrees(), 0.1);
-    assertEquals(1, drive.getPose().getX(), 0.01);
-    assertEquals(gyroBefore, drive.getGyroRotation3d().getZ(), 1e-6);
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void resetOdometryLeavesTheGyro() {
+    // build(Motor.SPARK_MAX);
+    // double gyroBefore = drive.getGyroRotation3d().getZ();
+    // drive.resetOdometry(new Pose2d(1, 2, Rotation2d.fromDegrees(90)));
+    // assertEquals(gyroBefore, drive.getGyroRotation3d().getZ(), 1e-6);
+    // assertEquals(90, drive.getRotation().getDegrees(), 0.1);
+    // drive.zeroGyro();
+    // assertEquals(0, drive.getRotation().getDegrees(), 0.1);
+    // assertEquals(1, drive.getPose().getX(), 0.01);
+    // assertEquals(gyroBefore, drive.getGyroRotation3d().getZ(), 1e-6);
+  // }
+  // End of what needs REVLib.
 
   // ---- Odometry pods ---------------------------------------------------------------------------
 
@@ -726,198 +729,219 @@ public class MecanumDriveTest {
     return Stream.of("two pods", "three pods");
   }
 
-  @ParameterizedTest(name = "{0}")
-  @MethodSource("podLayouts")
-  void odometryPodsTrackTheSimulatedPose(String layout) {
-    Assumptions.assumeTrue(Vendors.has(Vendors.REV), "The odometry pod test drives SPARK MAXs");
-    final Hardware hardware = HARDWARE.computeIfAbsent(Motor.SPARK_MAX, Hardware::new);
-    subsystem = hardware.subsystem;
-    motors = hardware.motors;
-    final OdometryPods pods = layout.equals("two pods") ? twoPods() : threePods();
-    drive = new MecanumDrive(baseConfig(TelemetryVerbosity.LOW).withOdometryPods(pods));
-    assertSame(pods, drive.getConfig().getOdometryPods().orElseThrow());
-    // The tests' drives have no gyro supplier: the simulation stands in for it.
-    assertFalse(drive.getConfig().hasGyro());
-    subsystem.drive = drive;
-    drive.resetOdometry(new Pose2d(1, 1, Rotation2d.fromDegrees(30)));
-    run(drive.drive(() -> new ChassisVelocities(0.6, 0.4, 1)), 2);
-    // Odometry runs before the simulation steps each loop: catch up with the last step.
-    drive.updateTelemetry();
-    final Pose2d pose = drive.getPose();
-    final Pose2d truth = drive.getSimPose();
-    assertTrue(pose.getTranslation().getDistance(new Translation2d(1, 1)) > 0.5, "should have moved, but is at " + pose);
-    // Three pods measure the heading with the robot. Two take it from the simulated gyro, which
-    // follows the wheels' measured turn and lags the simulated robot by a few degrees.
-    final boolean measured = pods.measuresHeading();
-    assertEquals(0, pose.getTranslation().getDistance(truth.getTranslation()), measured ? 0.01 : 0.1, "the pods should follow the robot to " + truth + ", but read " + pose);
-    assertEquals(0, pose.getRotation().minus(truth.getRotation()).getDegrees(), measured ? 0.5 : 5, "the heading should follow the robot");
-    // The simulated encoders moved, and report a rate.
-    assertTrue(Math.abs(podEncoders.get(0).getDistance()) > 0.1, "the forward pod's encoder should have counted");
-    assertTrue(podEncoders.get(0).getRate() > 0.2, "the forward pod's encoder should report its rate, but read " + podEncoders.get(0).getRate());
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @ParameterizedTest(name = "{0}")
+  // @MethodSource("podLayouts")
+  // void odometryPodsTrackTheSimulatedPose(String layout) {
+    // final Hardware hardware = HARDWARE.computeIfAbsent(Motor.SPARK_MAX, Hardware::new);
+    // subsystem = hardware.subsystem;
+    // motors = hardware.motors;
+    // final OdometryPods pods = layout.equals("two pods") ? twoPods() : threePods();
+    // drive = new MecanumDrive(baseConfig(TelemetryVerbosity.LOW).withOdometryPods(pods));
+    // assertSame(pods, drive.getConfig().getOdometryPods().orElseThrow());
+    // // The tests' drives have no gyro supplier: the simulation stands in for it.
+    // assertFalse(drive.getConfig().hasGyro());
+    // subsystem.drive = drive;
+    // drive.resetOdometry(new Pose2d(1, 1, Rotation2d.fromDegrees(30)));
+    // run(drive.drive(() -> new ChassisVelocities(0.6, 0.4, 1)), 2);
+    // // Odometry runs before the simulation steps each loop: catch up with the last step.
+    // drive.updateTelemetry();
+    // final Pose2d pose = drive.getPose();
+    // final Pose2d truth = drive.getSimPose();
+    // assertTrue(pose.getTranslation().getDistance(new Translation2d(1, 1)) > 0.5, "should have moved, but is at " + pose);
+    // // Three pods measure the heading with the robot. Two take it from the simulated gyro, which
+    // // follows the wheels' measured turn and lags the simulated robot by a few degrees.
+    // final boolean measured = pods.measuresHeading();
+    // assertEquals(0, pose.getTranslation().getDistance(truth.getTranslation()), measured ? 0.01 : 0.1, "the pods should follow the robot to " + truth + ", but read " + pose);
+    // assertEquals(0, pose.getRotation().minus(truth.getRotation()).getDegrees(), measured ? 0.5 : 5, "the heading should follow the robot");
+    // // The simulated encoders moved, and report a rate.
+    // assertTrue(Math.abs(podEncoders.get(0).getDistance()) > 0.1, "the forward pod's encoder should have counted");
+    // assertTrue(podEncoders.get(0).getRate() > 0.2, "the forward pod's encoder should report its rate, but read " + podEncoders.get(0).getRate());
+  // }
+  // End of what needs REVLib.
 
-  @Test
-  void fieldRelativeSpeedsUseTheOdometryRotation() {
-    build(Motor.SPARK_MAX);
-    drive.resetOdometry(new Pose2d(0, 0, Rotation2d.fromDegrees(90)));
-    drive.setFieldRelativeChassisSpeeds(new ChassisVelocities(1, 0, 0));
-    ChassisVelocities robotRelative = drive.getDesiredChassisSpeeds();
-    assertEquals(0, robotRelative.vx, 1e-3);
-    assertEquals(-1, robotRelative.vy, 1e-3);
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void fieldRelativeSpeedsUseTheOdometryRotation() {
+    // build(Motor.SPARK_MAX);
+    // drive.resetOdometry(new Pose2d(0, 0, Rotation2d.fromDegrees(90)));
+    // drive.setFieldRelativeChassisSpeeds(new ChassisVelocities(1, 0, 0));
+    // ChassisVelocities robotRelative = drive.getDesiredChassisSpeeds();
+    // assertEquals(0, robotRelative.vx, 1e-3);
+    // assertEquals(-1, robotRelative.vy, 1e-3);
+  // }
+  // End of what needs REVLib.
 
-  @Test
-  void visionMeasurementsCorrectThePose() {
-    build(Motor.SPARK_MAX);
-    // The pose estimator needs an odometry sample to put a measurement against.
-    drive.updateTelemetry();
-    drive.addVisionMeasurement(
-        new Pose2d(1, 1, Rotation2d.fromDegrees(30)),
-        Timer.getTimestamp(),
-        VecBuilder.fill(0.01, 0.01, 0.01));
-    assertTrue(drive.getPose().getX() > 0.5, "the vision measurement should move the pose");
-    assertDoesNotThrow(() -> drive.setVisionMeasurementStdDevs(VecBuilder.fill(1, 1, 1)));
-    assertDoesNotThrow(() -> drive.addVisionMeasurement(new Pose2d(), Timer.getTimestamp()));
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void visionMeasurementsCorrectThePose() {
+    // build(Motor.SPARK_MAX);
+    // // The pose estimator needs an odometry sample to put a measurement against.
+    // drive.updateTelemetry();
+    // drive.addVisionMeasurement(
+        // new Pose2d(1, 1, Rotation2d.fromDegrees(30)),
+        // Timer.getTimestamp(),
+        // VecBuilder.fill(0.01, 0.01, 0.01));
+    // assertTrue(drive.getPose().getX() > 0.5, "the vision measurement should move the pose");
+    // assertDoesNotThrow(() -> drive.setVisionMeasurementStdDevs(VecBuilder.fill(1, 1, 1)));
+    // assertDoesNotThrow(() -> drive.addVisionMeasurement(new Pose2d(), Timer.getTimestamp()));
+  // }
+  // End of what needs REVLib.
 
-  @Test
-  void isNearChecksDistanceAndHeading() {
-    build(Motor.SPARK_MAX);
-    drive.resetOdometry(new Pose2d(1, 2, Rotation2d.fromDegrees(90)));
-    assertTrue(
-        drive.isNear(
-            new Pose2d(1.03, 2, Rotation2d.fromDegrees(92)), Centimeters.of(5), Degrees.of(3)));
-    assertFalse(
-        drive.isNear(
-            new Pose2d(1.2, 2, Rotation2d.fromDegrees(90)), Centimeters.of(5), Degrees.of(3)));
-    assertFalse(
-        drive.isNear(
-            new Pose2d(1, 2, Rotation2d.fromDegrees(100)), Centimeters.of(5), Degrees.of(3)));
-    assertEquals(5, drive.getDistanceFromPose(new Pose2d(4, 6, new Rotation2d())).in(Meters), 0.01);
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void isNearChecksDistanceAndHeading() {
+    // build(Motor.SPARK_MAX);
+    // drive.resetOdometry(new Pose2d(1, 2, Rotation2d.fromDegrees(90)));
+    // assertTrue(
+        // drive.isNear(
+            // new Pose2d(1.03, 2, Rotation2d.fromDegrees(92)), Centimeters.of(5), Degrees.of(3)));
+    // assertFalse(
+        // drive.isNear(
+            // new Pose2d(1.2, 2, Rotation2d.fromDegrees(90)), Centimeters.of(5), Degrees.of(3)));
+    // assertFalse(
+        // drive.isNear(
+            // new Pose2d(1, 2, Rotation2d.fromDegrees(100)), Centimeters.of(5), Degrees.of(3)));
+    // assertEquals(5, drive.getDistanceFromPose(new Pose2d(4, 6, new Rotation2d())).in(Meters), 0.01);
+  // }
+  // End of what needs REVLib.
 
   // ---- Commands ------------------------------------------------------------------------------
 
-  @Test
-  void commandsRequireTheSubsystem() {
-    build(Motor.SPARK_MAX);
-    assertSame(subsystem, drive.getSubsystem());
-    assertTrue(drive.drive(ChassisVelocities::new).getRequirements().contains(subsystem));
-    assertTrue(drive.drive(() -> 0, () -> 0, () -> 0).getRequirements().contains(subsystem));
-    assertTrue(
-        drive.driveFieldRelative(ChassisVelocities::new).getRequirements().contains(subsystem));
-    assertTrue(
-        drive.driveFieldRelative(() -> 0, () -> 0, () -> 0).getRequirements().contains(subsystem));
-    assertTrue(drive.driveToPose(new Pose2d()).getRequirements().contains(subsystem));
-    assertTrue(
-        drive
-            .driveToPose(new Pose2d(), Centimeters.of(5), Degrees.of(3))
-            .getRequirements()
-            .contains(subsystem));
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void commandsRequireTheSubsystem() {
+    // build(Motor.SPARK_MAX);
+    // assertSame(subsystem, drive.getSubsystem());
+    // assertTrue(drive.drive(ChassisVelocities::new).getRequirements().contains(subsystem));
+    // assertTrue(drive.drive(() -> 0, () -> 0, () -> 0).getRequirements().contains(subsystem));
+    // assertTrue(
+        // drive.driveFieldRelative(ChassisVelocities::new).getRequirements().contains(subsystem));
+    // assertTrue(
+        // drive.driveFieldRelative(() -> 0, () -> 0, () -> 0).getRequirements().contains(subsystem));
+    // assertTrue(drive.driveToPose(new Pose2d()).getRequirements().contains(subsystem));
+    // assertTrue(
+        // drive
+            // .driveToPose(new Pose2d(), Centimeters.of(5), Degrees.of(3))
+            // .getRequirements()
+            // .contains(subsystem));
+  // }
+  // End of what needs REVLib.
 
-  @Test
-  void driveCommandCallsSpeedSupplier() {
-    build(Motor.SPARK_MAX);
-    AtomicInteger calls = new AtomicInteger();
-    TestWithScheduler.schedule(
-        drive.drive(
-            () -> {
-              calls.incrementAndGet();
-              return new ChassisVelocities();
-            }));
-    runFor(0.1);
-    assertTrue(calls.get() >= 1);
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void driveCommandCallsSpeedSupplier() {
+    // build(Motor.SPARK_MAX);
+    // AtomicInteger calls = new AtomicInteger();
+    // TestWithScheduler.schedule(
+        // drive.drive(
+            // () -> {
+              // calls.incrementAndGet();
+              // return new ChassisVelocities();
+            // }));
+    // runFor(0.1);
+    // assertTrue(calls.get() >= 1);
+  // }
+  // End of what needs REVLib.
 
-  @Test
-  void driveToPoseWithTolerancesEndsAtThePoseAndStops() {
-    build(Motor.SPARK_MAX);
-    final Pose2d pose = new Pose2d(0.75, 0.5, new Rotation2d());
-    final Command command = drive.driveToPose(pose, Centimeters.of(10), Degrees.of(5));
-    TestWithScheduler.schedule(command);
-    runFor(0.1);
-    assertTrue(command.isScheduled(), "should still be driving to the pose");
-    runFor(5);
-    assertFalse(command.isScheduled(), "should end once within the tolerances");
-    assertTrue(
-        drive.isNear(pose, Centimeters.of(15), Degrees.of(5)),
-        "should have ended near the pose, but is at " + drive.getPose());
-    runFor(1);
-    assertEquals(0, drive.getRobotRelativeSpeed().vx, 0.1, "should have stopped at the pose");
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void driveToPoseWithTolerancesEndsAtThePoseAndStops() {
+    // build(Motor.SPARK_MAX);
+    // final Pose2d pose = new Pose2d(0.75, 0.5, new Rotation2d());
+    // final Command command = drive.driveToPose(pose, Centimeters.of(10), Degrees.of(5));
+    // TestWithScheduler.schedule(command);
+    // runFor(0.1);
+    // assertTrue(command.isScheduled(), "should still be driving to the pose");
+    // runFor(5);
+    // assertFalse(command.isScheduled(), "should end once within the tolerances");
+    // assertTrue(
+        // drive.isNear(pose, Centimeters.of(15), Degrees.of(5)),
+        // "should have ended near the pose, but is at " + drive.getPose());
+    // runFor(1);
+    // assertEquals(0, drive.getRobotRelativeSpeed().vx, 0.1, "should have stopped at the pose");
+  // }
+  // End of what needs REVLib.
 
-  @Test
-  void pidControllersAreOptional() {
-    build(Motor.SPARK_MAX);
-    MecanumDrive plain = new MecanumDrive(baseConfig(TelemetryVerbosity.LOW));
-    assertDoesNotThrow(plain::updateTelemetry);
-    assertDoesNotThrow(plain::simIterate);
-    assertThrows(
-        MecanumDriveConfigurationException.class, () -> plain.driveToPoseSetpoint(new Pose2d()));
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void pidControllersAreOptional() {
+    // build(Motor.SPARK_MAX);
+    // MecanumDrive plain = new MecanumDrive(baseConfig(TelemetryVerbosity.LOW));
+    // assertDoesNotThrow(plain::updateTelemetry);
+    // assertDoesNotThrow(plain::simIterate);
+    // assertThrows(
+        // MecanumDriveConfigurationException.class, () -> plain.driveToPoseSetpoint(new Pose2d()));
+  // }
+  // End of what needs REVLib.
 
-  @Test
-  void swerveInputStreamDrivesAMecanumDrive() {
-    build(Motor.SPARK_MAX);
-    // Full stick forward is the drive's maximum chassis speed, 3.5 m/s.
-    SwerveInputStream stream = SwerveInputStream.of(drive, () -> 1, () -> 0, () -> 0);
-    ChassisVelocities speeds = stream.get();
-    assertEquals(3.5, speeds.vx, 1e-6);
-    // Heading control uses the drive's rotation controller and odometry rotation.
-    drive.resetOdometry(new Pose2d(0, 0, Rotation2d.fromDegrees(-90)));
-    SwerveInputStream heading =
-        SwerveInputStream.of(drive, () -> 0, () -> 0)
-            .withHeading(() -> Degrees.of(0))
-            .withHeadingControl(() -> true);
-    assertTrue(heading.get().omega > 0, "should turn counterclockwise toward 0 degrees");
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void swerveInputStreamDrivesAMecanumDrive() {
+    // build(Motor.SPARK_MAX);
+    // // Full stick forward is the drive's maximum chassis speed, 3.5 m/s.
+    // SwerveInputStream stream = SwerveInputStream.of(drive, () -> 1, () -> 0, () -> 0);
+    // ChassisVelocities speeds = stream.get();
+    // assertEquals(3.5, speeds.vx, 1e-6);
+    // // Heading control uses the drive's rotation controller and odometry rotation.
+    // drive.resetOdometry(new Pose2d(0, 0, Rotation2d.fromDegrees(-90)));
+    // SwerveInputStream heading =
+        // SwerveInputStream.of(drive, () -> 0, () -> 0)
+            // .withHeading(() -> Degrees.of(0))
+            // .withHeadingControl(() -> true);
+    // assertTrue(heading.get().omega > 0, "should turn counterclockwise toward 0 degrees");
+  // }
+  // End of what needs REVLib.
 
   // ---- Telemetry and live tuning -------------------------------------------------------------
 
-  @Test
-  void telemetryTableHasTheDrive() {
-    build(Motor.SPARK_MAX);
-    drive.updateTelemetry();
-    NetworkTable table =
-        NetworkTableInstance.getDefault().getTable("Mechanisms").getSubTable(drive.getName());
-    assertEquals("MecanumDrive", table.getEntry(".type").getString(""));
-    assertTrue(table.containsKey("pose"));
-    assertTrue(table.containsKey("rotation"));
-    assertTrue(table.containsKey("gyro"));
-    assertTrue(table.getSubTable("wheels").containsKey("current"));
-    assertTrue(table.getSubTable("wheels").containsKey("desired"));
-    assertTrue(table.getSubTable("chassis").containsKey("current"));
-    // A motor's telemetry sits in the motors table of the first drive built with it; the tests
-    // share each layout's motors between drives.
-    NetworkTable mechanisms = NetworkTableInstance.getDefault().getTable("Mechanisms");
-    assertTrue(
-        mechanisms.getSubTables().stream()
-            .anyMatch(
-                name ->
-                    mechanisms
-                        .getSubTable(name)
-                        .getSubTable("motors")
-                        .containsSubTable(motors[0].getName())),
-        "the front left motor should publish in a drive's motors table");
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void telemetryTableHasTheDrive() {
+    // build(Motor.SPARK_MAX);
+    // drive.updateTelemetry();
+    // NetworkTable table =
+        // NetworkTableInstance.getDefault().getTable("Mechanisms").getSubTable(drive.getName());
+    // assertEquals("MecanumDrive", table.getEntry(".type").getString(""));
+    // assertTrue(table.containsKey("pose"));
+    // assertTrue(table.containsKey("rotation"));
+    // assertTrue(table.containsKey("gyro"));
+    // assertTrue(table.getSubTable("wheels").containsKey("current"));
+    // assertTrue(table.getSubTable("wheels").containsKey("desired"));
+    // assertTrue(table.getSubTable("chassis").containsKey("current"));
+    // // A motor's telemetry sits in the motors table of the first drive built with it; the tests
+    // // share each layout's motors between drives.
+    // NetworkTable mechanisms = NetworkTableInstance.getDefault().getTable("Mechanisms");
+    // assertTrue(
+        // mechanisms.getSubTables().stream()
+            // .anyMatch(
+                // name ->
+                    // mechanisms
+                        // .getSubTable(name)
+                        // .getSubTable("motors")
+                        // .containsSubTable(motors[0].getName())),
+        // "the front left motor should publish in a drive's motors table");
+  // }
+  // End of what needs REVLib.
 
-  @Test
-  void maximumWheelVelocityIsPublished() {
-    build(Motor.SPARK_MAX);
-    MecanumDrive limited =
-        new MecanumDrive(
-            baseConfig(TelemetryVerbosity.LOW).withMaximumWheelSpeed(MetersPerSecond.of(4.2)));
-    limited.updateTelemetry();
-    NetworkTable table =
-        NetworkTableInstance.getDefault().getTable("Mechanisms").getSubTable(limited.getName());
-    assertEquals(4.2, table.getEntry("maxWheelVelocity").getDouble(-1), kTolerance);
-    MecanumDrive unlimited = new MecanumDrive(baseConfig(TelemetryVerbosity.LOW));
-    unlimited.updateTelemetry();
-    NetworkTable unlimitedTable =
-        NetworkTableInstance.getDefault().getTable("Mechanisms").getSubTable(unlimited.getName());
-    assertFalse(unlimitedTable.containsKey("maxWheelVelocity"));
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void maximumWheelVelocityIsPublished() {
+    // build(Motor.SPARK_MAX);
+    // MecanumDrive limited =
+        // new MecanumDrive(
+            // baseConfig(TelemetryVerbosity.LOW).withMaximumWheelSpeed(MetersPerSecond.of(4.2)));
+    // limited.updateTelemetry();
+    // NetworkTable table =
+        // NetworkTableInstance.getDefault().getTable("Mechanisms").getSubTable(limited.getName());
+    // assertEquals(4.2, table.getEntry("maxWheelVelocity").getDouble(-1), kTolerance);
+    // MecanumDrive unlimited = new MecanumDrive(baseConfig(TelemetryVerbosity.LOW));
+    // unlimited.updateTelemetry();
+    // NetworkTable unlimitedTable =
+        // NetworkTableInstance.getDefault().getTable("Mechanisms").getSubTable(unlimited.getName());
+    // assertFalse(unlimitedTable.containsKey("maxWheelVelocity"));
+  // }
+  // End of what needs REVLib.
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("layouts")
@@ -968,126 +992,132 @@ public class MecanumDriveTest {
     tuneFor(0.04);
   }
 
-  @Test
-  void autoAlignTurnsDriveTuningOff() {
-    build(Motor.SPARK_MAX, TelemetryVerbosity.HIGH);
-    NetworkTable tuning =
-        NetworkTableInstance.getDefault().getTable("Tuning").getSubTable(drive.getName());
-    tuning.getEntry("wheels/drive/enabled").setBoolean(true);
-    tuning.getEntry("autoalign/enabled").setBoolean(true);
-    tuneFor(0.04);
-    assertTrue(tuning.getEntry("autoalign/enabled").getBoolean(false), "auto-align stays on");
-    assertFalse(
-        tuning.getEntry("wheels/drive/enabled").getBoolean(true), "drive tuning is turned off");
-    tuning.getEntry("autoalign/enabled").setBoolean(false);
-    tuneFor(0.04);
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // @Test
+  // void autoAlignTurnsDriveTuningOff() {
+    // build(Motor.SPARK_MAX, TelemetryVerbosity.HIGH);
+    // NetworkTable tuning =
+        // NetworkTableInstance.getDefault().getTable("Tuning").getSubTable(drive.getName());
+    // tuning.getEntry("wheels/drive/enabled").setBoolean(true);
+    // tuning.getEntry("autoalign/enabled").setBoolean(true);
+    // tuneFor(0.04);
+    // assertTrue(tuning.getEntry("autoalign/enabled").getBoolean(false), "auto-align stays on");
+    // assertFalse(
+        // tuning.getEntry("wheels/drive/enabled").getBoolean(true), "drive tuning is turned off");
+    // tuning.getEntry("autoalign/enabled").setBoolean(false);
+    // tuneFor(0.04);
+  // }
+  // End of what needs REVLib.
 
-  /**
-   * The drive is thread safe: while one thread holds the drive's lock, simIterate() and updateTelemetry() from another
-   * thread, such as a Notifier stepping the simulation, wait for it.
-   */
-  @Test
-  void simIterateWaitsForTheDrivesLock() throws InterruptedException {
-    build(Motor.SPARK_MAX);
-    AtomicInteger steps = new AtomicInteger();
-    Thread simulation =
-        new Thread(
-            () -> {
-              drive.simIterate();
-              drive.updateTelemetry();
-              steps.incrementAndGet();
-            },
-            "Mecanum simulation");
-    synchronized (drive) {
-      simulation.start();
-      long deadline = System.nanoTime() + 2_000_000_000L;
-      while (simulation.getState() != Thread.State.BLOCKED && System.nanoTime() < deadline) {
-        Thread.sleep(1);
-      }
-      assertEquals(Thread.State.BLOCKED, simulation.getState(), "simIterate waits while another thread holds the drive's lock");
-      assertEquals(0, steps.get(), "nothing ran while the lock was held");
-    }
-    simulation.join(2000);
-    assertEquals(1, steps.get(), "simIterate and updateTelemetry run once the lock is released");
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // /**
+   // * The drive is thread safe: while one thread holds the drive's lock, simIterate() and updateTelemetry() from another
+   // * thread, such as a Notifier stepping the simulation, wait for it.
+   // */
+  // @Test
+  // void simIterateWaitsForTheDrivesLock() throws InterruptedException {
+    // build(Motor.SPARK_MAX);
+    // AtomicInteger steps = new AtomicInteger();
+    // Thread simulation =
+        // new Thread(
+            // () -> {
+              // drive.simIterate();
+              // drive.updateTelemetry();
+              // steps.incrementAndGet();
+            // },
+            // "Mecanum simulation");
+    // synchronized (drive) {
+      // simulation.start();
+      // long deadline = System.nanoTime() + 2_000_000_000L;
+      // while (simulation.getState() != Thread.State.BLOCKED && System.nanoTime() < deadline) {
+        // Thread.sleep(1);
+      // }
+      // assertEquals(Thread.State.BLOCKED, simulation.getState(), "simIterate waits while another thread holds the drive's lock");
+      // assertEquals(0, steps.get(), "nothing ran while the lock was held");
+    // }
+    // simulation.join(2000);
+    // assertEquals(1, steps.get(), "simIterate and updateTelemetry run once the lock is released");
+  // }
+  // End of what needs REVLib.
 
-  /**
-   * The robot loop's updateTelemetry(), a vision thread's addVisionMeasurement(), and a Notifier stepping the
-   * simulation every millisecond, as a robot's simulation does, use the drive at the same time without ever locking
-   * up: the loop finishes in time, the Notifier and the vision thread keep running, and the JVM finds no deadlocked
-   * threads.
-   */
-  @Test
-  void concurrentUseNeverLocksUp() {
-    build(Motor.SPARK_MAX);
-    AtomicInteger simSteps = new AtomicInteger();
-    AtomicReference<Throwable> simError = new AtomicReference<>();
-    Notifier simulation =
-        new Notifier(
-            () -> {
-              try {
-                drive.simIterate();
-                simSteps.incrementAndGet();
-              } catch (Throwable t) {
-                simError.compareAndSet(null, t);
-              }
-            });
-    simulation.setName("Mecanum simulation");
-    // A camera pipeline on its own thread, adding a measurement as soon as each one is ready.
-    AtomicBoolean seeing = new AtomicBoolean(true);
-    AtomicInteger visionMeasurements = new AtomicInteger();
-    AtomicReference<Throwable> visionError = new AtomicReference<>();
-    Thread vision =
-        new Thread(
-            () -> {
-              try {
-                while (seeing.get()) {
-                  drive.addVisionMeasurement(drive.getPose(), Timer.getTimestamp());
-                  visionMeasurements.incrementAndGet();
-                }
-              } catch (Throwable t) {
-                visionError.compareAndSet(null, t);
-              }
-            },
-            "Vision");
-    ThreadMXBean threads = ManagementFactory.getThreadMXBean();
-    simulation.startPeriodic(0.001);
-    vision.start();
-    try {
-      assertTimeoutPreemptively(
-          Duration.ofSeconds(30),
-          () -> {
-            for (int i = 0; i < 500; i++) {
-              drive.updateTelemetry();
-              if (i % 100 < 50) {
-                drive.setRobotRelativeChassisSpeeds(new ChassisVelocities(1, 0.5, 1));
-              } else {
-                drive.driveCartesian(0.5, 0.25, 0.5);
-              }
-              drive.getPose();
-              drive.getWheelPositions();
-              drive.getWheelVelocities();
-              drive.getRobotRelativeSpeed();
-              if (i % 50 == 0) {
-                drive.resetOdometry(new Pose2d());
-                drive.zeroOdometryHeading();
-                drive.setVisionMeasurementStdDevs(VecBuilder.fill(0.5, 0.5, 0.5));
-              }
-              assertNull(threads.findDeadlockedThreads(), "no threads are deadlocked");
-              Thread.sleep(1);
-            }
-          },
-          "the robot loop locked up while the Notifier stepped the simulation");
-    } finally {
-      seeing.set(false);
-      simulation.stop();
-      simulation.close();
-    }
-    assertTimeoutPreemptively(Duration.ofSeconds(5), () -> vision.join(), "the vision thread locked up");
-    assertNull(simError.get(), () -> "the simulation step threw " + simError.get());
-    assertNull(visionError.get(), () -> "the vision thread threw " + visionError.get());
-    assertTrue(simSteps.get() > 0, "the Notifier stepped the simulation");
-    assertTrue(visionMeasurements.get() > 0, "the vision thread added measurements");
-  }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // /**
+   // * The robot loop's updateTelemetry(), a vision thread's addVisionMeasurement(), and a Notifier stepping the
+   // * simulation every millisecond, as a robot's simulation does, use the drive at the same time without ever locking
+   // * up: the loop finishes in time, the Notifier and the vision thread keep running, and the JVM finds no deadlocked
+   // * threads.
+   // */
+  // @Test
+  // void concurrentUseNeverLocksUp() {
+    // build(Motor.SPARK_MAX);
+    // AtomicInteger simSteps = new AtomicInteger();
+    // AtomicReference<Throwable> simError = new AtomicReference<>();
+    // Notifier simulation =
+        // new Notifier(
+            // () -> {
+              // try {
+                // drive.simIterate();
+                // simSteps.incrementAndGet();
+              // } catch (Throwable t) {
+                // simError.compareAndSet(null, t);
+              // }
+            // });
+    // simulation.setName("Mecanum simulation");
+    // // A camera pipeline on its own thread, adding a measurement as soon as each one is ready.
+    // AtomicBoolean seeing = new AtomicBoolean(true);
+    // AtomicInteger visionMeasurements = new AtomicInteger();
+    // AtomicReference<Throwable> visionError = new AtomicReference<>();
+    // Thread vision =
+        // new Thread(
+            // () -> {
+              // try {
+                // while (seeing.get()) {
+                  // drive.addVisionMeasurement(drive.getPose(), Timer.getTimestamp());
+                  // visionMeasurements.incrementAndGet();
+                // }
+              // } catch (Throwable t) {
+                // visionError.compareAndSet(null, t);
+              // }
+            // },
+            // "Vision");
+    // ThreadMXBean threads = ManagementFactory.getThreadMXBean();
+    // simulation.startPeriodic(0.001);
+    // vision.start();
+    // try {
+      // assertTimeoutPreemptively(
+          // Duration.ofSeconds(30),
+          // () -> {
+            // for (int i = 0; i < 500; i++) {
+              // drive.updateTelemetry();
+              // if (i % 100 < 50) {
+                // drive.setRobotRelativeChassisSpeeds(new ChassisVelocities(1, 0.5, 1));
+              // } else {
+                // drive.driveCartesian(0.5, 0.25, 0.5);
+              // }
+              // drive.getPose();
+              // drive.getWheelPositions();
+              // drive.getWheelVelocities();
+              // drive.getRobotRelativeSpeed();
+              // if (i % 50 == 0) {
+                // drive.resetOdometry(new Pose2d());
+                // drive.zeroOdometryHeading();
+                // drive.setVisionMeasurementStdDevs(VecBuilder.fill(0.5, 0.5, 0.5));
+              // }
+              // assertNull(threads.findDeadlockedThreads(), "no threads are deadlocked");
+              // Thread.sleep(1);
+            // }
+          // },
+          // "the robot loop locked up while the Notifier stepped the simulation");
+    // } finally {
+      // seeing.set(false);
+      // simulation.stop();
+      // simulation.close();
+    // }
+    // assertTimeoutPreemptively(Duration.ofSeconds(5), () -> vision.join(), "the vision thread locked up");
+    // assertNull(simError.get(), () -> "the simulation step threw " + simError.get());
+    // assertNull(visionError.get(), () -> "the vision thread threw " + visionError.get());
+    // assertTrue(simSteps.get() > 0, "the Notifier stepped the simulation");
+    // assertTrue(visionMeasurements.get() > 0, "the vision thread added measurements");
+  // }
+  // End of what needs REVLib.
 }

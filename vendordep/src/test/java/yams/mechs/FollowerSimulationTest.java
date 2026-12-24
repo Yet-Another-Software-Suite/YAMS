@@ -15,10 +15,10 @@ import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-import com.revrobotics.spark.A301; // vendor:rev
-import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
-import com.revrobotics.spark.SparkMax; // vendor:rev
-import com.thrifty.nova.Nova; // vendor:thrifty
+import com.revrobotics.spark.A301;
+// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
+import com.revrobotics.spark.SparkMax;
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.Arrays;
 import java.util.UUID;
 import java.util.function.Function;
@@ -45,15 +45,14 @@ import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.YMotors;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.A301Wrapper; // vendor:rev
-import yams.core.motorcontrollers.local.NovaWrapper; // vendor:thrifty
-import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
-import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
+import yams.core.motorcontrollers.local.A301Wrapper;
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.SparkWrapper;
+// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.motorcontrollers.simulation.BatterySim;
 import yams.core.motorcontrollers.simulation.FollowerSimSupplier;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
-import yams.helpers.Vendors;
 import yams.helpers.MockHardwareExtension;
 import yams.helpers.SmartMotorControllerTestSubsystem;
 import yams.helpers.TestWithScheduler;
@@ -114,46 +113,28 @@ public class FollowerSimulationTest {
   }
 
   private static SmartMotorController sparkMax(SmartMotorControllerConfig cfg) {
-    if (Vendors.has(Vendors.REV)) {
-      // vendor:rev
-      return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg);
-      // end vendor:rev
-    }
-    return Vendors.skip(Vendors.REV);
+    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg);
   }
 
-  private static SmartMotorController talonFX(SmartMotorControllerConfig cfg) {
-    if (Vendors.has(Vendors.CTRE)) {
-      // vendor:ctre
-      return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg);
-      // end vendor:ctre
-    }
-    return Vendors.skip(Vendors.CTRE);
-  }
+  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController talonFX(SmartMotorControllerConfig cfg) {
+    // return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg);
+  // }
+  // End of what needs Phoenix 6.
 
-  private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
-    if (Vendors.has(Vendors.THRIFTY)) {
-      // vendor:thrifty
-      return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false));
-      // end vendor:thrifty
-    }
-    return Vendors.skip(Vendors.THRIFTY);
-  }
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
+    // return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false));
+  // }
+  // End of what needs ThriftyLib.
 
   private static SmartMotorController looseA301(SmartMotorControllerConfig cfg) {
-    if (Vendors.has(Vendors.REV)) {
-      // vendor:rev
-      return new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg));
-      // end vendor:rev
-    }
-    return Vendors.skip(Vendors.REV);
+    return new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg));
   }
 
-  // vendor:rev
   private static A301Wrapper a301(SmartMotorControllerConfig cfg) {
     return new A301Wrapper(DeviceCreator.createA301(), cfg);
   }
-  // end vendor:rev
 
   /** A pivot on the motor controller, simulated and pumped by its test subsystem. */
   private static SmartMotorControllerTestSubsystem pivot(SmartMotorController smc) {
@@ -200,7 +181,6 @@ public class FollowerSimulationTest {
     DeviceCreator.closeMotorController(motor);
   }
 
-  // vendor:rev
   @Test
   void a301FollowersAreInTheLeadersMotorAndSimulation() {
     // Two A301s on one mechanism, the follower facing the other way.
@@ -235,9 +215,7 @@ public class FollowerSimulationTest {
     assertTrue(batteryCounts(follower));
     close(follower);
   }
-  // end vendor:rev
 
-  // vendor:rev
   @Test
   void onlyAnA301WrapperCanFollowAnA301() {
     A301Wrapper other = a301(a301Config("Other"));
@@ -255,7 +233,6 @@ public class FollowerSimulationTest {
       close(other);
     }
   }
-  // end vendor:rev
 
   @Test
   void mechanismSimulatesItsLooseFollowers() throws InterruptedException {
@@ -296,17 +273,15 @@ public class FollowerSimulationTest {
 
   private static Stream<Arguments> followers() {
     return Arrays.stream(new Arguments[] {
-      Arguments.of("SPARK MAX", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::sparkMax), // vendor:rev
-      // vendor:ctre
-      // A Talon's simIterate gives its sim supplier its voltage and steps it every call.
-      Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::talonFX),
-      // end vendor:ctre
-      // vendor:thrifty
-      Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::nova),
-      // end vendor:thrifty
-      // vendor:rev
+      Arguments.of("SPARK MAX", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::sparkMax),
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // // A Talon's simIterate gives its sim supplier its voltage and steps it every call.
+      // Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::talonFX),
+      // End of what needs Phoenix 6.
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::nova),
+      // End of what needs ThriftyLib.
       Arguments.of("A301", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::looseA301),
-      // end vendor:rev
     });
   }
 
@@ -423,7 +398,6 @@ public class FollowerSimulationTest {
     assertEquals(expected[20], actual[20], 0.005, name + ": battery voltage while accelerating");
   }
 
-  // vendor:rev
   /**
    * Two SPARK MAXes, each with a SPARK MAX follower on its gearbox and a 40 A limit, the second a
    * loosely coupled follower of the first, simulate as one SPARK MAX with four NEOs and an 80 A
@@ -442,8 +416,8 @@ public class FollowerSimulationTest {
     }
     resetBattery();
 
-    SparkMax leaderGearboxFollower = DeviceCreator.createSparkMax(); // vendor:rev
-    SparkMax looseGearboxFollower = DeviceCreator.createSparkMax(); // vendor:rev
+    // SparkMax leaderGearboxFollower = DeviceCreator.createSparkMax(); // Needs REVLib
+    // SparkMax looseGearboxFollower = DeviceCreator.createSparkMax(); // Needs REVLib
     SmartMotorController loose = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(2),
         (SmartMotorControllerConfig) ((SmartMotorControllerConfig) unlimitedConfig("LooseTwoNeos").withStatorCurrentLimit(Amps.of(40))).withFollowers(Pair.of(looseGearboxFollower, false)));
     SmartMotorController leader = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(2),
@@ -475,9 +449,7 @@ public class FollowerSimulationTest {
       looseGearboxFollower.close();
     }
   }
-  // end vendor:rev
 
-  // vendor:rev
   /**
    * Two A301s, each followed by another A301, the second a loosely coupled follower of the first,
    * simulate as one A301 followed by three.
@@ -538,7 +510,6 @@ public class FollowerSimulationTest {
       close(looseGearboxFollower);
     }
   }
-  // end vendor:rev
 
   @Test
   void looseFollowerWithoutAMechanismSimulatesItself() {
@@ -591,7 +562,6 @@ public class FollowerSimulationTest {
     }
   }
 
-  // vendor:rev
   @Test
   void a301WithFollowersInAMechanism() {
     A301Wrapper follower = a301(a301Config("PivotA301Follower"));
@@ -615,7 +585,6 @@ public class FollowerSimulationTest {
       close(follower);
     }
   }
-  // end vendor:rev
 
   @BeforeEach
   void beforeTest() {

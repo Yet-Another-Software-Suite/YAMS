@@ -31,9 +31,6 @@ if (project.hasProperty('releaseMode')) {
     wpilibRepositories.addAllDevelopmentRepositories(project)
 }
 
-// Which vendor libraries this build has, and the files that need each one
-apply from: 'vendors.gradle'
-
 // Apply Java build configuration (sourceSets, dependencies, tests, javadoc)
 apply from: 'java.gradle'
 

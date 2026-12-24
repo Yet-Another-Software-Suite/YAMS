@@ -15,11 +15,59 @@ find-examples = $(shell find $(1) -maxdepth 1 -mindepth 1 -type d \
 	| xargs -I{} bash -c '[ -d {}/java ] && basename {}' | sort)
 ALL_EXAMPLE_PROJECTS := $(call find-examples,$(COMMANDS2_DIR))
 ALL_EXAMPLE3_PROJECTS := $(addprefix commands3-,$(call find-examples,$(COMMANDS3_DIR)))
-# Examples that can build with the vendordeps there are: see buildable.sh. The others are skipped.
-buildable = $(shell bash $(EXAMPLES_DIR)/buildable.sh $(1) $(2) >/dev/null 2>&1 && echo yes)
-EXAMPLE_PROJECTS := $(foreach proj,$(ALL_EXAMPLE_PROJECTS),$(if $(call buildable,$(COMMANDS2_DIR)/$(proj),$(SKELETON2_DIR)),$(proj)))
-EXAMPLE3_PROJECTS := $(foreach proj,$(ALL_EXAMPLE3_PROJECTS),$(if $(call buildable,$(COMMANDS3_DIR)/$(patsubst commands3-%,%,$(proj)),$(SKELETON3_DIR)),$(proj)))
-SKIPPED_PROJECTS := $(filter-out $(EXAMPLE_PROJECTS) $(EXAMPLE3_PROJECTS),$(ALL_EXAMPLE_PROJECTS) $(ALL_EXAMPLE3_PROJECTS))
+# Examples that cannot build on WPILib's beta until their vendor libraries have beta vendordeps.
+# Each vendor's PR removes its examples from these lists.
+
+# Need REVLib
+DISABLED_REVLIB := 2025_UQ \
+	Everybot_2026 \
+	Kitbot_2026 \
+	REVCC_2026 \
+	a301_arm \
+	adrc_mechanisms \
+	double_flywheel \
+	ftc_robot \
+	lqr_mechanisms \
+	commands3-Everybot_2026 \
+	commands3-Kitbot_2026 \
+	commands3-REVCC_2026 \
+	commands3-a301_arm \
+	commands3-adrc_mechanisms \
+	commands3-double_flywheel \
+	commands3-ftc_robot \
+	commands3-lqr_mechanisms
+
+# Need REVLib and Phoenix 6
+DISABLED_REVLIB_PHOENIX6 := advantage_kit \
+	collision_jerk_detection \
+	power_health_monitoring \
+	shoot_on_the_move \
+	swerve_skid_detection \
+	tilt_scaled_odometry \
+	commands3-advantage_kit \
+	commands3-collision_jerk_detection \
+	commands3-power_health_monitoring \
+	commands3-shoot_on_the_move \
+	commands3-swerve_skid_detection \
+	commands3-tilt_scaled_odometry
+
+# Need ThriftyLib
+DISABLED_THRIFTYLIB := nova_arm \
+	commands3-nova_arm
+
+# LimelightLib, PathPlannerLib and ChoreoLib have no beta vendordeps yet
+DISABLED_NO_BETA := 2026_Camber \
+	BroncBotz_2025 \
+	BroncBotz_2026 \
+	WCPCC_2026 \
+	commands3-2026_Camber \
+	commands3-BroncBotz_2025 \
+	commands3-BroncBotz_2026 \
+	commands3-WCPCC_2026
+
+DISABLED_PROJECTS := $(DISABLED_REVLIB) $(DISABLED_REVLIB_PHOENIX6) $(DISABLED_THRIFTYLIB) $(DISABLED_NO_BETA)
+EXAMPLE_PROJECTS := $(filter-out $(DISABLED_PROJECTS),$(ALL_EXAMPLE_PROJECTS))
+EXAMPLE3_PROJECTS := $(filter-out $(DISABLED_PROJECTS),$(ALL_EXAMPLE3_PROJECTS))
 # Examples with their own unit tests (a test/ folder). Their tests simulate devices, so CI builds
 # each one in its own job; the examples without tests are built together.
 TESTED_PROJECTS := $(foreach proj,$(EXAMPLE_PROJECTS),$(if $(wildcard $(COMMANDS2_DIR)/$(proj)/test),$(proj))) \
@@ -47,14 +95,9 @@ list:
 list-tested:
 	@$(if $(strip $(TESTED_PROJECTS)),printf '%s\n' $(TESTED_PROJECTS),true)
 
-# The examples that cannot build yet, one per line, with the reason.
+# The examples that cannot build yet, one per line.
 list-skipped:
-	@for proj in $(patsubst commands3-%,%,$(filter-out commands3-%,$(SKIPPED_PROJECTS))); do \
-		echo "$$proj: $$(bash $(EXAMPLES_DIR)/buildable.sh $(COMMANDS2_DIR)/$$proj $(SKELETON2_DIR))"; \
-	done
-	@for proj in $(patsubst commands3-%,%,$(filter commands3-%,$(SKIPPED_PROJECTS))); do \
-		echo "commands3-$$proj: $$(bash $(EXAMPLES_DIR)/buildable.sh $(COMMANDS3_DIR)/$$proj $(SKELETON3_DIR))"; \
-	done
+	@$(if $(strip $(DISABLED_PROJECTS)),printf '%s\n' $(DISABLED_PROJECTS),true)
 
 # Generate and build every example without its own unit tests.
 build-untested: list-skipped

@@ -14,12 +14,12 @@ import static org.wpilib.units.Units.Second;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-import com.ctre.phoenix6.hardware.TalonFX; // vendor:ctre
-import com.ctre.phoenix6.hardware.TalonFXS; // vendor:ctre
-import com.revrobotics.spark.A301; // vendor:rev
-import com.revrobotics.spark.SparkFlex; // vendor:rev
-import com.revrobotics.spark.SparkMax; // vendor:rev
-import com.thrifty.nova.Nova; // vendor:thrifty
+// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
+// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+// import com.revrobotics.spark.A301; // Needs REVLib
+// import com.revrobotics.spark.SparkFlex; // Needs REVLib
+// import com.revrobotics.spark.SparkMax; // Needs REVLib
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Stream;
@@ -45,11 +45,11 @@ import yams.core.mechanisms.config.FlyWheelConfig;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.A301Wrapper; // vendor:rev
-import yams.core.motorcontrollers.local.NovaWrapper; // vendor:thrifty
-import yams.core.motorcontrollers.local.SparkWrapper; // vendor:rev
-import yams.core.motorcontrollers.remote.TalonFXSWrapper; // vendor:ctre
-import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
+// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
+// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -114,92 +114,92 @@ public class ShooterTest {
         case 3:
           smcConfig.withClosedLoopController(0, 0, 0);
       }
-      SparkMax smax = DeviceCreator.createSparkMax(); // vendor:rev
-      SparkFlex sflex = DeviceCreator.createSparkFlex(); // vendor:rev
-      Nova nova = DeviceCreator.createNova(); // vendor:thrifty
-      TalonFXS tfxs = DeviceCreator.createTalonFXS(); // vendor:ctre
-      TalonFX tfx = DeviceCreator.createTalonFX(); // vendor:ctre
-      // vendor:rev
-      smcList.add(
-          Arguments.of(
-              setupTestSubsystem(
-                  new SparkWrapper(
-                      smax,
-                      DCMotor.getNeo(1),
-                      ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
-                          .withSubsystem(new SmartMotorControllerTestSubsystem())
-                          .withTelemetry(
-                              "SparkMax(" + (10 + offset) + "[" + i + "]) NEO",
-                              TelemetryVerbosity.HIGH)))));
-      // end vendor:rev
-      // vendor:rev
-      smcList.add(
-          Arguments.of(
-              setupTestSubsystem(
-                  new SparkWrapper(
-                      sflex,
-                      DCMotor.getNeoVortex(1),
-                      ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
-                          .withSubsystem(new SmartMotorControllerTestSubsystem())
-                          .withTelemetry(
-                              "SparkFlex(" + (20 + offset) + "[" + i + "]) Vortex",
-                              TelemetryVerbosity.HIGH)))));
-      // end vendor:rev
-      // vendor:ctre
-      smcList.add(
-          Arguments.of(
-              setupTestSubsystem(
-                  new TalonFXSWrapper(
-                      tfxs,
-                      DCMotor.getNeo(2),
-                      ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
-                          .withSubsystem(new SmartMotorControllerTestSubsystem())
-                          .withTelemetry(
-                              "TalonFXS(" + (30 + offset) + "[" + i + "]) NEO",
-                              TelemetryVerbosity.HIGH)))));
-      // end vendor:ctre
-      // vendor:ctre
-      smcList.add(
-          Arguments.of(
-              setupTestSubsystem(
-                  new TalonFXWrapper(
-                      tfx,
-                      DCMotor.getKrakenX60(1),
-                      ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
-                          .withSubsystem(new SmartMotorControllerTestSubsystem())
-                          .withTelemetry(
-                              "TalonFX(" + (40 + offset) + "[" + i + "]) Kraken",
-                              TelemetryVerbosity.HIGH)))));
-      // end vendor:ctre
-      // vendor:thrifty
-      smcList.add(
-          Arguments.of(
-              setupTestSubsystem(
-                  new NovaWrapper(
-                      nova,
-                      DCMotor.getNeo(1),
-                      // A Nova applies its feedforward only with a motion profile, and a velocity
-                      // profile runs on the SystemCore.
-                      ((yams.commands2.config.SmartMotorControllerConfig)
-                              (i == 0 || i == 3 ? addVelocityProfile(smcConfig.clone()) : smcConfig.clone()))
-                          .withSubsystem(new SmartMotorControllerTestSubsystem())
-                          .withTelemetry(
-                              "Nova(" + (50 + offset) + "[" + i + "]) NEO",
-                              TelemetryVerbosity.HIGH)))));
-      // end vendor:thrifty
+      // SparkMax smax = DeviceCreator.createSparkMax(); // Needs REVLib
+      // SparkFlex sflex = DeviceCreator.createSparkFlex(); // Needs REVLib
+      // Nova nova = DeviceCreator.createNova(); // Needs ThriftyLib
+      // TalonFXS tfxs = DeviceCreator.createTalonFXS(); // Needs Phoenix 6
+      // TalonFX tfx = DeviceCreator.createTalonFX(); // Needs Phoenix 6
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // smcList.add(
+          // Arguments.of(
+              // setupTestSubsystem(
+                  // new SparkWrapper(
+                      // smax,
+                      // DCMotor.getNeo(1),
+                      // ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
+                          // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                          // .withTelemetry(
+                              // "SparkMax(" + (10 + offset) + "[" + i + "]) NEO",
+                              // TelemetryVerbosity.HIGH)))));
+      // End of what needs REVLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // smcList.add(
+          // Arguments.of(
+              // setupTestSubsystem(
+                  // new SparkWrapper(
+                      // sflex,
+                      // DCMotor.getNeoVortex(1),
+                      // ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
+                          // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                          // .withTelemetry(
+                              // "SparkFlex(" + (20 + offset) + "[" + i + "]) Vortex",
+                              // TelemetryVerbosity.HIGH)))));
+      // End of what needs REVLib.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // smcList.add(
+          // Arguments.of(
+              // setupTestSubsystem(
+                  // new TalonFXSWrapper(
+                      // tfxs,
+                      // DCMotor.getNeo(2),
+                      // ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
+                          // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                          // .withTelemetry(
+                              // "TalonFXS(" + (30 + offset) + "[" + i + "]) NEO",
+                              // TelemetryVerbosity.HIGH)))));
+      // End of what needs Phoenix 6.
+      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
+      // smcList.add(
+          // Arguments.of(
+              // setupTestSubsystem(
+                  // new TalonFXWrapper(
+                      // tfx,
+                      // DCMotor.getKrakenX60(1),
+                      // ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
+                          // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                          // .withTelemetry(
+                              // "TalonFX(" + (40 + offset) + "[" + i + "]) Kraken",
+                              // TelemetryVerbosity.HIGH)))));
+      // End of what needs Phoenix 6.
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // smcList.add(
+          // Arguments.of(
+              // setupTestSubsystem(
+                  // new NovaWrapper(
+                      // nova,
+                      // DCMotor.getNeo(1),
+                      // // A Nova applies its feedforward only with a motion profile, and a velocity
+                      // // profile runs on the SystemCore.
+                      // ((yams.commands2.config.SmartMotorControllerConfig)
+                              // (i == 0 || i == 3 ? addVelocityProfile(smcConfig.clone()) : smcConfig.clone()))
+                          // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                          // .withTelemetry(
+                              // "Nova(" + (50 + offset) + "[" + i + "]) NEO",
+                              // TelemetryVerbosity.HIGH)))));
+      // End of what needs ThriftyLib.
       // A shooter's A301 has the 3:1 launcher gearbox.
-      // vendor:rev
-      smcList.add(
-          Arguments.of(
-              setupTestSubsystem(
-                  new A301Wrapper(
-                      DeviceCreator.createA301(),
-                      DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
-                              .withSubsystem(new SmartMotorControllerTestSubsystem())
-                              .withTelemetry(
-                                  "A301(" + (60 + offset) + "[" + i + "])",
-                                  TelemetryVerbosity.HIGH), 3)))));
-      // end vendor:rev
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // smcList.add(
+          // Arguments.of(
+              // setupTestSubsystem(
+                  // new A301Wrapper(
+                      // DeviceCreator.createA301(),
+                      // DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
+                              // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                              // .withTelemetry(
+                                  // "A301(" + (60 + offset) + "[" + i + "])",
+                                  // TelemetryVerbosity.HIGH), 3)))));
+      // End of what needs REVLib.
     }
 
     return smcList.stream();

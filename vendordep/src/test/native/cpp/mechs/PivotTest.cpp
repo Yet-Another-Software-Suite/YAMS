@@ -281,159 +281,167 @@ TEST_CASE_METHOD(PivotTestFixture, "PivotTest.HardStops", "[PivotTest]") {
 // does. When the leader's closed loop is stopped, such as to drive it at a duty cycle, the follower
 // is stopped too, rather than its closed loop driving it on to the last setpoint. Each motor drives
 // its own simulated pivot.
-TEST_CASE_METHOD(PivotTestFixture, "PivotTest.LooselyCoupledFollowers", "[PivotTest]") {
-  constexpr double kSetpointDegrees = 45.0;
-  struct Pair {
-    std::string name;
-    MotorTestParam leader;
-    MotorTestParam follower;
-  };
-  const std::vector<Pair> pairs = {
-      // The follower's closed loop runs on the motor controller.
-      {"SparkMax following a SparkFlex",
-       {HardwareType::SparkFlex, ProfileType::None, "LooseLeaderSparkFlex"},
-       {HardwareType::SparkMax, ProfileType::None, "LooseFollowerSparkMax"}},
-      // The follower's closed loop runs on the Nova, which needs a motion profile for its
-      // feedforward.
-      {"Nova following a SparkMax",
-       {HardwareType::SparkMax, ProfileType::None, "LooseLeaderSparkMax"},
-       {HardwareType::Nova, ProfileType::Trapezoid, "LooseFollowerNova"}},
-      {"SparkMax with an exponential profile following a SparkFlex",
-       {HardwareType::SparkFlex, ProfileType::None, "LooseLeaderSparkFlexExpo"},
-       {HardwareType::SparkMax, ProfileType::Exponential, "LooseFollowerSparkMaxExpo"}},
-      // An A301's closed loop always runs on the SystemCore, as a leader or a follower.
-      {"A301 following a SparkMax",
-       {HardwareType::SparkMax, ProfileType::None, "LooseLeaderSparkMaxA301"},
-       {HardwareType::A301, ProfileType::None, "LooseFollowerA301"}},
-      {"SparkMax following an A301",
-       {HardwareType::A301, ProfileType::None, "LooseLeaderA301"},
-       {HardwareType::SparkMax, ProfileType::None, "LooseFollowerSparkMaxA301"}},
-  };
-  for (const auto& pair : pairs) {
-    DYNAMIC_SECTION(pair.name) {
-      auto followerCfg = MakePivotSMCConfig(pair.follower.profile, pair.follower.hardware, nullptr,
-                                            pair.follower.name);
-      auto follower = MakeBundle(pair.follower, followerCfg);
-      auto leaderCfg = MakePivotSMCConfig(pair.leader.profile, pair.leader.hardware, nullptr,
-                                          pair.leader.name);
-      leaderCfg.WithLooselyCoupledFollowers({follower.smc});
-      auto leader = MakeBundle(pair.leader, leaderCfg);
-      // The command registry needs the leader's and the follower's subsystems named apart.
-      leader.subsystem->SetName(pair.leader.name);
-      follower.subsystem->SetName(pair.follower.name);
-      // The follower's pivot comes first, so the leader's pivot leaves the follower's motor out.
-      auto* followerPivot = CreatePivot(follower.smc, follower.subsystem.get());
-      auto* leaderPivot = CreatePivot(leader.smc, leader.subsystem.get());
-      leader.smc->SetupSimulation();
-      follower.smc->SetupSimulation();
-      leader.subsystem->m_testRunning = true;
-      follower.subsystem->m_testRunning = true;
-      auto followerDegrees = [&] {
-        return wpi::units::degree_t{follower.smc->GetSimSupplier()->GetMechanismPosition()}.value();
-      };
+// Needs REVLib: uncomment with its 2027.1 beta vendordep.
+// TEST_CASE_METHOD(PivotTestFixture, "PivotTest.LooselyCoupledFollowers", "[PivotTest]") {
+  // constexpr double kSetpointDegrees = 45.0;
+  // struct Pair {
+    // std::string name;
+    // MotorTestParam leader;
+    // MotorTestParam follower;
+  // };
+  // const std::vector<Pair> pairs = {
+      // // The follower's closed loop runs on the motor controller.
+      // {"SparkMax following a SparkFlex",
+       // {HardwareType::SparkFlex, ProfileType::None, "LooseLeaderSparkFlex"},
+       // {HardwareType::SparkMax, ProfileType::None, "LooseFollowerSparkMax"}},
+      // // The follower's closed loop runs on the Nova, which needs a motion profile for its
+      // // feedforward.
+      // // {"Nova following a SparkMax", // Needs ThriftyLib
+       // // {HardwareType::SparkMax, ProfileType::None, "LooseLeaderSparkMax"}, // Needs ThriftyLib
+       // // {HardwareType::Nova, ProfileType::Trapezoid, "LooseFollowerNova"}}, // Needs ThriftyLib
+      // {"SparkMax with an exponential profile following a SparkFlex",
+       // {HardwareType::SparkFlex, ProfileType::None, "LooseLeaderSparkFlexExpo"},
+       // {HardwareType::SparkMax, ProfileType::Exponential, "LooseFollowerSparkMaxExpo"}},
+      // // An A301's closed loop always runs on the SystemCore, as a leader or a follower.
+      // {"A301 following a SparkMax",
+       // {HardwareType::SparkMax, ProfileType::None, "LooseLeaderSparkMaxA301"},
+       // {HardwareType::A301, ProfileType::None, "LooseFollowerA301"}},
+      // {"SparkMax following an A301",
+       // {HardwareType::A301, ProfileType::None, "LooseLeaderA301"},
+       // {HardwareType::SparkMax, ProfileType::None, "LooseFollowerSparkMaxA301"}},
+  // };
+  // for (const auto& pair : pairs) {
+    // DYNAMIC_SECTION(pair.name) {
+      // auto followerCfg = MakePivotSMCConfig(pair.follower.profile, pair.follower.hardware, nullptr,
+                                            // pair.follower.name);
+      // auto follower = MakeBundle(pair.follower, followerCfg);
+      // auto leaderCfg = MakePivotSMCConfig(pair.leader.profile, pair.leader.hardware, nullptr,
+                                          // pair.leader.name);
+      // leaderCfg.WithLooselyCoupledFollowers({follower.smc});
+      // auto leader = MakeBundle(pair.leader, leaderCfg);
+      // // The command registry needs the leader's and the follower's subsystems named apart.
+      // leader.subsystem->SetName(pair.leader.name);
+      // follower.subsystem->SetName(pair.follower.name);
+      // // The follower's pivot comes first, so the leader's pivot leaves the follower's motor out.
+      // auto* followerPivot = CreatePivot(follower.smc, follower.subsystem.get());
+      // auto* leaderPivot = CreatePivot(leader.smc, leader.subsystem.get());
+      // leader.smc->SetupSimulation();
+      // follower.smc->SetupSimulation();
+      // leader.subsystem->m_testRunning = true;
+      // follower.subsystem->m_testRunning = true;
+      // auto followerDegrees = [&] {
+        // return wpi::units::degree_t{follower.smc->GetSimSupplier()->GetMechanismPosition()}.value();
+      // };
 
-      // The commands outlive their runs: the scheduler holds on to them.
-      std::vector<wpi::cmd::CommandPtr> commands;
-      auto schedule = [&](wpi::cmd::CommandPtr command) {
-        commands.push_back(std::move(command));
-        wpi::cmd::CommandScheduler::GetInstance().Schedule(commands.back());
-      };
+      // // The commands outlive their runs: the scheduler holds on to them.
+      // std::vector<wpi::cmd::CommandPtr> commands;
+      // auto schedule = [&](wpi::cmd::CommandPtr command) {
+        // commands.push_back(std::move(command));
+        // wpi::cmd::CommandScheduler::GetInstance().Schedule(commands.back());
+      // };
 
-      // 1. The follower goes to the leader's setpoint.
-      schedule(leader.subsystem->SetPositionSetpoint(wpi::units::degree_t{kSetpointDegrees}));
-      SchedulerHelper::RunForDuration(5.0_s);
-      CHECK(std::abs(followerDegrees() - kSetpointDegrees) < 3.0);
+      // // 1. The follower goes to the leader's setpoint.
+      // schedule(leader.subsystem->SetPositionSetpoint(wpi::units::degree_t{kSetpointDegrees}));
+      // SchedulerHelper::RunForDuration(5.0_s);
+      // CHECK(std::abs(followerDegrees() - kSetpointDegrees) < 3.0);
 
-      // 2. Back to 0 deg, and the leader is stopped halfway, as a duty cycle command does.
-      schedule(leader.subsystem->SetPositionSetpoint(0.0_deg));
-      for (int loop = 0; loop < 250 && followerDegrees() > kSetpointDegrees / 2; loop++) {
-        SchedulerHelper::RunForDuration(20_ms);
-      }
-      const double stoppedAt = followerDegrees();
-      REQUIRE(stoppedAt > 5.0);
-      schedule(leader.subsystem->SetDutyCycle(0.0));
-      // The follower is stopped as well, loop after loop, rather than its closed loop driving it on to
-      // 0 deg. Its position cannot show this, as a fast follower coasts most of the way there.
-      SchedulerHelper::RunForDuration(40_ms);
-      double largestDutyCycle = 0.0;
-      SchedulerHelper::RunForDuration(1.0_s, [&] {
-        largestDutyCycle = std::max(largestDutyCycle, std::abs(follower.smc->GetDutyCycle()));
-      });
-      INFO(pair.name << ": follower driven at a duty cycle of up to " << largestDutyCycle
-                     << " after its leader stopped, at " << stoppedAt << " deg");
-      CHECK(largestDutyCycle < 0.01);
+      // // 2. Back to 0 deg, and the leader is stopped halfway, as a duty cycle command does.
+      // schedule(leader.subsystem->SetPositionSetpoint(0.0_deg));
+      // for (int loop = 0; loop < 250 && followerDegrees() > kSetpointDegrees / 2; loop++) {
+        // SchedulerHelper::RunForDuration(20_ms);
+      // }
+      // const double stoppedAt = followerDegrees();
+      // REQUIRE(stoppedAt > 5.0);
+      // schedule(leader.subsystem->SetDutyCycle(0.0));
+      // // The follower is stopped as well, loop after loop, rather than its closed loop driving it on to
+      // // 0 deg. Its position cannot show this, as a fast follower coasts most of the way there.
+      // SchedulerHelper::RunForDuration(40_ms);
+      // double largestDutyCycle = 0.0;
+      // SchedulerHelper::RunForDuration(1.0_s, [&] {
+        // largestDutyCycle = std::max(largestDutyCycle, std::abs(follower.smc->GetDutyCycle()));
+      // });
+      // INFO(pair.name << ": follower driven at a duty cycle of up to " << largestDutyCycle
+                     // << " after its leader stopped, at " << stoppedAt << " deg");
+      // CHECK(largestDutyCycle < 0.01);
 
-      // 3. The leader's closed loop is started again, and the follower follows again.
-      schedule(leader.subsystem->SetPositionSetpoint(wpi::units::degree_t{kSetpointDegrees}));
-      SchedulerHelper::RunForDuration(5.0_s);
-      CHECK(std::abs(followerDegrees() - kSetpointDegrees) < 3.0);
+      // // 3. The leader's closed loop is started again, and the follower follows again.
+      // schedule(leader.subsystem->SetPositionSetpoint(wpi::units::degree_t{kSetpointDegrees}));
+      // SchedulerHelper::RunForDuration(5.0_s);
+      // CHECK(std::abs(followerDegrees() - kSetpointDegrees) < 3.0);
 
-      SchedulerHelper::CancelAll();
-      CloseBundle(leader);
-      CloseBundle(follower);
-      delete leaderPivot;
-      delete followerPivot;
-    }
-  }
-}
+      // SchedulerHelper::CancelAll();
+      // CloseBundle(leader);
+      // CloseBundle(follower);
+      // delete leaderPivot;
+      // delete followerPivot;
+    // }
+  // }
+// }
+// End of what needs REVLib.
 
 // The pivot's simulation starts where the motor controller does, without SetupSimulation(), which
 // seeds the motor controller's own simulation. Otherwise its hard stops are off by as much.
-TEST_CASE_METHOD(PivotTestFixture, "PivotTest.SimStartsAtStartingPosition", "[PivotTest]") {
-  MotorTestParam param{HardwareType::SparkMax, ProfileType::None, "PivotSimStart"};
-  auto cfg = MakeBaseConfig(ProfileType::None, 1.0,
-                            gearing::MechanismGearing{gearing::GearBox::FromReductionStages({3.0, 4.0})},
-                            nullptr, param.name);
-  cfg.WithMOI(12_in, 1_lb).WithStartingPosition(45_deg);
-  auto bundle = MakeBundle(param, cfg);
-  auto* pivotCfg = new PivotConfig;
-  pivotCfg->WithMinAngle(-30_deg).WithMaxAngle(60_deg);
-  auto* pivot = new positional::Pivot(pivotCfg, bundle.smc);
-  CHECK(wpi::units::degree_t{bundle.smc->GetSimSupplier()->GetMechanismPosition()}.value() ==
-        Catch::Approx(45.0).margin(1e-6));
-  CloseBundle(bundle);
-  delete pivot;
-}
+// Needs REVLib: uncomment with its 2027.1 beta vendordep.
+// TEST_CASE_METHOD(PivotTestFixture, "PivotTest.SimStartsAtStartingPosition", "[PivotTest]") {
+  // MotorTestParam param{HardwareType::SparkMax, ProfileType::None, "PivotSimStart"};
+  // auto cfg = MakeBaseConfig(ProfileType::None, 1.0,
+                            // gearing::MechanismGearing{gearing::GearBox::FromReductionStages({3.0, 4.0})},
+                            // nullptr, param.name);
+  // cfg.WithMOI(12_in, 1_lb).WithStartingPosition(45_deg);
+  // auto bundle = MakeBundle(param, cfg);
+  // auto* pivotCfg = new PivotConfig;
+  // pivotCfg->WithMinAngle(-30_deg).WithMaxAngle(60_deg);
+  // auto* pivot = new positional::Pivot(pivotCfg, bundle.smc);
+  // CHECK(wpi::units::degree_t{bundle.smc->GetSimSupplier()->GetMechanismPosition()}.value() ==
+        // Catch::Approx(45.0).margin(1e-6));
+  // CloseBundle(bundle);
+  // delete pivot;
+// }
+// End of what needs REVLib.
 
 // A pivot that wraps continuously, such as a turret on a slip ring, has no hard stops: its hard
 // limits are the range it wraps over, and it turns on past them.
-TEST_CASE_METHOD(PivotTestFixture, "PivotTest.ContinuousTurnsPastWhereItWraps", "[PivotTest]") {
-  MotorTestParam param{HardwareType::SparkMax, ProfileType::None, "PivotSimWrap"};
-  auto cfg = MakeBaseConfig(ProfileType::None, 1.0,
-                            gearing::MechanismGearing{gearing::GearBox::FromReductionStages({3.0, 4.0})},
-                            nullptr, param.name);
-  cfg.WithMOI(12_in, 1_lb)
-      .WithContinuousWrapping(wpi::units::turn_t{0}, wpi::units::turn_t{1})
-      .WithStartingPosition(wpi::units::turn_t{0.9});
-  auto bundle = MakeBundle(param, cfg);
-  bundle.subsystem->m_testRunning = true;
-  auto* pivotCfg = new PivotConfig;
-  pivotCfg->WithMinAngle(wpi::units::turn_t{0}).WithMaxAngle(wpi::units::turn_t{1});
-  auto* pivot = new positional::Pivot(pivotCfg, bundle.smc);
-  bundle.subsystem->m_mechSimPeriodic = [pivot] { pivot->SimIterate(); };
-  bundle.subsystem->m_mechUpdateTelemetry = [pivot] { pivot->UpdateTelemetry(); };
-  auto command = bundle.subsystem->SetDutyCycle(0.5);
-  wpi::cmd::CommandScheduler::GetInstance().Schedule(command);
-  SchedulerHelper::RunForDuration(1.0_s);
-  const double rotations = wpi::units::turn_t{bundle.smc->GetSimSupplier()->GetMechanismPosition()}.value();
-  INFO("continuous pivot stopped at " << rotations << " rotations, where it wraps");
-  CHECK(rotations > 1.05);
-  SchedulerHelper::CancelAll();
-  CloseBundle(bundle);
-  delete pivot;
-}
+// Needs REVLib: uncomment with its 2027.1 beta vendordep.
+// TEST_CASE_METHOD(PivotTestFixture, "PivotTest.ContinuousTurnsPastWhereItWraps", "[PivotTest]") {
+  // MotorTestParam param{HardwareType::SparkMax, ProfileType::None, "PivotSimWrap"};
+  // auto cfg = MakeBaseConfig(ProfileType::None, 1.0,
+                            // gearing::MechanismGearing{gearing::GearBox::FromReductionStages({3.0, 4.0})},
+                            // nullptr, param.name);
+  // cfg.WithMOI(12_in, 1_lb)
+      // .WithContinuousWrapping(wpi::units::turn_t{0}, wpi::units::turn_t{1})
+      // .WithStartingPosition(wpi::units::turn_t{0.9});
+  // auto bundle = MakeBundle(param, cfg);
+  // bundle.subsystem->m_testRunning = true;
+  // auto* pivotCfg = new PivotConfig;
+  // pivotCfg->WithMinAngle(wpi::units::turn_t{0}).WithMaxAngle(wpi::units::turn_t{1});
+  // auto* pivot = new positional::Pivot(pivotCfg, bundle.smc);
+  // bundle.subsystem->m_mechSimPeriodic = [pivot] { pivot->SimIterate(); };
+  // bundle.subsystem->m_mechUpdateTelemetry = [pivot] { pivot->UpdateTelemetry(); };
+  // auto command = bundle.subsystem->SetDutyCycle(0.5);
+  // wpi::cmd::CommandScheduler::GetInstance().Schedule(command);
+  // SchedulerHelper::RunForDuration(1.0_s);
+  // const double rotations = wpi::units::turn_t{bundle.smc->GetSimSupplier()->GetMechanismPosition()}.value();
+  // INFO("continuous pivot stopped at " << rotations << " rotations, where it wraps");
+  // CHECK(rotations > 1.05);
+  // SchedulerHelper::CancelAll();
+  // CloseBundle(bundle);
+  // delete pivot;
+// }
+// End of what needs REVLib.
 
 // The pivot's SimIterate() on its own thread every millisecond, as a Notifier steps it, while the robot loop
 // drives the motor and runs UpdateTelemetry(), never locks up.
-TEST_CASE_METHOD(PivotTestFixture, "PivotTest.PivotNeverLocksUpWithASimulationThread", "[PivotTest]") {
-  MotorTestParam param{HardwareType::SparkMax, ProfileType::None, "ConcurrentPivot"};
-  auto cfg = MakePivotSMCConfig(param.profile, param.hardware, nullptr, param.name);
-  auto bundle = MakeBundle(param, cfg);
-  bundle.smc->SetupSimulation();
-  auto* mechanism = CreatePivot(bundle.smc, bundle.subsystem.get());
-  CheckMechanismNeverLocksUp(*mechanism, bundle.smc);
-  CloseBundle(bundle);
-  delete mechanism;
-}
+// Needs REVLib: uncomment with its 2027.1 beta vendordep.
+// TEST_CASE_METHOD(PivotTestFixture, "PivotTest.PivotNeverLocksUpWithASimulationThread", "[PivotTest]") {
+  // MotorTestParam param{HardwareType::SparkMax, ProfileType::None, "ConcurrentPivot"};
+  // auto cfg = MakePivotSMCConfig(param.profile, param.hardware, nullptr, param.name);
+  // auto bundle = MakeBundle(param, cfg);
+  // bundle.smc->SetupSimulation();
+  // auto* mechanism = CreatePivot(bundle.smc, bundle.subsystem.get());
+  // CheckMechanismNeverLocksUp(*mechanism, bundle.smc);
+  // CloseBundle(bundle);
+  // delete mechanism;
+// }
+// End of what needs REVLib.
 
 }  // namespace yams::test
