@@ -41,7 +41,7 @@ ADRCArmSubsystem::ADRCArmSubsystem() {
       .WithStatorCurrentLimit(40_A)
       .WithTelemetry("ArmMotor", Cfg::TelemetryVerbosity::HIGH);
 
-  m_motor.emplace(&m_armMotor, wpi::math::DCMotor::NEO(1), &m_motorConfig);
+  m_motor.emplace(&m_armMotor, wpi::math::DCMotor::Neo(1), &m_motorConfig);
 
   // Stowed on its lower hard stop, which is also its lower soft limit.
   m_armConfig.WithArmLength(0.5_m).WithMinAngle(-20_deg).WithMaxAngle(110_deg).WithTelemetryName("ADRCArm");

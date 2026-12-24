@@ -1255,14 +1255,14 @@ class SmartMotorControllerConfig {
   bool HasLinearExponentialProfile() const;
 
   /** @return Optional angular trapezoidal profile. */
-  std::optional<wpi::math::TrapezoidProfile<wpi::units::turns>> GetTrapezoidProfile() const;
+  std::optional<wpi::math::TrapezoidProfile<wpi::units::turns>::Constraints> GetTrapezoidProfile() const;
   /** @return Optional linear trapezoidal profile. */
-  std::optional<wpi::math::TrapezoidProfile<wpi::units::meters>> GetLinearTrapezoidProfile() const;
+  std::optional<wpi::math::TrapezoidProfile<wpi::units::meters>::Constraints> GetLinearTrapezoidProfile() const;
   /** @return Optional angular exponential profile. */
-  std::optional<wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>>
+  std::optional<wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>::Constraints>
   GetExponentialProfile() const;
   /** @return Optional linear (meters-based) exponential profile. */
-  std::optional<wpi::math::ExponentialProfile<wpi::units::meters, wpi::units::volts>>
+  std::optional<wpi::math::ExponentialProfile<wpi::units::meters, wpi::units::volts>::Constraints>
   GetLinearExponentialProfile() const;
 
   /** @return Optional max angular velocity constraint for hardware configuration. */
@@ -1482,10 +1482,10 @@ class SmartMotorControllerConfig {
   SimGainsOverride m_simGains[kNumSlots];
 
   // Profiles
-  std::optional<wpi::math::TrapezoidProfile<wpi::units::turns>> m_trapProfile;
-  std::optional<wpi::math::TrapezoidProfile<wpi::units::meters>> m_linearTrapProfile;
-  std::optional<wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>> m_expoProfile;
-  std::optional<wpi::math::ExponentialProfile<wpi::units::meters, wpi::units::volts>>
+  std::optional<wpi::math::TrapezoidProfile<wpi::units::turns>::Constraints> m_trapProfile;
+  std::optional<wpi::math::TrapezoidProfile<wpi::units::meters>::Constraints> m_linearTrapProfile;
+  std::optional<wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>::Constraints> m_expoProfile;
+  std::optional<wpi::math::ExponentialProfile<wpi::units::meters, wpi::units::volts>::Constraints>
       m_linearExpoProfile;
   bool m_velocityTrapProfile{false};
   // Stored constraint values for hardware motor controller configuration
@@ -1553,9 +1553,9 @@ class SmartMotorControllerConfig {
 
   // Simulation overrides
   std::optional<wpi::units::turn_t> m_simStartingPosition;
-  std::optional<wpi::math::TrapezoidProfile<wpi::units::turns>> m_simTrapProfile;
-  std::optional<wpi::math::TrapezoidProfile<wpi::units::meters>> m_simLinearTrapProfile;
-  std::optional<wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>>
+  std::optional<wpi::math::TrapezoidProfile<wpi::units::turns>::Constraints> m_simTrapProfile;
+  std::optional<wpi::math::TrapezoidProfile<wpi::units::meters>::Constraints> m_simLinearTrapProfile;
+  std::optional<wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>::Constraints>
       m_simExpoProfile;
 
   std::optional<std::any> m_vendorConfig;

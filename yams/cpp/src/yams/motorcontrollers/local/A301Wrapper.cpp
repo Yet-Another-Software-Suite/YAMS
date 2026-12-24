@@ -159,7 +159,7 @@ void A301Wrapper::LoadClosedLoopController(const SmartMotorControllerConfig& con
 }
 
 void A301Wrapper::CreateMotorSim() {
-  auto plant = wpi::math::Models::SingleJointedArmFromPhysicalConstants(m_motor, m_config->GetMOI(),
+  auto plant = wpi::math::Models::AngularPositionFromPhysicalConstants(m_motor, m_config->GetMOI(),
                                                                         MechanismToRotorRatio());
   m_motorSim.emplace(plant, m_motor);
   SetSimSupplier(std::make_shared<simulation::DCMotorSimSupplier>(*m_motorSim, *this));

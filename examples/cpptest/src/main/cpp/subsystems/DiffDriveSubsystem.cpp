@@ -22,7 +22,7 @@ DiffDriveSubsystem::DiffDriveSubsystem() {
   // releases the stick, which feels natural for driver practice but may overshoot in auto --
   // switch to BRAKE if you want the robot to stop sharply.
   //
-  // DCMotor::NEO(2) tells the sim there are 2 NEOs per side (two motors per gearbox).
+  // DCMotor::Neo(2) tells the sim there are 2 NEOs per side (two motors per gearbox).
   // This affects the simulated stall torque and free speed.
   m_leftConfig.WithSubsystem(this)
       .WithOpenLoopMode()
@@ -43,8 +43,8 @@ DiffDriveSubsystem::DiffDriveSubsystem() {
   // SparkWrapper takes a pointer (CAN IDs 21 and 24 from the header).
   // Followers (22 and 23) are not wired through YAMS here -- configure them via
   // SmartMotorControllerConfig::WithFollowers if you need YAMS to manage them.
-  m_leftSMC.emplace(&m_leftMotor, wpi::math::DCMotor::NEO(2), &m_leftConfig);
-  m_rightSMC.emplace(&m_rightMotor, wpi::math::DCMotor::NEO(2), &m_rightConfig);
+  m_leftSMC.emplace(&m_leftMotor, wpi::math::DCMotor::Neo(2), &m_leftConfig);
+  m_rightSMC.emplace(&m_rightMotor, wpi::math::DCMotor::Neo(2), &m_rightConfig);
 
   // DifferentialDrive's output callbacks: each lambda captures the SparkWrapper by pointer
   // and forwards the duty-cycle from WPILib's tank/arcade math to the actual motor.

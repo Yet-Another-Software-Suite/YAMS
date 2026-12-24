@@ -44,7 +44,7 @@ namespace yams::motorcontrollers::remote {
  * including MotionMagic profiles, CANcoder/CANdi synchronization, and simulation support.
  *
  * The DCMotor decides whether the Talon FX drives with FOC: the FOC version of the Kraken X60,
- * Kraken X44 or Falcon 500, such as DCMotor::KrakenX60FOC(1), drives with FOC, and the non-FOC
+ * Kraken X44 or Falcon 500, such as DCMotor::KrakenX60Foc(1), drives with FOC, and the non-FOC
  * version without. Another motor drives with FOC, Phoenix's default. EnableFOC() and DisableFOC()
  * change it, and switch the DCMotor to the matching version, so the simulation models the motor as
  * the Talon FX drives it. FOC needs a Phoenix Pro license on the robot.
@@ -75,7 +75,7 @@ namespace yams::motorcontrollers::remote {
  *    .WithClosedLoopMode()
  *    .WithTelemetry("ArmMotor", Cfg::TelemetryVerbosity::HIGH);
  *
- * m_smc.emplace(m_talon, wpi::math::DCMotor::KrakenX60FOC(1), &cfg);
+ * m_smc.emplace(m_talon, wpi::math::DCMotor::KrakenX60Foc(1), &cfg);
  * @endcode
  */
 class TalonFXWrapper : public SmartMotorController {
@@ -102,7 +102,7 @@ class TalonFXWrapper : public SmartMotorController {
   // ---- TalonFX specific ---------------------------------------------------
   /**
    * Enable FOC for the position and velocity control requests; ignored by unlicensed devices. Drives
-   * the FOC version of the DCMotor, such as DCMotor::KrakenX60FOC(1) for a Kraken X60.
+   * the FOC version of the DCMotor, such as DCMotor::KrakenX60Foc(1) for a Kraken X60.
    *
    * Throws SmartMotorControllerConfigurationException if a request is a TorqueCurrentFOC request
    * (set through WithVendorControlRequest), which cannot toggle FOC.

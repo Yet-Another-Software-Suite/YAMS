@@ -125,7 +125,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.GainsInFeedbackSensorUnits", "
   auto cfg = BaseConfig();
   cfg.WithFeedback(2.4, 0.6, 0.12).WithFeedforward(MakeSimpleFF(0.1, 0.6, 0.06));
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     auto& closedLoop = spark->configAccessor.closedLoop;
     // Volts per mechanism rotation -> duty cycle per motor rotation: / (12 V * 12).
     const double scale = 12.0 * kRatio;
@@ -155,7 +155,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.VoltageCompensationAppliedAndS
   auto cfg = BaseConfig();
   cfg.WithFeedback(2.0, 0.0, 0.0).WithVoltageCompensation(10_V);
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     CheckDevice(1.0, [&] { return spark->configAccessor.GetVoltageCompensationEnabled() ? 1.0 : 0.0; },
                 "voltage compensation enabled");
     CheckDevice(10.0, [&] { return spark->configAccessor.GetVoltageCompensation(); },
@@ -175,7 +175,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.ArmFeedforwardCosineRatio", "[
           0_V, 0.5_V, wpi::units::unit_t<wpi::math::ArmFeedforward::kv_unit>{0.0},
           wpi::units::unit_t<wpi::math::ArmFeedforward::ka_unit>{0.0}});
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     auto& ff = spark->configAccessor.closedLoop.feedForward;
     // REVLib's simulated SPARK works kCos out from the setpoint rather than the arm's angle, so in
     // simulation kCos is 0 and the wrapper sends the gravity as an arbitrary feedforward.
@@ -200,7 +200,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SetpointsAndGainsSwitchUnits",
   auto cfg = BaseConfig();
   cfg.WithFeedback(2.4, 0.0, 0.0);
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     auto& controller = spark->GetClosedLoopController();
     auto& closedLoop = spark->configAccessor.closedLoop;
 
@@ -228,7 +228,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.MAXMotionConstraintsInFeedback
       .WithTrapezoidProfile(wpi::units::turns_per_second_t{1.0},
                             wpi::units::turns_per_second_squared_t{2.0});
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     auto& maxMotion = spark->configAccessor.closedLoop.maxMotion;
     CheckDevice(1.0 * kRatio * 60.0, [&] { return maxMotion.GetCruiseVelocity(ClosedLoopSlot::kSlot0); },
                 "cruise velocity");
@@ -260,7 +260,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SimulatedMAXMotionFollowsProfi
       .WithTrapezoidProfile(wpi::units::turns_per_second_t{1.0},
                             wpi::units::turns_per_second_squared_t{2.0});
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     smc.SetPosition(1_tr);
     smc.SimIterate();
     // REVLib's MAXMotion simulation does not follow the profile, so the wrapper sends the
@@ -301,7 +301,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SimulatedProfileAppliesKsOnce"
       .WithTrapezoidProfile(wpi::units::turns_per_second_t{2.0},
                             wpi::units::turns_per_second_squared_t{1.0});
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     // The SPARK applies kS itself in position control, so it is not sent again.
     CHECK(SimulatedVoltage(smc, [&] { smc.SetPosition(10_tr); }, 30) ==
           Catch::Approx(0.5).margin(0.05));
@@ -317,7 +317,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SimulatedProfileAppliesKa", "[
       .WithTrapezoidProfile(wpi::units::turns_per_second_t{2.0},
                             wpi::units::turns_per_second_squared_t{1.0});
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     // Position control leaves kA out, so kA times the profile's acceleration is sent.
     CHECK(SimulatedVoltage(smc, [&] { smc.SetPosition(10_tr); }, 30) ==
           Catch::Approx(1.0).margin(0.05));
@@ -341,7 +341,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SimulatedArmGravityFollowsTheA
         cfg.WithTrapezoidProfile(wpi::units::turns_per_second_t{2.0},
                                  wpi::units::turns_per_second_squared_t{1.0});
       {
-        SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+        SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
         INFO(degrees << " degrees, profile " << profile);
         // kG times the cosine of the arm's angle, not of the setpoint read as degrees.
         CHECK(SimulatedVoltage(smc, [&] { smc.SetPosition(angle); }, 10) ==
@@ -358,7 +358,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SoftLimitsInFeedbackSensorRota
   auto cfg = BaseConfig();
   cfg.WithFeedback(1.0, 0.0, 0.0).WithMechanismLimits(-0.5_tr, 0.75_tr);
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     auto& softLimit = spark->configAccessor.softLimit;
     CheckDevice(-0.5 * kRatio, [&] { return softLimit.GetReverseSoftLimit(); }, "reverse");
     CheckDevice(0.75 * kRatio, [&] { return softLimit.GetForwardSoftLimit(); }, "forward");
@@ -380,7 +380,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.ClosedLoopToleranceInFeedbackS
   auto cfg = BaseConfig();
   cfg.WithFeedback(1.0, 0.0, 0.0).WithClosedLoopTolerance(0.01_tr);
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     auto& closedLoop = spark->configAccessor.closedLoop;
     CheckDevice(0.01 * kRatio,
                 [&] { return closedLoop.GetAllowedClosedLoopError(ClosedLoopSlot::kSlot0); },
@@ -398,7 +398,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SetMechanismGearingRewritesSca
   auto cfg = BaseConfig();
   cfg.WithFeedback(2.4, 0.0, 0.0).WithMechanismLimits(-0.5_tr, 0.5_tr);
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     smc.SetMechanismGearing(gearing::MechanismGearing{6.0});
     CheckDevice(2.4 / (12.0 * 6.0),
                 [&] { return spark->configAccessor.closedLoop.GetP(ClosedLoopSlot::kSlot0); },
@@ -419,7 +419,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.AbsoluteEncoderRangeOffset", "
         .WithExternalEncoder(&spark->GetAbsoluteEncoder())
         .WithContinuousWrapping(wpi::units::turn_t{wrappingMax - 1.0}, wpi::units::turn_t{wrappingMax});
     {
-      SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+      SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
       // The encoder reads the wrapping range; the range offset is its middle: [-0.5, 0.5) -> 0,
       // [0, 1) -> 0.5.
       CheckDevice(wrappingMax - 0.5,
@@ -439,7 +439,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.ExternalFeedbackReadsExternalE
       .WithExternalEncoder(&spark->GetAbsoluteEncoder())
       .WithExternalEncoderGearing(2.0);
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     CHECK(spark->configAccessor.closedLoop.GetFeedbackSensor() ==
           rev::spark::FeedbackSensor::kAbsoluteEncoder);
     rev::spark::SparkAbsoluteEncoderSim absSim{spark.get()};
@@ -458,7 +458,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.AbsoluteEncoderSeedsMotorEncod
   auto cfg = BaseConfig();
   cfg.WithFeedback(1.0, 0.0, 0.0).WithExternalEncoder(&spark->GetAbsoluteEncoder());
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     // Without a starting position the motor's encoder starts from the absolute encoder, in motor
     // rotations.
     CheckDevice(0.25 * kRatio, [&] { return spark->GetEncoder().GetPosition().Get(); },
@@ -472,11 +472,11 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SynchronizeRelativeEncoderFrom
   auto spark = MakeSparkMax();
   auto cfg = BaseConfig();
   cfg.WithFeedback(1.0, 0.0, 0.0)
-      .WithExponentialProfile(12_V, wpi::math::DCMotor::NEO(1), 0.001_kg_sq_m)
+      .WithExponentialProfile(12_V, wpi::math::DCMotor::Neo(1), 0.001_kg_sq_m)
       .WithExternalEncoder(&spark->GetAbsoluteEncoder())
       .WithFeedbackSynchronizationThreshold(0.01_tr);
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     smc.StopClosedLoopController();
     rev::spark::SparkAbsoluteEncoderSim{spark.get()}.SetPosition(0.3);
     smc.SynchronizeRelativeEncoder();
@@ -493,7 +493,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SetEncoderPositionSendsAbsolut
   auto cfg = BaseConfig(1.0);
   cfg.WithFeedback(1.0, 0.0, 0.0).WithExternalEncoder(&spark->GetAbsoluteEncoder());
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     auto& absoluteEncoder = spark->configAccessor.absoluteEncoder;
     CheckDevice(0.0, [&] { return absoluteEncoder.GetZeroOffset(); }, "initial zero offset");
     const double target = -0.3;
@@ -516,7 +516,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
     {
       std::unique_ptr<SparkWrapper> smc;
       REQUIRE_NOTHROW(smc = std::make_unique<SparkWrapper>(spark.get(),
-                                                           wpi::math::DCMotor::NEO(1), &cfg));
+                                                           wpi::math::DCMotor::Neo(1), &cfg));
       CHECK(spark->configAccessor.closedLoop.GetFeedbackSensor() ==
             rev::spark::FeedbackSensor::kAlternateOrExternalEncoder);
       smc->SetEncoderPosition(0.3_tr);
@@ -534,7 +534,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
     {
       std::unique_ptr<SparkWrapper> smc;
       REQUIRE_NOTHROW(smc = std::make_unique<SparkWrapper>(spark.get(),
-                                                           wpi::math::DCMotor::NEO(1), &cfg));
+                                                           wpi::math::DCMotor::Neo(1), &cfg));
       CHECK(spark->configAccessor.closedLoop.GetFeedbackSensor() ==
             rev::spark::FeedbackSensor::kDetachedAbsoluteEncoder);
       // The simulated detached encoder reports within its range: 0.7 rotations -> -0.3.
@@ -555,7 +555,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.ContinuousWrappingRangeInFeedb
     auto cfg = BaseConfig(10.0);
     cfg.WithFeedback(1.0, 0.0, 0.0).WithContinuousWrapping(-0.5_tr, 0.5_tr);
     {
-      SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+      SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
       // The motor's encoder turns 10 times per mechanism rotation.
       CheckDevice(1.0, [&] { return wrapping(*spark); }, "position wrapping enabled");
       CheckDevice(-5.0, [&] {
@@ -578,7 +578,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.ContinuousWrappingRangeInFeedb
         .WithExternalEncoder(&spark->GetAbsoluteEncoder())
         .WithContinuousWrapping(-0.5_tr, 0.5_tr);
     {
-      SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+      SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
       CheckDevice(1.0, [&] { return wrapping(*spark); }, "position wrapping enabled");
       CheckDevice(-0.5, [&] {
         return spark->configAccessor.closedLoop.GetPositionWrappingMinInput();
@@ -597,7 +597,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.ContinuousWrappingRangeInFeedb
         .WithUseExternalFeedbackEncoder(false)
         .WithContinuousWrapping(-0.5_tr, 0.5_tr);
     {
-      SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+      SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
       CheckDevice(1.0, [&] { return wrapping(*spark); }, "position wrapping enabled");
       CheckDevice(-5.0, [&] {
         return spark->configAccessor.closedLoop.GetPositionWrappingMinInput();
@@ -618,7 +618,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.ContinuousWrappingRangeInFeedb
     auto cfg = BaseConfig(10.0);
     cfg.WithFeedback(1.0, 0.0, 0.0);
     {
-      SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+      SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
       CheckDevice(0.0, [&] { return wrapping(*spark); }, "position wrapping enabled");
     }
     ResetSpark(*spark);
@@ -633,39 +633,39 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.UnsupportedOptionsThrow", "[Sp
   cfg.WithFeedback(1.0, 0.0, 0.0);
   SECTION("Supply current limit") {
     cfg.WithSupplyCurrentLimit(30_A);
-    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::NEO(1), &cfg), ConfigException);
+    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::Neo(1), &cfg), ConfigException);
   }
   SECTION("Relative encoder inversion") {
     cfg.WithEncoderInverted(true);
-    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::NEO(1), &cfg),
+    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::Neo(1), &cfg),
                     std::invalid_argument);
   }
   SECTION("Closed loop control period without a RoboRIO controller") {
     cfg.WithClosedLoopControlPeriod(10_ms);
-    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::NEO(1), &cfg), ConfigException);
+    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::Neo(1), &cfg), ConfigException);
   }
   SECTION("Closed loop maximum voltage without a RoboRIO controller") {
     cfg.WithClosedLoopMaxVoltage(6_V);
-    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::NEO(1), &cfg), ConfigException);
+    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::Neo(1), &cfg), ConfigException);
   }
   SECTION("Feedback synchronization threshold without a RoboRIO controller") {
     cfg.WithFeedbackSynchronizationThreshold(0.01_tr);
-    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::NEO(1), &cfg), ConfigException);
+    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::Neo(1), &cfg), ConfigException);
   }
   SECTION("Temperature cutoff without a profile") {
     cfg.WithTemperatureCutoff(wpi::units::celsius_t{80});
-    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::NEO(1), &cfg), ConfigException);
+    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::Neo(1), &cfg), ConfigException);
   }
   SECTION("Temperature cutoff with a trapezoidal profile, which runs on the SPARK") {
     cfg.WithTrapezoidProfile(wpi::units::turns_per_second_t{1.0},
                              wpi::units::turns_per_second_squared_t{2.0})
         .WithTemperatureCutoff(wpi::units::celsius_t{80});
-    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::NEO(1), &cfg), ConfigException);
+    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::Neo(1), &cfg), ConfigException);
   }
   SECTION("Unknown follower type") {
     int notASpark = 0;
     cfg.WithFollowers({{std::any(&notASpark), false}});
-    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::NEO(1), &cfg),
+    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::Neo(1), &cfg),
                     std::invalid_argument);
   }
   ResetSpark(*spark);
@@ -676,7 +676,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SupplyCurrentIsUnsupported", "
   auto cfg = BaseConfig();
   cfg.WithFeedback(1.0, 0.0, 0.0);
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     CHECK_FALSE(smc.GetSupplyCurrent().has_value());
   }
   ResetSpark(*spark);
@@ -696,7 +696,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.ResetPreviousConfig", "[SparkP
       .WithFeedback(1.0, 0.0, 0.0)
       .WithResetPreviousConfig(false);
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     // Nothing in the YAMS config sets a current limit, so the SPARK keeps its previous one.
     CHECK(spark->configAccessor.GetSmartCurrentLimit() == 33);
   }
@@ -724,7 +724,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.FollowersGetIdleModeAndAreClea
   auto cfg = BaseConfig();
   cfg.WithFeedback(1.0, 0.0, 0.0).WithFollowers({{std::any(follower.get()), true}});
   {
-    SparkWrapper smc{leader.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{leader.get(), wpi::math::DCMotor::Neo(1), &cfg};
     CheckDevice(leader->GetDeviceId(),
                 [&] { return follower->configAccessor.GetFollowerModeLeaderId(); }, "leader id");
     CheckDevice(1.0, [&] {
@@ -751,7 +751,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.LiveSettersScaleUpdateConfigAn
       .WithFeedforward(MakeSimpleFF(0.0, 0.6, 0.0))
       .WithLooselyCoupledFollowers({&looseFollower});
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     auto& closedLoop = spark->configAccessor.closedLoop;
 
     smc.SetKp(4.8);
@@ -782,7 +782,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SimulationInputs", "[SparkPari
   auto cfg = BaseConfig();
   cfg.WithFeedback(1.0, 0.0, 0.0);
   {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     auto* supplier = smc.GetSimSupplier();
     REQUIRE(supplier != nullptr);
 

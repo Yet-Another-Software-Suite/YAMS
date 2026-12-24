@@ -29,7 +29,7 @@
 #include <wpi/math/system/DCMotor.hpp>
 #include <wpi/simulation/AlertSim.hpp>
 #include <wpi/simulation/DriverStationSim.hpp>
-#include <wpi/simulation/RoboRioSim.hpp>
+#include <wpi/simulation/SystemcoreSim.hpp>
 #include <wpi/units/angle.hpp>
 #include <wpi/units/angular_acceleration.hpp>
 #include <wpi/units/angular_velocity.hpp>
@@ -132,7 +132,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopConvergesInSimulation"
       .WithFeedforward(MakeSimpleFF(0.0, 1.0, 0.0))
       .WithTrapezoidProfile(wpi::units::turns_per_second_t{1.0},
                             wpi::units::turns_per_second_squared_t{2.0});
-  NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
+  NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
   smc.SetPosition(wpi::units::turn_t{80.0 / 360.0});
   Step(smc, 150);
   INFO("position after 3 s " << smc.GetMechanismPosition().value() * 360.0 << " deg");
@@ -144,8 +144,8 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.SimulationHoldsCommandedDutyCycl
   auto nova = MakeNova();
   auto cfg = BaseConfig();
   cfg.WithOpenLoopMode();
-  NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
-  const double supplyVolts = wpi::sim::RoboRioSim::GetVInVoltage().value();
+  NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
+  const double supplyVolts = wpi::sim::SystemcoreSim::GetVInVoltage().value();
   smc.SetVoltage(6_V);
   const double dutyCycle = smc.GetDutyCycle();
   CHECK(dutyCycle == Catch::Approx(6.0 / supplyVolts));
@@ -156,7 +156,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.SimulationHoldsCommandedDutyCycl
   // The Nova cannot apply more than its supply voltage.
   smc.SetVoltage(100_V);
   CHECK(smc.GetDutyCycle() == Catch::Approx(1.0));
-  CHECK(smc.GetVoltage().value() <= wpi::sim::RoboRioSim::GetVInVoltage().value() + 1e-9);
+  CHECK(smc.GetVoltage().value() <= wpi::sim::SystemcoreSim::GetVInVoltage().value() + 1e-9);
   smc.SetDutyCycle(-3.0);
   CHECK(smc.GetDutyCycle() == Catch::Approx(-1.0));
 }
@@ -167,13 +167,13 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.VendorConfigMustBeNovaConfigBatc
     auto nova = MakeNova();
     auto cfg = BaseConfig();
     cfg.WithVendorConfig(std::string{"not a Nova config"});
-    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::NEO(1), &cfg}), ConfigException);
+    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::Neo(1), &cfg}), ConfigException);
   }
   {
     auto nova = MakeNova();
     auto cfg = BaseConfig();
     cfg.WithVendorConfig(thrifty::NovaConfigBatch{thrifty::NovaConfig::TempThrottleEnable(true)});
-    NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
     CHECK(smc.GetMotorControllerConfig() != nullptr);
   }
 }
@@ -184,7 +184,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.UnsupportedOptionsThrow", "[Nova
     auto nova = MakeNova();
     auto cfg = BaseConfig();
     cfg.WithEncoderInverted(true);
-    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::NEO(1), &cfg}),
+    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::Neo(1), &cfg}),
                     std::invalid_argument);
   }
   {
@@ -192,21 +192,21 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.UnsupportedOptionsThrow", "[Nova
     auto nova = MakeNova();
     auto cfg = BaseConfig();
     cfg.WithOpenLoopRampRate(0.1_s).WithClosedLoopRampRate(0.2_s);
-    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::NEO(1), &cfg}), ConfigException);
+    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::Neo(1), &cfg}), ConfigException);
   }
   {
     INFO("matching open and closed loop ramp rates are accepted");
     auto nova = MakeNova();
     auto cfg = BaseConfig();
     cfg.WithOpenLoopRampRate(0.1_s).WithClosedLoopRampRate(0.1_s);
-    CHECK_NOTHROW(NovaWrapper{nova.get(), wpi::math::DCMotor::NEO(1), &cfg});
+    CHECK_NOTHROW(NovaWrapper{nova.get(), wpi::math::DCMotor::Neo(1), &cfg});
   }
   {
     INFO("a zero offset needs an external encoder");
     auto nova = MakeNova();
     auto cfg = BaseConfig();
     cfg.WithExternalEncoderZeroOffset(wpi::units::turn_t{0.1});
-    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::NEO(1), &cfg}), ConfigException);
+    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::Neo(1), &cfg}), ConfigException);
   }
   {
     INFO("a quadrature encoder has no zero offset");
@@ -214,14 +214,14 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.UnsupportedOptionsThrow", "[Nova
     auto cfg = BaseConfig();
     cfg.WithExternalEncoder(FeedbackSensorType::QUAD)
         .WithExternalEncoderZeroOffset(wpi::units::turn_t{0.1});
-    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::NEO(1), &cfg}), ConfigException);
+    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::Neo(1), &cfg}), ConfigException);
   }
   {
     INFO("only data port and CAN encoders are external encoders");
     auto nova = MakeNova();
     auto cfg = BaseConfig();
     cfg.WithExternalEncoder(FeedbackSensorType::INTERNAL);
-    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::NEO(1), &cfg}),
+    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::Neo(1), &cfg}),
                     std::invalid_argument);
   }
   {
@@ -229,7 +229,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.UnsupportedOptionsThrow", "[Nova
     auto nova = MakeNova();
     auto cfg = BaseConfig();
     cfg.WithVendorControlRequest(std::any{1});
-    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::NEO(1), &cfg}), ConfigException);
+    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::Neo(1), &cfg}), ConfigException);
   }
 }
 
@@ -247,7 +247,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.AbsoluteEncodersReportTheWrappin
           .WithFeedback(1.0, 0.0, 0.0)
           .WithExponentialProfile(1.0, 0.1, 12_V)
           .WithContinuousWrapping(wpi::units::turn_t{-0.5}, wpi::units::turn_t{0.5});
-      NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
+      NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
       smc.SetEncoderPosition(wpi::units::turn_t{0.7});
       // An absolute encoder reports angles in the wrapping range: [-0.5, 0.5) here.
       CHECK(smc.GetMechanismPosition().value() == Catch::Approx(-0.3).margin(1e-6));
@@ -264,7 +264,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ExternalEncoderGearing", "[NovaP
   cfg.WithExternalEncoder(FeedbackSensorType::QUAD)
       .WithUseExternalFeedbackEncoder(true)
       .WithExternalEncoderGearing(2.0);
-  NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
+  NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
   smc.SetEncoderPosition(wpi::units::turn_t{3.0});
   // A quadrature encoder is not wrapped, and reads in mechanism rotations through its gearing.
   CHECK(smc.GetMechanismPosition().value() == Catch::Approx(3.0).margin(1e-6));
@@ -277,7 +277,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.CanEncoderReadsTheSimulatedMecha
   auto canEncoder = MakeCanEncoder();
   auto cfg = BaseConfig();
   cfg.WithExternalEncoder(canEncoder.get()).WithExternalEncoderGearing(2.0);
-  NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
+  NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
   smc.SetEncoderPosition(wpi::units::turn_t{0.3});
   smc.SetEncoderVelocity(wpi::units::turns_per_second_t{1.5});
   // In simulation, the CAN encoder reads the mechanism's sim supplier through ThriftyLib's MotorSim.
@@ -291,7 +291,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.StartingPosition", "[NovaParity]
   auto nova = MakeNova();
   auto cfg = BaseConfig();
   cfg.WithStartingPosition(wpi::units::degree_t{45.0});
-  NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
+  NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
   CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.125).margin(1e-6));
   CHECK(smc.GetRotorPosition().value() == Catch::Approx(0.125 * kRatio).margin(1e-6));
 }
@@ -302,7 +302,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.FollowersMustBeNovasAndAreCleare
     auto nova = MakeNova();
     auto cfg = BaseConfig();
     cfg.WithFollowers({{std::any{1}, false}});
-    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::NEO(1), &cfg}),
+    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::Neo(1), &cfg}),
                     std::invalid_argument);
   }
   {
@@ -310,7 +310,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.FollowersMustBeNovasAndAreCleare
     auto follower = MakeNova();
     auto cfg = BaseConfig();
     cfg.WithFollowers({{std::any{follower.get()}, true}});
-    NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
     // The followers keep following; applying the config again must not reconfigure them.
     CHECK(cfg.GetFollowers().empty());
   }
@@ -323,7 +323,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.LiveSettersUpdateConfig", "[Nova
       .WithFeedforward(MakeSimpleFF(0.1, 1.0, 0.0))
       .WithTrapezoidProfile(wpi::units::turns_per_second_t{1.0},
                             wpi::units::turns_per_second_squared_t{2.0});
-  NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
+  NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
   smc.SetKp(2.5);
   smc.SetKd(0.25);
   smc.SetKs(0.3);
@@ -352,7 +352,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopOnTheNova", "[NovaPari
         .WithFeedforward(MakeSimpleFF(0.1, 1.0, 0.5))
         .WithTrapezoidProfile(wpi::units::turns_per_second_t{2.0},
                               wpi::units::turns_per_second_squared_t{4.0});
-    NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
     CheckNova(kRatio, [&] { return nova->Status().GetSensorToMechanismRatio(); },
               "motor rotations per mechanism rotation");
     CheckNova(8.0, [&] { return nova->Status().Pid0.GetP(); }, "kP");
@@ -373,7 +373,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopOnTheNova", "[NovaPari
       auto nova = MakeNova();
       auto cfg = BaseConfig();
       cfg.WithFeedback(1.0, 0.0, 0.0).WithFeedforward(MakeSimpleFF(0.1, 1.0, 0.0));
-      NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
+      NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
       CHECK(smc.GetClosedLoopControllerPeriod().value() == Catch::Approx(0.020));
       CHECK(FeedforwardWithoutProfileAlert(smc));
     }
@@ -383,7 +383,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopOnTheNova", "[NovaPari
       auto zeroNova = MakeNova();
       auto zeroCfg = BaseConfig();
       zeroCfg.WithFeedback(1.0, 0.0, 0.0).WithFeedforward(MakeSimpleFF(0.0, 0.0, 0.0));
-      NovaWrapper zero{zeroNova.get(), wpi::math::DCMotor::NEO(1), &zeroCfg};
+      NovaWrapper zero{zeroNova.get(), wpi::math::DCMotor::Neo(1), &zeroCfg};
       CHECK(zero.GetClosedLoopControllerPeriod().value() == Catch::Approx(0.020));
       CHECK(FeedforwardWithoutProfileAlert(zero));
     }
@@ -396,7 +396,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopOnTheNova", "[NovaPari
           .WithFeedback(1.0, 0.0, 0.0, SmartMotorControllerConfig::ClosedLoopControllerSlot::SLOT_1)
           .WithFeedforward(MakeSimpleFF(0.1, 1.0, 0.0),
                            SmartMotorControllerConfig::ClosedLoopControllerSlot::SLOT_1);
-      NovaWrapper slot1{slot1Nova.get(), wpi::math::DCMotor::NEO(1), &slot1Cfg};
+      NovaWrapper slot1{slot1Nova.get(), wpi::math::DCMotor::Neo(1), &slot1Cfg};
       CHECK(slot1.GetClosedLoopControllerPeriod().value() == Catch::Approx(0.020));
       CHECK(FeedforwardWithoutProfileAlert(slot1));
     }
@@ -409,7 +409,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopOnTheNova", "[NovaPari
           .WithFeedforward(MakeSimpleFF(0.1, 1.0, 0.1))
           .WithTrapezoidProfile(wpi::units::turns_per_second_t{1.0},
                                 wpi::units::turns_per_second_squared_t{2.0});
-      NovaWrapper profiled{profiledNova.get(), wpi::math::DCMotor::NEO(1), &profiledCfg};
+      NovaWrapper profiled{profiledNova.get(), wpi::math::DCMotor::Neo(1), &profiledCfg};
       CHECK(profiled.GetClosedLoopControllerPeriod().value() == Catch::Approx(0.001));
       CHECK_FALSE(FeedforwardWithoutProfileAlert(profiled));
       CheckNova(0.1, [&] { return profiledNova->Status().Mp0.GetKS(); }, "kS on the Nova");
@@ -421,7 +421,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopOnTheNova", "[NovaPari
       auto pidNova = MakeNova();
       auto pidCfg = BaseConfig();
       pidCfg.WithFeedback(1.0, 0.0, 0.0);
-      NovaWrapper pid{pidNova.get(), wpi::math::DCMotor::NEO(1), &pidCfg};
+      NovaWrapper pid{pidNova.get(), wpi::math::DCMotor::Neo(1), &pidCfg};
       CHECK(pid.GetClosedLoopControllerPeriod().value() == Catch::Approx(0.001));
       CHECK_FALSE(FeedforwardWithoutProfileAlert(pid));
     }
@@ -430,7 +430,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopOnTheNova", "[NovaPari
     auto nova = MakeNova();
     auto cfg = BaseConfig();
     cfg.WithFeedback(1.0, 0.0, 0.0).WithTemperatureCutoff(wpi::units::celsius_t{70.0});
-    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::NEO(1), &cfg}), ConfigException);
+    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::Neo(1), &cfg}), ConfigException);
   }
   SECTION("The tolerance is the allowable error of the slots with a PID") {
     auto nova = MakeNova();
@@ -438,7 +438,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopOnTheNova", "[NovaPari
     cfg.WithFeedback(1.0, 0.0, 0.0)
         .WithFeedback(1.0, 0.0, 0.0, SmartMotorControllerConfig::ClosedLoopControllerSlot::SLOT_1)
         .WithClosedLoopTolerance(wpi::units::turn_t{0.025});
-    NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
     CheckNova(0.025, [&] { return nova->Status().Pid0.GetAllowableError(); }, "slot 0");
     CheckNova(0.025, [&] { return nova->Status().Pid1.GetAllowableError(); }, "slot 1");
   }
@@ -447,14 +447,14 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopOnTheNova", "[NovaPari
     auto cfg = BaseConfig();
     cfg.WithFeedback(1.0, 0.0, 0.0)
         .WithFeedback(1.0, 0.0, 0.0, SmartMotorControllerConfig::ClosedLoopControllerSlot::SLOT_2);
-    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::NEO(1), &cfg}), ConfigException);
+    CHECK_THROWS_AS((NovaWrapper{nova.get(), wpi::math::DCMotor::Neo(1), &cfg}), ConfigException);
   }
   SECTION("Mechanism limits are the Nova's soft limits") {
     auto nova = MakeNova();
     auto cfg = BaseConfig();
     cfg.WithFeedback(1.0, 0.0, 0.0).WithMechanismLimits(wpi::units::turn_t{-0.25},
                                                         wpi::units::turn_t{0.125});
-    NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
     CheckNova(1.0, [&] { return nova->Status().GetSoftLimitEnable() ? 1.0 : 0.0; }, "enabled");
     CheckNova(0.125, [&] { return nova->Status().GetSoftLimitForward(); }, "forward limit");
     CheckNova(-0.25, [&] { return nova->Status().GetSoftLimitReverse(); }, "reverse limit");
@@ -467,7 +467,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopOnTheNova", "[NovaPari
         .WithExternalEncoder(canEncoder.get())
         .WithUseExternalFeedbackEncoder(true)
         .WithContinuousWrapping(wpi::units::turn_t{0.0}, wpi::units::turn_t{1.0});
-    NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
+    NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
     CheckNova(1.0, [&] { return nova->Status().GetAbsWrapping() ? 1.0 : 0.0; }, "wrapping");
 
     // A Nova wraps an absolute encoder closing its loop by default.
@@ -477,7 +477,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopOnTheNova", "[NovaPari
     notWrappingCfg.WithFeedback(1.0, 0.0, 0.0)
         .WithExternalEncoder(notWrappingEncoder.get())
         .WithUseExternalFeedbackEncoder(true);
-    NovaWrapper notWrapping{notWrappingNova.get(), wpi::math::DCMotor::NEO(1), &notWrappingCfg};
+    NovaWrapper notWrapping{notWrappingNova.get(), wpi::math::DCMotor::Neo(1), &notWrappingCfg};
     CheckNova(0.0, [&] { return notWrappingNova->Status().GetAbsWrapping() ? 1.0 : 0.0; },
               "no wrapping");
 
@@ -487,7 +487,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopOnTheNova", "[NovaPari
         .WithContinuousWrapping(wpi::units::turn_t{-0.5}, wpi::units::turn_t{0.5});
     // A swerve azimuth seeded from another vendor's absolute encoder wraps its motor's encoder on
     // the Nova, sent the target nearest the mechanism.
-    NovaWrapper motorEncoder{motorEncoderNova.get(), wpi::math::DCMotor::NEO(1), &motorEncoderCfg};
+    NovaWrapper motorEncoder{motorEncoderNova.get(), wpi::math::DCMotor::Neo(1), &motorEncoderCfg};
     CHECK(motorEncoder.GetClosedLoopControllerPeriod().value() == Catch::Approx(0.001));
     // In simulation, from 3.2 rotations to 3.25 for a target of 0.25, not back to 0.25.
     motorEncoder.SetEncoderPosition(wpi::units::turn_t{3.2});
@@ -503,7 +503,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopOnTheNova", "[NovaPari
         .WithExternalEncoder(halfEncoder.get())
         .WithUseExternalFeedbackEncoder(true)
         .WithContinuousWrapping(wpi::units::turn_t{-0.5}, wpi::units::turn_t{0.5});
-    NovaWrapper half{halfNova.get(), wpi::math::DCMotor::NEO(1), &halfCfg};
+    NovaWrapper half{halfNova.get(), wpi::math::DCMotor::Neo(1), &halfCfg};
     CHECK(half.GetClosedLoopControllerPeriod().value() == Catch::Approx(0.001));
     CheckNova(1.0, [&] { return halfNova->Status().GetAbsWrapping() ? 1.0 : 0.0; },
               "the Nova wraps");
@@ -517,7 +517,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopOnTheNova", "[NovaPari
         .WithExternalEncoder(readingEncoder.get())
         .WithUseExternalFeedbackEncoder(true)
         .WithWrapping(wpi::units::turn_t{-0.5}, wpi::units::turn_t{0.5});
-    NovaWrapper reading{readingNova.get(), wpi::math::DCMotor::NEO(1), &readingCfg};
+    NovaWrapper reading{readingNova.get(), wpi::math::DCMotor::Neo(1), &readingCfg};
     CHECK(reading.GetClosedLoopControllerPeriod().value() == Catch::Approx(0.020));
     CHECK(smc.GetClosedLoopControllerPeriod().value() == Catch::Approx(0.001));
   }
@@ -535,7 +535,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.SimulatedNovaAppliesFeedforwardA
           wpi::units::unit_t<wpi::math::ArmFeedforward::ka_unit>{0.0}})
       .WithTrapezoidProfile(wpi::units::turns_per_second_t{1.0},
                             wpi::units::turns_per_second_squared_t{2.0});
-  NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
+  NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
   CheckNova(2.0, [&] { return nova->Status().Mp0.GetKG(); }, "kG on the Nova");
   wpi::sim::DriverStationSim::SetEnabled(true);
   wpi::sim::DriverStationSim::NotifyNewData();

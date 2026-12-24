@@ -66,7 +66,7 @@ TEST_CASE_METHOD(TalonApiFixture, "TalonApi.FOC", "[TalonApi]") {
     // TorqueCurrentFOC requests always use FOC.
     auto cfg = ApiConfig();
     cfg.WithVendorControlRequest(controls::PositionTorqueCurrentFOC{0_tr});
-    TalonFXSWrapper smc{&hw.fxs, wpi::math::DCMotor::NEO(1), &cfg};
+    TalonFXSWrapper smc{&hw.fxs, wpi::math::DCMotor::Neo(1), &cfg};
     CHECK_THROWS_AS(smc.EnableFOC(), ConfigException);
   }
 }
@@ -81,12 +81,12 @@ TEST_CASE_METHOD(TalonApiFixture, "TalonApi.FOCFromDCMotor", "[TalonApi]") {
     smc.EnableFOC();
     smc.SetPosition(0.25_tr);
     CHECK(AppliedControlField(hw.fx, "EnableFOC") == "1");
-    CHECK(smc.GetDCMotor().freeSpeed == wpi::math::DCMotor::KrakenX60FOC(1).freeSpeed);
+    CHECK(smc.GetDCMotor().freeSpeed == wpi::math::DCMotor::KrakenX60Foc(1).freeSpeed);
   }
   {
     // The FOC Kraken X60 drives with FOC, and DisableFOC() switches to the non-FOC Kraken X60.
     auto cfg = ApiConfig();
-    TalonFXWrapper smc{&hw.fx, wpi::math::DCMotor::KrakenX60FOC(1), &cfg};
+    TalonFXWrapper smc{&hw.fx, wpi::math::DCMotor::KrakenX60Foc(1), &cfg};
     smc.SetPosition(0.5_tr);
     CHECK(AppliedControlField(hw.fx, "EnableFOC") == "1");
     smc.DisableFOC();

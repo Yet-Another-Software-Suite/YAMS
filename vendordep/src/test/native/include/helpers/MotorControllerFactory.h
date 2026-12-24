@@ -133,19 +133,19 @@ inline void ForHardware(SmartMotorControllerConfig& cfg, HardwareType hardware,
 inline wpi::math::DCMotor MotorForHardware(HardwareType hw) {
   switch (hw) {
     case HardwareType::SparkMax:
-      return wpi::math::DCMotor::NEO(1);
+      return wpi::math::DCMotor::Neo(1);
     case HardwareType::SparkFlex:
       return wpi::math::DCMotor::NeoVortex(1);
     case HardwareType::TalonFXS:
-      return wpi::math::DCMotor::NEO(2);
+      return wpi::math::DCMotor::Neo(2);
     case HardwareType::TalonFX:
       return wpi::math::DCMotor::KrakenX60(1);
     case HardwareType::Nova:
-      return wpi::math::DCMotor::NEO(1);
+      return wpi::math::DCMotor::Neo(1);
     case HardwareType::A301:
       return YMotors::A301();
   }
-  return wpi::math::DCMotor::NEO(1);
+  return wpi::math::DCMotor::Neo(1);
 }
 
 // Create a bundle (hardware + subsystem + wrapper) for a given parameter set.

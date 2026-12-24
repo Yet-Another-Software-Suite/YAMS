@@ -247,8 +247,8 @@ TalonFXSWrapper::MotorArrangement TalonFXSWrapper::ArrangementForMotor(
   };
   for (int i = 1; i <= 6; i++) {
     if (same(motor, wpi::math::DCMotor::Minion(i))) return MotorArrangement::Minion;
-    if (same(motor, wpi::math::DCMotor::NEO(i))) return MotorArrangement::NEO;
-    if (same(motor, wpi::math::DCMotor::NEO550(i))) return MotorArrangement::NEO550;
+    if (same(motor, wpi::math::DCMotor::Neo(i))) return MotorArrangement::NEO;
+    if (same(motor, wpi::math::DCMotor::Neo550(i))) return MotorArrangement::NEO550;
     if (same(motor, wpi::math::DCMotor::NeoVortex(i))) return MotorArrangement::NEOVortex;
   }
   throw std::invalid_argument("Unknown motor for TalonFXS(" + std::to_string(talon->GetDeviceID()) +
@@ -819,7 +819,7 @@ void TalonFXSWrapper::SetupSimulation() {
                                       .GetMechanismToRotorRatio();
   if (!m_motorSim) {
     const auto simMotor = m_config->GetSimMotor().value_or(m_dcMotor);
-    auto plant = wpi::math::Models::SingleJointedArmFromPhysicalConstants(
+    auto plant = wpi::math::Models::AngularPositionFromPhysicalConstants(
         simMotor, m_config->GetMOI(), mechanismToRotor);
     m_motorSim.emplace(plant, simMotor);
     SetSimSupplier(std::make_shared<simulation::DCMotorSimSupplier>(*m_motorSim, *this));

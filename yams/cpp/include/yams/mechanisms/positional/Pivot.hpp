@@ -54,7 +54,7 @@ namespace yams::mechanisms::positional {
  *         .WithClosedLoopMode()
  *         .WithTelemetry("HoodMotor", Cfg::TelemetryVerbosity::HIGH);
  *
- * m_smc.emplace(m_talonFXS, wpi::math::DCMotor::NEO(1),
+ * m_smc.emplace(m_talonFXS, wpi::math::DCMotor::Neo(1),
  *               TalonFXSWrapper::MotorArrangement::NEO, motorCfg);
  *
  * m_pivotConfig.WithMinAngle(-100.0_deg)

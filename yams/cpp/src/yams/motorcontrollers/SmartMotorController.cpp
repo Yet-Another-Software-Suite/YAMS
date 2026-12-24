@@ -237,14 +237,14 @@ void SmartMotorController::IterateClosedLoopController() {
       auto st = m_linearTrapState.value_or(P::State{wpi::units::meter_t{current.position},
                                                      wpi::units::meters_per_second_t{current.velocity}});
       profileNow = ProfileState{st.position.value(), st.velocity.value()};
-      auto n = linTrapProfile->Calculate(loopTime, st, P::State{wpi::units::meter_t{goal}, {}});
+      auto n = P::Generate(*linTrapProfile, st, P::State{wpi::units::meter_t{goal}, {}}).SampleAt(loopTime);
       return ProfileState{n.position.value(), n.velocity.value()};
     }
     using P = wpi::math::TrapezoidProfile<wpi::units::turns>;
     auto st = m_trapState.value_or(P::State{wpi::units::turn_t{current.position},
                                             wpi::units::turns_per_second_t{current.velocity}});
     profileNow = ProfileState{st.position.value(), st.velocity.value()};
-    auto n = trapProfile->Calculate(loopTime, st, P::State{wpi::units::turn_t{goal}, {}});
+    auto n = P::Generate(*trapProfile, st, P::State{wpi::units::turn_t{goal}, {}}).SampleAt(loopTime);
     return ProfileState{n.position.value(), n.velocity.value()};
   };
 
@@ -263,14 +263,14 @@ void SmartMotorController::IterateClosedLoopController() {
         auto st = m_linearExpoState.value_or(
             P::State{wpi::units::meter_t{position}, wpi::units::meters_per_second_t{velocity}});
         profileNow = ProfileState{st.position.value(), st.velocity.value()};
-        auto n = linExpoProfile->Calculate(loopTime, st, P::State{wpi::units::meter_t{setpoint}, {}});
+        auto n = P::Generate(*linExpoProfile, st, P::State{wpi::units::meter_t{setpoint}, {}}).SampleAt(loopTime);
         nextExpo = {n.position.value(), n.velocity.value()};
       } else {
         using P = wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>;
         auto st = m_expoState.value_or(
             P::State{wpi::units::turn_t{position}, wpi::units::turns_per_second_t{velocity}});
         profileNow = ProfileState{st.position.value(), st.velocity.value()};
-        auto n = expoProfile->Calculate(loopTime, st, P::State{wpi::units::turn_t{setpoint}, {}});
+        auto n = P::Generate(*expoProfile, st, P::State{wpi::units::turn_t{setpoint}, {}}).SampleAt(loopTime);
         nextExpo = {n.position.value(), n.velocity.value()};
       }
     } else if (hasTrap && !velocityProfileConfigured) {
@@ -657,7 +657,7 @@ bool SmartMotorController::IsMotor(const wpi::math::DCMotor& a, const wpi::math:
 }
 
 void SmartMotorController::CheckConfigSafety() {
-  wpi::math::DCMotor neo550 = wpi::math::DCMotor::NEO550(1);
+  wpi::math::DCMotor neo550 = wpi::math::DCMotor::Neo550(1);
   if (IsMotor(GetDCMotor(), neo550)) {
     auto limit = m_config->GetStatorStallCurrentLimit();
     if (!limit) {
