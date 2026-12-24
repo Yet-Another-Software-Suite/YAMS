@@ -19,10 +19,8 @@
 #include <stdexcept>
 #include <wpi/hardware/bus/CANPort.hpp>
 #include <wpi/math/system/DCMotor.hpp>
-// Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-// #include <ctre/phoenix6/TalonFX.hpp>
-// #include <ctre/phoenix6/TalonFXS.hpp>
-// End of what needs Phoenix 6.
+#include <ctre/phoenix6/TalonFX.hpp>
+#include <ctre/phoenix6/TalonFXS.hpp>
 #include <memory>
 #include <string>
 #include <vector>
@@ -40,10 +38,8 @@
 // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
 // #include "yams/motorcontrollers/local/NovaWrapper.hpp"
 // End of what needs ThriftyLib.
-// Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-// #include "yams/motorcontrollers/remote/TalonFXSWrapper.hpp"
-// #include "yams/motorcontrollers/remote/TalonFXWrapper.hpp"
-// End of what needs Phoenix 6.
+#include "yams/motorcontrollers/remote/TalonFXSWrapper.hpp"
+#include "yams/motorcontrollers/remote/TalonFXWrapper.hpp"
 
 namespace yams::test {
 
@@ -99,10 +95,8 @@ struct HardwareBundle {
   // std::unique_ptr<rev::spark::SparkFlex> sparkFlex;
   // std::unique_ptr<first::a301::A301> a301;
   // End of what needs REVLib.
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // std::unique_ptr<ctre::phoenix6::hardware::TalonFXS> talonFXS;
-  // std::unique_ptr<ctre::phoenix6::hardware::TalonFX> talonFX;
-  // End of what needs Phoenix 6.
+  std::unique_ptr<ctre::phoenix6::hardware::TalonFXS> talonFXS;
+  std::unique_ptr<ctre::phoenix6::hardware::TalonFX> talonFX;
   // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
   // std::unique_ptr<thrifty::Nova> nova;
   // End of what needs ThriftyLib.
@@ -200,21 +194,19 @@ inline HardwareBundle MakeBundle(const MotorTestParam& param, SmartMotorControll
     // bundle.smc = new local::A301Wrapper(bundle.a301.get(), &bundle.cfg);
   // }
   // End of what needs REVLib.
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // if (param.hardware == HardwareType::TalonFXS) {
-    // bundle.talonFXS = std::make_unique<ctre::phoenix6::hardware::TalonFXS>(
-        // canId, ctre::phoenix6::CANBus{});
-    // bundle.smc =
-        // new remote::TalonFXSWrapper(bundle.talonFXS.get(), MotorForHardware(param.hardware),
-                                    // remote::TalonFXSWrapper::MotorArrangement::NEO, &bundle.cfg);
-  // }
-  // if (param.hardware == HardwareType::TalonFX) {
-    // bundle.talonFX = std::make_unique<ctre::phoenix6::hardware::TalonFX>(
-        // canId, ctre::phoenix6::CANBus{});
-    // bundle.smc = new remote::TalonFXWrapper(bundle.talonFX.get(),
-                                            // MotorForHardware(param.hardware), &bundle.cfg);
-  // }
-  // End of what needs Phoenix 6.
+  if (param.hardware == HardwareType::TalonFXS) {
+    bundle.talonFXS = std::make_unique<ctre::phoenix6::hardware::TalonFXS>(
+        canId, ctre::phoenix6::CANBus{});
+    bundle.smc =
+        new remote::TalonFXSWrapper(bundle.talonFXS.get(), MotorForHardware(param.hardware),
+                                    remote::TalonFXSWrapper::MotorArrangement::NEO, &bundle.cfg);
+  }
+  if (param.hardware == HardwareType::TalonFX) {
+    bundle.talonFX = std::make_unique<ctre::phoenix6::hardware::TalonFX>(
+        canId, ctre::phoenix6::CANBus{});
+    bundle.smc = new remote::TalonFXWrapper(bundle.talonFX.get(),
+                                            MotorForHardware(param.hardware), &bundle.cfg);
+  }
   // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
   // if (param.hardware == HardwareType::Nova) {
     // // Thrifty devices take a bus and a CAN ID; only Novas use the Thrifty simulation on bus 0.
@@ -251,9 +243,7 @@ inline std::vector<MotorTestParam> AllMotorParams() {
       // Needs REVLib: uncomment with its 2027.1 beta vendordep.
       // HardwareType::SparkMax, HardwareType::SparkFlex,
       // End of what needs REVLib.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // HardwareType::TalonFXS, HardwareType::TalonFX,
-      // End of what needs Phoenix 6.
+      HardwareType::TalonFXS, HardwareType::TalonFX,
       // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
       // HardwareType::Nova,
       // End of what needs ThriftyLib.

@@ -19,8 +19,8 @@ import static org.wpilib.units.Units.RadiansPerSecond;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.hardware.TalonFXS;
 import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
@@ -52,8 +52,8 @@ import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
-// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXSWrapper;
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -116,17 +116,13 @@ public class LooselyCoupledFollowerTest {
     return new SparkWrapper(DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg);
   }
 
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController talonFX(SmartMotorControllerConfig cfg) {
-    // return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg);
-  // }
-  // End of what needs Phoenix 6.
+  private static SmartMotorController talonFX(SmartMotorControllerConfig cfg) {
+    return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg);
+  }
 
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController talonFXS(SmartMotorControllerConfig cfg) {
-    // return new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg);
-  // }
-  // End of what needs Phoenix 6.
+  private static SmartMotorController talonFXS(SmartMotorControllerConfig cfg) {
+    return new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg);
+  }
 
   // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
   // private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
@@ -155,10 +151,8 @@ public class LooselyCoupledFollowerTest {
         // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
         // pair("Nova following a SPARK MAX", LooselyCoupledFollowerTest::sparkMax, LooselyCoupledFollowerTest::nova, cfg -> cfg),
         // End of what needs ThriftyLib.
-        // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-        // pair("SPARK MAX with an exponential profile following a TalonFX", LooselyCoupledFollowerTest::talonFX, LooselyCoupledFollowerTest::sparkMax,
-            // LooselyCoupledFollowerTest::exponentialProfile),
-        // End of what needs Phoenix 6.
+        pair("SPARK MAX with an exponential profile following a TalonFX", LooselyCoupledFollowerTest::talonFX, LooselyCoupledFollowerTest::sparkMax,
+            LooselyCoupledFollowerTest::exponentialProfile),
         // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
         // pair("SPARK MAX with an LQR following a Nova", LooselyCoupledFollowerTest::nova, LooselyCoupledFollowerTest::sparkMax, LooselyCoupledFollowerTest::lqr),
         // End of what needs ThriftyLib.
@@ -243,12 +237,8 @@ public class LooselyCoupledFollowerTest {
     return Arrays.stream(new Arguments[] {
       Arguments.of("SPARK MAX", (Function<SmartMotorControllerConfig, SmartMotorController>) LooselyCoupledFollowerTest::sparkMax),
       Arguments.of("SPARK Flex", (Function<SmartMotorControllerConfig, SmartMotorController>) LooselyCoupledFollowerTest::sparkFlex),
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>) LooselyCoupledFollowerTest::talonFX),
-      // End of what needs Phoenix 6.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of("TalonFXS", (Function<SmartMotorControllerConfig, SmartMotorController>) LooselyCoupledFollowerTest::talonFXS),
-      // End of what needs Phoenix 6.
+      Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>) LooselyCoupledFollowerTest::talonFX),
+      Arguments.of("TalonFXS", (Function<SmartMotorControllerConfig, SmartMotorController>) LooselyCoupledFollowerTest::talonFXS),
       // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
       // Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>) LooselyCoupledFollowerTest::nova),
       // End of what needs ThriftyLib.

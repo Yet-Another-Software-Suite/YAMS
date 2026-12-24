@@ -20,14 +20,14 @@ import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-// import com.ctre.phoenix6.configs.CANcoderConfiguration; // Needs Phoenix 6
-// import com.ctre.phoenix6.configs.CANdiConfiguration; // Needs Phoenix 6
-// import com.ctre.phoenix6.configs.TalonFXConfiguration; // Needs Phoenix 6
-// import com.ctre.phoenix6.configs.TalonFXSConfiguration; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.CANcoder; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.CANdi; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+import com.ctre.phoenix6.configs.CANcoderConfiguration;
+import com.ctre.phoenix6.configs.CANdiConfiguration;
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.configs.TalonFXSConfiguration;
+import com.ctre.phoenix6.hardware.CANcoder;
+import com.ctre.phoenix6.hardware.CANdi;
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.hardware.TalonFXS;
 // import com.revrobotics.PersistMode; // Needs REVLib
 // import com.revrobotics.ResetMode; // Needs REVLib
 // import com.revrobotics.encoder.DetachedEncoder; // Needs REVLib
@@ -72,8 +72,8 @@ import yams.core.motorcontrollers.enums.MotorMode;
 // import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
-// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXSWrapper;
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -315,36 +315,32 @@ public class ContinuousWrappingTest {
                         // cfg,
                         // attachedEncoder)));
         // End of what needs REVLib.
-        // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-        // cases.add(
-            // new Case(
-                // "TalonFX" + suffix,
-                // controller,
-                // cfg -> {
-                  // final TalonFX talon = DeviceCreator.createTalonFX();
-                  // return new TalonFXWrapper(
-                      // talon,
-                      // DCMotor.getKrakenX60(1),
-                      // attachedEncoder
-                          // ? withEncoder(cfg, DeviceCreator.createCANcoderFor(talon))
-                          // : cfg);
-                // }));
-        // End of what needs Phoenix 6.
-        // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-        // cases.add(
-            // new Case(
-                // "TalonFXS" + suffix,
-                // controller,
-                // cfg -> {
-                  // final TalonFXS talon = DeviceCreator.createTalonFXS();
-                  // return new TalonFXSWrapper(
-                      // talon,
-                      // DCMotor.getNeo(1),
-                      // attachedEncoder
-                          // ? withEncoder(cfg, DeviceCreator.createCANcoderFor(talon))
-                          // : cfg);
-                // }));
-        // End of what needs Phoenix 6.
+        cases.add(
+            new Case(
+                "TalonFX" + suffix,
+                controller,
+                cfg -> {
+                  final TalonFX talon = DeviceCreator.createTalonFX();
+                  return new TalonFXWrapper(
+                      talon,
+                      DCMotor.getKrakenX60(1),
+                      attachedEncoder
+                          ? withEncoder(cfg, DeviceCreator.createCANcoderFor(talon))
+                          : cfg);
+                }));
+        cases.add(
+            new Case(
+                "TalonFXS" + suffix,
+                controller,
+                cfg -> {
+                  final TalonFXS talon = DeviceCreator.createTalonFXS();
+                  return new TalonFXSWrapper(
+                      talon,
+                      DCMotor.getNeo(1),
+                      attachedEncoder
+                          ? withEncoder(cfg, DeviceCreator.createCANcoderFor(talon))
+                          : cfg);
+                }));
         // A Nova running the closed loop wraps only over [0, 1) rotations of an absolute encoder on
         // the mechanism; the SystemCore runs any other wrapping, on any sensor, such as its motor's
         // encoder.
@@ -440,36 +436,32 @@ public class ContinuousWrappingTest {
       // End of what needs ThriftyLib.
       // A CANdi on either Talon, its encoder wired to PWM1.
       final String suffix = " " + controller + " with attached CANdi";
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // cases.add(
-          // new Case(
-              // "TalonFX" + suffix,
-              // controller,
-              // cfg -> {
-                // final TalonFX talon = DeviceCreator.createTalonFX();
-                // final CANdi candi = DeviceCreator.createCANdiFor(talon);
-                // return new TalonFXWrapper(
-                    // talon,
-                    // DCMotor.getKrakenX60(1),
-                    // withEncoder(
-                        // cfg.withVendorConfig(CANdiTest.vendorConfig(false, 1, candi)), candi));
-              // }));
-      // End of what needs Phoenix 6.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // cases.add(
-          // new Case(
-              // "TalonFXS" + suffix,
-              // controller,
-              // cfg -> {
-                // final TalonFXS talon = DeviceCreator.createTalonFXS();
-                // final CANdi candi = DeviceCreator.createCANdiFor(talon);
-                // return new TalonFXSWrapper(
-                    // talon,
-                    // DCMotor.getNeo(1),
-                    // withEncoder(
-                        // cfg.withVendorConfig(CANdiTest.vendorConfig(true, 1, candi)), candi));
-              // }));
-      // End of what needs Phoenix 6.
+      cases.add(
+          new Case(
+              "TalonFX" + suffix,
+              controller,
+              cfg -> {
+                final TalonFX talon = DeviceCreator.createTalonFX();
+                final CANdi candi = DeviceCreator.createCANdiFor(talon);
+                return new TalonFXWrapper(
+                    talon,
+                    DCMotor.getKrakenX60(1),
+                    withEncoder(
+                        cfg.withVendorConfig(CANdiTest.vendorConfig(false, 1, candi)), candi));
+              }));
+      cases.add(
+          new Case(
+              "TalonFXS" + suffix,
+              controller,
+              cfg -> {
+                final TalonFXS talon = DeviceCreator.createTalonFXS();
+                final CANdi candi = DeviceCreator.createCANdiFor(talon);
+                return new TalonFXSWrapper(
+                    talon,
+                    DCMotor.getNeo(1),
+                    withEncoder(
+                        cfg.withVendorConfig(CANdiTest.vendorConfig(true, 1, candi)), candi));
+              }));
     }
     return cases.stream();
   }
@@ -521,16 +513,14 @@ public class ContinuousWrappingTest {
         .getExternalEncoder()
         .ifPresent(
             encoder -> {
-              // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-              // if (encoder instanceof CANcoder cancoder) {
-                // cancoder.getConfigurator().apply(new CANcoderConfiguration());
-                // cancoder.close();
-              // }
-              // if (encoder instanceof CANdi candi) {
-                // candi.getConfigurator().apply(new CANdiConfiguration());
-                // candi.close();
-              // }
-              // End of what needs Phoenix 6.
+              if (encoder instanceof CANcoder cancoder) {
+                cancoder.getConfigurator().apply(new CANcoderConfiguration());
+                cancoder.close();
+              }
+              if (encoder instanceof CANdi candi) {
+                candi.getConfigurator().apply(new CANdiConfiguration());
+                candi.close();
+              }
               // Needs REVLib: uncomment with its 2027.1 beta vendordep.
               // if (encoder instanceof DetachedEncoder detachedEncoder) {
                 // detachedEncoder.configure(
@@ -566,16 +556,14 @@ public class ContinuousWrappingTest {
       // a301.close();
     // }
     // End of what needs REVLib.
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // if (motorController instanceof TalonFXS talonFXS) {
-      // talonFXS.getConfigurator().apply(new TalonFXSConfiguration());
-      // talonFXS.close();
-    // }
-    // if (motorController instanceof TalonFX talonFX) {
-      // talonFX.getConfigurator().apply(new TalonFXConfiguration());
-      // talonFX.close();
-    // }
-    // End of what needs Phoenix 6.
+    if (motorController instanceof TalonFXS talonFXS) {
+      talonFXS.getConfigurator().apply(new TalonFXSConfiguration());
+      talonFXS.close();
+    }
+    if (motorController instanceof TalonFX talonFX) {
+      talonFX.getConfigurator().apply(new TalonFXConfiguration());
+      talonFX.close();
+    }
     // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
     // if (motorController instanceof Nova nova) {
       // // A Nova is put back to factory defaults when YAMS configures it, so only close it.

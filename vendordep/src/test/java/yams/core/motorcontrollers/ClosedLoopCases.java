@@ -7,8 +7,8 @@ import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.hardware.TalonFXS;
 // import com.revrobotics.spark.SparkFlex; // Needs REVLib
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
 // import com.revrobotics.spark.A301; // Needs REVLib
@@ -30,8 +30,8 @@ import yams.core.motorcontrollers.enums.MotorMode;
 // import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
-// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXSWrapper;
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.PeriodicScheduler;
@@ -117,24 +117,20 @@ final class ClosedLoopCases {
         // false,
         // (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkFlex(), motor, cfg)),
     // End of what needs REVLib.
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // new Controller(
-        // "TalonFX",
-        // DCMotor.getKrakenX60(1),
-        // kRatio,
-        // 3,
-        // true,
-        // (motor, cfg) -> new TalonFXWrapper(DeviceCreator.createTalonFX(), motor, cfg)),
-    // End of what needs Phoenix 6.
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // new Controller(
-        // "TalonFXS",
-        // DCMotor.getNeo(1),
-        // kRatio,
-        // 3,
-        // true,
-        // (motor, cfg) -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), motor, cfg)),
-    // End of what needs Phoenix 6.
+    new Controller(
+        "TalonFX",
+        DCMotor.getKrakenX60(1),
+        kRatio,
+        3,
+        true,
+        (motor, cfg) -> new TalonFXWrapper(DeviceCreator.createTalonFX(), motor, cfg)),
+    new Controller(
+        "TalonFXS",
+        DCMotor.getNeo(1),
+        kRatio,
+        3,
+        true,
+        (motor, cfg) -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), motor, cfg)),
     // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
     // new Controller(
         // "Nova",

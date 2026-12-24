@@ -9,10 +9,10 @@ import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.Seconds;
 
-// import com.ctre.phoenix6.configs.CANcoderConfiguration; // Needs Phoenix 6
-// import com.ctre.phoenix6.configs.CANdiConfiguration; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.CANcoder; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.CANdi; // Needs Phoenix 6
+import com.ctre.phoenix6.configs.CANcoderConfiguration;
+import com.ctre.phoenix6.configs.CANdiConfiguration;
+import com.ctre.phoenix6.hardware.CANcoder;
+import com.ctre.phoenix6.hardware.CANdi;
 // import com.revrobotics.encoder.DetachedEncoder; // Needs REVLib
 // import com.revrobotics.spark.A301; // Needs REVLib
 // import com.revrobotics.spark.SparkBase; // Needs REVLib
@@ -111,28 +111,26 @@ public class AbsoluteEncoderRangeTest {
     final String name = testCase.name();
     final double point = testCase.wrappingMax().in(Rotations);
     final Object encoder = smc.getConfig().getExternalEncoder().orElseThrow();
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // if (encoder instanceof CANcoder cancoder) {
-      // final CANcoderConfiguration config = new CANcoderConfiguration();
-      // DeviceCreator.refreshConfig(() -> cancoder.getConfigurator().refresh(config, 1.0));
-      // assertEquals(
-          // point,
-          // config.MagnetSensor.AbsoluteSensorDiscontinuityPoint,
-          // 1e-9,
-          // name + ": CANcoder AbsoluteSensorDiscontinuityPoint");
-      // return;
-    // }
-    // if (encoder instanceof CANdi candi) {
-      // final CANdiConfiguration config = new CANdiConfiguration();
-      // DeviceCreator.refreshConfig(() -> candi.getConfigurator().refresh(config, 1.0));
-      // assertEquals(
-          // point,
-          // config.PWM1.AbsoluteSensorDiscontinuityPoint,
-          // 1e-9,
-          // name + ": CANdi AbsoluteSensorDiscontinuityPoint");
-      // return;
-    // }
-    // End of what needs Phoenix 6.
+    if (encoder instanceof CANcoder cancoder) {
+      final CANcoderConfiguration config = new CANcoderConfiguration();
+      DeviceCreator.refreshConfig(() -> cancoder.getConfigurator().refresh(config, 1.0));
+      assertEquals(
+          point,
+          config.MagnetSensor.AbsoluteSensorDiscontinuityPoint,
+          1e-9,
+          name + ": CANcoder AbsoluteSensorDiscontinuityPoint");
+      return;
+    }
+    if (encoder instanceof CANdi candi) {
+      final CANdiConfiguration config = new CANdiConfiguration();
+      DeviceCreator.refreshConfig(() -> candi.getConfigurator().refresh(config, 1.0));
+      assertEquals(
+          point,
+          config.PWM1.AbsoluteSensorDiscontinuityPoint,
+          1e-9,
+          name + ": CANdi AbsoluteSensorDiscontinuityPoint");
+      return;
+    }
     // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
     // if (encoder instanceof CanEncoder || encoder == FeedbackSensorType.ABS) {
       // // A Nova's encoders have no range of their own: its wrapper wraps their readings, which the

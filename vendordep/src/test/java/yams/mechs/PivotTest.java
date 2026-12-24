@@ -15,8 +15,8 @@ import static org.wpilib.units.Units.Pounds;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.hardware.TalonFXS;
 // import com.revrobotics.spark.A301; // Needs REVLib
 // import com.revrobotics.spark.SparkFlex; // Needs REVLib
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
@@ -49,8 +49,8 @@ import yams.core.motorcontrollers.enums.MotorMode;
 // import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
-// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXSWrapper;
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -114,8 +114,8 @@ public class PivotTest {
       // SparkMax smax = DeviceCreator.createSparkMax(); // Needs REVLib
       // SparkFlex sflex = DeviceCreator.createSparkFlex(); // Needs REVLib
       // Nova nova = DeviceCreator.createNova(); // Needs ThriftyLib
-      // TalonFXS tfxs = DeviceCreator.createTalonFXS(); // Needs Phoenix 6
-      // TalonFX tfx = DeviceCreator.createTalonFX(); // Needs Phoenix 6
+      TalonFXS tfxs = DeviceCreator.createTalonFXS();
+      TalonFX tfx = DeviceCreator.createTalonFX();
       // Needs REVLib: uncomment with its 2027.1 beta vendordep.
       // smcList.add(
           // Arguments.of(
@@ -142,32 +142,28 @@ public class PivotTest {
                               // "SparkFlex(" + (20 + offset) + "[" + i + "]) Vortex",
                               // TelemetryVerbosity.HIGH)))));
       // End of what needs REVLib.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // smcList.add(
-          // Arguments.of(
-              // setupTestSubsystem(
-                  // new TalonFXSWrapper(
-                      // tfxs,
-                      // DCMotor.getNeo(1),
-                      // ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
-                          // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                          // .withTelemetry(
-                              // "TalonFXS(" + (30 + offset) + "[" + i + "]) NEO",
-                              // TelemetryVerbosity.HIGH)))));
-      // End of what needs Phoenix 6.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // smcList.add(
-          // Arguments.of(
-              // setupTestSubsystem(
-                  // new TalonFXWrapper(
-                      // tfx,
-                      // DCMotor.getKrakenX60(1),
-                      // ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
-                          // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                          // .withTelemetry(
-                              // "TalonFX(" + (40 + offset) + "[" + i + "]) Kraken",
-                              // TelemetryVerbosity.HIGH)))));
-      // End of what needs Phoenix 6.
+      smcList.add(
+          Arguments.of(
+              setupTestSubsystem(
+                  new TalonFXSWrapper(
+                      tfxs,
+                      DCMotor.getNeo(1),
+                      ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
+                          .withSubsystem(new SmartMotorControllerTestSubsystem())
+                          .withTelemetry(
+                              "TalonFXS(" + (30 + offset) + "[" + i + "]) NEO",
+                              TelemetryVerbosity.HIGH)))));
+      smcList.add(
+          Arguments.of(
+              setupTestSubsystem(
+                  new TalonFXWrapper(
+                      tfx,
+                      DCMotor.getKrakenX60(1),
+                      ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
+                          .withSubsystem(new SmartMotorControllerTestSubsystem())
+                          .withTelemetry(
+                              "TalonFX(" + (40 + offset) + "[" + i + "]) Kraken",
+                              TelemetryVerbosity.HIGH)))));
       // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
       // smcList.add(
           // Arguments.of(

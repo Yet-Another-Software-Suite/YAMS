@@ -15,11 +15,11 @@ import static org.wpilib.units.Units.RotationsPerSecond;
 import static org.wpilib.units.Units.RotationsPerSecondPerSecond;
 import static org.wpilib.units.Units.Second;
 
-// import com.ctre.phoenix6.configs.Slot0Configs; // Needs Phoenix 6
-// import com.ctre.phoenix6.configs.TalonFXConfiguration; // Needs Phoenix 6
-// import com.ctre.phoenix6.configs.TalonFXSConfiguration; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+import com.ctre.phoenix6.configs.Slot0Configs;
+import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.configs.TalonFXSConfiguration;
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.hardware.TalonFXS;
 // import com.revrobotics.PersistMode; // Needs REVLib
 // import com.revrobotics.ResetMode; // Needs REVLib
 // import com.revrobotics.spark.A301; // Needs REVLib
@@ -55,8 +55,8 @@ import yams.core.motorcontrollers.enums.MotorMode;
 // import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
-// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXSWrapper;
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -137,25 +137,21 @@ public class LiveTuningTest {
                     // new SparkWrapper(
                         // DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg)));
         // End of what needs REVLib.
-        // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-        // cases.add(
-            // new Case(
-                // "TalonFX" + suffix,
-                // controller,
-                // linear,
-                // cfg ->
-                    // new TalonFXWrapper(
-                        // DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)));
-        // End of what needs Phoenix 6.
-        // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-        // cases.add(
-            // new Case(
-                // "TalonFXS" + suffix,
-                // controller,
-                // linear,
-                // cfg ->
-                    // new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)));
-        // End of what needs Phoenix 6.
+        cases.add(
+            new Case(
+                "TalonFX" + suffix,
+                controller,
+                linear,
+                cfg ->
+                    new TalonFXWrapper(
+                        DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)));
+        cases.add(
+            new Case(
+                "TalonFXS" + suffix,
+                controller,
+                linear,
+                cfg ->
+                    new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)));
         // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
         // cases.add(
             // new Case(
@@ -238,16 +234,14 @@ public class LiveTuningTest {
       // a301.close();
     // }
     // End of what needs REVLib.
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // if (motorController instanceof TalonFXS talonFXS) {
-      // talonFXS.getConfigurator().apply(new TalonFXSConfiguration());
-      // talonFXS.close();
-    // }
-    // if (motorController instanceof TalonFX talonFX) {
-      // talonFX.getConfigurator().apply(new TalonFXConfiguration());
-      // talonFX.close();
-    // }
-    // End of what needs Phoenix 6.
+    if (motorController instanceof TalonFXS talonFXS) {
+      talonFXS.getConfigurator().apply(new TalonFXSConfiguration());
+      talonFXS.close();
+    }
+    if (motorController instanceof TalonFX talonFX) {
+      talonFX.getConfigurator().apply(new TalonFXConfiguration());
+      talonFX.close();
+    }
     // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
     // if (motorController instanceof Nova nova) {
       // // The Nova's closed loop runs on the SystemCore, so it holds no gains to put back to
@@ -288,18 +282,16 @@ public class LiveTuningTest {
         // kP = sparkFlex.configAccessor.closedLoop.getP(ClosedLoopSlot.kSlot0);
       // }
       // End of what needs REVLib.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // if (DeviceCreator.isTalon(smc)) {
-        // final Slot0Configs slot0 = new Slot0Configs();
-        // if (motorController instanceof TalonFXS talonFXS) {
-          // DeviceCreator.refreshConfig(() -> talonFXS.getConfigurator().refresh(slot0, 1.0));
-        // } else {
-          // DeviceCreator.refreshConfig(
-              // () -> ((TalonFX) motorController).getConfigurator().refresh(slot0, 1.0));
-        // }
-        // kP = slot0.kP;
-      // }
-      // End of what needs Phoenix 6.
+      if (DeviceCreator.isTalon(smc)) {
+        final Slot0Configs slot0 = new Slot0Configs();
+        if (motorController instanceof TalonFXS talonFXS) {
+          DeviceCreator.refreshConfig(() -> talonFXS.getConfigurator().refresh(slot0, 1.0));
+        } else {
+          DeviceCreator.refreshConfig(
+              () -> ((TalonFX) motorController).getConfigurator().refresh(slot0, 1.0));
+        }
+        kP = slot0.kP;
+      }
       if (Math.abs(kP - expected) <= 1e-6 * Math.abs(expected)) {
         return kP;
       }

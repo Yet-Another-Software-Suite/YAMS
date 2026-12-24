@@ -15,7 +15,7 @@ import static org.wpilib.units.Units.Pounds;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
+import com.ctre.phoenix6.hardware.TalonFX;
 import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
@@ -47,7 +47,7 @@ import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -107,11 +107,9 @@ public class VoltageLiveTuningTest {
     return new SparkWrapper(DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg);
   }
 
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController talonFX(SmartMotorControllerConfig cfg) {
-    // return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg);
-  // }
-  // End of what needs Phoenix 6.
+  private static SmartMotorController talonFX(SmartMotorControllerConfig cfg) {
+    return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg);
+  }
 
   // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
   // private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
@@ -136,7 +134,7 @@ public class VoltageLiveTuningTest {
     return Stream.of(
         // The closed loops run on the motor controllers.
         pair("SPARK Flex leading a SPARK MAX", VoltageLiveTuningTest::sparkFlex, cfg -> cfg, VoltageLiveTuningTest::sparkMax),
-        // pair("TalonFX leading a SPARK MAX", VoltageLiveTuningTest::talonFX, cfg -> cfg, VoltageLiveTuningTest::sparkMax), // Needs Phoenix 6
+        pair("TalonFX leading a SPARK MAX", VoltageLiveTuningTest::talonFX, cfg -> cfg, VoltageLiveTuningTest::sparkMax),
         // The leader's closed loop runs on the SystemCore, and so does the Nova follower's.
         // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
         // pair("SPARK MAX with an exponential profile leading a Nova", VoltageLiveTuningTest::sparkMax, VoltageLiveTuningTest::exponentialProfile,

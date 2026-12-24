@@ -14,8 +14,8 @@ import static org.wpilib.units.Units.Pounds;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.hardware.TalonFXS;
 // import com.revrobotics.spark.SparkFlex; // Needs REVLib
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
 import java.util.Arrays;
@@ -47,8 +47,8 @@ import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
-// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXSWrapper;
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.motorcontrollers.simulation.BatterySim;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
@@ -138,15 +138,11 @@ public class VendorSimulationTest {
       // Arguments.of("SPARK Flex", (Function<SmartMotorControllerConfig, SmartMotorController>)
           // cfg -> new SparkWrapper(DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg)),
       // End of what needs REVLib.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // // Phoenix runs a Talon's simulation in real time.
-      // Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>)
-          // cfg -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)),
-      // End of what needs Phoenix 6.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of("TalonFXS", (Function<SmartMotorControllerConfig, SmartMotorController>)
-          // cfg -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)),
-      // End of what needs Phoenix 6.
+      // Phoenix runs a Talon's simulation in real time.
+      Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)),
+      Arguments.of("TalonFXS", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)),
     });
   }
 
@@ -293,12 +289,10 @@ public class VendorSimulationTest {
       // new Vendor("SPARK Flex", (cfg, motors) -> new SparkWrapper(DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(motors), cfg),
           // DeviceCreator::createSparkFlex, DCMotor.getNeoVortex(1)),
       // End of what needs REVLib.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // new Vendor("TalonFX", (cfg, motors) -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(motors), cfg),
-          // DeviceCreator::createTalonFX, DCMotor.getKrakenX60(1)),
-      // new Vendor("TalonFXS", (cfg, motors) -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(motors), cfg),
-          // DeviceCreator::createTalonFXS, DCMotor.getNeo(1)),
-      // End of what needs Phoenix 6.
+      new Vendor("TalonFX", (cfg, motors) -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(motors), cfg),
+          DeviceCreator::createTalonFX, DCMotor.getKrakenX60(1)),
+      new Vendor("TalonFXS", (cfg, motors) -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(motors), cfg),
+          DeviceCreator::createTalonFXS, DCMotor.getNeo(1)),
   });
 
   /** How the closed loop gets to the setpoint. */
