@@ -4,6 +4,7 @@
 // Mirrors Java ShooterTest duty-cycle and velocity-PID tests for a FlyWheel
 // (shooter) mechanism across all (HardwareType × ProfileType) combinations.
 
+#include <optional>
 #include <catch2/catch_test_macros.hpp>
 
 #include <chrono>
@@ -210,7 +211,16 @@ TEST_CASE_METHOD(ShooterTestFixture, "ShooterTest.ShooterDutyCycle", "[ShooterTe
 TEST_CASE_METHOD(ShooterTestFixture, "ShooterTest.SimIterateKeepsSharedBatteryVoltage",
                  "[ShooterTest]") {
   using motorcontrollers::simulation::BatterySim;
-  auto param = AllMotorParams().front();
+  // A SPARK, Nova or A301: the first motor controller this was written with, before a Talon.
+  std::optional<MotorTestParam> found;
+  for (auto& p : AllMotorParams()) {
+    if (p.hardware != HardwareType::TalonFX && p.hardware != HardwareType::TalonFXS) {
+      found = p;
+      break;
+    }
+  }
+  if (!found) SKIP("Needs a SPARK, Nova or A301");
+  auto param = *found;
   auto cfg = MakeShooterSMCConfig(param.profile, param.hardware, nullptr, param.name);
   auto bundle = MakeBundle(param, cfg);
   bundle.smc->SetupSimulation();

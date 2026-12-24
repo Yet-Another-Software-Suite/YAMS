@@ -174,7 +174,8 @@ jobs:
           exe=$(find build/install -type f -perm -u+x ! -path '*/lib/*' | grep -i 'linuxx86-64' | head -1)
           if [ -z "$exe" ]; then find build/install; echo "No C++ test executable found"; exit 1; fi
           mkdir -p build/test-results/catch2
-          "$exe" "$CATCH_FILTER" --reporter console \
+          # A group whose tests are all of vendors this build leaves out (see vendors.gradle) runs none.
+          "$exe" "$CATCH_FILTER" --allow-running-no-tests --reporter console \
             --reporter "JUnit::out=$PWD/build/test-results/catch2/YAMSTest.xml"
       - name: Test summary
         if: always()

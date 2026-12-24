@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -46,6 +47,7 @@ import yams.core.motorcontrollers.remote.TalonFXSWrapper; // vendor:ctre
 import yams.core.motorcontrollers.remote.TalonFXWrapper; // vendor:ctre
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
+import yams.helpers.Vendors;
 import yams.helpers.MockHardwareExtension;
 import yams.helpers.SmartMotorControllerTestSubsystem;
 import yams.helpers.TestWithScheduler;
@@ -230,6 +232,8 @@ public class BatterySimTest {
 
   @Test
   void testHeavyLoadFromMultipleSmcsSagsBatteryVoltage() throws InterruptedException {
+    // The SPARKs' simulated current is what sags the battery in this test's window.
+    Assumptions.assumeTrue(Vendors.has(Vendors.REV), "Needs the SPARKs");
     List<SmartMotorController> smcs = createHeavyLoadSmcs();
     try {
       // Let the sim settle at idle (zero duty cycle) and record the baseline voltage.
@@ -292,6 +296,8 @@ public class BatterySimTest {
 
   @Test
   void testFullyChargedBatteryVoltage() throws InterruptedException {
+    // The SPARKs' simulated current is what sags the battery in this test's window.
+    Assumptions.assumeTrue(Vendors.has(Vendors.REV), "Needs the SPARKs");
     BatterySim.enableDischarge(2.0, Volts.of(12.0), MilliOhms.of(20));
     List<SmartMotorController> smcs = createHeavyLoadSmcs();
     try {
@@ -326,6 +332,8 @@ public class BatterySimTest {
 
   @Test
   void testEmptyBatteryVoltage() throws InterruptedException {
+    // The SPARKs' simulated current is what sags the battery in this test's window.
+    Assumptions.assumeTrue(Vendors.has(Vendors.REV), "Needs the SPARKs");
     List<SmartMotorController> smcs = drainBatteryToEmpty();
     try {
       assertTrue(BatterySim.getStateOfCharge() == 0.0, "Battery should be fully depleted.");

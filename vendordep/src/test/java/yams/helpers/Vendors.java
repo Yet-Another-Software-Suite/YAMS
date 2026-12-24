@@ -22,19 +22,8 @@ public final class Vendors {
   private Vendors() {}
 
   /**
-   * Fail a test case for a vendor this build leaves out. For the default arm of a switch whose other
-   * arms vendors.gradle may blank.
-   *
-   * @param vendor The vendor.
-   * @param <T> What the switch gives.
-   * @return Never returns.
-   */
-  public static <T> T missing(String vendor) {
-    throw new IllegalStateException("This build has no " + vendor + " vendordep");
-  }
-
-  /**
-   * Skip the test, as this build leaves out the vendor it needs.
+   * Skip the test, as this build leaves out the vendor it needs. Also the default arm of a switch
+   * whose other arms vendors.gradle may blank.
    *
    * @param vendor The vendor.
    * @param <T> What the caller returns.

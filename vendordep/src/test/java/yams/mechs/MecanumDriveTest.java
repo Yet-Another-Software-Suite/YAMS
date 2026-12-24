@@ -219,7 +219,7 @@ public class MecanumDriveTest {
                   dcMotor(motor),
                   DeviceCreator.withNovaProfile(cfg, true));
           // end vendor:thrifty
-          default -> Vendors.missing(motor.vendor());
+          default -> Vendors.skip(motor.vendor());
         };
     hardware.motorControllers.add(smc);
     return smc;

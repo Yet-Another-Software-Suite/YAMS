@@ -288,7 +288,7 @@ final class AbsoluteEncoderCases {
                     .withUseExternalFeedbackEncoder(true)));
       }
       // end vendor:rev
-      default -> Vendors.missing(encoder.vendor());
+      default -> Vendors.skip(encoder.vendor());
     };
   }
 

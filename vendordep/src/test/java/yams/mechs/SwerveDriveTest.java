@@ -334,7 +334,7 @@ public class SwerveDriveTest {
           case TALON_FX ->
               new TalonFXWrapper(DeviceCreator.createTalonFX(), dcMotor(motor), config);
           case NOVA -> new NovaWrapper(DeviceCreator.createNova(), dcMotor(motor), DeviceCreator.withNovaProfile(config, true)); // vendor:thrifty
-          default -> Vendors.missing(motor.vendor());
+          default -> Vendors.skip(motor.vendor());
         };
     hardware.motorControllers.add(smc);
     return smc;

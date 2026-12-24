@@ -45,7 +45,7 @@ list:
 
 # The example targets with their own unit tests, one per line, so CI can build each in its own job.
 list-tested:
-	@printf '%s\n' $(TESTED_PROJECTS)
+	@$(if $(strip $(TESTED_PROJECTS)),printf '%s\n' $(TESTED_PROJECTS))
 
 # The examples that cannot build yet, one per line, with the reason.
 list-skipped:

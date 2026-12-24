@@ -47,7 +47,11 @@ ext.yamsVendors = [
             'yams/core/motorcontrollers/ThroughBoreEncoderTest.java',
             'yams/core/motorcontrollers/simulation/MechanismBatterySimTest.java',
             'yams/core/telemetry/MechanismLiveTuningTest.java',
-            'yams/mechs/MechanismConcurrencyTest.java'
+            'yams/mechs/MechanismConcurrencyTest.java',
+            // Every case pairs a SPARK with another motor controller.
+            'yams/mechs/VoltageLiveTuningTest.java',
+            // Every layout has SPARKs as well as Talons.
+            'yams/mechs/SwerveDriveTest.java'
         ],
         cppTests: [
             'DefaultMomentOfInertiaAlertTest.cpp',
