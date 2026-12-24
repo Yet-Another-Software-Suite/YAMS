@@ -118,7 +118,8 @@ model {
              }
              }*/
 
-            nativeUtils.useRequiredLibrary(it, "wpilib_shared", "catch2_static")
+            // wpinet too: on Linux the linker wants it named when REVLib's simulation libraries are in.
+            nativeUtils.useRequiredLibrary(it, "wpilib_shared", "wpinet_shared", "catch2_static")
             // YAMS_WITH_REV, YAMS_WITH_CTRE and YAMS_WITH_THRIFTY for the vendors this build has.
             binaries.all {
                 yamsVendors.each { vendor, info ->
