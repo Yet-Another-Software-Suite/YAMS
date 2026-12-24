@@ -6,17 +6,26 @@
 // Factory helpers used by all mechanism tests to create SmartMotorController
 // instances for each (HardwareType × ProfileType) combination.
 
+// The build defines YAMS_WITH_REV, YAMS_WITH_CTRE and YAMS_WITH_THRIFTY for the vendors it has
+// (see vendors.gradle), and the parameters cover only those.
+#if YAMS_WITH_REV
 #include <first/A301.h>
 #include <rev/SparkFlex.h>
 #include <rev/SparkMax.h>
+#endif
+#if YAMS_WITH_THRIFTY
 #include <thrifty/nova/Nova.h>
+#endif
 
 #include <atomic>
+#include <catch2/catch_test_macros.hpp>
 #include <stdexcept>
 #include <wpi/hardware/bus/CANPort.hpp>
 #include <wpi/math/system/DCMotor.hpp>
+#if YAMS_WITH_CTRE
 #include <ctre/phoenix6/TalonFX.hpp>
 #include <ctre/phoenix6/TalonFXS.hpp>
+#endif
 #include <memory>
 #include <string>
 #include <vector>
@@ -27,11 +36,17 @@
 #include "yams/motorcontrollers/SmartMotorControllerCommandRegistry.hpp"
 #include "yams/motorcontrollers/SmartMotorControllerConfig.hpp"
 #include "yams/motorcontrollers/YMotors.hpp"
+#if YAMS_WITH_REV
 #include "yams/motorcontrollers/local/A301Wrapper.hpp"
-#include "yams/motorcontrollers/local/NovaWrapper.hpp"
 #include "yams/motorcontrollers/local/SparkWrapper.hpp"
+#endif
+#if YAMS_WITH_THRIFTY
+#include "yams/motorcontrollers/local/NovaWrapper.hpp"
+#endif
+#if YAMS_WITH_CTRE
 #include "yams/motorcontrollers/remote/TalonFXSWrapper.hpp"
 #include "yams/motorcontrollers/remote/TalonFXWrapper.hpp"
+#endif
 
 namespace yams::test {
 
@@ -81,12 +96,18 @@ struct MotorTestParam {
 // Concrete hardware objects that must outlive the wrapper.
 struct HardwareBundle {
   // Only one of these is non-null per bundle.
+#if YAMS_WITH_REV
   std::unique_ptr<rev::spark::SparkMax> sparkMax;
   std::unique_ptr<rev::spark::SparkFlex> sparkFlex;
+  std::unique_ptr<first::a301::A301> a301;
+#endif
+#if YAMS_WITH_CTRE
   std::unique_ptr<ctre::phoenix6::hardware::TalonFXS> talonFXS;
   std::unique_ptr<ctre::phoenix6::hardware::TalonFX> talonFX;
+#endif
+#if YAMS_WITH_THRIFTY
   std::unique_ptr<thrifty::Nova> nova;
-  std::unique_ptr<first::a301::A301> a301;
+#endif
 
   // Config must outlive the wrapper; stored here so its address stays stable.
   SmartMotorControllerConfig cfg;
@@ -159,9 +180,11 @@ inline HardwareBundle MakeBundle(const MotorTestParam& param, SmartMotorControll
   // the lifetime of the bundle (the wrapper stores a SmartMotorControllerConfig*).
   bundle.cfg = std::move(cfg);
 
+#if YAMS_WITH_REV || YAMS_WITH_CTRE || YAMS_WITH_THRIFTY
   int canId = param.hardware == HardwareType::A301 ? NextA301CanId() : NextCanId();
 
   switch (param.hardware) {
+#if YAMS_WITH_REV
     case HardwareType::SparkMax: {
       bundle.sparkMax = std::make_unique<rev::spark::SparkMax>(
           wpi::CANPort::CAN_S0, canId, rev::spark::SparkLowLevel::MotorType::kBrushless);
@@ -176,6 +199,14 @@ inline HardwareBundle MakeBundle(const MotorTestParam& param, SmartMotorControll
                                            &bundle.cfg);
       break;
     }
+    case HardwareType::A301: {
+      // A301s are on a bus of their own.
+      bundle.a301 = std::make_unique<first::a301::A301>(wpi::CANPort::CAN_S2, canId);
+      bundle.smc = new local::A301Wrapper(bundle.a301.get(), &bundle.cfg);
+      break;
+    }
+#endif
+#if YAMS_WITH_CTRE
     case HardwareType::TalonFXS: {
       bundle.talonFXS = std::make_unique<ctre::phoenix6::hardware::TalonFXS>(
           canId, ctre::phoenix6::CANBus{});
@@ -191,6 +222,8 @@ inline HardwareBundle MakeBundle(const MotorTestParam& param, SmartMotorControll
                                               MotorForHardware(param.hardware), &bundle.cfg);
       break;
     }
+#endif
+#if YAMS_WITH_THRIFTY
     case HardwareType::Nova: {
       // Thrifty devices take a bus and a CAN ID; only Novas use the Thrifty simulation on bus 0.
       bundle.nova = std::make_unique<thrifty::Nova>(0, canId, thrifty::Motor::NEO);
@@ -198,20 +231,55 @@ inline HardwareBundle MakeBundle(const MotorTestParam& param, SmartMotorControll
                                           &bundle.cfg);
       break;
     }
-    case HardwareType::A301: {
-      // A301s are on a bus of their own.
-      bundle.a301 = std::make_unique<first::a301::A301>(wpi::CANPort::CAN_S2, canId);
-      bundle.smc = new local::A301Wrapper(bundle.a301.get(), &bundle.cfg);
-      break;
-    }
+#endif
+    default:
+      // A test that asks for a motor controller of a vendor this build leaves out is skipped.
+      SKIP("This build has no vendordep for " << param.name);
   }
+#else
+  SKIP("This build has no vendordep for " << param.name);
+#endif
 
   bundle.subsystem->SetSMC(bundle.smc);
   return bundle;
 }
 
 // True if the bundle wraps a CTRE TalonFX or TalonFXS.
-inline bool IsCTRE(const HardwareBundle& b) { return b.talonFXS || b.talonFX; }
+inline bool IsCTRE([[maybe_unused]] const HardwareBundle& b) {
+#if YAMS_WITH_CTRE
+  return b.talonFXS || b.talonFX;
+#else
+  return false;
+#endif
+}
+
+// Whether this build has the vendor of a motor controller.
+inline bool HasVendor(HardwareType hw) {
+  switch (hw) {
+    case HardwareType::SparkMax:
+    case HardwareType::SparkFlex:
+    case HardwareType::A301:
+#if YAMS_WITH_REV
+      return true;
+#else
+      return false;
+#endif
+    case HardwareType::TalonFXS:
+    case HardwareType::TalonFX:
+#if YAMS_WITH_CTRE
+      return true;
+#else
+      return false;
+#endif
+    case HardwareType::Nova:
+#if YAMS_WITH_THRIFTY
+      return true;
+#else
+      return false;
+#endif
+  }
+  return false;
+}
 
 // Standard teardown: unregister subsystem, close SMC, delete wrapper.
 inline void CloseBundle(HardwareBundle& b) {
@@ -231,6 +299,7 @@ inline std::vector<MotorTestParam> AllMotorParams() {
       // A Nova applies the mechanisms' feedforward only with a motion profile, so it has no case
       // without one; its trapezoidal profile case runs its closed loop on the Nova.
       if (hw == HardwareType::Nova && prof == ProfileType::None) continue;
+      if (!HasVendor(hw)) continue;
       std::string hwName;
       switch (hw) {
         case HardwareType::SparkMax:

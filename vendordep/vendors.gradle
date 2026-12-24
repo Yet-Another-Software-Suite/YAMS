@@ -25,7 +25,11 @@ ext.yamsVendors = [
             'yams/core/motorcontrollers/local/SparkWrapper.java',
             'yams/core/motorcontrollers/local/A301Wrapper.java'
         ],
-        cpp: ['yams/motorcontrollers/local/SparkWrapper.cpp'],
+        cpp: [
+            'yams/motorcontrollers/local/SparkWrapper.cpp',
+            // The C++ A301 is in REVLib too.
+            'yams/motorcontrollers/local/A301Wrapper.cpp'
+        ],
         javaTests: [
             'yams/commands2/mechanisms/RunToSupplierTest.java',
             'yams/commands2/swerve/SwerveInputStreamAimTest.java',
@@ -48,7 +52,9 @@ ext.yamsVendors = [
         cppTests: [
             'DefaultMomentOfInertiaAlertTest.cpp',
             'SmartMotorControllerRegressionTest.cpp',
-            'SparkWrapperParityTest.cpp'
+            'SparkWrapperParityTest.cpp',
+            'A301WrapperParityTest.cpp',
+            'FollowerSimulationTest.cpp'
         ]
     ],
     ctre: [
@@ -74,7 +80,8 @@ ext.yamsVendors = [
         ],
         cppTests: [
             'TalonWrapperApiTest.cpp',
-            'TalonWrapperParityTest.cpp'
+            'TalonWrapperParityTest.cpp',
+            'mechs/SwerveDriveTest.cpp'
         ]
     ],
     thrifty: [
