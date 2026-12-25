@@ -202,9 +202,10 @@ public class VendorSimulationTest {
       pivot(smc);
       double degrees = runAtVoltage(smc, 2, 0.5, () -> {});
       assertTrue(degrees > 10, name + ": pivot did not move, at " + degrees + "°");
-      // The encoder the motor controller reports comes from its vendor simulation.
-      assertEquals(degrees, smc.getMechanismPosition().in(Degrees), 1, name + ": encoder position");
       double velocity = mechanism(smc).getMechanismVelocity().in(DegreesPerSecond);
+      // The encoder the motor controller reports comes from its vendor simulation. A simulated SPARK
+      // turns its encoder on at this velocity until the next 20 ms loop steps the pivot.
+      assertEquals(degrees, smc.getMechanismPosition().in(Degrees), 1 + Math.abs(velocity) * 0.02, name + ": encoder position");
       assertEquals(velocity, smc.getMechanismVelocity().in(DegreesPerSecond), Math.abs(velocity) * 0.05 + 2,
           name + ": encoder velocity");
     } finally {

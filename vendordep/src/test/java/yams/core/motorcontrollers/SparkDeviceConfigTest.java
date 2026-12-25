@@ -16,6 +16,8 @@ import static org.wpilib.units.Units.Rotations;
 
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
+import com.revrobotics.encoder.SplineEncoder;
+import com.revrobotics.encoder.config.DetachedEncoderConfig;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import java.util.function.DoubleSupplier;
@@ -40,7 +42,8 @@ import yams.helpers.SmartMotorControllerTestSubsystem;
 /**
  * Tests that values the {@link SparkWrapper} computes reach the SPARK's own configuration, in the
  * units the SPARK uses: soft limits in rotations of its feedback sensor, and the absolute encoder's
- * zero offset after {@link SparkWrapper#setEncoderPosition}.
+ * zero offset, configured and after {@link SparkWrapper#setEncoderPosition}, in the [0, 1) rotations
+ * REVLib documents. Also that a simulated detached encoder reads that same range.
  */
 public class SparkDeviceConfigTest {
   /** 12 motor rotations per mechanism rotation. */
@@ -96,6 +99,15 @@ public class SparkDeviceConfigTest {
                 Math.abs(actual.getAsDouble() - expected)
                     <= 1e-4 * Math.max(1, Math.abs(expected))),
         what + ": expected " + expected + " on the SPARK but was " + actual.getAsDouble());
+  }
+
+  /** Check that a SPARK parameter stays at the expected value while asynchronous configuration lands. */
+  private static void assertDeviceStays(double expected, DoubleSupplier actual, String what)
+      throws InterruptedException {
+    for (int i = 0; i < 50; i++) {
+      assertEquals(expected, actual.getAsDouble(), 1e-4, what);
+      Thread.sleep(10);
+    }
   }
 
   @Test
@@ -185,15 +197,95 @@ public class SparkDeviceConfigTest {
       final var absoluteEncoder = sparkMax.configAccessor.absoluteEncoder;
       assertDevice(0, absoluteEncoder::getZeroOffset, "initial zero offset");
 
+      // Setting the encoder to the angle it already reads moves nothing: the zero offset stays 0.
+      // It must not become 1, a whole rotation, which is outside the [0, 1) REVLib documents.
+      smc.setEncoderPosition(smc.getMechanismPosition());
+      assertDeviceStays(
+          0, absoluteEncoder::getZeroOffset, "zero offset after setEncoderPosition to the same angle");
+
       final double target = -0.3;
-      final double expected = smc.getMechanismPosition().in(Rotations) - target;
+      // The SPARK takes a zero offset in [0, 1) rotations: the fraction of a rotation left over.
+      final double change = smc.getMechanismPosition().in(Rotations) - target;
+      final double expected = change - Math.floor(change);
       smc.setEncoderPosition(Rotations.of(target));
       assertDevice(
           expected, absoluteEncoder::getZeroOffset, "zero offset after setEncoderPosition");
+      assertTrue(
+          absoluteEncoder.getZeroOffset() < 1,
+          "zero offset must be under 1 rotation but was " + absoluteEncoder.getZeroOffset());
     } finally {
       close(smc, sparkMax);
     }
   }
+
+  /**
+   * A configured zero offset reaches the SPARK in [0, 1) rotations, the range REVLib documents: a
+   * whole number of rotations as 0, not 1, and a negative one as the rotation's remainder.
+   */
+  @Test
+  void configuredZeroOffsetIsWrappedBelowOneRotation() throws InterruptedException {
+    // Configured zero offset and the zero offset the SPARK must hold, in rotations.
+    final double[][] cases = {{1, 0}, {0, 0}, {-0.25, 0.75}};
+    for (double[] zeroOffset : cases) {
+      final SparkMax sparkMax = DeviceCreator.createSparkMax();
+      final SmartMotorController smc =
+          new SparkWrapper(
+              sparkMax,
+              DCMotor.getNeo(1),
+              baseConfig(
+                      "configured zero offset " + zeroOffset[0],
+                      new MechanismGearing(GearBox.fromReductionStages(1)))
+                  .withExternalEncoder(sparkMax.getAbsoluteEncoder())
+                  .withExternalEncoderZeroOffset(Rotations.of(zeroOffset[0])));
+      ((SmartMotorControllerTestSubsystem)
+              ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
+          .setSMC(smc);
+      try {
+        assertDevice(
+            zeroOffset[1],
+            sparkMax.configAccessor.absoluteEncoder::getZeroOffset,
+            "zero offset configured as " + zeroOffset[0] + " rotations");
+      } finally {
+        close(smc, sparkMax);
+      }
+    }
+  }
+  /**
+   * A simulated detached encoder reads [0, 1) rotations, as the encoder does: 0 at 0 and after a
+   * whole rotation, never 1, which is a mechanism at 0 degrees reading 360.
+   */
+  @Test
+  void simulatedDetachedEncoderReadsZeroAtZero() {
+    final SparkMax sparkMax = DeviceCreator.createSparkMax();
+    final SplineEncoder encoder = DeviceCreator.createDetachedEncoder();
+    final SmartMotorController smc =
+        new SparkWrapper(
+            sparkMax,
+            DCMotor.getNeo(1),
+            baseConfig("detached zero", new MechanismGearing(GearBox.fromReductionStages(1)))
+                .withExternalEncoder(encoder));
+    ((SmartMotorControllerTestSubsystem)
+            ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
+        .setSMC(smc);
+    try {
+      // Mechanism angle and the angle its encoder must read, in rotations.
+      final double[][] cases = {{0, 0}, {1, 0}, {-0.25, 0.75}, {0.25, 0.25}};
+      for (double[] angle : cases) {
+        smc.setEncoderPosition(Rotations.of(angle[0]));
+        smc.simIterate();
+        assertEquals(
+            angle[1],
+            smc.getExternalEncoderMechanismPosition().orElseThrow().in(Rotations),
+            1e-6,
+            "detached encoder of a mechanism at " + angle[0] + " rotations");
+      }
+    } finally {
+      encoder.configure(new DetachedEncoderConfig(), ResetMode.kResetSafeParameters);
+      encoder.close();
+      close(smc, sparkMax);
+    }
+  }
+
   /**
    * The temperature cutoff is checked by the closed loop on the SystemCore, so a SPARK must reject
    * it with a trapezoidal profile, which runs on the SPARK, and accept it with an exponential
