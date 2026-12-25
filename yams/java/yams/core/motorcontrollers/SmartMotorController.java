@@ -560,21 +560,30 @@ public abstract class SmartMotorController {
                                     : getMechanismPosition();
     m_lastClosedLoopMechanismPosition = Optional.of(mechanismPosition);
 
-    if (setpointPosition.isPresent()) {
+    // Read the setpoint once, and use only these below: setPosition() and setVelocity() change it from
+    // another thread. When a first setpoint arrived part way through, this threw, which ended the
+    // thread that runs the closed loop.
+    final Optional<AngularVelocity> setpointVelocity = this.setpointVelocity;
+    final Optional<Force> setpointFeedforwardForce = this.setpointFeedforwardForce;
+    Optional<Angle> limitedSetpoint = this.setpointPosition;
+    if (limitedSetpoint.isPresent()) {
       if (mechLowerLimit.isPresent()) {
-        if (setpointPosition.get().lt(mechLowerLimit.get())) {
+        if (limitedSetpoint.get().lt(mechLowerLimit.get())) {
           DriverStationErrors.reportWarning("[WARNING] Setpoint is lower than Mechanism " + (m_config.getTelemetryName().isPresent() ? m_config.getTelemetryName().get() : "Unnamed smart motor") + " lower limit, changing setpoint to lower limit.",
               false);
-          setpointPosition = mechLowerLimit;
+          limitedSetpoint = mechLowerLimit;
+          this.setpointPosition = limitedSetpoint;
         }
       }
       if (mechUpperLimit.isPresent()) {
-        if (setpointPosition.get().gt(mechUpperLimit.get())) {
+        if (limitedSetpoint.get().gt(mechUpperLimit.get())) {
           DriverStationErrors.reportWarning("[WARNING] Setpoint is higher than Mechanism " + (m_config.getTelemetryName().isPresent() ? getName() : "Unnamed smart motor") + " upper limit, changing setpoint to upper limit.", false);
-          setpointPosition = mechUpperLimit;
+          limitedSetpoint = mechUpperLimit;
+          this.setpointPosition = limitedSetpoint;
         }
       }
     }
+    final Optional<Angle> setpointPosition = limitedSetpoint;
 
     // With continuous wrapping, go to the equivalent setpoint nearest the current position, so the
     // motion profile and the closed loop controller take the short way around.

@@ -4,6 +4,7 @@
 package yams.core.math;
 
 import static org.wpilib.units.Units.Microseconds;
+import static org.wpilib.units.Units.Nanoseconds;
 import static org.wpilib.units.Units.Seconds;
 
 import org.wpilib.system.RobotController;
@@ -42,9 +43,9 @@ public class DerivativeTimeFilter {
    */
   private double last;
   /**
-   * Last FPGA time in microseconds
+   * Last time read from {@link RobotController#getTime()}, in nanoseconds
    */
-  private long   lastFpgaTime_us;
+  private long   lastTimeNanos;
   /**
    * Current derivation value within the loop period.
    */
@@ -67,7 +68,7 @@ public class DerivativeTimeFilter {
    */
   public DerivativeTimeFilter(double initial, Time debouncerPeriod) {
     last = initial;
-    lastFpgaTime_us = RobotController.getTime();
+    lastTimeNanos = RobotController.getTime();
     debouncer = new Timer();
     this.debouncePeriod = debouncerPeriod;
     debouncer.start();
@@ -80,7 +81,7 @@ public class DerivativeTimeFilter {
    */
   public DerivativeTimeFilter(Time debouncerPeriod) {
     last = 0;
-    lastFpgaTime_us = 0;
+    lastTimeNanos = 0;
     debouncer = new Timer();
     this.debouncePeriod = debouncerPeriod;
     debouncer.start();
@@ -116,9 +117,9 @@ public class DerivativeTimeFilter {
    */
   public double derivative(double current) {
     if (debouncer.hasElapsed(debouncePeriod)) {
-      long currentFpgaTime_us = RobotController.getTime();
-      double derivative = derivative(current, Microseconds.of(currentFpgaTime_us - lastFpgaTime_us));
-      lastFpgaTime_us = currentFpgaTime_us;
+      long currentTimeNanos = RobotController.getTime();
+      double derivative = derivative(current, Nanoseconds.of(currentTimeNanos - lastTimeNanos));
+      lastTimeNanos = currentTimeNanos;
       return derivative;
     }
 
