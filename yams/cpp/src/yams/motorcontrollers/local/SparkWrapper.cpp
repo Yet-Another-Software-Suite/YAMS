@@ -8,8 +8,11 @@
 #include <rev/SplineEncoder.h>
 #include <rev/config/DetachedEncoderConfig.h>
 #include <rev/config/MAXMotionConfig.h>
+#include <rev/sim/REVSim.h>
+#include <wpi/hal/CAN.h>
 
 #include <algorithm>
+#include <bit>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
@@ -361,9 +364,9 @@ void SparkWrapper::WriteSlotGains(const SmartMotorControllerConfig& config, Slot
     WriteSparkFeedforward(ff->kS, ff->kV, ff->kA, sparkSlot);
     if (ff->arm) {
       // kCos takes the angle of the mechanism, in rotations, from the feedback sensor position.
-      // REVLib's simulated SPARK works kCos out from the setpoint, read as degrees, rather than from
-      // the arm's angle (REVLib 2027.0.0-alpha-7), so in simulation kCos is 0 and the gravity is
-      // sent as an arbitrary feedforward instead.
+      // REVLib's simulated SPARK takes the cosine of the arm's angle in rotations as if it were in
+      // degrees (REVLib 2027.0.0-beta-1), so in simulation kCos is 0 and the gravity is sent as an
+      // arbitrary feedforward instead.
       SparkConfig()
           .closedLoop.feedForward.kCos(wpi::RobotBase::IsSimulation() ? 0.0 : ff->kG, sparkSlot)
           .kCosRatio(1.0 / m_mechanismToFeedbackSensorRatio, sparkSlot);
@@ -657,6 +660,15 @@ bool SparkWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
       [&] { return m_spark->Configure(sparkCfg, resetMode, PersistModeForState()); },
       wpi::units::second_t{0.1});
 
+  if (m_absEncoder) {
+    // Read these back from the SPARK, as they may come from the vendor config.
+    auto& absoluteEncoder =
+        m_maxConfig ? static_cast<rev::spark::SparkMax*>(m_spark)->configAccessor.absoluteEncoder
+                    : static_cast<rev::spark::SparkFlex*>(m_spark)->configAccessor.absoluteEncoder;
+    m_absEncoderZeroOffset = absoluteEncoder.GetZeroOffset();
+    m_absEncoderInverted = absoluteEncoder.GetInverted();
+  }
+
   // How far behind the measured velocity is, from the encoder's filtering, as WPILib's SysId works it
   // out for its REV presets: a backward difference over the measurement period is half the period
   // behind, a moving average of N samples 1 ms apart is (N - 1) / 2 ms behind, and a NEO's built-in
@@ -770,7 +782,6 @@ void SparkWrapper::ApplyExternalEncoder(const SmartMotorControllerConfig& config
         m_absEncoderSim.emplace(static_cast<SparkMax*>(m_spark));
       else
         m_absEncoderSim.emplace(static_cast<SparkFlex*>(m_spark));
-      if (startingPosition) m_absEncoderSim->SetPosition(startingPosition->value() * mechToEncoder);
     }
   } else if (std::any_cast<SparkMaxAlternateEncoder*>(&*enc) ||
              std::any_cast<SparkFlexExternalEncoder*>(&*enc)) {
@@ -800,12 +811,11 @@ void SparkWrapper::ApplyExternalEncoder(const SmartMotorControllerConfig& config
       else
         m_extEncoderSim.emplace(static_cast<SparkFlex*>(m_spark));
     }
-    // A quadrature encoder counts from where it powers on, like the motor's encoder.
-    const double startingRotations =
-        startingPosition.value_or(wpi::units::turn_t{0.0}).value() * mechToEncoder;
-    m_quadratureEncoder->SetPosition(startingRotations);
-    if (m_altEncoderSim) m_altEncoderSim->SetPosition(startingRotations);
-    if (m_extEncoderSim) m_extEncoderSim->SetPosition(startingRotations);
+    // A quadrature encoder counts from where it powers on, like the motor's encoder. The simulated
+    // one follows the mechanism simulation.
+    if (!sim)
+      m_quadratureEncoder->SetPosition(startingPosition.value_or(wpi::units::turn_t{0.0}).value() *
+                                       mechToEncoder);
   } else if (detached) {
     // An absolute encoder the SPARK reads over CAN.
     m_detachedEncoder = detached;
@@ -827,11 +837,6 @@ void SparkWrapper::ApplyExternalEncoder(const SmartMotorControllerConfig& config
     if (useExternalEncoder)
       sparkCfg.closedLoop.SetFeedbackSensor(FeedbackSensor::kDetachedAbsoluteEncoder,
                                             *m_detachedEncoder);
-    if (sim) {
-      m_detachedEncoderSimAngle =
-          wpi::units::turn_t{startingPosition.value_or(wpi::units::turn_t{0.0}).value() *
-                             mechToEncoder};
-    }
   } else {
     throw std::invalid_argument(
         "[ERROR] Unsupported external encoder: SparkWrapper accepts rev::spark::"
@@ -857,26 +862,84 @@ void SparkWrapper::SetupSimulation() {
     m_motorSim.emplace(plant, m_motor);
     SetSimSupplier(std::make_shared<simulation::DCMotorSimSupplier>(*m_motorSim, *this));
     m_defaultMomentOfInertiaAlert->Set(!m_config->IsMomentOfInertiaConfigured());
+    // BatterySim works out the robot's input voltage, from every motor controller. REVLib's simulated
+    // battery would replace it with one that has only the SPARKs' current.
+    rev::sim::REVSim::AutoWriteRobotControllerVoltage(false);
     m_sparkSim.emplace(m_spark, &m_motor);
-    if (m_maxConfig)
-      m_relEncoderSim.emplace(static_cast<SparkMax*>(m_spark));
-    else
-      m_relEncoderSim.emplace(static_cast<SparkFlex*>(m_spark));
   }
 
   if (auto startPos = m_config->GetStartingPosition()) {
-    const double mechToEncoder = MechanismToExternalEncoderRatio();
-    // The simulated SPARK takes its feedback sensor's position through Iterate().
-    m_sparkSim->Iterate(wpi::units::revolutions_per_minute_t{0},
-                        wpi::units::turn_t{startPos->value() * m_mechanismToFeedbackSensorRatio});
-    m_relEncoderSim->SetPosition(startPos->value() * mechToRotor);
     m_simSupplier->SetMechanismPosition(*startPos);
-    if (m_absEncoderSim) m_absEncoderSim->SetPosition(startPos->value() * mechToEncoder);
-    if (m_altEncoderSim) m_altEncoderSim->SetPosition(startPos->value() * mechToEncoder);
-    if (m_extEncoderSim) m_extEncoderSim->SetPosition(startPos->value() * mechToEncoder);
-    if (m_detachedEncoder)
-      m_detachedEncoderSimAngle = wpi::units::turn_t{startPos->value() * mechToEncoder};
+    MoveSimulatedSensors();
+    SetRelativeEncoderPosition(startPos->value() * mechToRotor);
+  } else {
+    MoveSimulatedSensors();
   }
+}
+
+void SparkWrapper::SetRelativeEncoderPosition(double rotations) {
+  if (!wpi::RobotBase::IsSimulation()) {
+    m_relEncoder->SetPosition(rotations);
+    return;
+  }
+  // The simulated SPARK works a new count out from where its shaft was in its last loop, so the
+  // count is wrong if the shaft is also moved before the next one (REVLib 2027.0.0-beta-1). Move the
+  // shaft to the new count instead.
+  const double mechToRotor = m_config->GetMotorGearing()
+                                 .value_or(gearing::MechanismGearing::kOne)
+                                 .GetMechanismToRotorRatio();
+  m_simulatedEncoderOffset =
+      rotations - (m_simSupplier ? m_simSupplier->GetMechanismPosition().value() * mechToRotor : 0.0);
+  MoveSimulatedSensors();
+}
+
+void SparkWrapper::MoveSimulatedSensors() {
+  if (!m_simSupplier || !m_sparkSim) return;
+  const double mechanismRotations = m_simSupplier->GetMechanismPosition().value();
+  const double mechanismRPM = m_simSupplier->GetMechanismVelocity().value() * 60.0;
+  const double mechToRotor = m_config->GetMotorGearing()
+                                 .value_or(gearing::MechanismGearing::kOne)
+                                 .GetMechanismToRotorRatio();
+  m_sparkSim->Iterate(
+      wpi::units::revolutions_per_minute_t{mechanismRPM * mechToRotor},
+      wpi::units::turn_t{mechanismRotations * mechToRotor + m_simulatedEncoderOffset});
+
+  const double externalRotations = mechanismRotations * MechanismToExternalEncoderRatio();
+  const double externalRPM = mechanismRPM * MechanismToExternalEncoderRatio();
+  if (m_altEncoderSim) {
+    m_altEncoderSim->SetPosition(externalRotations);
+    m_altEncoderSim->SetVelocity(externalRPM);
+  }
+  if (m_extEncoderSim) {
+    m_extEncoderSim->SetPosition(externalRotations);
+    m_extEncoderSim->SetVelocity(externalRPM);
+  }
+  // The simulated absolute encoder is the bare sensor. The SPARK takes the zero offset from it and
+  // inverts the result.
+  if (m_absEncoderSim) {
+    const double direction = m_absEncoderInverted ? -1.0 : 1.0;
+    m_absEncoderSim->SetPosition(m_absEncoderZeroOffset + direction * externalRotations);
+    m_absEncoderSim->SetVelocity(direction * externalRPM);
+  }
+  if (m_detachedEncoder) {
+    m_detachedEncoderSimAngle = wpi::units::turn_t{externalRotations};
+    SendSimulatedDetachedEncoderFrame(kDetachedEncoderAngleFrame,
+                                      GetExternalEncoderSensorPosition()->value());
+    SendSimulatedDetachedEncoderFrame(kDetachedEncoderVelocityFrame, externalRPM);
+  }
+}
+
+void SparkWrapper::SendSimulatedDetachedEncoderFrame(uint32_t frame, double value) {
+  // Both frames are 8 bytes, with the value in the last 4 as a little endian float.
+  HAL_CANMessage message{};
+  message.dataSize = 8;
+  const auto bits = std::bit_cast<uint32_t>(static_cast<float>(value));
+  for (int byte = 0; byte < 4; byte++)
+    message.data[4 + byte] = static_cast<uint8_t>(bits >> (8 * byte));
+  int32_t status = 0;
+  HAL_CAN_SendMessage(static_cast<int32_t>(m_detachedEncoder->GetCanPort()),
+                      frame | static_cast<uint32_t>(m_detachedEncoder->GetDeviceId()), &message,
+                      /* periodMs= */ 0, &status);
 }
 
 void SparkWrapper::SimIterate() {
@@ -890,33 +953,9 @@ void SparkWrapper::SimIterate() {
     m_simSupplier->StarveUpdateSim();
     simulation::BatterySim::CalculateVoltage(BatterySimKey(), m_simSupplier->GetSupplyCurrent());
   }
-  const double dt = m_config->GetSimulationPeriod().value();
-  const double mechanismRPS = m_simSupplier->GetMechanismVelocity().value();
-  // Iterate() takes the feedback sensor's velocity and position: the simulated SPARK closes its
-  // loop on that sensor. Its firmware runs every millisecond on WPILib's simulation clock by itself.
+  // The SPARK's firmware runs every millisecond on WPILib's simulation clock by itself.
   m_sparkSim->SetBusVoltage(m_simSupplier->GetMechanismSupplyVoltage().value());
-  m_sparkSim->Iterate(
-      wpi::units::revolutions_per_minute_t{mechanismRPS * m_mechanismToFeedbackSensorRatio * 60.0},
-      wpi::units::turn_t{m_simSupplier->GetMechanismPosition().value() *
-                         m_mechanismToFeedbackSensorRatio});
-  // SparkSim moves the feedback sensor; move the other encoder here.
-  const double mechToEncoder = MechanismToExternalEncoderRatio();
-  if (m_config->GetUseExternalFeedback() && m_config->GetExternalEncoder().has_value()) {
-    const double mechToRotor = m_config->GetMotorGearing()
-                                   .value_or(gearing::MechanismGearing::kOne)
-                                   .GetMechanismToRotorRatio();
-    if (m_relEncoderSim) m_relEncoderSim->iterate(mechanismRPS * mechToRotor * 60.0, dt);
-  } else {
-    const double externalEncoderRPM = mechanismRPS * mechToEncoder * 60.0;
-    if (m_absEncoderSim) m_absEncoderSim->iterate(externalEncoderRPM, dt);
-    if (m_altEncoderSim) m_altEncoderSim->iterate(externalEncoderRPM, dt);
-    if (m_extEncoderSim) m_extEncoderSim->iterate(externalEncoderRPM, dt);
-  }
-  // REVLib does not simulate detached encoders, which are not wired to the SPARK.
-  if (m_detachedEncoder) {
-    m_detachedEncoderSimAngle =
-        wpi::units::turn_t{m_simSupplier->GetMechanismPosition().value() * mechToEncoder};
-  }
+  MoveSimulatedSensors();
   SmartMotorController::SimIterate();
 }
 
@@ -951,12 +990,9 @@ void SparkWrapper::IterateSimulatedMaxMotionPosition() {
   // MAXMotion would apply from its profile, nor an arm's kCos in simulation. Send the rest.
   double kV = 0.0;
   double kA = 0.0;
-  double gravityVolts = 0.0;
   if (auto ff = GetSlotFeedforward(*m_config, m_slot)) {
     kV = ff->kV;
     kA = ff->kA;
-    // An arm's gravity, kG times the cosine of its angle, since kCos is 0 in simulation.
-    if (ff->arm) gravityVolts = ff->kG * std::cos(wpi::units::radian_t{GetMechanismPosition()}.value());
   }
   // kV and kA of a linear mechanism are per meter per second (squared).
   const double rotationsPerGainUnit =
@@ -966,7 +1002,7 @@ void SparkWrapper::IterateSimulatedMaxMotionPosition() {
   const double velocity = next.velocity.value() / rotationsPerGainUnit;
   const double acceleration = (next.velocity - state.velocity).value() /
                               m_config->GetSimulationPeriod().value() / rotationsPerGainUnit;
-  const double feedforwardVolts = kV * velocity + kA * acceleration + gravityVolts;
+  const double feedforwardVolts = kV * velocity + kA * acceleration + GetSimulatedArmGravity().value();
   UseVelocityGains(false);
   const double setpoint = next.position.value() * m_mechanismToFeedbackSensorRatio;
   ConfigureSpark([&] {
@@ -982,15 +1018,23 @@ void SparkWrapper::IterateSimulatedArmGravity() {
       HasExponentialProfile() || UsesSystemCoreController()) {
     return;
   }
-  const auto ff = GetSlotFeedforward(*m_config, m_slot);
-  if (!ff) return;
-  const wpi::units::turn_t setpoint = *m_setpointPosition;
-  // kG times the cosine of the arm's angle, which the SPARK's kCos adds on the robot.
-  const double gravityVolts = ff->kG * std::cos(wpi::units::radian_t{GetMechanismPosition()}.value());
   UseVelocityGains(false);
+  SendPositionSetpoint(*m_setpointPosition);
+}
+
+wpi::units::volt_t SparkWrapper::GetSimulatedArmGravity() {
+  if (!wpi::RobotBase::IsSimulation() || !m_config->GetArmFeedforward(m_slot)) return 0_V;
+  const auto ff = GetSlotFeedforward(*m_config, m_slot);
+  if (!ff) return 0_V;
+  return wpi::units::volt_t{ff->kG *
+                            std::cos(wpi::units::radian_t{GetMechanismPosition()}.value())};
+}
+
+void SparkWrapper::SendPositionSetpoint(wpi::units::turn_t angle) {
+  const double rotations = angle.value() * m_mechanismToFeedbackSensorRatio;
+  const double gravityVolts = GetSimulatedArmGravity().value();
   ConfigureSpark([&] {
-    return m_sparkPid->SetSetpoint(setpoint.value() * m_mechanismToFeedbackSensorRatio,
-                                   m_positionControlType, m_closedLoopSlot, gravityVolts,
+    return m_sparkPid->SetSetpoint(rotations, m_positionControlType, m_closedLoopSlot, gravityVolts,
                                    SparkClosedLoopController::ArbFFUnits::kVoltage);
   });
 }
@@ -999,23 +1043,16 @@ void SparkWrapper::IterateSimulatedArmGravity() {
 
 std::optional<wpi::units::turn_t> SparkWrapper::GetExternalEncoderSensorPosition() {
   if (m_quadratureEncoder) return wpi::units::turn_t{m_quadratureEncoder->GetPosition().Get()};
-  std::optional<double> absoluteRotations;
-  if (m_absEncoder) {
-    absoluteRotations = m_absEncoder->GetPosition().Get();
-  } else if (m_detachedEncoder) {
-    absoluteRotations = wpi::RobotBase::IsSimulation() ? m_detachedEncoderSimAngle.value()
-                                                       : m_detachedEncoder->GetAngle().Get();
-  }
-  if (!absoluteRotations) return std::nullopt;
-  // REVLib does not wrap a simulated absolute encoder and does not simulate detached encoders:
-  // report simulated angles in the range the encoder reports, the continuous wrapping's or [0, 1)
-  // rotations.
-  if (wpi::RobotBase::IsSimulation()) {
-    absoluteRotations = wpi::math::InputModulus(
-        *absoluteRotations, m_config->GetWrappingMin().value_or(0_tr).value(),
-        m_config->GetWrappingMax().value_or(1_tr).value());
-  }
-  return wpi::units::turn_t{*absoluteRotations};
+  if (m_absEncoder) return wpi::units::turn_t{m_absEncoder->GetPosition().Get()};
+  if (!m_detachedEncoder) return std::nullopt;
+  // REVLib does not simulate detached encoders: report the simulated angle in the range the encoder
+  // reports, the continuous wrapping's or [0, 1) rotations.
+  return wpi::units::turn_t{
+      wpi::RobotBase::IsSimulation()
+          ? wpi::math::InputModulus(m_detachedEncoderSimAngle.value(),
+                                    m_config->GetWrappingMin().value_or(0_tr).value(),
+                                    m_config->GetWrappingMax().value_or(1_tr).value())
+          : m_detachedEncoder->GetAngle().Get()};
 }
 
 std::optional<wpi::units::turns_per_second_t> SparkWrapper::GetExternalEncoderSensorVelocity() {
@@ -1040,8 +1077,7 @@ void SparkWrapper::SeedRelativeEncoder() {
                                  .GetMechanismToRotorRatio();
   const double rotorRotations =
       externalEncoderAngle->value() / MechanismToExternalEncoderRatio() * mechToRotor;
-  m_relEncoder->SetPosition(rotorRotations);
-  if (m_relEncoderSim) m_relEncoderSim->SetPosition(rotorRotations);
+  SetRelativeEncoderPosition(rotorRotations);
 }
 
 void SparkWrapper::SynchronizeRelativeEncoder() {
@@ -1068,7 +1104,9 @@ void SparkWrapper::SetDutyCycle(double dc) {
 }
 
 double SparkWrapper::GetDutyCycle() {
-  return m_spark->GetAppliedOutput().Get();
+  // The mechanism simulation steps with what the simulated SPARK applies now, not with what its last
+  // status frame said.
+  return m_sparkSim ? m_sparkSim->GetState().appliedOutput : m_spark->GetAppliedOutput().Get();
 }
 
 void SparkWrapper::SetVoltage(wpi::units::volt_t voltage) {
@@ -1077,7 +1115,7 @@ void SparkWrapper::SetVoltage(wpi::units::volt_t voltage) {
 }
 
 wpi::units::volt_t SparkWrapper::GetVoltage() {
-  return wpi::units::volt_t{m_spark->GetAppliedOutput().Get() * m_spark->GetBusVoltage().Get()};
+  return wpi::units::volt_t{GetDutyCycle() * m_spark->GetBusVoltage().Get()};
 }
 
 // ---- Closed-loop setpoints --------------------------------------------------
@@ -1090,10 +1128,7 @@ void SparkWrapper::SetPosition(wpi::units::turn_t angle) {
   if (!HasExponentialProfile() && !UsesSystemCoreController() && !SimulatingMaxMotion()) {
     UseVelocityGains(false);
     // The SPARK wraps the setpoint over the continuous wrapping range itself.
-    ConfigureSpark([&] {
-      return m_sparkPid->SetSetpoint(angle.value() * m_mechanismToFeedbackSensorRatio,
-                                     m_positionControlType, m_closedLoopSlot);
-    });
+    SendPositionSetpoint(angle);
   }
   ForwardPositionToFollowers(angle);
 }
@@ -1147,44 +1182,31 @@ void SparkWrapper::SetEncoderPosition(wpi::units::turn_t angle) {
   const double externalEncoderRotations = angle.value() * MechanismToExternalEncoderRatio();
   const bool sim = wpi::RobotBase::IsSimulation();
   if (m_absEncoder) {
-    // Move the zero offset so the encoder reads the angle where it is now.
-    const double current = GetExternalEncoderSensorPosition().value_or(wpi::units::turn_t{0}).value();
-    m_absEncoderZeroOffset =
-        wpi::math::InputModulus(current + m_absEncoderZeroOffset - externalEncoderRotations, 0.0, 1.0);
+    // Move the zero offset so the encoder reads the angle where it is now. The SPARK rejects one
+    // outside 0 to 1 rotation.
+    const double change = m_absEncoder->GetPosition().Get() - externalEncoderRotations;
+    m_absEncoderZeroOffset = wpi::math::InputModulus(
+        m_absEncoderZeroOffset + (m_absEncoderInverted ? -change : change), 0.0, 1.0);
     SparkConfig().absoluteEncoder.ZeroOffset(m_absEncoderZeroOffset);
-    if (m_absEncoderSim) m_absEncoderSim->SetPosition(externalEncoderRotations);
     // Send the new zero offset to the SPARK; without this it only lives in the local config.
     m_spark->ConfigureAsync(SparkConfig(), rev::ResetMode::kNoResetSafeParameters,
                             rev::PersistMode::kNoPersistParameters);
   }
-  if (m_quadratureEncoder) m_quadratureEncoder->SetPosition(externalEncoderRotations);
-  if (m_altEncoderSim) m_altEncoderSim->SetPosition(externalEncoderRotations);
-  if (m_extEncoderSim) m_extEncoderSim->SetPosition(externalEncoderRotations);
-  if (m_detachedEncoder) {
-    if (sim) {
-      m_detachedEncoderSimAngle = wpi::units::turn_t{externalEncoderRotations};
-    } else {
-      m_detachedEncoderZeroOffset = wpi::math::InputModulus(
-          m_detachedEncoder->GetAngle().Get() + m_detachedEncoderZeroOffset -
-              externalEncoderRotations,
-          0.0, 1.0);
-      rev::detached::DetachedEncoderConfig detachedConfig;
-      detachedConfig.ZeroOffset(m_detachedEncoderZeroOffset);
-      m_detachedEncoder->Configure(detachedConfig, rev::ResetMode::kNoResetSafeParameters);
-    }
-  }
-  const double rotor = angle.value() * m_config->GetMotorGearing()
-                                           .value_or(gearing::MechanismGearing::kOne)
-                                           .GetMechanismToRotorRatio();
-  m_relEncoder->SetPosition(rotor);
-  if (m_relEncoderSim) m_relEncoderSim->SetPosition(rotor);
-  if (m_sparkSim) {
-    const double feedbackRPM =
-        m_simSupplier ? m_simSupplier->GetMechanismVelocity().value() * m_mechanismToFeedbackSensorRatio * 60.0 : 0.0;
-    m_sparkSim->Iterate(wpi::units::revolutions_per_minute_t{feedbackRPM},
-                        wpi::units::turn_t{angle.value() * m_mechanismToFeedbackSensorRatio});
+  // The simulated quadrature and detached encoders follow the mechanism simulation, moved below.
+  if (m_quadratureEncoder && !sim) m_quadratureEncoder->SetPosition(externalEncoderRotations);
+  if (m_detachedEncoder && !sim) {
+    m_detachedEncoderZeroOffset = wpi::math::InputModulus(
+        m_detachedEncoder->GetAngle().Get() + m_detachedEncoderZeroOffset -
+            externalEncoderRotations,
+        0.0, 1.0);
+    rev::detached::DetachedEncoderConfig detachedConfig;
+    detachedConfig.ZeroOffset(m_detachedEncoderZeroOffset);
+    m_detachedEncoder->Configure(detachedConfig, rev::ResetMode::kNoResetSafeParameters);
   }
   if (m_simSupplier) m_simSupplier->SetMechanismPosition(angle);
+  SetRelativeEncoderPosition(angle.value() * m_config->GetMotorGearing()
+                                                 .value_or(gearing::MechanismGearing::kOne)
+                                                 .GetMechanismToRotorRatio());
 }
 
 void SparkWrapper::SetEncoderPosition(wpi::units::meter_t distance) {
@@ -1194,16 +1216,8 @@ void SparkWrapper::SetEncoderPosition(wpi::units::meter_t distance) {
 void SparkWrapper::SetEncoderVelocity(wpi::units::turns_per_second_t velocity) {
   if (!wpi::RobotBase::IsSimulation())
     throw std::runtime_error("REV Spark does not support setting encoder velocity.");
-  const double mechToRotor = m_config->GetMotorGearing()
-                                 .value_or(gearing::MechanismGearing::kOne)
-                                 .GetMechanismToRotorRatio();
-  const double externalEncoderRPM = velocity.value() * MechanismToExternalEncoderRatio() * 60.0;
-  if (m_relEncoderSim) m_relEncoderSim->SetVelocity(velocity.value() * mechToRotor * 60.0);
-  if (m_sparkSim)
-    m_sparkSim->Iterate(wpi::units::revolutions_per_minute_t{velocity.value() * m_mechanismToFeedbackSensorRatio * 60.0});
-  if (m_absEncoderSim) m_absEncoderSim->SetVelocity(externalEncoderRPM);
-  if (m_altEncoderSim) m_altEncoderSim->SetVelocity(externalEncoderRPM);
-  if (m_extEncoderSim) m_extEncoderSim->SetVelocity(externalEncoderRPM);
+  if (m_simSupplier) m_simSupplier->SetMechanismVelocity(velocity);
+  MoveSimulatedSensors();
 }
 
 void SparkWrapper::SetEncoderVelocity(wpi::units::meters_per_second_t velocity) {

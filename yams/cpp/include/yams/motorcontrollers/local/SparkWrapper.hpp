@@ -18,8 +18,8 @@
 #include <rev/sim/SparkAbsoluteEncoderSim.h>
 #include <rev/sim/SparkExternalEncoderSim.h>
 #include <rev/sim/SparkMaxAlternateEncoderSim.h>
-#include <rev/sim/SparkRelativeEncoderSim.h>
 
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <optional>
@@ -388,7 +388,18 @@ class SparkWrapper : public SmartMotorController {
   double m_detachedEncoderZeroOffset{0.0};
   /** Zero offset of the SPARK absolute encoder, in its rotations. */
   double m_absEncoderZeroOffset{0.0};
-  /** Simulated (unwrapped) angle of the detached encoder; REVLib does not wire it to the SPARK. */
+  /** Whether the SPARK inverts its absolute encoder. */
+  bool m_absEncoderInverted{false};
+  /** ID of the CAN frame a detached encoder reports its angle in, without its own CAN ID. */
+  static constexpr uint32_t kDetachedEncoderAngleFrame = 0x705b880;
+  /** ID of the CAN frame a detached encoder reports its velocity in, without its own CAN ID. */
+  static constexpr uint32_t kDetachedEncoderVelocityFrame = 0x705b900;
+  /**
+   * Rotations the motor's simulated encoder reads beyond the mechanism simulation, such as after it
+   * was seeded from an absolute encoder.
+   */
+  double m_simulatedEncoderOffset{0.0};
+  /** Simulated (unwrapped) angle of the detached encoder; REVLib does not simulate it. */
   wpi::units::turn_t m_detachedEncoderSimAngle{0.0};
   wpi::math::DCMotor m_motor;
 
@@ -399,7 +410,6 @@ class SparkWrapper : public SmartMotorController {
 
   std::optional<wpi::sim::DCMotorSim> m_motorSim;
   std::optional<rev::spark::SparkSim> m_sparkSim;
-  std::optional<rev::spark::SparkRelativeEncoderSim> m_relEncoderSim;
   std::optional<rev::spark::SparkAbsoluteEncoderSim> m_absEncoderSim;
   std::optional<rev::spark::SparkMaxAlternateEncoderSim> m_altEncoderSim;
   std::optional<rev::spark::SparkExternalEncoderSim> m_extEncoderSim;
@@ -511,6 +521,35 @@ class SparkWrapper : public SmartMotorController {
    * on the robot, since kCos is 0 in simulation.
    */
   void IterateSimulatedArmGravity();
+  /**
+   * Gravity feedforward an arm needs in simulation: kG times the cosine of the arm's angle, which
+   * the SPARK's kCos adds on the robot. 0 on the robot or without an arm feedforward.
+   */
+  wpi::units::volt_t GetSimulatedArmGravity();
+  /**
+   * Send the SPARK a position setpoint, with an arm's gravity feedforward in simulation. Every
+   * setpoint carries it, since the SPARK holds the feedforward of the last one it was sent.
+   */
+  void SendPositionSetpoint(wpi::units::turn_t angle);
+  /** Set the count of the motor's encoder, in motor rotations. */
+  void SetRelativeEncoderPosition(double rotations);
+  /**
+   * Move the simulated SPARK's motor shaft and its external encoder to where the mechanism
+   * simulation is. SparkSim takes the motor's shaft, whichever sensor the closed loop runs on, and
+   * moves only the motor's encoder. The external encoder has a simulation of its own, which the
+   * closed loop reads when that encoder is its feedback sensor. Between calls the simulated SPARK
+   * carries its sensors on at their velocities.
+   */
+  void MoveSimulatedSensors();
+  /**
+   * Put a detached encoder's reading on the simulated CAN bus. REVLib's simulated detached encoder
+   * sends nothing there (REVLib 2027.0.0-beta-1), and the simulated SPARK, which runs its firmware,
+   * closes its loop on what it receives, as on the robot.
+   *
+   * @param frame kDetachedEncoderAngleFrame or kDetachedEncoderVelocityFrame.
+   * @param value Angle in rotations, in the range the encoder reports, or velocity in RPM.
+   */
+  void SendSimulatedDetachedEncoderFrame(uint32_t frame, double value);
   /** Whether simulation emulates MAXMotion position control (REVLib's sim does not). */
   bool SimulatingMaxMotion() const;
   /** Whether an (angular or linear) exponential profile is configured. */
