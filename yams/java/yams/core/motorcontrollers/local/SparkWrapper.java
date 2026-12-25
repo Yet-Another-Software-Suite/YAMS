@@ -376,6 +376,23 @@ public class SparkWrapper extends SmartMotorController {
   }
 
   /**
+   * Wrap an encoder angle into [min, max) rotations, the range an absolute encoder reports.
+   * {@link MathUtil#inputModulus} wraps into (min, max] instead, so the bottom of the range, 0 for an
+   * encoder that reads [0, 1), comes out as the top, a whole rotation.
+   *
+   * @param rotations Angle in rotations, any finite value.
+   * @param min       Bottom of the range in rotations, included.
+   * @param max       Top of the range in rotations, excluded.
+   * @return The same angle in [min, max) rotations.
+   */
+  private static double wrapEncoderAngle(double rotations, double min, double max) {
+    final double range = max - min;
+    final double wrapped = rotations - range * Math.floor((rotations - min) / range);
+    // Rounding can land an angle a hair under the range on its top, or a hair under its bottom.
+    return wrapped >= max ? min : Math.max(wrapped, min);
+  }
+
+  /**
    * Get the external encoder rotations per mechanism rotation.
    *
    * @return External encoder rotations per mechanism rotation.
@@ -470,7 +487,7 @@ public class SparkWrapper extends SmartMotorController {
     // REVLib does not simulate detached encoders: report the simulated angle in the range the encoder
     // reports, the continuous wrapping's or [0, 1) rotations.
     return m_detachedEncoder.map(detachedEncoder -> Rotations.of(RobotBase.isSimulation()
-                                                                 ? MathUtil.inputModulus(m_detachedEncoderSimAngle.in(Rotations), m_config.getWrappingMin().orElse(Rotations.zero()).in(Rotations), m_config.getWrappingMax().orElse(Rotations.of(1)).in(Rotations))
+                                                                 ? wrapEncoderAngle(m_detachedEncoderSimAngle.in(Rotations), m_config.getWrappingMin().orElse(Rotations.zero()).in(Rotations), m_config.getWrappingMax().orElse(Rotations.of(1)).in(Rotations))
                                                                  : detachedEncoder.getAngle().get()));
   }
 

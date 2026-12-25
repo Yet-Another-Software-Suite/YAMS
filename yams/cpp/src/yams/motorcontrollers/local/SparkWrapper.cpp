@@ -76,6 +76,18 @@ double WrapZeroOffset(double rotations) {
   return static_cast<float>(wrapped) >= 1.0f ? 0.0 : wrapped;
 }
 
+/**
+ * Wrap an encoder angle into [min, max) rotations, the range an absolute encoder reports.
+ * wpi::math::InputModulus wraps into (min, max] instead, so the bottom of the range, 0 for an
+ * encoder that reads [0, 1), comes out as the top, a whole rotation.
+ */
+double WrapEncoderAngle(double rotations, double min, double max) {
+  const double range = max - min;
+  const double wrapped = rotations - range * std::floor((rotations - min) / range);
+  // Rounding can land an angle a hair under the range on its top, or a hair under its bottom.
+  return wrapped >= max ? min : std::max(wrapped, min);
+}
+
 /** Feedforward gains of a slot, in YAMS units (per mechanism rotation, or per meter if linear). */
 struct SlotFeedforward {
   double kS{0.0}, kV{0.0}, kA{0.0}, kG{0.0};
@@ -1062,9 +1074,9 @@ std::optional<wpi::units::turn_t> SparkWrapper::GetExternalEncoderSensorPosition
   // reports, the continuous wrapping's or [0, 1) rotations.
   return wpi::units::turn_t{
       wpi::RobotBase::IsSimulation()
-          ? wpi::math::InputModulus(m_detachedEncoderSimAngle.value(),
-                                    m_config->GetWrappingMin().value_or(0_tr).value(),
-                                    m_config->GetWrappingMax().value_or(1_tr).value())
+          ? WrapEncoderAngle(m_detachedEncoderSimAngle.value(),
+                             m_config->GetWrappingMin().value_or(0_tr).value(),
+                             m_config->GetWrappingMax().value_or(1_tr).value())
           : m_detachedEncoder->GetAngle().Get()};
 }
 
