@@ -25,6 +25,8 @@ import com.revrobotics.spark.SparkMax;
 import com.revrobotics.util.CANPorts;
 // import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
+import java.util.Queue;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import org.wpilib.hardware.bus.CANPort;
@@ -71,13 +73,27 @@ public class DeviceCreator {
     CANPort.CAN_S0, CANPort.CAN_S1, CANPort.CAN_S2, CANPort.CAN_S3, CANPort.CAN_S4
   };
 
+  /**
+   * Every REV device made in this run, closed or not. REVLib destroys the native handle of a device
+   * the garbage collector finds unreachable on its own cleaner thread, which can crash the JVM if a
+   * test creates a device meanwhile (REVrobotics/REV-Software-Binaries#32). A device kept here is only
+   * ever destroyed by the test that closes it.
+   */
+  private static final Queue<Object> kRevDevices = new ConcurrentLinkedQueue<>();
+
+  /** Keep a REV device reachable for the rest of the run; see {@link #kRevDevices}. */
+  private static <T> T keep(T device) {
+    kRevDevices.add(device);
+    return device;
+  }
+
   public static SparkMax createSparkMax() {
     int id = revId.getAndIncrement();
     if (id > MAX_REV_ID) {
       revId.setRelease(1);
       System.err.println("Warning: used maximum device IDs, resetting to 0");
     }
-    return new SparkMax(CANPorts.fromBusId(1), id, MotorType.kBrushless);
+    return keep(new SparkMax(CANPorts.fromBusId(1), id, MotorType.kBrushless));
   }
 
   public static SparkFlex createSparkFlex() {
@@ -86,7 +102,7 @@ public class DeviceCreator {
       revId.setRelease(1);
       System.err.println("Warning: used maximum device IDs, resetting to 0");
     }
-    return new SparkFlex(CANPorts.fromBusId(1), id, MotorType.kBrushless);
+    return keep(new SparkFlex(CANPorts.fromBusId(1), id, MotorType.kBrushless));
   }
 
   /** Next A301 CAN ID. Like SPARKs, simulated A301s take any ID, so none is reused in a run. */
@@ -94,7 +110,7 @@ public class DeviceCreator {
 
   /** Create an A301, on a bus no other device uses. */
   public static A301 createA301() {
-    return new A301(CANPorts.fromBusId(2), a301Id.getAndIncrement());
+    return keep(new A301(CANPorts.fromBusId(2), a301Id.getAndIncrement()));
   }
 
   /**
@@ -149,8 +165,8 @@ public class DeviceCreator {
   // IDs
   // are reused.
   public static SplineEncoder createDetachedEncoder() {
-    return new SplineEncoder(
-        CANPorts.fromBusId(1), detachedId.getAndIncrement() % MAX_DETACHED_ID + 1);
+    return keep(new SplineEncoder(
+        CANPorts.fromBusId(1), detachedId.getAndIncrement() % MAX_DETACHED_ID + 1));
   }
 
   // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
