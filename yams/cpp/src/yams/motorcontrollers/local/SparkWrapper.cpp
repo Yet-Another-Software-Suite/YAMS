@@ -328,9 +328,11 @@ void SparkWrapper::WriteSparkPID(double kP, double kI, double kD, ClosedLoopSlot
   }
   const double scale = m_config->GetVoltageCompensation().value_or(12_V).value() *
                        feedbackUnitsPerMechanismUnit * mechanismRotationsPerGainUnit;
-  // REVLib takes the integral and derivative gains per second, like YAMS's, and converts them for
-  // the SPARK's loop itself.
-  SparkConfig().closedLoop.Pid(kP / scale, kI / scale, kD / scale, slot);
+  // The SPARK adds kI times the error, and kD times the change in error, once per 1 ms loop. The
+  // simulated SPARK runs the same firmware (REVLib 2027.0.0-beta-1), so it takes the same gains.
+  constexpr double kLoopPeriodSeconds = 0.001;
+  SparkConfig().closedLoop.Pid(kP / scale, kI * kLoopPeriodSeconds / scale,
+                               kD / kLoopPeriodSeconds / scale, slot);
 }
 
 void SparkWrapper::WriteSparkFeedforward(double kS, double kV, double kA, ClosedLoopSlot slot) {

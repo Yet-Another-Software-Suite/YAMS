@@ -130,9 +130,9 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.GainsInFeedbackSensorUnits", "
     // Volts per mechanism rotation -> duty cycle per motor rotation: / (12 V * 12).
     const double scale = 12.0 * kRatio;
     CheckDevice(2.4 / scale, [&] { return closedLoop.GetP(ClosedLoopSlot::kSlot0); }, "kP");
-    // REVLib takes kI and kD per second, so they are not scaled by the SPARK's 1 ms loop.
-    CheckDevice(0.6 / scale, [&] { return closedLoop.GetI(ClosedLoopSlot::kSlot0); }, "kI");
-    CheckDevice(0.12 / scale, [&] { return closedLoop.GetD(ClosedLoopSlot::kSlot0); }, "kD");
+    // The SPARK's kI and kD are per 1 ms loop, not per second.
+    CheckDevice(0.6 / scale * 0.001, [&] { return closedLoop.GetI(ClosedLoopSlot::kSlot0); }, "kI");
+    CheckDevice(0.12 / scale / 0.001, [&] { return closedLoop.GetD(ClosedLoopSlot::kSlot0); }, "kD");
     // Volts per mechanism rotation/s -> volts per motor RPM.
     CheckDevice(0.1, [&] { return closedLoop.feedForward.getkS(ClosedLoopSlot::kSlot0); }, "kS");
     CheckDevice(0.6 / (kRatio * 60.0),

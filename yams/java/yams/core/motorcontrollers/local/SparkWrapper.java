@@ -165,6 +165,8 @@ public class SparkWrapper extends SmartMotorController {
   private Angle m_detachedEncoderSimAngle = Rotations.zero();
   /** DC Motor Sim. */
   private Optional<DCMotorSim> m_dcMotorSim = Optional.empty();
+  /** The SPARK runs its closed loop every millisecond; its integral and derivative gains are per loop. */
+  private static final Time kSparkLoopPeriod = Milliseconds.of(1);
   /**
    * Feedback sensor rotations per mechanism rotation. The SPARK's closed loop runs in rotations of its
    * feedback sensor: the motor's encoder, or the external encoder when it is used for feedback.
@@ -516,7 +518,7 @@ public class SparkWrapper extends SmartMotorController {
   /**
    * Write PID gains to a SPARK slot. YAMS gains are in volts per mechanism rotation, or per
    * mechanism rotation per second for velocity control; the SPARK's are in duty cycle per rotation,
-   * or per RPM, of its feedback sensor, with integral and derivative gains per second.
+   * or per RPM, of its feedback sensor, with integral and derivative gains per 1 ms loop.
    *
    * @param kP   Proportional gain, in YAMS units.
    * @param kI   Integral gain, in YAMS units.
@@ -533,9 +535,10 @@ public class SparkWrapper extends SmartMotorController {
                                                    ? m_config.convertToMechanism(MetersPerSecond.of(1)).in(RotationsPerSecond)
                                                    : m_config.convertToMechanism(Meters.of(1)).in(Rotations);
     final double scale = m_config.getVoltageCompensation().orElse(Volts.of(12)).in(Volts) * feedbackUnitsPerMechanismUnit * mechanismRotationsPerGainUnit;
-    // REVLib takes the integral and derivative gains per second, like YAMS's, and converts them for
-    // the SPARK's loop itself.
-    m_sparkBaseConfig.closedLoop.pid(kP / scale, kI / scale, kD / scale, slot);
+    // The SPARK adds kI times the error, and kD times the change in error, once per 1 ms loop. The
+    // simulated SPARK runs the same firmware (REVLib 2027.0.0-beta-1), so it takes the same gains.
+    final double loopPeriodSeconds = kSparkLoopPeriod.in(Seconds);
+    m_sparkBaseConfig.closedLoop.pid(kP / scale, kI * loopPeriodSeconds / scale, kD / loopPeriodSeconds / scale, slot);
   }
 
   /**
