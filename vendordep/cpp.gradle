@@ -63,6 +63,21 @@ nativeUtils {
     }
 }
 
+// With REVLib's libraries in, ld on Linux otherwise stops at a WPILib library that another
+// one needs without naming it ("DSO missing from command line"). The flag only acts on the
+// libraries after it, and Gradle puts linker.args after the libraries, so it goes first here.
+model {
+    toolChains {
+        withType(GccCompatibleToolChain) { toolChain ->
+            toolChain.eachPlatform { platform ->
+                if (platform.platform.operatingSystem.linux) {
+                    platform.linker.withArguments { args -> args.add(0, '-Wl,--copy-dt-needed-entries') }
+                }
+            }
+        }
+    }
+}
+
 model {
     components {
         YAMS(NativeLibrarySpec) {
@@ -142,13 +157,6 @@ model {
              }*/
 
             nativeUtils.useRequiredLibrary(it, "wpilib_shared", "catch2_static")
-            binaries.all {
-                // With REVLib's libraries in, ld on Linux otherwise stops at a WPILib library that
-                // another one needs without naming it ("DSO missing from command line").
-                if (targetPlatform.operatingSystem.isLinux()) {
-                    linker.args '-Wl,--copy-dt-needed-entries'
-                }
-            }
             wpi.vendor.nativeVendor.cpp(it)
         }
     }
