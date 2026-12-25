@@ -23,6 +23,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.wpilib.command2.CommandScheduler;
+import org.wpilib.math.util.MathUtil;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.preferences.Preferences;
 import yams.commands2.config.SmartMotorControllerConfig;
@@ -186,7 +187,9 @@ public class SparkDeviceConfigTest {
       assertDevice(0, absoluteEncoder::getZeroOffset, "initial zero offset");
 
       final double target = -0.3;
-      final double expected = smc.getMechanismPosition().in(Rotations) - target;
+      // The SPARK takes a zero offset from 0 to 1 rotation.
+      final double expected =
+          MathUtil.inputModulus(smc.getMechanismPosition().in(Rotations) - target, 0, 1);
       smc.setEncoderPosition(Rotations.of(target));
       assertDevice(
           expected, absoluteEncoder::getZeroOffset, "zero offset after setEncoderPosition");

@@ -44,6 +44,7 @@
 #include "helpers/FakeSmartMotorController.h"
 #include "helpers/MockHardware.h"
 #include "helpers/MotorControllerFactory.h"
+#include "helpers/SchedulerHelper.h"
 #include "yams/exceptions.hpp"
 #include "yams/gearing/MechanismGearing.hpp"
 #include "yams/motorcontrollers/local/SparkWrapper.hpp"
@@ -91,12 +92,18 @@ SimpleFF MakeSimpleFF(double kS, double kV, double kA) {
                   wpi::units::unit_t<SimpleFF::ka_unit>{kA}};
 }
 
-/** Wait for a (possibly asynchronously applied) SPARK value to reach @p expected. */
+/** Run the simulated SPARK until a value, which it only sends now and then, reaches @p expected. */
 void CheckDevice(double expected, const std::function<double()>& actual, const std::string& what) {
   auto near = [&] {
     return std::abs(actual() - expected) <= 1e-4 * std::max(1.0, std::abs(expected));
   };
-  for (int i = 0; i < 200 && !near(); i++) std::this_thread::sleep_for(std::chrono::milliseconds(5));
+  {
+    const PausedClock pausedClock;
+    for (int i = 0; i < 200 && !near(); i++) {
+      wpi::sim::StepTiming(5_ms);
+      std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+  }
   INFO(what << ": expected " << expected << " on the SPARK but was " << actual());
   CHECK(near());
 }
@@ -263,6 +270,8 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SimulatedMAXMotionFollowsProfi
     SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     smc.SetPosition(1_tr);
     smc.SimIterate();
+    spark->GetClosedLoopController().GetSetpoint();
+    LetDevicesRun();
     // REVLib's MAXMotion simulation does not follow the profile, so the wrapper sends the
     // profile's points with position control.
     CHECK(spark->GetClosedLoopController().GetControlType() ==
@@ -271,7 +280,13 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SimulatedMAXMotionFollowsProfi
     INFO("first profile setpoint " << firstSetpoint);
     CHECK(firstSetpoint > 0.0);
     CHECK(firstSetpoint < 0.1 * kRatio);
-    for (int i = 0; i < 150; i++) smc.SimIterate();
+    {
+      const PausedClock pausedClock;
+      for (int i = 0; i < 150; i++) {
+        smc.SimIterate();
+        wpi::sim::StepTiming(20_ms);
+      }
+    }
     INFO("position after 3 s " << smc.GetMechanismPosition().value());
     CHECK(smc.GetMechanismPosition().value() == Catch::Approx(1.0).margin(0.05));
   }
@@ -284,9 +299,12 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SimulatedMAXMotionFollowsProfi
  */
 namespace {
 double SimulatedVoltage(SparkWrapper& smc, const std::function<void()>& command, int loops) {
+  LetDevicesRun(smc);
+  const PausedClock pausedClock;
   for (int i = 0; i < loops; i++) {
     command();
     smc.SimIterate();
+    wpi::sim::StepTiming(20_ms);
   }
   return smc.GetVoltage().value();
 }
@@ -444,9 +462,11 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.ExternalFeedbackReadsExternalE
           rev::spark::FeedbackSensor::kAbsoluteEncoder);
     rev::spark::SparkAbsoluteEncoderSim absSim{spark.get()};
     absSim.SetPosition(0.4);
-    CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.2).margin(1e-6));
+    LetDevicesRun(smc);
+    // The SPARK rounds the absolute encoder's position in its status frame: it reads 0.40004.
+    CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.2).margin(1e-4));
     REQUIRE(smc.GetExternalEncoderMechanismPosition().has_value());
-    CHECK(smc.GetExternalEncoderMechanismPosition()->value() == Catch::Approx(0.2).margin(1e-6));
+    CHECK(smc.GetExternalEncoderMechanismPosition()->value() == Catch::Approx(0.2).margin(1e-4));
   }
   ResetSpark(*spark);
 }
@@ -455,6 +475,9 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.AbsoluteEncoderSeedsMotorEncod
                  "[SparkParity]") {
   auto spark = MakeSparkMax();
   rev::spark::SparkAbsoluteEncoderSim{spark.get()}.SetPosition(0.25);
+  // The wrapper reads the absolute encoder as it is constructed.
+  spark->GetAbsoluteEncoder().GetPosition();
+  LetDevicesRun();
   auto cfg = BaseConfig();
   cfg.WithFeedback(1.0, 0.0, 0.0).WithExternalEncoder(&spark->GetAbsoluteEncoder());
   {
@@ -479,6 +502,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SynchronizeRelativeEncoderFrom
     SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     smc.StopClosedLoopController();
     rev::spark::SparkAbsoluteEncoderSim{spark.get()}.SetPosition(0.3);
+    LetDevicesRun(smc);
     smc.SynchronizeRelativeEncoder();
     // The motor's encoder is more than the threshold away, so it is reseeded in motor rotations.
     CheckDevice(0.3 * kRatio, [&] { return spark->GetEncoder().GetPosition().Get(); },
@@ -520,6 +544,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
       CHECK(spark->configAccessor.closedLoop.GetFeedbackSensor() ==
             rev::spark::FeedbackSensor::kAlternateOrExternalEncoder);
       smc->SetEncoderPosition(0.3_tr);
+      LetDevicesRun(*smc);
       CHECK(smc->GetMechanismPosition().value() == Catch::Approx(0.3).margin(1e-4));
     }
     ResetSpark(*spark, true);
@@ -799,8 +824,9 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SimulationInputs", "[SparkPari
 
     // Simulated encoder velocity is set in motor RPM.
     smc.SetEncoderVelocity(wpi::units::turns_per_second_t{1.0});
-    CHECK(rev::spark::SparkRelativeEncoderSim{spark.get()}.GetVelocity() ==
-          Catch::Approx(kRatio * 60.0));
+    CheckDevice(kRatio * 60.0,
+                [&] { return rev::spark::SparkRelativeEncoderSim{spark.get()}.GetVelocity(); },
+                "simulated encoder velocity");
   }
   ResetSpark(*spark);
 }

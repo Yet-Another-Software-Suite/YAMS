@@ -59,6 +59,7 @@ import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
+import yams.helpers.SchedulerPumpHelper;
 import yams.helpers.SmartMotorControllerTestSubsystem;
 import yams.helpers.TestWithScheduler;
 
@@ -653,6 +654,7 @@ public class MechanismLimitTest {
   }
 
   private static void startTest(SmartMotorController smc) {
+    SchedulerPumpHelper.letDevicesRun(smc);
     ((SmartMotorControllerTestSubsystem)
                 ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
             .testRunning =
@@ -683,7 +685,7 @@ public class MechanismLimitTest {
   // position that was embedded in the SMC config at construction time. The
   // mechanism sim is seeded via the normal construction path (setupSimulation is
   // called inside createPivot/createArm/createElevator). One scheduler cycle runs
-  // simIterate and SimHooks.stepTimingAsync so Phoenix 6 status signals reflect
+  // simIterate and SimHooks.stepTiming so Phoenix 6 status signals reflect
   // the seeded position before the trigger is read.
   // ──────────────────────────────────────────────
 

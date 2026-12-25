@@ -511,7 +511,8 @@ public class MecanumDriveTest {
     }
     drive.setMaxOutput(0.5);
     drive.driveCartesian(1, 0, 0);
-    runFor(0.04);
+    // The 40 A current limit cuts the duty cycle until the wheels have sped up.
+    runFor(0.2);
     for (SmartMotorController smc : motors) {
       assertEquals(
           0.5,
@@ -538,9 +539,10 @@ public class MecanumDriveTest {
   @Test
   void drivePolarDrivesAtTheAngle() {
     build(Motor.SPARK_MAX);
-    // Half output, so the 40 A current limit does not cut the duty cycle of a stalled wheel.
+    // Half output, for long enough that the wheels have sped up: a stalled NEO draws 52 A at half
+    // output, and the 40 A current limit would cut its duty cycle.
     drive.drivePolar(0.5, Rotation2d.fromDegrees(90), 0);
-    runFor(0.04);
+    runFor(0.2);
     WheelVelocities left = yams.core.mechanisms.mecanum.MecanumDrive.driveCartesianIK(0, 0.5, 0);
     assertEquals(-0.5, left.frontLeft, 1e-6);
     assertEquals(

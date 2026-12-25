@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Inches;
+import static org.wpilib.units.Units.Milliseconds;
 import static org.wpilib.units.Units.Pounds;
 import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.Seconds;
@@ -96,6 +97,16 @@ public class FollowerSimulationTest {
         .withStartingPosition(Degrees.of(0))
         .withSubsystem(subsys)
         .withTelemetry(label + "[" + offset + "]", TelemetryVerbosity.HIGH);
+  }
+
+  /**
+   * {@link #unlimitedConfig(String)} with a kP that asks four NEOs for 105 A at first. From about 126 A
+   * on, a simulated SPARK does not limit its current at all (REVLib 2027.0.0-beta-1).
+   */
+  private static SmartMotorControllerConfig gentleConfig(String label, double statorLimitAmps) {
+    return (SmartMotorControllerConfig) unlimitedConfig(label)
+        .withClosedLoopController(24, 0, 0)
+        .withStatorCurrentLimit(Amps.of(statorLimitAmps));
   }
 
   /** An open loop A301 config, so a test commands the A301 itself. */
@@ -329,6 +340,8 @@ public class FollowerSimulationTest {
    */
   private static double[] runToSetpoint(SmartMotorControllerTestSubsystem subsys, SmartMotorController leader)
       throws InterruptedException {
+    // A simulated SPARK's firmware takes a few loops to start, a different part of one each time.
+    TestWithScheduler.cycle(Milliseconds.of(200));
     TestWithScheduler.schedule(subsys.setPositionSetpoint(Degrees.of(SETPOINT_DEGREES)));
     double[] trace = new double[21];
     // One cycle, as each restarts the robot's clock: the angle after every 100 ms of 20 ms loops.
@@ -407,7 +420,7 @@ public class FollowerSimulationTest {
   @Test
   void looseFollowerWithItsOwnFollowerSimulatesEveryMotorOfSparks() throws InterruptedException {
     SmartMotorController reference =
-        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(4), (SmartMotorControllerConfig) unlimitedConfig("FourNeos").withStatorCurrentLimit(Amps.of(80)));
+        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(4), gentleConfig("FourNeos", 80));
     double[] expected;
     try {
       expected = runToSetpoint(pivot(reference), reference);
@@ -419,9 +432,9 @@ public class FollowerSimulationTest {
     SparkMax leaderGearboxFollower = DeviceCreator.createSparkMax();
     SparkMax looseGearboxFollower = DeviceCreator.createSparkMax();
     SmartMotorController loose = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(2),
-        (SmartMotorControllerConfig) ((SmartMotorControllerConfig) unlimitedConfig("LooseTwoNeos").withStatorCurrentLimit(Amps.of(40))).withFollowers(Pair.of(looseGearboxFollower, false)));
+        (SmartMotorControllerConfig) gentleConfig("LooseTwoNeos", 40).withFollowers(Pair.of(looseGearboxFollower, false)));
     SmartMotorController leader = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(2),
-        (SmartMotorControllerConfig) ((SmartMotorControllerConfig) unlimitedConfig("LeaderTwoNeos").withStatorCurrentLimit(Amps.of(40)))
+        (SmartMotorControllerConfig) gentleConfig("LeaderTwoNeos", 40)
             .withFollowers(Pair.of(leaderGearboxFollower, false))
             .withLooselyCoupledFollowers(loose));
     try {

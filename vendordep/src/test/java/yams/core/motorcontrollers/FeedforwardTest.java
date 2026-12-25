@@ -9,6 +9,7 @@ import static org.wpilib.units.Units.KilogramSquareMeters;
 import static org.wpilib.units.Units.Meters;
 import static org.wpilib.units.Units.MetersPerSecond;
 import static org.wpilib.units.Units.MetersPerSecondPerSecond;
+import static org.wpilib.units.Units.Millimeters;
 import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.RotationsPerSecond;
 import static org.wpilib.units.Units.RotationsPerSecondPerSecond;
@@ -220,7 +221,11 @@ public class FeedforwardTest {
     }
   }
 
-  /** Holding an elevator applies kG. */
+  /**
+   * Holding an elevator applies kG. The setpoint is a millimeter up, since a SPARK applies its
+   * feedforward only while its error is more than the allowed closed loop error, which is 0 here
+   * (REVLib 2027.0.0-beta-1's simulated firmware).
+   */
   @ParameterizedTest(name = "{0} profile {1}")
   @MethodSource("controllersWithAndWithoutProfile")
   void elevatorGravity(Controller controller, boolean profile) {
@@ -235,7 +240,7 @@ public class FeedforwardTest {
     final SmartMotorController smc = create(controller, cfg);
     try {
       final double volts =
-          averageVoltage(controller, smc, 0.5, 0.8, () -> smc.setPosition(Meters.of(0)));
+          averageVoltage(controller, smc, 0.5, 0.8, () -> smc.setPosition(Millimeters.of(1)));
       assertEquals(kG, volts, tolerance(kG), controller + ": kG");
     } finally {
       close(smc);
