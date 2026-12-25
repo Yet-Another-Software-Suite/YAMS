@@ -23,7 +23,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.wpilib.command2.CommandScheduler;
-import org.wpilib.math.util.MathUtil;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.preferences.Preferences;
 import yams.commands2.config.SmartMotorControllerConfig;
@@ -97,6 +96,15 @@ public class SparkDeviceConfigTest {
                 Math.abs(actual.getAsDouble() - expected)
                     <= 1e-4 * Math.max(1, Math.abs(expected))),
         what + ": expected " + expected + " on the SPARK but was " + actual.getAsDouble());
+  }
+
+  /** Check that a SPARK parameter stays at the expected value while asynchronous configuration lands. */
+  private static void assertDeviceStays(double expected, DoubleSupplier actual, String what)
+      throws InterruptedException {
+    for (int i = 0; i < 50; i++) {
+      assertEquals(expected, actual.getAsDouble(), 1e-4, what);
+      Thread.sleep(10);
+    }
   }
 
   @Test
@@ -186,15 +194,57 @@ public class SparkDeviceConfigTest {
       final var absoluteEncoder = sparkMax.configAccessor.absoluteEncoder;
       assertDevice(0, absoluteEncoder::getZeroOffset, "initial zero offset");
 
+      // Setting the encoder to the angle it already reads moves nothing: the zero offset stays 0.
+      // It must not become 1, a whole rotation, which is outside the [0, 1) REVLib documents.
+      smc.setEncoderPosition(smc.getMechanismPosition());
+      assertDeviceStays(
+          0, absoluteEncoder::getZeroOffset, "zero offset after setEncoderPosition to the same angle");
+
       final double target = -0.3;
-      // The SPARK takes a zero offset from 0 to 1 rotation.
-      final double expected =
-          MathUtil.inputModulus(smc.getMechanismPosition().in(Rotations) - target, 0, 1);
+      // The SPARK takes a zero offset in [0, 1) rotations: the fraction of a rotation left over.
+      final double change = smc.getMechanismPosition().in(Rotations) - target;
+      final double expected = change - Math.floor(change);
       smc.setEncoderPosition(Rotations.of(target));
       assertDevice(
           expected, absoluteEncoder::getZeroOffset, "zero offset after setEncoderPosition");
+      assertTrue(
+          absoluteEncoder.getZeroOffset() < 1,
+          "zero offset must be under 1 rotation but was " + absoluteEncoder.getZeroOffset());
     } finally {
       close(smc, sparkMax);
+    }
+  }
+
+  /**
+   * A configured zero offset reaches the SPARK in [0, 1) rotations, the range REVLib documents: a
+   * whole number of rotations as 0, not 1, and a negative one as the rotation's remainder.
+   */
+  @Test
+  void configuredZeroOffsetIsWrappedBelowOneRotation() throws InterruptedException {
+    // Configured zero offset and the zero offset the SPARK must hold, in rotations.
+    final double[][] cases = {{1, 0}, {0, 0}, {-0.25, 0.75}};
+    for (double[] zeroOffset : cases) {
+      final SparkMax sparkMax = DeviceCreator.createSparkMax();
+      final SmartMotorController smc =
+          new SparkWrapper(
+              sparkMax,
+              DCMotor.getNeo(1),
+              baseConfig(
+                      "configured zero offset " + zeroOffset[0],
+                      new MechanismGearing(GearBox.fromReductionStages(1)))
+                  .withExternalEncoder(sparkMax.getAbsoluteEncoder())
+                  .withExternalEncoderZeroOffset(Rotations.of(zeroOffset[0])));
+      ((SmartMotorControllerTestSubsystem)
+              ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
+          .setSMC(smc);
+      try {
+        assertDevice(
+            zeroOffset[1],
+            sparkMax.configAccessor.absoluteEncoder::getZeroOffset,
+            "zero offset configured as " + zeroOffset[0] + " rotations");
+      } finally {
+        close(smc, sparkMax);
+      }
     }
   }
   /**

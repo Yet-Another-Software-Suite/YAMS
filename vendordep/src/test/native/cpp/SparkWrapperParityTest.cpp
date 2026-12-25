@@ -520,15 +520,42 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SetEncoderPositionSendsAbsolut
     SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
     auto& absoluteEncoder = spark->configAccessor.absoluteEncoder;
     CheckDevice(0.0, [&] { return absoluteEncoder.GetZeroOffset(); }, "initial zero offset");
+    // Setting the encoder to the angle it already reads moves nothing: the zero offset stays 0.
+    // It must not become 1, a whole rotation, which is outside the [0, 1) REVLib documents.
+    smc.SetEncoderPosition(smc.GetMechanismPosition());
+    LetDevicesRun(smc);
+    CheckDevice(0.0, [&] { return absoluteEncoder.GetZeroOffset(); },
+                "zero offset after SetEncoderPosition to the same angle");
     const double target = -0.3;
-    // Zero offsets are in [0, 1) rotations.
-    const double expected =
-        wpi::math::InputModulus(smc.GetMechanismPosition().value() - target, 0.0, 1.0);
+    // Zero offsets are in [0, 1) rotations: the fraction of a rotation left over.
+    const double change = smc.GetMechanismPosition().value() - target;
+    const double expected = change - std::floor(change);
     smc.SetEncoderPosition(wpi::units::turn_t{target});
     CheckDevice(expected, [&] { return absoluteEncoder.GetZeroOffset(); },
                 "zero offset after SetEncoderPosition");
+    CHECK(absoluteEncoder.GetZeroOffset() < 1.0);
   }
   ResetSpark(*spark);
+}
+
+TEST_CASE_METHOD(SparkParityFixture, "SparkParity.ConfiguredZeroOffsetIsWrappedBelowOneRotation",
+                 "[SparkParity]") {
+  // Configured zero offset and the zero offset the SPARK must hold, in rotations: REVLib documents
+  // [0, 1), so a whole number of rotations is 0, not 1.
+  const std::pair<double, double> cases[] = {{1.0, 0.0}, {0.0, 0.0}, {-0.25, 0.75}};
+  for (const auto& [configured, expected] : cases) {
+    auto spark = MakeSparkMax();
+    auto cfg = BaseConfig(1.0);
+    cfg.WithFeedback(1.0, 0.0, 0.0)
+        .WithExternalEncoder(&spark->GetAbsoluteEncoder())
+        .WithExternalEncoderZeroOffset(wpi::units::turn_t{configured});
+    {
+      SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
+      CheckDevice(expected, [&] { return spark->configAccessor.absoluteEncoder.GetZeroOffset(); },
+                  "zero offset configured as " + std::to_string(configured) + " rotations");
+    }
+    ResetSpark(*spark);
+  }
 }
 
 TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders",
