@@ -40,7 +40,11 @@ import yams.core.motorcontrollers.SmartMotorControllerConfig;
  * Centralised factory for test motor controller devices.
  *
  * <p>REV devices share one JVM-wide counter (not reset per class), and {@value #MAX_REV_ID} is
- * set well above the total number of devices the whole suite creates in one run. CTRE devices share
+ * set well above the total number of devices the whole suite creates in one run. REVLib
+ * 2027.0.0-beta-1's simulated SPARK only answers on CAN IDs 1 to {@value #MAX_SIMULATED_SPARK_ID}
+ * of a bus: one made with a higher ID never drives its output, and nothing says so. The counter
+ * does not stop there, so a test process must make at most {@value #MAX_SIMULATED_SPARK_ID} SPARKs,
+ * which is one reason CI runs the tests in groups. CTRE devices share
  * another, and once every ID on a simulated CAN bus is used they move on to the next bus. A later
  * device that reused an earlier one's bus and ID would start from the simulated state that device
  * left behind, corrupting its test in a way that only reproduces when the full suite runs (not in
@@ -48,6 +52,9 @@ import yams.core.motorcontrollers.SmartMotorControllerConfig;
  */
 public class DeviceCreator {
   private static final int MAX_REV_ID = 10000;
+
+  /** Highest CAN ID REVLib 2027.0.0-beta-1's simulated SPARK answers on, on each bus. */
+  private static final int MAX_SIMULATED_SPARK_ID = 62;
   private static final int MAX_CTRE_ID = 61;
 
   private static final AtomicInteger revId = new AtomicInteger(1);
@@ -76,8 +83,9 @@ public class DeviceCreator {
   /**
    * Every REV device made in this run, closed or not. REVLib destroys the native handle of a device
    * the garbage collector finds unreachable on its own cleaner thread, which can crash the JVM if a
-   * test creates a device meanwhile (REVrobotics/REV-Software-Binaries#32). A device kept here is only
-   * ever destroyed by the test that closes it.
+   * test creates a device meanwhile (REVrobotics/REV-Software-Binaries#32). A device kept here is
+   * never destroyed: close() closes the device and leaves its native handle, which only that cleaner
+   * destroys, and the cleaner never sees a device that is still reachable.
    */
   private static final Queue<Object> kRevDevices = new ConcurrentLinkedQueue<>();
 
@@ -87,12 +95,22 @@ public class DeviceCreator {
     return device;
   }
 
+  /** Say so when a SPARK's CAN ID is past the ones the simulated SPARK answers on. */
+  private static void warnPastSimulatedSparkIds(int id) {
+    if (id > MAX_SIMULATED_SPARK_ID) {
+      System.err.println(
+          "Warning: SPARK CAN ID " + id + " is past " + MAX_SIMULATED_SPARK_ID
+              + ", the highest the simulated SPARK answers on: this SPARK will not drive its output");
+    }
+  }
+
   public static SparkMax createSparkMax() {
     int id = revId.getAndIncrement();
     if (id > MAX_REV_ID) {
       revId.setRelease(1);
       System.err.println("Warning: used maximum device IDs, resetting to 0");
     }
+    warnPastSimulatedSparkIds(id);
     return keep(new SparkMax(CANPorts.fromBusId(1), id, MotorType.kBrushless));
   }
 
@@ -102,10 +120,11 @@ public class DeviceCreator {
       revId.setRelease(1);
       System.err.println("Warning: used maximum device IDs, resetting to 0");
     }
+    warnPastSimulatedSparkIds(id);
     return keep(new SparkFlex(CANPorts.fromBusId(1), id, MotorType.kBrushless));
   }
 
-  /** Next A301 CAN ID. Like SPARKs, simulated A301s take any ID, so none is reused in a run. */
+  /** Next A301 CAN ID. None is reused in a run. */
   private static final AtomicInteger a301Id = new AtomicInteger(1);
 
   /** Create an A301, on a bus no other device uses. */
