@@ -51,15 +51,12 @@ import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkExtendedConfig;
 import com.revrobotics.spark.config.SparkFlexConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
 import java.util.List;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.function.Supplier;
 import org.wpilib.driverstation.RobotState;
 import org.wpilib.framework.RobotBase;
-import org.wpilib.hardware.hal.can.CANJNI;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.math.system.Models;
 import org.wpilib.math.trajectory.ExponentialProfile;
@@ -168,17 +165,8 @@ public class SparkWrapper extends SmartMotorController {
    * does not simulate detached encoders, so the detached encoder follows the mechanism simulation.
    */
   private Angle m_detachedEncoderSimAngle = Rotations.zero();
-  /** ID of the CAN frame a detached encoder reports its angle in, without the encoder's own CAN ID. */
-  private static final int kDetachedEncoderAngleFrame = 0x705b880;
-  /** ID of the CAN frame a detached encoder reports its velocity in, without the encoder's own CAN ID. */
-  private static final int kDetachedEncoderVelocityFrame = 0x705b900;
   /** DC Motor Sim. */
   private Optional<DCMotorSim> m_dcMotorSim = Optional.empty();
-  /**
-   * Rotations the motor's simulated encoder reads beyond the mechanism simulation, such as after it
-   * was seeded from an absolute encoder.
-   */
-  private double m_simulatedEncoderOffset = 0;
   /** The SPARK runs its closed loop every millisecond; its integral and derivative gains are per loop. */
   private static final Time kSparkLoopPeriod = Milliseconds.of(1);
   /**
@@ -361,36 +349,7 @@ public class SparkWrapper extends SmartMotorController {
     }
   }
 
-  /**
-   * Wrap an encoder zero offset into [0, 1) rotations, the range REVLib documents for the absolute and
-   * detached encoder zero offsets. {@link MathUtil#inputModulus} wraps into (0, 1] instead: it turns
-   * 0, -0.0 and every whole number of rotations into 1.0, and saturates past the range of an int.
-   *
-   * @param rotations Zero offset in rotations of the encoder, any finite value.
-   * @return The same offset in [0, 1) rotations; 0.0 for a value the SPARK's 32 bit float rounds to 1.
-   */
-  private static double wrapZeroOffset(double rotations) {
-    final double wrapped = rotations - Math.floor(rotations);
-    // A tiny negative offset rounds up to exactly 1.0, in a double here or in a float on the SPARK.
-    return (float) wrapped >= 1.0f ? 0.0 : wrapped;
-  }
 
-  /**
-   * Wrap an encoder angle into [min, max) rotations, the range an absolute encoder reports.
-   * {@link MathUtil#inputModulus} wraps into (min, max] instead, so the bottom of the range, 0 for an
-   * encoder that reads [0, 1), comes out as the top, a whole rotation.
-   *
-   * @param rotations Angle in rotations, any finite value.
-   * @param min       Bottom of the range in rotations, included.
-   * @param max       Top of the range in rotations, excluded.
-   * @return The same angle in [min, max) rotations.
-   */
-  private static double wrapEncoderAngle(double rotations, double min, double max) {
-    final double range = max - min;
-    final double wrapped = rotations - range * Math.floor((rotations - min) / range);
-    // Rounding can land an angle a hair under the range on its top, or a hair under its bottom.
-    return wrapped >= max ? min : Math.max(wrapped, min);
-  }
 
   /**
    * Get the external encoder rotations per mechanism rotation.
@@ -407,15 +366,7 @@ public class SparkWrapper extends SmartMotorController {
    * @param rotations Motor rotations the encoder is to read.
    */
   private void setRelativeEncoderPosition(double rotations) {
-    if (RobotBase.isSimulation()) {
-      // The simulated SPARK works a new count out from where its shaft was in its last loop, so the
-      // count is wrong if the shaft is also moved before the next one (REVLib 2027.0.0-beta-1). Move
-      // the shaft to the new count instead.
-      m_simulatedEncoderOffset = rotations - m_simSupplier.map(sim -> sim.getMechanismPosition().times(m_config.getGearing().getMechanismToRotorRatio()).in(Rotations)).orElse(0.0);
-      moveSimulatedSensors();
-    } else {
-      m_sparkRelativeEncoder.setPosition(rotations);
-    }
+    m_sparkRelativeEncoder.setPosition(rotations);
   }
 
   /**
@@ -430,7 +381,7 @@ public class SparkWrapper extends SmartMotorController {
       final Angle position = simSupplier.getMechanismPosition();
       final AngularVelocity velocity = simSupplier.getMechanismVelocity();
       final double mechanismToRotor = m_config.getGearing().getMechanismToRotorRatio();
-      sparkSim.ifPresent(sim -> sim.iterate(velocity.times(mechanismToRotor), position.times(mechanismToRotor).plus(Rotations.of(m_simulatedEncoderOffset))));
+      sparkSim.ifPresent(sim -> sim.iterate(velocity.times(mechanismToRotor), position.times(mechanismToRotor)));
 
       final double externalRotations = position.times(getMechanismToExternalEncoderRatio()).in(Rotations);
       final double externalRPM = velocity.times(getMechanismToExternalEncoderRatio()).in(RPM);
@@ -451,26 +402,10 @@ public class SparkWrapper extends SmartMotorController {
       });
       m_detachedEncoder.ifPresent(encoder -> {
         m_detachedEncoderSimAngle = Rotations.of(externalRotations);
-        sendSimulatedDetachedEncoderFrame(encoder, kDetachedEncoderAngleFrame, getExternalEncoderSensorPosition().orElseThrow().in(Rotations));
-        sendSimulatedDetachedEncoderFrame(encoder, kDetachedEncoderVelocityFrame, externalRPM);
       });
     });
   }
 
-  /**
-   * Put a detached encoder's reading on the simulated CAN bus. REVLib's simulated detached encoder
-   * sends nothing there (REVLib 2027.0.0-beta-1), and the simulated SPARK, which runs its firmware,
-   * closes its loop on what it receives, as on the robot.
-   *
-   * @param encoder Detached encoder the reading is from.
-   * @param frame   {@link #kDetachedEncoderAngleFrame} or {@link #kDetachedEncoderVelocityFrame}.
-   * @param value   Angle in rotations, in the range the encoder reports, or velocity in RPM.
-   */
-  private void sendSimulatedDetachedEncoderFrame(DetachedEncoder encoder, int frame, double value) {
-    // Both frames are 8 bytes, with the value in the last 4 as a little endian float.
-    final byte[] data = ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putFloat(4, (float) value).array();
-    CANJNI.sendMessage(encoder.getCanPort().value, frame | encoder.getDeviceId(), data, data.length, 0, CANJNI.CAN_SEND_PERIOD_NO_REPEAT);
-  }
 
   /**
    * Get the angle of the external encoder's shaft.
@@ -487,7 +422,7 @@ public class SparkWrapper extends SmartMotorController {
     // REVLib does not simulate detached encoders: report the simulated angle in the range the encoder
     // reports, the continuous wrapping's or [0, 1) rotations.
     return m_detachedEncoder.map(detachedEncoder -> Rotations.of(RobotBase.isSimulation()
-                                                                 ? wrapEncoderAngle(m_detachedEncoderSimAngle.in(Rotations), m_config.getWrappingMin().orElse(Rotations.zero()).in(Rotations), m_config.getWrappingMax().orElse(Rotations.of(1)).in(Rotations))
+                                                                 ? MathUtil.inputModulus(m_detachedEncoderSimAngle.in(Rotations), m_config.getWrappingMin().orElse(Rotations.zero()).in(Rotations), m_config.getWrappingMax().orElse(Rotations.of(1)).in(Rotations))
                                                                  : detachedEncoder.getAngle().get()));
   }
 
@@ -721,7 +656,7 @@ public class SparkWrapper extends SmartMotorController {
       // Move the zero offset so the encoder reads the angle where it is now. The SPARK takes one in
       // [0, 1) rotations.
       final double change = absoluteEncoder.getPosition().get() - externalEncoderRotations;
-      m_absoluteEncoderZeroOffset = wrapZeroOffset(m_absoluteEncoderZeroOffset + (m_absoluteEncoderInverted ? -change : change));
+      m_absoluteEncoderZeroOffset = MathUtil.inputModulus(m_absoluteEncoderZeroOffset + (m_absoluteEncoderInverted ? -change : change), 0, 1);
       m_sparkBaseConfig.absoluteEncoder.zeroOffset(m_absoluteEncoderZeroOffset);
       // Send the new zero offset to the SPARK; without this it only lives in the local config.
       m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
@@ -729,7 +664,7 @@ public class SparkWrapper extends SmartMotorController {
     if (RobotBase.isReal()) {
       m_detachedEncoder.ifPresent(detachedEncoder -> {
         // Move the zero offset so the encoder reads the angle where it is now.
-        m_detachedEncoderZeroOffset = wrapZeroOffset(detachedEncoder.getAngle().get() + m_detachedEncoderZeroOffset - externalEncoderRotations);
+        m_detachedEncoderZeroOffset = MathUtil.inputModulus(detachedEncoder.getAngle().get() + m_detachedEncoderZeroOffset - externalEncoderRotations, 0, 1);
         detachedEncoder.configure(new DetachedEncoderConfig().dutyCycleOffset(m_detachedEncoderZeroOffset), ResetMode.kNoResetSafeParameters);
       });
     }
@@ -1070,7 +1005,7 @@ public class SparkWrapper extends SmartMotorController {
 
         if (config.getExternalEncoderZeroOffset().isPresent()) {
           // The SPARK takes a zero offset in [0, 1) rotations.
-          m_sparkBaseConfig.absoluteEncoder.zeroOffset(wrapZeroOffset(config.getExternalEncoderZeroOffset().get().times(mechToEncoder).in(Rotations)));
+          m_sparkBaseConfig.absoluteEncoder.zeroOffset(MathUtil.inputModulus(config.getExternalEncoderZeroOffset().get().times(mechToEncoder).in(Rotations), 0, 1));
         }
 
         // The absolute encoder reads the wrapping range: one rotation, offset by REVLib's range
@@ -1130,7 +1065,7 @@ public class SparkWrapper extends SmartMotorController {
         m_detachedEncoder = Optional.of(detachedEncoder);
         final DetachedEncoderConfig detachedEncoderConfig = new DetachedEncoderConfig();
         config.getExternalEncoderInverted().ifPresent(detachedEncoderConfig::inverted);
-        m_detachedEncoderZeroOffset = config.getExternalEncoderZeroOffset().map(offset -> wrapZeroOffset(offset.times(mechToEncoder).in(Rotations))).orElse(0.0);
+        m_detachedEncoderZeroOffset = config.getExternalEncoderZeroOffset().map(offset -> MathUtil.inputModulus(offset.times(mechToEncoder).in(Rotations), 0, 1)).orElse(0.0);
         detachedEncoderConfig.dutyCycleOffset(m_detachedEncoderZeroOffset);
         // The detached encoder reads the wrapping range: [0, 1), or [-0.5, 0.5) zero centered.
         final boolean zeroCentered = config.getWrappingMin().map(min -> min.isNear(Rotations.of(-0.5), Rotations.of(1e-9))).orElse(false);

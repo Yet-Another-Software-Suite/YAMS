@@ -390,15 +390,6 @@ class SparkWrapper : public SmartMotorController {
   double m_absEncoderZeroOffset{0.0};
   /** Whether the SPARK inverts its absolute encoder. */
   bool m_absEncoderInverted{false};
-  /** ID of the CAN frame a detached encoder reports its angle in, without its own CAN ID. */
-  static constexpr uint32_t kDetachedEncoderAngleFrame = 0x705b880;
-  /** ID of the CAN frame a detached encoder reports its velocity in, without its own CAN ID. */
-  static constexpr uint32_t kDetachedEncoderVelocityFrame = 0x705b900;
-  /**
-   * Rotations the motor's simulated encoder reads beyond the mechanism simulation, such as after it
-   * was seeded from an absolute encoder.
-   */
-  double m_simulatedEncoderOffset{0.0};
   /** Simulated (unwrapped) angle of the detached encoder; REVLib does not simulate it. */
   wpi::units::turn_t m_detachedEncoderSimAngle{0.0};
   wpi::math::DCMotor m_motor;
@@ -541,15 +532,6 @@ class SparkWrapper : public SmartMotorController {
    * carries its sensors on at their velocities.
    */
   void MoveSimulatedSensors();
-  /**
-   * Put a detached encoder's reading on the simulated CAN bus. REVLib's simulated detached encoder
-   * sends nothing there (REVLib 2027.0.0-beta-1), and the simulated SPARK, which runs its firmware,
-   * closes its loop on what it receives, as on the robot.
-   *
-   * @param frame kDetachedEncoderAngleFrame or kDetachedEncoderVelocityFrame.
-   * @param value Angle in rotations, in the range the encoder reports, or velocity in RPM.
-   */
-  void SendSimulatedDetachedEncoderFrame(uint32_t frame, double value);
   /** Whether simulation emulates MAXMotion position control (REVLib's sim does not). */
   bool SimulatingMaxMotion() const;
   /** Whether an (angular or linear) exponential profile is configured. */
