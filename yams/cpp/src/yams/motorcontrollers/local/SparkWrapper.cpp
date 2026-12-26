@@ -878,11 +878,6 @@ double SparkWrapper::ExternalEncoderZeroOffsetRotations() const {
              : 0.0;
 }
 
-void SparkWrapper::SetExternalEncoderZeroOffsetRotations(double encoderRotations) {
-  m_config->WithExternalEncoderZeroOffset(wpi::units::turn_t{
-      wpi::math::InputModulus(encoderRotations, 0.0, 1.0) / MechanismToExternalEncoderRatio()});
-}
-
 void SparkWrapper::SimIterate() {
   if (m_iteratedByLeader) return;
   if (!wpi::RobotBase::IsSimulation() || !m_simSupplier || !m_sparkSim) return;
@@ -1145,28 +1140,31 @@ void SparkWrapper::SetVelocity(wpi::units::meters_per_second_t velocity) {
 
 void SparkWrapper::SetEncoderPosition(wpi::units::turn_t angle) {
   const double externalEncoderRotations = angle.value() * MechanismToExternalEncoderRatio();
-  const bool sim = wpi::RobotBase::IsSimulation();
-  if (m_absEncoder) {
-    // Move the zero offset so the encoder reads the angle where it is now. The SPARK takes one in
-    // [0, 1) rotations.
-    const double change = m_absEncoder->GetPosition().Get() - externalEncoderRotations;
-    SetExternalEncoderZeroOffsetRotations(
-        ExternalEncoderZeroOffsetRotations() +
-        (m_config->GetExternalEncoderInverted().value_or(false) ? -change : change));
-    SparkConfig().absoluteEncoder.ZeroOffset(ExternalEncoderZeroOffsetRotations());
-    // Send the new zero offset to the SPARK; without this it only lives in the local config.
-    m_spark->ConfigureAsync(SparkConfig(), rev::ResetMode::kNoResetSafeParameters,
-                            rev::PersistMode::kNoPersistParameters);
-  }
-  // The simulated quadrature and detached encoders follow the mechanism simulation, moved below.
-  if (m_quadratureEncoder && !sim) m_quadratureEncoder->SetPosition(externalEncoderRotations);
-  if (m_detachedEncoder && !sim) {
-    SetExternalEncoderZeroOffsetRotations(m_detachedEncoder->GetAngle().Get() +
-                                          ExternalEncoderZeroOffsetRotations() -
-                                          externalEncoderRotations);
-    rev::detached::DetachedEncoderConfig detachedConfig;
-    detachedConfig.ZeroOffset(ExternalEncoderZeroOffsetRotations());
-    m_detachedEncoder->Configure(detachedConfig, rev::ResetMode::kNoResetSafeParameters);
+  // Move the zero offset the device uses so the encoder reads the angle where it is now. The
+  // simulated encoders follow the mechanism simulation, moved below.
+  if (!wpi::RobotBase::IsSimulation()) {
+    if (m_absEncoder) {
+      auto& absoluteEncoderConfig =
+          m_maxConfig ? static_cast<rev::spark::SparkMax*>(m_spark)->configAccessor.absoluteEncoder
+                      : static_cast<rev::spark::SparkFlex*>(m_spark)->configAccessor.absoluteEncoder;
+      const double change = m_absEncoder->GetPosition().Get() - externalEncoderRotations;
+      SparkConfig().absoluteEncoder.ZeroOffset(wpi::math::InputModulus(
+          absoluteEncoderConfig.GetZeroOffset() +
+              (m_config->GetExternalEncoderInverted().value_or(false) ? -change : change),
+          0.0, 1.0));
+      // Send the new zero offset to the SPARK; without this it only lives in the local config.
+      m_spark->ConfigureAsync(SparkConfig(), rev::ResetMode::kNoResetSafeParameters,
+                              rev::PersistMode::kNoPersistParameters);
+    }
+    if (m_quadratureEncoder) m_quadratureEncoder->SetPosition(externalEncoderRotations);
+    if (m_detachedEncoder) {
+      rev::detached::DetachedEncoderConfig detachedConfig;
+      detachedConfig.ZeroOffset(wpi::math::InputModulus(
+          m_detachedEncoder->GetAngle().Get() + m_detachedEncoder->configAccessor.GetZeroOffset() -
+              externalEncoderRotations,
+          0.0, 1.0));
+      m_detachedEncoder->Configure(detachedConfig, rev::ResetMode::kNoResetSafeParameters);
+    }
   }
   if (m_simSupplier) m_simSupplier->SetMechanismPosition(angle);
   SetRelativeEncoderPosition(angle.value() * m_config->GetMotorGearing()

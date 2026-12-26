@@ -374,15 +374,6 @@ public class SparkWrapper extends SmartMotorController {
     return m_config.getExternalEncoderZeroOffset().map(offset -> MathUtil.inputModulus(offset.times(getMechanismToExternalEncoderRatio()).in(Rotations), 0, 1)).orElse(0.0);
   }
 
-  /**
-   * Store a new external encoder zero offset in the config.
-   *
-   * @param encoderRotations Zero offset in the encoder's rotations.
-   */
-  private void setExternalEncoderZeroOffsetRotations(double encoderRotations) {
-    m_config.withExternalEncoderZeroOffset(Rotations.of(MathUtil.inputModulus(encoderRotations, 0, 1) / getMechanismToExternalEncoderRatio()));
-  }
-
 
 
   /**
@@ -651,27 +642,23 @@ public class SparkWrapper extends SmartMotorController {
   @Override
   public void setEncoderPosition(Angle angle) {
     final double externalEncoderRotations = angle.times(getMechanismToExternalEncoderRatio()).in(Rotations);
-    m_sparkAbsoluteEncoder.ifPresent(absoluteEncoder -> {
-      // Move the zero offset so the encoder reads the angle where it is now. The SPARK takes one in
-      // [0, 1) rotations.
-      final double change = absoluteEncoder.getPosition().get() - externalEncoderRotations;
-      setExternalEncoderZeroOffsetRotations(getExternalEncoderZeroOffsetRotations() + (m_config.getExternalEncoderInverted().orElse(false) ? -change : change));
-      m_sparkBaseConfig.absoluteEncoder.zeroOffset(getExternalEncoderZeroOffsetRotations());
-      // Send the new zero offset to the SPARK; without this it only lives in the local config.
-      m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
-    });
     if (RobotBase.isReal()) {
-      m_detachedEncoder.ifPresent(detachedEncoder -> {
-        // Move the zero offset so the encoder reads the angle where it is now.
-        setExternalEncoderZeroOffsetRotations(detachedEncoder.getAngle().get() + getExternalEncoderZeroOffsetRotations() - externalEncoderRotations);
-        detachedEncoder.configure(new DetachedEncoderConfig().dutyCycleOffset(getExternalEncoderZeroOffsetRotations()), ResetMode.kNoResetSafeParameters);
+      // Move the zero offset the device uses so the encoder reads the angle where it is now. The
+      // simulated encoders follow the mechanism simulation, moved below.
+      m_sparkAbsoluteEncoder.ifPresent(absoluteEncoder -> {
+        final var absoluteEncoderConfig = m_spark instanceof SparkMax max ? max.configAccessor.absoluteEncoder : ((SparkFlex) m_spark).configAccessor.absoluteEncoder;
+        final double change = absoluteEncoder.getPosition().get() - externalEncoderRotations;
+        m_sparkBaseConfig.absoluteEncoder.zeroOffset(MathUtil.inputModulus(absoluteEncoderConfig.getZeroOffset() + (m_config.getExternalEncoderInverted().orElse(false) ? -change : change), 0, 1));
+        // Send the new zero offset to the SPARK; without this it only lives in the local config.
+        m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
       });
-    }
-    m_simSupplier.ifPresent(simSupplier -> simSupplier.setMechanismPosition(angle));
-    if (RobotBase.isReal()) {
-      // The simulated one follows the mechanism simulation, which was just moved.
+      m_detachedEncoder.ifPresent(detachedEncoder -> {
+        final double zeroOffset = MathUtil.inputModulus(detachedEncoder.getAngle().get() + detachedEncoder.detachedEncoderAccessor.getDutyCycleOffset() - externalEncoderRotations, 0, 1);
+        detachedEncoder.configure(new DetachedEncoderConfig().dutyCycleOffset(zeroOffset), ResetMode.kNoResetSafeParameters);
+      });
       m_sparkQuadratureEncoder.ifPresent(quadratureEncoder -> quadratureEncoder.setPosition(externalEncoderRotations));
     }
+    m_simSupplier.ifPresent(simSupplier -> simSupplier.setMechanismPosition(angle));
     setRelativeEncoderPosition(angle.times(m_config.getGearing().getMechanismToRotorRatio()).in(Rotations));
   }
 

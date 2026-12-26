@@ -520,8 +520,6 @@ class SparkWrapper : public SmartMotorController {
   void SetRelativeEncoderPosition(double rotations);
   /** The external encoder's zero offset from the config, in [0, 1] encoder rotations; 0 without one. */
   double ExternalEncoderZeroOffsetRotations() const;
-  /** Store a new external encoder zero offset, in encoder rotations, in the config. */
-  void SetExternalEncoderZeroOffsetRotations(double encoderRotations);
   /** Whether simulation emulates MAXMotion position control (REVLib's sim does not). */
   bool SimulatingMaxMotion() const;
   /** Whether an (angular or linear) exponential profile is configured. */
