@@ -22,6 +22,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+permissions:
+  contents: read
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
@@ -51,7 +54,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Configure git safe directory
-        run: git config --global --add safe.directory /__w/${{ github.event.repository.name }}/${{ github.event.repository.name }}
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Publish
         run: ./gradlew publish ${{ matrix.build-options }}
         working-directory: vendordep
@@ -75,7 +78,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Configure git safe directory
-        run: git config --global --add safe.directory /__w/${{ github.event.repository.name }}/${{ github.event.repository.name }}
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: chmod +x gradlew
       - name: Publish
         run: ./gradlew publish -Ponlylinuxx86-64
@@ -130,7 +133,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Configure git safe directory
-        run: git config --global --add safe.directory /__w/${{ github.event.repository.name }}/${{ github.event.repository.name }}
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: chmod +x gradlew
       - name: Compile the C++ unit tests
         run: ./gradlew installYAMSTestLinuxx86-64DebugGoogleTestExe
@@ -202,7 +205,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Configure git safe directory
-        run: git config --global --add safe.directory /__w/${{ github.event.repository.name }}/${{ github.event.repository.name }}
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: chmod +x gradlew
       - uses: actions/download-artifact@v7
         with:
@@ -229,7 +232,9 @@ jobs:
           - os: macos-15
             artifact-name: macos
             gradlew: ./gradlew
-            architecture: aarch64
+            # The name the macOS runner stores its own JDK 25 under. With aarch64, setup-java
+            # misses that JDK and downloads one from Adoptium on every run.
+            architecture: arm64
             build-options: "-Ponlyosxuniversal"
     runs-on: ${{ matrix.os }}
     defaults:
