@@ -944,6 +944,12 @@ public class SparkWrapper extends SmartMotorController {
     if (config.getExternalEncoder().isPresent()) {
       var mechToEncoder = config.getExternalEncoderGearing().orElse(MechanismGearing.kOne).getMechanismToRotorRatio();
       Object externalEncoder = config.getExternalEncoder().get();
+      // The config's zero offset is what the encoder reads at zero, inversion included. REVLib takes it as if the
+      // encoder were not inverted, in [0, 1) rotations. Only the value sent to the device changes sign.
+      final Optional<Double> deviceZeroOffset = config.getExternalEncoderZeroOffset().map(offset -> {
+        final double rotations = offset.times(mechToEncoder).in(Rotations) * (config.getExternalEncoderInverted().orElse(false) ? -1 : 1);
+        return rotations - Math.floor(rotations);
+      });
       if (externalEncoder instanceof SparkAbsoluteEncoder) {
         m_sparkAbsoluteEncoder = Optional.of((SparkAbsoluteEncoder) externalEncoder);
         var absEncoder = ((SparkAbsoluteEncoder) externalEncoder);
@@ -955,9 +961,7 @@ public class SparkWrapper extends SmartMotorController {
           m_sparkBaseConfig.closedLoop.feedbackSensor(FeedbackSensor.kAbsoluteEncoder);
         }
 
-        if (config.getExternalEncoderZeroOffset().isPresent()) {
-          m_sparkBaseConfig.absoluteEncoder.zeroOffset(config.getExternalEncoderZeroOffset().get().times(mechToEncoder).in(Rotations));
-        }
+        deviceZeroOffset.ifPresent(m_sparkBaseConfig.absoluteEncoder::zeroOffset);
 
         // The absolute encoder reads the wrapping range: one rotation, offset by REVLib's range
         // offset, the middle of the range, from -0.5 to 0.5: 0 for [-0.5, 0.5) rotations, 0.5 for
@@ -981,9 +985,7 @@ public class SparkWrapper extends SmartMotorController {
           if (config.getStartingPosition().isPresent()) {
             m_sparkAbsoluteEncoderSim.ifPresent(enc -> enc.setPosition(config.getStartingPosition().get().times(mechToEncoder).in(Rotations)));
           }
-          if (config.getExternalEncoderZeroOffset().isPresent()) {
-            m_sparkAbsoluteEncoderSim.ifPresent(enc -> enc.setZeroOffset(config.getExternalEncoderZeroOffset().get().times(mechToEncoder).in(Rotations)));
-          }
+          m_sparkAbsoluteEncoderSim.ifPresent(enc -> deviceZeroOffset.ifPresent(enc::setZeroOffset));
         }
       } else if (externalEncoder instanceof SparkMaxAlternateEncoder || externalEncoder instanceof SparkFlexExternalEncoder) {
         // A quadrature encoder on the SPARK. Its counts per revolution come from the vendor config,
@@ -1022,7 +1024,7 @@ public class SparkWrapper extends SmartMotorController {
         m_detachedEncoder = Optional.of(detachedEncoder);
         final DetachedEncoderConfig detachedEncoderConfig = new DetachedEncoderConfig();
         config.getExternalEncoderInverted().ifPresent(detachedEncoderConfig::inverted);
-        m_detachedEncoderZeroOffset = config.getExternalEncoderZeroOffset().map(offset -> MathUtil.inputModulus(offset.times(mechToEncoder).in(Rotations), 0, 1)).orElse(0.0);
+        m_detachedEncoderZeroOffset = deviceZeroOffset.orElse(0.0);
         detachedEncoderConfig.dutyCycleOffset(m_detachedEncoderZeroOffset);
         // The detached encoder reads the wrapping range: [0, 1), or [-0.5, 0.5) zero centered.
         final boolean zeroCentered = config.getWrappingMin().map(min -> min.isNear(Rotations.of(-0.5), Rotations.of(1e-9))).orElse(false);

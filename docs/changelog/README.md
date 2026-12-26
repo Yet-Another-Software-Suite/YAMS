@@ -50,6 +50,11 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 * On a SPARK, `getRotorPosition()` and `getRotorVelocity()` (C++ `GetRotorPosition()` and `GetRotorVelocity()`), and the `rotor/position` and `rotor/velocity` telemetry, are always the motor's own encoder, as on every other motor controller. Before, with an external encoder as the feedback sensor, they were that encoder's angle and speed times the gear ratio.
 * ThriftyLib `2027.0.0-alpha-7`. If your robot uses a Thrifty Nova, update ThriftyLib too: run **WPILib: Manage Vendor Libraries**, then **Check for updates (online)**.
 
+### Fixed
+
+* The zero offset of an **inverted** absolute encoder on a SPARK, on its data port or over CAN, was applied the wrong way round. A swerve module with one, such as a MAXSwerve, didn't read 0° after its offset was recorded, and recording again moved it further off. The offset is still the angle the encoder reads with the wheel forward, inversion included, so record it again and don't negate it.
+* A SPARK's absolute encoder zero offset past one rotation, such as 450°, was sent as it was, which a SPARK doesn't take. It's now sent as the same angle within one rotation.
+
 ## 2026.12.18
 
 Released December 18, 2026 ([release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/tag/v2026.12.18)). Download the example robot projects from the release.
