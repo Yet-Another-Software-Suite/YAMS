@@ -9,8 +9,8 @@ import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Milliseconds;
 import static org.wpilib.units.Units.Seconds;
 
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.hardware.TalonFXS;
 import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
@@ -37,8 +37,8 @@ import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
-// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXSWrapper;
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -87,24 +87,20 @@ public class SimulationPeriodTest {
               ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
                   .withSubsystem(new SmartMotorControllerTestSubsystem())
                   .withTelemetry("SimulationPeriodTest SparkFlex", TelemetryVerbosity.LOW))),
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of(
-          // new TalonFXSWrapper(
-              // DeviceCreator.createTalonFXS(),
-              // DCMotor.getNeo(1),
-              // ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                  // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                  // .withTelemetry("SimulationPeriodTest TalonFXS", TelemetryVerbosity.LOW))),
-      // End of what needs Phoenix 6.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of(
-          // new TalonFXWrapper(
-              // DeviceCreator.createTalonFX(),
-              // DCMotor.getKrakenX60(1),
-              // ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                  // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                  // .withTelemetry("SimulationPeriodTest TalonFX", TelemetryVerbosity.LOW))),
-      // End of what needs Phoenix 6.
+      Arguments.of(
+          new TalonFXSWrapper(
+              DeviceCreator.createTalonFXS(),
+              DCMotor.getNeo(1),
+              ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry("SimulationPeriodTest TalonFXS", TelemetryVerbosity.LOW))),
+      Arguments.of(
+          new TalonFXWrapper(
+              DeviceCreator.createTalonFX(),
+              DCMotor.getKrakenX60(1),
+              ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry("SimulationPeriodTest TalonFX", TelemetryVerbosity.LOW))),
       // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
       // Arguments.of(
           // new NovaWrapper(

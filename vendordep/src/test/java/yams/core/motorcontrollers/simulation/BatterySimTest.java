@@ -12,8 +12,8 @@ import static org.wpilib.units.Units.MilliOhms;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.hardware.TalonFXS;
 import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
@@ -43,8 +43,8 @@ import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
-// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXSWrapper;
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -103,26 +103,22 @@ public class BatterySimTest {
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
                 .withTelemetry(
                     "BatterySim SparkFlex(" + (20 + offset) + ") Vortex", TelemetryVerbosity.LOW)));
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // smcs.add(
-        // new TalonFXSWrapper(
-            // DeviceCreator.createTalonFXS(),
-            // DCMotor.getNeo(1),
-            // ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                // .withTelemetry(
-                    // "BatterySim TalonFXS(" + (30 + offset) + ") NEO", TelemetryVerbosity.LOW)));
-    // End of what needs Phoenix 6.
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // smcs.add(
-        // new TalonFXWrapper(
-            // DeviceCreator.createTalonFX(),
-            // DCMotor.getKrakenX60(1),
-            // ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                // .withTelemetry(
-                    // "BatterySim TalonFX(" + (40 + offset) + ") Kraken", TelemetryVerbosity.LOW)));
-    // End of what needs Phoenix 6.
+    smcs.add(
+        new TalonFXSWrapper(
+            DeviceCreator.createTalonFXS(),
+            DCMotor.getNeo(1),
+            ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withTelemetry(
+                    "BatterySim TalonFXS(" + (30 + offset) + ") NEO", TelemetryVerbosity.LOW)));
+    smcs.add(
+        new TalonFXWrapper(
+            DeviceCreator.createTalonFX(),
+            DCMotor.getKrakenX60(1),
+            ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withTelemetry(
+                    "BatterySim TalonFX(" + (40 + offset) + ") Kraken", TelemetryVerbosity.LOW)));
     // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
     // smcs.add(
         // new NovaWrapper(

@@ -23,7 +23,7 @@ import static org.wpilib.units.Units.Newtons;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
+import com.ctre.phoenix6.hardware.TalonFX;
 import com.revrobotics.spark.SparkMax;
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.lang.management.ManagementFactory;
@@ -79,7 +79,7 @@ import yams.core.mechanisms.mecanum.OdometryPods;
 import yams.core.motorcontrollers.SmartMotorController;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -108,7 +108,7 @@ public class MecanumDriveTest {
   /** Motor controllers a wheel can use. */
   enum Motor {
     SPARK_MAX,
-    // TALON_FX, // Needs Phoenix 6
+    TALON_FX,
     // NOVA, // Needs ThriftyLib
   }
 
@@ -159,7 +159,7 @@ public class MecanumDriveTest {
         DeviceCreator.silence(smc);
         switch (smc.getMotorController()) {
           case SparkMax spark -> spark.close();
-          // case TalonFX talon -> talon.close(); // Needs Phoenix 6
+          case TalonFX talon -> talon.close();
           // case Nova nova -> nova.close(); // Needs ThriftyLib
           default -> {}
         }
@@ -200,7 +200,7 @@ public class MecanumDriveTest {
     final SmartMotorController smc =
         switch (motor) {
           case SPARK_MAX -> new SparkWrapper(DeviceCreator.createSparkMax(), dcMotor(motor), cfg);
-          // case TALON_FX -> new TalonFXWrapper(DeviceCreator.createTalonFX(), dcMotor(motor), cfg); // Needs Phoenix 6
+          case TALON_FX -> new TalonFXWrapper(DeviceCreator.createTalonFX(), dcMotor(motor), cfg);
           // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
           // case NOVA ->
               // new NovaWrapper(

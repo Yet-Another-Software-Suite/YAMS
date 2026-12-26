@@ -17,7 +17,7 @@ import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
 import com.revrobotics.spark.A301;
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
+import com.ctre.phoenix6.hardware.TalonFX;
 import com.revrobotics.spark.SparkMax;
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.Arrays;
@@ -49,7 +49,7 @@ import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.motorcontrollers.simulation.BatterySim;
 import yams.core.motorcontrollers.simulation.FollowerSimSupplier;
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -127,11 +127,9 @@ public class FollowerSimulationTest {
     return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg);
   }
 
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController talonFX(SmartMotorControllerConfig cfg) {
-    // return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg);
-  // }
-  // End of what needs Phoenix 6.
+  private static SmartMotorController talonFX(SmartMotorControllerConfig cfg) {
+    return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg);
+  }
 
   // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
   // private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
@@ -285,10 +283,8 @@ public class FollowerSimulationTest {
   private static Stream<Arguments> followers() {
     return Arrays.stream(new Arguments[] {
       Arguments.of("SPARK MAX", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::sparkMax),
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // // A Talon's simIterate gives its sim supplier its voltage and steps it every call.
-      // Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::talonFX),
-      // End of what needs Phoenix 6.
+      // A Talon's simIterate gives its sim supplier its voltage and steps it every call.
+      Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::talonFX),
       // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
       // Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::nova),
       // End of what needs ThriftyLib.

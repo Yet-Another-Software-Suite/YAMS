@@ -18,20 +18,6 @@ ALL_EXAMPLE3_PROJECTS := $(addprefix commands3-,$(call find-examples,$(COMMANDS3
 # Examples that cannot build on WPILib's beta until their vendor libraries have beta vendordeps.
 # Each vendor's PR removes its examples from these lists.
 
-# Need REVLib and Phoenix 6
-DISABLED_REVLIB_PHOENIX6 := advantage_kit \
-	collision_jerk_detection \
-	power_health_monitoring \
-	shoot_on_the_move \
-	swerve_skid_detection \
-	tilt_scaled_odometry \
-	commands3-advantage_kit \
-	commands3-collision_jerk_detection \
-	commands3-power_health_monitoring \
-	commands3-shoot_on_the_move \
-	commands3-swerve_skid_detection \
-	commands3-tilt_scaled_odometry
-
 # Need ThriftyLib
 DISABLED_THRIFTYLIB := nova_arm \
 	commands3-nova_arm
@@ -46,7 +32,7 @@ DISABLED_NO_BETA := 2026_Camber \
 	commands3-BroncBotz_2026 \
 	commands3-WCPCC_2026
 
-DISABLED_PROJECTS := $(DISABLED_REVLIB_PHOENIX6) $(DISABLED_THRIFTYLIB) $(DISABLED_NO_BETA)
+DISABLED_PROJECTS := $(DISABLED_THRIFTYLIB) $(DISABLED_NO_BETA)
 EXAMPLE_PROJECTS := $(filter-out $(DISABLED_PROJECTS),$(ALL_EXAMPLE_PROJECTS))
 EXAMPLE3_PROJECTS := $(filter-out $(DISABLED_PROJECTS),$(ALL_EXAMPLE3_PROJECTS))
 # Examples with their own unit tests (a test/ folder). Their tests simulate devices, so CI builds

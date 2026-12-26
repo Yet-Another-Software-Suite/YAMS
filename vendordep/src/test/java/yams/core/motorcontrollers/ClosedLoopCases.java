@@ -7,8 +7,8 @@ import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.hardware.TalonFXS;
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkBase;
@@ -36,8 +36,8 @@ import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
-// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXSWrapper;
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.PeriodicScheduler;
@@ -65,6 +65,9 @@ final class ClosedLoopCases {
 
   /** Period of the robot loop and of the simulation, in seconds. */
   static final double kPeriod = 0.020;
+
+  /** {@link #kPeriod}, in nanoseconds. */
+  private static final long kPeriodNanos = Math.round(kPeriod * 1e9);
 
   /**
    * A motor controller to test.
@@ -120,24 +123,20 @@ final class ClosedLoopCases {
         4,
         false,
         (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkFlex(), motor, cfg)),
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // new Controller(
-        // "TalonFX",
-        // DCMotor.getKrakenX60(1),
-        // kRatio,
-        // 3,
-        // true,
-        // (motor, cfg) -> new TalonFXWrapper(DeviceCreator.createTalonFX(), motor, cfg)),
-    // End of what needs Phoenix 6.
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // new Controller(
-        // "TalonFXS",
-        // DCMotor.getNeo(1),
-        // kRatio,
-        // 3,
-        // true,
-        // (motor, cfg) -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), motor, cfg)),
-    // End of what needs Phoenix 6.
+    new Controller(
+        "TalonFX",
+        DCMotor.getKrakenX60(1),
+        kRatio,
+        3,
+        true,
+        (motor, cfg) -> new TalonFXWrapper(DeviceCreator.createTalonFX(), motor, cfg)),
+    new Controller(
+        "TalonFXS",
+        DCMotor.getNeo(1),
+        kRatio,
+        3,
+        true,
+        (motor, cfg) -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), motor, cfg)),
     // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
     // new Controller(
         // "Nova",
@@ -284,24 +283,43 @@ final class ClosedLoopCases {
     try (PeriodicScheduler scheduler = new PeriodicScheduler()) {
       runClosedLoopAfterSteps(smc, scheduler);
       command.run();
-      final long startNanos = System.nanoTime();
+      final long[] loopStartNanos = {System.nanoTime()};
       scheduler.addPeriodic(
           () -> {
+            if (controller.realTime()) {
+              // The closed loop just commanded a new output, which Phoenix's own thread applies some
+              // milliseconds later. Step the mechanism after that, or it is driven by the last loop's
+              // output. Phoenix then needs the rest of the loop to publish where the mechanism moved
+              // to: stepping at half the loop or later makes some loops run on an old position. The
+              // ADRC oscillates with either delay.
+              waitUntil(loopStartNanos[0] + kPeriodNanos * 3 / 10);
+            }
             simIterate.run();
             time[0] += kPeriod;
             command.run();
             afterLoop.accept(time[0]);
             if (controller.realTime()) {
               // Keep simulated time with the wall clock, rather than wait a whole period after each
-              // step, so Phoenix's clock does not run ahead by the time each step takes.
-              final double behind = time[0] - (System.nanoTime() - startNanos) / 1e9;
-              if (behind > 0) {
-                Timer.delay(Seconds.of(behind));
+              // step, so Phoenix's clock does not run ahead by the time each step takes. After a
+              // stall, such as the first loop loading classes, carry on from now: rushing the next
+              // loops to catch up would run them on a position Phoenix has not had time to update.
+              loopStartNanos[0] += kPeriodNanos;
+              waitUntil(loopStartNanos[0]);
+              if (System.nanoTime() - loopStartNanos[0] > kPeriodNanos / 4) {
+                loopStartNanos[0] = System.nanoTime();
               }
             }
           },
           Seconds.of(kPeriod));
       scheduler.runFor(Seconds.of(seconds));
+    }
+  }
+
+  /** Wait until {@link System#nanoTime()} reaches this, if it has not already. */
+  private static void waitUntil(long nanos) {
+    final double remaining = (nanos - System.nanoTime()) / 1e9;
+    if (remaining > 0) {
+      Timer.delay(Seconds.of(remaining));
     }
   }
 

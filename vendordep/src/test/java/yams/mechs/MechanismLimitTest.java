@@ -13,8 +13,8 @@ import static org.wpilib.units.Units.Meters;
 import static org.wpilib.units.Units.Milliseconds;
 import static org.wpilib.units.Units.Pounds;
 
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.hardware.TalonFXS;
 import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
@@ -54,8 +54,8 @@ import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
-// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXSWrapper;
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -205,31 +205,27 @@ public class MechanismLimitTest {
                 .withTelemetry(label, TelemetryVerbosity.HIGH)));
   }
 
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController makePivotTalonFXS(Angle startPos, String label) {
-    // return setupTestSubsystem(
-        // new TalonFXSWrapper(
-            // DeviceCreator.createTalonFXS(),
-            // DCMotor.getNeo(1),
-            // ((yams.commands2.config.SmartMotorControllerConfig)
-                    // pivotBase().withStartingPosition(startPos))
-                // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  // }
-  // End of what needs Phoenix 6.
+  private static SmartMotorController makePivotTalonFXS(Angle startPos, String label) {
+    return setupTestSubsystem(
+        new TalonFXSWrapper(
+            DeviceCreator.createTalonFXS(),
+            DCMotor.getNeo(1),
+            ((yams.commands2.config.SmartMotorControllerConfig)
+                    pivotBase().withStartingPosition(startPos))
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  }
 
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController makePivotTalonFX(Angle startPos, String label) {
-    // return setupTestSubsystem(
-        // new TalonFXWrapper(
-            // DeviceCreator.createTalonFX(),
-            // DCMotor.getKrakenX60(1),
-            // ((yams.commands2.config.SmartMotorControllerConfig)
-                    // pivotBase().withStartingPosition(startPos))
-                // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  // }
-  // End of what needs Phoenix 6.
+  private static SmartMotorController makePivotTalonFX(Angle startPos, String label) {
+    return setupTestSubsystem(
+        new TalonFXWrapper(
+            DeviceCreator.createTalonFX(),
+            DCMotor.getKrakenX60(1),
+            ((yams.commands2.config.SmartMotorControllerConfig)
+                    pivotBase().withStartingPosition(startPos))
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  }
 
   // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
   // private static SmartMotorController makePivotNova(Angle startPos, String label) {
@@ -276,31 +272,27 @@ public class MechanismLimitTest {
                 .withTelemetry(label, TelemetryVerbosity.HIGH)));
   }
 
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController makeArmTalonFXS(Angle startPos, String label) {
-    // return setupTestSubsystem(
-        // new TalonFXSWrapper(
-            // DeviceCreator.createTalonFXS(),
-            // DCMotor.getNeo(1),
-            // ((yams.commands2.config.SmartMotorControllerConfig)
-                    // armBase().withStartingPosition(startPos))
-                // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  // }
-  // End of what needs Phoenix 6.
+  private static SmartMotorController makeArmTalonFXS(Angle startPos, String label) {
+    return setupTestSubsystem(
+        new TalonFXSWrapper(
+            DeviceCreator.createTalonFXS(),
+            DCMotor.getNeo(1),
+            ((yams.commands2.config.SmartMotorControllerConfig)
+                    armBase().withStartingPosition(startPos))
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  }
 
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController makeArmTalonFX(Angle startPos, String label) {
-    // return setupTestSubsystem(
-        // new TalonFXWrapper(
-            // DeviceCreator.createTalonFX(),
-            // DCMotor.getKrakenX60(1),
-            // ((yams.commands2.config.SmartMotorControllerConfig)
-                    // armBase().withStartingPosition(startPos))
-                // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  // }
-  // End of what needs Phoenix 6.
+  private static SmartMotorController makeArmTalonFX(Angle startPos, String label) {
+    return setupTestSubsystem(
+        new TalonFXWrapper(
+            DeviceCreator.createTalonFX(),
+            DCMotor.getKrakenX60(1),
+            ((yams.commands2.config.SmartMotorControllerConfig)
+                    armBase().withStartingPosition(startPos))
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  }
 
   // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
   // private static SmartMotorController makeArmNova(Angle startPos, String label) {
@@ -347,31 +339,27 @@ public class MechanismLimitTest {
                 .withTelemetry(label, TelemetryVerbosity.HIGH)));
   }
 
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController makeElevTalonFXS(Distance startHeight, String label) {
-    // return setupTestSubsystem(
-        // new TalonFXSWrapper(
-            // DeviceCreator.createTalonFXS(),
-            // DCMotor.getNeo(1),
-            // ((yams.commands2.config.SmartMotorControllerConfig)
-                    // elevatorBase().withStartingPosition(startHeight))
-                // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  // }
-  // End of what needs Phoenix 6.
+  private static SmartMotorController makeElevTalonFXS(Distance startHeight, String label) {
+    return setupTestSubsystem(
+        new TalonFXSWrapper(
+            DeviceCreator.createTalonFXS(),
+            DCMotor.getNeo(1),
+            ((yams.commands2.config.SmartMotorControllerConfig)
+                    elevatorBase().withStartingPosition(startHeight))
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  }
 
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController makeElevTalonFX(Distance startHeight, String label) {
-    // return setupTestSubsystem(
-        // new TalonFXWrapper(
-            // DeviceCreator.createTalonFX(),
-            // DCMotor.getKrakenX60(1),
-            // ((yams.commands2.config.SmartMotorControllerConfig)
-                    // elevatorBase().withStartingPosition(startHeight))
-                // .withSubsystem(new SmartMotorControllerTestSubsystem())
-                // .withTelemetry(label, TelemetryVerbosity.HIGH)));
-  // }
-  // End of what needs Phoenix 6.
+  private static SmartMotorController makeElevTalonFX(Distance startHeight, String label) {
+    return setupTestSubsystem(
+        new TalonFXWrapper(
+            DeviceCreator.createTalonFX(),
+            DCMotor.getKrakenX60(1),
+            ((yams.commands2.config.SmartMotorControllerConfig)
+                    elevatorBase().withStartingPosition(startHeight))
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withTelemetry(label, TelemetryVerbosity.HIGH)));
+  }
 
   // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
   // private static SmartMotorController makeElevNova(Distance startHeight, String label) {
@@ -424,16 +412,12 @@ public class MechanismLimitTest {
       args.add(
           Arguments.of(
               makePivotSparkFlex(pos, "SparkFlex(pMin" + sfx + ")[" + offset + "]"), expected));
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // args.add(
-          // Arguments.of(
-              // makePivotTalonFXS(pos, "TalonFXS(pMin" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs Phoenix 6.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // args.add(
-          // Arguments.of(
-              // makePivotTalonFX(pos, "TalonFX(pMin" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs Phoenix 6.
+      args.add(
+          Arguments.of(
+              makePivotTalonFXS(pos, "TalonFXS(pMin" + sfx + ")[" + offset + "]"), expected));
+      args.add(
+          Arguments.of(
+              makePivotTalonFX(pos, "TalonFX(pMin" + sfx + ")[" + offset + "]"), expected));
       // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
       // args.add(Arguments.of(makePivotNova(pos, "Nova(pMin" + sfx + ")[" + offset + "]"), expected));
       // End of what needs ThriftyLib.
@@ -461,16 +445,12 @@ public class MechanismLimitTest {
       args.add(
           Arguments.of(
               makePivotSparkFlex(pos, "SparkFlex(pMax" + sfx + ")[" + offset + "]"), expected));
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // args.add(
-          // Arguments.of(
-              // makePivotTalonFXS(pos, "TalonFXS(pMax" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs Phoenix 6.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // args.add(
-          // Arguments.of(
-              // makePivotTalonFX(pos, "TalonFX(pMax" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs Phoenix 6.
+      args.add(
+          Arguments.of(
+              makePivotTalonFXS(pos, "TalonFXS(pMax" + sfx + ")[" + offset + "]"), expected));
+      args.add(
+          Arguments.of(
+              makePivotTalonFX(pos, "TalonFX(pMax" + sfx + ")[" + offset + "]"), expected));
       // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
       // args.add(Arguments.of(makePivotNova(pos, "Nova(pMax" + sfx + ")[" + offset + "]"), expected));
       // End of what needs ThriftyLib.
@@ -498,15 +478,11 @@ public class MechanismLimitTest {
       args.add(
           Arguments.of(
               makeArmSparkFlex(pos, "SparkFlex(aMin" + sfx + ")[" + offset + "]"), expected));
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // args.add(
-          // Arguments.of(
-              // makeArmTalonFXS(pos, "TalonFXS(aMin" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs Phoenix 6.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // args.add(
-          // Arguments.of(makeArmTalonFX(pos, "TalonFX(aMin" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs Phoenix 6.
+      args.add(
+          Arguments.of(
+              makeArmTalonFXS(pos, "TalonFXS(aMin" + sfx + ")[" + offset + "]"), expected));
+      args.add(
+          Arguments.of(makeArmTalonFX(pos, "TalonFX(aMin" + sfx + ")[" + offset + "]"), expected));
       // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
       // args.add(Arguments.of(makeArmNova(pos, "Nova(aMin" + sfx + ")[" + offset + "]"), expected));
       // End of what needs ThriftyLib.
@@ -535,15 +511,11 @@ public class MechanismLimitTest {
       args.add(
           Arguments.of(
               makeArmSparkFlex(pos, "SparkFlex(aMax" + sfx + ")[" + offset + "]"), expected));
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // args.add(
-          // Arguments.of(
-              // makeArmTalonFXS(pos, "TalonFXS(aMax" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs Phoenix 6.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // args.add(
-          // Arguments.of(makeArmTalonFX(pos, "TalonFX(aMax" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs Phoenix 6.
+      args.add(
+          Arguments.of(
+              makeArmTalonFXS(pos, "TalonFXS(aMax" + sfx + ")[" + offset + "]"), expected));
+      args.add(
+          Arguments.of(makeArmTalonFX(pos, "TalonFX(aMax" + sfx + ")[" + offset + "]"), expected));
       // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
       // args.add(Arguments.of(makeArmNova(pos, "Nova(aMax" + sfx + ")[" + offset + "]"), expected));
       // End of what needs ThriftyLib.
@@ -571,15 +543,11 @@ public class MechanismLimitTest {
       args.add(
           Arguments.of(
               makeElevSparkFlex(pos, "SparkFlex(eMin" + sfx + ")[" + offset + "]"), expected));
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // args.add(
-          // Arguments.of(
-              // makeElevTalonFXS(pos, "TalonFXS(eMin" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs Phoenix 6.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // args.add(
-          // Arguments.of(makeElevTalonFX(pos, "TalonFX(eMin" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs Phoenix 6.
+      args.add(
+          Arguments.of(
+              makeElevTalonFXS(pos, "TalonFXS(eMin" + sfx + ")[" + offset + "]"), expected));
+      args.add(
+          Arguments.of(makeElevTalonFX(pos, "TalonFX(eMin" + sfx + ")[" + offset + "]"), expected));
       // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
       // args.add(Arguments.of(makeElevNova(pos, "Nova(eMin" + sfx + ")[" + offset + "]"), expected));
       // End of what needs ThriftyLib.
@@ -607,15 +575,11 @@ public class MechanismLimitTest {
       args.add(
           Arguments.of(
               makeElevSparkFlex(pos, "SparkFlex(eMax" + sfx + ")[" + offset + "]"), expected));
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // args.add(
-          // Arguments.of(
-              // makeElevTalonFXS(pos, "TalonFXS(eMax" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs Phoenix 6.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // args.add(
-          // Arguments.of(makeElevTalonFX(pos, "TalonFX(eMax" + sfx + ")[" + offset + "]"), expected));
-      // End of what needs Phoenix 6.
+      args.add(
+          Arguments.of(
+              makeElevTalonFXS(pos, "TalonFXS(eMax" + sfx + ")[" + offset + "]"), expected));
+      args.add(
+          Arguments.of(makeElevTalonFX(pos, "TalonFX(eMax" + sfx + ")[" + offset + "]"), expected));
       // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
       // args.add(Arguments.of(makeElevNova(pos, "Nova(eMax" + sfx + ")[" + offset + "]"), expected));
       // End of what needs ThriftyLib.
@@ -629,12 +593,8 @@ public class MechanismLimitTest {
     var args = new ArrayList<Arguments>();
     args.add(Arguments.of(makePivotSparkMax(Degrees.of(45), "SparkMax(spos)[" + offset + "]")));
     args.add(Arguments.of(makePivotSparkFlex(Degrees.of(45), "SparkFlex(spos)[" + offset + "]")));
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // args.add(Arguments.of(makePivotTalonFXS(Degrees.of(45), "TalonFXS(spos)[" + offset + "]")));
-    // End of what needs Phoenix 6.
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // args.add(Arguments.of(makePivotTalonFX(Degrees.of(45), "TalonFX(spos)[" + offset + "]")));
-    // End of what needs Phoenix 6.
+    args.add(Arguments.of(makePivotTalonFXS(Degrees.of(45), "TalonFXS(spos)[" + offset + "]")));
+    args.add(Arguments.of(makePivotTalonFX(Degrees.of(45), "TalonFX(spos)[" + offset + "]")));
     // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
     // args.add(Arguments.of(makePivotNova(Degrees.of(45), "Nova(spos)[" + offset + "]")));
     // End of what needs ThriftyLib.

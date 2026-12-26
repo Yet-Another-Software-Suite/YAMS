@@ -9,8 +9,8 @@ import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Inches;
 import static org.wpilib.units.Units.Pounds;
 
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.hardware.TalonFXS;
 import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkMax;
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
@@ -37,8 +37,8 @@ import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
-// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXSWrapper;
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -75,14 +75,10 @@ class DefaultMomentOfInertiaAlertTest {
     return Arrays.stream(new Arguments[] {
       Arguments.of("Spark", (Function<SmartMotorControllerConfig, SmartMotorController>)
           cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)),
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>)
-          // cfg -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)),
-      // End of what needs Phoenix 6.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of("TalonFXS", (Function<SmartMotorControllerConfig, SmartMotorController>)
-          // cfg -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)),
-      // End of what needs Phoenix 6.
+      Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)),
+      Arguments.of("TalonFXS", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)),
       // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
       // Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>)
           // cfg -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),

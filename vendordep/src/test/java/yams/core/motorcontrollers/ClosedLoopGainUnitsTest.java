@@ -16,8 +16,8 @@ import static org.wpilib.units.Units.Second;
 import static org.wpilib.units.Units.Value;
 import static org.wpilib.units.Units.Volts;
 
-// import com.ctre.phoenix6.configs.Slot0Configs; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
+import com.ctre.phoenix6.configs.Slot0Configs;
+import com.ctre.phoenix6.hardware.TalonFX;
 import com.revrobotics.spark.SparkMax;
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
 // import com.thrifty.core.MotorConfig.MPGravityType; // Needs ThriftyLib
@@ -39,7 +39,7 @@ import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -80,18 +80,16 @@ public class ClosedLoopGainUnitsTest {
         .withTelemetry("ClosedLoopGainUnitsTest " + name, TelemetryVerbosity.LOW);
   }
 
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // @Test
-  // void talonGetsArmGainsAsTheyAre() {
-    // final var smc = new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1),
-        // config("TalonFX").withFeedforward(new ArmFeedforward(0.1, 0.2, kVVoltsPerRotationPerSecond, kAVoltsPerRotationPerSecondSquared)));
-    // final Slot0Configs slot0 = new Slot0Configs();
-    // DeviceCreator.refreshConfig(() -> ((TalonFX) smc.getMotorController()).getConfigurator().refresh(slot0, 1.0));
-    // // The Talon works per mechanism rotation, as YAMS does, so nothing is converted.
-    // assertEquals(kVVoltsPerRotationPerSecond, slot0.kV, kTolerance, "kV per rotation per second");
-    // assertEquals(kAVoltsPerRotationPerSecondSquared, slot0.kA, kTolerance, "kA per rotation per second squared");
-  // }
-  // End of what needs Phoenix 6.
+  @Test
+  void talonGetsArmGainsAsTheyAre() {
+    final var smc = new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1),
+        config("TalonFX").withFeedforward(new ArmFeedforward(0.1, 0.2, kVVoltsPerRotationPerSecond, kAVoltsPerRotationPerSecondSquared)));
+    final Slot0Configs slot0 = new Slot0Configs();
+    DeviceCreator.refreshConfig(() -> ((TalonFX) smc.getMotorController()).getConfigurator().refresh(slot0, 1.0));
+    // The Talon works per mechanism rotation, as YAMS does, so nothing is converted.
+    assertEquals(kVVoltsPerRotationPerSecond, slot0.kV, kTolerance, "kV per rotation per second");
+    assertEquals(kAVoltsPerRotationPerSecondSquared, slot0.kA, kTolerance, "kA per rotation per second squared");
+  }
 
   /** Wait for a SPARK's configuration, which is applied asynchronously and stored as floats. */
   private static void assertSpark(double expected, DoubleSupplier actual, String what) throws InterruptedException {
@@ -190,19 +188,17 @@ public class ClosedLoopGainUnitsTest {
     return Meters.of(1).div(kTravelPerMechanismRotation).in(Value);
   }
 
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // @Test
-  // void talonGetsElevatorGainsPerMechanismRotation() {
-    // final var smc = new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), elevatorConfig("TalonFX elevator"));
-    // final Slot0Configs slot0 = new Slot0Configs();
-    // DeviceCreator.refreshConfig(() -> ((TalonFX) smc.getMotorController()).getConfigurator().refresh(slot0, 1.0));
-    // assertEquals(kPVoltsPerMeter / mechanismRotationsPerMeter(), slot0.kP, kTolerance, "kP per mechanism rotation");
-    // assertEquals(kVVoltsPerMeterPerSecond / mechanismRotationsPerMeter(), slot0.kV, kTolerance, "kV per mechanism rotation per second");
-    // assertEquals(kAVoltsPerMeterPerSecondSquared / mechanismRotationsPerMeter(), slot0.kA, kTolerance, "kA per mechanism rotation per second squared");
-    // assertEquals(0.1, slot0.kS, kTolerance, "kS is in volts");
-    // assertEquals(0.2, slot0.kG, kTolerance, "kG is in volts");
-  // }
-  // End of what needs Phoenix 6.
+  @Test
+  void talonGetsElevatorGainsPerMechanismRotation() {
+    final var smc = new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), elevatorConfig("TalonFX elevator"));
+    final Slot0Configs slot0 = new Slot0Configs();
+    DeviceCreator.refreshConfig(() -> ((TalonFX) smc.getMotorController()).getConfigurator().refresh(slot0, 1.0));
+    assertEquals(kPVoltsPerMeter / mechanismRotationsPerMeter(), slot0.kP, kTolerance, "kP per mechanism rotation");
+    assertEquals(kVVoltsPerMeterPerSecond / mechanismRotationsPerMeter(), slot0.kV, kTolerance, "kV per mechanism rotation per second");
+    assertEquals(kAVoltsPerMeterPerSecondSquared / mechanismRotationsPerMeter(), slot0.kA, kTolerance, "kA per mechanism rotation per second squared");
+    assertEquals(0.1, slot0.kS, kTolerance, "kS is in volts");
+    assertEquals(0.2, slot0.kG, kTolerance, "kG is in volts");
+  }
 
   @Test
   void sparkGetsElevatorGainsPerEncoderRotation() throws InterruptedException {

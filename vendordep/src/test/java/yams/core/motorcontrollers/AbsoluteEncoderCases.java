@@ -9,11 +9,11 @@ import static org.wpilib.units.Units.DegreesPerSecondPerSecond;
 import static org.wpilib.units.Units.Milliseconds;
 import static org.wpilib.units.Units.Volts;
 
-// import com.ctre.phoenix6.configs.CANcoderConfiguration; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.CANcoder; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.CANdi; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+import com.ctre.phoenix6.configs.CANcoderConfiguration;
+import com.ctre.phoenix6.hardware.CANcoder;
+import com.ctre.phoenix6.hardware.CANdi;
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.hardware.TalonFXS;
 import com.revrobotics.encoder.DetachedEncoder;
 import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkExtended;
@@ -36,8 +36,8 @@ import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
-// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXSWrapper;
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.PeriodicScheduler;
@@ -62,22 +62,14 @@ final class AbsoluteEncoderCases {
     SPARK_MAX_CAN("SparkMax CAN encoder"),
     /** An absolute encoder a SPARK Flex reads over CAN. */
     SPARK_FLEX_CAN("SparkFlex CAN encoder"),
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // /** A CANcoder on a TalonFX. */
-    // TALONFX_CANCODER("TalonFX CANcoder"),
-    // End of what needs Phoenix 6.
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // /** A CANcoder on a TalonFXS. */
-    // TALONFXS_CANCODER("TalonFXS CANcoder"),
-    // End of what needs Phoenix 6.
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // /** A CANdi on a TalonFX, its encoder wired to PWM1. */
-    // TALONFX_CANDI("TalonFX CANdi"),
-    // End of what needs Phoenix 6.
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // /** A CANdi on a TalonFXS, its encoder wired to PWM1. */
-    // TALONFXS_CANDI("TalonFXS CANdi"),
-    // End of what needs Phoenix 6.
+    /** A CANcoder on a TalonFX. */
+    TALONFX_CANCODER("TalonFX CANcoder"),
+    /** A CANcoder on a TalonFXS. */
+    TALONFXS_CANCODER("TalonFXS CANcoder"),
+    /** A CANdi on a TalonFX, its encoder wired to PWM1. */
+    TALONFX_CANDI("TalonFX CANdi"),
+    /** A CANdi on a TalonFXS, its encoder wired to PWM1. */
+    TALONFXS_CANDI("TalonFXS CANdi"),
     // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
     // /** An absolute encoder wired to a Nova's data port. */
     // NOVA_ABSOLUTE("Nova absolute encoder"),
@@ -114,14 +106,10 @@ final class AbsoluteEncoderCases {
     SPARK_MAX("SparkMax motor encoder"),
     /** A SPARK Flex on its motor's encoder. */
     SPARK_FLEX("SparkFlex motor encoder"),
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // /** A TalonFX on its motor's encoder. */
-    // TALONFX("TalonFX motor encoder"),
-    // End of what needs Phoenix 6.
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // /** A TalonFXS on its motor's encoder. */
-    // TALONFXS("TalonFXS motor encoder"),
-    // End of what needs Phoenix 6.
+    /** A TalonFX on its motor's encoder. */
+    TALONFX("TalonFX motor encoder"),
+    /** A TalonFXS on its motor's encoder. */
+    TALONFXS("TalonFXS motor encoder"),
     /** A Through Bore QuadratureEncoder's quadrature output on a SPARK MAX's alternate encoder port. */
     SPARK_MAX_QUADRATURE("SparkMax quadrature Through Bore"),
     /** A Through Bore QuadratureEncoder's quadrature output on a SPARK Flex's external encoder port. */
@@ -232,40 +220,38 @@ final class AbsoluteEncoderCases {
             encoderOptions.apply(
                 config.withExternalEncoder(absoluteEncoder).withUseExternalFeedbackEncoder(true)));
       }
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // case TALONFX_CANCODER, TALONFX_CANDI -> {
-        // // final TalonFX talon = DeviceCreator.createTalonFX(); // Needs Phoenix 6
-        // if (encoder == QuadratureEncoder.TALONFX_CANDI) {
-          // // final CANdi candi = DeviceCreator.createCANdiFor(talon); // Needs Phoenix 6
-          // config =
-              // config
-                  // .withVendorConfig(CANdiTest.vendorConfig(false, 1, candi))
-                  // .withExternalEncoder(candi);
-        // } else {
-          // config = config.withExternalEncoder(DeviceCreator.createCANcoderFor(talon));
-        // }
-        // yield new TalonFXWrapper(
-            // talon,
-            // DCMotor.getKrakenX60(1),
-            // encoderOptions.apply(config.withUseExternalFeedbackEncoder(true)));
-      // }
-      // case TALONFXS_CANCODER, TALONFXS_CANDI -> {
-        // // final TalonFXS talon = DeviceCreator.createTalonFXS(); // Needs Phoenix 6
-        // if (encoder == QuadratureEncoder.TALONFXS_CANDI) {
-          // // final CANdi candi = DeviceCreator.createCANdiFor(talon); // Needs Phoenix 6
-          // config =
-              // config
-                  // .withVendorConfig(CANdiTest.vendorConfig(true, 1, candi))
-                  // .withExternalEncoder(candi);
-        // } else {
-          // config = config.withExternalEncoder(DeviceCreator.createCANcoderFor(talon));
-        // }
-        // yield new TalonFXSWrapper(
-            // talon,
-            // DCMotor.getNeo(1),
-            // encoderOptions.apply(config.withUseExternalFeedbackEncoder(true)));
-      // }
-      // End of what needs Phoenix 6.
+      case TALONFX_CANCODER, TALONFX_CANDI -> {
+        final TalonFX talon = DeviceCreator.createTalonFX();
+        if (encoder == QuadratureEncoder.TALONFX_CANDI) {
+          final CANdi candi = DeviceCreator.createCANdiFor(talon);
+          config =
+              config
+                  .withVendorConfig(CANdiTest.vendorConfig(false, 1, candi))
+                  .withExternalEncoder(candi);
+        } else {
+          config = config.withExternalEncoder(DeviceCreator.createCANcoderFor(talon));
+        }
+        yield new TalonFXWrapper(
+            talon,
+            DCMotor.getKrakenX60(1),
+            encoderOptions.apply(config.withUseExternalFeedbackEncoder(true)));
+      }
+      case TALONFXS_CANCODER, TALONFXS_CANDI -> {
+        final TalonFXS talon = DeviceCreator.createTalonFXS();
+        if (encoder == QuadratureEncoder.TALONFXS_CANDI) {
+          final CANdi candi = DeviceCreator.createCANdiFor(talon);
+          config =
+              config
+                  .withVendorConfig(CANdiTest.vendorConfig(true, 1, candi))
+                  .withExternalEncoder(candi);
+        } else {
+          config = config.withExternalEncoder(DeviceCreator.createCANcoderFor(talon));
+        }
+        yield new TalonFXSWrapper(
+            talon,
+            DCMotor.getNeo(1),
+            encoderOptions.apply(config.withUseExternalFeedbackEncoder(true)));
+      }
       // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
       // case NOVA_ABSOLUTE, NOVA_CAN -> {
         // // final Nova nova = DeviceCreator.createNova(); // Needs ThriftyLib
@@ -304,13 +290,11 @@ final class AbsoluteEncoderCases {
    * @return The motor controller.
    */
   static SmartMotorController create(RelativeFeedback feedback, SmartMotorControllerConfig config) {
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // if (feedback.talon()) {
-      // return feedback == RelativeFeedback.TALONFX
-          // ? new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), config)
-          // : new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), config);
-    // }
-    // End of what needs Phoenix 6.
+    if (feedback.talon()) {
+      return feedback == RelativeFeedback.TALONFX
+          ? new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), config)
+          : new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), config);
+    }
     // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
     // if (feedback == RelativeFeedback.NOVA || feedback == RelativeFeedback.NOVA_QUADRATURE) {
       // // final Nova nova = DeviceCreator.createNova(); // Needs ThriftyLib
@@ -380,14 +364,12 @@ final class AbsoluteEncoderCases {
    */
   static Angle absoluteAngle(SmartMotorController smc) {
     final Object encoder = smc.getConfig().getExternalEncoder().orElseThrow();
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // if (encoder instanceof CANcoder cancoder) {
-      // return cancoder.getAbsolutePosition().refresh().getValue();
-    // }
-    // if (encoder instanceof CANdi candi) {
-      // return candi.getPWM1Position().refresh().getValue();
-    // }
-    // End of what needs Phoenix 6.
+    if (encoder instanceof CANcoder cancoder) {
+      return cancoder.getAbsolutePosition().refresh().getValue();
+    }
+    if (encoder instanceof CANdi candi) {
+      return candi.getPWM1Position().refresh().getValue();
+    }
     return smc.getExternalEncoderMechanismPosition().orElseThrow();
   }
 
@@ -476,24 +458,22 @@ final class AbsoluteEncoderCases {
     smc.close();
     DeviceCreator.silence(smc);
     final Object encoder = smc.getConfig().getExternalEncoder().orElse(null);
-    // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-    // if (encoder instanceof CANcoder cancoder) {
-      // cancoder.getConfigurator().apply(new CANcoderConfiguration());
-      // cancoder.close();
-    // }
-    // if (encoder instanceof CANdi candi) {
-      // CANdiTest.closeDevices(smc.getMotorController(), candi);
-      // return;
-    // }
-    // if (smc.getMotorController() instanceof TalonFXS talonFXS) {
-      // talonFXS.getConfigurator().apply(new com.ctre.phoenix6.configs.TalonFXSConfiguration());
-      // talonFXS.close();
-    // }
-    // if (smc.getMotorController() instanceof TalonFX talonFX) {
-      // talonFX.getConfigurator().apply(new com.ctre.phoenix6.configs.TalonFXConfiguration());
-      // talonFX.close();
-    // }
-    // End of what needs Phoenix 6.
+    if (encoder instanceof CANcoder cancoder) {
+      cancoder.getConfigurator().apply(new CANcoderConfiguration());
+      cancoder.close();
+    }
+    if (encoder instanceof CANdi candi) {
+      CANdiTest.closeDevices(smc.getMotorController(), candi);
+      return;
+    }
+    if (smc.getMotorController() instanceof TalonFXS talonFXS) {
+      talonFXS.getConfigurator().apply(new com.ctre.phoenix6.configs.TalonFXSConfiguration());
+      talonFXS.close();
+    }
+    if (smc.getMotorController() instanceof TalonFX talonFX) {
+      talonFX.getConfigurator().apply(new com.ctre.phoenix6.configs.TalonFXConfiguration());
+      talonFX.close();
+    }
     // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
     // if (encoder instanceof CanEncoder canEncoder) {
       // canEncoder.close();
