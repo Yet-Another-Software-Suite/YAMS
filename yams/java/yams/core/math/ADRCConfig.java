@@ -213,6 +213,10 @@ public class ADRCConfig implements Cloneable {
     /**
      * Fourth-order plant: three integrations between the voltage and the measurement. Rare; see
      * the class documentation for when this applies.
+     *
+     * <p>Give it a {@link ADRCConfig#withSettlingTime(Time) settling time} of 0.4 s or more at a 20
+     * ms period. At the default 0.2 s it is stable only while {@code b0} is within about 8% of the
+     * mechanism's.
      */
     FOURTH(4, false, false),
     /**

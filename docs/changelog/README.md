@@ -49,6 +49,12 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 
 * ThriftyLib `2027.0.0-alpha-7`. If your robot uses a Thrifty Nova, update ThriftyLib too: run **WPILib: Manage Vendor Libraries**, then **Check for updates (online)**.
 
+### Fixed
+
+* An ADRC with `SystemOrder.THIRD` or `SystemOrder.FOURTH` was unstable at the default settling time. Their feedback gains now take the control period into account. Give a `FOURTH` order loop a settling time of 0.4 s or more. First and second order loops keep their gains.
+* The first rotor acceleration of a simulated elevator that did not start at height 0 was wrong.
+* `DerivativeTimeFilter.derivative(value, dt)` was too large after a call that came before its debounce period was over.
+
 ## 2026.12.18
 
 Released December 18, 2026 ([release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/tag/v2026.12.18)). Download the example robot projects from the release.

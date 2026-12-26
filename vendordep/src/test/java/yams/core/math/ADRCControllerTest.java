@@ -167,6 +167,96 @@ class ADRCControllerTest {
   }
 
   /**
+   * With its default settling time, every order settles at a 20 ms period. Third and fourth order
+   * loops used gains for a controller that runs continuously, and diverged.
+   *
+   * <p>The plant is stepped exactly. {@link Plant}'s substeps leave out a quarter of what a fourth
+   * order plant's input does in one period, more than the default fourth order loop can take.
+   */
+  @ParameterizedTest(name = "order {0}")
+  @ValueSource(ints = {1, 2, 3, 4})
+  void settlesWithTheDefaultSettlingTime(int order) {
+    final double worst = runExactly(initialized(config(order)), order);
+    assertTrue(worst < 1e-3, "order " + order + " should hold 1.0, but was " + worst + " from it");
+  }
+
+  /** A fourth order loop given the 0.4 s its documentation asks for takes a b0 that is 10% off. */
+  @Test
+  void aSlowerFourthOrderLoopTakesAnInexactB0() {
+    for (final double b0 : new double[] {10 / 1.1, 10 / 0.9}) {
+      final double worst = runExactly(controller(4, 0.4, b0), 4);
+      assertTrue(worst < 1e-3, "b0 " + b0 + ": should hold 1.0, but was " + worst + " from it");
+    }
+  }
+
+  /** Hold 1.0 on an exactly stepped plant, returning the largest error over the last second. */
+  private static double runExactly(ADRCController adrc, int order) {
+    final double[] x = new double[order];
+    double worst = 0;
+    for (int step = 0; step < 400; step++) {
+      final double input = 10 * adrc.calculate(x[0], 1.0) - 3;
+      // The Taylor series of a chain of integrators ends, so this is exact for a held input.
+      for (int i = 0; i < order; i++) {
+        double next = input * Math.pow(kDt, order - i) / factorial(order - i);
+        for (int j = i; j < order; j++) {
+          next += x[j] * Math.pow(kDt, j - i) / factorial(j - i);
+        }
+        x[i] = next;
+      }
+      if (step >= 350) {
+        worst = Math.max(worst, Math.abs(x[0] - 1.0));
+      }
+    }
+    return worst;
+  }
+
+  /** Every closed-loop pole of the sampled plant, {@code Ad - Bd K}, is at {@code exp(-wc dt)}. */
+  @ParameterizedTest(name = "order {0}")
+  @ValueSource(ints = {3, 4})
+  void theFeedbackGainsPlaceTheSampledPoles(int order) {
+    for (final double dt : new double[] {0.001, 0.005, 0.02}) {
+      for (final double wc : new double[] {5, 40, 200}) {
+        final var k = ADRCController.computeGains(order, wc, 10, dt).k;
+        final var closed = new org.ejml.simple.SimpleMatrix(order, order);
+        for (int i = 0; i < order; i++) {
+          for (int j = 0; j < order; j++) {
+            closed.set(i, j, (j >= i ? Math.pow(dt, j - i) / factorial(j - i) : 0)
+                - Math.pow(dt, order - i) / factorial(order - i) * k.get(j));
+          }
+        }
+        // Poles on top of each other are too sensitive to compare one by one, so compare what they
+        // add up and multiply to: the trace and the determinant.
+        final double pole = Math.exp(-wc * dt);
+        final String when = "wc " + wc + ", dt " + dt;
+        assertEquals(order * pole, closed.trace(), 1e-9, when);
+        assertEquals(Math.pow(pole, order), closed.determinant(), 1e-9, when);
+      }
+    }
+  }
+
+  private static double factorial(int n) {
+    return n <= 1 ? 1 : n * factorial(n - 1);
+  }
+
+  /** At a slow bandwidth, sampling makes no difference: both sets of feedback gains agree. */
+  @ParameterizedTest(name = "order {0}")
+  @ValueSource(ints = {1, 2, 3, 4})
+  void theFeedbackGainsMatchTheContinuousOnesWhenSlow(int order) {
+    final var continuous = ADRCController.continuousFeedbackGains(order, 0.05);
+    final var discrete = ADRCController.discreteFeedbackGains(order, 0.05, 0.001);
+    for (int i = 0; i < order; i++) {
+      assertEquals(1, discrete.get(i) / continuous.get(i), 1e-3, "gain " + i);
+    }
+  }
+
+  /** First and second order loops, which were stable, keep the gains teams tuned them with. */
+  @Test
+  void firstAndSecondOrderGainsAreUnchanged() {
+    assertArrayEquals(new double[] {20}, ADRCController.computeGains(1, 20, 10, kDt).k.getDDRM().getData(), 1e-12);
+    assertArrayEquals(new double[] {900, 60}, ADRCController.computeGains(2, 30, 10, kDt).k.getDDRM().getData(), 1e-12);
+  }
+
+  /**
    * The general observer, which places its poles by Ackermann's formula and is used when the
    * back-EMF is modeled, gives the same gains as the closed forms for a chain of integrators.
    */
