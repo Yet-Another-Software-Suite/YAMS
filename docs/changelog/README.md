@@ -78,6 +78,9 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 * Java: applying a config that no longer needs the SystemCore's loop, such as one without an LQR, left that loop running on a SPARK or Talon. It's now removed.
 * Java: live tuning `maxAcceleration` on a velocity profile changed its jerk instead. It now changes the acceleration, and starts at the configured value, in C++ too. `setMotionProfileMaxVelocity(...)` no longer changes a velocity profile, which has no maximum velocity, except for a Talon's unused cruise velocity.
 * Java: `withTrapezoidalProfile(maxVelocity, maxAcceleration)` on a config that already had `withTrapezoidalProfile(maxAcceleration, maxJerk)` was still read as an acceleration and a jerk. It now replaces the velocity profile, as in C++. Call `withVelocityTrapezoidalProfile(true)` after it, not before.
+* An ADRC with `SystemOrder.THIRD` or `SystemOrder.FOURTH` was unstable at the default settling time. Their feedback gains now take the control period into account. Give a `FOURTH` order loop a settling time of 0.4 s or more. First and second order loops keep their gains.
+* The first rotor acceleration of a simulated elevator that did not start at height 0 was wrong.
+* `DerivativeTimeFilter.derivative(value, dt)` was too large after a call that came before its debounce period was over.
 
 ## 2026.12.18
 

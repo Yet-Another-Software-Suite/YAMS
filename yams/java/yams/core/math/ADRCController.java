@@ -411,12 +411,79 @@ public class ADRCController {
         : placeObserverPoles(computeExpm(a, dt), c, zEso);
     SimpleMatrix iMinusLc = SimpleMatrix.identity(m).minus(ld.mult(c));
 
-    SimpleMatrix k = new SimpleMatrix(systemOrder, 1);
+    SimpleMatrix k = systemOrder < 3
+        ? continuousFeedbackGains(systemOrder, wc)
+        : discreteFeedbackGains(systemOrder, wc, dt);
+    return new Gains(ld, iMinusLc.mult(computeExpm(a, dt)), iMinusLc.mult(computeBd(a, b, dt)), k, b0,
+        backEmfRate);
+  }
+
+  /**
+   * Feedback gains that place every closed-loop pole at {@code -wc} if the controller ran
+   * continuously: the coefficients of {@code (s + wc)^order}. Sampled every {@code dt}, the loop is
+   * stable only while {@code wc * dt} is small: under 2 for a first order plant, 1 for a second, but
+   * only 0.67 for a third and 0.51 for a fourth.
+   *
+   * @param systemOrder Plant order, 1 through 4.
+   * @param wc          Closed-loop bandwidth, radians per second.
+   * @return Feedback gains, a column.
+   */
+  static SimpleMatrix continuousFeedbackGains(int systemOrder, double wc) {
+    final SimpleMatrix k = new SimpleMatrix(systemOrder, 1);
     for (int i = 1; i <= systemOrder; i++) {
       k.set(systemOrder - i, 0, binomial(systemOrder, i) * Math.pow(wc, i));
     }
-    return new Gains(ld, iMinusLc.mult(computeExpm(a, dt)), iMinusLc.mult(computeBd(a, b, dt)), k, b0,
-        backEmfRate);
+    return k;
+  }
+
+  /**
+   * Feedback gains that place every closed-loop pole at {@code exp(-wc * dt)}, so the sampled loop
+   * is stable at any bandwidth: Ackermann's formula on a chain of integrators whose input is held
+   * between samples. They approach {@link #continuousFeedbackGains} as {@code wc * dt} shrinks.
+   *
+   * <p>The default settling time at a 20 ms period gives a third order plant a {@code wc * dt} of
+   * 0.8 and a fourth order plant 1.0, past what the continuous gains can take.
+   *
+   * @param systemOrder Plant order, 1 through 4.
+   * @param wc          Closed-loop bandwidth, radians per second.
+   * @param dt          Control period, seconds.
+   * @return Feedback gains, a column.
+   */
+  static SimpleMatrix discreteFeedbackGains(int systemOrder, double wc, double dt) {
+    final int n = systemOrder;
+    // Work in units of the control period, which keeps the matrices well scaled at any period. The
+    // chain sampled every period: a[i][j] = 1 / (j - i)!, b[i] = 1 / (n - i)!.
+    final SimpleMatrix a = new SimpleMatrix(n, n);
+    final SimpleMatrix b = new SimpleMatrix(n, 1);
+    for (int i = 0; i < n; i++) {
+      double term = 1;
+      for (int j = i; j < n; j++) {
+        a.set(i, j, term);
+        term /= j - i + 1;
+      }
+      b.set(i, 0, term);
+    }
+    // (a - z I)^n, the characteristic polynomial with every pole at z = exp(-wc dt).
+    final SimpleMatrix shifted = a.copy();
+    for (int i = 0; i < n; i++) {
+      shifted.set(i, i, -Math.expm1(-wc * dt));
+    }
+    final SimpleMatrix controllability = new SimpleMatrix(n, n);
+    SimpleMatrix column = b;
+    SimpleMatrix polynomial = SimpleMatrix.identity(n);
+    for (int i = 0; i < n; i++) {
+      controllability.setColumn(i, 0, column.getDDRM().getData());
+      column = a.mult(column);
+      polynomial = polynomial.mult(shifted);
+    }
+    final SimpleMatrix last = new SimpleMatrix(n, 1);
+    last.set(n - 1, 0, 1.0);
+    final SimpleMatrix k = polynomial.transpose().mult(controllability.transpose().solve(last));
+    // Back to seconds: the gain on the i-th derivative is per period^(n - i).
+    for (int i = 0; i < n; i++) {
+      k.set(i, 0, k.get(i) / Math.pow(dt, n - i));
+    }
+    return k;
   }
 
   /**

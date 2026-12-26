@@ -58,6 +58,10 @@ public class DerivativeTimeFilter {
    * Prevent the filter from being called too often.
    */
   private Time   debouncePeriod = Seconds.of(0.02);
+  /**
+   * Time given to {@link #derivative(double, Time)} since {@link #last} was taken.
+   */
+  private double pendingMicroseconds = 0;
 
   /**
    * Create a derivative filter with an initial value
@@ -98,8 +102,11 @@ public class DerivativeTimeFilter {
    *           be incorrect
    */
   public double derivative(double current, Time dt) {
+    // A call the debouncer swallows leaves last where it was, so the next one spans both.
+    pendingMicroseconds += dt.in(Microseconds);
     if (debouncer.advanceIfElapsed(debouncePeriod.in(Seconds))) {
-      double derivative = (current - last) / dt.in(Microseconds);
+      double derivative = (current - last) / pendingMicroseconds;
+      pendingMicroseconds = 0;
       last = current;
       value = derivative;
       return derivative;

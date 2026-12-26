@@ -110,7 +110,8 @@ public class ElevatorSimSupplier implements SimSupplier {
     pos = sim::getPosition;
     mps = sim::getVelocity;
     simPeriod = config.getSimulationPeriod();
-    mpsps = new DerivativeTimeFilter(pos.get(), simPeriod);
+    // It differentiates the rotor's velocity, so it starts from rest and not from the height.
+    mpsps = new DerivativeTimeFilter(0, simPeriod);
     // Based off comment from https://github.com/wpilibsuite/allwpilib/issues/8691
     supplyCurrentFilter = LinearFilter.singlePoleIIR(Milliseconds.of(100).in(Seconds), simPeriod.in(Seconds));
   }
