@@ -740,9 +740,12 @@ void SparkWrapper::ApplyExternalEncoder(const SmartMotorControllerConfig& config
   const auto wrappingMin = config.GetWrappingMin();
   const auto wrappingMax = config.GetWrappingMax();
   const auto inverted = config.GetExternalEncoderInverted();
-  // Zero offsets are in [0, 1) rotations of the encoder.
-  const double zeroOffsetRotations =
-      zeroOffset ? wpi::math::InputModulus(zeroOffset->value() * mechToEncoder, 0.0, 1.0) : 0.0;
+  // The config's zero offset is what the encoder reads at zero, inversion included. REVLib takes it
+  // as if the encoder were not inverted, in [0, 1) rotations. Only the value sent to the device
+  // changes sign.
+  const double signedZeroOffset =
+      zeroOffset ? zeroOffset->value() * mechToEncoder * (inverted.value_or(false) ? -1.0 : 1.0) : 0.0;
+  const double zeroOffsetRotations = signedZeroOffset - std::floor(signedZeroOffset);
 
   rev::detached::DetachedEncoder* detached = nullptr;
   if (auto* p = std::any_cast<rev::detached::DetachedEncoder*>(&*enc)) detached = *p;

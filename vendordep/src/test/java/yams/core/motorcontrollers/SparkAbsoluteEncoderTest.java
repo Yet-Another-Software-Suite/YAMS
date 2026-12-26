@@ -112,6 +112,23 @@ public class SparkAbsoluteEncoderTest {
     sparkMax.close();
   }
 
+  /** A SPARK takes a zero offset of 0 to 1 rotation, so 450 degrees is sent as 90. */
+  @Test
+  void testZeroOffsetPastARotationIsWrapped() throws InterruptedException {
+    SparkMax sparkMax = DeviceCreator.createSparkMax();
+    SmartMotorControllerConfig config =
+        baseConfig()
+            .withExternalEncoder(sparkMax.getAbsoluteEncoder())
+            .withExternalEncoderZeroOffset(Rotations.of(1.25))
+            .withClosedLoopController(4, 0, 0);
+    SparkWrapper wrapper = new SparkWrapper(sparkMax, DCMotor.getNEO(1), config);
+    assertTrue(
+        AbsoluteEncoderCases.eventually(
+            () -> Math.abs(sparkMax.configAccessor.absoluteEncoder.getZeroOffset() - 0.25) < 1e-6),
+        "zero offset sent to " + wrapper.getName());
+    sparkMax.close();
+  }
+
   @Test
   void testExceptionWhenWrappingARangeTheEncoderCannotRead() {
     // The range offset moves the encoder's range from [-1, 0) to [0, 1) rotations.
