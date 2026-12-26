@@ -17,6 +17,9 @@ on:
         description: "Build even if master has not changed since the last dev build"
         default: false
 
+permissions:
+  contents: read
+
 concurrency:
   group: dev-build
   cancel-in-progress: false
@@ -39,12 +42,14 @@ jobs:
       # every dev build has its own version and Gradle never reuses a cached older one.
       - name: Compare master with the last dev build
         id: check
+        env:
+          FORCE: ${{ inputs.force }}
         run: |
           SHA="${GITHUB_SHA::7}"
           echo "version=$(date -u +%Y.%m.%d)-dev.$SHA" >> "$GITHUB_OUTPUT"
           LAST=$(curl -fsS -A yass-dev-ci "$DEV_URL/yams_commands2.json" | jq -r .version || true)
           echo "Last dev build: ${LAST:-none}, master: $SHA"
-          if [ "${{ inputs.force }}" = "true" ] || [ "${LAST##*.}" != "$SHA" ]; then
+          if [ "$FORCE" = "true" ] || [ "${LAST##*.}" != "$SHA" ]; then
             echo "build=true" >> "$GITHUB_OUTPUT"
           else
             echo "No changes since the last dev build."
@@ -73,7 +78,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Configure git safe directory
-        run: git config --global --add safe.directory /__w/${{ github.event.repository.name }}/${{ github.event.repository.name }}
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Install toolchain
         run: ./gradlew installSystemCoreToolchain
         working-directory: vendordep
@@ -102,7 +107,9 @@ jobs:
           - os: macos-15
             artifact-name: macos
             gradlew: ./gradlew
-            architecture: aarch64
+            # The name the macOS runner stores its own JDK 25 under. With aarch64, setup-java
+            # misses that JDK and downloads one from Adoptium on every run.
+            architecture: arm64
             build-options: "-Ponlyosxuniversal"
     runs-on: ${{ matrix.os }}
     env:
@@ -211,7 +218,7 @@ jobs:
 
       - name: Check the dev build is served
         run: |
-          v="${{ needs.changes.outputs.version }}"
+          v="$releaseVersion"
           for variant in commands2 commands3; do
             curl -fsS -A yass-dev-ci "$DEV_URL/yams_${variant}.json" | jq -e --arg v "$v" '.version == $v'
             curl -fsS -A yass-dev-ci -o /dev/null "$DEV_URL/yams/YAMS-$variant/$v/YAMS-$variant-$v.pom"
