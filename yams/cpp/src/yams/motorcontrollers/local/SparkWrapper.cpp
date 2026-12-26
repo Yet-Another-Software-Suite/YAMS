@@ -8,6 +8,7 @@
 #include <rev/SplineEncoder.h>
 #include <rev/config/DetachedEncoderConfig.h>
 #include <rev/config/MAXMotionConfig.h>
+#include <rev/sim/REVPlant.h>
 #include <rev/sim/REVSim.h>
 
 #include <algorithm>
@@ -864,6 +865,10 @@ void SparkWrapper::SetupSimulation() {
     // battery would replace it with one that has only the SPARKs' current.
     rev::sim::REVSim::AutoWriteRobotControllerVoltage(false);
     m_sparkSim.emplace(m_spark, &m_motor);
+    // YAMS's mechanism simulation moves the motor, not one of REVLib's plants, and the SPARK heats
+    // up from its current, so its own over-temperature fault can trip.
+    m_sparkSim->SetPlant(rev::sim::REVPlant::None());
+    m_sparkSim->SetTemperatureSimEnabled(true);
   }
 
   if (auto startPos = m_config->GetStartingPosition()) {

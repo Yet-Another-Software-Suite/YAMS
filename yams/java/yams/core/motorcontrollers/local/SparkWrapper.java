@@ -27,6 +27,7 @@ import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
 import com.revrobotics.encoder.DetachedEncoder;
 import com.revrobotics.encoder.config.DetachedEncoderConfig;
+import com.revrobotics.sim.REVPlant;
 import com.revrobotics.sim.REVSim;
 import com.revrobotics.sim.SparkAbsoluteEncoderSim;
 import com.revrobotics.sim.SparkFlexExternalEncoderSim;
@@ -335,6 +336,10 @@ public class SparkWrapper extends SmartMotorController {
         // battery would replace it with one that has only the SPARKs' current.
         REVSim.autoWriteRobotControllerVoltage(false);
         sparkSim = Optional.of(new SparkSim(m_spark, m_motor));
+        // YAMS's mechanism simulation moves the motor, not one of REVLib's plants, and the SPARK heats
+        // up from its current, so its own over-temperature fault can trip.
+        sparkSim.get().setPlant(REVPlant.none());
+        sparkSim.get().setTemperatureSimEnabled(true);
         m_dcMotorSim = Optional.of(new DCMotorSim(Models.angularPositionFromPhysicalConstants(m_motor, m_config.getMOI(), m_config.getGearing().getMechanismToRotorRatio()), m_motor));
         setSimSupplier(new DCMotorSimSupplier(m_dcMotorSim.get(), this));
         m_defaultMomentOfInertiaAlert.set(!m_config.isMomentOfInertiaConfigured());
