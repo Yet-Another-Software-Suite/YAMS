@@ -10,7 +10,7 @@ namespace yams::math {
 
 DerivativeTimeFilter::DerivativeTimeFilter(double initial, wpi::units::second_t debouncerPeriod)
     : m_last(initial),
-      m_lastFpgaTime_us(wpi::RobotController::GetTime()),
+      m_lastTimeNanos(wpi::RobotController::GetTime()),
       m_debouncePeriod(debouncerPeriod) {
   m_debouncer.Start();
 }
@@ -32,11 +32,11 @@ double DerivativeTimeFilter::Derivative(double current, wpi::units::second_t dt)
 
 double DerivativeTimeFilter::Derivative(double current) {
   if (m_debouncer.HasElapsed(m_debouncePeriod)) {
-    uint64_t currentFpgaTime_us = wpi::RobotController::GetTime();
+    int64_t currentTimeNanos = wpi::RobotController::GetTime();
     double deriv = Derivative(
         current,
-        wpi::units::microsecond_t{static_cast<double>(currentFpgaTime_us - m_lastFpgaTime_us)});
-    m_lastFpgaTime_us = currentFpgaTime_us;
+        wpi::units::nanosecond_t{static_cast<double>(currentTimeNanos - m_lastTimeNanos)});
+    m_lastTimeNanos = currentTimeNanos;
     return deriv;
   }
   return m_value;

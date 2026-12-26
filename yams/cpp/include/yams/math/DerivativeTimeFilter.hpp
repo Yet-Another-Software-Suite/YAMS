@@ -57,7 +57,7 @@ class DerivativeTimeFilter {
 
  private:
   double m_last{0.0};
-  uint64_t m_lastFpgaTime_us{0};
+  int64_t m_lastTimeNanos{0};
   double m_value{0.0};
   wpi::Timer m_debouncer;
   wpi::units::second_t m_debouncePeriod{0.02};

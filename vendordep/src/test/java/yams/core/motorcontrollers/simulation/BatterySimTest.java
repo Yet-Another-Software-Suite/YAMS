@@ -5,6 +5,7 @@ package yams.core.motorcontrollers.simulation;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.KilogramSquareMeters;
 import static org.wpilib.units.Units.MilliOhms;
@@ -147,6 +148,7 @@ public class BatterySimTest {
       smc.setupSimulation();
       subsys.testRunning = true;
     }
+    assumeFalse(smcs.isEmpty(), "Needs a motor controller, and no vendor is in the build");
     return smcs;
   }
 
