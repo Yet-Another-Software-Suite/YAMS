@@ -43,4 +43,23 @@ class DerivativeTimeFilterTest {
     nanos.addAndGet(25_000_000L);
     assertEquals(3, filter.derivative(3 * 0.02, Milliseconds.of(20)) * Seconds.of(1).in(Microseconds), 1e-6);
   }
+
+  /** A call a moment too early is not counted, so the next one covers the time of both. */
+  @Test
+  void countsTheTimeOfACallThatCameTooEarly() {
+    final AtomicLong nanos = new AtomicLong(1_000_000_000L);
+    RobotController.setTimeSource(nanos::get);
+    final DerivativeTimeFilter filter = new DerivativeTimeFilter(0, Milliseconds.of(20));
+    double time = 0;
+    double last = 0;
+    // 3 units per second, called every 20 ms, but the first call comes 1 ms early.
+    for (final double at : new double[] {0.019, 0.039, 0.059, 0.079}) {
+      nanos.addAndGet(Math.round((at - time) * 1e9));
+      time = at;
+      last = filter.derivative(3 * at, Milliseconds.of(at < 0.02 ? 19 : 20));
+      if (at > 0.02) {
+        assertEquals(3, last * Seconds.of(1).in(Microseconds), 1e-6, "at " + at + " s");
+      }
+    }
+  }
 }

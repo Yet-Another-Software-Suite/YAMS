@@ -15,6 +15,9 @@ on:
         description: "Build and release the C++ library (always on when Publish to WPILib is checked)"
         default: true
 
+permissions:
+  contents: read
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   # Publishing to WPILib always includes the C++ library, regardless of the buildCpp input.
@@ -42,7 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Configure git safe directory
-        run: git config --global --add safe.directory /__w/${{ github.event.repository.name }}/${{ github.event.repository.name }}
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Install toolchain
         run: ./gradlew installSystemCoreToolchain
         working-directory: vendordep
@@ -68,7 +71,9 @@ jobs:
           - os: macos-15
             artifact-name: macos
             gradlew: ./gradlew
-            architecture: aarch64
+            # The name the macOS runner stores its own JDK 25 under. With aarch64, setup-java
+            # misses that JDK and downloads one from Adoptium on every run.
+            architecture: arm64
             build-options: "-Ponlyosxuniversal"
     runs-on: ${{ matrix.os }}
     env:
@@ -164,6 +169,15 @@ jobs:
     environment:
       name: github-pages
     steps:
+      # The version becomes part of file names, URLs and a git tag, and the steps that open the WPILib
+      # pull requests put it in a shell command.
+      - name: Check the release version
+        run: |
+          if [[ ! "$releaseVersion" =~ ^[0-9A-Za-z][0-9A-Za-z._-]*$ ]]; then
+            echo "::error::The release version may only contain letters, digits, dots, underscores and hyphens."
+            exit 1
+          fi
+
       - run: git config --global user.name "thenetworkgrinch" && git config --global user.email "thenetworkgrinch@noreply.users.github.com"
 
       # Full history for the release tag and notes, but blob:none skips file contents outside the
@@ -193,7 +207,7 @@ jobs:
       # Without -f, this fails if the tag already exists instead of overwriting it.
       - name: Create and push release tag
         run: |
-          TAG="v${{ inputs.releaseVersion }}"
+          TAG="v$releaseVersion"
           git tag "$TAG" ${{ github.sha }}
           git push origin "refs/tags/$TAG"
 
@@ -234,7 +248,7 @@ jobs:
           cp -r releases/. "$offline/maven/"
           cp yams_commands2.json yams_commands3.json "$offline/vendordeps/"
           cd "$offline"
-          zip -r ${{ github.workspace }}/release-artifacts/${{ inputs.releaseVersion }}-YAMS-Offline.zip maven/ vendordeps/
+          zip -r "${{ github.workspace }}/release-artifacts/$releaseVersion-YAMS-Offline.zip" maven/ vendordeps/
 
       # The CDN (cdn.yassrobotics.com) is the home of every release. Gradle's maven-metadata.xml
       # files list only this version, so add it to the history the CDN already has.
@@ -248,7 +262,7 @@ jobs:
         run: |
           cd ${{ env.workingDirectory }}/build/maven
           for variant in commands2 commands3; do
-            cp "yams_${variant}.json" "yams_${variant}-${{ inputs.releaseVersion }}.json"
+            cp "yams_${variant}.json" "yams_${variant}-$releaseVersion.json"
             cp "yams_${variant}.json" "${{ github.workspace }}/release-artifacts/yams_${variant}.json"
           done
 
@@ -290,7 +304,7 @@ jobs:
       - name: Push to gh-pages
         run: |
           git add -A javadocs doxygen
-          git diff --cached --quiet || git commit -m "API docs for YAMS version ${{ inputs.releaseVersion }}"
+          git diff --cached --quiet || git commit -m "API docs for YAMS version $releaseVersion"
           git push
         working-directory: gh-pages
 
@@ -316,7 +330,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="v${{ inputs.releaseVersion }}"
+          TAG="v$releaseVersion"
           REPO_URL="${{ github.server_url }}/${{ github.repository }}"
           # GradleRIO resolves the WPILib home as wpilib/<wpilibYear>, so the vendordep's wpilibYear
           # names the exact folder the offline zip goes into.
@@ -378,7 +392,8 @@ jobs:
               echo "For C++, [example-cpptest.zip]($DOWNLOAD/example-cpptest.zip) is a complete C++ robot: an arm, a turret, a hood, an elevator, a shooter, and swerve and differential drivetrains."
               echo
             fi
-            # Quoted heredoc so backslashes and backticks stay literal; @WPILIB_YEAR@ is filled in below.
+            # Quoted heredoc so backslashes and backticks stay literal; @WPILIB_YEAR@ and @VERSION@ are
+            # filled in below.
             cat <<'EOF'
           ## Getting started
 
@@ -400,28 +415,28 @@ jobs:
           | Commands v2 | `https://cdn.yassrobotics.com/yams_commands2.json` |
           | Commands v3 | `https://cdn.yassrobotics.com/yams_commands3.json` |
 
-          Pinned to this release: `https://cdn.yassrobotics.com/yams_commands2-${{ inputs.releaseVersion }}.json` and `https://cdn.yassrobotics.com/yams_commands3-${{ inputs.releaseVersion }}.json`.
+          Pinned to this release: `https://cdn.yassrobotics.com/yams_commands2-@VERSION@.json` and `https://cdn.yassrobotics.com/yams_commands3-@VERSION@.json`.
 
           ### Offline
 
-          Download `${{ inputs.releaseVersion }}-YAMS-Offline.zip` from the assets below. It contains a `maven` folder and a `vendordeps` folder that merge into your **@WPILIB_YEAR@** WPILib home folder. The `@WPILIB_YEAR@` folder is created by the matching WPILib installer, so install that first.
+          Download `@VERSION@-YAMS-Offline.zip` from the assets below. It contains a `maven` folder and a `vendordeps` folder that merge into your **@WPILIB_YEAR@** WPILib home folder. The `@WPILIB_YEAR@` folder is created by the matching WPILib installer, so install that first.
 
           **Windows:** extract into `C:\Users\Public\wpilib\@WPILIB_YEAR@`. In File Explorer, right click the zip, choose **Extract All...**, and enter that folder. Or in PowerShell:
 
           ```powershell
-          Expand-Archive -Path "$HOME\Downloads\${{ inputs.releaseVersion }}-YAMS-Offline.zip" -DestinationPath "C:\Users\Public\wpilib\@WPILIB_YEAR@" -Force
+          Expand-Archive -Path "$HOME\Downloads\@VERSION@-YAMS-Offline.zip" -DestinationPath "C:\Users\Public\wpilib\@WPILIB_YEAR@" -Force
           ```
 
           **macOS:** extract into `~/wpilib/@WPILIB_YEAR@`. Finder's double click extracts next to the zip instead, so use Terminal:
 
           ```bash
-          unzip -o ~/Downloads/${{ inputs.releaseVersion }}-YAMS-Offline.zip -d ~/wpilib/@WPILIB_YEAR@
+          unzip -o ~/Downloads/@VERSION@-YAMS-Offline.zip -d ~/wpilib/@WPILIB_YEAR@
           ```
 
           **Linux:** extract into `~/wpilib/@WPILIB_YEAR@`:
 
           ```bash
-          unzip -o ~/Downloads/${{ inputs.releaseVersion }}-YAMS-Offline.zip -d ~/wpilib/@WPILIB_YEAR@
+          unzip -o ~/Downloads/@VERSION@-YAMS-Offline.zip -d ~/wpilib/@WPILIB_YEAR@
           ```
 
           Afterwards you should have `wpilib/@WPILIB_YEAR@/maven/yams/...` and `wpilib/@WPILIB_YEAR@/vendordeps/yams_commands2.json` / `yams_commands3.json`. Then, in VS Code, run **WPILib: Manage Vendor Libraries > Install new libraries (offline)** and pick **Yet Another Mechanism System (Commands v2)** or **(Commands v3)**.
@@ -437,22 +452,23 @@ jobs:
             echo
             printf '%s\n' "$GENERATED"
           } > release-notes.md
-          sed -i "s/@WPILIB_YEAR@/$WPILIB_YEAR/g" release-notes.md
+          sed -i -e "s/@WPILIB_YEAR@/$WPILIB_YEAR/g" -e "s/@VERSION@/$releaseVersion/g" release-notes.md
           cat release-notes.md
 
       # gh release create fails if the release already exists.
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          PUBLISH: ${{ inputs.publish }}
         run: |
-          TAG="v${{ inputs.releaseVersion }}"
-          if [ "${{ inputs.publish }}" = "true" ]; then
+          TAG="v$releaseVersion"
+          if [ "$PUBLISH" = "true" ]; then
             RELEASE_FLAGS="--latest"
           else
             RELEASE_FLAGS="--prerelease"
           fi
           gh release create "$TAG" \
-            --title "YAMS v${{ inputs.releaseVersion }}" \
+            --title "YAMS v$releaseVersion" \
             --notes-file release-notes.md \
             $RELEASE_FLAGS \
             release-artifacts/*
@@ -520,8 +536,10 @@ jobs:
         run: rm -f ~/.ssh/yams-ci
 
       - name: Check the release is served
+        env:
+          releaseVersion: ${{ inputs.releaseVersion }}
         run: |
-          v="${{ inputs.releaseVersion }}"
+          v="$releaseVersion"
           for variant in commands2 commands3; do
             curl -fsS "https://cdn.yassrobotics.com/yams_${variant}.json" | jq -e --arg v "$v" '.version == $v'
             curl -fsS -o /dev/null "https://cdn.yassrobotics.com/yams_${variant}-$v.json"

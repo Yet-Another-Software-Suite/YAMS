@@ -5,6 +5,9 @@ name: Publish Latest Release to WPILib
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
@@ -24,6 +27,10 @@ jobs:
           # prerelease or draft.
           TAG=$(gh release view --repo ${{ github.repository }} --json tagName --jq .tagName)
           echo "Latest release: $TAG"
+          if [[ ! "$TAG" =~ ^v[0-9A-Za-z._-]+$ ]]; then
+            echo "::error::Unexpected characters in the latest release's tag."
+            exit 1
+          fi
           echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout gh-pages branch
@@ -33,11 +40,13 @@ jobs:
           path: gh-pages
 
       - name: Check versioned vendordep JSONs exist
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           for variant in commands2 commands3; do
-            file="gh-pages/yams_${variant}-${{ steps.version.outputs.version }}.json"
+            file="gh-pages/yams_${variant}-$VERSION.json"
             if [ ! -f "$file" ]; then
-              echo "$file not found on gh-pages; was version ${{ steps.version.outputs.version }} released by release.yml?" >&2
+              echo "$file not found on gh-pages; was version $VERSION released by release.yml?" >&2
               exit 1
             fi
           done
