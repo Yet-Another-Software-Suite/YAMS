@@ -19,8 +19,8 @@ import static org.wpilib.units.Units.Seconds;
 // import com.revrobotics.spark.SparkBase; // Needs REVLib
 // import com.revrobotics.spark.SparkFlex; // Needs REVLib
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
-// import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import com.thrifty.canEncoder.CanEncoder;
+import com.thrifty.nova.Nova;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -114,23 +114,21 @@ public class ZeroOffsetTest {
       // return;
     // }
     // End of what needs Phoenix 6.
-    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-    // if (encoder instanceof CanEncoder || smc.getMotorController() instanceof Nova) {
-      // // ThriftyLib keeps the CAN encoder's offset in 1/16384ths of a rotation.
-      // final double[] zeroOffset = new double[1];
-      // assertTrue(
-          // AbsoluteEncoderCases.eventually(
-              // () -> {
-                // zeroOffset[0] =
-                    // encoder instanceof CanEncoder canEncoder
-                        // ? canEncoder.status().getZeroOffset()
-                        // : ((Nova) smc.getMotorController()).status().getAbsOffset();
-                // return Math.abs(zeroOffset[0] - offset) < 1e-3;
-              // }),
-          // name + ": Thrifty zero offset expected " + offset + " but was " + zeroOffset[0]);
-      // return;
-    // }
-    // End of what needs ThriftyLib.
+    if (encoder instanceof CanEncoder || smc.getMotorController() instanceof Nova) {
+      // ThriftyLib keeps the CAN encoder's offset in 1/16384ths of a rotation.
+      final double[] zeroOffset = new double[1];
+      assertTrue(
+          AbsoluteEncoderCases.eventually(
+              () -> {
+                zeroOffset[0] =
+                    encoder instanceof CanEncoder canEncoder
+                        ? canEncoder.status().getZeroOffset()
+                        : ((Nova) smc.getMotorController()).status().getAbsOffset();
+                return Math.abs(zeroOffset[0] - offset) < 1e-3;
+              }),
+          name + ": Thrifty zero offset expected " + offset + " but was " + zeroOffset[0]);
+      return;
+    }
     // Needs REVLib: uncomment with its 2027.1 beta vendordep.
     // if (encoder instanceof DetachedEncoder detachedEncoder) {
       // assertEquals(

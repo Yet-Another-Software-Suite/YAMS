@@ -11,9 +11,7 @@
 // #include <rev/SparkFlex.h>
 // #include <rev/SparkMax.h>
 // End of what needs REVLib.
-// Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-// #include <thrifty/nova/Nova.h>
-// End of what needs ThriftyLib.
+#include <thrifty/nova/Nova.h>
 
 #include <atomic>
 #include <stdexcept>
@@ -37,9 +35,7 @@
 // #include "yams/motorcontrollers/local/A301Wrapper.hpp"
 // #include "yams/motorcontrollers/local/SparkWrapper.hpp"
 // End of what needs REVLib.
-// Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-// #include "yams/motorcontrollers/local/NovaWrapper.hpp"
-// End of what needs ThriftyLib.
+#include "yams/motorcontrollers/local/NovaWrapper.hpp"
 // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
 // #include "yams/motorcontrollers/remote/TalonFXSWrapper.hpp"
 // #include "yams/motorcontrollers/remote/TalonFXWrapper.hpp"
@@ -103,9 +99,7 @@ struct HardwareBundle {
   // std::unique_ptr<ctre::phoenix6::hardware::TalonFXS> talonFXS;
   // std::unique_ptr<ctre::phoenix6::hardware::TalonFX> talonFX;
   // End of what needs Phoenix 6.
-  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-  // std::unique_ptr<thrifty::Nova> nova;
-  // End of what needs ThriftyLib.
+  std::unique_ptr<thrifty::Nova> nova;
 
   // Config must outlive the wrapper; stored here so its address stays stable.
   SmartMotorControllerConfig cfg;
@@ -215,14 +209,12 @@ inline HardwareBundle MakeBundle(const MotorTestParam& param, SmartMotorControll
                                             // MotorForHardware(param.hardware), &bundle.cfg);
   // }
   // End of what needs Phoenix 6.
-  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-  // if (param.hardware == HardwareType::Nova) {
-    // // Thrifty devices take a bus and a CAN ID; only Novas use the Thrifty simulation on bus 0.
-    // bundle.nova = std::make_unique<thrifty::Nova>(0, canId, thrifty::Motor::NEO);
-    // bundle.smc = new local::NovaWrapper(bundle.nova.get(), MotorForHardware(param.hardware),
-                                        // &bundle.cfg);
-  // }
-  // End of what needs ThriftyLib.
+  if (param.hardware == HardwareType::Nova) {
+    // Thrifty devices take a bus and a CAN ID; only Novas use the Thrifty simulation on bus 0.
+    bundle.nova = std::make_unique<thrifty::Nova>(0, canId, thrifty::Motor::NEO);
+    bundle.smc = new local::NovaWrapper(bundle.nova.get(), MotorForHardware(param.hardware),
+                                        &bundle.cfg);
+  }
   if (!bundle.smc) throw std::runtime_error("No vendordep for " + param.name);
 
   bundle.subsystem->SetSMC(bundle.smc);
@@ -254,9 +246,7 @@ inline std::vector<MotorTestParam> AllMotorParams() {
       // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
       // HardwareType::TalonFXS, HardwareType::TalonFX,
       // End of what needs Phoenix 6.
-      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-      // HardwareType::Nova,
-      // End of what needs ThriftyLib.
+      HardwareType::Nova,
       // Needs REVLib: uncomment with its 2027.1 beta vendordep.
       // HardwareType::A301,
       // End of what needs REVLib.

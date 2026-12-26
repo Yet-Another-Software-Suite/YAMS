@@ -39,9 +39,9 @@ import static org.wpilib.units.Units.Volts;
 // import com.revrobotics.spark.config.ClosedLoopConfig; // Needs REVLib
 // import com.revrobotics.spark.config.SparkFlexConfig; // Needs REVLib
 // import com.revrobotics.spark.config.SparkMaxConfig; // Needs REVLib
-// import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
-// import com.thrifty.core.Motor.FeedbackSensorType; // Needs ThriftyLib
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import com.thrifty.canEncoder.CanEncoder;
+import com.thrifty.core.Motor.FeedbackSensorType;
+import com.thrifty.nova.Nova;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.DoubleSupplier;
@@ -70,7 +70,7 @@ import yams.core.motorcontrollers.SmartMotorController.ClosedLoopControllerSlot;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 // import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
-// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.NovaWrapper;
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
 // import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
@@ -349,18 +349,16 @@ public class ContinuousWrappingTest {
         // the mechanism; the SystemCore runs any other wrapping, on any sensor, such as its motor's
         // encoder.
         {
-          // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-          // cases.add(
-              // new Case(
-                  // "Nova" + suffix,
-                  // controller,
-                  // cfg ->
-                      // new NovaWrapper(
-                          // DeviceCreator.createNova(),
-                          // DCMotor.getNeo(1),
-                          // DeviceCreator.withNovaProfile(
-                              // attachedEncoder ? novaWrapping(withEncoder(cfg, FeedbackSensorType.ABS)) : cfg, false))));
-          // End of what needs ThriftyLib.
+          cases.add(
+              new Case(
+                  "Nova" + suffix,
+                  controller,
+                  cfg ->
+                      new NovaWrapper(
+                          DeviceCreator.createNova(),
+                          DCMotor.getNeo(1),
+                          DeviceCreator.withNovaProfile(
+                              attachedEncoder ? novaWrapping(withEncoder(cfg, FeedbackSensorType.ABS)) : cfg, false))));
         }
         // An A301 runs every closed loop on the SystemCore, on its motor's encoder or on its own
         // absolute encoder, on the mechanism.
@@ -414,30 +412,26 @@ public class ContinuousWrappingTest {
       // A Nova with a quadrature encoder on its data port, which is not absolute, or a Thrifty CAN
       // QuadratureEncoder.
       if (systemCore(controller)) {
-        // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-        // cases.add(
-            // new Case(
-                // "Nova " + controller + " with quadrature encoder",
-                // controller,
-                // cfg ->
-                    // new NovaWrapper(
-                        // DeviceCreator.createNova(),
-                        // DCMotor.getNeo(1),
-                        // DeviceCreator.withNovaProfile(cfg.withExternalEncoder(FeedbackSensorType.QUAD)
-                            // .withUseExternalFeedbackEncoder(true), false))));
-        // End of what needs ThriftyLib.
+        cases.add(
+            new Case(
+                "Nova " + controller + " with quadrature encoder",
+                controller,
+                cfg ->
+                    new NovaWrapper(
+                        DeviceCreator.createNova(),
+                        DCMotor.getNeo(1),
+                        DeviceCreator.withNovaProfile(cfg.withExternalEncoder(FeedbackSensorType.QUAD)
+                            .withUseExternalFeedbackEncoder(true), false))));
       }
-      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-      // cases.add(
-          // new Case(
-              // "Nova " + controller + " with CAN encoder",
-              // controller,
-              // cfg ->
-                  // new NovaWrapper(
-                      // DeviceCreator.createNova(),
-                      // DCMotor.getNeo(1),
-                      // DeviceCreator.withNovaProfile(novaWrapping(withEncoder(cfg, DeviceCreator.createCanEncoder())), false))));
-      // End of what needs ThriftyLib.
+      cases.add(
+          new Case(
+              "Nova " + controller + " with CAN encoder",
+              controller,
+              cfg ->
+                  new NovaWrapper(
+                      DeviceCreator.createNova(),
+                      DCMotor.getNeo(1),
+                      DeviceCreator.withNovaProfile(novaWrapping(withEncoder(cfg, DeviceCreator.createCanEncoder())), false))));
       // A CANdi on either Talon, its encoder wired to PWM1.
       final String suffix = " " + controller + " with attached CANdi";
       // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
@@ -538,11 +532,9 @@ public class ContinuousWrappingTest {
                 // detachedEncoder.close();
               // }
               // End of what needs REVLib.
-              // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-              // if (encoder instanceof CanEncoder canEncoder) {
-                // canEncoder.close();
-              // }
-              // End of what needs ThriftyLib.
+              if (encoder instanceof CanEncoder canEncoder) {
+                canEncoder.close();
+              }
             });
     Object motorController = smc.getMotorController();
     // Needs REVLib: uncomment with its 2027.1 beta vendordep.
@@ -576,12 +568,10 @@ public class ContinuousWrappingTest {
       // talonFX.close();
     // }
     // End of what needs Phoenix 6.
-    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-    // if (motorController instanceof Nova nova) {
-      // // A Nova is put back to factory defaults when YAMS configures it, so only close it.
-      // nova.close();
-    // }
-    // End of what needs ThriftyLib.
+    if (motorController instanceof Nova nova) {
+      // A Nova is put back to factory defaults when YAMS configures it, so only close it.
+      nova.close();
+    }
   }
 
   /** Let 10ms of real time pass. */

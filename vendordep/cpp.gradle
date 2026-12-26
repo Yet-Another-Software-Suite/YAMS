@@ -86,7 +86,7 @@ model {
                     source {
                         srcDirs "$rootDir/../yams/cpp/src"
                         include '**/*.cpp'
-                        // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib, Phoenix 6 and ThriftyLib are out
+                        // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib and Phoenix 6 are out
                         // until their beta vendordeps are in. Each vendor's PR adds its JSON back and removes its lines.
                         // REVLib
                         exclude 'yams/motorcontrollers/local/SparkWrapper.cpp'
@@ -94,9 +94,6 @@ model {
                         // Phoenix 6
                         exclude 'yams/motorcontrollers/remote/TalonFXWrapper.cpp'
                         exclude 'yams/motorcontrollers/remote/TalonFXSWrapper.cpp'
-                        // ThriftyLib
-                        exclude 'yams/motorcontrollers/local/NovaWrapper.cpp'
-                        exclude 'yams/motorcontrollers/simulation/NovaSimSupplier.cpp'
                     }
                     exportedHeaders {
                         srcDirs "$rootDir/../yams/cpp/include"
@@ -123,7 +120,7 @@ model {
                 source {
                     srcDir 'src/test/native/cpp'
                     include '**/*.cpp'
-                    // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib, Phoenix 6 and ThriftyLib are out
+                    // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib and Phoenix 6 are out
                     // until their beta vendordeps are in. Each vendor's PR adds its JSON back and removes its lines.
                     // REVLib
                     exclude 'DefaultMomentOfInertiaAlertTest.cpp'
@@ -136,8 +133,6 @@ model {
                     exclude 'TalonWrapperApiTest.cpp'
                     exclude 'TalonWrapperParityTest.cpp'
                     exclude 'mechs/SwerveDriveTest.cpp'
-                    // ThriftyLib
-                    exclude 'NovaWrapperParityTest.cpp'
                 }
                 exportedHeaders {
                     srcDirs 'src/test/native/include'

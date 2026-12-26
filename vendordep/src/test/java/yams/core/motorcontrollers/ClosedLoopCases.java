@@ -12,7 +12,7 @@ import static org.wpilib.units.Units.Volts;
 // import com.revrobotics.spark.SparkFlex; // Needs REVLib
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
 // import com.revrobotics.spark.A301; // Needs REVLib
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import com.thrifty.nova.Nova;
 import java.util.function.BiFunction;
 import java.util.function.DoubleConsumer;
 import java.util.stream.Stream;
@@ -28,7 +28,7 @@ import yams.core.motorcontrollers.SmartMotorController.ClosedLoopControllerSlot;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 // import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
-// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.NovaWrapper;
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
 // import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
@@ -135,15 +135,13 @@ final class ClosedLoopCases {
         // true,
         // (motor, cfg) -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), motor, cfg)),
     // End of what needs Phoenix 6.
-    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-    // new Controller(
-        // "Nova",
-        // DCMotor.getNeo(1),
-        // kRatio,
-        // 2,
-        // false,
-        // (motor, cfg) -> new NovaWrapper(DeviceCreator.createNova(), motor, DeviceCreator.withNovaProfile(cfg, false))),
-    // End of what needs ThriftyLib.
+    new Controller(
+        "Nova",
+        DCMotor.getNeo(1),
+        kRatio,
+        2,
+        false,
+        (motor, cfg) -> new NovaWrapper(DeviceCreator.createNova(), motor, DeviceCreator.withNovaProfile(cfg, false))),
     // Needs REVLib: uncomment with its 2027.1 beta vendordep.
     // new Controller(
         // "A301",

@@ -18,7 +18,7 @@ import static org.wpilib.units.Units.Volts;
 import com.revrobotics.spark.A301;
 // import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
 import com.revrobotics.spark.SparkMax;
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import com.thrifty.nova.Nova;
 import java.util.Arrays;
 import java.util.UUID;
 import java.util.function.Function;
@@ -46,7 +46,7 @@ import yams.core.motorcontrollers.YMotors;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
-// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.NovaWrapper;
 import yams.core.motorcontrollers.local.SparkWrapper;
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.motorcontrollers.simulation.BatterySim;
@@ -122,11 +122,9 @@ public class FollowerSimulationTest {
   // }
   // End of what needs Phoenix 6.
 
-  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
-    // return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false));
-  // }
-  // End of what needs ThriftyLib.
+  private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
+    return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false));
+  }
 
   private static SmartMotorController looseA301(SmartMotorControllerConfig cfg) {
     return new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg));
@@ -278,9 +276,7 @@ public class FollowerSimulationTest {
       // // A Talon's simIterate gives its sim supplier its voltage and steps it every call.
       // Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::talonFX),
       // End of what needs Phoenix 6.
-      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::nova),
-      // End of what needs ThriftyLib.
+      Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::nova),
       Arguments.of("A301", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::looseA301),
     });
   }

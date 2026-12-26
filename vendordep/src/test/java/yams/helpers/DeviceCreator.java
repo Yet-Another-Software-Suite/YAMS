@@ -23,8 +23,8 @@ import static org.wpilib.units.Units.Second;
 // import com.revrobotics.spark.SparkLowLevel.MotorType; // Needs REVLib
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
 // import com.revrobotics.util.CANPorts; // Needs REVLib
-// import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import com.thrifty.canEncoder.CanEncoder;
+import com.thrifty.nova.Nova;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import org.wpilib.hardware.bus.CANPort;
@@ -169,38 +169,36 @@ public class DeviceCreator {
   // }
   // End of what needs Phoenix 6.
 
-  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-  // /**
-   // * Create a Thrifty Nova. Like CTRE devices, every CAN ID of a bus is used before the next bus, so
-   // * no two Novas in a run share a bus and ID until all of them are used.
-   // */
-  // public static Nova createNova() {
-    // final int device = thriftyId.getAndIncrement();
-    // final int idsPerBus = MAX_THRIFTY_ID + 1;
-    // if (device > 0 && device % (idsPerBus * kThriftyBuses) == 0) {
-      // System.err.println("Warning: used every Thrifty device ID on every bus, reusing them");
-    // }
-    // return new Nova(
-        // device / idsPerBus % kThriftyBuses,
-        // device % idsPerBus,
-        // com.thrifty.core.Motor.MotorType.NEO);
-  // }
+  /**
+   * Create a Thrifty Nova. Like CTRE devices, every CAN ID of a bus is used before the next bus, so
+   * no two Novas in a run share a bus and ID until all of them are used.
+   */
+  public static Nova createNova() {
+    final int device = thriftyId.getAndIncrement();
+    final int idsPerBus = MAX_THRIFTY_ID + 1;
+    if (device > 0 && device % (idsPerBus * kThriftyBuses) == 0) {
+      System.err.println("Warning: used every Thrifty device ID on every bus, reusing them");
+    }
+    return new Nova(
+        device / idsPerBus % kThriftyBuses,
+        device % idsPerBus,
+        com.thrifty.core.Motor.MotorType.NEO);
+  }
 
-  // /**
-   // * Create a Thrifty CAN QuadratureEncoder. CAN encoders take their buses and IDs in turn like
-   // * {@link #createNova()}, from a counter of their own, so no two in a run share a bus and ID until
-   // * all of them are used. ThriftyLib's simulation does not link a CAN encoder to a Nova, so it need
-   // * not share the Nova's bus.
-   // */
-  // public static CanEncoder createCanEncoder() {
-    // final int device = thriftyEncoderId.getAndIncrement();
-    // final int idsPerBus = MAX_THRIFTY_ID + 1;
-    // if (device > 0 && device % (idsPerBus * kThriftyBuses) == 0) {
-      // System.err.println("Warning: used every Thrifty CAN encoder ID on every bus, reusing them");
-    // }
-    // return new CanEncoder(device / idsPerBus % kThriftyBuses, device % idsPerBus);
-  // }
-  // End of what needs ThriftyLib.
+  /**
+   * Create a Thrifty CAN QuadratureEncoder. CAN encoders take their buses and IDs in turn like
+   * {@link #createNova()}, from a counter of their own, so no two in a run share a bus and ID until
+   * all of them are used. ThriftyLib's simulation does not link a CAN encoder to a Nova, so it need
+   * not share the Nova's bus.
+   */
+  public static CanEncoder createCanEncoder() {
+    final int device = thriftyEncoderId.getAndIncrement();
+    final int idsPerBus = MAX_THRIFTY_ID + 1;
+    if (device > 0 && device % (idsPerBus * kThriftyBuses) == 0) {
+      System.err.println("Warning: used every Thrifty CAN encoder ID on every bus, reusing them");
+    }
+    return new CanEncoder(device / idsPerBus % kThriftyBuses, device % idsPerBus);
+  }
 
   // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
   // public static Pigeon2 createPigeon2() {
@@ -310,11 +308,9 @@ public class DeviceCreator {
       // talonFX.close();
     // }
     // End of what needs Phoenix 6.
-    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-    // if (motorController instanceof Nova nova) {
-      // nova.close();
-    // }
-    // End of what needs ThriftyLib.
+    if (motorController instanceof Nova nova) {
+      nova.close();
+    }
   }
 
   /**

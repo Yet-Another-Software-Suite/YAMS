@@ -296,9 +296,9 @@ TEST_CASE_METHOD(PivotTestFixture, "PivotTest.HardStops", "[PivotTest]") {
        // {HardwareType::SparkMax, ProfileType::None, "LooseFollowerSparkMax"}},
       // // The follower's closed loop runs on the Nova, which needs a motion profile for its
       // // feedforward.
-      // // {"Nova following a SparkMax", // Needs ThriftyLib
-       // // {HardwareType::SparkMax, ProfileType::None, "LooseLeaderSparkMax"}, // Needs ThriftyLib
-       // // {HardwareType::Nova, ProfileType::Trapezoid, "LooseFollowerNova"}}, // Needs ThriftyLib
+      // {"Nova following a SparkMax",
+       // {HardwareType::SparkMax, ProfileType::None, "LooseLeaderSparkMax"},
+       // {HardwareType::Nova, ProfileType::Trapezoid, "LooseFollowerNova"}},
       // {"SparkMax with an exponential profile following a SparkFlex",
        // {HardwareType::SparkFlex, ProfileType::None, "LooseLeaderSparkFlexExpo"},
        // {HardwareType::SparkMax, ProfileType::Exponential, "LooseFollowerSparkMaxExpo"}},

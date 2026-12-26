@@ -19,7 +19,7 @@ import static org.wpilib.units.Units.Volts;
 import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import com.thrifty.nova.Nova;
 import java.util.Arrays;
 import java.util.function.Function;
 import java.util.stream.Stream;
@@ -45,7 +45,7 @@ import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
-// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.NovaWrapper;
 import yams.core.motorcontrollers.local.SparkWrapper;
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -113,11 +113,9 @@ public class VoltageLiveTuningTest {
   // }
   // End of what needs Phoenix 6.
 
-  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
-    // return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false));
-  // }
-  // End of what needs ThriftyLib.
+  private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
+    return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false));
+  }
 
   private static SmartMotorController a301(SmartMotorControllerConfig cfg) {
     return new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg));
@@ -138,10 +136,8 @@ public class VoltageLiveTuningTest {
         pair("SPARK Flex leading a SPARK MAX", VoltageLiveTuningTest::sparkFlex, cfg -> cfg, VoltageLiveTuningTest::sparkMax),
         // pair("TalonFX leading a SPARK MAX", VoltageLiveTuningTest::talonFX, cfg -> cfg, VoltageLiveTuningTest::sparkMax), // Needs Phoenix 6
         // The leader's closed loop runs on the SystemCore, and so does the Nova follower's.
-        // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-        // pair("SPARK MAX with an exponential profile leading a Nova", VoltageLiveTuningTest::sparkMax, VoltageLiveTuningTest::exponentialProfile,
-            // VoltageLiveTuningTest::nova),
-        // End of what needs ThriftyLib.
+        pair("SPARK MAX with an exponential profile leading a Nova", VoltageLiveTuningTest::sparkMax, VoltageLiveTuningTest::exponentialProfile,
+            VoltageLiveTuningTest::nova),
         // An A301's closed loop always runs on the SystemCore, as a leader or a follower.
         pair("SPARK Flex leading an A301", VoltageLiveTuningTest::sparkFlex, cfg -> cfg, VoltageLiveTuningTest::a301),
         pair("A301 leading a SPARK MAX", VoltageLiveTuningTest::a301, cfg -> cfg, VoltageLiveTuningTest::sparkMax));

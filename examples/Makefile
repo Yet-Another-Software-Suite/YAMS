@@ -51,10 +51,6 @@ DISABLED_REVLIB_PHOENIX6 := advantage_kit \
 	commands3-swerve_skid_detection \
 	commands3-tilt_scaled_odometry
 
-# Need ThriftyLib
-DISABLED_THRIFTYLIB := nova_arm \
-	commands3-nova_arm
-
 # LimelightLib, PathPlannerLib and ChoreoLib have no beta vendordeps yet
 DISABLED_NO_BETA := 2026_Camber \
 	BroncBotz_2025 \
@@ -65,7 +61,7 @@ DISABLED_NO_BETA := 2026_Camber \
 	commands3-BroncBotz_2026 \
 	commands3-WCPCC_2026
 
-DISABLED_PROJECTS := $(DISABLED_REVLIB) $(DISABLED_REVLIB_PHOENIX6) $(DISABLED_THRIFTYLIB) $(DISABLED_NO_BETA)
+DISABLED_PROJECTS := $(DISABLED_REVLIB) $(DISABLED_REVLIB_PHOENIX6) $(DISABLED_NO_BETA)
 EXAMPLE_PROJECTS := $(filter-out $(DISABLED_PROJECTS),$(ALL_EXAMPLE_PROJECTS))
 EXAMPLE3_PROJECTS := $(filter-out $(DISABLED_PROJECTS),$(ALL_EXAMPLE3_PROJECTS))
 # Examples with their own unit tests (a test/ folder). Their tests simulate devices, so CI builds

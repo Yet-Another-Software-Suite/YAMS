@@ -24,7 +24,7 @@ import static org.wpilib.units.Units.Volts;
 import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
-// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import com.thrifty.nova.Nova;
 import java.util.Arrays;
 import java.util.function.Function;
 import java.util.stream.Stream;
@@ -50,7 +50,7 @@ import yams.core.motorcontrollers.SmartMotorController.ClosedLoopControllerSlot;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
-// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+import yams.core.motorcontrollers.local.NovaWrapper;
 import yams.core.motorcontrollers.local.SparkWrapper;
 // import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
 // import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
@@ -128,11 +128,9 @@ public class LooselyCoupledFollowerTest {
   // }
   // End of what needs Phoenix 6.
 
-  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
-    // return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false));
-  // }
-  // End of what needs ThriftyLib.
+  private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
+    return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false));
+  }
 
   private static SmartMotorController a301(SmartMotorControllerConfig cfg) {
     return new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg));
@@ -152,16 +150,12 @@ public class LooselyCoupledFollowerTest {
         // The follower's closed loop runs on the motor controller.
         pair("SPARK MAX following a SPARK Flex", LooselyCoupledFollowerTest::sparkFlex, LooselyCoupledFollowerTest::sparkMax, cfg -> cfg),
         // The follower's closed loop runs on the SystemCore.
-        // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-        // pair("Nova following a SPARK MAX", LooselyCoupledFollowerTest::sparkMax, LooselyCoupledFollowerTest::nova, cfg -> cfg),
-        // End of what needs ThriftyLib.
+        pair("Nova following a SPARK MAX", LooselyCoupledFollowerTest::sparkMax, LooselyCoupledFollowerTest::nova, cfg -> cfg),
         // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
         // pair("SPARK MAX with an exponential profile following a TalonFX", LooselyCoupledFollowerTest::talonFX, LooselyCoupledFollowerTest::sparkMax,
             // LooselyCoupledFollowerTest::exponentialProfile),
         // End of what needs Phoenix 6.
-        // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-        // pair("SPARK MAX with an LQR following a Nova", LooselyCoupledFollowerTest::nova, LooselyCoupledFollowerTest::sparkMax, LooselyCoupledFollowerTest::lqr),
-        // End of what needs ThriftyLib.
+        pair("SPARK MAX with an LQR following a Nova", LooselyCoupledFollowerTest::nova, LooselyCoupledFollowerTest::sparkMax, LooselyCoupledFollowerTest::lqr),
         // An A301's closed loop always runs on the SystemCore, as a leader or a follower.
         pair("A301 following a SPARK MAX", LooselyCoupledFollowerTest::sparkMax, LooselyCoupledFollowerTest::a301, cfg -> cfg),
         pair("SPARK MAX following an A301", LooselyCoupledFollowerTest::a301, LooselyCoupledFollowerTest::sparkMax, cfg -> cfg));
@@ -249,9 +243,7 @@ public class LooselyCoupledFollowerTest {
       // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
       // Arguments.of("TalonFXS", (Function<SmartMotorControllerConfig, SmartMotorController>) LooselyCoupledFollowerTest::talonFXS),
       // End of what needs Phoenix 6.
-      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>) LooselyCoupledFollowerTest::nova),
-      // End of what needs ThriftyLib.
+      Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>) LooselyCoupledFollowerTest::nova),
       Arguments.of("A301", (Function<SmartMotorControllerConfig, SmartMotorController>) LooselyCoupledFollowerTest::a301),
     });
   }
