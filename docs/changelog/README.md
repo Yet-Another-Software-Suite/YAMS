@@ -47,6 +47,7 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 
 ### Changed
 
+* The ADRC and LQR example robots ask each SPARK for its encoder position and velocity every 5ms, not the default 20ms. Both controllers run on the SystemCore, on the SPARK's last reading, and a 20ms old reading could make them oscillate. Do the same on your SPARKs with `withVendorConfig(new SparkMaxConfig().apply(new SignalsConfig().primaryEncoderPositionPeriodMs(5).primaryEncoderVelocityPeriodMs(5)))`. The ADRC shooter also runs its loop every 10ms. See [How do I use ADRC instead of PID?](https://yams.yassrobotics.com/documentation/how-to-tuning/how-do-i-use-adrc) and [How do I use LQR instead of PID?](https://yams.yassrobotics.com/documentation/how-to-tuning/how-do-i-use-lqr).
 * ThriftyLib `2027.0.0-alpha-7`. If your robot uses a Thrifty Nova, update ThriftyLib too: run **WPILib: Manage Vendor Libraries**, then **Check for updates (online)**.
 
 ## 2026.12.18
