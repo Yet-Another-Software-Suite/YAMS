@@ -179,7 +179,7 @@ TalonFXWrapper::TalonFXWrapper(hardware::TalonFX* talon, wpi::math::DCMotor dcMo
     // and simulated as one, its current limits hold the output near its back-EMF, so it can't slow down.
     bool krakenX44 = false;
     for (int i = 1; i <= 4; i++) {
-      if (IsMotor(dcMotor, wpi::math::DCMotor::KrakenX44(i)) || IsMotor(dcMotor, wpi::math::DCMotor::KrakenX44FOC(i))) {
+      if (IsMotor(dcMotor, wpi::math::DCMotor::KrakenX44(i)) || IsMotor(dcMotor, wpi::math::DCMotor::KrakenX44Foc(i))) {
         krakenX44 = true;
       }
     }
@@ -188,7 +188,7 @@ TalonFXWrapper::TalonFXWrapper(hardware::TalonFX* talon, wpi::math::DCMotor dcMo
   }
   // Keep a simulation motor the user chose.
   if (!m_config->GetSimMotor()) m_config->WithSimMotor(dcMotor);
-  // The FOC version of a motor, such as DCMotor::KrakenX60FOC(1), drives it with FOC, and the
+  // The FOC version of a motor, such as DCMotor::KrakenX60Foc(1), drives it with FOC, and the
   // non-FOC version without. Another motor keeps Phoenix's default, FOC.
   m_foc = IsFOCMotor(dcMotor).value_or(true);
 
@@ -658,7 +658,7 @@ void TalonFXWrapper::ApplyExternalEncoder(const SmartMotorControllerConfig& conf
       }
       // The CANcoder reads the wrapping range.
       if (auto max = config.GetWrappingMax(); max)
-        cancoderConfig.MagnetSensor.AbsoluteSensorDiscontinuityPoint = *max;
+        cancoderConfig.MagnetSensor.AbsoluteSensorDiscontinuityPoint = max->value();
       configurator.Apply(cancoderConfig);
     } else if (auto* pp = std::any_cast<hardware::CANdi*>(&*encoder); pp && *pp) {
       m_candi = *pp;
@@ -681,7 +681,7 @@ void TalonFXWrapper::ApplyExternalEncoder(const SmartMotorControllerConfig& conf
           m_talonConfig.Feedback.FeedbackRotorOffset = 0_tr;
         }
         // The CANdi reads the wrapping range.
-        if (auto max = config.GetWrappingMax(); max) pwm.AbsoluteSensorDiscontinuityPoint = *max;
+        if (auto max = config.GetWrappingMax(); max) pwm.AbsoluteSensorDiscontinuityPoint = max->value();
       };
       if (UseCANdiPWM1()) {
         configurePWM(candiConfig.PWM1);
@@ -810,9 +810,9 @@ namespace {
 std::vector<std::pair<wpi::math::DCMotor, wpi::math::DCMotor>> FOCVariants() {
   std::vector<std::pair<wpi::math::DCMotor, wpi::math::DCMotor>> variants;
   for (int i = 1; i <= 4; i++) {
-    variants.emplace_back(wpi::math::DCMotor::KrakenX60(i), wpi::math::DCMotor::KrakenX60FOC(i));
-    variants.emplace_back(wpi::math::DCMotor::KrakenX44(i), wpi::math::DCMotor::KrakenX44FOC(i));
-    variants.emplace_back(wpi::math::DCMotor::Falcon500(i), wpi::math::DCMotor::Falcon500FOC(i));
+    variants.emplace_back(wpi::math::DCMotor::KrakenX60(i), wpi::math::DCMotor::KrakenX60Foc(i));
+    variants.emplace_back(wpi::math::DCMotor::KrakenX44(i), wpi::math::DCMotor::KrakenX44Foc(i));
+    variants.emplace_back(wpi::math::DCMotor::Falcon500(i), wpi::math::DCMotor::Falcon500Foc(i));
   }
   return variants;
 }
@@ -850,7 +850,7 @@ void TalonFXWrapper::CreateMotorSim() {
                                       .value_or(gearing::MechanismGearing::kOne)
                                       .GetMechanismToRotorRatio();
   const auto simMotor = SimulatedMotor();
-  auto plant = wpi::math::Models::SingleJointedArmFromPhysicalConstants(
+  auto plant = wpi::math::Models::AngularPositionFromPhysicalConstants(
       simMotor, m_config->GetMOI(), mechanismToRotor);
   m_motorSim.emplace(plant, simMotor);
   SetSimSupplier(std::make_shared<simulation::DCMotorSimSupplier>(*m_motorSim, *this));
@@ -906,7 +906,7 @@ void TalonFXWrapper::SimIterate() {
     cancoderSim.SetSupplyVoltage(m_simSupplier->GetMechanismSupplyVoltage());
     cancoderSim.SetVelocity(sensorVelocity);
     cancoderSim.SetRawPosition(sensorPosition);
-    cancoderSim.SetMagnetHealth(signals::MagnetHealthValue::Magnet_Green);
+    cancoderSim.SetMagnetHealth(signals::MagnetHealthValue::Green);
   }
   if (m_candi) {
     // Phoenix does not wrap a simulated CANdi's PWM position: report it in the range the CANdi

@@ -115,8 +115,8 @@ public final class EasySwerveModule
         .withMotorInverted(!turningMotorOnBottom)
         .withTelemetry("angleMotor", TelemetryVerbosity.HIGH);
 
-    SmartMotorController drivingSMC = new SparkWrapper(drivingSpark, DCMotor.getNEO(1), drivingConfig);
-    SmartMotorController turningSMC = new SparkWrapper(turningSpark, DCMotor.getNEO(1), turningConfig);
+    SmartMotorController drivingSMC = new SparkWrapper(drivingSpark, DCMotor.getNeo(1), drivingConfig);
+    SmartMotorController turningSMC = new SparkWrapper(turningSpark, DCMotor.getNeo(1), turningConfig);
 
     SwerveModuleConfig moduleConfig = new SwerveModuleConfig(drivingSMC, turningSMC)
         .withLocation(location)

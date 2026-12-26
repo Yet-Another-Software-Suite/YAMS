@@ -21,7 +21,7 @@ import first.robot.subsystems.ShooterSubsystem;
 import first.robot.subsystems.SwerveSubsystem;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.math.util.MathUtil;
 import org.wpilib.tunable.Selectable;
@@ -36,8 +36,8 @@ public class RobotContainer
   private final ShooterSubsystem shooter   = new ShooterSubsystem();
   private final IndexerSubsystem indexer   = new IndexerSubsystem();
   private final SwerveSubsystem  drivebase = new SwerveSubsystem();
-  private final CommandNiDsXboxController driverController   = new CommandNiDsXboxController(0);
-  private final CommandNiDsXboxController operatorController = new CommandNiDsXboxController(1);
+  private final CommandXboxController driverController   = new CommandXboxController(0);
+  private final CommandXboxController operatorController = new CommandXboxController(1);
   Selectable<Command> autChooser;
   SwerveInputStream driveAngularVelocity = SwerveInputStream.of(drivebase.getSwerveDrive(),
                                                                 () -> driverController.getLeftY() * -1,
@@ -165,7 +165,7 @@ public class RobotContainer
 
     // Prevents Swerve Drive from moving by making an X
     driverController.x().whileTrue(drivebase.lock());
-    driverController.back().and(driverController.start()).onTrue(drivebase.zeroGyroWithAllianceCommand());
+    driverController.view().and(driverController.menu()).onTrue(drivebase.zeroGyroWithAllianceCommand());
     // Reset odom on field to known points.
     driverController.getHID().povUp().onTrue(drivebase.resetOdometryCommand(SwerveDrive.Setpoints.robotPoseAtHub));
     driverController.getHID().povDown().onTrue(drivebase.resetOdometryCommand(SwerveDrive.Setpoints.robotPoseAtOutpost));

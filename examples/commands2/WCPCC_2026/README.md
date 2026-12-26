@@ -14,7 +14,7 @@ A port of the West Coast Products 2026 Competitive Concept robot code to WPILib 
 - `frc.util` was removed. Only `GeometryUtil` remains, now at `first.robot.util.GeometryUtil`.
 - The sources now live in `java/` and `deploy/`. The Choreo project and `OutpostAndDepotTrajectory.traj` are unchanged.
 - It was migrated to the WPILib 2027 APIs (`org.wpilib.*`):
-  - Controller: `CommandNiDsXboxController`, with the D-pad reached through `getHID().povUp()/povDown()`.
+  - Controller: `CommandXboxController`, with the D-pad reached through `getHID().povUp()/povDown()`.
   - Driver station: `MatchState`/`RobotState`.
   - Renamed members: `Rotation2d.ZERO`, `ChassisVelocities` and so on.
   - Dashboard: `Tunables.publish` in place of `SmartDashboard.putData`.

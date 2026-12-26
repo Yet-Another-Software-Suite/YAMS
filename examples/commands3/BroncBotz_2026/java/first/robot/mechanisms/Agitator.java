@@ -42,7 +42,7 @@ public class Agitator implements Mechanism {
         .withMomentOfInertia(Inches.of(4), Pounds.of(1))
         .withTelemetry("AgitatorMotor", TelemetryVerbosity.LOW);
 
-    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNEO(1), motorConfig);
+    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNeo(1), motorConfig);
 
     private final FlyWheel agitator = new FlyWheel(new FlyWheelConfig()
         .withTelemetry("Agitator", TelemetryVerbosity.HIGH),
@@ -78,7 +78,7 @@ public class Agitator implements Mechanism {
         agitator.updateTelemetry();
     }
 
-    /** Run in its own Notifier, started in {@code Robot.simulationInit()}. */
+    /** Run in its own Notifier, started in {@code Robot.simulationStart()}. */
     public void simulationPeriodic() {
         agitator.simIterate();
     }

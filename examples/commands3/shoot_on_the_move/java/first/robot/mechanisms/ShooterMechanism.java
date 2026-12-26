@@ -57,7 +57,7 @@ public class ShooterMechanism implements Mechanism {
   private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 15, MotorType.kBrushless);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), smcConfig);
 
   private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
       // The diameter of the flywheel: the size of its drawing, and what turns RPM into surface speed.
@@ -101,7 +101,7 @@ public class ShooterMechanism implements Mechanism {
     shooter.updateTelemetry();
   }
 
-  /** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+  /** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
   public void simulationPeriodic() {
     // Runs the flywheel's physics simulation.
     shooter.simIterate();

@@ -269,7 +269,7 @@ public class TalonFXWrapper extends SmartMotorController {
 
   /** Create the {@link DCMotorSim} for {@link #m_dcmotor}. */
   private DCMotorSim createDCMotorSim() {
-    return new DCMotorSim(Models.singleJointedArmFromPhysicalConstants(m_dcmotor, m_config.getMOI(), m_config.getGearing().getMechanismToRotorRatio()), m_dcmotor);
+    return new DCMotorSim(Models.angularPositionFromPhysicalConstants(m_dcmotor, m_config.getMOI(), m_config.getGearing().getMechanismToRotorRatio()), m_dcmotor);
   }
 
   /**
@@ -518,7 +518,7 @@ public class TalonFXWrapper extends SmartMotorController {
         cancoderSim.setVelocity(m_simSupplier.get().getMechanismVelocity().times(m_config.getExternalEncoderGearing().orElse(MechanismGearing.kOne).getMechanismToRotorRatio()));
         cancoderSim.setRawPosition(m_simSupplier.get().getMechanismPosition().times(m_config.getExternalEncoderGearing().orElse(MechanismGearing.kOne).getMechanismToRotorRatio()).minus(m_config.getExternalEncoderZeroOffset().orElse(Rotations
             .zero())));
-        cancoderSim.setMagnetHealth(MagnetHealthValue.Magnet_Green);
+        cancoderSim.setMagnetHealth(MagnetHealthValue.Green);
       }
       if (m_candi.isPresent()) {
         var candiSim = m_candi.get().getSimState();
@@ -948,7 +948,7 @@ public class TalonFXWrapper extends SmartMotorController {
       });
     }
     m_config.getExponentialProfile().ifPresent(exp -> {
-      m_expoProfile = Optional.of(new ExponentialProfile(exp));
+      m_expoProfileConstraints = Optional.of(exp);
       // A linear profile is in meters; Motion Magic Expo gains are per mechanism rotation.
       final boolean linear = m_config.getLinearClosedLoopControllerUse();
       m_talonConfig.MotionMagic.MotionMagicExpo_kV = (linear ? (-exp.A / exp.B) / m_config.convertToMechanism(MetersPerSecond.of(1)).in(RotationsPerSecond) : (-exp.A / exp.B));
@@ -957,7 +957,7 @@ public class TalonFXWrapper extends SmartMotorController {
       m_positionReq = m_expoPositionReq;
     });
     m_config.getTrapezoidProfile().ifPresent(trap -> {
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(trap));
+      m_trapezoidProfileConstraints = Optional.of(trap);
       if (m_config.getVelocityTrapezoidalProfileInUse()) {
         m_talonConfig.MotionMagic.MotionMagicAcceleration = m_config.getLinearClosedLoopControllerUse() ? m_config.convertToMechanism(Meters.of(trap.maxVelocity)).in(Rotations) : trap.maxVelocity;
         m_talonConfig.MotionMagic.MotionMagicJerk = m_config.getLinearClosedLoopControllerUse() ? m_config.convertToMechanism(Meters.of(trap.maxAcceleration)).in(Rotations) : trap.maxAcceleration;
@@ -1129,7 +1129,7 @@ public class TalonFXWrapper extends SmartMotorController {
           m_talonConfig.Feedback.FeedbackRotorOffset = 0;
         }
         // The encoder reads the wrapping range.
-        config.getWrappingMax().ifPresent(cfg.MagnetSensor::withAbsoluteSensorDiscontinuityPoint);
+        config.getWrappingMax().ifPresent(max -> cfg.MagnetSensor.withAbsoluteSensorDiscontinuityPoint(max.in(Rotations)));
         configurator.apply(cfg);
       } else if (config.getExternalEncoder().get() instanceof CANdi encoder) {
         m_candi = Optional.of((CANdi) config.getExternalEncoder().get());
@@ -1153,7 +1153,7 @@ public class TalonFXWrapper extends SmartMotorController {
             m_talonConfig.Feedback.FeedbackRotorOffset = 0;
           }
           // The encoder reads the wrapping range.
-          config.getWrappingMax().ifPresent(cfg.PWM1::withAbsoluteSensorDiscontinuityPoint);
+          config.getWrappingMax().ifPresent(max -> cfg.PWM1.withAbsoluteSensorDiscontinuityPoint(max.in(Rotations)));
         } else if (useCANdiPWM2()) {
           config.getExternalEncoderInverted().ifPresent(cfg.PWM2::withSensorDirection);
           // Zero offset
@@ -1162,7 +1162,7 @@ public class TalonFXWrapper extends SmartMotorController {
             m_talonConfig.Feedback.FeedbackRotorOffset = 0;
           }
           // The encoder reads the wrapping range.
-          config.getWrappingMax().ifPresent(cfg.PWM2::withAbsoluteSensorDiscontinuityPoint);
+          config.getWrappingMax().ifPresent(max -> cfg.PWM2.withAbsoluteSensorDiscontinuityPoint(max.in(Rotations)));
         } else {
           throw new SmartMotorControllerConfigurationException("CANdi is the external feedback encoder but no PWM input is selected", "The CANdi cannot be used as the feedback sensor!", "withVendorConfig() with the feedback sensor source set to SyncCANdiPWM1 or SyncCANdiPWM2");
         }
@@ -1490,11 +1490,11 @@ public class TalonFXWrapper extends SmartMotorController {
    */
   @Override
   public void setMotionProfileMaxVelocity(LinearVelocity maxVelocity) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints = new Constraints(maxVelocity.in(MetersPerSecond), m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     if (m_config.getVelocityTrapezoidalProfileInUse()) {
       m_talonConfig.MotionMagic.MotionMagicAcceleration = m_config.convertToMechanism(maxVelocity).in(RotationsPerSecond);
@@ -1517,11 +1517,11 @@ public class TalonFXWrapper extends SmartMotorController {
    */
   @Override
   public void setMotionProfileMaxAcceleration(LinearAcceleration maxAcceleration) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints = new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity, maxAcceleration.in(MetersPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     if (m_config.getVelocityTrapezoidalProfileInUse()) {
       m_talonConfig.MotionMagic.MotionMagicJerk = m_config.convertToMechanism(maxAcceleration).in(RotationsPerSecondPerSecond);
@@ -1538,11 +1538,11 @@ public class TalonFXWrapper extends SmartMotorController {
 
   @Override
   public void setMotionProfileMaxVelocity(AngularVelocity maxVelocity) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints = new Constraints(maxVelocity.in(RotationsPerSecond), m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     if (m_config.getVelocityTrapezoidalProfileInUse()) {
       m_talonConfig.MotionMagic.MotionMagicAcceleration = maxVelocity.in(RotationsPerSecond);
@@ -1559,11 +1559,11 @@ public class TalonFXWrapper extends SmartMotorController {
 
   @Override
   public void setMotionProfileMaxAcceleration(AngularAcceleration maxAcceleration) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints = new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity, maxAcceleration.in(RotationsPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     if (m_config.getVelocityTrapezoidalProfileInUse()) {
       m_talonConfig.MotionMagic.MotionMagicJerk = maxAcceleration.in(RotationsPerSecondPerSecond);
@@ -1580,11 +1580,11 @@ public class TalonFXWrapper extends SmartMotorController {
 
   @Override
   public void setMotionProfileMaxJerk(Velocity<AngularAccelerationUnit> maxJerk) {
-    if (m_trapezoidProfile.isPresent()) {
+    if (m_trapezoidProfileConstraints.isPresent()) {
       final Constraints constraints = new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity, maxJerk.in(RotationsPerSecondPerSecond.per(Second)));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfileConstraints = Optional.of(constraints);
     }
     m_talonConfig.MotionMagic.MotionMagicJerk = maxJerk.in(RotationsPerSecondPerSecond.per(Second));
     forceConfigApply();
@@ -1597,7 +1597,7 @@ public class TalonFXWrapper extends SmartMotorController {
 
   @Override
   public void setExponentialProfile(OptionalDouble kV, OptionalDouble kA, Optional<Voltage> maxInput) {
-    if (m_expoProfile.isPresent() && m_config.getExponentialProfile().isPresent()) {
+    if (m_expoProfileConstraints.isPresent() && m_config.getExponentialProfile().isPresent()) {
       var exp = m_config.getExponentialProfile().get();
       // kV and kA are in the profile's units, like its constraints.
       var defaultkV = -exp.A / exp.B;
@@ -1606,7 +1606,7 @@ public class TalonFXWrapper extends SmartMotorController {
       final ExponentialProfile.Constraints constraints = ExponentialProfile.Constraints.fromCharacteristics(maxInput.orElse(Volts.of(defaultMaxInput)).in(Volts), kV.orElse(defaultkV), kA.orElse(defaultkA));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withExponentialProfile(constraints);
-      m_expoProfile = Optional.of(new ExponentialProfile(constraints));
+      m_expoProfileConstraints = Optional.of(constraints);
 
       // A linear profile is in meters; Motion Magic Expo gains are per mechanism rotation.
       final boolean linear = m_config.getLinearClosedLoopControllerUse();

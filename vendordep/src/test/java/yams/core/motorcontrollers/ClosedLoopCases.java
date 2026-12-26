@@ -9,10 +9,10 @@ import static org.wpilib.units.Units.Volts;
 
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.hardware.TalonFXS;
-import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.A301;
-import com.thrifty.nova.Nova;
+// import com.revrobotics.spark.SparkFlex; // Needs REVLib
+// import com.revrobotics.spark.SparkMax; // Needs REVLib
+// import com.revrobotics.spark.A301; // Needs REVLib
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.function.BiFunction;
 import java.util.function.DoubleConsumer;
 import java.util.stream.Stream;
@@ -27,9 +27,9 @@ import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.SmartMotorController.ClosedLoopControllerSlot;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
-import yams.core.motorcontrollers.local.SparkWrapper;
+// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
 import yams.core.motorcontrollers.remote.TalonFXSWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -58,6 +58,9 @@ final class ClosedLoopCases {
 
   /** Period of the robot loop and of the simulation, in seconds. */
   static final double kPeriod = 0.020;
+
+  /** {@link #kPeriod}, in nanoseconds. */
+  private static final long kPeriodNanos = Math.round(kPeriod * 1e9);
 
   /**
    * A motor controller to test.
@@ -99,20 +102,24 @@ final class ClosedLoopCases {
   }
 
   static final Controller[] kControllers = {
-    new Controller(
-        "SparkMax",
-        DCMotor.getNEO(1),
-        kRatio,
-        4,
-        false,
-        (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkMax(), motor, cfg)),
-    new Controller(
-        "SparkFlex",
-        DCMotor.getNeoVortex(1),
-        kRatio,
-        4,
-        false,
-        (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkFlex(), motor, cfg)),
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // new Controller(
+        // "SparkMax",
+        // DCMotor.getNeo(1),
+        // kRatio,
+        // 4,
+        // false,
+        // (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkMax(), motor, cfg)),
+    // End of what needs REVLib.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // new Controller(
+        // "SparkFlex",
+        // DCMotor.getNeoVortex(1),
+        // kRatio,
+        // 4,
+        // false,
+        // (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkFlex(), motor, cfg)),
+    // End of what needs REVLib.
     new Controller(
         "TalonFX",
         DCMotor.getKrakenX60(1),
@@ -122,25 +129,29 @@ final class ClosedLoopCases {
         (motor, cfg) -> new TalonFXWrapper(DeviceCreator.createTalonFX(), motor, cfg)),
     new Controller(
         "TalonFXS",
-        DCMotor.getNEO(1),
+        DCMotor.getNeo(1),
         kRatio,
         3,
         true,
         (motor, cfg) -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), motor, cfg)),
-    new Controller(
-        "Nova",
-        DCMotor.getNEO(1),
-        kRatio,
-        2,
-        false,
-        (motor, cfg) -> new NovaWrapper(DeviceCreator.createNova(), motor, DeviceCreator.withNovaProfile(cfg, false))),
-    new Controller(
-        "A301",
-        YMotors.getA301(1),
-        kA301Ratio,
-        4,
-        false,
-        (motor, cfg) -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg))),
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // new Controller(
+        // "Nova",
+        // DCMotor.getNeo(1),
+        // kRatio,
+        // 2,
+        // false,
+        // (motor, cfg) -> new NovaWrapper(DeviceCreator.createNova(), motor, DeviceCreator.withNovaProfile(cfg, false))),
+    // End of what needs ThriftyLib.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // new Controller(
+        // "A301",
+        // YMotors.getA301(1),
+        // kA301Ratio,
+        // 4,
+        // false,
+        // (motor, cfg) -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg))),
+    // End of what needs REVLib.
   };
 
   /** Every motor controller. */
@@ -193,19 +204,7 @@ final class ClosedLoopCases {
     smc.close();
     DeviceCreator.silence(smc);
     Object motorController = smc.getMotorController();
-    if (motorController instanceof SparkMax sparkMax) {
-      sparkMax.close();
-    } else if (motorController instanceof SparkFlex sparkFlex) {
-      sparkFlex.close();
-    } else if (motorController instanceof TalonFXS talonFXS) {
-      talonFXS.close();
-    } else if (motorController instanceof TalonFX talonFX) {
-      talonFX.close();
-    } else if (motorController instanceof Nova nova) {
-      nova.close();
-    } else if (motorController instanceof A301 a301) {
-      a301.close();
-    }
+    DeviceCreator.closeMotorController(motorController);
   }
 
   /**
@@ -244,24 +243,43 @@ final class ClosedLoopCases {
     final double[] time = {0};
     try (PeriodicScheduler scheduler = new PeriodicScheduler()) {
       command.run();
-      final long startNanos = System.nanoTime();
+      final long[] loopStartNanos = {System.nanoTime()};
       scheduler.addPeriodic(
           () -> {
+            if (controller.realTime()) {
+              // The closed loop just commanded a new output, which Phoenix's own thread applies some
+              // milliseconds later. Step the mechanism after that, or it is driven by the last loop's
+              // output. Phoenix then needs the rest of the loop to publish where the mechanism moved
+              // to: stepping at half the loop or later makes some loops run on an old position. The
+              // ADRC oscillates with either delay.
+              waitUntil(loopStartNanos[0] + kPeriodNanos * 3 / 10);
+            }
             simIterate.run();
             time[0] += kPeriod;
             command.run();
             afterLoop.accept(time[0]);
             if (controller.realTime()) {
               // Keep simulated time with the wall clock, rather than wait a whole period after each
-              // step, so Phoenix's clock does not run ahead by the time each step takes.
-              final double behind = time[0] - (System.nanoTime() - startNanos) / 1e9;
-              if (behind > 0) {
-                Timer.delay(Seconds.of(behind));
+              // step, so Phoenix's clock does not run ahead by the time each step takes. After a
+              // stall, such as the first loop loading classes, carry on from now: rushing the next
+              // loops to catch up would run them on a position Phoenix has not had time to update.
+              loopStartNanos[0] += kPeriodNanos;
+              waitUntil(loopStartNanos[0]);
+              if (System.nanoTime() - loopStartNanos[0] > kPeriodNanos / 4) {
+                loopStartNanos[0] = System.nanoTime();
               }
             }
           },
           Seconds.of(kPeriod));
       scheduler.runFor(Seconds.of(seconds));
+    }
+  }
+
+  /** Wait until {@link System#nanoTime()} reaches this, if it has not already. */
+  private static void waitUntil(long nanos) {
+    final double remaining = (nanos - System.nanoTime()) / 1e9;
+    if (remaining > 0) {
+      Timer.delay(Seconds.of(remaining));
     }
   }
 

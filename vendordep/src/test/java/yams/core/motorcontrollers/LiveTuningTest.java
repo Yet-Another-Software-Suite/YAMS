@@ -20,15 +20,15 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.configs.TalonFXSConfiguration;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.hardware.TalonFXS;
-import com.revrobotics.PersistMode;
-import com.revrobotics.ResetMode;
-import com.revrobotics.spark.A301;
-import com.revrobotics.spark.ClosedLoopSlot;
-import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.config.SparkFlexConfig;
-import com.revrobotics.spark.config.SparkMaxConfig;
-import com.thrifty.nova.Nova;
+// import com.revrobotics.PersistMode; // Needs REVLib
+// import com.revrobotics.ResetMode; // Needs REVLib
+// import com.revrobotics.spark.A301; // Needs REVLib
+// import com.revrobotics.spark.ClosedLoopSlot; // Needs REVLib
+// import com.revrobotics.spark.SparkFlex; // Needs REVLib
+// import com.revrobotics.spark.SparkMax; // Needs REVLib
+// import com.revrobotics.spark.config.SparkFlexConfig; // Needs REVLib
+// import com.revrobotics.spark.config.SparkMaxConfig; // Needs REVLib
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -52,9 +52,9 @@ import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.SmartMotorController.ClosedLoopControllerSlot;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
-import yams.core.motorcontrollers.local.SparkWrapper;
+// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
 import yams.core.motorcontrollers.remote.TalonFXSWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -119,20 +119,24 @@ public class LiveTuningTest {
     for (Controller controller : Controller.values()) {
       for (boolean linear : new boolean[] {false, true}) {
         final String suffix = " " + controller + (linear ? " linear" : "");
-        cases.add(
-            new Case(
-                "SparkMax" + suffix,
-                controller,
-                linear,
-                cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), cfg)));
-        cases.add(
-            new Case(
-                "SparkFlex" + suffix,
-                controller,
-                linear,
-                cfg ->
-                    new SparkWrapper(
-                        DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg)));
+        // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+        // cases.add(
+            // new Case(
+                // "SparkMax" + suffix,
+                // controller,
+                // linear,
+                // cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)));
+        // End of what needs REVLib.
+        // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+        // cases.add(
+            // new Case(
+                // "SparkFlex" + suffix,
+                // controller,
+                // linear,
+                // cfg ->
+                    // new SparkWrapper(
+                        // DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg)));
+        // End of what needs REVLib.
         cases.add(
             new Case(
                 "TalonFX" + suffix,
@@ -147,19 +151,23 @@ public class LiveTuningTest {
                 controller,
                 linear,
                 cfg ->
-                    new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNEO(1), cfg)));
-        cases.add(
-            new Case(
-                "Nova" + suffix,
-                controller,
-                linear,
-                cfg -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), DeviceCreator.withNovaProfile(cfg, false))));
-        cases.add(
-            new Case(
-                "A301" + suffix,
-                controller,
-                linear,
-                cfg -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.withoutCurrentLimits(cfg))));
+                    new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)));
+        // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+        // cases.add(
+            // new Case(
+                // "Nova" + suffix,
+                // controller,
+                // linear,
+                // cfg -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false))));
+        // End of what needs ThriftyLib.
+        // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+        // cases.add(
+            // new Case(
+                // "A301" + suffix,
+                // controller,
+                // linear,
+                // cfg -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.withoutCurrentLimits(cfg))));
+        // End of what needs REVLib.
       }
     }
     return cases.stream();
@@ -211,27 +219,36 @@ public class LiveTuningTest {
     // device's previous configuration, so put every device back to factory defaults for the tests
     // that reuse its ID.
     Object motorController = smc.getMotorController();
-    if (motorController instanceof SparkMax sparkMax) {
-      sparkMax.configure(
-          new SparkMaxConfig(), ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
-      sparkMax.close();
-    } else if (motorController instanceof SparkFlex sparkFlex) {
-      sparkFlex.configure(
-          new SparkFlexConfig(), ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
-      sparkFlex.close();
-    } else if (motorController instanceof TalonFXS talonFXS) {
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // if (motorController instanceof SparkMax sparkMax) {
+      // sparkMax.configure(
+          // new SparkMaxConfig(), ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
+      // sparkMax.close();
+    // }
+    // if (motorController instanceof SparkFlex sparkFlex) {
+      // sparkFlex.configure(
+          // new SparkFlexConfig(), ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
+      // sparkFlex.close();
+    // }
+    // if (motorController instanceof A301 a301) {
+      // a301.close();
+    // }
+    // End of what needs REVLib.
+    if (motorController instanceof TalonFXS talonFXS) {
       talonFXS.getConfigurator().apply(new TalonFXSConfiguration());
       talonFXS.close();
-    } else if (motorController instanceof TalonFX talonFX) {
+    }
+    if (motorController instanceof TalonFX talonFX) {
       talonFX.getConfigurator().apply(new TalonFXConfiguration());
       talonFX.close();
-    } else if (motorController instanceof Nova nova) {
-      // The Nova's closed loop runs on the SystemCore, so it holds no gains to put back to
-      // defaults.
-      nova.close();
-    } else if (motorController instanceof A301 a301) {
-      a301.close();
     }
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // if (motorController instanceof Nova nova) {
+      // // The Nova's closed loop runs on the SystemCore, so it holds no gains to put back to
+      // // defaults.
+      // nova.close();
+    // }
+    // End of what needs ThriftyLib.
   }
 
   private static void assertShown(NetworkTable tuning, String key, double expected, String name) {
@@ -249,7 +266,7 @@ public class LiveTuningTest {
   /** The kP on the motor controller itself, in its own units, waiting for an asynchronous apply. */
   private static double deviceKp(SmartMotorController smc, double expected)
       throws InterruptedException {
-    if (smc instanceof NovaWrapper || smc instanceof A301Wrapper) {
+    if (DeviceCreator.isNova(smc) || DeviceCreator.isA301(smc)) {
       // The Nova and A301 have no gains to read back; their closed loops run on the SystemCore with
       // this controller.
       return smc.m_pid.orElseThrow().getP();
@@ -257,11 +274,15 @@ public class LiveTuningTest {
     double kP = Double.NaN;
     for (int i = 0; i < 50; i++) {
       final Object motorController = smc.getMotorController();
-      if (motorController instanceof SparkMax sparkMax) {
-        kP = sparkMax.configAccessor.closedLoop.getP(ClosedLoopSlot.kSlot0);
-      } else if (motorController instanceof SparkFlex sparkFlex) {
-        kP = sparkFlex.configAccessor.closedLoop.getP(ClosedLoopSlot.kSlot0);
-      } else {
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // if (motorController instanceof SparkMax sparkMax) {
+        // kP = sparkMax.configAccessor.closedLoop.getP(ClosedLoopSlot.kSlot0);
+      // }
+      // if (motorController instanceof SparkFlex sparkFlex) {
+        // kP = sparkFlex.configAccessor.closedLoop.getP(ClosedLoopSlot.kSlot0);
+      // }
+      // End of what needs REVLib.
+      if (DeviceCreator.isTalon(smc)) {
         final Slot0Configs slot0 = new Slot0Configs();
         if (motorController instanceof TalonFXS talonFXS) {
           DeviceCreator.refreshConfig(() -> talonFXS.getConfigurator().refresh(slot0, 1.0));
@@ -397,9 +418,9 @@ public class LiveTuningTest {
       // a linear mechanism. The Nova's SystemCore closed loop holds the entered kP as given.
       final double rotationsPerGainUnit = testCase.linear() ? 1 / kCircumferenceMeters : 1;
       final double expectedDeviceKp =
-          smc instanceof SparkWrapper
+          DeviceCreator.isSpark(smc)
               ? 2.5 / (12 * kGearing.getMechanismToRotorRatio() * rotationsPerGainUnit)
-              : smc instanceof NovaWrapper || smc instanceof A301Wrapper ? 2.5 : 2.5 / rotationsPerGainUnit;
+              : DeviceCreator.isNova(smc) || DeviceCreator.isA301(smc) ? 2.5 : 2.5 / rotationsPerGainUnit;
       final double deviceKp = deviceKp(smc, expectedDeviceKp);
       assertTrue(
           Math.abs(deviceKp - expectedDeviceKp) <= 1e-6 * expectedDeviceKp,

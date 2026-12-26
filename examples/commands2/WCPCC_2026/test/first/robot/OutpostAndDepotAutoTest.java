@@ -75,7 +75,7 @@ class OutpostAndDepotAutoTest {
 
     @Test
     void drivesTheRouteWithAndWithoutAnAlliance() {
-        // Simulation starts with an unknown alliance, so Robot.simulationInit() defaults it to blue.
+        // Simulation starts with an unknown alliance, so Robot.simulationStart() defaults it to blue.
         selectAutoAndEnable();
         step(0.1);
         assertNear(initialPose(false), "odometry reset to the blue start (alliance defaulted to blue)");

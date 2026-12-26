@@ -91,7 +91,7 @@ public class Pivot extends SmartPositionalMechanism {
       if (smc.getConfig().getStartingPosition().get().lt(config.getLowerHardLimit().get()) || smc.getConfig().getStartingPosition().get().gt(config.getUpperHardLimit().get())) {
         throw new PivotConfigurationException("Pivot starting angle is outside hard limits", "Cannot create simulation.", "SmartMotorControllerConfig.withStartingPosition(Angle)");
       }
-      m_dcmotorSim = Optional.of(new DCMotorSim(Models.singleJointedArmFromPhysicalConstants(dcMotor, smc.getConfig().getMOI(), smc.getConfig().getGearing().getMechanismToRotorRatio()), dcMotor));
+      m_dcmotorSim = Optional.of(new DCMotorSim(Models.angularPositionFromPhysicalConstants(dcMotor, smc.getConfig().getMOI(), smc.getConfig().getGearing().getMechanismToRotorRatio()), dcMotor));
 
       m_smc.setMechanismSimSupplier(new DCMotorSimSupplier(m_dcmotorSim.get(), smc));
       // Start the simulated pivot where the motor controller starts, as the arm's and elevator's

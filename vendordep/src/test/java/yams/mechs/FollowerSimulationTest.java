@@ -18,7 +18,8 @@ import static org.wpilib.units.Units.Volts;
 import com.revrobotics.spark.A301;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.revrobotics.spark.SparkMax;
-import com.thrifty.nova.Nova;
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import java.util.Arrays;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Stream;
@@ -31,7 +32,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.wpilib.command2.CommandScheduler;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.preferences.Preferences;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import org.wpilib.util.Pair;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.mechanisms.Pivot;
@@ -45,7 +46,7 @@ import yams.core.motorcontrollers.YMotors;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.motorcontrollers.simulation.BatterySim;
@@ -112,16 +113,18 @@ public class FollowerSimulationTest {
   }
 
   private static SmartMotorController sparkMax(SmartMotorControllerConfig cfg) {
-    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), cfg);
+    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg);
   }
 
   private static SmartMotorController talonFX(SmartMotorControllerConfig cfg) {
     return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg);
   }
 
-  private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
-    return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), DeviceCreator.withNovaProfile(cfg, false));
-  }
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
+    // return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false));
+  // }
+  // End of what needs ThriftyLib.
 
   private static SmartMotorController looseA301(SmartMotorControllerConfig cfg) {
     return new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg));
@@ -173,15 +176,7 @@ public class FollowerSimulationTest {
     smc.close();
     DeviceCreator.silence(smc);
     Object motor = smc.getMotorController();
-    if (motor instanceof SparkMax spark) {
-      spark.close();
-    } else if (motor instanceof TalonFX talon) {
-      talon.close();
-    } else if (motor instanceof Nova nova) {
-      nova.close();
-    } else if (motor instanceof A301 a301) {
-      a301.close();
-    }
+    DeviceCreator.closeMotorController(motor);
   }
 
   @Test
@@ -244,14 +239,14 @@ public class FollowerSimulationTest {
         (SmartMotorControllerConfig) config("MechanismLeader").withLooselyCoupledFollowers(follower));
     try {
       // Two NEOs on the pivot.
-      DCMotor two = DCMotor.getNEO(2);
+      DCMotor two = DCMotor.getNeo(2);
       DCMotor mechanism = leader.getMechanismDCMotor();
       assertEquals(two.stallTorque, mechanism.stallTorque, 1e-9);
       assertEquals(two.stallCurrent, mechanism.stallCurrent, 1e-9);
       assertEquals(two.freeCurrent, mechanism.freeCurrent, 1e-9);
       assertEquals(two.freeSpeed, mechanism.freeSpeed, 1e-9);
       // The leader's own motor model is still its own.
-      assertEquals(DCMotor.getNEO(1).stallTorque, leader.getDCMotor().stallTorque, 1e-9);
+      assertEquals(DCMotor.getNeo(1).stallTorque, leader.getDCMotor().stallTorque, 1e-9);
 
       SmartMotorControllerTestSubsystem leaderSubsys = pivot(leader);
       assertTrue(follower.getSimSupplier().orElseThrow() instanceof FollowerSimSupplier);
@@ -275,12 +270,15 @@ public class FollowerSimulationTest {
   }
 
   private static Stream<Arguments> followers() {
-    return Stream.of(
-        Arguments.of("SPARK MAX", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::sparkMax),
-        // A Talon's simIterate gives its sim supplier its voltage and steps it every call.
-        Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::talonFX),
-        Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::nova),
-        Arguments.of("A301", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::looseA301));
+    return Arrays.stream(new Arguments[] {
+      Arguments.of("SPARK MAX", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::sparkMax),
+      // A Talon's simIterate gives its sim supplier its voltage and steps it every call.
+      Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::talonFX),
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // Arguments.of("Nova", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::nova),
+      // End of what needs ThriftyLib.
+      Arguments.of("A301", (Function<SmartMotorControllerConfig, SmartMotorController>) FollowerSimulationTest::looseA301),
+    });
   }
 
   /**
@@ -338,7 +336,7 @@ public class FollowerSimulationTest {
       }
       // The battery while the pivot accelerates, when the motors draw the most.
       if (loops[0] == 5) {
-        trace[20] = RoboRioSim.getVInVoltage();
+        trace[20] = SystemcoreSim.getVInVoltage();
       }
     });
     return trace;
@@ -367,7 +365,7 @@ public class FollowerSimulationTest {
       }
       // The battery while the pivot accelerates, when the motors draw the most.
       if (loops[0] == 5) {
-        trace[20] = RoboRioSim.getVInVoltage();
+        trace[20] = SystemcoreSim.getVInVoltage();
       }
     });
     return trace;
@@ -376,7 +374,7 @@ public class FollowerSimulationTest {
   /** A full battery: BatterySim's draws cleared, and the robot's input voltage back to 12 V. */
   private static void resetBattery() {
     BatterySim.reset();
-    RoboRioSim.setVInVoltage(12.0);
+    SystemcoreSim.setVInVoltage(12.0);
   }
 
   /** Pump a loosely coupled follower's simIterate and telemetry, as robot code does. */
@@ -405,7 +403,7 @@ public class FollowerSimulationTest {
   @Test
   void looseFollowerWithItsOwnFollowerSimulatesEveryMotorOfSparks() throws InterruptedException {
     SmartMotorController reference =
-        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(4), (SmartMotorControllerConfig) unlimitedConfig("FourNeos").withStatorCurrentLimit(Amps.of(80)));
+        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(4), (SmartMotorControllerConfig) unlimitedConfig("FourNeos").withStatorCurrentLimit(Amps.of(80)));
     double[] expected;
     try {
       expected = runToSetpoint(pivot(reference), reference);
@@ -414,16 +412,16 @@ public class FollowerSimulationTest {
     }
     resetBattery();
 
-    SparkMax leaderGearboxFollower = DeviceCreator.createSparkMax();
-    SparkMax looseGearboxFollower = DeviceCreator.createSparkMax();
-    SmartMotorController loose = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(2),
+    // SparkMax leaderGearboxFollower = DeviceCreator.createSparkMax(); // Needs REVLib
+    // SparkMax looseGearboxFollower = DeviceCreator.createSparkMax(); // Needs REVLib
+    SmartMotorController loose = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(2),
         (SmartMotorControllerConfig) ((SmartMotorControllerConfig) unlimitedConfig("LooseTwoNeos").withStatorCurrentLimit(Amps.of(40))).withFollowers(Pair.of(looseGearboxFollower, false)));
-    SmartMotorController leader = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(2),
+    SmartMotorController leader = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(2),
         (SmartMotorControllerConfig) ((SmartMotorControllerConfig) unlimitedConfig("LeaderTwoNeos").withStatorCurrentLimit(Amps.of(40)))
             .withFollowers(Pair.of(leaderGearboxFollower, false))
             .withLooselyCoupledFollowers(loose));
     try {
-      DCMotor four = DCMotor.getNEO(4);
+      DCMotor four = DCMotor.getNeo(4);
       assertEquals(four.stallTorque, leader.getMechanismDCMotor().stallTorque, 1e-9);
       assertEquals(four.stallCurrent, leader.getMechanismDCMotor().stallCurrent, 1e-9);
       assertEquals(four.freeCurrent, leader.getMechanismDCMotor().freeCurrent, 1e-9);
@@ -550,7 +548,7 @@ public class FollowerSimulationTest {
         .withGearing(new MechanismGearing(GearBox.fromReductionStages(60)))
         .withLooselyCoupledFollowers(follower));
     try {
-      DCMotor neo = DCMotor.getNEO(1);
+      DCMotor neo = DCMotor.getNeo(1);
       assertEquals(1.5 * neo.stallTorque, leader.getMechanismDCMotor().stallTorque, 1e-9);
       assertEquals(2 * neo.stallCurrent, leader.getMechanismDCMotor().stallCurrent, 1e-9);
       assertEquals(neo.freeSpeed, leader.getMechanismDCMotor().freeSpeed, 1e-9);
@@ -588,7 +586,7 @@ public class FollowerSimulationTest {
   void beforeTest() {
     offset++;
     MockHardwareExtension.beforeAll();
-    RoboRioSim.setVInVoltage(12.0);
+    SystemcoreSim.setVInVoltage(12.0);
     TestWithScheduler.schedulerStart();
     TestWithScheduler.schedulerClear();
     BatterySim.reset();

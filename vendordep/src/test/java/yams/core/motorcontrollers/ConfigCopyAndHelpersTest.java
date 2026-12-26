@@ -55,7 +55,7 @@ public class ConfigCopyAndHelpersTest {
   @Test
   void elevatorConstraintsAreFinite() {
     ExponentialProfile.Constraints constraints = ExponentialProfilePIDController.createElevatorConstraints(
-        Volts.of(12), DCMotor.getNEO(2), Pounds.of(16), Inches.of(1),
+        Volts.of(12), DCMotor.getNeo(2), Pounds.of(16), Inches.of(1),
         new MechanismGearing(GearBox.fromReductionStages(3, 4)));
     assertTrue(Double.isFinite(constraints.A) && Double.isFinite(constraints.B),
                "The elevator's exponential profile constraints must not be NaN or infinite.");

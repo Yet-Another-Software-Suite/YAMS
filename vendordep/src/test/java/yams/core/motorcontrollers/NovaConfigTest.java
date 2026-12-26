@@ -103,39 +103,39 @@ public class NovaConfigTest {
    */
   @Test
   void feedforwardWithoutAMotionProfileRunsOnTheSystemCore() {
-    final NovaWrapper velocity = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1),
+    final NovaWrapper velocity = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
         config("velocity kS and kV").withFeedforward(new SimpleMotorFeedforward(0.1, 1, 0)));
     assertOnSystemCore(velocity, "a velocity loop's kS and kV");
     assertTrue(feedforwardWithoutProfileAlert(velocity), "a velocity loop's kS and kV alert");
 
-    final NovaWrapper arm = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1),
+    final NovaWrapper arm = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
         config("arm kG").withFeedforward(new ArmFeedforward(0.1, 0.2, 0, 0)));
     assertOnSystemCore(arm, "an arm's kS and kG");
     assertTrue(feedforwardWithoutProfileAlert(arm), "an arm's kS and kG alert");
 
-    final NovaWrapper zero = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1),
+    final NovaWrapper zero = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
         config("zero feedforward").withFeedforward(new SimpleMotorFeedforward(0, 0, 0)));
     assertOnSystemCore(zero, "a feedforward of 0");
     assertTrue(feedforwardWithoutProfileAlert(zero), "a feedforward of 0 alert");
 
-    final NovaWrapper slot1 = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1),
+    final NovaWrapper slot1 = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
         config("slot 1 feedforward").withClosedLoopController(4, 0, 0, ClosedLoopControllerSlot.SLOT_1)
             .withFeedforward(new SimpleMotorFeedforward(0.1, 1, 0), ClosedLoopControllerSlot.SLOT_1));
     assertOnSystemCore(slot1, "a feedforward on SLOT_1");
     assertTrue(feedforwardWithoutProfileAlert(slot1), "a feedforward on SLOT_1 alert");
 
-    final NovaWrapper profiled = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1),
+    final NovaWrapper profiled = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
         config("feedforward with profile").withFeedforward(new ArmFeedforward(0.1, 0.2, 1, 0.1))
             .withTrapezoidalProfile(RotationsPerSecond.of(1), RotationsPerSecondPerSecond.of(2)));
     assertOnNova(profiled, "a profiled feedforward");
     assertFalse(feedforwardWithoutProfileAlert(profiled), "a profiled feedforward alert");
 
-    final NovaWrapper pid = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), config("PID only"));
+    final NovaWrapper pid = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), config("PID only"));
     assertOnNova(pid, "a PID");
     assertFalse(feedforwardWithoutProfileAlert(pid), "a PID alert");
 
     // An exponential profile runs on the SystemCore anyway, so its feedforward isn't the reason.
-    final NovaWrapper exponential = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1),
+    final NovaWrapper exponential = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
         config("exponential profile feedforward").withFeedforward(new SimpleMotorFeedforward(0.1, 1, 0))
             .withExponentialProfile(Volts.of(12), RotationsPerSecond.of(10), RotationsPerSecondPerSecond.of(20)));
     assertOnSystemCore(exponential, "an exponential profile");
@@ -154,7 +154,7 @@ public class NovaConfigTest {
   @Test
   void simulatedNovaAppliesFeedforwardAsTheNovaDoes() throws InterruptedException {
     final Nova nova = DeviceCreator.createNova();
-    final NovaWrapper smc = new NovaWrapper(nova, DCMotor.getNEO(1),
+    final NovaWrapper smc = new NovaWrapper(nova, DCMotor.getNeo(1),
         config("simulated feedforward").withClosedLoopController(0, 0, 0)
             .withFeedforward(new ArmFeedforward(0, 2, 0, 0))
             .withTrapezoidalProfile(RotationsPerSecond.of(1), RotationsPerSecondPerSecond.of(2))
@@ -181,11 +181,11 @@ public class NovaConfigTest {
   @Test
   void systemCoreOptionsNeedTheSystemCoresClosedLoop() {
     assertThrows(SmartMotorControllerConfigurationException.class,
-        () -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), config("temperature cutoff").withTemperatureCutoff(Celsius.of(70))));
+        () -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), config("temperature cutoff").withTemperatureCutoff(Celsius.of(70))));
     assertThrows(SmartMotorControllerConfigurationException.class,
-        () -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), config("maximum voltage").withClosedLoopControllerMaximumVoltage(Volts.of(6))));
+        () -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), config("maximum voltage").withClosedLoopControllerMaximumVoltage(Volts.of(6))));
     // An exponential profile runs on the SystemCore, which applies them.
-    assertDoesNotThrow(() -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1),
+    assertDoesNotThrow(() -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
         config("exponential profile temperature cutoff").withTemperatureCutoff(Celsius.of(70))
             .withExponentialProfile(Volts.of(12), RotationsPerSecond.of(10), RotationsPerSecondPerSecond.of(20))));
   }
@@ -194,7 +194,7 @@ public class NovaConfigTest {
   @Test
   void toleranceIsTheSlotsAllowableError() throws InterruptedException {
     final Nova nova = DeviceCreator.createNova();
-    new NovaWrapper(nova, DCMotor.getNEO(1), config("tolerance").withClosedLoopController(4, 0, 0, ClosedLoopControllerSlot.SLOT_1).withClosedLoopTolerance(Degrees.of(9)));
+    new NovaWrapper(nova, DCMotor.getNeo(1), config("tolerance").withClosedLoopController(4, 0, 0, ClosedLoopControllerSlot.SLOT_1).withClosedLoopTolerance(Degrees.of(9)));
     assertEventually(() -> Math.abs(nova.status().Pid0.getAllowableError() - 0.025) < 1e-6, "slot 0 allowable error");
     assertEventually(() -> Math.abs(nova.status().Pid1.getAllowableError() - 0.025) < 1e-6, "slot 1 allowable error");
   }
@@ -202,13 +202,13 @@ public class NovaConfigTest {
   @Test
   void novaHasTwoSlots() {
     assertThrows(SmartMotorControllerConfigurationException.class,
-        () -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), config("slot 2").withClosedLoopController(4, 0, 0, ClosedLoopControllerSlot.SLOT_2)));
+        () -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), config("slot 2").withClosedLoopController(4, 0, 0, ClosedLoopControllerSlot.SLOT_2)));
   }
 
   @Test
   void slotOneGainsGoToTheNovasSecondSlot() throws InterruptedException {
     final Nova nova = DeviceCreator.createNova();
-    new NovaWrapper(nova, DCMotor.getNEO(1), config("slot 1").withClosedLoopController(6, 0, 0, ClosedLoopControllerSlot.SLOT_1));
+    new NovaWrapper(nova, DCMotor.getNeo(1), config("slot 1").withClosedLoopController(6, 0, 0, ClosedLoopControllerSlot.SLOT_1));
     assertEventually(() -> nova.status().Pid1.getP() == 6, "slot 1 kP on the Nova's slot 1");
     assertEventually(() -> nova.status().Pid0.getP() == 4, "slot 0 kP on the Nova's slot 0");
   }
@@ -216,19 +216,19 @@ public class NovaConfigTest {
   @Test
   void mechanismLimitsAndWrappingAreTheNovas() throws InterruptedException {
     final Nova limited = DeviceCreator.createNova();
-    new NovaWrapper(limited, DCMotor.getNEO(1), config("limits").withSoftLimits(Degrees.of(-90), Degrees.of(45)));
+    new NovaWrapper(limited, DCMotor.getNeo(1), config("limits").withSoftLimits(Degrees.of(-90), Degrees.of(45)));
     assertEventually(() -> limited.status().getSoftLimitEnable(), "soft limits enabled");
     assertEventually(() -> Math.abs(limited.status().getSoftLimitForward() - 0.125) < 1e-6, "forward soft limit in mechanism rotations");
     assertEventually(() -> Math.abs(limited.status().getSoftLimitReverse() + 0.25) < 1e-6, "reverse soft limit in mechanism rotations");
 
     // A Nova wraps an absolute encoder closing its loop by default.
     final Nova notWrapping = DeviceCreator.createNova();
-    new NovaWrapper(notWrapping, DCMotor.getNEO(1),
+    new NovaWrapper(notWrapping, DCMotor.getNeo(1),
         config("not wrapping").withExternalEncoder(DeviceCreator.createCanEncoder()).withUseExternalFeedbackEncoder(true));
     assertEventually(() -> !notWrapping.status().getAbsWrapping(), "no wrapping");
 
     final Nova wrapping = DeviceCreator.createNova();
-    new NovaWrapper(wrapping, DCMotor.getNEO(1),
+    new NovaWrapper(wrapping, DCMotor.getNeo(1),
         config("wrapping").withExternalEncoder(DeviceCreator.createCanEncoder()).withUseExternalFeedbackEncoder(true)
             .withContinuousWrapping(Rotations.of(0), Rotations.of(1)));
     assertEventually(() -> wrapping.status().getAbsWrapping(), "wrapping enabled");
@@ -243,19 +243,19 @@ public class NovaConfigTest {
   @Test
   void wrappingRunsOnTheNovaWhereItCan() throws InterruptedException {
     final Nova halfNova = DeviceCreator.createNova();
-    assertOnNova(new NovaWrapper(halfNova, DCMotor.getNEO(1),
+    assertOnNova(new NovaWrapper(halfNova, DCMotor.getNeo(1),
         config("wrapping -0.5 to 0.5").withExternalEncoder(DeviceCreator.createCanEncoder()).withUseExternalFeedbackEncoder(true)
             .withContinuousWrapping(Rotations.of(-0.5), Rotations.of(0.5))), "wrapping an absolute encoder -0.5 to 0.5");
     assertEventually(() -> halfNova.status().getAbsWrapping(), "the Nova wraps");
     // A swerve azimuth on a Nova, wrapping its motor's encoder seeded from a CANcoder. It has no feedforward: with
     // one, and no motion profile, it would run on the SystemCore.
-    assertOnNova(new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1),
+    assertOnNova(new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
         config("wrapping the motor's encoder").withContinuousWrapping(Rotations.of(-0.5), Rotations.of(0.5))),
         "wrapping the motor's encoder");
-    assertOnSystemCore(new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1),
+    assertOnSystemCore(new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
         config("reading -0.5 to 0.5").withExternalEncoder(DeviceCreator.createCanEncoder()).withUseExternalFeedbackEncoder(true)
             .withWrapping(Rotations.of(-0.5), Rotations.of(0.5))), "an absolute encoder read over -0.5 to 0.5");
-    assertOnSystemCore(new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1),
+    assertOnSystemCore(new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
         config("geared wrapping").withExternalEncoder(DeviceCreator.createCanEncoder()).withUseExternalFeedbackEncoder(true)
             .withExternalEncoderGearing(new MechanismGearing(GearBox.fromReductionStages(2)))
             .withContinuousWrapping(Rotations.of(0), Rotations.of(1))), "wrapping an absolute encoder geared to the mechanism");
@@ -267,7 +267,7 @@ public class NovaConfigTest {
    */
   @Test
   void motorEncoderWrappingTakesTheShortWay() {
-    final NovaWrapper smc = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1),
+    final NovaWrapper smc = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
         config("nearest target").withContinuousWrapping(Rotations.of(-0.5), Rotations.of(0.5))
             .withMomentOfInertia(Inches.of(12), Pounds.of(1)));
     DriverStationSim.setEnabled(true);
@@ -283,13 +283,13 @@ public class NovaConfigTest {
   @Test
   void feedbackSensorAndItsRatio() throws InterruptedException {
     final Nova motorEncoder = DeviceCreator.createNova();
-    new NovaWrapper(motorEncoder, DCMotor.getNEO(1), config("motor encoder"));
+    new NovaWrapper(motorEncoder, DCMotor.getNeo(1), config("motor encoder"));
     assertEventually(() -> motorEncoder.status().getFeedbackSensor() == FeedbackSensorType.INTERNAL, "the motor's encoder closes the loop");
     assertEventually(() -> Math.abs(motorEncoder.status().getSensorToMechanismRatio() - kGearRatio) < 1e-6, "motor rotations per mechanism rotation");
 
     final Nova canEncoderNova = DeviceCreator.createNova();
     final CanEncoder canEncoder = DeviceCreator.createCanEncoder();
-    new NovaWrapper(canEncoderNova, DCMotor.getNEO(1),
+    new NovaWrapper(canEncoderNova, DCMotor.getNeo(1),
         config("CAN encoder").withExternalEncoder(canEncoder).withUseExternalFeedbackEncoder(true)
             .withExternalEncoderGearing(new MechanismGearing(GearBox.fromReductionStages(2))));
     assertEventually(() -> canEncoderNova.status().getFeedbackSensor() == FeedbackSensorType.CAN_ENCODER, "the CAN encoder closes the loop");
@@ -302,7 +302,7 @@ public class NovaConfigTest {
   @Test
   void canEncoderReadsTheSimulatedMechanism() {
     final CanEncoder canEncoder = DeviceCreator.createCanEncoder();
-    final NovaWrapper smc = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1),
+    final NovaWrapper smc = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
         config("CAN encoder sim").withExternalEncoder(canEncoder)
             .withExternalEncoderGearing(new MechanismGearing(GearBox.fromReductionStages(2))));
     smc.setEncoderPosition(Rotations.of(0.3));

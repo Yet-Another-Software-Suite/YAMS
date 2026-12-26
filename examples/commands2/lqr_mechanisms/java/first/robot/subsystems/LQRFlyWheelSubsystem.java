@@ -40,7 +40,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  */
 public class LQRFlyWheelSubsystem extends SubsystemBase {
   private static final MechanismGearing GEARING = new MechanismGearing(1);
-  private static final DCMotor MOTOR = DCMotor.getNEO(1);
+  private static final DCMotor MOTOR = DCMotor.getNeo(1);
 
   /** The flywheel's LQR: a 1 lb solid wheel of 2 in radius, ½·m·r². */
   private final LQRController lqr = new LQRController(new LQRConfig(MOTOR, GEARING, KilogramSquareMeters.of(0.000585))

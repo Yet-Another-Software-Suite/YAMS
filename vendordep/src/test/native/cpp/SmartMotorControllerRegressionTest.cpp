@@ -87,7 +87,7 @@ TEST_CASE("SMCRegression.WrapperConfigUsedByBaseSafetyCheck", "[SMCRegression]")
   cfg.WithMotorGearing(gearing::MechanismGearing{5.0}).WithStatorCurrentLimit(30_A);
   std::unique_ptr<motorcontrollers::local::SparkWrapper> smc;
   CHECK_NOTHROW(smc = std::make_unique<motorcontrollers::local::SparkWrapper>(
-                    spark.get(), wpi::math::DCMotor::NEO550(1), &cfg));
+                    spark.get(), wpi::math::DCMotor::Neo550(1), &cfg));
   smc.reset();
   TeardownHardware();
 }

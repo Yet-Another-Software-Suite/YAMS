@@ -1,7 +1,7 @@
 plugins {
     id "java"
     id "application"
-    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-7"
+    id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
 }
 
 java {
@@ -20,6 +20,14 @@ sourceSets {
             srcDirs '../../../../yams/java'
             // Commands v2 examples only build YAMS core and the commands2 layer.
             exclude 'yams/commands3/**'
+            // REVLib and ThriftyLib have no WPILib 2027.1 beta vendordeps here yet. Each vendor's
+            // PR adds its JSON to vendordeps/ and removes its lines.
+            // REVLib
+            exclude 'yams/core/motorcontrollers/local/SparkWrapper.java'
+            exclude 'yams/core/motorcontrollers/local/A301Wrapper.java'
+            // ThriftyLib
+            exclude 'yams/core/motorcontrollers/local/NovaWrapper.java'
+            exclude 'yams/core/motorcontrollers/simulation/NovaSimSupplier.java'
             // END_YAMS_TESTING
         }
     }
@@ -31,7 +39,7 @@ def ROBOT_MAIN_CLASS = "first.Main"
 // This is added by GradleRIO's backing project DeployUtils.
 deploy {
     targets {
-        systemcore(getTargetTypeClass('SystemCore')) {
+        systemcore(getTargetTypeClass('Systemcore')) {
             // Team number is loaded either from the .wpilib/wpilib_preferences.json
             // or from command line. If not found an exception will be thrown.
             // You can use getTeamOrDefault(team) instead of getTeamNumber if you
@@ -68,8 +76,6 @@ def deployArtifact = deploy.targets.systemcore.artifacts.wpilibJava
 // Set to true to use debug for simulation including JNI
 wpi.java.runSimWithDebugJni = false
 
-// Set this to true to enable desktop support.
-def includeDesktopSupport = true
 
 // Defining my dependencies. In this case, WPILib (+ friends), and vendor libraries.
 // Also defines JUnit 5.

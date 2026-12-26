@@ -21,6 +21,8 @@ tasks.whenTaskAdded { task ->
         // Print to the console as before, and write a JUnit report, which CI summarizes.
         def junitReport = project.layout.buildDirectory.file("test-results/catch2/${task.name}.xml").get().asFile
         task.args '--reporter', 'console', '--reporter', "JUnit::out=${junitReport}"
+        // A filter whose tests are all left out matches none.
+        task.args '--allow-running-no-tests'
         task.doFirst { junitReport.parentFile.mkdirs() }
         if (task.name.contains(wpi.platforms.desktop.toString().capitalize()) && task.name.contains('Debug')) {
             catchTests.dependsOn task
@@ -61,6 +63,21 @@ nativeUtils {
     }
 }
 
+// With REVLib's libraries in, ld on Linux otherwise stops at a WPILib library that another
+// one needs without naming it ("DSO missing from command line"). The flag only acts on the
+// libraries after it, and Gradle puts linker.args after the libraries, so it goes first here.
+model {
+    toolChains {
+        withType(GccCompatibleToolChain) { toolChain ->
+            toolChain.eachPlatform { platform ->
+                if (platform.platform.operatingSystem.linux) {
+                    platform.linker.withArguments { args -> args.add(0, '-Wl,--copy-dt-needed-entries') }
+                }
+            }
+        }
+    }
+}
+
 model {
     components {
         YAMS(NativeLibrarySpec) {
@@ -69,6 +86,14 @@ model {
                     source {
                         srcDirs "$rootDir/../yams/cpp/src"
                         include '**/*.cpp'
+                        // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib and ThriftyLib are out
+                        // until their beta vendordeps are in. Each vendor's PR adds its JSON back and removes its lines.
+                        // REVLib
+                        exclude 'yams/motorcontrollers/local/SparkWrapper.cpp'
+                        exclude 'yams/motorcontrollers/local/A301Wrapper.cpp'
+                        // ThriftyLib
+                        exclude 'yams/motorcontrollers/local/NovaWrapper.cpp'
+                        exclude 'yams/motorcontrollers/simulation/NovaSimSupplier.cpp'
                     }
                     exportedHeaders {
                         srcDirs "$rootDir/../yams/cpp/include"
@@ -95,6 +120,17 @@ model {
                 source {
                     srcDir 'src/test/native/cpp'
                     include '**/*.cpp'
+                    // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib and ThriftyLib are out
+                    // until their beta vendordeps are in. Each vendor's PR adds its JSON back and removes its lines.
+                    // REVLib
+                    exclude 'DefaultMomentOfInertiaAlertTest.cpp'
+                    exclude 'SmartMotorControllerRegressionTest.cpp'
+                    exclude 'SparkWrapperParityTest.cpp'
+                    exclude 'A301WrapperParityTest.cpp'
+                    exclude 'FollowerSimulationTest.cpp'
+                    exclude 'MechanismPoseTest.cpp'
+                    // ThriftyLib
+                    exclude 'NovaWrapperParityTest.cpp'
                 }
                 exportedHeaders {
                     srcDirs 'src/test/native/include'

@@ -37,7 +37,7 @@ public class IntakeArm extends SubsystemBase {
     private static final MechanismGearing kGearing = new MechanismGearing(kArmGearRatio);
 
     private final SparkMax followerMotor = new SparkMax(Ports.kCANPort, Ports.kIntakeArmFollower, MotorType.kBrushless);
-    private final SmartMotorController followerController = new SparkWrapper(followerMotor, DCMotor.getNEO(2),
+    private final SmartMotorController followerController = new SparkWrapper(followerMotor, DCMotor.getNeo(2),
         new SmartMotorControllerConfig(this)
             .withControlMode(ControlMode.CLOSED_LOOP)
             .withClosedLoopController(2, 0, 2)
@@ -53,7 +53,7 @@ public class IntakeArm extends SubsystemBase {
             .withTelemetry("IntakeArmFollowerMotor", TelemetryVerbosity.HIGH));
 
     private final SparkMax leaderMotor = new SparkMax(Ports.kCANPort, Ports.kIntakeArmLeader, MotorType.kBrushless);
-    private final SmartMotorController leaderController = new SparkWrapper(leaderMotor, DCMotor.getNEO(2),
+    private final SmartMotorController leaderController = new SparkWrapper(leaderMotor, DCMotor.getNeo(2),
         new SmartMotorControllerConfig(this)
             .withControlMode(ControlMode.CLOSED_LOOP)
             .withClosedLoopController(2, 0, 2)

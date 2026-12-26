@@ -19,7 +19,7 @@
 #include <wpi/math/system/Models.hpp>
 #include <wpi/nt/NetworkTableInstance.hpp>
 #include <wpi/simulation/DCMotorSim.hpp>
-#include <wpi/simulation/RoboRioSim.hpp>
+#include <wpi/simulation/SystemcoreSim.hpp>
 #include <wpi/simulation/SimHooks.hpp>
 #include <wpi/simulation/SingleJointedArmSim.hpp>
 #include <wpi/units/angle.hpp>
@@ -74,7 +74,7 @@ class PIDFake : public FakeSmartMotorController {
 wpi::sim::DCMotorSim MakeDCMotorSim() {
   auto motor = wpi::math::DCMotor::KrakenX60(1);
   return wpi::sim::DCMotorSim{
-      wpi::math::Models::SingleJointedArmFromPhysicalConstants(motor, 0.01_kg_sq_m, 1.0), motor};
+      wpi::math::Models::AngularPositionFromPhysicalConstants(motor, 0.01_kg_sq_m, 1.0), motor};
 }
 
 }  // namespace
@@ -459,7 +459,7 @@ TEST_CASE("SMCParity.ConfigBuilders", "[SMCParity]") {
     cfg.WithFeedback(1.0, 0.0, 0.0);
     CHECK_FALSE(cfg.GetLQR(Slot::SLOT_0).has_value());
     cfg.WithSimClosedLoopController(math::LQRConfig{}
-                                        .WithFlywheelSystem(wpi::math::DCMotor::NEO(1), 0.00233, 1.0)
+                                        .WithFlywheelSystem(wpi::math::DCMotor::Neo(1), 0.00233, 1.0)
                                         .WithQElems({3.0})
                                         .WithRElems({12.0})
                                         .WithStateStdDevs({3.0})

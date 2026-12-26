@@ -156,7 +156,7 @@ public class MechanismPoseTest {
   }
 
   private SmartMotorController spark(SmartMotorControllerConfig cfg) {
-    SmartMotorController motor = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), cfg);
+    SmartMotorController motor = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg);
     motors.add(motor);
     return motor;
   }

@@ -14,13 +14,13 @@ import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.CANdiConfiguration;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.CANdi;
-import com.revrobotics.encoder.DetachedEncoder;
-import com.revrobotics.spark.A301;
-import com.revrobotics.spark.SparkBase;
-import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.SparkMax;
-import com.thrifty.canEncoder.CanEncoder;
-import com.thrifty.nova.Nova;
+// import com.revrobotics.encoder.DetachedEncoder; // Needs REVLib
+// import com.revrobotics.spark.A301; // Needs REVLib
+// import com.revrobotics.spark.SparkBase; // Needs REVLib
+// import com.revrobotics.spark.SparkFlex; // Needs REVLib
+// import com.revrobotics.spark.SparkMax; // Needs REVLib
+// import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -36,9 +36,9 @@ import org.wpilib.units.measure.Angle;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.core.exceptions.SmartMotorControllerConfigurationException;
 import yams.core.motorcontrollers.AbsoluteEncoderCases.Controller;
-import yams.core.motorcontrollers.AbsoluteEncoderCases.Encoder;
+import yams.core.motorcontrollers.AbsoluteEncoderCases.QuadratureEncoder;
 import yams.core.motorcontrollers.AbsoluteEncoderCases.RelativeFeedback;
-import yams.core.motorcontrollers.local.A301Wrapper;
+// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
 
@@ -72,7 +72,7 @@ public class ZeroOffsetTest {
   }
 
   /** An encoder and a closed loop controller. */
-  private record Case(Encoder encoder, Controller controller) {
+  private record Case(QuadratureEncoder encoder, Controller controller) {
     String name() {
       return encoder + " " + controller;
     }
@@ -85,7 +85,7 @@ public class ZeroOffsetTest {
 
   private static Stream<Case> createCases() {
     final List<Case> cases = new ArrayList<>();
-    for (Encoder encoder : Encoder.values()) {
+    for (QuadratureEncoder encoder : QuadratureEncoder.values()) {
       for (Controller controller : Controller.values()) {
         cases.add(new Case(encoder, controller));
       }
@@ -103,50 +103,60 @@ public class ZeroOffsetTest {
       DeviceCreator.refreshConfig(() -> cancoder.getConfigurator().refresh(config, 1.0));
       assertEquals(
           offset, config.MagnetSensor.MagnetOffset, 1e-3, name + ": CANcoder magnet offset");
-    } else if (encoder instanceof CANdi candi) {
+      return;
+    }
+    if (encoder instanceof CANdi candi) {
       final CANdiConfiguration config = new CANdiConfiguration();
       DeviceCreator.refreshConfig(() -> candi.getConfigurator().refresh(config, 1.0));
       assertEquals(
           offset, config.PWM1.AbsoluteSensorOffset, 1e-3, name + ": CANdi absolute sensor offset");
-    } else if (encoder instanceof DetachedEncoder detachedEncoder) {
-      assertEquals(
-          offset,
-          detachedEncoder.detachedEncoderAccessor.getDutyCycleOffset(),
-          1e-6,
-          name + ": CAN encoder duty cycle offset");
-    } else if (encoder instanceof A301) {
-      // The A301Wrapper applies the zero offset to the encoder's readings, which the test checks.
-    } else if (encoder instanceof CanEncoder || smc.getMotorController() instanceof Nova) {
-      // ThriftyLib keeps the CAN encoder's offset in 1/16384ths of a rotation.
-      final double[] zeroOffset = new double[1];
-      assertTrue(
-          AbsoluteEncoderCases.eventually(
-              () -> {
-                zeroOffset[0] =
-                    encoder instanceof CanEncoder canEncoder
-                        ? canEncoder.status().getZeroOffset()
-                        : ((Nova) smc.getMotorController()).status().getAbsOffset();
-                return Math.abs(zeroOffset[0] - offset) < 1e-3;
-              }),
-          name + ": Thrifty zero offset expected " + offset + " but was " + zeroOffset[0]);
-    } else {
-      final SparkBase spark = (SparkBase) smc.getMotorController();
-      final double[] zeroOffset = new double[1];
-      assertTrue(
-          AbsoluteEncoderCases.eventually(
-              () -> {
-                zeroOffset[0] =
-                    spark instanceof SparkMax sparkMax
-                        ? sparkMax.configAccessor.absoluteEncoder.getZeroOffset()
-                        : ((SparkFlex) spark).configAccessor.absoluteEncoder.getZeroOffset();
-                return Math.abs(zeroOffset[0] - offset) < 1e-6;
-              }),
-          name
-              + ": SPARK absolute encoder zero offset expected "
-              + offset
-              + " but was "
-              + zeroOffset[0]);
+      return;
     }
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // if (encoder instanceof CanEncoder || smc.getMotorController() instanceof Nova) {
+      // // ThriftyLib keeps the CAN encoder's offset in 1/16384ths of a rotation.
+      // final double[] zeroOffset = new double[1];
+      // assertTrue(
+          // AbsoluteEncoderCases.eventually(
+              // () -> {
+                // zeroOffset[0] =
+                    // encoder instanceof CanEncoder canEncoder
+                        // ? canEncoder.status().getZeroOffset()
+                        // : ((Nova) smc.getMotorController()).status().getAbsOffset();
+                // return Math.abs(zeroOffset[0] - offset) < 1e-3;
+              // }),
+          // name + ": Thrifty zero offset expected " + offset + " but was " + zeroOffset[0]);
+      // return;
+    // }
+    // End of what needs ThriftyLib.
+    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+    // if (encoder instanceof DetachedEncoder detachedEncoder) {
+      // assertEquals(
+          // offset,
+          // detachedEncoder.detachedEncoderAccessor.getDutyCycleOffset(),
+          // 1e-6,
+          // name + ": CAN encoder duty cycle offset");
+    // } else if (encoder instanceof A301) {
+      // // The A301Wrapper applies the zero offset to the encoder's readings, which the test checks.
+    // } else {
+      // final SparkBase spark = (SparkBase) smc.getMotorController();
+      // final double[] zeroOffset = new double[1];
+      // assertTrue(
+          // AbsoluteEncoderCases.eventually(
+              // () -> {
+                // zeroOffset[0] =
+                    // spark instanceof SparkMax sparkMax
+                        // ? sparkMax.configAccessor.absoluteEncoder.getZeroOffset()
+                        // : ((SparkFlex) spark).configAccessor.absoluteEncoder.getZeroOffset();
+                // return Math.abs(zeroOffset[0] - offset) < 1e-6;
+              // }),
+          // name
+              // + ": SPARK absolute encoder zero offset expected "
+              // + offset
+              // + " but was "
+              // + zeroOffset[0]);
+    // }
+    // End of what needs REVLib.
   }
 
   @ParameterizedTest(name = "{0}")

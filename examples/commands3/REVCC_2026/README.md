@@ -43,7 +43,7 @@ This is the Commands v3 version of [`examples/commands2/REVCC_2026`](../../comma
 - The sources now live in `java/` and `deploy/` instead of `src/main/java` and `src/main/deploy`.
 - It was migrated to the WPILib 2027 APIs (`org.wpilib.*`) and Commands v3 (`org.wpilib.command3.*`):
   - `TimedRobot` became `OpModeRobot`, with `@Teleop` and `@Autonomous` opmodes.
-  - `CommandXboxController` became the command3 `CommandNiDsXboxController`.
+  - The controller is the Commands v3 `CommandXboxController`.
   - The SPARKs are built on `CANPort.CAN_S0`, the SystemCore's first CAN port.
 - The original `2026-Starter-Bot-SmartDashboard.xml` layout is not included. The dashboard entries are now YAMS telemetry and `Tunables`.
 

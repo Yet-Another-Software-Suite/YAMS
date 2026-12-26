@@ -33,7 +33,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 public class ArmMechanism implements Mechanism {
   private final SmartMotorController motor = new NovaWrapper(
       new Nova(CAN_BUS, MOTOR_ID, MotorType.NEO),
-      DCMotor.getNEO(1),
+      DCMotor.getNeo(1),
       new SmartMotorControllerConfig(this)
           .withControlMode(ControlMode.CLOSED_LOOP)
           // Gains are per arm rotation: 30 V per rotation of error.

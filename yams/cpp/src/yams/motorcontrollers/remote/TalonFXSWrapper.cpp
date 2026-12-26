@@ -247,8 +247,8 @@ TalonFXSWrapper::MotorArrangement TalonFXSWrapper::ArrangementForMotor(
   };
   for (int i = 1; i <= 6; i++) {
     if (same(motor, wpi::math::DCMotor::Minion(i))) return MotorArrangement::Minion;
-    if (same(motor, wpi::math::DCMotor::NEO(i))) return MotorArrangement::NEO;
-    if (same(motor, wpi::math::DCMotor::NEO550(i))) return MotorArrangement::NEO550;
+    if (same(motor, wpi::math::DCMotor::Neo(i))) return MotorArrangement::NEO;
+    if (same(motor, wpi::math::DCMotor::Neo550(i))) return MotorArrangement::NEO550;
     if (same(motor, wpi::math::DCMotor::NeoVortex(i))) return MotorArrangement::NEOVortex;
   }
   throw std::invalid_argument("Unknown motor for TalonFXS(" + std::to_string(talon->GetDeviceID()) +
@@ -664,7 +664,7 @@ void TalonFXSWrapper::ApplyExternalEncoder(const SmartMotorControllerConfig& con
       }
       // The CANcoder reads the wrapping range.
       if (auto max = config.GetWrappingMax(); max)
-        cancoderConfig.MagnetSensor.AbsoluteSensorDiscontinuityPoint = *max;
+        cancoderConfig.MagnetSensor.AbsoluteSensorDiscontinuityPoint = max->value();
       configurator.Apply(cancoderConfig);
     } else if (auto* pp = std::any_cast<hardware::CANdi*>(&*encoder); pp && *pp) {
       m_candi = *pp;
@@ -687,7 +687,7 @@ void TalonFXSWrapper::ApplyExternalEncoder(const SmartMotorControllerConfig& con
           m_talonConfig.ExternalFeedback.AbsoluteSensorOffset = 0_tr;
         }
         // The CANdi reads the wrapping range.
-        if (auto max = config.GetWrappingMax(); max) pwm.AbsoluteSensorDiscontinuityPoint = *max;
+        if (auto max = config.GetWrappingMax(); max) pwm.AbsoluteSensorDiscontinuityPoint = max->value();
       };
       if (UseCANdiPWM1()) {
         configurePWM(candiConfig.PWM1);
@@ -819,7 +819,7 @@ void TalonFXSWrapper::SetupSimulation() {
                                       .GetMechanismToRotorRatio();
   if (!m_motorSim) {
     const auto simMotor = m_config->GetSimMotor().value_or(m_dcMotor);
-    auto plant = wpi::math::Models::SingleJointedArmFromPhysicalConstants(
+    auto plant = wpi::math::Models::AngularPositionFromPhysicalConstants(
         simMotor, m_config->GetMOI(), mechanismToRotor);
     m_motorSim.emplace(plant, simMotor);
     SetSimSupplier(std::make_shared<simulation::DCMotorSimSupplier>(*m_motorSim, *this));
@@ -866,7 +866,7 @@ void TalonFXSWrapper::SimIterate() {
     cancoderSim.SetSupplyVoltage(m_simSupplier->GetMechanismSupplyVoltage());
     cancoderSim.SetVelocity(sensorVelocity);
     cancoderSim.SetRawPosition(sensorPosition);
-    cancoderSim.SetMagnetHealth(signals::MagnetHealthValue::Magnet_Green);
+    cancoderSim.SetMagnetHealth(signals::MagnetHealthValue::Green);
   }
   if (m_candi) {
     // Phoenix does not wrap a simulated CANdi's PWM position: report it in the range the CANdi

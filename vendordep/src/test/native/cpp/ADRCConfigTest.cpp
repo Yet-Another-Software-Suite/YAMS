@@ -53,7 +53,7 @@ TEST_CASE("ADRCConfig.UnsetValuesAreEmptyAndBuildWithTheirDefaults", "[ADRCConfi
   CHECK(config.GetTdParams().empty());
 
   config.WithSystemOrder(ADRCConfig::SystemOrder::FIRST).WithB0(10);
-  auto adrc = ADRCConfig::BuildController(Shared(config), wpi::math::DCMotor::NEO(1), SmcConfig(), 20_ms);
+  auto adrc = ADRCConfig::BuildController(Shared(config), wpi::math::DCMotor::Neo(1), SmcConfig(), 20_ms);
   CHECK(adrc.GetSettlingTime() == ADRCConfig::kDefaultSettlingTime);
   CHECK(adrc.GetBandwidthScale() == ADRCConfig::kDefaultBandwidthScale);
 }
@@ -81,7 +81,7 @@ TEST_CASE("ADRCConfig.KeepsEveryValueItIsGiven", "[ADRCConfig]") {
 }
 
 TEST_CASE("ADRCConfig.RefusesATrackingDifferentiatorWithAMotionProfile", "[ADRCConfig]") {
-  const auto motor = wpi::math::DCMotor::NEO(1);
+  const auto motor = wpi::math::DCMotor::Neo(1);
   ADRCConfig config;
   config.WithSystemOrder(ADRCConfig::SystemOrder::FIRST).WithB0(10).WithTrackingDifferentiator(
       TrackingDifferentiator::Method::LD, {0.08});
@@ -116,7 +116,7 @@ TEST_CASE("ADRCConfig.RefusesValuesTheControllerCannotUse", "[ADRCConfig]") {
 }
 
 TEST_CASE("ADRCConfig.DerivesB0FromTheMotorGearingAndInertia", "[ADRCConfig]") {
-  const auto motor = wpi::math::DCMotor::NEO(1);
+  const auto motor = wpi::math::DCMotor::Neo(1);
   ADRCConfig config;
   config.WithSystemOrder(ADRCConfig::SystemOrder::SECOND);
   auto smc = SmcConfig();
@@ -131,7 +131,7 @@ TEST_CASE("ADRCConfig.DerivesB0FromTheMotorGearingAndInertia", "[ADRCConfig]") {
 }
 
 TEST_CASE("ADRCConfig.AnElevatorIsFirstOrderWithItsSpeedPerVoltInMetersAsB0", "[ADRCConfig]") {
-  const auto motor = wpi::math::DCMotor::NEO(1);
+  const auto motor = wpi::math::DCMotor::Neo(1);
   STATIC_CHECK(ADRCConfig::IsChosenWhenBuilt(ADRCConfig::SystemOrder::ELEVATOR));
   STATIC_CHECK(ADRCConfig::RequiresLinearClosedLoop(ADRCConfig::SystemOrder::ELEVATOR));
   STATIC_CHECK_FALSE(ADRCConfig::IsChosenWhenBuilt(ADRCConfig::SystemOrder::FIRST));
@@ -154,7 +154,7 @@ TEST_CASE("ADRCConfig.AnElevatorIsFirstOrderWithItsSpeedPerVoltInMetersAsB0", "[
 // A position loop chosen when built: a 60:1 NEO pivot's back-EMF time constant, 6 ms, is under two 20 ms periods, so
 // it is first order with its speed per volt; at 12:1 it is 160 ms, so it is second order with its acceleration per volt.
 TEST_CASE("ADRCConfig.APositionLoopIsChosenFromTheBackEmfTimeConstant", "[ADRCConfig]") {
-  const auto motor = wpi::math::DCMotor::NEO(1);
+  const auto motor = wpi::math::DCMotor::Neo(1);
   STATIC_CHECK(ADRCConfig::SystemOrder::ARM == ADRCConfig::SystemOrder::POSITION);
   STATIC_CHECK(ADRCConfig::SystemOrder::PIVOT == ADRCConfig::SystemOrder::POSITION);
   STATIC_CHECK(ADRCConfig::GetOrder(ADRCConfig::SystemOrder::POSITION) == 0);
@@ -177,7 +177,7 @@ TEST_CASE("ADRCConfig.APositionLoopIsChosenFromTheBackEmfTimeConstant", "[ADRCCo
 }
 
 TEST_CASE("ADRCConfig.ALinearClosedLoopDerivesB0InMeters", "[ADRCConfig]") {
-  const auto motor = wpi::math::DCMotor::NEO(1);
+  const auto motor = wpi::math::DCMotor::Neo(1);
   ADRCConfig config;
   config.WithSystemOrder(ADRCConfig::SystemOrder::SECOND);
   auto smc = SmcConfig();
@@ -193,7 +193,7 @@ TEST_CASE("ADRCConfig.ALinearClosedLoopDerivesB0InMeters", "[ADRCConfig]") {
 TEST_CASE("ADRCConfig.BuildingNeedsASystemOrder", "[ADRCConfig]") {
   ADRCConfig config;
   config.WithB0(10);
-  CHECK_THROWS_AS(ADRCConfig::BuildController(Shared(config), wpi::math::DCMotor::NEO(1), SmcConfig(), 20_ms),
+  CHECK_THROWS_AS(ADRCConfig::BuildController(Shared(config), wpi::math::DCMotor::Neo(1), SmcConfig(), 20_ms),
                   exceptions::SmartMotorControllerConfigurationException);
 }
 
@@ -245,7 +245,7 @@ TEST_CASE("ADRCConfig.ACopyOfTheMotorConfigGetsItsOwnADRCConfig", "[ADRCConfig]"
 }
 
 TEST_CASE("ADRCConfig.ModelsTheBackEmfWhereB0IsAnAccelerationPerVolt", "[ADRCConfig]") {
-  const auto motor = wpi::math::DCMotor::NEO(1);
+  const auto motor = wpi::math::DCMotor::Neo(1);
   const double tau12 = 0.1 * motor.R.value() / (12 * 12 * motor.Kt.value() / motor.Kv.value());
   auto inertia = SmcConfig();
   inertia.WithMOI(wpi::units::kilogram_square_meter_t{0.1});

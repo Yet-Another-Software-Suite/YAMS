@@ -21,7 +21,7 @@ This is the Commands v3 version of [`examples/commands2/Everybot_2026`](../../co
 - Each mechanism overrides `idle()` with a `while (true)` loop that holds it stopped, at `Command.LOWEST_PRIORITY`, which `Robot` sets as the default command. The teleop arcade drive default also runs at the lowest priority.
 - The bindings moved to the `@Teleop` opmode `opmodes/teleop/DefaultTeleop`. It also sets the joystick arcade drive as the drive default command while it is active.
 - `ExampleAuto` is now the `@Autonomous` opmode `opmodes/auto/ExampleAuto`. It is one `Command.noRequirements(...)` coroutine. It races `drive.arcadeDrive(0.5, 0.0)` against a 3 s `Command.waitFor(...)` with `awaitAny`, then races `FuelCommands.launchSequence(...)` against a 10 s wait the same way: spin up for 0.75 s and feed for the remaining 9.25 s. Each mechanism's stop default command takes over as soon as its step ends, so the drive is held stopped while launching and the rollers stop at the end. It starts when the robot is enabled. Pick it on the Driver Station instead of it being hardcoded in `getAutonomousCommand()`.
-- The v3 controller class is `org.wpilib.command3.button.CommandNiDsXboxController`, and the POV triggers still go through `getHID().povUp()/povDown()`.
+- The v3 controller class is `org.wpilib.command3.button.CommandXboxController`, and the POV triggers still go through `getHID().povUp()/povDown()`.
 - The drive only runs joystick arcade drive while the teleop opmode is active. Outside teleop it holds the drive stopped. In the v2 port the joystick drive was the global default, so it also ran after `ExampleAuto` finished.
 
 ## What changed
@@ -31,7 +31,7 @@ This is the Commands v3 version of [`examples/commands2/Everybot_2026`](../../co
 - The package changed from `frc.robot` to `first.robot`. `Main.java` moved to `first/Main.java`.
 - The sources now live in `java/` and `deploy/` instead of `src/main/java` and `src/main/deploy`.
 - It was migrated to the WPILib 2027 APIs (`org.wpilib.*`) and Commands v3 (`org.wpilib.command3.*`):
-  - `CommandXboxController` became `CommandNiDsXboxController`, and the POV triggers go through `getHID().povUp()/povDown()`.
+  - The controller is `CommandXboxController`, and the POV triggers go through `getHID().povUp()/povDown()`.
   - `TimedRobot` became `OpModeRobot`. `robotInit()` became the `Robot()` constructor.
   - `SendableChooser` was removed because 2027 uses opmodes. The one auto the original offered is an `@Autonomous` opmode.
 

@@ -132,7 +132,7 @@ public class IndexerMechanism implements Mechanism {
     indexer.updateTelemetry();
   }
 
-  /** Steps the YAMS simulation. Run in its own Notifier, started in {@code Robot.simulationInit()}. */
+  /** Steps the YAMS simulation. Run in its own Notifier, started in {@code Robot.simulationStart()}. */
   public void simIterate() {
     indexer.simIterate();
   }

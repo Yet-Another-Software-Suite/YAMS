@@ -50,7 +50,7 @@ public class TalonFXSMotorArrangementTest {
   private static Stream<Arguments> motors() {
     return Stream.of(
         Arguments.of("Minion", DCMotor.getMinion(1), MotorArrangementValue.Minion_JST, AdvancedHallSupportValue.Enabled),
-        Arguments.of("NEO", DCMotor.getNEO(1), MotorArrangementValue.NEO_JST, AdvancedHallSupportValue.Disabled),
+        Arguments.of("NEO", DCMotor.getNeo(1), MotorArrangementValue.NEO_JST, AdvancedHallSupportValue.Disabled),
         Arguments.of("NEO 550", DCMotor.getNeo550(1), MotorArrangementValue.NEO550_JST, AdvancedHallSupportValue.Disabled),
         Arguments.of("NEO Vortex", DCMotor.getNeoVortex(1), MotorArrangementValue.VORTEX_JST, AdvancedHallSupportValue.Disabled),
         Arguments.of("Thrifty Pulsar", YMotors.getThriftyPulsar(1), MotorArrangementValue.NEO_JST, AdvancedHallSupportValue.Disabled),

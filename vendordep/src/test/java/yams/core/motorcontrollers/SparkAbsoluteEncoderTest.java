@@ -66,7 +66,7 @@ public class SparkAbsoluteEncoderTest {
             .withExternalEncoder(sparkMax.getAbsoluteEncoder())
             .withClosedLoopController(4, 0, 0)
             .withContinuousWrapping(Rotations.of(-0.5), Rotations.of(0.5));
-    assertDoesNotThrow(() -> new SparkWrapper(sparkMax, DCMotor.getNEO(1), config));
+    assertDoesNotThrow(() -> new SparkWrapper(sparkMax, DCMotor.getNeo(1), config));
     // REVLib's range offset is the middle of the range the encoder reports: [-0.5, 0.5) rotations.
     assertRangeOffset(sparkMax, 0);
     sparkMax.close();
@@ -80,7 +80,7 @@ public class SparkAbsoluteEncoderTest {
             .withExternalEncoder(sparkMax.getAbsoluteEncoder())
             .withClosedLoopController(4, 0, 0)
             .withContinuousWrapping(Rotations.of(0), Rotations.of(1));
-    assertDoesNotThrow(() -> new SparkWrapper(sparkMax, DCMotor.getNEO(1), config));
+    assertDoesNotThrow(() -> new SparkWrapper(sparkMax, DCMotor.getNeo(1), config));
     // REVLib's range offset is the middle of the range the encoder reports: [0, 1) rotations.
     assertRangeOffset(sparkMax, 0.5);
     sparkMax.close();
@@ -98,7 +98,7 @@ public class SparkAbsoluteEncoderTest {
             .withExternalEncoder(sparkMax.getAbsoluteEncoder())
             .withClosedLoopController(4, 0, 0)
             .withWrapping(Rotations.of(-0.5), Rotations.of(0.5));
-    assertDoesNotThrow(() -> new SparkWrapper(sparkMax, DCMotor.getNEO(1), config));
+    assertDoesNotThrow(() -> new SparkWrapper(sparkMax, DCMotor.getNeo(1), config));
     assertRangeOffset(sparkMax, 0);
     assertTrue(
         AbsoluteEncoderCases.eventually(
@@ -123,7 +123,7 @@ public class SparkAbsoluteEncoderTest {
             .withContinuousWrapping(Rotations.of(0.5), Rotations.of(1.5));
     assertThrows(
         SmartMotorControllerConfigurationException.class,
-        () -> new SparkWrapper(sparkMax, DCMotor.getNEO(1), config));
+        () -> new SparkWrapper(sparkMax, DCMotor.getNeo(1), config));
     sparkMax.close();
   }
 }

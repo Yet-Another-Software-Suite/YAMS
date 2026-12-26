@@ -13,15 +13,68 @@ GENERATED_DIR := $(EXAMPLES_DIR)/generated
 find-examples = $(shell find $(1) -maxdepth 1 -mindepth 1 -type d \
 	-not -name 'generated' -not -name '*cpp*' \
 	| xargs -I{} bash -c '[ -d {}/java ] && basename {}' | sort)
-EXAMPLE_PROJECTS := $(call find-examples,$(COMMANDS2_DIR))
-EXAMPLE3_PROJECTS := $(addprefix commands3-,$(call find-examples,$(COMMANDS3_DIR)))
+ALL_EXAMPLE_PROJECTS := $(call find-examples,$(COMMANDS2_DIR))
+ALL_EXAMPLE3_PROJECTS := $(addprefix commands3-,$(call find-examples,$(COMMANDS3_DIR)))
+# Examples that cannot build on WPILib's beta until their vendor libraries have beta vendordeps.
+# Each vendor's PR removes its examples from these lists.
+
+# Need REVLib
+DISABLED_REVLIB := 2025_UQ \
+	Everybot_2026 \
+	Kitbot_2026 \
+	REVCC_2026 \
+	a301_arm \
+	adrc_mechanisms \
+	double_flywheel \
+	ftc_robot \
+	lqr_mechanisms \
+	commands3-Everybot_2026 \
+	commands3-Kitbot_2026 \
+	commands3-REVCC_2026 \
+	commands3-a301_arm \
+	commands3-adrc_mechanisms \
+	commands3-double_flywheel \
+	commands3-ftc_robot \
+	commands3-lqr_mechanisms
+
+# Need REVLib and Phoenix 6
+DISABLED_REVLIB_PHOENIX6 := advantage_kit \
+	collision_jerk_detection \
+	power_health_monitoring \
+	shoot_on_the_move \
+	swerve_skid_detection \
+	tilt_scaled_odometry \
+	commands3-advantage_kit \
+	commands3-collision_jerk_detection \
+	commands3-power_health_monitoring \
+	commands3-shoot_on_the_move \
+	commands3-swerve_skid_detection \
+	commands3-tilt_scaled_odometry
+
+# Need ThriftyLib
+DISABLED_THRIFTYLIB := nova_arm \
+	commands3-nova_arm
+
+# LimelightLib, PathPlannerLib and ChoreoLib have no beta vendordeps yet
+DISABLED_NO_BETA := 2026_Camber \
+	BroncBotz_2025 \
+	BroncBotz_2026 \
+	WCPCC_2026 \
+	commands3-2026_Camber \
+	commands3-BroncBotz_2025 \
+	commands3-BroncBotz_2026 \
+	commands3-WCPCC_2026
+
+DISABLED_PROJECTS := $(DISABLED_REVLIB) $(DISABLED_REVLIB_PHOENIX6) $(DISABLED_THRIFTYLIB) $(DISABLED_NO_BETA)
+EXAMPLE_PROJECTS := $(filter-out $(DISABLED_PROJECTS),$(ALL_EXAMPLE_PROJECTS))
+EXAMPLE3_PROJECTS := $(filter-out $(DISABLED_PROJECTS),$(ALL_EXAMPLE3_PROJECTS))
 # Examples with their own unit tests (a test/ folder). Their tests simulate devices, so CI builds
 # each one in its own job; the examples without tests are built together.
 TESTED_PROJECTS := $(foreach proj,$(EXAMPLE_PROJECTS),$(if $(wildcard $(COMMANDS2_DIR)/$(proj)/test),$(proj))) \
 	$(foreach proj,$(EXAMPLE3_PROJECTS),$(if $(wildcard $(COMMANDS3_DIR)/$(patsubst commands3-%,%,$(proj))/test),$(proj)))
 UNTESTED_PROJECTS := $(filter-out $(TESTED_PROJECTS),$(EXAMPLE_PROJECTS) $(EXAMPLE3_PROJECTS))
 
-.PHONY: all examples build build-one build-untested list list-tested clean simulate $(EXAMPLE_PROJECTS) $(EXAMPLE3_PROJECTS)
+.PHONY: all examples build build-one build-untested list list-tested list-skipped clean simulate $(EXAMPLE_PROJECTS) $(EXAMPLE3_PROJECTS)
 
 all: examples
 
@@ -40,10 +93,14 @@ list:
 
 # The example targets with their own unit tests, one per line, so CI can build each in its own job.
 list-tested:
-	@printf '%s\n' $(TESTED_PROJECTS)
+	@$(if $(strip $(TESTED_PROJECTS)),printf '%s\n' $(TESTED_PROJECTS),true)
+
+# The examples that cannot build yet, one per line.
+list-skipped:
+	@$(if $(strip $(DISABLED_PROJECTS)),printf '%s\n' $(DISABLED_PROJECTS),true)
 
 # Generate and build every example without its own unit tests.
-build-untested:
+build-untested: list-skipped
 	@for proj in $(UNTESTED_PROJECTS); do \
 		echo "Building $$proj..."; \
 		$(MAKE) --no-print-directory build-one EXAMPLE=$$proj || exit 1; \

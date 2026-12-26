@@ -22,7 +22,7 @@ LQRConfig& LQRConfig::WithType(LQRType type) {
 
 LQRConfig& LQRConfig::WithFlywheelSystem(const wpi::math::DCMotor& motor, double momentOfInertia,
                                          double gearing) {
-  m_flywheelPlant = wpi::math::Models::FlywheelFromPhysicalConstants(
+  m_flywheelPlant = wpi::math::Models::AngularVelocityFromPhysicalConstants(
       motor, wpi::units::kilogram_square_meter_t{momentOfInertia}, gearing);
   m_type = LQRType::FLYWHEEL;
   return *this;
@@ -32,7 +32,7 @@ LQRConfig& LQRConfig::WithArmSystem(const wpi::math::DCMotor& motor, double mome
                                     double gearing) {
   // Build full 2-output plant, then reduce to position-only output to match
   // the Java LinearSystem<N2,N1,N1> behaviour.
-  auto full = wpi::math::Models::SingleJointedArmFromPhysicalConstants(
+  auto full = wpi::math::Models::AngularPositionFromPhysicalConstants(
       motor, wpi::units::kilogram_square_meter_t{momentOfInertia}, gearing);
   m_armElevatorPlant = wpi::math::LinearSystem<2, 1, 1>{
       full.A(), full.B(), (wpi::math::Matrixd<1, 2>() << 1.0, 0.0).finished(),
@@ -44,7 +44,7 @@ LQRConfig& LQRConfig::WithArmSystem(const wpi::math::DCMotor& motor, double mome
 LQRConfig& LQRConfig::WithElevatorSystem(const wpi::math::DCMotor& motor, double mass,
                                          double drumRadius, double gearing) {
   // Same reduction to position-only output.
-  auto full = wpi::math::Models::ElevatorFromPhysicalConstants(
+  auto full = wpi::math::Models::LinearPositionFromPhysicalConstants(
       motor, wpi::units::kilogram_t{mass}, wpi::units::meter_t{drumRadius}, gearing);
   m_armElevatorPlant = wpi::math::LinearSystem<2, 1, 1>{
       full.A(), full.B(), (wpi::math::Matrixd<1, 2>() << 1.0, 0.0).finished(),

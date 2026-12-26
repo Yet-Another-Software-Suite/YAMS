@@ -31,18 +31,19 @@ jobs:
       - name: List java examples with unit tests
         id: list
         # The examples/commands2 and examples/commands3 projects with their own unit tests, as a JSON
-        # array for the matrix.
+        # array for the matrix. The examples in the Makefile's DISABLED_PROJECTS are skipped.
         run: |
           set -o pipefail
+          make --no-print-directory list-skipped
           examples=$(make --no-print-directory list-tested | jq -R . | jq -cs .)
           echo "$examples"
-          test "$examples" != "[]"
           echo "examples=$examples" >> "$GITHUB_OUTPUT"
         working-directory: examples
 
   build-example:
     name: Build ${{ matrix.example }}
     needs: list-examples
+    if: needs.list-examples.outputs.examples != '[]'
     runs-on: ubuntu-latest
     strategy:
       # Each example with unit tests runs them on its own runner, so one example's simulated devices

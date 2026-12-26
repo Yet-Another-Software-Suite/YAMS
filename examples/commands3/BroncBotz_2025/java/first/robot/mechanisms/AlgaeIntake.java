@@ -38,7 +38,7 @@ public class AlgaeIntake implements Mechanism {
         .withMomentOfInertia(KilogramSquareMeters.of(0.00032))
         .withTelemetry("AlgaeRollerMotor", TelemetryVerbosity.HIGH);
 
-    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNEO(1), motorConfig);
+    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNeo(1), motorConfig);
 
     private final FlyWheel roller = new FlyWheel(new FlyWheelConfig()
         .withTelemetry("AlgaeRoller", TelemetryVerbosity.HIGH),
@@ -87,7 +87,7 @@ public class AlgaeIntake implements Mechanism {
         roller.updateTelemetry();
     }
 
-    /** Run in its own Notifier, started in {@code Robot.simulationInit()}. */
+    /** Run in its own Notifier, started in {@code Robot.simulationStart()}. */
     public void simulationPeriodic() {
         roller.simIterate();
     }

@@ -61,7 +61,7 @@ import yams.core.gearing.MechanismGearing;
  * ExponentialProfile.Constraints armConstraints =
  *     ExponentialProfilePIDController.createArmConstraints(
  *         Volts.of(12),
- *         DCMotor.getNEO(1),
+ *         DCMotor.getNeo(1),
  *         KilogramSquareMeters.of(0.25),
  *         MechanismGearing.ofReduction(60.0));
  *
@@ -89,10 +89,6 @@ public class ExponentialProfilePIDController {
    */
   private final PIDController                controller;
   /**
-   * The wrapped profile.
-   */
-  private ExponentialProfile                 profile      = null;
-  /**
    * The current state from {@link ExponentialProfile}
    */
   private ExponentialProfile.State           currentState = new State();
@@ -118,7 +114,6 @@ public class ExponentialProfilePIDController {
   public ExponentialProfilePIDController(PIDController controller, Constraints constraints) {
     this.controller = controller;
     this.constraints = constraints;
-    this.profile = new ExponentialProfile(constraints);
   }
 
   /**
@@ -145,7 +140,7 @@ public class ExponentialProfilePIDController {
    *         loop control (which an {@code ElevatorFeedforward} turns on).
    */
   public static ExponentialProfile.Constraints createElevatorConstraints(Voltage maxVolts, DCMotor motor, Mass mass, Distance drumRadius, MechanismGearing gearing) {
-    var sysid = Models.elevatorFromPhysicalConstants(motor, mass.in(Kilograms), drumRadius.in(Meters), gearing.getMechanismToRotorRatio());
+    var sysid = Models.linearPositionFromPhysicalConstants(motor, mass.in(Kilograms), drumRadius.in(Meters), gearing.getMechanismToRotorRatio());
     // The elevator model is [position, velocity]; the velocity row (A(1,1), B(1,0)) holds the
     // dynamics. A(0,0) and B(0,0) are always 0, which would make kV and kA NaN or infinite.
     var A = sysid.getA(1, 1);
@@ -166,7 +161,7 @@ public class ExponentialProfilePIDController {
    * @return {@link ExponentialProfile.Constraints}
    */
   public static ExponentialProfile.Constraints createArmConstraints(Voltage maxVolts, DCMotor motor, MomentOfInertia moi, MechanismGearing gearing) {
-    var sysid = Models.singleJointedArmFromPhysicalConstants(motor, moi.in(KilogramSquareMeters), gearing.getMechanismToRotorRatio());
+    var sysid = Models.angularPositionFromPhysicalConstants(motor, moi.in(KilogramSquareMeters), gearing.getMechanismToRotorRatio());
     var A = sysid.getA(0, 0); // radians
     var B = sysid.getB(0, 0); // radians
     var kV = RadiansPerSecond.of(-A / B);
@@ -302,7 +297,6 @@ public class ExponentialProfilePIDController {
    */
   public void setConstraints(Constraints constraints) {
     this.constraints = constraints;
-    profile = new ExponentialProfile(constraints);
   }
 
   /**
@@ -410,7 +404,8 @@ public class ExponentialProfilePIDController {
     timer.start();
     var feedback = controller.calculate(measurementPosition, currentState.position);
     nextState.ifPresent(state -> currentState = state);
-    nextState = Optional.of(profile.calculate(loopTime.in(Seconds), currentState, new State(setpointPosition, setpointVelocity)));
+    var sample = ExponentialProfile.generate(constraints, currentState, new State(setpointPosition, setpointVelocity)).sampleAt(loopTime.in(Seconds));
+    nextState = Optional.of(new State(sample.position, sample.velocity));
     return feedback;
   }
 

@@ -6,10 +6,14 @@
 // Factory helpers used by all mechanism tests to create SmartMotorController
 // instances for each (HardwareType × ProfileType) combination.
 
-#include <first/A301.h>
-#include <rev/SparkFlex.h>
-#include <rev/SparkMax.h>
-#include <thrifty/nova/Nova.h>
+// Needs REVLib: uncomment with its 2027.1 beta vendordep.
+// #include <first/A301.h>
+// #include <rev/SparkFlex.h>
+// #include <rev/SparkMax.h>
+// End of what needs REVLib.
+// Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+// #include <thrifty/nova/Nova.h>
+// End of what needs ThriftyLib.
 
 #include <atomic>
 #include <stdexcept>
@@ -27,9 +31,13 @@
 #include "yams/motorcontrollers/SmartMotorControllerCommandRegistry.hpp"
 #include "yams/motorcontrollers/SmartMotorControllerConfig.hpp"
 #include "yams/motorcontrollers/YMotors.hpp"
-#include "yams/motorcontrollers/local/A301Wrapper.hpp"
-#include "yams/motorcontrollers/local/NovaWrapper.hpp"
-#include "yams/motorcontrollers/local/SparkWrapper.hpp"
+// Needs REVLib: uncomment with its 2027.1 beta vendordep.
+// #include "yams/motorcontrollers/local/A301Wrapper.hpp"
+// #include "yams/motorcontrollers/local/SparkWrapper.hpp"
+// End of what needs REVLib.
+// Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+// #include "yams/motorcontrollers/local/NovaWrapper.hpp"
+// End of what needs ThriftyLib.
 #include "yams/motorcontrollers/remote/TalonFXSWrapper.hpp"
 #include "yams/motorcontrollers/remote/TalonFXWrapper.hpp"
 
@@ -80,13 +88,18 @@ struct MotorTestParam {
 
 // Concrete hardware objects that must outlive the wrapper.
 struct HardwareBundle {
+  HardwareType hardware{};
   // Only one of these is non-null per bundle.
-  std::unique_ptr<rev::spark::SparkMax> sparkMax;
-  std::unique_ptr<rev::spark::SparkFlex> sparkFlex;
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // std::unique_ptr<rev::spark::SparkMax> sparkMax;
+  // std::unique_ptr<rev::spark::SparkFlex> sparkFlex;
+  // std::unique_ptr<first::a301::A301> a301;
+  // End of what needs REVLib.
   std::unique_ptr<ctre::phoenix6::hardware::TalonFXS> talonFXS;
   std::unique_ptr<ctre::phoenix6::hardware::TalonFX> talonFX;
-  std::unique_ptr<thrifty::Nova> nova;
-  std::unique_ptr<first::a301::A301> a301;
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // std::unique_ptr<thrifty::Nova> nova;
+  // End of what needs ThriftyLib.
 
   // Config must outlive the wrapper; stored here so its address stays stable.
   SmartMotorControllerConfig cfg;
@@ -133,19 +146,19 @@ inline void ForHardware(SmartMotorControllerConfig& cfg, HardwareType hardware,
 inline wpi::math::DCMotor MotorForHardware(HardwareType hw) {
   switch (hw) {
     case HardwareType::SparkMax:
-      return wpi::math::DCMotor::NEO(1);
+      return wpi::math::DCMotor::Neo(1);
     case HardwareType::SparkFlex:
       return wpi::math::DCMotor::NeoVortex(1);
     case HardwareType::TalonFXS:
-      return wpi::math::DCMotor::NEO(2);
+      return wpi::math::DCMotor::Neo(2);
     case HardwareType::TalonFX:
       return wpi::math::DCMotor::KrakenX60(1);
     case HardwareType::Nova:
-      return wpi::math::DCMotor::NEO(1);
+      return wpi::math::DCMotor::Neo(1);
     case HardwareType::A301:
       return YMotors::A301();
   }
-  return wpi::math::DCMotor::NEO(1);
+  return wpi::math::DCMotor::Neo(1);
 }
 
 // Create a bundle (hardware + subsystem + wrapper) for a given parameter set.
@@ -159,59 +172,60 @@ inline HardwareBundle MakeBundle(const MotorTestParam& param, SmartMotorControll
   // the lifetime of the bundle (the wrapper stores a SmartMotorControllerConfig*).
   bundle.cfg = std::move(cfg);
 
-  int canId = param.hardware == HardwareType::A301 ? NextA301CanId() : NextCanId();
+  bundle.hardware = param.hardware;
+  [[maybe_unused]] int canId = param.hardware == HardwareType::A301 ? NextA301CanId() : NextCanId();
 
-  switch (param.hardware) {
-    case HardwareType::SparkMax: {
-      bundle.sparkMax = std::make_unique<rev::spark::SparkMax>(
-          wpi::CANPort::CAN_S0, canId, rev::spark::SparkLowLevel::MotorType::kBrushless);
-      bundle.smc = new local::SparkWrapper(bundle.sparkMax.get(), MotorForHardware(param.hardware),
-                                           &bundle.cfg);
-      break;
-    }
-    case HardwareType::SparkFlex: {
-      bundle.sparkFlex = std::make_unique<rev::spark::SparkFlex>(
-          wpi::CANPort::CAN_S0, canId, rev::spark::SparkLowLevel::MotorType::kBrushless);
-      bundle.smc = new local::SparkWrapper(bundle.sparkFlex.get(), MotorForHardware(param.hardware),
-                                           &bundle.cfg);
-      break;
-    }
-    case HardwareType::TalonFXS: {
-      bundle.talonFXS = std::make_unique<ctre::phoenix6::hardware::TalonFXS>(
-          canId, ctre::phoenix6::CANBus{});
-      bundle.smc =
-          new remote::TalonFXSWrapper(bundle.talonFXS.get(), MotorForHardware(param.hardware),
-                                      remote::TalonFXSWrapper::MotorArrangement::NEO, &bundle.cfg);
-      break;
-    }
-    case HardwareType::TalonFX: {
-      bundle.talonFX = std::make_unique<ctre::phoenix6::hardware::TalonFX>(
-          canId, ctre::phoenix6::CANBus{});
-      bundle.smc = new remote::TalonFXWrapper(bundle.talonFX.get(),
-                                              MotorForHardware(param.hardware), &bundle.cfg);
-      break;
-    }
-    case HardwareType::Nova: {
-      // Thrifty devices take a bus and a CAN ID; only Novas use the Thrifty simulation on bus 0.
-      bundle.nova = std::make_unique<thrifty::Nova>(0, canId, thrifty::Motor::NEO);
-      bundle.smc = new local::NovaWrapper(bundle.nova.get(), MotorForHardware(param.hardware),
-                                          &bundle.cfg);
-      break;
-    }
-    case HardwareType::A301: {
-      // A301s are on a bus of their own.
-      bundle.a301 = std::make_unique<first::a301::A301>(wpi::CANPort::CAN_S2, canId);
-      bundle.smc = new local::A301Wrapper(bundle.a301.get(), &bundle.cfg);
-      break;
-    }
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // if (param.hardware == HardwareType::SparkMax) {
+    // bundle.sparkMax = std::make_unique<rev::spark::SparkMax>(
+        // wpi::CANPort::CAN_S0, canId, rev::spark::SparkLowLevel::MotorType::kBrushless);
+    // bundle.smc = new local::SparkWrapper(bundle.sparkMax.get(), MotorForHardware(param.hardware),
+                                         // &bundle.cfg);
+  // }
+  // if (param.hardware == HardwareType::SparkFlex) {
+    // bundle.sparkFlex = std::make_unique<rev::spark::SparkFlex>(
+        // wpi::CANPort::CAN_S0, canId, rev::spark::SparkLowLevel::MotorType::kBrushless);
+    // bundle.smc = new local::SparkWrapper(bundle.sparkFlex.get(), MotorForHardware(param.hardware),
+                                         // &bundle.cfg);
+  // }
+  // if (param.hardware == HardwareType::A301) {
+    // // A301s are on a bus of their own.
+    // bundle.a301 = std::make_unique<first::a301::A301>(wpi::CANPort::CAN_S2, canId);
+    // bundle.smc = new local::A301Wrapper(bundle.a301.get(), &bundle.cfg);
+  // }
+  // End of what needs REVLib.
+  if (param.hardware == HardwareType::TalonFXS) {
+    bundle.talonFXS = std::make_unique<ctre::phoenix6::hardware::TalonFXS>(
+        canId, ctre::phoenix6::CANBus{});
+    bundle.smc =
+        new remote::TalonFXSWrapper(bundle.talonFXS.get(), MotorForHardware(param.hardware),
+                                    remote::TalonFXSWrapper::MotorArrangement::NEO, &bundle.cfg);
   }
+  if (param.hardware == HardwareType::TalonFX) {
+    bundle.talonFX = std::make_unique<ctre::phoenix6::hardware::TalonFX>(
+        canId, ctre::phoenix6::CANBus{});
+    bundle.smc = new remote::TalonFXWrapper(bundle.talonFX.get(),
+                                            MotorForHardware(param.hardware), &bundle.cfg);
+  }
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // if (param.hardware == HardwareType::Nova) {
+    // // Thrifty devices take a bus and a CAN ID; only Novas use the Thrifty simulation on bus 0.
+    // bundle.nova = std::make_unique<thrifty::Nova>(0, canId, thrifty::Motor::NEO);
+    // bundle.smc = new local::NovaWrapper(bundle.nova.get(), MotorForHardware(param.hardware),
+                                        // &bundle.cfg);
+  // }
+  // End of what needs ThriftyLib.
+  if (!bundle.smc) throw std::runtime_error("No vendordep for " + param.name);
 
   bundle.subsystem->SetSMC(bundle.smc);
   return bundle;
 }
 
 // True if the bundle wraps a CTRE TalonFX or TalonFXS.
-inline bool IsCTRE(const HardwareBundle& b) { return b.talonFXS || b.talonFX; }
+inline bool IsCTRE(const HardwareBundle& b) {
+  return b.hardware == HardwareType::TalonFXS || b.hardware == HardwareType::TalonFX;
+}
+
 
 // Standard teardown: unregister subsystem, close SMC, delete wrapper.
 inline void CloseBundle(HardwareBundle& b) {
@@ -225,8 +239,19 @@ inline void CloseBundle(HardwareBundle& b) {
 // All (hardware × profile) combinations used by each mechanism test suite.
 inline std::vector<MotorTestParam> AllMotorParams() {
   std::vector<MotorTestParam> params;
-  for (auto hw : {HardwareType::SparkMax, HardwareType::SparkFlex, HardwareType::TalonFXS,
-                  HardwareType::TalonFX, HardwareType::Nova, HardwareType::A301}) {
+  const std::vector<HardwareType> hardware{
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // HardwareType::SparkMax, HardwareType::SparkFlex,
+      // End of what needs REVLib.
+      HardwareType::TalonFXS, HardwareType::TalonFX,
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // HardwareType::Nova,
+      // End of what needs ThriftyLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // HardwareType::A301,
+      // End of what needs REVLib.
+  };
+  for (auto hw : hardware) {
     for (auto prof : {ProfileType::None, ProfileType::Trapezoid, ProfileType::Exponential}) {
       // A Nova applies the mechanisms' feedforward only with a motion profile, so it has no case
       // without one; its trapezoidal profile case runs its closed loop on the Nova.

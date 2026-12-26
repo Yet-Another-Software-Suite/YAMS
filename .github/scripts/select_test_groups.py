@@ -141,7 +141,7 @@ JAVA_GROUPS = [
      "test-filter": '--tests "yams.core.mechanisms.*"'
                     ' --tests "yams.core.motorcontrollers.simulation.*"'
                     ' --tests "yams.ChineseRemainderTheoremTest"'
-                    ' --tests "yams.core.math.ADRCControllerTest"'
+                    ' --tests "yams.core.math.*"'
                     ' --tests "yams.commands2.mechanisms.RunToSupplierTest"'
                     ' --tests "yams.core.telemetry.SmartMotorControllerTelemetryConfigTest"'},
 ]

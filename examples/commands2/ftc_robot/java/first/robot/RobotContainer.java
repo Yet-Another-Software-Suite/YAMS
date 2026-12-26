@@ -11,7 +11,7 @@ import first.robot.subsystems.IntakeSubsystem;
 import first.robot.subsystems.ShooterSubsystem;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 import yams.commands2.swerve.SwerveInputStream;
 
 /** Holds the drive, intake and shooter, and binds them to the driver's and operator's controllers. */
@@ -20,8 +20,8 @@ public class RobotContainer {
   public final IntakeSubsystem intake = new IntakeSubsystem();
   public final ShooterSubsystem shooter = new ShooterSubsystem();
 
-  private final CommandNiDsXboxController driverController = new CommandNiDsXboxController(DRIVER_CONTROLLER_PORT);
-  private final CommandNiDsXboxController operatorController = new CommandNiDsXboxController(OPERATOR_CONTROLLER_PORT);
+  private final CommandXboxController driverController = new CommandXboxController(DRIVER_CONTROLLER_PORT);
+  private final CommandXboxController operatorController = new CommandXboxController(OPERATOR_CONTROLLER_PORT);
 
   /**
    * Field relative speeds from the driver's sticks: left stick to drive, right stick to turn. A stick's forward is
@@ -49,7 +49,7 @@ public class RobotContainer {
         () -> -driverController.getLeftX(),
         () -> -driverController.getRightX()).withName("Drive Open Loop"));
     // Start makes the way the robot faces the field's forward.
-    driverController.start().onTrue(drive.zeroGyro());
+    driverController.menu().onTrue(drive.zeroGyro());
 
     // Hold the right trigger to intake, the left trigger to eject.
     operatorController.rightTrigger().whileTrue(intake.intake());

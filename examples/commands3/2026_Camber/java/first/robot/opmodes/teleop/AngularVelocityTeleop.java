@@ -5,7 +5,7 @@
 package first.robot.opmodes.teleop;
 
 import first.robot.Robot;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.opmode.OpMode;
 import org.wpilib.opmode.Teleop;
 import yams.commands3.swerve.SwerveInputStream;
@@ -24,7 +24,7 @@ public class AngularVelocityTeleop implements OpMode
    */
   public AngularVelocityTeleop(Robot robot)
   {
-    CommandNiDsXboxController driverController = robot.driverController;
+    CommandXboxController driverController = robot.driverController;
     robot.drivebase.setInputStream(SwerveInputStream.of(
             robot.drivebase.getSwerveDrive(),
             () -> -driverController.getLeftY(),

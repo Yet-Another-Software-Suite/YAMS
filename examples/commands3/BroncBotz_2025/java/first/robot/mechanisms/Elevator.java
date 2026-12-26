@@ -58,7 +58,7 @@ public class Elevator implements Mechanism {
         .withStartingPosition(kMinHeight)
         .withTelemetry("ElevatorMotor", TelemetryVerbosity.HIGH);
 
-    private final SmartMotorController motorController = new SparkWrapper(leftMotor, DCMotor.getNEO(2), motorConfig);
+    private final SmartMotorController motorController = new SparkWrapper(leftMotor, DCMotor.getNeo(2), motorConfig);
 
     private final yams.commands3.mechanisms.Elevator elevator = new yams.commands3.mechanisms.Elevator(
         new ElevatorConfig()
@@ -143,7 +143,7 @@ public class Elevator implements Mechanism {
         elevator.updateTelemetry();
     }
 
-    /** Run in its own Notifier, started in {@code Robot.simulationInit()}. */
+    /** Run in its own Notifier, started in {@code Robot.simulationStart()}. */
     public void simulationPeriodic() {
         elevator.simIterate();
     }

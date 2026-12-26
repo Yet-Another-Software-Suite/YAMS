@@ -19,10 +19,10 @@ import static org.wpilib.units.Units.Volts;
 
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.hardware.TalonFXS;
-import com.revrobotics.spark.A301;
-import com.revrobotics.spark.SparkFlex;
-import com.revrobotics.spark.SparkMax;
-import com.thrifty.nova.Nova;
+// import com.revrobotics.spark.A301; // Needs REVLib
+// import com.revrobotics.spark.SparkFlex; // Needs REVLib
+// import com.revrobotics.spark.SparkMax; // Needs REVLib
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Stream;
@@ -49,9 +49,9 @@ import yams.core.mechanisms.config.ElevatorConfig;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
-import yams.core.motorcontrollers.local.SparkWrapper;
+// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
+// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
 import yams.core.motorcontrollers.remote.TalonFXSWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -99,7 +99,7 @@ public class ElevatorTest {
   private static int offset = 0;
 
   private static SmartMotorControllerConfig addExponentialProfile(SmartMotorControllerConfig cfg) {
-    var dcMotor = DCMotor.getNEO(1);
+    var dcMotor = DCMotor.getNeo(1);
     return cfg.withExponentialProfile(
         Volts.of(12),
         dcMotor,
@@ -127,39 +127,43 @@ public class ElevatorTest {
           smcConfig = addExponentialProfile(smcConfig);
           break;
       }
-      SparkMax smax = DeviceCreator.createSparkMax();
-      SparkFlex sflex = DeviceCreator.createSparkFlex();
-      Nova nova = DeviceCreator.createNova();
+      // SparkMax smax = DeviceCreator.createSparkMax(); // Needs REVLib
+      // SparkFlex sflex = DeviceCreator.createSparkFlex(); // Needs REVLib
+      // Nova nova = DeviceCreator.createNova(); // Needs ThriftyLib
       TalonFXS tfxs = DeviceCreator.createTalonFXS();
       TalonFX tfx = DeviceCreator.createTalonFX();
-      smcList.add(
-          Arguments.of(
-              setupTestSubsystem(
-                  new SparkWrapper(
-                      smax,
-                      DCMotor.getNEO(1),
-                      ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
-                          .withSubsystem(new SmartMotorControllerTestSubsystem())
-                          .withTelemetry(
-                              "SparkMax(" + (10 + offset) + "[" + i + "]) NEO",
-                              TelemetryVerbosity.HIGH)))));
-      smcList.add(
-          Arguments.of(
-              setupTestSubsystem(
-                  new SparkWrapper(
-                      sflex,
-                      DCMotor.getNeoVortex(1),
-                      ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
-                          .withSubsystem(new SmartMotorControllerTestSubsystem())
-                          .withTelemetry(
-                              "SparkFlex(" + (20 + offset) + "[" + i + "]) Vortex",
-                              TelemetryVerbosity.HIGH)))));
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // smcList.add(
+          // Arguments.of(
+              // setupTestSubsystem(
+                  // new SparkWrapper(
+                      // smax,
+                      // DCMotor.getNeo(1),
+                      // ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
+                          // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                          // .withTelemetry(
+                              // "SparkMax(" + (10 + offset) + "[" + i + "]) NEO",
+                              // TelemetryVerbosity.HIGH)))));
+      // End of what needs REVLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // smcList.add(
+          // Arguments.of(
+              // setupTestSubsystem(
+                  // new SparkWrapper(
+                      // sflex,
+                      // DCMotor.getNeoVortex(1),
+                      // ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
+                          // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                          // .withTelemetry(
+                              // "SparkFlex(" + (20 + offset) + "[" + i + "]) Vortex",
+                              // TelemetryVerbosity.HIGH)))));
+      // End of what needs REVLib.
       smcList.add(
           Arguments.of(
               setupTestSubsystem(
                   new TalonFXSWrapper(
                       tfxs,
-                      DCMotor.getNEO(1),
+                      DCMotor.getNeo(1),
                       ((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
                           .withSubsystem(new SmartMotorControllerTestSubsystem())
                           .withTelemetry(
@@ -176,29 +180,33 @@ public class ElevatorTest {
                           .withTelemetry(
                               "TalonFX(" + (40 + offset) + "[" + i + "]) Kraken",
                               TelemetryVerbosity.HIGH)))));
-      smcList.add(
-          Arguments.of(
-              setupTestSubsystem(
-                  new NovaWrapper(
-                      nova,
-                      DCMotor.getNEO(1),
-                      // A Nova applies its feedforward only with a motion profile.
-                      ((yams.commands2.config.SmartMotorControllerConfig)
-                              (i == 0 ? addTrapezoidalProfile(smcConfig.clone()) : smcConfig.clone()))
-                          .withSubsystem(new SmartMotorControllerTestSubsystem())
-                          .withTelemetry(
-                              "Nova(" + (50 + offset) + "[" + i + "]) NEO",
-                              TelemetryVerbosity.HIGH)))));
-      smcList.add(
-          Arguments.of(
-              setupTestSubsystem(
-                  new A301Wrapper(
-                      DeviceCreator.createA301(),
-                      DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
-                              .withSubsystem(new SmartMotorControllerTestSubsystem())
-                              .withTelemetry(
-                                  "A301(" + (60 + offset) + "[" + i + "])",
-                                  TelemetryVerbosity.HIGH))))));
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // smcList.add(
+          // Arguments.of(
+              // setupTestSubsystem(
+                  // new NovaWrapper(
+                      // nova,
+                      // DCMotor.getNeo(1),
+                      // // A Nova applies its feedforward only with a motion profile.
+                      // ((yams.commands2.config.SmartMotorControllerConfig)
+                              // (i == 0 ? addTrapezoidalProfile(smcConfig.clone()) : smcConfig.clone()))
+                          // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                          // .withTelemetry(
+                              // "Nova(" + (50 + offset) + "[" + i + "]) NEO",
+                              // TelemetryVerbosity.HIGH)))));
+      // End of what needs ThriftyLib.
+      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+      // smcList.add(
+          // Arguments.of(
+              // setupTestSubsystem(
+                  // new A301Wrapper(
+                      // DeviceCreator.createA301(),
+                      // DeviceCreator.forA301(((yams.commands2.config.SmartMotorControllerConfig) smcConfig.clone())
+                              // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                              // .withTelemetry(
+                                  // "A301(" + (60 + offset) + "[" + i + "])",
+                                  // TelemetryVerbosity.HIGH))))));
+      // End of what needs REVLib.
     }
 
     return smcList.stream();
@@ -223,19 +231,7 @@ public class ElevatorTest {
     //
     //    }
     Object motorController = smc.getMotorController();
-    if (motorController instanceof SparkMax) {
-      ((SparkMax) motorController).close();
-    } else if (motorController instanceof SparkFlex) {
-      ((SparkFlex) motorController).close();
-    } else if (motorController instanceof TalonFXS) {
-      ((TalonFXS) motorController).close();
-    } else if (motorController instanceof TalonFX) {
-      ((TalonFX) motorController).close();
-    } else if (motorController instanceof Nova) {
-      ((Nova) motorController).close();
-    } else if (motorController instanceof A301 a301) {
-      a301.close();
-    }
+    DeviceCreator.closeMotorController(motorController);
   }
 
   private static void positionPidTest(
@@ -246,7 +242,7 @@ public class ElevatorTest {
     AtomicBoolean testPassed = new AtomicBoolean(false);
     TestWithScheduler.schedule(highPIDSetCommand);
 
-    if (smc instanceof TalonFXSWrapper || smc instanceof TalonFXWrapper) {
+    if (DeviceCreator.isTalon(smc)) {
       TestWithScheduler.cycle(
           Seconds.of(1),
           () -> {
@@ -313,7 +309,7 @@ public class ElevatorTest {
             testPassed.set(true);
           }
         });
-    if (smc instanceof TalonFXSWrapper || smc instanceof TalonFXWrapper) {
+    if (DeviceCreator.isTalon(smc)) {
       Thread.sleep(200);
       TestWithScheduler.cycle(Seconds.of(1));
     }
@@ -377,7 +373,7 @@ public class ElevatorTest {
   @MethodSource("createConfigs")
   void testSMCPositionPID(SmartMotorController smc) throws InterruptedException {
     try {
-      if (smc instanceof TalonFXSWrapper) {
+      if (DeviceCreator.isTalonFXS(smc)) {
         //      smc.applyConfig(smc.getConfig()
         //                         .withClosedLoopController(0.2,
         //                                                   0,
@@ -385,7 +381,7 @@ public class ElevatorTest {
         //                                                   MetersPerSecond.of(0.1),
         //                                                   MetersPerSecondPerSecond.of(0.5)));
       }
-      if (smc instanceof TalonFXWrapper) {
+      if (DeviceCreator.isTalonFX(smc)) {
         //      smc.applyConfig(smc.getConfig()
         //                         .withClosedLoopController(0.02,
         //                                                   0,
@@ -434,34 +430,36 @@ public class ElevatorTest {
     }
   }
 
-  /**
-   * The measurement setpoint is the mechanism setpoint as a distance: empty until a position is
-   * set, and then the height that was asked for.
-   */
-  @Test
-  void measurementSetpointIsTheMechanismSetpointAsADistance() {
-    final SmartMotorController smc =
-        setupTestSubsystem(
-            new SparkWrapper(
-                DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
-                ((yams.commands2.config.SmartMotorControllerConfig) createSMCConfig())
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())
-                    .withTelemetry("MeasurementSetpoint SparkMax", TelemetryVerbosity.LOW)));
-    try {
-      final Elevator elevator = createElevator(smc);
-      assertTrue(elevator.getMeasurementSetpoint().isEmpty(), "no setpoint has been set yet");
+  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
+  // /**
+   // * The measurement setpoint is the mechanism setpoint as a distance: empty until a position is
+   // * set, and then the height that was asked for.
+   // */
+  // @Test
+  // void measurementSetpointIsTheMechanismSetpointAsADistance() {
+    // final SmartMotorController smc =
+        // setupTestSubsystem(
+            // new SparkWrapper(
+                // DeviceCreator.createSparkMax(),
+                // DCMotor.getNeo(1),
+                // ((yams.commands2.config.SmartMotorControllerConfig) createSMCConfig())
+                    // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                    // .withTelemetry("MeasurementSetpoint SparkMax", TelemetryVerbosity.LOW)));
+    // try {
+      // final Elevator elevator = createElevator(smc);
+      // assertTrue(elevator.getMeasurementSetpoint().isEmpty(), "no setpoint has been set yet");
 
-      elevator.setMeasurementPositionSetpoint(Meters.of(0.5));
-      assertEquals(0.5, elevator.getMeasurementSetpoint().orElseThrow().in(Meters), 1e-9);
-      // The same setpoint, in rotations of the drum.
-      final double circumference = Inches.of(0.25).in(Meters) * 22;
-      assertEquals(
-          0.5 / circumference, elevator.getMechanismSetpoint().orElseThrow().in(Rotations), 1e-9);
-    } finally {
-      closeSMC(smc);
-    }
-  }
+      // elevator.setMeasurementPositionSetpoint(Meters.of(0.5));
+      // assertEquals(0.5, elevator.getMeasurementSetpoint().orElseThrow().in(Meters), 1e-9);
+      // // The same setpoint, in rotations of the drum.
+      // final double circumference = Inches.of(0.25).in(Meters) * 22;
+      // assertEquals(
+          // 0.5 / circumference, elevator.getMechanismSetpoint().orElseThrow().in(Rotations), 1e-9);
+    // } finally {
+      // closeSMC(smc);
+    // }
+  // }
+  // End of what needs REVLib.
 
   @BeforeEach
   void startTest() {

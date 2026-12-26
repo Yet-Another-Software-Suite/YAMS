@@ -43,7 +43,7 @@ TEST_CASE("MomentOfInertiaTest.SettingItTwiceThrows", "[MomentOfInertia]") {
   {
     auto config = Config();
     config.WithWheelMOI(0.1_m, 0.45_kg);
-    CHECK_THROWS_AS(config.WithExponentialProfile(12_V, wpi::math::DCMotor::NEO(1), 0.1_kg_sq_m),
+    CHECK_THROWS_AS(config.WithExponentialProfile(12_V, wpi::math::DCMotor::Neo(1), 0.1_kg_sq_m),
                     SmartMotorControllerConfigurationException);
   }
 }

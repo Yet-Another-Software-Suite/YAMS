@@ -195,7 +195,7 @@ void NovaWrapper::LoadClosedLoopController(const SmartMotorControllerConfig& con
 }
 
 void NovaWrapper::CreateMotorSim() {
-  auto plant = wpi::math::Models::SingleJointedArmFromPhysicalConstants(
+  auto plant = wpi::math::Models::AngularPositionFromPhysicalConstants(
       m_motor, m_config->GetMOI(), MechanismToRotorRatio());
   m_motorSim.emplace(plant, m_motor);
   SetSimSupplier(std::make_shared<simulation::DCMotorSimSupplier>(*m_motorSim, *this));

@@ -84,7 +84,7 @@ public class TalonDeviceConfigTest {
                 new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)),
         new Case(
             "TalonFXS",
-            cfg -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNEO(1), cfg)));
+            cfg -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg)));
   }
 
   private static SmartMotorControllerConfig config(String name) {
@@ -227,7 +227,7 @@ public class TalonDeviceConfigTest {
                     .withClosedLoopController(
                         new LQRController(
                             new LQRConfig(
-                                    DCMotor.getNEO(1),
+                                    DCMotor.getNeo(1),
                                     new MechanismGearing(GearBox.fromReductionStages(3, 4)),
                                     KilogramSquareMeters.of(0.02))
                                 .withArm(
@@ -275,7 +275,7 @@ public class TalonDeviceConfigTest {
                     .withClosedLoopController(
                         new LQRController(
                             new LQRConfig(
-                                    DCMotor.getNEO(1),
+                                    DCMotor.getNeo(1),
                                     new MechanismGearing(GearBox.fromReductionStages(3, 4)),
                                     KilogramSquareMeters.of(0.02))
                                 .withArm(

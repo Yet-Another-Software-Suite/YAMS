@@ -67,7 +67,7 @@ public class RunToSupplierTest {
         .withStartingPosition(Degrees.of(0))
         .withMomentOfInertia(Inches.of(4), Pounds.of(1))
         .withTelemetry("RunToSupplierPivot", TelemetryVerbosity.LOW);
-    smc = new SparkWrapper(spark, DCMotor.getNEO(1), config);
+    smc = new SparkWrapper(spark, DCMotor.getNeo(1), config);
     subsystem.smc = smc;
     pivot = new Pivot(new PivotConfig().withHardLimits(Degrees.of(-150), Degrees.of(150)), smc);
   }

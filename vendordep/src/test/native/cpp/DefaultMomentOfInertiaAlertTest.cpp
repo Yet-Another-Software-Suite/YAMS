@@ -58,8 +58,8 @@ TEST_CASE("DefaultMomentOfInertiaAlertTest.WarnsOnlyForTheDefault", "[MomentOfIn
   auto unsetSpark = MakeSpark();
   auto setSpark = MakeSpark();
   {
-    SparkWrapper unset{unsetSpark.get(), wpi::math::DCMotor::NEO(1), &unsetConfig};
-    SparkWrapper set{setSpark.get(), wpi::math::DCMotor::NEO(1), &setConfig};
+    SparkWrapper unset{unsetSpark.get(), wpi::math::DCMotor::Neo(1), &unsetConfig};
+    SparkWrapper set{setSpark.get(), wpi::math::DCMotor::Neo(1), &setConfig};
     CHECK(ActiveAlerts("SparkDefaultMOI") == 1);
     CHECK(ActiveAlerts("SparkSetMOI") == 0);
   }
@@ -75,8 +75,8 @@ TEST_CASE("DefaultMomentOfInertiaAlertTest.MotorControllersThatShareATelemetryNa
   auto firstSpark = MakeSpark();
   auto secondSpark = MakeSpark();
   {
-    SparkWrapper first{firstSpark.get(), wpi::math::DCMotor::NEO(1), &firstConfig};
-    SparkWrapper second{secondSpark.get(), wpi::math::DCMotor::NEO(1), &secondConfig};
+    SparkWrapper first{firstSpark.get(), wpi::math::DCMotor::Neo(1), &firstConfig};
+    SparkWrapper second{secondSpark.get(), wpi::math::DCMotor::Neo(1), &secondConfig};
     CHECK(ActiveAlerts("SparkDriveMotor") == 2);
   }
   TeardownHardware();

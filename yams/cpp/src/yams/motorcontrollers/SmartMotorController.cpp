@@ -192,31 +192,39 @@ void SmartMotorController::IterateClosedLoopController() {
           : wpi::units::turn_t{GetMechanismPosition()};
   m_lastClosedLoopMechanismPosition = mechanismPosition;
 
+  // Read the setpoint once, and use only these below: SetPosition() and SetVelocity() change it from
+  // another thread, and a first setpoint that arrived part way through was read from an empty optional.
+  const auto setpointVelocity = m_setpointVelocity;
+  const auto setpointFeedforwardForce = m_setpointFeedforwardForce;
+  auto setpointPosition = m_setpointPosition;
+
   // Clamp setpoint to limits
-  if (m_setpointPosition.has_value()) {
-    if (mechLower && *m_setpointPosition < *mechLower) {
+  if (setpointPosition.has_value()) {
+    if (mechLower && *setpointPosition < *mechLower) {
       WPILIB_ReportWarning(
           "[WARNING] Setpoint is lower than Mechanism {} lower limit, changing setpoint to lower "
           "limit.",
           GetName());
-      m_setpointPosition = mechLower;
+      setpointPosition = mechLower;
+      m_setpointPosition = setpointPosition;
     }
-    if (mechUpper && *m_setpointPosition > *mechUpper) {
+    if (mechUpper && *setpointPosition > *mechUpper) {
       WPILIB_ReportWarning(
           "[WARNING] Setpoint is higher than Mechanism {} upper limit, changing setpoint to upper "
           "limit.",
           GetName());
-      m_setpointPosition = mechUpper;
+      setpointPosition = mechUpper;
+      m_setpointPosition = setpointPosition;
     }
   }
 
   // With continuous wrapping, go to the equivalent setpoint nearest the current position so the
   // profile and controller take the short way around.
   std::optional<wpi::units::turn_t> wrappedSetpoint;
-  if (m_setpointPosition) {
+  if (setpointPosition) {
     wrappedSetpoint = wrapping
-                          ? cfg.GetContinuousWrappingSetpoint(*m_setpointPosition, mechanismPosition)
-                          : *m_setpointPosition;
+                          ? cfg.GetContinuousWrappingSetpoint(*setpointPosition, mechanismPosition)
+                          : *setpointPosition;
   }
 
   // Current and next profile states, as {position, velocity} in controller units.  For a
@@ -237,25 +245,25 @@ void SmartMotorController::IterateClosedLoopController() {
       auto st = m_linearTrapState.value_or(P::State{wpi::units::meter_t{current.position},
                                                      wpi::units::meters_per_second_t{current.velocity}});
       profileNow = ProfileState{st.position.value(), st.velocity.value()};
-      auto n = linTrapProfile->Calculate(loopTime, st, P::State{wpi::units::meter_t{goal}, {}});
+      auto n = P::Generate(*linTrapProfile, st, P::State{wpi::units::meter_t{goal}, {}}).SampleAt(loopTime);
       return ProfileState{n.position.value(), n.velocity.value()};
     }
     using P = wpi::math::TrapezoidProfile<wpi::units::turns>;
     auto st = m_trapState.value_or(P::State{wpi::units::turn_t{current.position},
                                             wpi::units::turns_per_second_t{current.velocity}});
     profileNow = ProfileState{st.position.value(), st.velocity.value()};
-    auto n = trapProfile->Calculate(loopTime, st, P::State{wpi::units::turn_t{goal}, {}});
+    auto n = P::Generate(*trapProfile, st, P::State{wpi::units::turn_t{goal}, {}}).SampleAt(loopTime);
     return ProfileState{n.position.value(), n.velocity.value()};
   };
 
-  if (m_setpointPosition) {
+  if (setpointPosition) {
     double setpoint = wrappedSetpoint->value();
     double position = mechanismPosition.value();
     double velocity = wpi::units::turns_per_second_t{GetMechanismVelocity()}.value();
     if (linear) {
       position = GetMeasurementPosition().value();
       velocity = GetMeasurementVelocity().value();
-      setpoint = cfg.ConvertFromMechanism(*m_setpointPosition).value();
+      setpoint = cfg.ConvertFromMechanism(*setpointPosition).value();
     }
     if (hasExpo) {
       if (linear) {
@@ -263,25 +271,25 @@ void SmartMotorController::IterateClosedLoopController() {
         auto st = m_linearExpoState.value_or(
             P::State{wpi::units::meter_t{position}, wpi::units::meters_per_second_t{velocity}});
         profileNow = ProfileState{st.position.value(), st.velocity.value()};
-        auto n = linExpoProfile->Calculate(loopTime, st, P::State{wpi::units::meter_t{setpoint}, {}});
+        auto n = P::Generate(*linExpoProfile, st, P::State{wpi::units::meter_t{setpoint}, {}}).SampleAt(loopTime);
         nextExpo = {n.position.value(), n.velocity.value()};
       } else {
         using P = wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>;
         auto st = m_expoState.value_or(
             P::State{wpi::units::turn_t{position}, wpi::units::turns_per_second_t{velocity}});
         profileNow = ProfileState{st.position.value(), st.velocity.value()};
-        auto n = expoProfile->Calculate(loopTime, st, P::State{wpi::units::turn_t{setpoint}, {}});
+        auto n = P::Generate(*expoProfile, st, P::State{wpi::units::turn_t{setpoint}, {}}).SampleAt(loopTime);
         nextExpo = {n.position.value(), n.velocity.value()};
       }
     } else if (hasTrap && !velocityProfileConfigured) {
       nextTrap = calculateTrap({position, velocity}, setpoint);
     }
-  } else if (m_setpointVelocity) {
-    double setpoint = m_setpointVelocity->value();
+  } else if (setpointVelocity) {
+    double setpoint = setpointVelocity->value();
     double velocity = wpi::units::turns_per_second_t{GetMechanismVelocity()}.value();
     if (linear) {
       velocity = GetMeasurementVelocity().value();
-      setpoint = cfg.ConvertFromMechanism(*m_setpointVelocity).value();
+      setpoint = cfg.ConvertFromMechanism(*setpointVelocity).value();
     }
     if (hasTrap && velocityProfileConfigured) {
       nextTrap = calculateTrap({velocity, 0.0}, setpoint);
@@ -293,14 +301,14 @@ void SmartMotorController::IterateClosedLoopController() {
   double pidOutput = 0.0;
   double ffOutput = 0.0;
 
-  if (m_setpointPosition) {
+  if (setpointPosition) {
     double measured = mechanismPosition.value();
     double setpoint = wrappedSetpoint->value();
     double velProfile = 0.0;
     bool profiled = false;
     if (linear) {
       measured = GetMeasurementPosition().value();
-      setpoint = cfg.ConvertFromMechanism(*m_setpointPosition).value();
+      setpoint = cfg.ConvertFromMechanism(*setpointPosition).value();
     }
     if (hasExpo) {
       setpoint = nextExpo.position;
@@ -338,12 +346,12 @@ void SmartMotorController::IterateClosedLoopController() {
                         .value();
       }
     }
-  } else if (m_setpointVelocity) {
+  } else if (setpointVelocity) {
     double measured = wpi::units::turns_per_second_t{GetMechanismVelocity()}.value();
-    double setpoint = m_setpointVelocity->value();
+    double setpoint = setpointVelocity->value();
     if (linear) {
       measured = GetMeasurementVelocity().value();
-      setpoint = cfg.ConvertFromMechanism(*m_setpointVelocity).value();
+      setpoint = cfg.ConvertFromMechanism(*setpointVelocity).value();
     }
     // A velocity profile's state holds the setpoint velocity as its position and the acceleration as its velocity.
     double accelProfile = 0.0;
@@ -381,7 +389,7 @@ void SmartMotorController::IterateClosedLoopController() {
 
   // Feedforward.  Profile states are read before they are advanced below, so the current and
   // next setpoint velocities differ and the kA term is applied.
-  if (m_setpointPosition || m_setpointVelocity) {
+  if (setpointPosition || setpointVelocity) {
     const bool profiled = hasExpo || hasTrap;
     // Profile velocities in controller units (rotations/s, or meters/s when linear).
     double curVel = 0.0;
@@ -397,9 +405,9 @@ void SmartMotorController::IterateClosedLoopController() {
     double nextVelocitySetpoint =
         velocityTrapezoidalProfile
             ? nextTrap.position
-            : (linear && m_setpointVelocity
-                   ? cfg.ConvertFromMechanism(*m_setpointVelocity).value()
-                   : m_setpointVelocity.value_or(wpi::units::turns_per_second_t{0}).value());
+            : (linear && setpointVelocity
+                   ? cfg.ConvertFromMechanism(*setpointVelocity).value()
+                   : setpointVelocity.value_or(wpi::units::turns_per_second_t{0}).value());
     // Rotational feedforwards take rotations; convert linear controller units back.
     auto toTurns = [&](double v) {
       return linear ? cfg.ConvertToMechanism(wpi::units::meters_per_second_t{v}).value() : v;
@@ -425,7 +433,7 @@ void SmartMotorController::IterateClosedLoopController() {
     }
 
     if (elevFF) {
-      if (profiled && m_setpointPosition && !velocityTrapezoidalProfile) {
+      if (profiled && setpointPosition && !velocityTrapezoidalProfile) {
         ffOutput = elevFF
                        ->Calculate(wpi::units::meters_per_second_t{curVel},
                                    wpi::units::meters_per_second_t{nextVel})
@@ -456,7 +464,7 @@ void SmartMotorController::IterateClosedLoopController() {
   }
 
   // Save the advanced profile states.
-  if (hasExpo && m_setpointPosition) {
+  if (hasExpo && setpointPosition) {
     if (linear) {
       m_linearExpoState = wpi::math::ExponentialProfile<wpi::units::meters, wpi::units::volts>::State{
           wpi::units::meter_t{nextExpo.position}, wpi::units::meters_per_second_t{nextExpo.velocity}};
@@ -465,7 +473,7 @@ void SmartMotorController::IterateClosedLoopController() {
           wpi::units::turn_t{nextExpo.position}, wpi::units::turns_per_second_t{nextExpo.velocity}};
     }
   }
-  if (hasTrap && ((m_setpointPosition && !velocityProfileConfigured) || velocityTrapezoidalProfile)) {
+  if (hasTrap && ((setpointPosition && !velocityProfileConfigured) || velocityTrapezoidalProfile)) {
     if (linear) {
       m_linearTrapState = wpi::math::TrapezoidProfile<wpi::units::meters>::State{
           wpi::units::meter_t{nextTrap.position}, wpi::units::meters_per_second_t{nextTrap.velocity}};
@@ -476,11 +484,11 @@ void SmartMotorController::IterateClosedLoopController() {
   }
   // Without a setpoint there is no profile step, so the profile follows the mechanism, and the
   // next setpoint is profiled from where it is.
-  if (!m_setpointPosition && !m_setpointVelocity) ResetProfileStates();
+  if (!setpointPosition && !setpointVelocity) ResetProfileStates();
 
   // Feedforward force supplied to SetVelocity(velocity, force).
-  if (m_setpointVelocity && m_setpointFeedforwardForce) {
-    ffOutput += cfg.ConvertToVoltage(GetDCMotor(), *m_setpointFeedforwardForce).value();
+  if (setpointVelocity && setpointFeedforwardForce) {
+    ffOutput += cfg.ConvertToVoltage(GetDCMotor(), *setpointFeedforwardForce).value();
   }
 
   double output = pidOutput + ffOutput;
@@ -657,7 +665,7 @@ bool SmartMotorController::IsMotor(const wpi::math::DCMotor& a, const wpi::math:
 }
 
 void SmartMotorController::CheckConfigSafety() {
-  wpi::math::DCMotor neo550 = wpi::math::DCMotor::NEO550(1);
+  wpi::math::DCMotor neo550 = wpi::math::DCMotor::Neo550(1);
   if (IsMotor(GetDCMotor(), neo550)) {
     auto limit = m_config->GetStatorStallCurrentLimit();
     if (!limit) {

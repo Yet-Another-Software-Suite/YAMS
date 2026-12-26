@@ -95,7 +95,7 @@ public class ShooterMechanism implements Mechanism {
       .withWheelMomentOfInertia(Inches.of(4), Pounds.of(1))
       .withControlMode(ControlMode.CLOSED_LOOP);
 
-  private final SmartMotorController motor = new SparkWrapper(armMotor, DCMotor.getNEO(1), motorConfig);
+  private final SmartMotorController motor = new SparkWrapper(armMotor, DCMotor.getNeo(1), motorConfig);
 
   private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
       // Diameter of the flywheel used for surface-speed calculations.

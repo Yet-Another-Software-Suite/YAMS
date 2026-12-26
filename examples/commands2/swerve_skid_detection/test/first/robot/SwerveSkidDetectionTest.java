@@ -16,7 +16,7 @@ import org.wpilib.networktables.BooleanSubscriber;
 import org.wpilib.networktables.DoubleSubscriber;
 import org.wpilib.networktables.NetworkTableInstance;
 import org.wpilib.simulation.DriverStationSim;
-import org.wpilib.simulation.NiDsXboxControllerSim;
+import org.wpilib.simulation.XboxControllerSim;
 import org.wpilib.simulation.SimHooks;
 
 /** Drives the simulated robot cleanly and verifies skid telemetry publishes with no false skids. */
@@ -25,7 +25,7 @@ class SwerveSkidDetectionTest {
 
   private Robot robot;
   private Thread robotThread;
-  private NiDsXboxControllerSim driver;
+  private XboxControllerSim driver;
   private DoubleSubscriber ratioSub;
   private BooleanSubscriber skiddingSub;
 
@@ -38,7 +38,7 @@ class SwerveSkidDetectionTest {
     robotThread = new Thread(robot::startCompetition);
     robotThread.start();
     SimHooks.waitForProgramStart();
-    driver = new NiDsXboxControllerSim(OperatorConstants.DRIVER_CONTROLLER_PORT);
+    driver = new XboxControllerSim(OperatorConstants.DRIVER_CONTROLLER_PORT);
     ratioSub = NetworkTableInstance.getDefault().getDoubleTopic("/SkidDetection/Ratio").subscribe(Double.NaN);
     skiddingSub = NetworkTableInstance.getDefault().getBooleanTopic("/SkidDetection/IsSkidding").subscribe(true);
     DriverStationSim.setDsAttached(true);

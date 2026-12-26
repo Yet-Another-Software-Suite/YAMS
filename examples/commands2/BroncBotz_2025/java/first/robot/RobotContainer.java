@@ -25,7 +25,7 @@ import first.robot.util.ReefTargeting.Level;
 import first.robot.util.ReefTargeting.Side;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.command2.button.Trigger;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.util.Color;
@@ -47,8 +47,8 @@ public class RobotContainer {
     private final AlgaeIntake algaeIntake = new AlgaeIntake();
     private final ReefTargeting targeting = new ReefTargeting();
 
-    private final CommandNiDsXboxController driver = new CommandNiDsXboxController(OperatorConstants.kDriverControllerPort);
-    private final CommandNiDsXboxController operator = new CommandNiDsXboxController(OperatorConstants.kOperatorControllerPort);
+    private final CommandXboxController driver = new CommandXboxController(OperatorConstants.kDriverControllerPort);
+    private final CommandXboxController operator = new CommandXboxController(OperatorConstants.kOperatorControllerPort);
     private final Launchpad launchpad = new Launchpad(OperatorConstants.kLaunchpadPort1, OperatorConstants.kLaunchpadPort2,
         OperatorConstants.kLaunchpadPort3, Launchpad.kPressed);
 
@@ -115,7 +115,7 @@ public class RobotContainer {
         operator.getHID().povRight().whileTrue(algaeArm.moveTo(AlgaeArmConstants.PROCESSOR).alongWith(algaeIntake.outtake()));
         operator.getHID().povDown().whileTrue(superstructure.algaeReefPosition(Level.L2));
         operator.getHID().povUp().whileTrue(superstructure.algaeReefPosition(Level.L3));
-        operator.start().whileTrue(superstructure.stowArms());
+        operator.menu().whileTrue(superstructure.stowArms());
     }
 
     /** Pick a coral level, target the closest branch, and highlight the level. */

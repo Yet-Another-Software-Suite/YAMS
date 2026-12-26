@@ -70,7 +70,7 @@ public class FlyWheel extends SmartVelocityMechanism {
     }
 
     if (RobotBase.isSimulation()) {
-      m_dcmotorSim = Optional.of(new DCMotorSim(Models.singleJointedArmFromPhysicalConstants(dcMotor, smcCfg.getMOI(), smcCfg.getGearing().getMechanismToRotorRatio()), dcMotor));
+      m_dcmotorSim = Optional.of(new DCMotorSim(Models.angularPositionFromPhysicalConstants(dcMotor, smcCfg.getMOI(), smcCfg.getGearing().getMechanismToRotorRatio()), dcMotor));
 
       m_smc.setMechanismSimSupplier(new DCMotorSimSupplier(m_dcmotorSim.get(), m_smc));
       Distance ShooterLength = config.getDiameter().orElse(Inches.of(36));

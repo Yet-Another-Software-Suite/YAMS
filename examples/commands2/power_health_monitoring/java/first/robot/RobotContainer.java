@@ -6,12 +6,12 @@ package first.robot;
 import static first.robot.Constants.OperatorConstants.DRIVER_CONTROLLER_PORT;
 
 import first.robot.subsystems.SwerveSubsystem;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 
 public class RobotContainer {
   public final SwerveSubsystem swerve = new SwerveSubsystem();
-  private final CommandNiDsXboxController driverController =
-      new CommandNiDsXboxController(DRIVER_CONTROLLER_PORT);
+  private final CommandXboxController driverController =
+      new CommandXboxController(DRIVER_CONTROLLER_PORT);
 
   public RobotContainer() {
     swerve.setDefaultCommand(

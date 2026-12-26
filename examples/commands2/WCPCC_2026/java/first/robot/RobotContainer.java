@@ -19,7 +19,7 @@ import first.robot.subsystems.Swerve;
 import java.util.Optional;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.command2.button.RobotModeTriggers;
 import org.wpilib.command2.button.Trigger;
 import org.wpilib.math.geometry.Pose2d;
@@ -42,7 +42,7 @@ public class RobotContainer {
     private final Hanger hanger = new Hanger();
     private final Limelight limelight = new Limelight("limelight");
 
-    private final CommandNiDsXboxController driver = new CommandNiDsXboxController(0);
+    private final CommandXboxController driver = new CommandXboxController(0);
 
     private final AutoRoutines autoRoutines = new AutoRoutines(
         swerve,
@@ -81,7 +81,7 @@ public class RobotContainer {
      * {@link Trigger#Trigger(java.util.function.BooleanSupplier)} constructor with an arbitrary
      * predicate, or via the named factories in {@link
      * org.wpilib.command2.button.CommandGenericHID}'s subclasses for {@link
-     * CommandNiDsXboxController Xbox}/{@link org.wpilib.command2.button.CommandPS4Controller
+     * CommandXboxController Xbox}/{@link org.wpilib.command2.button.CommandPS4Controller
      * PS4} controllers or {@link org.wpilib.command2.button.CommandJoystick Flight
      * joysticks}.
      */
@@ -113,7 +113,7 @@ public class RobotContainer {
         driver.b().onTrue(Commands.runOnce(() -> manualDrive.setLockedHeading(Rotation2d.CW_90DEG)));
         driver.x().onTrue(Commands.runOnce(() -> manualDrive.setLockedHeading(Rotation2d.CCW_90DEG)));
         driver.y().onTrue(Commands.runOnce(() -> manualDrive.setLockedHeading(Rotation2d.ZERO)));
-        driver.back().onTrue(Commands.runOnce(() -> manualDrive.seedFieldCentric()));
+        driver.view().onTrue(Commands.runOnce(() -> manualDrive.seedFieldCentric()));
     }
 
     private Command updateVisionCommand() {

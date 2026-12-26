@@ -13,7 +13,7 @@ A port of the Robonauts Everybot 2026 code to WPILib 2027 and YAMS.
 - The package changed from `frc.robot` to `first.robot`. `Main.java` moved to `first/Main.java`.
 - The sources now live in `java/` and `deploy/` instead of `src/main/java` and `src/main/deploy`.
 - It was migrated to the WPILib 2027 APIs (`org.wpilib.*`):
-  - `CommandXboxController` became `CommandNiDsXboxController`, and the POV triggers go through `getHID().povUp()/povDown()`.
+  - The controller is `CommandXboxController`, and the POV triggers go through `getHID().povUp()/povDown()`.
   - `robotInit()` became the `Robot()` constructor.
   - `testInit/testPeriodic` became `utilityInit/utilityPeriodic`.
 - `SendableChooser` was removed because 2027 uses opmodes. `getAutonomousCommand()` always returns `ExampleAuto`.

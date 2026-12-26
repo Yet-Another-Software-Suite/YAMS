@@ -231,15 +231,17 @@ TEST_CASE_METHOD(ElevatorTestFixture, "ElevatorTest.ElevatorPositionPID", "[Elev
 
 // The elevator's SimIterate() on its own thread every millisecond, as a Notifier steps it, while the robot loop
 // drives the motor and runs UpdateTelemetry(), never locks up.
-TEST_CASE_METHOD(ElevatorTestFixture, "ElevatorTest.ElevatorNeverLocksUpWithASimulationThread", "[ElevatorTest]") {
-  MotorTestParam param{HardwareType::SparkMax, ProfileType::None, "ConcurrentElevator"};
-  auto cfg = MakeElevatorSMCConfig(param.profile, param.hardware, nullptr, param.name);
-  auto bundle = MakeBundle(param, cfg);
-  bundle.smc->SetupSimulation();
-  auto* mechanism = CreateElevator(bundle.smc, bundle.subsystem.get());
-  CheckMechanismNeverLocksUp(*mechanism, bundle.smc);
-  CloseBundle(bundle);
-  delete mechanism;
-}
+// Needs REVLib: uncomment with its 2027.1 beta vendordep.
+// TEST_CASE_METHOD(ElevatorTestFixture, "ElevatorTest.ElevatorNeverLocksUpWithASimulationThread", "[ElevatorTest]") {
+  // MotorTestParam param{HardwareType::SparkMax, ProfileType::None, "ConcurrentElevator"};
+  // auto cfg = MakeElevatorSMCConfig(param.profile, param.hardware, nullptr, param.name);
+  // auto bundle = MakeBundle(param, cfg);
+  // bundle.smc->SetupSimulation();
+  // auto* mechanism = CreateElevator(bundle.smc, bundle.subsystem.get());
+  // CheckMechanismNeverLocksUp(*mechanism, bundle.smc);
+  // CloseBundle(bundle);
+  // delete mechanism;
+// }
+// End of what needs REVLib.
 
 }  // namespace yams::test

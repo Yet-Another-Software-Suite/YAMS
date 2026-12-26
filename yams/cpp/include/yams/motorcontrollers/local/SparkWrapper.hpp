@@ -78,7 +78,7 @@ namespace yams::motorcontrollers::local {
  *    .WithClosedLoopMode()
  *    .WithTelemetry("ElevatorMotor", Cfg::TelemetryVerbosity::HIGH);
  *
- * m_smc.emplace(&m_sparkMax, wpi::math::DCMotor::NEO(1), &cfg);
+ * m_smc.emplace(&m_sparkMax, wpi::math::DCMotor::Neo(1), &cfg);
  * @endcode
  *
  * ### Example usage SPARK Flex

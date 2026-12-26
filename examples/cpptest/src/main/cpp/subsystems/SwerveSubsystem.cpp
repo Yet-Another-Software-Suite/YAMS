@@ -73,8 +73,8 @@ void SwerveSubsystem::SetupModule(
 
   // SparkWrapper takes pointers; pass the address of the member configs and motors,
   // which have stable lifetime as subsystem members.
-  driveSMC.emplace(drive, wpi::math::DCMotor::NEO(1), &driveCfgMember);
-  azimuthSMC.emplace(azimuth, wpi::math::DCMotor::NEO(1), &azimuthCfgMember);
+  driveSMC.emplace(drive, wpi::math::DCMotor::Neo(1), &driveCfgMember);
+  azimuthSMC.emplace(azimuth, wpi::math::DCMotor::Neo(1), &azimuthCfgMember);
 
   // CANcoder: absolute magnetic encoder that gives the true wheel angle in turns on every
   // power cycle.  The lambda converts CANcoder turns to degrees and is called by

@@ -856,7 +856,7 @@ void SparkWrapper::SetupSimulation() {
                                  .value_or(gearing::MechanismGearing::kOne)
                                  .GetMechanismToRotorRatio();
   if (!m_sparkSim.has_value()) {
-    auto plant = wpi::math::Models::SingleJointedArmFromPhysicalConstants(
+    auto plant = wpi::math::Models::AngularPositionFromPhysicalConstants(
         m_motor, m_config->GetMOI(), mechToRotor);
     m_motorSim.emplace(plant, m_motor);
     SetSimSupplier(std::make_shared<simulation::DCMotorSimSupplier>(*m_motorSim, *this));

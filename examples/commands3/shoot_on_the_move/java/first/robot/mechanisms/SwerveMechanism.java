@@ -86,8 +86,8 @@ public class SwerveMechanism implements Mechanism {
   /** All four modules share their gearing and gains, so one method builds each of them. */
   private SwerveModule createModule(SparkMax drive, SparkMax azimuth, CANcoder absoluteEncoder,
                                     Angle encoderOffset, String moduleName, Translation2d location) {
-    SmartMotorController driveMotor = new SparkWrapper(drive, DCMotor.getNEO(1), buildDriveCfg());
-    SmartMotorController azimuthMotor = new SparkWrapper(azimuth, DCMotor.getNEO(1), buildAzimuthCfg());
+    SmartMotorController driveMotor = new SparkWrapper(drive, DCMotor.getNeo(1), buildDriveCfg());
+    SmartMotorController azimuthMotor = new SparkWrapper(azimuth, DCMotor.getNeo(1), buildAzimuthCfg());
 
     return new SwerveModule(new SwerveModuleConfig(driveMotor, azimuthMotor)
         // The CANcoder tells the module which way it points when the robot turns on.
@@ -197,7 +197,7 @@ public class SwerveMechanism implements Mechanism {
     drive.updateTelemetry();
   }
 
-  /** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+  /** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
   public void simulationPeriodic() {
     // Runs the physics simulation of all eight motors.
     drive.simIterate();
