@@ -365,15 +365,6 @@ public class SparkWrapper extends SmartMotorController {
     m_sparkRelativeEncoder.setPosition(rotations);
   }
 
-  /**
-   * Get the external encoder's zero offset from the config, in the encoder's rotations.
-   *
-   * @return Zero offset in [0, 1] encoder rotations, or 0 without one.
-   */
-  private double getExternalEncoderZeroOffsetRotations() {
-    return m_config.getExternalEncoderZeroOffset().map(offset -> MathUtil.inputModulus(offset.times(getMechanismToExternalEncoderRatio()).in(Rotations), 0, 1)).orElse(0.0);
-  }
-
 
 
   /**
@@ -463,10 +454,8 @@ public class SparkWrapper extends SmartMotorController {
         encoder.setPosition(externalRotations);
         encoder.setVelocity(externalRPM);
       });
-      // The simulated absolute encoder is the bare sensor; the SPARK takes the config's zero offset
-      // from it. The config never inverts an encoder in simulation.
       m_sparkAbsoluteEncoderSim.ifPresent(encoder -> {
-        encoder.setPosition(getExternalEncoderZeroOffsetRotations() + externalRotations);
+        encoder.setPosition(externalRotations);
         encoder.setVelocity(externalRPM);
       });
       m_detachedEncoderSimAngle = Rotations.of(externalRotations);
@@ -988,7 +977,8 @@ public class SparkWrapper extends SmartMotorController {
           m_sparkBaseConfig.closedLoop.feedbackSensor(FeedbackSensor.kAbsoluteEncoder);
         }
 
-        if (config.getExternalEncoderZeroOffset().isPresent()) {
+        // Offsets correct a real encoder; the simulated one already reads the mechanism's angle.
+        if (config.getExternalEncoderZeroOffset().isPresent() && RobotBase.isReal()) {
           // The SPARK takes a zero offset in [0, 1) rotations.
           m_sparkBaseConfig.absoluteEncoder.zeroOffset(MathUtil.inputModulus(config.getExternalEncoderZeroOffset().get().times(mechToEncoder).in(Rotations), 0, 1));
         }
@@ -1050,7 +1040,10 @@ public class SparkWrapper extends SmartMotorController {
         m_detachedEncoder = Optional.of(detachedEncoder);
         final DetachedEncoderConfig detachedEncoderConfig = new DetachedEncoderConfig();
         config.getExternalEncoderInverted().ifPresent(detachedEncoderConfig::inverted);
-        detachedEncoderConfig.dutyCycleOffset(getExternalEncoderZeroOffsetRotations());
+        if (RobotBase.isReal()) {
+          // Offsets correct a real encoder; the simulated one already reads the mechanism's angle.
+          detachedEncoderConfig.dutyCycleOffset(config.getExternalEncoderZeroOffset().map(offset -> MathUtil.inputModulus(offset.times(mechToEncoder).in(Rotations), 0, 1)).orElse(0.0));
+        }
         // The detached encoder reads the wrapping range: [0, 1), or [-0.5, 0.5) zero centered.
         final boolean zeroCentered = config.getWrappingMin().map(min -> min.isNear(Rotations.of(-0.5), Rotations.of(1e-9))).orElse(false);
         if (config.getWrappingMin().isPresent() && !zeroCentered && !config.getWrappingMin().get().isNear(Rotations.zero(), Rotations.of(1e-9))) {

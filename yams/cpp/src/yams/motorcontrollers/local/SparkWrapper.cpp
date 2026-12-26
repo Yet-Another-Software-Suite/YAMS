@@ -753,7 +753,8 @@ void SparkWrapper::ApplyExternalEncoder(const SmartMotorControllerConfig& config
     if (m_maxConfig) m_maxConfig->absoluteEncoder.SetSparkMaxDataPortConfig();
     if (inverted) sparkCfg.absoluteEncoder.Inverted(*inverted);
     if (useExternalEncoder) sparkCfg.closedLoop.SetFeedbackSensor(FeedbackSensor::kAbsoluteEncoder);
-    if (zeroOffset) sparkCfg.absoluteEncoder.ZeroOffset(zeroOffsetRotations);
+    // Offsets correct a real encoder; the simulated one already reads the mechanism's angle.
+    if (zeroOffset && !sim) sparkCfg.absoluteEncoder.ZeroOffset(zeroOffsetRotations);
     // The absolute encoder reads the continuous wrapping range: one rotation, offset by REVLib's
     // range offset, the middle of the range, from -0.5 to 0.5: 0 for [-0.5, 0.5) rotations, 0.5
     // for [0, 1).
@@ -811,7 +812,8 @@ void SparkWrapper::ApplyExternalEncoder(const SmartMotorControllerConfig& config
     m_detachedEncoder = detached;
     rev::detached::DetachedEncoderConfig detachedConfig;
     if (inverted) detachedConfig.Inverted(*inverted);
-    detachedConfig.ZeroOffset(zeroOffsetRotations);
+    // Offsets correct a real encoder; the simulated one already reads the mechanism's angle.
+    if (!sim) detachedConfig.ZeroOffset(zeroOffsetRotations);
     // The detached encoder reads the continuous wrapping range: [0, 1), or [-0.5, 0.5) zero
     // centered.
     const bool zeroCentered = wrappingMin && std::abs(wrappingMin->value() + 0.5) < 1e-9;
@@ -871,13 +873,6 @@ void SparkWrapper::SetRelativeEncoderPosition(double rotations) {
   m_relEncoder->SetPosition(rotations);
 }
 
-double SparkWrapper::ExternalEncoderZeroOffsetRotations() const {
-  const auto zeroOffset = m_config->GetExternalEncoderZeroOffset();
-  return zeroOffset
-             ? wpi::math::InputModulus(zeroOffset->value() * MechanismToExternalEncoderRatio(), 0.0, 1.0)
-             : 0.0;
-}
-
 void SparkWrapper::SimIterate() {
   if (m_iteratedByLeader) return;
   if (!wpi::RobotBase::IsSimulation() || !m_simSupplier || !m_sparkSim) return;
@@ -909,10 +904,8 @@ void SparkWrapper::SimIterate() {
     m_extEncoderSim->SetPosition(externalRotations);
     m_extEncoderSim->SetVelocity(externalRPM);
   }
-  // The simulated absolute encoder is the bare sensor; the SPARK takes the config's zero offset from
-  // it. The config never inverts an encoder in simulation.
   if (m_absEncoderSim) {
-    m_absEncoderSim->SetPosition(ExternalEncoderZeroOffsetRotations() + externalRotations);
+    m_absEncoderSim->SetPosition(externalRotations);
     m_absEncoderSim->SetVelocity(externalRPM);
   }
   m_detachedEncoderSimAngle = wpi::units::turn_t{externalRotations};

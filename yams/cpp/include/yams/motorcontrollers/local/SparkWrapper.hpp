@@ -518,8 +518,6 @@ class SparkWrapper : public SmartMotorController {
   void SendPositionSetpoint(wpi::units::turn_t angle);
   /** Set the count of the motor's encoder, in motor rotations. */
   void SetRelativeEncoderPosition(double rotations);
-  /** The external encoder's zero offset from the config, in [0, 1] encoder rotations; 0 without one. */
-  double ExternalEncoderZeroOffsetRotations() const;
   /** Whether simulation emulates MAXMotion position control (REVLib's sim does not). */
   bool SimulatingMaxMotion() const;
   /** Whether an (angular or linear) exponential profile is configured. */
