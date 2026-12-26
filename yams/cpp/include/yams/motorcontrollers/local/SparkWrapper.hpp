@@ -384,12 +384,6 @@ class SparkWrapper : public SmartMotorController {
   rev::RelativeEncoder* m_quadratureEncoder{nullptr};
   /** Absolute encoder on the CAN bus, read by the SPARK over CAN. */
   rev::detached::DetachedEncoder* m_detachedEncoder{nullptr};
-  /** Zero offset of the detached encoder, in its rotations. */
-  double m_detachedEncoderZeroOffset{0.0};
-  /** Zero offset of the SPARK absolute encoder, in its rotations. */
-  double m_absEncoderZeroOffset{0.0};
-  /** Whether the SPARK inverts its absolute encoder. */
-  bool m_absEncoderInverted{false};
   /** Simulated (unwrapped) angle of the detached encoder; REVLib does not simulate it. */
   wpi::units::turn_t m_detachedEncoderSimAngle{0.0};
   wpi::math::DCMotor m_motor;
@@ -524,14 +518,10 @@ class SparkWrapper : public SmartMotorController {
   void SendPositionSetpoint(wpi::units::turn_t angle);
   /** Set the count of the motor's encoder, in motor rotations. */
   void SetRelativeEncoderPosition(double rotations);
-  /**
-   * Move the simulated SPARK's motor shaft and its external encoder to where the mechanism
-   * simulation is. SparkSim takes the motor's shaft, whichever sensor the closed loop runs on, and
-   * moves only the motor's encoder. The external encoder has a simulation of its own, which the
-   * closed loop reads when that encoder is its feedback sensor. Between calls the simulated SPARK
-   * carries its sensors on at their velocities.
-   */
-  void MoveSimulatedSensors();
+  /** The external encoder's zero offset from the config, in [0, 1] encoder rotations; 0 without one. */
+  double ExternalEncoderZeroOffsetRotations() const;
+  /** Store a new external encoder zero offset, in encoder rotations, in the config. */
+  void SetExternalEncoderZeroOffsetRotations(double encoderRotations);
   /** Whether simulation emulates MAXMotion position control (REVLib's sim does not). */
   bool SimulatingMaxMotion() const;
   /** Whether an (angular or linear) exponential profile is configured. */
