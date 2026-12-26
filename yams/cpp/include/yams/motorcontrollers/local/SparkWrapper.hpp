@@ -18,8 +18,8 @@
 #include <rev/sim/SparkAbsoluteEncoderSim.h>
 #include <rev/sim/SparkExternalEncoderSim.h>
 #include <rev/sim/SparkMaxAlternateEncoderSim.h>
-#include <rev/sim/SparkRelativeEncoderSim.h>
 
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <optional>
@@ -384,11 +384,7 @@ class SparkWrapper : public SmartMotorController {
   rev::RelativeEncoder* m_quadratureEncoder{nullptr};
   /** Absolute encoder on the CAN bus, read by the SPARK over CAN. */
   rev::detached::DetachedEncoder* m_detachedEncoder{nullptr};
-  /** Zero offset of the detached encoder, in its rotations. */
-  double m_detachedEncoderZeroOffset{0.0};
-  /** Zero offset of the SPARK absolute encoder, in its rotations. */
-  double m_absEncoderZeroOffset{0.0};
-  /** Simulated (unwrapped) angle of the detached encoder; REVLib does not wire it to the SPARK. */
+  /** Simulated (unwrapped) angle of the detached encoder; REVLib does not simulate it. */
   wpi::units::turn_t m_detachedEncoderSimAngle{0.0};
   wpi::math::DCMotor m_motor;
 
@@ -399,7 +395,6 @@ class SparkWrapper : public SmartMotorController {
 
   std::optional<wpi::sim::DCMotorSim> m_motorSim;
   std::optional<rev::spark::SparkSim> m_sparkSim;
-  std::optional<rev::spark::SparkRelativeEncoderSim> m_relEncoderSim;
   std::optional<rev::spark::SparkAbsoluteEncoderSim> m_absEncoderSim;
   std::optional<rev::spark::SparkMaxAlternateEncoderSim> m_altEncoderSim;
   std::optional<rev::spark::SparkExternalEncoderSim> m_extEncoderSim;
@@ -438,7 +433,7 @@ class SparkWrapper : public SmartMotorController {
   void Init(rev::spark::SparkBase* spark, wpi::math::DCMotor motor,
             SmartMotorControllerConfig* config);
   /** @return The SparkMaxConfig or SparkFlexConfig this wrapper owns. */
-  rev::spark::SparkBaseConfig& SparkConfig();
+  rev::spark::SparkExtendedConfig& SparkConfig();
   /** Run a SPARK call until it returns kOk, retrying silently for up to retryFor. */
   bool ConfigureSpark(const std::function<rev::REVLibError()>& call,
                       wpi::units::second_t retryFor = wpi::units::second_t{0.015});
@@ -511,6 +506,18 @@ class SparkWrapper : public SmartMotorController {
    * on the robot, since kCos is 0 in simulation.
    */
   void IterateSimulatedArmGravity();
+  /**
+   * Gravity feedforward an arm needs in simulation: kG times the cosine of the arm's angle, which
+   * the SPARK's kCos adds on the robot. 0 on the robot or without an arm feedforward.
+   */
+  wpi::units::volt_t GetSimulatedArmGravity();
+  /**
+   * Send the SPARK a position setpoint, with an arm's gravity feedforward in simulation. Every
+   * setpoint carries it, since the SPARK holds the feedforward of the last one it was sent.
+   */
+  void SendPositionSetpoint(wpi::units::turn_t angle);
+  /** Set the count of the motor's encoder, in motor rotations. */
+  void SetRelativeEncoderPosition(double rotations);
   /** Whether simulation emulates MAXMotion position control (REVLib's sim does not). */
   bool SimulatingMaxMotion() const;
   /** Whether an (angular or linear) exponential profile is configured. */

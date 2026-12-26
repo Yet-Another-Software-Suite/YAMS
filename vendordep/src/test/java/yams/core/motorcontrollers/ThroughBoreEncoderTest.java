@@ -14,16 +14,16 @@ import static org.wpilib.units.Units.Seconds;
 
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
+import com.revrobotics.config.EncoderPreset;
 import com.revrobotics.encoder.DetachedEncoder;
 import com.revrobotics.encoder.config.DetachedEncoderConfig;
 import com.revrobotics.jni.CANSparkJNI;
 import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.SparkBase;
+import com.revrobotics.spark.SparkExtended;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.config.AlternateEncoderConfig;
-import com.revrobotics.spark.config.ExternalEncoderConfig;
 import com.revrobotics.spark.config.SparkFlexConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.config.SparkParameters;
@@ -149,7 +149,7 @@ public class ThroughBoreEncoderTest {
    * @return The config.
    */
   static SmartMotorControllerConfig withThroughBore(
-      SparkBase spark, Connection connection, SmartMotorControllerConfig cfg) {
+      SparkExtended spark, Connection connection, SmartMotorControllerConfig cfg) {
     return switch (connection) {
       case ABSOLUTE ->
           cfg.withExternalEncoder(spark.getAbsoluteEncoder())
@@ -159,14 +159,14 @@ public class ThroughBoreEncoderTest {
         if (spark instanceof SparkMax sparkMax) {
           final SparkMaxConfig vendorConfig = new SparkMaxConfig();
           vendorConfig.alternateEncoder.apply(
-              AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
+              EncoderPreset.kREV_ThroughBoreEncoder);
           sparkMax.configure(
               vendorConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
           yield cfg.withVendorConfig(vendorConfig)
               .withExternalEncoder(sparkMax.getAlternateEncoder());
         }
         final SparkFlexConfig vendorConfig = new SparkFlexConfig();
-        vendorConfig.externalEncoder.apply(ExternalEncoderConfig.Presets.REV_ThroughBoreEncoder);
+        vendorConfig.externalEncoder.apply(EncoderPreset.kREV_ThroughBoreEncoder);
         yield cfg.withVendorConfig(vendorConfig)
             .withExternalEncoder(((SparkFlex) spark).getExternalEncoder());
       }
@@ -177,7 +177,7 @@ public class ThroughBoreEncoderTest {
   }
 
   private static SmartMotorController create(Case testCase, String name) {
-    final SparkBase spark =
+    final SparkExtended spark =
         testCase.sparkFlex() ? DeviceCreator.createSparkFlex() : DeviceCreator.createSparkMax();
     final SmartMotorControllerConfig cfg =
         withThroughBore(spark, testCase.connection(), config(name))
@@ -392,7 +392,7 @@ public class ThroughBoreEncoderTest {
   @ParameterizedTest(name = "{0}")
   @ValueSource(strings = {"SparkMax", "SparkFlex"})
   void quadratureEncoderHasNoZeroOffset(String name) {
-    final SparkBase spark =
+    final SparkExtended spark =
         name.equals("SparkFlex") ? DeviceCreator.createSparkFlex() : DeviceCreator.createSparkMax();
     final SmartMotorControllerConfig config =
         withThroughBore(

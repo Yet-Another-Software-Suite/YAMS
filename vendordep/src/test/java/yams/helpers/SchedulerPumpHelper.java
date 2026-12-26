@@ -7,10 +7,10 @@ import static org.wpilib.units.Units.*;
 
 import java.util.concurrent.atomic.AtomicLong;
 import org.wpilib.command2.CommandScheduler;
-import org.wpilib.hardware.hal.simulation.NotifierDataJNI;
 import org.wpilib.simulation.SimHooks;
 import org.wpilib.system.RobotController;
 import org.wpilib.units.measure.Time;
+import yams.core.motorcontrollers.SmartMotorController;
 
 /**
  * Integration test helper class that will run the command scheduler. Use of
@@ -19,11 +19,6 @@ import org.wpilib.units.measure.Time;
  */
 public final class SchedulerPumpHelper {
   private static int defaultHeartbeatInMs = 20;
-  // Upper bound on how many 1ms polls to spend waiting for HAL notifiers (e.g. CTRE/REV CAN
-  // simulation refresh threads) to catch up with a simulated time step. stepTimingAsync()
-  // wakes those threads without waiting for them, so without this settle loop the very next
-  // cycleRunnable can observe stale duty cycle/velocity data.
-  private static final int MAX_NOTIFIER_SETTLE_ATTEMPTS = 50;
 
   /**
    * Static class. Do not initialize.
@@ -54,24 +49,27 @@ public final class SchedulerPumpHelper {
   }
 
   /**
-   * Wait for any HAL notifiers (e.g. CTRE/REV CAN simulation refresh threads) whose alarm has
-   * already elapsed as of {@code nowMicros} to run and rearm for their next period.
-   * {@link SimHooks#stepTimingAsync(double)} advances the simulated clock and wakes those
-   * notifier threads without waiting for them to finish, so polling
-   * {@link NotifierDataJNI#getNextTimeout()} until it moves past {@code nowMicros} (or there
-   * are no notifiers left to wait on) confirms they've actually drained before we let the
-   * caller observe the new simulated state.
+   * Have simulated motor controllers report where they start, by running them for 200 ms without
+   * moving a mechanism. REVLib turns on an encoder's status frame when the encoder is first read, and
+   * a simulated SPARK takes a few loops to send the first one, so until then its position reads 0. A
+   * robot constructs its motor controllers long before it is enabled.
    *
-   * @param nowMicros Simulated time, in microseconds, that the notifiers must have caught up to.
-   * @throws InterruptedException Thrown if sleeping is interrupted.
+   * @param motorControllers Motor controllers to wait for.
    */
-  private static void awaitNotifierSettle(long nowMicros) throws InterruptedException {
-    Thread.sleep(1);
-    for (int attempt = 0; attempt < MAX_NOTIFIER_SETTLE_ATTEMPTS; attempt++) {
-      if (NotifierDataJNI.getNumNotifiers() == 0 || NotifierDataJNI.getNextTimeout() > nowMicros) {
-        return;
+  public static synchronized void letDevicesRun(SmartMotorController... motorControllers) {
+    for (SmartMotorController smc : motorControllers) {
+      smc.getMechanismPosition();
+    }
+    SimHooks.pauseTiming();
+    try {
+      for (int i = 0; i < 10; i++) {
+        SimHooks.stepTiming(Milliseconds.of(defaultHeartbeatInMs).in(Seconds));
+        Thread.sleep(1);
       }
-      Thread.sleep(1);
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+    } finally {
+      SimHooks.resumeTiming();
     }
   }
 
@@ -81,6 +79,10 @@ public final class SchedulerPumpHelper {
    * of deadlocks. As of this writing, parallel testing is NOT the default mode
    * for JUnit. So if you have not decorated your tests to run in parallel, you
    * are fine.
+   *
+   * <p>WPILib's simulated clock is paused and stepped by hand meanwhile. A simulated SPARK runs its
+   * firmware on that clock, and only when a paused clock is stepped (REVLib 2027.0.0-beta-1).
+   *
    * @param cycleRunnable 		Runnable that runs at the end of each cycle.
    * @param durationInMs          Duration to run in milliseconds
    * @param optionalHeartbeatInMs Optional pump time in milliseconds. If omitted,
@@ -94,17 +96,21 @@ public final class SchedulerPumpHelper {
     long start = System.currentTimeMillis();
     AtomicLong time = new AtomicLong();
     RobotController.setTimeSource(time::get);
+    SimHooks.pauseTiming();
 
     try {
       for (int i = 0; i < durationInMs.in(Milliseconds) / heartbeatToUseInMs; i++) {
         Time now = Milliseconds.of(heartbeatToUseInMs).times(i);
         time.set((long) now.in(Nanoseconds));
         CommandScheduler.getInstance().run();
-        SimHooks.stepTimingAsync(Milliseconds.of(heartbeatToUseInMs).in(Seconds));
-        awaitNotifierSettle((long) now.in(Microseconds));
+        // Waits for the notifiers that come due, such as a closed loop on the SystemCore.
+        SimHooks.stepTiming(Milliseconds.of(heartbeatToUseInMs).in(Seconds));
+        // Phoenix 6 refreshes its simulated status signals from a thread of its own, in real time.
+        Thread.sleep(1);
         if (cycleRunnable != null) cycleRunnable.run();
       }
     } finally {
+      SimHooks.resumeTiming();
       // Otherwise this override leaks into every later test in the same JVM.
       RobotController.setTimeSource(RobotController::getMonotonicTime);
     }

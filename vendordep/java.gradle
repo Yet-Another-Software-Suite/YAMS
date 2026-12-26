@@ -5,11 +5,8 @@ sourceSets {
     main {
         java {
             srcDir "$rootDir/../yams/java/"
-            // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib and ThriftyLib are out
-            // until their beta vendordeps are in. Each vendor's PR adds its JSON back and removes its lines.
-            // REVLib
-            exclude 'yams/core/motorcontrollers/local/SparkWrapper.java'
-            exclude 'yams/core/motorcontrollers/local/A301Wrapper.java'
+            // WPILib's beta GradleRIO refuses an alpha vendordep, so ThriftyLib is out until its
+            // beta vendordep is in. Its PR adds its JSON back and removes its lines.
             // ThriftyLib
             exclude 'yams/core/motorcontrollers/local/NovaWrapper.java'
             exclude 'yams/core/motorcontrollers/simulation/NovaSimSupplier.java'
@@ -17,33 +14,10 @@ sourceSets {
     }
     test {
         java {
-            // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib and ThriftyLib are out
-            // until their beta vendordeps are in. Each vendor's PR adds its JSON back and removes its lines.
-            // REVLib
-            exclude 'yams/commands2/mechanisms/RunToSupplierTest.java'
-            exclude 'yams/commands2/swerve/SwerveInputStreamAimTest.java'
-            exclude 'yams/commands2/swerve/SwerveInputStreamHeadingTest.java'
-            exclude 'yams/commands2/telemetry/SwerveInputStreamTelemetryTest.java'
-            exclude 'yams/commands3/swerve/SwerveInputStreamAimTest.java'
-            exclude 'yams/commands3/swerve/SwerveInputStreamHeadingTest.java'
-            exclude 'yams/commands3/telemetry/SwerveInputStreamTelemetryTest.java'
-            exclude 'yams/core/mechanisms/MechanismPoseTest.java'
-            exclude 'yams/core/mechanisms/swerve/SwerveModuleAbsoluteEncoderOffsetTest.java'
-            exclude 'yams/core/motorcontrollers/A301WrapperTest.java'
-            exclude 'yams/core/motorcontrollers/ClosedLoopSlotTest.java'
-            exclude 'yams/core/motorcontrollers/SparkAbsoluteEncoderTest.java'
-            exclude 'yams/core/motorcontrollers/SparkDeviceConfigTest.java'
-            exclude 'yams/core/motorcontrollers/ThroughBoreEncoderTest.java'
-            exclude 'yams/core/motorcontrollers/simulation/MechanismBatterySimTest.java'
-            exclude 'yams/core/telemetry/MechanismLiveTuningTest.java'
-            exclude 'yams/mechs/MechanismConcurrencyTest.java'
-            exclude 'yams/mechs/VoltageLiveTuningTest.java'
-            exclude 'yams/mechs/FollowerSimulationTest.java'
-            exclude 'yams/mechs/LooselyCoupledFollowerTest.java'
+            // WPILib's beta GradleRIO refuses an alpha vendordep, so ThriftyLib is out until its
+            // beta vendordep is in. Its PR adds its JSON back and removes its lines.
             // ThriftyLib
             exclude 'yams/core/motorcontrollers/NovaConfigTest.java'
-            // REVLib and Phoenix 6
-            exclude 'yams/mechs/SwerveDriveTest.java'
         }
     }
 }

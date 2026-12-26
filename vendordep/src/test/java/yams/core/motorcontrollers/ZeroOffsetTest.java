@@ -14,11 +14,11 @@ import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.CANdiConfiguration;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.CANdi;
-// import com.revrobotics.encoder.DetachedEncoder; // Needs REVLib
-// import com.revrobotics.spark.A301; // Needs REVLib
-// import com.revrobotics.spark.SparkBase; // Needs REVLib
-// import com.revrobotics.spark.SparkFlex; // Needs REVLib
-// import com.revrobotics.spark.SparkMax; // Needs REVLib
+import com.revrobotics.encoder.DetachedEncoder;
+import com.revrobotics.spark.A301;
+import com.revrobotics.spark.SparkBase;
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkMax;
 // import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.ArrayList;
@@ -38,7 +38,7 @@ import yams.core.exceptions.SmartMotorControllerConfigurationException;
 import yams.core.motorcontrollers.AbsoluteEncoderCases.Controller;
 import yams.core.motorcontrollers.AbsoluteEncoderCases.QuadratureEncoder;
 import yams.core.motorcontrollers.AbsoluteEncoderCases.RelativeFeedback;
-// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.A301Wrapper;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
 
@@ -129,34 +129,32 @@ public class ZeroOffsetTest {
       // return;
     // }
     // End of what needs ThriftyLib.
-    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-    // if (encoder instanceof DetachedEncoder detachedEncoder) {
-      // assertEquals(
-          // offset,
-          // detachedEncoder.detachedEncoderAccessor.getDutyCycleOffset(),
-          // 1e-6,
-          // name + ": CAN encoder duty cycle offset");
-    // } else if (encoder instanceof A301) {
-      // // The A301Wrapper applies the zero offset to the encoder's readings, which the test checks.
-    // } else {
-      // final SparkBase spark = (SparkBase) smc.getMotorController();
-      // final double[] zeroOffset = new double[1];
-      // assertTrue(
-          // AbsoluteEncoderCases.eventually(
-              // () -> {
-                // zeroOffset[0] =
-                    // spark instanceof SparkMax sparkMax
-                        // ? sparkMax.configAccessor.absoluteEncoder.getZeroOffset()
-                        // : ((SparkFlex) spark).configAccessor.absoluteEncoder.getZeroOffset();
-                // return Math.abs(zeroOffset[0] - offset) < 1e-6;
-              // }),
-          // name
-              // + ": SPARK absolute encoder zero offset expected "
-              // + offset
-              // + " but was "
-              // + zeroOffset[0]);
-    // }
-    // End of what needs REVLib.
+    if (encoder instanceof DetachedEncoder detachedEncoder) {
+      assertEquals(
+          offset,
+          detachedEncoder.detachedEncoderAccessor.getDutyCycleOffset(),
+          1e-6,
+          name + ": CAN encoder duty cycle offset");
+    } else if (encoder instanceof A301) {
+      // The A301Wrapper applies the zero offset to the encoder's readings, which the test checks.
+    } else {
+      final SparkBase spark = (SparkBase) smc.getMotorController();
+      final double[] zeroOffset = new double[1];
+      assertTrue(
+          AbsoluteEncoderCases.eventually(
+              () -> {
+                zeroOffset[0] =
+                    spark instanceof SparkMax sparkMax
+                        ? sparkMax.configAccessor.absoluteEncoder.getZeroOffset()
+                        : ((SparkFlex) spark).configAccessor.absoluteEncoder.getZeroOffset();
+                return Math.abs(zeroOffset[0] - offset) < 1e-6;
+              }),
+          name
+              + ": SPARK absolute encoder zero offset expected "
+              + offset
+              + " but was "
+              + zeroOffset[0]);
+    }
   }
 
   @ParameterizedTest(name = "{0}")

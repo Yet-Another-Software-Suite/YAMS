@@ -133,6 +133,10 @@ Part of `LQRArmSubsystem.java`:
 
 <pre class="language-java" data-title="LQRArmSubsystem.java (fragment)"><code class="lang-java">new SmartMotorControllerConfig(this)
     .withControlMode(ControlMode.CLOSED_LOOP)
+    // A SPARK sends its encoder every 20ms unless asked; 5ms keeps the readings fresh.
+    .withVendorConfig(new SparkMaxConfig().apply(new SignalsConfig()
+        .primaryEncoderPositionPeriodMs(5)
+        .primaryEncoderVelocityPeriodMs(5)))
     .withClosedLoopController(lqr)                      // in place of kP, kI, kD
     .withFeedforward(new ArmFeedforward(0, 0.5, 0, 0))  // kG holds the arm up
     .withGearing(new MechanismGearing(60))
@@ -143,6 +147,8 @@ Part of `LQRArmSubsystem.java`:
     .withStatorCurrentLimit(Amps.of(40))
     .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH);
 </code></pre>
+
+On a SPARK, also ask for the encoder every 5ms, as above. The LQR runs on the SystemCore, on the last encoder reading the SPARK sent, and a SPARK sends one every 20ms unless asked, so the LQR could act on a reading a whole loop old.
 
 The config is the same in a Commands v3 `Mechanism`. In C++, pass the [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference/math/lqr-config) itself: `config.WithLQR(lqrConfig)`, with `WithFeedforward(...)` for the kG.
 
@@ -260,7 +266,7 @@ The example arm, for Commands v2. The [`lqr_mechanisms` example](../../../../exa
 ## If it did not work
 
 * **It holds short of the setpoint.** The feedforward's kG is too small or missing. Check it first; then lower `qelms/position`, so a small error costs more.
-* **It oscillates around the setpoint.** Lower the control effort (`relms`), or lower `qelms/velocity`. Check the mechanism for backlash.
+* **It oscillates around the setpoint.** On a SPARK, first check that it sends its encoder every 5ms, as in [Give it to the motor config](./#give-it-to-the-motor-config-with-a-feedforward). Then lower the control effort (`relms`), or lower `qelms/velocity`. Check the mechanism for backlash.
 * **It is slow.** Raise the control effort up to 12V, or lower `qelms/position`. With a motion profile, raise the profile's limits: the LQR follows the profile, so a slow profile gives a slow move.
 * **It works in simulation but not on the robot.** The model is wrong. Re-measure the mass and moment of inertia, check the gear ratio, and compare the model with the real mechanism's kV and kA, as in [Measuring kV and kA](../how-do-i-tune-an-exponential-profile.md#measure-kv-and-ka).
 * **"IllegalArgumentException" at startup with [`withClosedLoopTolerance`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-gearing-and-measurement).** An LQR does not support a closed loop tolerance; remove it.

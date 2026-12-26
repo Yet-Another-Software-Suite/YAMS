@@ -14,6 +14,8 @@ import static org.wpilib.units.Units.Volts;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.config.SignalsConfig;
+import com.revrobotics.spark.config.SparkMaxConfig;
 import first.robot.Constants;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.SubsystemBase;
@@ -56,6 +58,11 @@ public class LQRArmSubsystem extends SubsystemBase {
       MOTOR,
       new SmartMotorControllerConfig(this)
           .withControlMode(ControlMode.CLOSED_LOOP)
+          // The LQR runs on the SystemCore, on what the SPARK last sent. A SPARK sends its encoder every 20 ms
+          // unless told otherwise, so the LQR could act on a reading a whole loop old.
+          .withVendorConfig(new SparkMaxConfig().apply(new SignalsConfig()
+              .primaryEncoderPositionPeriodMs(5)
+              .primaryEncoderVelocityPeriodMs(5)))
           .withClosedLoopController(lqr)
           .withTrapezoidalProfile(DegreesPerSecond.of(90), DegreesPerSecondPerSecond.of(180))
           // The LQR has no gravity in its model, so the feedforward holds the arm up.

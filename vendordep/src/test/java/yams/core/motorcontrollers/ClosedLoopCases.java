@@ -9,9 +9,15 @@ import static org.wpilib.units.Units.Volts;
 
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.hardware.TalonFXS;
-// import com.revrobotics.spark.SparkFlex; // Needs REVLib
-// import com.revrobotics.spark.SparkMax; // Needs REVLib
-// import com.revrobotics.spark.A301; // Needs REVLib
+import com.revrobotics.PersistMode;
+import com.revrobotics.ResetMode;
+import com.revrobotics.spark.SparkBase;
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.A301;
+import com.revrobotics.spark.config.SparkBaseConfig;
+import com.revrobotics.spark.config.SparkFlexConfig;
+import com.revrobotics.spark.config.SparkMaxConfig;
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.function.BiFunction;
 import java.util.function.DoubleConsumer;
@@ -27,14 +33,15 @@ import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.SmartMotorController.ClosedLoopControllerSlot;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
-// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.motorcontrollers.remote.TalonFXSWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.PeriodicScheduler;
+import yams.helpers.SchedulerPumpHelper;
 import yams.helpers.SmartMotorControllerTestSubsystem;
 
 /**
@@ -102,24 +109,20 @@ final class ClosedLoopCases {
   }
 
   static final Controller[] kControllers = {
-    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-    // new Controller(
-        // "SparkMax",
-        // DCMotor.getNeo(1),
-        // kRatio,
-        // 4,
-        // false,
-        // (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkMax(), motor, cfg)),
-    // End of what needs REVLib.
-    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-    // new Controller(
-        // "SparkFlex",
-        // DCMotor.getNeoVortex(1),
-        // kRatio,
-        // 4,
-        // false,
-        // (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkFlex(), motor, cfg)),
-    // End of what needs REVLib.
+    new Controller(
+        "SparkMax",
+        DCMotor.getNeo(1),
+        kRatio,
+        4,
+        false,
+        (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkMax(), motor, cfg)),
+    new Controller(
+        "SparkFlex",
+        DCMotor.getNeoVortex(1),
+        kRatio,
+        4,
+        false,
+        (motor, cfg) -> new SparkWrapper(DeviceCreator.createSparkFlex(), motor, cfg)),
     new Controller(
         "TalonFX",
         DCMotor.getKrakenX60(1),
@@ -143,15 +146,13 @@ final class ClosedLoopCases {
         // false,
         // (motor, cfg) -> new NovaWrapper(DeviceCreator.createNova(), motor, DeviceCreator.withNovaProfile(cfg, false))),
     // End of what needs ThriftyLib.
-    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-    // new Controller(
-        // "A301",
-        // YMotors.getA301(1),
-        // kA301Ratio,
-        // 4,
-        // false,
-        // (motor, cfg) -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg))),
-    // End of what needs REVLib.
+    new Controller(
+        "A301",
+        YMotors.getA301(1),
+        kA301Ratio,
+        4,
+        false,
+        (motor, cfg) -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg))),
   };
 
   /** Every motor controller. */
@@ -176,13 +177,17 @@ final class ClosedLoopCases {
         .withTelemetry(name, TelemetryVerbosity.LOW);
   }
 
-  /** Create the motor controller, with its gearing. */
+  /** Create the motor controller, with its gearing. A SPARK reports its position when this returns. */
   static SmartMotorController create(Controller controller, SmartMotorControllerConfig cfg) {
     final SmartMotorController smc =
         controller.create().apply(controller.motor(), cfg.withGearing(controller.gearing()));
     ((SmartMotorControllerTestSubsystem)
             ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
         .setSMC(smc);
+    if (DeviceCreator.isSpark(smc)) {
+      sendPositionEveryMillisecond((SparkBase) smc.getMotorController());
+      SchedulerPumpHelper.letDevicesRun(smc);
+    }
     return smc;
   }
 
@@ -208,6 +213,38 @@ final class ClosedLoopCases {
   }
 
   /**
+   * Have a SPARK send its position every millisecond instead of every 20, so a closed loop on the
+   * SystemCore reads where the mechanism is now, whenever in the 20 ms it runs.
+   */
+  private static void sendPositionEveryMillisecond(SparkBase spark) {
+    final SparkBaseConfig config = spark instanceof SparkFlex ? new SparkFlexConfig() : new SparkMaxConfig();
+    config.signals.primaryEncoderPositionPeriodMs(1);
+    spark.configure(config, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+  }
+
+  /**
+   * How long after each step of the mechanism a SPARK's closed loop on the SystemCore runs, in
+   * seconds: long enough for the SPARK to have sent the new position.
+   */
+  private static final double kSparkLoopDelay = 0.0025;
+
+  /**
+   * Have a SPARK's closed loop on the SystemCore, if it has one, run {@link #kSparkLoopDelay} after
+   * each step of the mechanism. Between steps, REVLib moves the simulated encoder on at its last
+   * velocity, without the acceleration the new output gives it, so the later a loop reads it the
+   * stronger the loop acts. When the loop runs is otherwise left to when the test created the motor
+   * controller: an ADRC pivot that follows its profile within 3 degrees like this strayed by up to 40
+   * degrees when its loop ran just before the step.
+   */
+  private static void runClosedLoopAfterSteps(SmartMotorController smc, PeriodicScheduler scheduler) {
+    if (DeviceCreator.isSpark(smc)) {
+      smc.stopClosedLoopController();
+      smc.startClosedLoopController();
+      scheduler.runFor(Seconds.of(kPeriod - kSparkLoopDelay));
+    }
+  }
+
+  /**
    * Run the simulation, commanding the setpoint each loop as a robot does.
    *
    * @param controller Motor controller under test.
@@ -222,13 +259,14 @@ final class ClosedLoopCases {
       double seconds,
       Runnable command,
       DoubleConsumer afterLoop) {
-    run(controller, smc::simIterate, seconds, command, afterLoop);
+    run(controller, smc, smc::simIterate, seconds, command, afterLoop);
   }
 
   /**
    * Run the simulation, commanding the setpoint each loop as a robot does.
    *
    * @param controller Motor controller under test.
+   * @param smc The motor controller.
    * @param simIterate Steps the simulation: the motor controller's, or its mechanism's.
    * @param seconds How long to run.
    * @param command Commands the setpoint; run before the first loop and in every loop.
@@ -236,12 +274,14 @@ final class ClosedLoopCases {
    */
   static void run(
       Controller controller,
+      SmartMotorController smc,
       Runnable simIterate,
       double seconds,
       Runnable command,
       DoubleConsumer afterLoop) {
     final double[] time = {0};
     try (PeriodicScheduler scheduler = new PeriodicScheduler()) {
+      runClosedLoopAfterSteps(smc, scheduler);
       command.run();
       final long[] loopStartNanos = {System.nanoTime()};
       scheduler.addPeriodic(

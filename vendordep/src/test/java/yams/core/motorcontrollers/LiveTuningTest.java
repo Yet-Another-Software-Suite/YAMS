@@ -20,14 +20,14 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.configs.TalonFXSConfiguration;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.hardware.TalonFXS;
-// import com.revrobotics.PersistMode; // Needs REVLib
-// import com.revrobotics.ResetMode; // Needs REVLib
-// import com.revrobotics.spark.A301; // Needs REVLib
-// import com.revrobotics.spark.ClosedLoopSlot; // Needs REVLib
-// import com.revrobotics.spark.SparkFlex; // Needs REVLib
-// import com.revrobotics.spark.SparkMax; // Needs REVLib
-// import com.revrobotics.spark.config.SparkFlexConfig; // Needs REVLib
-// import com.revrobotics.spark.config.SparkMaxConfig; // Needs REVLib
+import com.revrobotics.PersistMode;
+import com.revrobotics.ResetMode;
+import com.revrobotics.spark.A301;
+import com.revrobotics.spark.ClosedLoopSlot;
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.config.SparkFlexConfig;
+import com.revrobotics.spark.config.SparkMaxConfig;
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.ArrayList;
 import java.util.List;
@@ -52,9 +52,9 @@ import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.SmartMotorController.ClosedLoopControllerSlot;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
-// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.motorcontrollers.remote.TalonFXSWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -119,24 +119,20 @@ public class LiveTuningTest {
     for (Controller controller : Controller.values()) {
       for (boolean linear : new boolean[] {false, true}) {
         final String suffix = " " + controller + (linear ? " linear" : "");
-        // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-        // cases.add(
-            // new Case(
-                // "SparkMax" + suffix,
-                // controller,
-                // linear,
-                // cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)));
-        // End of what needs REVLib.
-        // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-        // cases.add(
-            // new Case(
-                // "SparkFlex" + suffix,
-                // controller,
-                // linear,
-                // cfg ->
-                    // new SparkWrapper(
-                        // DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg)));
-        // End of what needs REVLib.
+        cases.add(
+            new Case(
+                "SparkMax" + suffix,
+                controller,
+                linear,
+                cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)));
+        cases.add(
+            new Case(
+                "SparkFlex" + suffix,
+                controller,
+                linear,
+                cfg ->
+                    new SparkWrapper(
+                        DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg)));
         cases.add(
             new Case(
                 "TalonFX" + suffix,
@@ -160,14 +156,12 @@ public class LiveTuningTest {
                 // linear,
                 // cfg -> new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false))));
         // End of what needs ThriftyLib.
-        // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-        // cases.add(
-            // new Case(
-                // "A301" + suffix,
-                // controller,
-                // linear,
-                // cfg -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.withoutCurrentLimits(cfg))));
-        // End of what needs REVLib.
+        cases.add(
+            new Case(
+                "A301" + suffix,
+                controller,
+                linear,
+                cfg -> new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.withoutCurrentLimits(cfg))));
       }
     }
     return cases.stream();
@@ -219,21 +213,19 @@ public class LiveTuningTest {
     // device's previous configuration, so put every device back to factory defaults for the tests
     // that reuse its ID.
     Object motorController = smc.getMotorController();
-    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-    // if (motorController instanceof SparkMax sparkMax) {
-      // sparkMax.configure(
-          // new SparkMaxConfig(), ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
-      // sparkMax.close();
-    // }
-    // if (motorController instanceof SparkFlex sparkFlex) {
-      // sparkFlex.configure(
-          // new SparkFlexConfig(), ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
-      // sparkFlex.close();
-    // }
-    // if (motorController instanceof A301 a301) {
-      // a301.close();
-    // }
-    // End of what needs REVLib.
+    if (motorController instanceof SparkMax sparkMax) {
+      sparkMax.configure(
+          new SparkMaxConfig(), ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
+      sparkMax.close();
+    }
+    if (motorController instanceof SparkFlex sparkFlex) {
+      sparkFlex.configure(
+          new SparkFlexConfig(), ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
+      sparkFlex.close();
+    }
+    if (motorController instanceof A301 a301) {
+      a301.close();
+    }
     if (motorController instanceof TalonFXS talonFXS) {
       talonFXS.getConfigurator().apply(new TalonFXSConfiguration());
       talonFXS.close();
@@ -274,14 +266,12 @@ public class LiveTuningTest {
     double kP = Double.NaN;
     for (int i = 0; i < 50; i++) {
       final Object motorController = smc.getMotorController();
-      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-      // if (motorController instanceof SparkMax sparkMax) {
-        // kP = sparkMax.configAccessor.closedLoop.getP(ClosedLoopSlot.kSlot0);
-      // }
-      // if (motorController instanceof SparkFlex sparkFlex) {
-        // kP = sparkFlex.configAccessor.closedLoop.getP(ClosedLoopSlot.kSlot0);
-      // }
-      // End of what needs REVLib.
+      if (motorController instanceof SparkMax sparkMax) {
+        kP = sparkMax.configAccessor.closedLoop.getP(ClosedLoopSlot.kSlot0);
+      }
+      if (motorController instanceof SparkFlex sparkFlex) {
+        kP = sparkFlex.configAccessor.closedLoop.getP(ClosedLoopSlot.kSlot0);
+      }
       if (DeviceCreator.isTalon(smc)) {
         final Slot0Configs slot0 = new Slot0Configs();
         if (motorController instanceof TalonFXS talonFXS) {
