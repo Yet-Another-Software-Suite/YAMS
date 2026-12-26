@@ -5,14 +5,11 @@ sourceSets {
     main {
         java {
             srcDir "$rootDir/../yams/java/"
-            // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib, Phoenix 6 and ThriftyLib are out
+            // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib and ThriftyLib are out
             // until their beta vendordeps are in. Each vendor's PR adds its JSON back and removes its lines.
             // REVLib
             exclude 'yams/core/motorcontrollers/local/SparkWrapper.java'
             exclude 'yams/core/motorcontrollers/local/A301Wrapper.java'
-            // Phoenix 6
-            exclude 'yams/core/motorcontrollers/remote/TalonFXWrapper.java'
-            exclude 'yams/core/motorcontrollers/remote/TalonFXSWrapper.java'
             // ThriftyLib
             exclude 'yams/core/motorcontrollers/local/NovaWrapper.java'
             exclude 'yams/core/motorcontrollers/simulation/NovaSimSupplier.java'
@@ -20,7 +17,7 @@ sourceSets {
     }
     test {
         java {
-            // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib, Phoenix 6 and ThriftyLib are out
+            // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib and ThriftyLib are out
             // until their beta vendordeps are in. Each vendor's PR adds its JSON back and removes its lines.
             // REVLib
             exclude 'yams/commands2/mechanisms/RunToSupplierTest.java'
@@ -43,13 +40,6 @@ sourceSets {
             exclude 'yams/mechs/VoltageLiveTuningTest.java'
             exclude 'yams/mechs/FollowerSimulationTest.java'
             exclude 'yams/mechs/LooselyCoupledFollowerTest.java'
-            // Phoenix 6
-            exclude 'yams/core/motorcontrollers/AzimuthLiveTuningTest.java'
-            exclude 'yams/core/motorcontrollers/CANcoderTest.java'
-            exclude 'yams/core/motorcontrollers/CANdiTest.java'
-            exclude 'yams/core/motorcontrollers/TalonDeviceConfigTest.java'
-            exclude 'yams/core/motorcontrollers/TalonFXSMotorArrangementTest.java'
-            exclude 'yams/core/motorcontrollers/VendorConfigTest.java'
             // ThriftyLib
             exclude 'yams/core/motorcontrollers/NovaConfigTest.java'
             // REVLib and Phoenix 6

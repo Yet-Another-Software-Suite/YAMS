@@ -13,8 +13,8 @@ import static org.wpilib.units.Units.Pounds;
 import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.Seconds;
 
-// import com.ctre.phoenix6.hardware.TalonFX; // Needs Phoenix 6
-// import com.ctre.phoenix6.hardware.TalonFXS; // Needs Phoenix 6
+import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.hardware.TalonFXS;
 // import com.revrobotics.spark.A301; // Needs REVLib
 // import com.revrobotics.spark.SparkFlex; // Needs REVLib
 // import com.revrobotics.spark.SparkMax; // Needs REVLib
@@ -44,8 +44,8 @@ import yams.core.motorcontrollers.enums.MotorMode;
 // import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 // import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
-// import yams.core.motorcontrollers.remote.TalonFXSWrapper; // Needs Phoenix 6
-// import yams.core.motorcontrollers.remote.TalonFXWrapper; // Needs Phoenix 6
+import yams.core.motorcontrollers.remote.TalonFXSWrapper;
+import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
@@ -96,17 +96,13 @@ public class HardStopTest {
   // }
   // End of what needs REVLib.
 
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController talonFXS(String label) {
-    // return new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), config(label));
-  // }
-  // End of what needs Phoenix 6.
+  private static SmartMotorController talonFXS(String label) {
+    return new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), config(label));
+  }
 
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // private static SmartMotorController talonFX(String label) {
-    // return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), config(label));
-  // }
-  // End of what needs Phoenix 6.
+  private static SmartMotorController talonFX(String label) {
+    return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), config(label));
+  }
 
   // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
   // private static SmartMotorController nova(String label) {
@@ -129,12 +125,8 @@ public class HardStopTest {
       // Needs REVLib: uncomment with its 2027.1 beta vendordep.
       // Arguments.of("SPARK Flex", (Supplier<SmartMotorController>) () -> sparkFlex("SparkFlex(hardStop)[" + offset + "]")),
       // End of what needs REVLib.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of("TalonFXS", (Supplier<SmartMotorController>) () -> talonFXS("TalonFXS(hardStop)[" + offset + "]")),
-      // End of what needs Phoenix 6.
-      // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of("TalonFX", (Supplier<SmartMotorController>) () -> talonFX("TalonFX(hardStop)[" + offset + "]")),
-      // End of what needs Phoenix 6.
+      Arguments.of("TalonFXS", (Supplier<SmartMotorController>) () -> talonFXS("TalonFXS(hardStop)[" + offset + "]")),
+      Arguments.of("TalonFX", (Supplier<SmartMotorController>) () -> talonFX("TalonFX(hardStop)[" + offset + "]")),
       // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
       // Arguments.of("Nova", (Supplier<SmartMotorController>) () -> nova("Nova(hardStop)[" + offset + "]")),
       // End of what needs ThriftyLib.
@@ -144,14 +136,12 @@ public class HardStopTest {
     });
   }
 
-  // Needs Phoenix 6: uncomment with its 2027.1 beta vendordep.
-  // private static Stream<Arguments> talons() {
-    // offset++;
-    // return Stream.of(
-        // Arguments.of("TalonFXS", (Supplier<SmartMotorController>) () -> talonFXS("TalonFXS(setEncoder)[" + offset + "]")),
-        // Arguments.of("TalonFX", (Supplier<SmartMotorController>) () -> talonFX("TalonFX(setEncoder)[" + offset + "]")));
-  // }
-  // End of what needs Phoenix 6.
+  private static Stream<Arguments> talons() {
+    offset++;
+    return Stream.of(
+        Arguments.of("TalonFXS", (Supplier<SmartMotorController>) () -> talonFXS("TalonFXS(setEncoder)[" + offset + "]")),
+        Arguments.of("TalonFX", (Supplier<SmartMotorController>) () -> talonFX("TalonFX(setEncoder)[" + offset + "]")));
+  }
 
   /** A pivot on the motor controller, simulated and pumped by its test subsystem. */
   private static SmartMotorControllerTestSubsystem pivot(SmartMotorController smc) {
