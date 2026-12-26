@@ -237,9 +237,21 @@ jobs:
         working-directory: vendordep
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-java@v5
+      # A runner without Java 25 looks Temurin up through Adoptium's API. When that is down, use Azul's
+      # build of the same version from Azul's own servers, instead of asking Adoptium again.
+      - name: Set up Java
+        id: temurin
+        continue-on-error: true
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
+          java-version: 25
+          architecture: ${{ matrix.architecture }}
+      - name: Set up Java without Adoptium
+        if: steps.temurin.outcome == 'failure'
+        uses: actions/setup-java@v5
+        with:
+          distribution: zulu
           java-version: 25
           architecture: ${{ matrix.architecture }}
       - name: Make gradlew executable
