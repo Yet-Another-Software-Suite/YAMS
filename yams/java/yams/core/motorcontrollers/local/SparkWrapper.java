@@ -1304,12 +1304,17 @@ public class SparkWrapper extends SmartMotorController {
 
   @Override
   public AngularVelocity getRotorVelocity() {
-    return getMechanismVelocity().times(m_config.getGearing().getMechanismToRotorRatio());
+    // The motor's own encoder, even when the closed loop runs on an external one. In simulation the two
+    // never disagree, and REVLib's SparkSim reports the feedback sensor's velocity.
+    return RobotBase.isSimulation()
+           ? getMechanismVelocity().times(m_config.getGearing().getMechanismToRotorRatio())
+           : RPM.of(m_sparkRelativeEncoder.getVelocity().get());
   }
 
   @Override
   public Angle getRotorPosition() {
-    return getMechanismPosition().times(m_config.getGearing().getMechanismToRotorRatio());
+    // The motor's own encoder, even when the closed loop runs on an external one.
+    return Rotations.of(m_sparkRelativeEncoder.getPosition().get());
   }
 
   @Override

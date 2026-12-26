@@ -1250,12 +1250,15 @@ wpi::units::turns_per_second_squared_t SparkWrapper::GetMechanismAcceleration() 
 }
 
 wpi::units::turn_t SparkWrapper::GetRotorPosition() {
-  return GetMechanismPosition() * m_config->GetMotorGearing()
-                                      .value_or(gearing::MechanismGearing::kOne)
-                                      .GetMechanismToRotorRatio();
+  // The motor's own encoder, even when the closed loop runs on an external one.
+  return wpi::units::turn_t{m_relEncoder->GetPosition().Get()};
 }
 
 wpi::units::turns_per_second_t SparkWrapper::GetRotorVelocity() {
+  // The motor's own encoder, even when the closed loop runs on an external one. In simulation the
+  // two never disagree, and REVLib's SparkSim reports the feedback sensor's velocity.
+  if (!wpi::RobotBase::IsSimulation())
+    return wpi::units::turns_per_second_t{m_relEncoder->GetVelocity().Get() / 60.0};
   return GetMechanismVelocity() * m_config->GetMotorGearing()
                                       .value_or(gearing::MechanismGearing::kOne)
                                       .GetMechanismToRotorRatio();

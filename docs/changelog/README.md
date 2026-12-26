@@ -47,6 +47,7 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 
 ### Changed
 
+* On a SPARK, `getRotorPosition()` and `getRotorVelocity()` (C++ `GetRotorPosition()` and `GetRotorVelocity()`), and the `rotor/position` and `rotor/velocity` telemetry, are always the motor's own encoder, as on every other motor controller. Before, with an external encoder as the feedback sensor, they were that encoder's angle and speed times the gear ratio.
 * ThriftyLib `2027.0.0-alpha-7`. If your robot uses a Thrifty Nova, update ThriftyLib too: run **WPILib: Manage Vendor Libraries**, then **Check for updates (online)**.
 
 ### Fixed
