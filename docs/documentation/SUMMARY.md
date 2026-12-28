@@ -89,6 +89,7 @@
 
 * [How do I enable battery discharge simulation?](how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md)
 * [How do I run a high fidelity simulation?](how-to-simulation-and-logging/how-do-i-run-a-high-fidelity-simulation.md)
+* [How do I watch my swerve drive in AdvantageScope?](how-to-simulation-and-logging/how-do-i-watch-my-swerve-drive-in-advantagescope.md)
 * [How do I view my DataLog in AdvantageScope?](how-to-simulation-and-logging/how-do-i-view-my-datalog-in-advantagescope.md)
 * [How do I show my mechanisms on a 3D robot model?](how-to-simulation-and-logging/how-do-i-show-my-mechanisms-on-a-3d-robot-model/README.md)
   * [How do I show an elevator's stages on a 3D robot model?](how-to-simulation-and-logging/how-do-i-show-my-mechanisms-on-a-3d-robot-model/how-do-i-show-an-elevators-stages-on-a-3d-robot-model.md)
