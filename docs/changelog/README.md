@@ -122,7 +122,7 @@ Pre-release, November 30, 2026 ([release](https://github.com/Yet-Another-Softwar
 
 ## 2026.11.25
 
-Pre-release, November 25, 2026 ([release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/tag/v2026.11.25)). Download the example robot projects from the release. See the [migration guide](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/MIGRATION.md#renamed-and-removed-apis).
+Pre-release, November 25, 2026 ([release](https://github.com/Yet-Another-Software-Suite/YAMS/releases/tag/v2026.11.25)). Download the example robot projects from the release. See the [migration guide](https://yams.yassrobotics.com/documentation/upgrading-from-2026-to-2027#api-changes).
 
 ### Added
 
