@@ -29,8 +29,8 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 
 public class ShooterSubsystem extends SubsystemBase
 {
-  private final TalonFX                    flywheelMotor1         = new TalonFX(1, new CANBus(CANPort.CAN_S0));
-  private final TalonFX                    flywheelMotor2         = new TalonFX(2, new CANBus(CANPort.CAN_S0));
+  private final TalonFX                    flywheelMotor1         = new TalonFX(18, new CANBus(CANPort.CAN_S0));
+  private final TalonFX                    flywheelMotor2         = new TalonFX(19, new CANBus(CANPort.CAN_S0));
   private final boolean                    flywheelMotor2Inverted = true;
   private final SmartMotorControllerConfig motorConfig            = new SmartMotorControllerConfig(this)
       .withClosedLoopController(1, 0, 0)

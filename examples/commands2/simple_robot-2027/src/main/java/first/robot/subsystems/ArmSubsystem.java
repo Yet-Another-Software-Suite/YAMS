@@ -40,8 +40,8 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 
 public class ArmSubsystem extends SubsystemBase
 {
-  private final CANcoder                   cancoder    = new CANcoder(2, new CANBus(CANPort.CAN_S0));
-  private final TalonFX                    armMotor    = new TalonFX(1, new CANBus(CANPort.CAN_S0));
+  private final CANcoder                   cancoder    = new CANcoder(16, new CANBus(CANPort.CAN_S0));
+  private final TalonFX                    armMotor    = new TalonFX(17, new CANBus(CANPort.CAN_S0));
   //  private final SmartMotorControllerTelemetryConfig motorTelemetryConfig = new SmartMotorControllerTelemetryConfig()
 //          .withMechanismPosition()
 //          .withRotorPosition()
