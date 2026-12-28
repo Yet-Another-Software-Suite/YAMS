@@ -70,7 +70,7 @@ The file names are the Commands v2 ones. In Commands v3, `SwerveSubsystem` is `S
   * In the example: `PowerHealthConstants` in `Constants`, gathered into `MONITOR_CONFIG`
 * **A simulated battery that runs down**
   * Read about it in: [How do I enable battery discharge simulation?](../../how-to-simulation-and-logging/how-do-i-enable-battery-discharge-simulation.md)
-  * In the example: [`BatterySim.enableDischarge(...)`](../../../api-reference/java-reference/sensor/battery-sim.md#discharge-simulation) in the `Robot` constructor.
+  * In the example: [`BatterySim.enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) in the `Robot` constructor.
 * **Adding up the motors' current**
   * Read about it in: [How the monitor works](./#how-the-monitor-works)
   * In the example: `getTotalMotorCurrent()` in `SwerveSubsystem`
@@ -258,8 +258,8 @@ With a freshly charged battery, drive as hard as you would in a match for a minu
 
 ## If it did not work
 
-* **The voltage never drops in simulation.** Check that [`BatterySim.enableDischarge(...)`](../../../api-reference/java-reference/sensor/battery-sim.md#discharge-simulation) runs in the `Robot` constructor. Check that the drive's simulation runs too: [`drive.simIterate()`](../../../api-reference/java-reference/swerve/swerve-drive.md#lifecycle) in `simulationPeriodic()`, or in Commands v3, the `Notifier` that `simulationInit()` starts.
-* **The state of charge falls faster than the battery really drains, on SPARK MAX or SPARK Flex.** SPARKs don't report supply current ([`getSupplyCurrent()`](../../../api-reference/java-reference/motor-controllers/smart-motor-controller.md#electrical) is empty). So the example uses the stator current, which is higher than the battery's current at low speed. For a true count on a real robot, give the monitor the power distribution board's total instead: `Amps.of(powerDistribution.getTotalCurrent())`.
+* **The voltage never drops in simulation.** Check that [`BatterySim.enableDischarge(...)`](https://yams.yassrobotics.com/api-reference/java-reference/sensor/battery-sim#discharge-simulation) runs in the `Robot` constructor. Check that the drive's simulation runs too: [`drive.simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#lifecycle) in `simulationPeriodic()`, or in Commands v3, the `Notifier` that `simulationInit()` starts.
+* **The state of charge falls faster than the battery really drains, on SPARK MAX or SPARK Flex.** SPARKs don't report supply current ([`getSupplyCurrent()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#electrical) is empty). So the example uses the stator current, which is higher than the battery's current at low speed. For a true count on a real robot, give the monitor the power distribution board's total instead: `Amps.of(powerDistribution.getTotalCurrent())`.
 * **The robot feels slow on a fresh battery.** The throttle starts dropping below `THROTTLE_START_VOLTAGE` (11.0V). If your battery sags below that during normal hard driving, lower it as in [Record a hard run on a fresh battery](#record-a-hard-run-on-a-fresh-battery).
 * **Something else.** See [Troubleshooting](../../tutorials/troubleshooting.md).
 
