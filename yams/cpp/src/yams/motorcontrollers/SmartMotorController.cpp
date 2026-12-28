@@ -46,7 +46,6 @@ void SmartMotorController::ResetProfileStates() {
   m_expoState.reset();
   m_linearTrapState.reset();
   m_linearExpoState.reset();
-  m_velocitySetpointRamp.reset();
   // A velocity profile starts from the measured velocity in the closed-loop iteration.
   if (m_config->GetVelocityTrapezoidalProfileInUse()) return;
   if (m_config->GetLinearClosedLoopControllerUse()) {
@@ -60,6 +59,22 @@ void SmartMotorController::ResetProfileStates() {
     if (m_config->GetTrapezoidProfile()) m_trapState = TrapTurns::State{pos, vel};
     if (m_config->GetExponentialProfile()) m_expoState = ExpoTurns::State{pos, vel};
   }
+}
+
+void SmartMotorController::SetupSystemCoreClosedLoopController() {
+  TeardownSystemCoreClosedLoopController();
+  m_closedLoopControllerThread =
+      std::make_unique<wpi::Notifier>([this] { IterateClosedLoopController(); });
+  if (auto name = m_config->GetTelemetryName(); name) m_closedLoopControllerThread->SetName(*name);
+  if (m_systemCoreClosedLoopAlert)
+    m_systemCoreClosedLoopAlert->Set(m_config->GetMotorControllerMode() == ControlMode::CLOSED_LOOP);
+}
+
+void SmartMotorController::TeardownSystemCoreClosedLoopController() {
+  if (!m_closedLoopControllerThread) return;
+  StopClosedLoopController();
+  m_closedLoopControllerThread.reset();
+  if (m_systemCoreClosedLoopAlert) m_systemCoreClosedLoopAlert->Set(false);
 }
 
 void SmartMotorController::StopClosedLoopController() {
@@ -287,17 +302,6 @@ void SmartMotorController::IterateClosedLoopController() {
     if (hasTrap && velocityProfileConfigured) {
       nextTrap = calculateTrap({velocity, 0.0}, setpoint);
       velocityTrapezoidalProfile = true;
-    } else if (hasTrap) {
-      // A maximum velocity and acceleration: the setpoint changes at the maximum acceleration, as
-      // Motion Magic Velocity and MAXMotion velocity control do.
-      const double maxAcceleration = linear ? cfg.GetTrapMaxAccelLinear()->value() : cfg.GetTrapMaxAccelTurns()->value();
-      const double maxChange = maxAcceleration * loopTime.value();
-      const double now = m_velocitySetpointRamp.value_or(velocity);
-      const double next = now + std::clamp(setpoint - now, -maxChange, maxChange);
-      const double acceleration = (next - now) / loopTime.value();
-      profileNow = ProfileState{now, acceleration};
-      nextTrap = ProfileState{next, acceleration};
-      velocityTrapezoidalProfile = true;
     }
   }
 
@@ -394,7 +398,7 @@ void SmartMotorController::IterateClosedLoopController() {
   // Feedforward.  Profile states are read before they are advanced below, so the current and
   // next setpoint velocities differ and the kA term is applied.
   if (m_setpointPosition || m_setpointVelocity) {
-    const bool profiled = hasExpo || hasTrap;
+    const bool profiled = (hasExpo || hasTrap) && m_setpointPosition.has_value();
     // Profile velocities in controller units (rotations/s, or meters/s when linear).
     double curVel = 0.0;
     if (hasTrap) {
@@ -477,12 +481,7 @@ void SmartMotorController::IterateClosedLoopController() {
           wpi::units::turn_t{nextExpo.position}, wpi::units::turns_per_second_t{nextExpo.velocity}};
     }
   }
-  if (hasTrap && !velocityProfileConfigured && velocityTrapezoidalProfile) {
-    // The position profile follows the mechanism while a velocity setpoint ramps.
-    ResetProfileStates();
-    m_velocitySetpointRamp = nextTrap.position;
-  } else if (hasTrap && (m_setpointPosition ? !velocityProfileConfigured : velocityTrapezoidalProfile)) {
-    m_velocitySetpointRamp.reset();
+  if (hasTrap && ((m_setpointPosition && !velocityProfileConfigured) || velocityTrapezoidalProfile)) {
     if (linear) {
       m_linearTrapState = wpi::math::TrapezoidProfile<wpi::units::meters>::State{
           wpi::units::meter_t{nextTrap.position}, wpi::units::meters_per_second_t{nextTrap.velocity}};
@@ -491,9 +490,9 @@ void SmartMotorController::IterateClosedLoopController() {
           wpi::units::turn_t{nextTrap.position}, wpi::units::turns_per_second_t{nextTrap.velocity}};
     }
   }
-  // Without a setpoint there is no profile step, so the profile follows the mechanism, and the
-  // next setpoint is profiled from where it is.
-  if (!m_setpointPosition && !m_setpointVelocity) ResetProfileStates();
+  // Without a profile step the profile follows the mechanism, and the next setpoint is profiled from
+  // where it is.
+  if (!m_setpointPosition && !velocityTrapezoidalProfile) ResetProfileStates();
 
   // Feedforward force supplied to SetVelocity(velocity, force).
   if (m_setpointVelocity && m_setpointFeedforwardForce) {

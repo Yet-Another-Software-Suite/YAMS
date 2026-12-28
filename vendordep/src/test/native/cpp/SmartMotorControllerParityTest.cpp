@@ -315,7 +315,7 @@ TEST_CASE("SMCParity.VelocityTrapezoidProfileTakesAccelerationAndJerk", "[SMCPar
   }
 }
 
-TEST_CASE("SMCParity.VelocitySetpointRampsAtThePositionProfilesAcceleration", "[SMCParity]") {
+TEST_CASE("SMCParity.VelocitySetpointKeepsItsFeedforwardWithAPositionProfile", "[SMCParity]") {
   EnabledRobot robot;
   SmartMotorControllerConfig cfg;
   cfg.WithTrapezoidProfile(5_tps, 2_tr_per_s_sq)
@@ -325,11 +325,7 @@ TEST_CASE("SMCParity.VelocitySetpointRampsAtThePositionProfilesAcceleration", "[
   smc.SetVelocity(1_tps);
   smc.SetRunning(true);
   smc.IterateClosedLoopController();
-  // 2 rotations/s² for one 20 ms loop, times a kV of 1.
-  CHECK(smc.lastVoltage.value() == Catch::Approx(0.04));
-  for (int i = 0; i < 9; i++) smc.IterateClosedLoopController();
-  CHECK(smc.lastVoltage.value() == Catch::Approx(0.4));
-  for (int i = 0; i < 30; i++) smc.IterateClosedLoopController();
+  // A kV of 1 times the setpoint.
   CHECK(smc.lastVoltage.value() == Catch::Approx(1.0));
 }
 

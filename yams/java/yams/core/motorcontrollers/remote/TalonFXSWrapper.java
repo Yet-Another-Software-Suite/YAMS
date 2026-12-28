@@ -870,30 +870,16 @@ public class TalonFXSWrapper extends SmartMotorController {
       if (m_adrc.isEmpty() && m_config.getClosedLoopTolerance().isPresent()) {
         throw new IllegalArgumentException("[ERROR] Cannot set closed-loop controller error tolerance on " + (config.getTelemetryName().isPresent() ? getName() : "TalonFX(" + m_talonfxs.getDeviceID() + ")"));
       }
-      m_systemCoreClosedLoopAlert.ifPresent(alert -> alert.set(true));
-
+      setupSystemCoreClosedLoopController();
+      // Not running yet, so this only reads the options it applies, which the config checks are used.
       iterateClosedLoopController();
-
-      if (m_closedLoopControllerThread == null) {
-        m_closedLoopControllerThread = new Notifier(this::iterateClosedLoopController);
-      } else {
-        stopClosedLoopController();
-        m_closedLoopControllerThread.stop();
-        m_closedLoopControllerThread.close();
-        m_closedLoopControllerThread = new Notifier(this::iterateClosedLoopController);
-      }
-
-      if (config.getTelemetryName().isPresent()) {
-        m_closedLoopControllerThread.setName(config.getTelemetryName().get());
-      }
       if (config.getMotorControllerMode() == ControlMode.CLOSED_LOOP) {
         startClosedLoopController();
-      } else {
-        m_closedLoopControllerThread.stop();
-        if (config.getClosedLoopControlPeriod().isPresent()) {
-          throw new IllegalArgumentException("[Error] Closed loop control period is only supported in closed loop mode.");
-        }
+      } else if (config.getClosedLoopControlPeriod().isPresent()) {
+        throw new IllegalArgumentException("[Error] Closed loop control period is only supported in closed loop mode.");
       }
+    } else {
+      teardownSystemCoreClosedLoopController();
     }
 
     if (config.getClosedLoopTolerance().isPresent() && m_adrc.isEmpty()) {

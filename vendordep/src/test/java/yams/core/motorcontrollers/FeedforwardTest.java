@@ -181,12 +181,13 @@ public class FeedforwardTest {
   }
 
   /**
-   * A velocity setpoint speeds up at the profile's maximum acceleration, whether the profile is a
-   * maximum velocity and acceleration or a maximum acceleration and jerk, and kV applies to it.
+   * kV applies to a velocity setpoint with either form of a profile. It speeds up at a maximum
+   * acceleration and jerk on every motor controller, and at a maximum velocity and acceleration where
+   * the motor controller profiles it: the SystemCore, for a Nova or an A301, goes straight to it.
    */
   @ParameterizedTest(name = "{0}, acceleration and jerk {1}")
   @MethodSource("controllersWithEachProfileForm")
-  void velocityControlFollowsAProfile(Controller controller, boolean accelerationAndJerk) {
+  void velocityGainWithVelocityControlAndAProfile(Controller controller, boolean accelerationAndJerk) {
     final double kV = 1;
     final var cfg =
         config("kV velocity profile " + accelerationAndJerk, controller)
@@ -199,10 +200,12 @@ public class FeedforwardTest {
     }
     final SmartMotorController smc = create(controller, cfg);
     try {
+      final boolean onSystemCore = controller.name().equals("Nova") || controller.name().equals("A301");
       // At 1 rotation/s², the setpoint averages 0.6 rotations/s from 0.4 s to 0.8 s.
+      final double velocity = accelerationAndJerk || !onSystemCore ? 0.6 : 2;
       final double volts =
           averageVoltage(controller, smc, 0.4, 0.8, () -> smc.setVelocity(RotationsPerSecond.of(2)));
-      assertEquals(0.6 * kV, volts, 0.15, controller + ": kV times the profiled velocity");
+      assertEquals(velocity * kV, volts, 0.15, controller + ": kV times the velocity");
     } finally {
       close(smc);
     }

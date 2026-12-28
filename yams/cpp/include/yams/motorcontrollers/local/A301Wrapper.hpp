@@ -304,7 +304,6 @@ class A301Wrapper : public SmartMotorController {
   double m_simDutyCycle{0.0};
   math::DerivativeTimeFilter m_accelFilter{20_ms};
 
-  std::optional<wpi::util::Alert> m_systemCoreClosedLoopAlert;
   /** Shown in simulation when the moment of inertia is the default, so the simulation is not the mechanism. */
   std::optional<wpi::util::Alert> m_defaultMomentOfInertiaAlert;
 

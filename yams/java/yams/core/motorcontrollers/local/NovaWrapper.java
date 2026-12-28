@@ -42,7 +42,6 @@ import org.wpilib.math.trajectory.TrapezoidProfile;
 import org.wpilib.math.trajectory.TrapezoidProfile.Constraints;
 import org.wpilib.math.util.MathUtil;
 import org.wpilib.simulation.DCMotorSim;
-import org.wpilib.system.Notifier;
 import org.wpilib.units.AngularAccelerationUnit;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.AngularAcceleration;
@@ -434,13 +433,11 @@ public class NovaWrapper extends SmartMotorController {
     setpointFeedforwardForce = Optional.empty();
     setpointPosition = Optional.ofNullable(angle);
     if (m_closedLoopOnNova && angle != null) {
-      // Take the loop back from the SystemCore, which runs a profiled velocity setpoint. Closing the
-      // Notifier waits for its last iteration, so the two never drive the Nova together.
+      // Take the loop back from the SystemCore, if it ran a profiled velocity setpoint. That stops the
+      // loosely coupled followers' loops too, so start them again.
       if (m_closedLoopControllerThread != null) {
-        m_closedLoopControllerThread.close();
-        m_closedLoopControllerThread = null;
-        m_closedLoopControllerRunning = false;
-        m_systemCoreClosedLoopAlert.ifPresent(alert -> alert.set(false));
+        teardownSystemCoreClosedLoopController();
+        startClosedLoopController();
       }
       // In mechanism rotations of the Nova's feedback sensor. The Nova keeps the mechanism within
       // its soft limits itself.
@@ -501,8 +498,7 @@ public class NovaWrapper extends SmartMotorController {
       // The Nova applies its profile and feedforward only to a position target, so the SystemCore
       // runs a profiled velocity setpoint, until the next position setpoint.
       if (m_closedLoopControllerThread == null) {
-        m_closedLoopControllerThread = new Notifier(this::iterateClosedLoopController);
-        m_systemCoreClosedLoopAlert.ifPresent(alert -> alert.set(true));
+        setupSystemCoreClosedLoopController();
       }
       startClosedLoopController();
     } else if (m_closedLoopOnNova && angularVelocity != null) {
@@ -689,11 +685,7 @@ public class NovaWrapper extends SmartMotorController {
     // Stop the SystemCore's closed loop controller; it is made again below if it runs the loop.
     // Without it, startClosedLoopController() does nothing, so the two never drive the Nova
     // together.
-    if (m_closedLoopControllerThread != null) {
-      stopClosedLoopController();
-      m_closedLoopControllerThread.close();
-      m_closedLoopControllerThread = null;
-    }
+    teardownSystemCoreClosedLoopController();
 
     if (m_closedLoopOnNova) {
       // The options only the SystemCore's closed loop controller applies.
@@ -820,8 +812,7 @@ public class NovaWrapper extends SmartMotorController {
               -> pidController.setTolerance(config.getLinearClosedLoopControllerUse()
                       ? config.convertFromMechanism(tolerance).in(Meters)
                       : tolerance.in(Rotations))));
-      m_closedLoopControllerThread = new Notifier(this::iterateClosedLoopController);
-      m_systemCoreClosedLoopAlert.ifPresent(alert -> alert.set(closedLoopMode));
+      setupSystemCoreClosedLoopController();
     }
 
     // Ramp rates. The Nova has one ramp rate, applied to the SystemCore's closed loop output too.

@@ -267,15 +267,8 @@ bool NovaWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
 
   // The SystemCore's closed loop controller, unless the Nova runs the closed loop. Without it,
   // StartClosedLoopController() does nothing, so the two never drive the Nova together.
-  if (m_closedLoopControllerThread) {
-    StopClosedLoopController();
-    m_closedLoopControllerThread.reset();
-  }
-  if (!m_closedLoopOnNova) {
-    m_closedLoopControllerThread =
-        std::make_unique<wpi::Notifier>([this] { IterateClosedLoopController(); });
-    if (auto name = config.GetTelemetryName(); name) m_closedLoopControllerThread->SetName(*name);
-  }
+  TeardownSystemCoreClosedLoopController();
+  if (!m_closedLoopOnNova) SetupSystemCoreClosedLoopController();
 
   // Settings are sent to the Nova together, in order: reset the Nova if configured, then the
   // vendor config, then the YAMS config, which overrides the vendor config.
@@ -454,7 +447,6 @@ bool NovaWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
   config.ValidateExternalEncoderOptions();
 
   if (closedLoop && !m_closedLoopOnNova) {
-    m_systemCoreClosedLoopAlert->Set(true);
     StartClosedLoopController();
   }
   return true;
@@ -717,12 +709,11 @@ void NovaWrapper::SetPosition(wpi::units::turn_t angle) {
   m_setpointFeedforwardForce.reset();
   m_setpointPosition = angle;
   if (m_closedLoopOnNova) {
-    // Take the loop back from the SystemCore, which runs a profiled velocity setpoint. Destroying the
-    // Notifier waits for its last iteration, so the two never drive the Nova together.
+    // Take the loop back from the SystemCore, if it ran a profiled velocity setpoint. That stops the
+    // loosely coupled followers' loops too, so start them again.
     if (m_closedLoopControllerThread) {
-      m_closedLoopControllerThread.reset();
-      m_closedLoopControllerRunning = false;
-      m_systemCoreClosedLoopAlert->Set(false);
+      TeardownSystemCoreClosedLoopController();
+      StartClosedLoopController();
     }
     // In mechanism rotations of the Nova's feedback sensor. The Nova keeps the mechanism within its
     // soft limits itself.
@@ -740,22 +731,15 @@ void NovaWrapper::SetPosition(wpi::units::meter_t distance) {
   SetPosition(m_config->ConvertToMechanism(distance));
 }
 
-void NovaWrapper::StartProfiledVelocityLoop() {
-  if (!m_closedLoopControllerThread) {
-    m_closedLoopControllerThread =
-        std::make_unique<wpi::Notifier>([this] { IterateClosedLoopController(); });
-    if (auto name = m_config->GetTelemetryName(); name) m_closedLoopControllerThread->SetName(*name);
-    m_systemCoreClosedLoopAlert->Set(true);
-  }
-  StartClosedLoopController();
-}
-
 void NovaWrapper::SetVelocity(wpi::units::turns_per_second_t velocity) {
   m_setpointPosition.reset();
   m_setpointVelocity = velocity;
   m_setpointFeedforwardForce.reset();
   if (m_closedLoopOnNova && m_config->HasTrapezoidProfile()) {
-    StartProfiledVelocityLoop();
+    // The Nova applies its feedforward only while it follows a profile to a position, so the
+    // SystemCore runs this setpoint, until the next position setpoint.
+    if (!m_closedLoopControllerThread) SetupSystemCoreClosedLoopController();
+    StartClosedLoopController();
   } else if (m_closedLoopOnNova) {
     const auto request =
         thrifty::MotorControl::VoltageVelocity(velocity.value()).WithSlot(m_novaSlot);
@@ -771,7 +755,10 @@ void NovaWrapper::SetVelocity(wpi::units::turns_per_second_t velocity,
   m_setpointVelocity = velocity;
   m_setpointFeedforwardForce = feedforwardForce;
   if (m_closedLoopOnNova && m_config->HasTrapezoidProfile()) {
-    StartProfiledVelocityLoop();
+    // The Nova applies its feedforward only while it follows a profile to a position, so the
+    // SystemCore runs this setpoint, until the next position setpoint.
+    if (!m_closedLoopControllerThread) SetupSystemCoreClosedLoopController();
+    StartClosedLoopController();
   } else if (m_closedLoopOnNova) {
     const auto request = thrifty::MotorControl::VoltageVelocity(velocity.value())
                              .WithFeedForward(m_config->ConvertToVoltage(m_motor, feedforwardForce).value())

@@ -192,7 +192,7 @@ TalonFXWrapper::TalonFXWrapper(hardware::TalonFX* talon, wpi::math::DCMotor dcMo
   // non-FOC version without. Another motor keeps Phoenix's default, FOC.
   m_foc = IsFOCMotor(dcMotor).value_or(true);
 
-  m_rioControllerAlert.emplace("YAMS", AlertId("ClosedLoop"),
+  m_systemCoreClosedLoopAlert.emplace("YAMS", AlertId("ClosedLoop"),
                                GetName() + " closed loop controller is running on the SystemCore.",
                                wpi::util::Alert::Level::MEDIUM);
   m_feedbackNotAppliedAlert.emplace("YAMS", AlertId("FeedbackNotApplied"),
@@ -228,7 +228,7 @@ TalonFXWrapper::TalonFXWrapper(hardware::TalonFX* talon, wpi::math::DCMotor dcMo
 
 TalonFXWrapper::~TalonFXWrapper() {
   Close();
-  if (m_rioControllerAlert) m_rioControllerAlert->Set(false);
+  if (m_systemCoreClosedLoopAlert) m_systemCoreClosedLoopAlert->Set(false);
   if (m_startingPositionExternalEncoderAlert) m_startingPositionExternalEncoderAlert->Set(false);
   if (m_zeroOffsetNoExternalEncoderAlert) m_zeroOffsetNoExternalEncoderAlert->Set(false);
 }
@@ -466,7 +466,7 @@ bool TalonFXWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
     m_talon->GetConfigurator().Refresh(m_talonConfig);
   }
 
-  m_rioControllerAlert->Set(false);
+  m_systemCoreClosedLoopAlert->Set(false);
   m_startingPositionExternalEncoderAlert->Set(false);
   m_zeroOffsetNoExternalEncoderAlert->Set(false);
   LoadLooselyCoupledFollowers();
@@ -518,23 +518,15 @@ bool TalonFXWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
     if (!m_adrc && config.GetClosedLoopTolerance())
       throw std::invalid_argument("[ERROR] Cannot set closed-loop controller error tolerance on " +
                                   GetName());
-    m_rioControllerAlert->Set(true);
-    if (m_closedLoopControllerThread) {
-      StopClosedLoopController();
-      m_closedLoopControllerThread.reset();
-    }
-    m_closedLoopControllerThread =
-        std::make_unique<wpi::Notifier>([this] { IterateClosedLoopController(); });
-    if (auto name = config.GetTelemetryName(); name) m_closedLoopControllerThread->SetName(*name);
+    SetupSystemCoreClosedLoopController();
     if (config.GetMotorControllerMode() == ControlMode::CLOSED_LOOP) {
       StartClosedLoopController();
     } else if (config.GetClosedLoopControlPeriod()) {
       throw std::invalid_argument(
           "[Error] Closed loop control period is only supported in closed loop mode.");
     }
-  } else if (m_closedLoopControllerThread) {
-    StopClosedLoopController();
-    m_closedLoopControllerThread.reset();
+  } else {
+    TeardownSystemCoreClosedLoopController();
   }
 
   if (config.GetClosedLoopTolerance() && !m_adrc)

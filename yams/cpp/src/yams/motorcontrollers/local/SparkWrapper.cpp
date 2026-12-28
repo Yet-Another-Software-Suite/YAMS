@@ -231,7 +231,7 @@ void SparkWrapper::Init(SparkBase* spark, wpi::math::DCMotor motor,
 
 SparkWrapper::~SparkWrapper() {
   Close();
-  if (m_rioControllerAlert) m_rioControllerAlert->Set(false);
+  if (m_systemCoreClosedLoopAlert) m_systemCoreClosedLoopAlert->Set(false);
 }
 
 // ---- SPARK configuration helpers ---------------------------------------------
@@ -471,7 +471,7 @@ bool SparkWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
   // Like the Java wrapper, the applied config becomes this controller's config.
   m_config = const_cast<SmartMotorControllerConfig*>(&config);
   config.ResetValidationCheck();
-  if (m_rioControllerAlert) m_rioControllerAlert->Set(false);
+  if (m_systemCoreClosedLoopAlert) m_systemCoreClosedLoopAlert->Set(false);
 
   if (config.GetVendorControlRequest().has_value())
     throw exceptions::SmartMotorControllerConfigurationException(
@@ -533,32 +533,21 @@ bool SparkWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
   // SPARKs have no exponential profile or LQR: the RoboRIO runs the closed loop and sends
   // voltages to the SPARK.
   if (hasExpo || UsesSystemCoreController()) {
-    if (!m_rioControllerAlert) {
-      m_rioControllerAlert.emplace("YAMS", AlertId("ClosedLoop"),
+    if (!m_systemCoreClosedLoopAlert) {
+      m_systemCoreClosedLoopAlert.emplace("YAMS", AlertId("ClosedLoop"),
                                    GetName() + " closed loop controller is running on the SystemCore.",
                                    wpi::util::Alert::Level::MEDIUM);
     }
-    m_rioControllerAlert->Set(true);
-
-    if (m_closedLoopControllerThread) {
-      StopClosedLoopController();
-      m_closedLoopControllerThread.reset();
-    }
-    m_closedLoopControllerThread =
-        std::make_unique<wpi::Notifier>([this] { IterateClosedLoopController(); });
-    if (auto name = config.GetTelemetryName(); name) {
-      m_closedLoopControllerThread->SetName(*name);
-    }
+    SetupSystemCoreClosedLoopController();
     if (config.GetMotorControllerMode() == ControlMode::CLOSED_LOOP) {
       StartClosedLoopController();
     } else if (config.GetClosedLoopControlPeriod()) {
       throw std::invalid_argument(
           "[Error] Closed loop control period is only supported in closed loop mode.");
     }
-  } else if (m_closedLoopControllerThread) {
+  } else {
     // Config no longer requires a software controller; tear it down.
-    StopClosedLoopController();
-    m_closedLoopControllerThread.reset();
+    TeardownSystemCoreClosedLoopController();
   }
 
   // Base options.

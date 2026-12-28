@@ -56,8 +56,9 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 * A SPARK's absolute encoder zero offset past one rotation, such as 450°, was sent as it was, which a SPARK doesn't take. It's now sent as the same angle within one rotation.
 * Java: tuning auto-align from the dashboard (`autoalign/enabled`) drove a swerve drive the wrong way unless the robot faced 0°. It now drives straight to the target at any heading. `driveToPose(...)` was never affected.
 * Java: a SPARK ignored the acceleration limit of `withTrapezoidalProfile(maxAcceleration, maxJerk)`. The jerk was sent as MAXMotion's maximum acceleration, so a flywheel sped up with nearly no limit. The acceleration is now the limit. MAXMotion has no jerk limit.
-* A Thrifty Nova with `withTrapezoidalProfile(maxVelocity, maxAcceleration)` ran a velocity setpoint without its feedforward or acceleration limit, so a flywheel stopped short of its speed. The SystemCore now runs that setpoint with both, and an alert says so. Position setpoints still run on the Nova.
-* The same setpoint on the SystemCore's own loop, such as on an A301 or with an LQR or ADRC, now speeds up at `maxAcceleration`. In Java its feedforward treated the maximum velocity as an acceleration, and in C++ it was left out.
+* A Thrifty Nova with `withTrapezoidalProfile(maxVelocity, maxAcceleration)` ran a velocity setpoint without its feedforward, so a flywheel stopped short of its speed. The SystemCore now runs that setpoint with the feedforward, and an alert says so. Position setpoints still run on the Nova.
+* The same setpoint on the SystemCore's own loop, such as on an A301 or with an LQR or ADRC, now gets the right feedforward. In Java the maximum velocity was treated as an acceleration, and in C++ the feedforward was left out.
+* Java: applying a config that no longer needs the SystemCore's loop, such as one without an LQR, left that loop running on a SPARK or Talon. It's now removed.
 * Java: live tuning `maxAcceleration` on a velocity profile changed its jerk instead. It now changes the acceleration, and starts at the configured value, in C++ too. `setMotionProfileMaxVelocity(...)` no longer changes a velocity profile, which has no maximum velocity, except for a Talon's unused cruise velocity.
 
 ## 2026.12.18

@@ -52,7 +52,7 @@ For example:
 
 A SPARK applies the acceleration and ignores the jerk, as MAXMotion has no jerk limit.
 
-A maximum velocity and acceleration works for a flywheel too. The setpoint then changes at the maximum acceleration, and the maximum velocity isn't used.
+Use this form to limit how fast a flywheel speeds up. The maximum velocity and acceleration form is for positions: with a velocity setpoint, a Talon and a SPARK still apply the acceleration, but a Nova, an A301, an LQR and an ADRC go straight to the speed.
 
 [`withVelocityTrapezoidalProfile(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) marks an existing trapezoidal profile as a velocity profile. The overload above does that for you.
 

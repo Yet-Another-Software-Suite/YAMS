@@ -17,6 +17,7 @@
 #include <wpi/math/trajectory/TrapezoidProfile.hpp>
 #include <wpi/nt/NetworkTable.hpp>
 #include <wpi/system/Notifier.hpp>
+#include <wpi/util/Alert.hpp>
 #include <wpi/units/acceleration.hpp>
 #include <wpi/units/angle.hpp>
 #include <wpi/units/angular_acceleration.hpp>
@@ -971,11 +972,6 @@ class SmartMotorController {
   std::optional<wpi::math::TrapezoidProfile<wpi::units::meters>::State> m_linearTrapState;
   std::optional<wpi::math::ExponentialProfile<wpi::units::meters, wpi::units::volts>::State>
       m_linearExpoState;
-  /**
-   * Velocity setpoint sent last while a position trapezoidal profile limits its acceleration, in the
-   * closed loop's units; empty until there is one, and again whenever the loop starts over.
-   */
-  std::optional<double> m_velocitySetpointRamp;
 
   /**
    * Mechanism position the closed-loop controller last used, unwrapped across the continuous
@@ -1009,6 +1005,25 @@ class SmartMotorController {
 
   std::unique_ptr<wpi::Notifier> m_closedLoopControllerThread;
   bool m_closedLoopControllerRunning{false};
+  /**
+   * Alert shown while the closed-loop controller runs on the SystemCore. Empty until the wrapper
+   * makes it, once it has a name.
+   */
+  std::optional<wpi::util::Alert> m_systemCoreClosedLoopAlert;
+
+  /**
+   * Set up the closed-loop controller on the SystemCore, in place of any it already runs, and show the
+   * alert that it runs there in closed loop mode. StartClosedLoopController() starts it.
+   */
+  void SetupSystemCoreClosedLoopController();
+
+  /**
+   * Stop the closed-loop controller on the SystemCore, with the loosely coupled followers' as
+   * StopClosedLoopController() does, and remove it, so the motor controller can run the closed loop
+   * itself. It waits for the last iteration, so the two never drive the motor together. Does nothing
+   * when the SystemCore doesn't run the closed loop.
+   */
+  void TeardownSystemCoreClosedLoopController();
 
   std::shared_ptr<wpi::nt::NetworkTable> m_parentTable;
   std::shared_ptr<wpi::nt::NetworkTable> m_telemetryTable;

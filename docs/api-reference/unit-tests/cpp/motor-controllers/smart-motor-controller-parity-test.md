@@ -25,7 +25,7 @@ Checks that the C++ [`SmartMotorController`](https://javadocs.yassrobotics.com/y
 * **`SMCParity.WrappingIsNotContinuous`**: `WithWrapping` sets the wrapping range but is not continuous: the setpoint is not moved, the software PID has continuous input off, and soft limits are still allowed.
 * **`SMCParity.ZeroPowerIsOptional`**: The zero power mode is empty until set, then reads back as `BRAKE`.
 * **`SMCParity.VelocityTrapezoidProfileTakesAccelerationAndJerk`**: `WithVelocityTrapezoidProfile` takes a max acceleration and jerk, and the velocity setpoint ramps so the first loop's output is small (between 0 and 0.1V). Sections: `angular` (with a kV feedforward) and `linear` (with a PID, in meters).
-* **`SMCParity.VelocitySetpointRampsAtThePositionProfilesAcceleration`**: With a position profile, a velocity setpoint speeds up at its 2 rot/s² maximum acceleration: 0.04 rot/s after one loop, 0.4 after ten, then it holds the 1 rot/s setpoint.
+* **`SMCParity.VelocitySetpointKeepsItsFeedforwardWithAPositionProfile`**: With a position profile, a velocity setpoint of 1 rot/s with a kV of 1 applies 1V.
 * **`SMCParity.VelocityProfileJerkTuningDefault`**: The live tuning `maxAcceleration` entry starts at the configured acceleration in RPM/s (2 rot/s² is 120), and `maxJerk` at the configured jerk in RPM/s² (10 rot/s³ is 600).
 * **`SMCParity.VelocityFeedforwardForceAddedInLoop`**: `SetVelocity(0_tps, 10_N)` stores the force and the closed loop adds the voltage a Kraken X60 needs for that force through a 0.1m circumference. `ConvertToVoltage` and `ConvertToCurrent` agree, and they throw without a circumference.
 * **`SMCParity.SetpointForceTelemetry`**: The setpoint force is published to `closedloop/setpoint/force`.

@@ -322,7 +322,6 @@ class NovaWrapper : public SmartMotorController {
   std::optional<thrifty::MotorSim> m_externalEncoderSim;
   math::DerivativeTimeFilter m_accelFilter{20_ms};
 
-  std::optional<wpi::util::Alert> m_systemCoreClosedLoopAlert;
   /**
    * Set while a feedforward isn't applied on the Nova because there is no trapezoidal profile, so
    * the SystemCore runs the closed loop and feedforward instead.
@@ -359,11 +358,6 @@ class NovaWrapper : public SmartMotorController {
    * closed loop.
    */
   bool NovaCanRunClosedLoop(const SmartMotorControllerConfig& config) const;
-  /**
-   * Run a profiled velocity setpoint on the SystemCore, until the next position setpoint: the Nova
-   * applies its profile and feedforward only to a position target.
-   */
-  void StartProfiledVelocityLoop();
   /**
    * The position target to send the Nova, in mechanism rotations of its feedback sensor. With
    * continuous wrapping, an absolute encoder closing the loop is wrapped by the Nova itself, which
