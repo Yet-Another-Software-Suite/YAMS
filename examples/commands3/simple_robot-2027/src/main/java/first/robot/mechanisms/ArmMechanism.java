@@ -48,8 +48,8 @@ public class ArmMechanism implements Mechanism
   /// How close the arm must be to a target angle to count as there.
   public static final Angle TOLERANCE    = Degrees.of(2);
 
-  private final CANcoder                   cancoder    = new CANcoder(2, new CANBus(CANPort.CAN_S0));
-  private final TalonFX                    armMotor    = new TalonFX(1, new CANBus(CANPort.CAN_S0));
+  private final CANcoder                   cancoder    = new CANcoder(16, new CANBus(CANPort.CAN_S0));
+  private final TalonFX                    armMotor    = new TalonFX(17, new CANBus(CANPort.CAN_S0));
   //  private final SmartMotorControllerTelemetryConfig motorTelemetryConfig = new SmartMotorControllerTelemetryConfig()
 //          .withMechanismPosition()
 //          .withRotorPosition()
