@@ -54,6 +54,7 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 
 * The zero offset of an **inverted** absolute encoder on a SPARK, on its data port or over CAN, was applied the wrong way round. A swerve module with one, such as a MAXSwerve, didn't read 0° after its offset was recorded, and recording again moved it further off. The offset is still the angle the encoder reads with the wheel forward, inversion included, so record it again and don't negate it.
 * A SPARK's absolute encoder zero offset past one rotation, such as 450°, was sent as it was, which a SPARK doesn't take. It's now sent as the same angle within one rotation.
+* Java: tuning auto-align from the dashboard (`autoalign/enabled`) drove a swerve drive the wrong way unless the robot faced 0°. It now drives straight to the target at any heading. `driveToPose(...)` was never affected.
 
 ## 2026.12.18
 
