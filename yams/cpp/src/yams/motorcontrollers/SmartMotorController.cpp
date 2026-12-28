@@ -46,6 +46,7 @@ void SmartMotorController::ResetProfileStates() {
   m_expoState.reset();
   m_linearTrapState.reset();
   m_linearExpoState.reset();
+  m_velocitySetpointRamp.reset();
   // A velocity profile starts from the measured velocity in the closed-loop iteration.
   if (m_config->GetVelocityTrapezoidalProfileInUse()) return;
   if (m_config->GetLinearClosedLoopControllerUse()) {
@@ -286,6 +287,17 @@ void SmartMotorController::IterateClosedLoopController() {
     if (hasTrap && velocityProfileConfigured) {
       nextTrap = calculateTrap({velocity, 0.0}, setpoint);
       velocityTrapezoidalProfile = true;
+    } else if (hasTrap) {
+      // A maximum velocity and acceleration: the setpoint changes at the maximum acceleration, as
+      // Motion Magic Velocity and MAXMotion velocity control do.
+      const double maxAcceleration = linear ? cfg.GetTrapMaxAccelLinear()->value() : cfg.GetTrapMaxAccelTurns()->value();
+      const double maxChange = maxAcceleration * loopTime.value();
+      const double now = m_velocitySetpointRamp.value_or(velocity);
+      const double next = now + std::clamp(setpoint - now, -maxChange, maxChange);
+      const double acceleration = (next - now) / loopTime.value();
+      profileNow = ProfileState{now, acceleration};
+      nextTrap = ProfileState{next, acceleration};
+      velocityTrapezoidalProfile = true;
     }
   }
 
@@ -465,7 +477,12 @@ void SmartMotorController::IterateClosedLoopController() {
           wpi::units::turn_t{nextExpo.position}, wpi::units::turns_per_second_t{nextExpo.velocity}};
     }
   }
-  if (hasTrap && ((m_setpointPosition && !velocityProfileConfigured) || velocityTrapezoidalProfile)) {
+  if (hasTrap && !velocityProfileConfigured && velocityTrapezoidalProfile) {
+    // The position profile follows the mechanism while a velocity setpoint ramps.
+    ResetProfileStates();
+    m_velocitySetpointRamp = nextTrap.position;
+  } else if (hasTrap && (m_setpointPosition ? !velocityProfileConfigured : velocityTrapezoidalProfile)) {
+    m_velocitySetpointRamp.reset();
     if (linear) {
       m_linearTrapState = wpi::math::TrapezoidProfile<wpi::units::meters>::State{
           wpi::units::meter_t{nextTrap.position}, wpi::units::meters_per_second_t{nextTrap.velocity}};

@@ -360,6 +360,11 @@ class NovaWrapper : public SmartMotorController {
    */
   bool NovaCanRunClosedLoop(const SmartMotorControllerConfig& config) const;
   /**
+   * Run a profiled velocity setpoint on the SystemCore, until the next position setpoint: the Nova
+   * applies its profile and feedforward only to a position target.
+   */
+  void StartProfiledVelocityLoop();
+  /**
    * The position target to send the Nova, in mechanism rotations of its feedback sensor. With
    * continuous wrapping, an absolute encoder closing the loop is wrapped by the Nova itself, which
    * reads it over [0, 1), so the target is sent in that frame. The Nova can't wrap its motor's or a

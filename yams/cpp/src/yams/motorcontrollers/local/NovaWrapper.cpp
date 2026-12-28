@@ -131,7 +131,7 @@ NovaWrapper::NovaWrapper(thrifty::Nova* nova, wpi::math::DCMotor motor,
       wpi::util::Alert::Level::MEDIUM);
   m_feedforwardWithoutProfileAlert.emplace(
       "YAMS", AlertId("FeedforwardWithoutProfile"),
-      GetName() + " has a feedforward but no trapezoidal profile. The Nova only applies a feedforward in a motion profile, so the SystemCore runs its closed loop and feedforward instead. Add WithTrapezoidProfile to run them on the Nova.",
+      GetName() + " has a feedforward but no trapezoidal profile. The Nova only applies a feedforward in a motion profile, so the SystemCore runs its closed loop and feedforward instead. Add WithTrapezoidProfile to run position control on the Nova.",
       wpi::util::Alert::Level::MEDIUM);
   m_defaultMomentOfInertiaAlert.emplace(
       "YAMS", AlertId("DefaultMomentOfInertia"),
@@ -717,6 +717,13 @@ void NovaWrapper::SetPosition(wpi::units::turn_t angle) {
   m_setpointFeedforwardForce.reset();
   m_setpointPosition = angle;
   if (m_closedLoopOnNova) {
+    // Take the loop back from the SystemCore, which runs a profiled velocity setpoint. Destroying the
+    // Notifier waits for its last iteration, so the two never drive the Nova together.
+    if (m_closedLoopControllerThread) {
+      m_closedLoopControllerThread.reset();
+      m_closedLoopControllerRunning = false;
+      m_systemCoreClosedLoopAlert->Set(false);
+    }
     // In mechanism rotations of the Nova's feedback sensor. The Nova keeps the mechanism within its
     // soft limits itself.
     const double target = NovaPositionTarget(angle);
@@ -733,11 +740,23 @@ void NovaWrapper::SetPosition(wpi::units::meter_t distance) {
   SetPosition(m_config->ConvertToMechanism(distance));
 }
 
+void NovaWrapper::StartProfiledVelocityLoop() {
+  if (!m_closedLoopControllerThread) {
+    m_closedLoopControllerThread =
+        std::make_unique<wpi::Notifier>([this] { IterateClosedLoopController(); });
+    if (auto name = m_config->GetTelemetryName(); name) m_closedLoopControllerThread->SetName(*name);
+    m_systemCoreClosedLoopAlert->Set(true);
+  }
+  StartClosedLoopController();
+}
+
 void NovaWrapper::SetVelocity(wpi::units::turns_per_second_t velocity) {
   m_setpointPosition.reset();
   m_setpointVelocity = velocity;
   m_setpointFeedforwardForce.reset();
-  if (m_closedLoopOnNova) {
+  if (m_closedLoopOnNova && m_config->HasTrapezoidProfile()) {
+    StartProfiledVelocityLoop();
+  } else if (m_closedLoopOnNova) {
     const auto request =
         thrifty::MotorControl::VoltageVelocity(velocity.value()).WithSlot(m_novaSlot);
     m_nova->Control(request);
@@ -751,7 +770,9 @@ void NovaWrapper::SetVelocity(wpi::units::turns_per_second_t velocity,
   m_setpointPosition.reset();
   m_setpointVelocity = velocity;
   m_setpointFeedforwardForce = feedforwardForce;
-  if (m_closedLoopOnNova) {
+  if (m_closedLoopOnNova && m_config->HasTrapezoidProfile()) {
+    StartProfiledVelocityLoop();
+  } else if (m_closedLoopOnNova) {
     const auto request = thrifty::MotorControl::VoltageVelocity(velocity.value())
                              .WithFeedForward(m_config->ConvertToVoltage(m_motor, feedforwardForce).value())
                              .WithSlot(m_novaSlot);

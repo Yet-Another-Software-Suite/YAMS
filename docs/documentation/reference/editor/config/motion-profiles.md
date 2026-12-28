@@ -50,6 +50,10 @@ For example:
                         RotationsPerSecondPerSecond.per(Second).of(2000))
 ```
 
+A SPARK applies the acceleration and ignores the jerk, as MAXMotion has no jerk limit.
+
+A maximum velocity and acceleration works for a flywheel too. The setpoint then changes at the maximum acceleration, and the maximum velocity isn't used.
+
 [`withVelocityTrapezoidalProfile(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) marks an existing trapezoidal profile as a velocity profile. The overload above does that for you.
 
 ## `withExponentialProfile`

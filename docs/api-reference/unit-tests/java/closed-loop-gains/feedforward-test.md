@@ -23,6 +23,7 @@ It also catches a gain sent twice, or left out, when a simulated SPARK follows a
 * **`staticGainWhileFollowingAProfile`**: Following a slow trapezoidal profile toward 10 rotations with kS = 0.5 applies 0.5V, so kS is applied once.
 * **`velocityGainWithVelocityControl`**: Velocity control at 1 rotation per second with kV = 1 applies 1V.
 * **`velocityGainWhileFollowingAProfile`**: Following a profile at its 1 rotation per second cruise velocity with kV = 1 applies 1V.
+* **`velocityControlFollowsAProfile`**: Velocity control toward 2 rotations per second with kV = 1 speeds up at the profile's 1 rotation per second squared, so it applies 0.6V on average from 0.4s to 0.8s (within 0.15V). Runs with a maximum velocity and acceleration, and with a maximum acceleration and jerk.
 * **`accelerationGainWhileFollowingAProfile`**: Following a profile while it speeds up at 1 rotation per second squared with kA = 1 applies 1V.
 * **`linearVelocityGain`**: With a 0.2m circumference and an `ElevatorFeedforward` kV of 5, velocity control at 0.1m/s applies 0.5V.
 * **`elevatorGravity`**: Holding an elevator at 0m with kG = 0.8 applies 0.8V. Runs with and without a trapezoidal profile.

@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.wpilib.units.Units.Celsius;
 import static org.wpilib.units.Units.RotationsPerSecond;
 import static org.wpilib.units.Units.RotationsPerSecondPerSecond;
+import static org.wpilib.units.Units.Second;
 import static org.wpilib.units.Units.Volts;
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Meters;
@@ -194,6 +195,37 @@ public class SparkDeviceConfigTest {
       close(smc, sparkMax);
     }
   }
+
+  /** MAXMotion's maximum acceleration is a velocity profile's acceleration, never its jerk. */
+  @Test
+  void velocityProfileLimitsTheAcceleration() throws InterruptedException {
+    final SparkMax sparkMax = DeviceCreator.createSparkMax();
+    final SmartMotorController smc =
+        new SparkWrapper(
+            sparkMax,
+            DCMotor.getNEO(1),
+            baseConfig("velocity profile", kGearing)
+                .withTrapezoidalProfile(
+                    RotationsPerSecondPerSecond.of(10), RotationsPerSecondPerSecond.per(Second).of(100)));
+    ((SmartMotorControllerTestSubsystem)
+            ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
+        .setSMC(smc);
+    try {
+      final var maxMotion = sparkMax.configAccessor.closedLoop.maxMotion;
+      // In RPM/s of the feedback sensor.
+      assertDevice(10 * kRatio * 60, maxMotion::getMaxAcceleration, "applied acceleration");
+
+      smc.setMotionProfileMaxJerk(RotationsPerSecondPerSecond.per(Second).of(50));
+      smc.setMotionProfileMaxAcceleration(RotationsPerSecondPerSecond.of(7));
+      assertDevice(7 * kRatio * 60, maxMotion::getMaxAcceleration, "tuned acceleration");
+      final var constraints = smc.getConfig().getTrapezoidProfile().orElseThrow();
+      assertEquals(7, constraints.maxVelocity, 1e-9, "the config's acceleration");
+      assertEquals(50, constraints.maxAcceleration, 1e-9, "the config's jerk");
+    } finally {
+      close(smc, sparkMax);
+    }
+  }
+
   /**
    * The temperature cutoff is checked by the closed loop on the SystemCore, so a SPARK must reject
    * it with a trapezoidal profile, which runs on the SPARK, and accept it with an exponential

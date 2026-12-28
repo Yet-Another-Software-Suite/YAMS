@@ -109,6 +109,12 @@ public abstract class SmartMotorController {
   protected Optional<TrapezoidProfile.State> m_trapState = Optional.empty();
 
   /**
+   * Velocity setpoint sent last while a position trapezoidal profile limits its acceleration, in the
+   * closed loop's units; empty until there is one, and again whenever the loop starts over.
+   */
+  private Optional<Double> m_velocitySetpointRamp = Optional.empty();
+
+  /**
    * Mechanism position the closed loop controller last used, unwrapped across the continuous
    * wrapping point.
    */
@@ -191,7 +197,7 @@ public abstract class SmartMotorController {
   private boolean m_simulatesMechanism = false;
 
   /** Running status of the closed loop controller. */
-  private boolean m_closedLoopControllerRunning = false;
+  protected boolean m_closedLoopControllerRunning = false;
 
   /**
    * Alert shown when the closed loop controller is running on the SystemCore. Empty until constructed by
@@ -480,6 +486,7 @@ public abstract class SmartMotorController {
     m_lastClosedLoopMechanismPosition = Optional.of(getMechanismPosition());
     // A velocity profile starts from the measured velocity in the closed loop iteration.
     m_trapState = m_config.getVelocityTrapezoidalProfileInUse() ? Optional.empty() : getTrapezoidalProfileState();
+    m_velocitySetpointRamp = Optional.empty();
     m_expoState = getExponentialProfileState();
     // The ADRC's observer starts from what the loop steps it with: the velocity while only a
     // velocity setpoint is set, the position otherwise.
@@ -597,7 +604,17 @@ public abstract class SmartMotorController {
         setpoint = m_config.convertFromMechanism(setpointVelocity.orElseThrow()).in(MetersPerSecond);
       }
 
-      if (m_trapezoidProfile.isPresent()) {
+      if (m_trapezoidProfile.isPresent() && !velocityProfileConfigured) {
+        // A maximum velocity and acceleration: the setpoint changes at the maximum acceleration, as
+        // Motion Magic Velocity and MAXMotion velocity control do.
+        final double now = m_velocitySetpointRamp.orElse(velocity);
+        final double maxChange = m_config.getTrapezoidProfile().orElseThrow().maxAcceleration * loopTime;
+        final double next = now + Math.clamp(setpoint - now, -maxChange, maxChange);
+        final double acceleration = (next - now) / loopTime;
+        profileNow.set(new ADRCController.Reference(now, acceleration));
+        nextTrapState.set(new TrapezoidProfile.State(next, acceleration));
+        velocityTrapezoidalProfile.set(true);
+      } else if (m_trapezoidProfile.isPresent()) {
         // TODO: 2027, Derive acceleration from SMCs
         var now = m_trapState.orElse(new TrapezoidProfile.State(velocity, 0));
         profileNow.set(new ADRCController.Reference(now.position, now.velocity));
@@ -661,7 +678,7 @@ public abstract class SmartMotorController {
       }
 
       var acceleration = 0.0;
-      if (m_trapezoidProfile.isPresent() && m_config.getVelocityTrapezoidalProfileInUse()) {
+      if (velocityTrapezoidalProfile.get()) {
         setpoint = nextTrapState.get().position; // Poorly named, in a velocity control loop, this
         // is the setpoint velocity.
         acceleration = nextTrapState.get().velocity; // Again poorly named, this is the setpoint acceleration.
@@ -744,7 +761,9 @@ public abstract class SmartMotorController {
       m_expoState = setpointPosition.isPresent() ? Optional.of(nextExpoState.get()) : getExponentialProfileState();
     }
     if (m_trapezoidProfile.isPresent()) {
-      m_trapState = setpointPosition.isPresent() || velocityTrapezoidalProfile.get()
+      m_velocitySetpointRamp = velocityTrapezoidalProfile.get() && !velocityProfileConfigured
+                               ? Optional.of(nextTrapState.get().position) : Optional.empty();
+      m_trapState = setpointPosition.isPresent() || (velocityTrapezoidalProfile.get() && velocityProfileConfigured)
                     ? Optional.of(nextTrapState.get())
                     : velocityProfileConfigured ? Optional.empty() : getTrapezoidalProfileState();
     }
@@ -1254,7 +1273,8 @@ public abstract class SmartMotorController {
   public abstract void setEncoderInverted(boolean inverted);
 
   /**
-   * Set the maximum velocity of the trapezoidal profile for the feedback controller.
+   * Set the maximum velocity of the trapezoidal profile for the feedback controller. A velocity
+   * profile, made with an acceleration and a jerk, has none, so it is unchanged.
    *
    * @param maxVelocity Maximum velocity, will be translated to MetersPerSecond.
    * @throws SmartMotorControllerConfigurationException if the mechanism circumference is not
@@ -1272,7 +1292,8 @@ public abstract class SmartMotorController {
   public abstract void setMotionProfileMaxAcceleration(LinearAcceleration maxAcceleration);
 
   /**
-   * Set the maximum velocity for the trapezoidal profile for the feedback controller.
+   * Set the maximum velocity for the trapezoidal profile for the feedback controller. A velocity
+   * profile, made with an acceleration and a jerk, has none, so it is unchanged.
    *
    * @param maxVelocity Maximum velocity, will be translated to RotationsPerSecond.
    */
@@ -1286,7 +1307,8 @@ public abstract class SmartMotorController {
   public abstract void setMotionProfileMaxAcceleration(AngularAcceleration maxAcceleration);
 
   /**
-   * Set the maximum jerk for the trapezoidal profile for the feedback controller.
+   * Set the maximum jerk for the trapezoidal profile for the feedback controller. Only a velocity
+   * profile, made with an acceleration and a jerk, has one, and a SPARK doesn't apply it.
    *
    * @param maxJerk Maximum jerk, will be translated to RotationsPerSecondPerSecondPerSecond.
    */

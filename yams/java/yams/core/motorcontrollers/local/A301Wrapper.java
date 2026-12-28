@@ -836,7 +836,8 @@ public class A301Wrapper extends SmartMotorController {
    */
   @Override
   public void setMotionProfileMaxVelocity(LinearVelocity maxVelocity) {
-    if (m_trapezoidProfile.isPresent()) {
+    // A velocity profile has no maximum velocity: its constraints are the acceleration and the jerk.
+    if (m_trapezoidProfile.isPresent() && !m_config.getVelocityTrapezoidalProfileInUse()) {
       final Constraints constraints = new Constraints(maxVelocity.in(MetersPerSecond),
           m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
@@ -859,9 +860,11 @@ public class A301Wrapper extends SmartMotorController {
   @Override
   public void setMotionProfileMaxAcceleration(LinearAcceleration maxAcceleration) {
     if (m_trapezoidProfile.isPresent()) {
-      final Constraints constraints =
-          new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity,
-              maxAcceleration.in(MetersPerSecondPerSecond));
+      final Constraints current = m_config.getTrapezoidProfile().orElseThrow();
+      // A velocity profile's constraints are its acceleration, then its jerk.
+      final Constraints constraints = m_config.getVelocityTrapezoidalProfileInUse()
+          ? new Constraints(maxAcceleration.in(MetersPerSecondPerSecond), current.maxAcceleration)
+          : new Constraints(current.maxVelocity, maxAcceleration.in(MetersPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
       m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
@@ -875,7 +878,8 @@ public class A301Wrapper extends SmartMotorController {
 
   @Override
   public void setMotionProfileMaxVelocity(AngularVelocity maxVelocity) {
-    if (m_trapezoidProfile.isPresent()) {
+    // A velocity profile has no maximum velocity: its constraints are the acceleration and the jerk.
+    if (m_trapezoidProfile.isPresent() && !m_config.getVelocityTrapezoidalProfileInUse()) {
       final Constraints constraints = new Constraints(maxVelocity.in(RotationsPerSecond),
           m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
@@ -892,9 +896,11 @@ public class A301Wrapper extends SmartMotorController {
   @Override
   public void setMotionProfileMaxAcceleration(AngularAcceleration maxAcceleration) {
     if (m_trapezoidProfile.isPresent()) {
-      final Constraints constraints =
-          new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity,
-              maxAcceleration.in(RotationsPerSecondPerSecond));
+      final Constraints current = m_config.getTrapezoidProfile().orElseThrow();
+      // A velocity profile's constraints are its acceleration, then its jerk.
+      final Constraints constraints = m_config.getVelocityTrapezoidalProfileInUse()
+          ? new Constraints(maxAcceleration.in(RotationsPerSecondPerSecond), current.maxAcceleration)
+          : new Constraints(current.maxVelocity, maxAcceleration.in(RotationsPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
       m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
@@ -908,12 +914,12 @@ public class A301Wrapper extends SmartMotorController {
 
   @Override
   public void setMotionProfileMaxJerk(Velocity<AngularAccelerationUnit> maxJerk) {
-    // Only meaningful when the trapezoid profile is velocity based, where its velocity is the
-    // mechanism's acceleration and its acceleration the mechanism's jerk.
-    if (m_trapezoidProfile.isPresent()) {
-      final Constraints constraints =
-          new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity,
-              maxJerk.in(RotationsPerSecondPerSecond.per(Second)));
+    // Only a velocity profile has a jerk limit: its constraints are its acceleration, then its jerk.
+    if (m_trapezoidProfile.isPresent() && m_config.getVelocityTrapezoidalProfileInUse()) {
+      final Constraints constraints = new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity,
+          m_config.getLinearClosedLoopControllerUse()
+              ? m_config.convertFromMechanism(maxJerk).in(MetersPerSecondPerSecond.per(Second))
+              : maxJerk.in(RotationsPerSecondPerSecond.per(Second)));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
       m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));

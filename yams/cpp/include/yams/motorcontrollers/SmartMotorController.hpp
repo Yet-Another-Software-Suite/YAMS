@@ -971,6 +971,11 @@ class SmartMotorController {
   std::optional<wpi::math::TrapezoidProfile<wpi::units::meters>::State> m_linearTrapState;
   std::optional<wpi::math::ExponentialProfile<wpi::units::meters, wpi::units::volts>::State>
       m_linearExpoState;
+  /**
+   * Velocity setpoint sent last while a position trapezoidal profile limits its acceleration, in the
+   * closed loop's units; empty until there is one, and again whenever the loop starts over.
+   */
+  std::optional<double> m_velocitySetpointRamp;
 
   /**
    * Mechanism position the closed-loop controller last used, unwrapped across the continuous

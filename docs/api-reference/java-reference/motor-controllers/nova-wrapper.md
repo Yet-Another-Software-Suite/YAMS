@@ -56,12 +56,7 @@ SmartMotorController motor = new NovaWrapper(
 **Closed loop runs on the Nova.** In `ControlMode.CLOSED_LOOP` a PID, with or without a trapezoidal position profile, runs on the Nova (ThriftyLib 2027.0.0-alpha-7):
 
 * `SLOT_0` and `SLOT_1` are the Nova's `Pid0` and `Pid1` slots, and its `Mp0` and `Mp1` motion profile slots, which take the feedforward's kS, kV, kA and kG (cosine gravity for an `ArmFeedforward`).
-* A feedforward also works without a motion profile.
-  * YAMS sends kS, kV, kA and kG to the slot's motion profile either way. The Nova applies them with the gravity type (cosine for an arm), with or without a motion profile, in plain position and velocity control too.
-  * A velocity request only carries a feedforward force from [`setVelocity(velocity, force)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/NovaWrapper.html#setVelocity%28org.wpilib.units.measure.AngularVelocity,org.wpilib.units.measure.Force%29).
-  * So a swerve drive motor or flywheel keeps its kS and kV on the Nova, and an arm without a profile keeps its kG.
-  * In simulation, kS and kG apply in position and velocity control too. kS takes the sign of the velocity target, or of the position error.
-  * kV times the velocity target applies in velocity control. kA doesn't, since a plain velocity request has no acceleration target.
+* The Nova applies kS, kV, kA and kG only while it follows a motion profile to a position target. See below for what runs on the SystemCore instead.
 * YAMS sends the Nova a sensor-to-mechanism ratio, so targets, gains and soft limits are in mechanism rotations. kI and kD are sent as configured (per second).
 * The closed loop tolerance is the slot's allowable error.
 * The mechanism limits become the Nova's soft limits.
@@ -74,6 +69,8 @@ SmartMotorController motor = new NovaWrapper(
 The closed loop runs on the SystemCore instead, which commands the Nova with voltage, for:
 
 * an [LQR controller](../math/lqr-controller.md), an exponential profile or a velocity trapezoidal profile;
+* a feedforward without a trapezoidal profile, with its PID. An alert says why;
+* a velocity setpoint with a trapezoidal profile, until the next position setpoint. It speeds up at the profile's maximum acceleration, with the feedforward;
 * an absolute encoder closing the loop read over a range other than `[0, 1)` without continuous wrapping, such as [`withWrapping(Rotations.of(-0.5), Rotations.of(0.5))`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withWrapping%28org.wpilib.units.measure.Angle,org.wpilib.units.measure.Angle%29) on an arm. The Nova's `[0, 1)` wrapping point would fall inside the range;
 * continuous wrapping of an absolute encoder geared to the mechanism (external encoder gearing other than 1:1). It wraps once per encoder rotation, inside the mechanism's range.
 

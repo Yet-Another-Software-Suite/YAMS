@@ -12,6 +12,7 @@ import static org.wpilib.units.Units.MetersPerSecondPerSecond;
 import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.RotationsPerSecond;
 import static org.wpilib.units.Units.RotationsPerSecondPerSecond;
+import static org.wpilib.units.Units.Second;
 import static yams.core.motorcontrollers.ClosedLoopCases.averageVoltage;
 import static yams.core.motorcontrollers.ClosedLoopCases.baseConfig;
 import static yams.core.motorcontrollers.ClosedLoopCases.close;
@@ -169,6 +170,39 @@ public class FeedforwardTest {
           averageVoltage(controller, smc, 0.6, 1.2, () -> smc.setPosition(Rotations.of(10)));
       assertEquals(
           kV * cruise, volts, tolerance(kV * cruise), controller + ": kV times the cruise velocity");
+    } finally {
+      close(smc);
+    }
+  }
+
+  /** Every motor controller, with each form of a profile. */
+  private static Stream<Arguments> controllersWithEachProfileForm() {
+    return controllers().flatMap(c -> Stream.of(Arguments.of(c, false), Arguments.of(c, true)));
+  }
+
+  /**
+   * A velocity setpoint speeds up at the profile's maximum acceleration, whether the profile is a
+   * maximum velocity and acceleration or a maximum acceleration and jerk, and kV applies to it.
+   */
+  @ParameterizedTest(name = "{0}, acceleration and jerk {1}")
+  @MethodSource("controllersWithEachProfileForm")
+  void velocityControlFollowsAProfile(Controller controller, boolean accelerationAndJerk) {
+    final double kV = 1;
+    final var cfg =
+        config("kV velocity profile " + accelerationAndJerk, controller)
+            .withFeedforward(new SimpleMotorFeedforward(0, kV, 0));
+    if (accelerationAndJerk) {
+      cfg.withTrapezoidalProfile(
+          RotationsPerSecondPerSecond.of(1), RotationsPerSecondPerSecond.per(Second).of(100));
+    } else {
+      cfg.withTrapezoidalProfile(RotationsPerSecond.of(5), RotationsPerSecondPerSecond.of(1));
+    }
+    final SmartMotorController smc = create(controller, cfg);
+    try {
+      // At 1 rotation/s², the setpoint averages 0.6 rotations/s from 0.4 s to 0.8 s.
+      final double volts =
+          averageVoltage(controller, smc, 0.4, 0.8, () -> smc.setVelocity(RotationsPerSecond.of(2)));
+      assertEquals(0.6 * kV, volts, 0.15, controller + ": kV times the profiled velocity");
     } finally {
       close(smc);
     }
