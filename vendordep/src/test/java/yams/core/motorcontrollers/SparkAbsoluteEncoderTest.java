@@ -129,7 +129,11 @@ public class SparkAbsoluteEncoderTest {
     sparkMax.getEncoder().setPosition(mechanism + 5);
     assertTrue(
         AbsoluteEncoderCases.eventually(
-            () -> Math.abs(wrapper.getRotorPosition().in(Rotations) - (mechanism + 5)) < 1e-6),
+            () -> {
+              // The simulated SPARK takes the new position only when its clock is stepped.
+              SchedulerPumpHelper.letDevicesRun(wrapper);
+              return Math.abs(wrapper.getRotorPosition().in(Rotations) - (mechanism + 5)) < 1e-6;
+            }),
         "rotor position follows the motor's encoder");
     assertEquals(
         mechanism,
