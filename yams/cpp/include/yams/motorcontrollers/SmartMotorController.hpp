@@ -1012,7 +1012,8 @@ class SmartMotorController {
   std::optional<wpi::util::Alert> m_systemCoreClosedLoopAlert;
 
   /**
-   * Set up the closed-loop controller on the SystemCore, if it isn't already. In closed loop mode, show
+   * Set up the closed-loop controller on the SystemCore, if it isn't already, with its thread named
+   * after the motor controller's telemetry name, if it has one. In closed loop mode, show
    * the alert that it runs there and start it as StartClosedLoopController() does, so one that is
    * already running carries on. To apply a new config, call TeardownSystemCoreClosedLoopController()
    * first.

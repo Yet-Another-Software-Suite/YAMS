@@ -69,7 +69,8 @@ void SmartMotorController::SetupSystemCoreClosedLoopController() {
   if (!m_closedLoopControllerThread) {
     m_closedLoopControllerThread =
         std::make_unique<wpi::Notifier>([this] { IterateClosedLoopController(); });
-    if (auto name = m_config->GetTelemetryName(); name) m_closedLoopControllerThread->SetName(*name);
+    if (auto name = m_config->GetTelemetryName(); name)
+      m_closedLoopControllerThread->SetName(*name + " Closed Loop Controller");
   }
   if (closedLoop) {
     if (m_systemCoreClosedLoopAlert) m_systemCoreClosedLoopAlert->Set(true);

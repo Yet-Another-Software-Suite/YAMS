@@ -420,7 +420,8 @@ public abstract class SmartMotorController {
   }
 
   /**
-   * Set up the closed loop controller on the SystemCore, if it isn't already. In closed loop mode,
+   * Set up the closed loop controller on the SystemCore, if it isn't already, with its thread named
+   * after the motor controller's telemetry name, if it has one. In closed loop mode,
    * show the alert that it runs there and start it as {@link #startClosedLoopController()} does, so
    * one that is already running carries on. To apply a new config, call {@link
    * #teardownSystemCoreClosedLoopController()} first.
@@ -435,6 +436,7 @@ public abstract class SmartMotorController {
     }
     if (m_closedLoopControllerThread == null) {
       m_closedLoopControllerThread = new Notifier(this::iterateClosedLoopController);
+      m_config.getTelemetryName().ifPresent(name -> m_closedLoopControllerThread.setName(name + " Closed Loop Controller"));
     }
     if (closedLoop) {
       m_systemCoreClosedLoopAlert.ifPresent(alert -> alert.set(true));
@@ -491,7 +493,6 @@ public abstract class SmartMotorController {
       resetClosedLoopControllerState();
       m_closedLoopControllerThread.stop();
       m_closedLoopControllerThread.startPeriodic(m_config.getClosedLoopControlPeriod().orElse(Milliseconds.of(20)).in(Seconds));
-      m_closedLoopControllerThread.setName(getName()+" Closed Loop Controller");
       m_closedLoopControllerRunning = true;
     }
     m_looseFollowers.ifPresent(followers -> {
