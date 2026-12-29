@@ -98,13 +98,13 @@ public abstract class SmartMotorController {
   protected ClosedLoopControllerSlot m_slot = ClosedLoopControllerSlot.SLOT_0;
 
   /** Exponential profile constraints for the closed loop controller. */
-  protected Optional<ExponentialProfile.Constraints> m_expoProfileConstraints = Optional.empty();
+  protected Optional<ExponentialProfile.Constraints> m_expoProfile = Optional.empty();
 
   /** Exponential profile state for the closed loop controller. */
   protected Optional<ExponentialProfile.State> m_expoState = Optional.empty();
 
   /** Trapezoidal profile constraints for the closed loop controller. */
-  protected Optional<TrapezoidProfile.Constraints> m_trapezoidProfileConstraints = Optional.empty();
+  protected Optional<TrapezoidProfile.Constraints> m_trapezoidProfile = Optional.empty();
 
   /** Trapezoidal profile state for the closed loop controller. */
   protected Optional<TrapezoidProfile.State> m_trapState = Optional.empty();
@@ -314,7 +314,7 @@ public abstract class SmartMotorController {
    *                                                    circumference is not configured.
    */
   protected Optional<TrapezoidProfile.State> getTrapezoidalProfileState() {
-    if (m_trapezoidProfileConstraints.isEmpty()) {
+    if (m_trapezoidProfile.isEmpty()) {
       return Optional.empty();
     }
     if (m_config.getLinearClosedLoopControllerUse()) {
@@ -332,31 +332,13 @@ public abstract class SmartMotorController {
    *                                                    mechanism circumference is not configured.
    */
   protected Optional<ExponentialProfile.State> getExponentialProfileState() {
-    if (m_expoProfileConstraints.isEmpty()) {
+    if (m_expoProfile.isEmpty()) {
       return Optional.empty();
     }
     if (m_config.getLinearClosedLoopControllerUse()) {
       return Optional.of(new ExponentialProfile.State(getMeasurementPosition().in(Meters), getMeasurementVelocity().in(MetersPerSecond)));
     }
     return Optional.of(new ExponentialProfile.State(getMechanismPosition().in(Rotations), getMechanismVelocity().in(RotationsPerSecond)));
-  }
-
-  /**
-   * Step an exponential profile by {@code dt} from {@code current} toward {@code goal}. WPILib 2027
-   * generates trajectories instead of stepping a profile object, so the step is the generated
-   * trajectory sampled at {@code dt}.
-   */
-  protected static ExponentialProfile.State stepExponentialProfile(ExponentialProfile.Constraints constraints, double dt,
-                                                                   ExponentialProfile.State current, ExponentialProfile.State goal) {
-    var sample = ExponentialProfile.generate(constraints, current, goal).sampleAt(dt);
-    return new ExponentialProfile.State(sample.position, sample.velocity);
-  }
-
-  /** Step a trapezoidal profile by {@code dt} from {@code current} toward {@code goal}, as above. */
-  protected static TrapezoidProfile.State stepTrapezoidProfile(TrapezoidProfile.Constraints constraints, double dt,
-                                                               TrapezoidProfile.State current, TrapezoidProfile.State goal) {
-    var sample = TrapezoidProfile.generate(constraints, current, goal).sampleAt(dt);
-    return new TrapezoidProfile.State(sample.position, sample.velocity);
   }
 
   /**
@@ -605,14 +587,16 @@ public abstract class SmartMotorController {
         setpoint = m_config.convertFromMechanism(setpointPosition.orElseThrow()).in(Meters);
       }
 
-      if (m_expoProfileConstraints.isPresent()) {
+      if (m_expoProfile.isPresent()) {
         var now = m_expoState.orElse(new ExponentialProfile.State(position, velocity));
         profileNow.set(new ADRCController.Reference(now.position, now.velocity));
-        nextExpoState.set(stepExponentialProfile(m_expoProfileConstraints.get(), loopTime, now, new ExponentialProfile.State(setpoint, 0)));
-      } else if (m_trapezoidProfileConstraints.isPresent()) {
+        var next = ExponentialProfile.generate(m_expoProfile.get(), now, new ExponentialProfile.State(setpoint, 0)).sampleAt(loopTime);
+        nextExpoState.set(new ExponentialProfile.State(next.position, next.velocity));
+      } else if (m_trapezoidProfile.isPresent()) {
         var now = m_trapState.orElse(new TrapezoidProfile.State(position, velocity));
         profileNow.set(new ADRCController.Reference(now.position, now.velocity));
-        nextTrapState.set(stepTrapezoidProfile(m_trapezoidProfileConstraints.get(), loopTime, now, new TrapezoidProfile.State(setpoint, 0)));
+        var next = TrapezoidProfile.generate(m_trapezoidProfile.get(), now, new TrapezoidProfile.State(setpoint, 0)).sampleAt(loopTime);
+        nextTrapState.set(new TrapezoidProfile.State(next.position, next.velocity));
       }
     } else if (setpointVelocity.isPresent()) {
       var setpoint = setpointVelocity.get().in(RotationsPerSecond);
@@ -625,11 +609,12 @@ public abstract class SmartMotorController {
         setpoint = m_config.convertFromMechanism(setpointVelocity.orElseThrow()).in(MetersPerSecond);
       }
 
-      if (m_trapezoidProfileConstraints.isPresent()) {
+      if (m_trapezoidProfile.isPresent()) {
         // TODO: 2027, Derive acceleration from SMCs
         var now = m_trapState.orElse(new TrapezoidProfile.State(velocity, 0));
         profileNow.set(new ADRCController.Reference(now.position, now.velocity));
-        nextTrapState.set(stepTrapezoidProfile(m_trapezoidProfileConstraints.get(), loopTime, now, new TrapezoidProfile.State(setpoint, 0)));
+        var next = TrapezoidProfile.generate(m_trapezoidProfile.get(), now, new TrapezoidProfile.State(setpoint, 0)).sampleAt(loopTime);
+        nextTrapState.set(new TrapezoidProfile.State(next.position, next.velocity));
         velocityTrapezoidalProfile.set(true);
       }
     }
@@ -647,11 +632,11 @@ public abstract class SmartMotorController {
         setpoint = m_config.convertFromMechanism(setpointPosition.get()).in(Meters); // Convert setpoint to Meters
       }
 
-      if (m_expoProfileConstraints.isPresent()) {
+      if (m_expoProfile.isPresent()) {
         setpoint = nextExpoState.get().position; // Rotations or Meters; depending on config
         velocityProfile = nextExpoState.get().velocity; // RotationsPerSecond or MetersPerSecond; depending on config
         profiled = true;
-      } else if (m_trapezoidProfileConstraints.isPresent() && !m_config.getVelocityTrapezoidalProfileInUse()) {
+      } else if (m_trapezoidProfile.isPresent() && !m_config.getVelocityTrapezoidalProfileInUse()) {
         setpoint = nextTrapState.get().position; // Rotations or Meters; depending on config
         velocityProfile = nextTrapState.get().velocity; // RotationsPerSecond or MetersPerSecond; depending on config
         profiled = true;
@@ -689,7 +674,7 @@ public abstract class SmartMotorController {
       }
 
       var acceleration = 0.0;
-      if (m_trapezoidProfileConstraints.isPresent() && m_config.getVelocityTrapezoidalProfileInUse()) {
+      if (m_trapezoidProfile.isPresent() && m_config.getVelocityTrapezoidalProfileInUse()) {
         setpoint = nextTrapState.get().position; // Poorly named, in a velocity control loop, this
         // is the setpoint velocity.
         acceleration = nextTrapState.get().velocity; // Again poorly named, this is the setpoint acceleration.
@@ -722,10 +707,10 @@ public abstract class SmartMotorController {
       final double kAVoltsPerRadianPerSecondSquared = armFeedforwardPerRotation.getKa() * Radians.of(1).in(Rotations);
       final var ff = new ArmFeedforward(armFeedforwardPerRotation.getKs(), armFeedforwardPerRotation.getKg(),
                                         kVVoltsPerRadianPerSecond, kAVoltsPerRadianPerSecondSquared);
-      var profiled = (m_expoProfileConstraints.isPresent() || m_trapezoidProfileConstraints.isPresent());
+      var profiled = (m_expoProfile.isPresent() || m_trapezoidProfile.isPresent());
       if (profiled && !velocityTrapezoidalProfile.get()) {
         var currentVelocitySetpoint = RotationsPerSecond.of(m_trapState.isPresent() ? m_trapState.get().velocity : (m_expoState.isPresent() ? m_expoState.get().velocity : 0.0));
-        var nextVelocitySetpoint = RotationsPerSecond.of(m_trapezoidProfileConstraints.isPresent() ? nextTrapState.get().velocity : (m_expoProfileConstraints.isPresent() ? nextExpoState.get().velocity : 0.0));
+        var nextVelocitySetpoint = RotationsPerSecond.of(m_trapezoidProfile.isPresent() ? nextTrapState.get().velocity : (m_expoProfile.isPresent() ? nextExpoState.get().velocity : 0.0));
         feedforward.set(ff.calculate(mechanismPosition.in(Radians), currentVelocitySetpoint.in(RadiansPerSecond), nextVelocitySetpoint.in(RadiansPerSecond)));
       } else {
         // When using a velocity profile the next velocity is the "position" (poorly named)
@@ -736,10 +721,10 @@ public abstract class SmartMotorController {
     });
 
     elevatorFeedforward.ifPresent(ff -> {
-      var profiled = (m_expoProfileConstraints.isPresent() || m_trapezoidProfileConstraints.isPresent()) && setpointPosition.isPresent();
+      var profiled = (m_expoProfile.isPresent() || m_trapezoidProfile.isPresent()) && setpointPosition.isPresent();
       if (profiled && !velocityTrapezoidalProfile.get()) {
         var currentVelocitySetpoint = MetersPerSecond.of(m_trapState.isPresent() ? m_trapState.get().velocity : (m_expoState.isPresent() ? m_expoState.get().velocity : 0.0));
-        var nextVelocitySetpoint = MetersPerSecond.of(m_trapezoidProfileConstraints.isPresent() ? nextTrapState.get().velocity : (m_expoProfileConstraints.isPresent() ? nextExpoState.get().velocity : 0.0));
+        var nextVelocitySetpoint = MetersPerSecond.of(m_trapezoidProfile.isPresent() ? nextTrapState.get().velocity : (m_expoProfile.isPresent() ? nextExpoState.get().velocity : 0.0));
 
         feedforward.set(ff.calculate(currentVelocitySetpoint.in(MetersPerSecond), nextVelocitySetpoint.in(MetersPerSecond)));
       } else {
@@ -752,10 +737,10 @@ public abstract class SmartMotorController {
     });
 
     simpleMotorFeedforward.ifPresent(ff -> {
-      var profiled = (m_expoProfileConstraints.isPresent() || m_trapezoidProfileConstraints.isPresent());
+      var profiled = (m_expoProfile.isPresent() || m_trapezoidProfile.isPresent());
       if (profiled && !velocityTrapezoidalProfile.get()) {
         var currentVelocitySetpoint = RotationsPerSecond.of(m_trapState.isPresent() ? m_trapState.get().velocity : (m_expoState.isPresent() ? m_expoState.get().velocity : 0.0));
-        var nextVelocitySetpoint = RotationsPerSecond.of(m_trapezoidProfileConstraints.isPresent() ? nextTrapState.get().velocity : (m_expoProfileConstraints.isPresent() ? nextExpoState.get().velocity : 0.0));
+        var nextVelocitySetpoint = RotationsPerSecond.of(m_trapezoidProfile.isPresent() ? nextTrapState.get().velocity : (m_expoProfile.isPresent() ? nextExpoState.get().velocity : 0.0));
         feedforward.set(ff.calculate(currentVelocitySetpoint.in(RotationsPerSecond), nextVelocitySetpoint.in(RotationsPerSecond)));
 
       } else {
@@ -768,10 +753,10 @@ public abstract class SmartMotorController {
 
     // Set the current states in the class. Without a setpoint there is no profile step, so the
     // profile follows the mechanism, and the next setpoint is profiled from where it is.
-    if (m_expoProfileConstraints.isPresent()) {
+    if (m_expoProfile.isPresent()) {
       m_expoState = setpointPosition.isPresent() ? Optional.of(nextExpoState.get()) : getExponentialProfileState();
     }
-    if (m_trapezoidProfileConstraints.isPresent()) {
+    if (m_trapezoidProfile.isPresent()) {
       m_trapState = setpointPosition.isPresent() || velocityTrapezoidalProfile.get()
                     ? Optional.of(nextTrapState.get())
                     : velocityProfileConfigured ? Optional.empty() : getTrapezoidalProfileState();

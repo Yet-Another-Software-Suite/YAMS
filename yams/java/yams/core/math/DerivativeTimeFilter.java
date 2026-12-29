@@ -45,7 +45,7 @@ public class DerivativeTimeFilter {
   /**
    * Last time read from {@link RobotController#getTime()}, in nanoseconds
    */
-  private long   lastTimeNanos;
+  private long   lastFpgaTime_ns;
   /**
    * Current derivation value within the loop period.
    */
@@ -68,7 +68,7 @@ public class DerivativeTimeFilter {
    */
   public DerivativeTimeFilter(double initial, Time debouncerPeriod) {
     last = initial;
-    lastTimeNanos = RobotController.getTime();
+    lastFpgaTime_ns = RobotController.getTime();
     debouncer = new Timer();
     this.debouncePeriod = debouncerPeriod;
     debouncer.start();
@@ -81,7 +81,7 @@ public class DerivativeTimeFilter {
    */
   public DerivativeTimeFilter(Time debouncerPeriod) {
     last = 0;
-    lastTimeNanos = 0;
+    lastFpgaTime_ns = 0;
     debouncer = new Timer();
     this.debouncePeriod = debouncerPeriod;
     debouncer.start();
@@ -117,9 +117,9 @@ public class DerivativeTimeFilter {
    */
   public double derivative(double current) {
     if (debouncer.hasElapsed(debouncePeriod)) {
-      long currentTimeNanos = RobotController.getTime();
-      double derivative = derivative(current, Nanoseconds.of(currentTimeNanos - lastTimeNanos));
-      lastTimeNanos = currentTimeNanos;
+      long currentFpgaTime_ns = RobotController.getTime();
+      double derivative = derivative(current, Nanoseconds.of(currentFpgaTime_ns - lastFpgaTime_ns));
+      lastFpgaTime_ns = currentFpgaTime_ns;
       return derivative;
     }
 
