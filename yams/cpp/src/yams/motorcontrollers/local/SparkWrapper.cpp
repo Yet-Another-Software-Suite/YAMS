@@ -532,14 +532,14 @@ bool SparkWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
 
   // SPARKs have no exponential profile or LQR: the RoboRIO runs the closed loop and sends
   // voltages to the SPARK.
-  TeardownSystemCoreClosedLoopController();
+  TeardownClosedLoopController();
   if (hasExpo || UsesSystemCoreController()) {
     if (!m_systemCoreClosedLoopAlert) {
       m_systemCoreClosedLoopAlert.emplace("YAMS", AlertId("ClosedLoop"),
                                    GetName() + " closed loop controller is running on the SystemCore.",
                                    wpi::util::Alert::Level::MEDIUM);
     }
-    SetupSystemCoreClosedLoopController();
+    SetupClosedLoopController();
   }
 
   // Base options.

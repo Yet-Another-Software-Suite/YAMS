@@ -424,23 +424,21 @@ public abstract class SmartMotorController {
    * after the motor controller's telemetry name, if it has one. In closed loop mode,
    * show the alert that it runs there and start it as {@link #startClosedLoopController()} does, so
    * one that is already running carries on. To apply a new config, call {@link
-   * #teardownSystemCoreClosedLoopController()} first.
+   * #teardownClosedLoopController()} first.
    *
    * @throws IllegalArgumentException if a closed loop control period is configured outside of closed
    *                                  loop mode.
    */
-  protected void setupSystemCoreClosedLoopController() {
-    final boolean closedLoop = m_config.getMotorControllerMode() == ControlMode.CLOSED_LOOP;
-    if (!closedLoop && m_config.getClosedLoopControlPeriod().isPresent()) {
-      throw new IllegalArgumentException("[Error] Closed loop control period is only supported in closed loop mode.");
-    }
+  protected void setupClosedLoopController() {
     if (m_closedLoopControllerThread == null) {
       m_closedLoopControllerThread = new Notifier(this::iterateClosedLoopController);
       m_config.getTelemetryName().ifPresent(name -> m_closedLoopControllerThread.setName(name + " Closed Loop Controller"));
     }
-    if (closedLoop) {
+    if (m_config.getMotorControllerMode() == ControlMode.CLOSED_LOOP) {
       m_systemCoreClosedLoopAlert.ifPresent(alert -> alert.set(true));
       startClosedLoopController();
+    } else if (m_config.getClosedLoopControlPeriod().isPresent()) {
+      throw new IllegalArgumentException("[Error] Closed loop control period is only supported in closed loop mode.");
     }
   }
 
@@ -450,7 +448,7 @@ public abstract class SmartMotorController {
    * itself. It waits for the last iteration, so the two never drive the motor together. Does nothing
    * when the SystemCore doesn't run the closed loop.
    */
-  protected void teardownSystemCoreClosedLoopController() {
+  protected void teardownClosedLoopController() {
     if (m_closedLoopControllerThread != null) {
       stopClosedLoopController();
       m_closedLoopControllerThread.close();

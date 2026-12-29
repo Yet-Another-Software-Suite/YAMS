@@ -1015,13 +1015,13 @@ class SmartMotorController {
    * Set up the closed-loop controller on the SystemCore, if it isn't already, with its thread named
    * after the motor controller's telemetry name, if it has one. In closed loop mode, show
    * the alert that it runs there and start it as StartClosedLoopController() does, so one that is
-   * already running carries on. To apply a new config, call TeardownSystemCoreClosedLoopController()
+   * already running carries on. To apply a new config, call TeardownClosedLoopController()
    * first.
    *
    * @throws std::invalid_argument if a closed-loop control period is configured outside of closed loop
    *         mode.
    */
-  void SetupSystemCoreClosedLoopController();
+  void SetupClosedLoopController();
 
   /**
    * Stop the closed-loop controller on the SystemCore, with the loosely coupled followers' as
@@ -1029,7 +1029,7 @@ class SmartMotorController {
    * itself. It waits for the last iteration, so the two never drive the motor together. Does nothing
    * when the SystemCore doesn't run the closed loop.
    */
-  void TeardownSystemCoreClosedLoopController();
+  void TeardownClosedLoopController();
 
   std::shared_ptr<wpi::nt::NetworkTable> m_parentTable;
   std::shared_ptr<wpi::nt::NetworkTable> m_telemetryTable;

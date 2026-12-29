@@ -436,7 +436,7 @@ public class NovaWrapper extends SmartMotorController {
       // Take the loop back from the SystemCore, if it ran a profiled velocity setpoint. That stops the
       // loosely coupled followers' loops too, so start them again.
       if (m_closedLoopControllerThread != null) {
-        teardownSystemCoreClosedLoopController();
+        teardownClosedLoopController();
         startClosedLoopController();
       }
       // In mechanism rotations of the Nova's feedback sensor. The Nova keeps the mechanism within
@@ -497,7 +497,7 @@ public class NovaWrapper extends SmartMotorController {
     if (m_closedLoopOnNova && angularVelocity != null && m_trapezoidProfile.isPresent()) {
       // The Nova applies its profile and feedforward only to a position target, so the SystemCore
       // runs a profiled velocity setpoint, until the next position setpoint.
-      setupSystemCoreClosedLoopController();
+      setupClosedLoopController();
     } else if (m_closedLoopOnNova && angularVelocity != null) {
       final double forceVolts =
           setpointFeedforwardForce
@@ -682,7 +682,7 @@ public class NovaWrapper extends SmartMotorController {
     // Stop the SystemCore's closed loop controller; it is made again below if it runs the loop.
     // Without it, startClosedLoopController() does nothing, so the two never drive the Nova
     // together.
-    teardownSystemCoreClosedLoopController();
+    teardownClosedLoopController();
 
     if (m_closedLoopOnNova) {
       // The options only the SystemCore's closed loop controller applies.
@@ -978,7 +978,7 @@ public class NovaWrapper extends SmartMotorController {
     }
 
     if (!m_closedLoopOnNova) {
-      setupSystemCoreClosedLoopController();
+      setupClosedLoopController();
     }
 
     config.validateBasicOptions();

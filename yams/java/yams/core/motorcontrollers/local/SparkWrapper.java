@@ -831,11 +831,11 @@ public class SparkWrapper extends SmartMotorController {
     });
 
     // Handle closed loop controller thread
-    teardownSystemCoreClosedLoopController();
+    teardownClosedLoopController();
     if (m_expoProfile.isPresent() || usesSystemCoreController()) {
       // Not running yet, so this only reads the options it applies, which the config checks are used.
       iterateClosedLoopController();
-      setupSystemCoreClosedLoopController();
+      setupClosedLoopController();
     }
 
     // Set base config options
