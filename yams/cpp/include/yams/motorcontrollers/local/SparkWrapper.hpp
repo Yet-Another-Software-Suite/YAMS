@@ -121,7 +121,12 @@ class SparkWrapper : public SmartMotorController {
   telemetry::UnsupportedTelemetryFields GetUnsupportedTelemetryFields() override;
 
   // ---- Configuration ------------------------------------------------------
-  /** @copydoc SmartMotorController::ApplyConfig */
+  /**
+   * @copydoc SmartMotorController::ApplyConfig
+   *
+   * @throws std::runtime_error in simulation, if the SPARK would run its closed loop on a detached
+   *         encoder, which REVLib's simulated SPARK does not read.
+   */
   bool ApplyConfig(const SmartMotorControllerConfig& config) override;
 
   // ---- Simulation ---------------------------------------------------------

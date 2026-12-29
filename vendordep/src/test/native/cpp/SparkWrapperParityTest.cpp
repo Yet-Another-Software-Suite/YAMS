@@ -14,6 +14,7 @@
 
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/matchers/catch_matchers_string.hpp>
 
 #include <algorithm>
 #include <any>
@@ -558,7 +559,9 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
     auto spark = MakeSparkMax();
     rev::detached::SplineEncoder encoder{wpi::CANPort::CAN_S1, NextSparkParityCanId()};
     auto cfg = BaseConfig();
+    // A simulated SPARK cannot close its loop on one: YAMS issue 365.
     cfg.WithFeedback(1.0, 0.0, 0.0)
+        .WithOpenLoopMode()
         .WithExternalEncoder(&encoder)
         .WithContinuousWrapping(-0.5_tr, 0.5_tr);
     {
@@ -578,11 +581,23 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
     }
     ResetSpark(*spark);
   }
-  SECTION("Detached encoder reads 0 at 0") {
+  SECTION("Detached encoder feedback is unsupported in simulation") {
     auto spark = MakeSparkMax();
     rev::detached::SplineEncoder encoder{wpi::CANPort::CAN_S1, NextSparkParityCanId()};
     auto cfg = BaseConfig();
     cfg.WithFeedback(1.0, 0.0, 0.0).WithExternalEncoder(&encoder);
+    CHECK_THROWS_WITH(SparkWrapper(spark.get(), wpi::math::DCMotor::Neo(1), &cfg),
+                      Catch::Matchers::ContainsSubstring("on a detached encoder"));
+    // The motor's own encoder closes the loop instead.
+    cfg.WithUseExternalFeedbackEncoder(false);
+    CHECK_NOTHROW(SparkWrapper(spark.get(), wpi::math::DCMotor::Neo(1), &cfg));
+    ResetSpark(*spark);
+  }
+  SECTION("Detached encoder reads 0 at 0") {
+    auto spark = MakeSparkMax();
+    rev::detached::SplineEncoder encoder{wpi::CANPort::CAN_S1, NextSparkParityCanId()};
+    auto cfg = BaseConfig();
+    cfg.WithFeedback(1.0, 0.0, 0.0).WithOpenLoopMode().WithExternalEncoder(&encoder);
     {
       SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
       // A detached encoder reads [0, 1) rotations: 0 at 0, never 1, which is a mechanism at 0

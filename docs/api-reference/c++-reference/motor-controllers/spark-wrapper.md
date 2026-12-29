@@ -74,6 +74,12 @@ Pass a pointer to the encoder with `WithExternalEncoder(...)`:
 * **`rev::spark::SparkMaxAlternateEncoder*` / `rev::spark::SparkFlexExternalEncoder*`:** Quadrature encoder. Zero offset is not available and throws a `SmartMotorControllerConfigurationException`.
 * **`rev::detached::DetachedEncoder*` / `rev::detached::SplineEncoder*`:** Encoder read over CAN.
 
+{% hint style="warning" %}
+**Simulation only:** a SPARK can't run a PID or trapezoidal profile on a detached encoder yet, as REVLib's simulated SPARK doesn't read it. YAMS throws a `std::runtime_error`. See [#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365).
+
+Until then, use `.WithUseExternalFeedbackEncoder(wpi::RobotBase::IsReal())`. The simulated SPARK then uses the motor's own encoder.
+{% endhint %}
+
 An absolute or detached encoder reads `[0, 1)` unless a wrapping range is set with `WithWrapping(min, max)` or `WithContinuousWrapping(min, max)`.
 
 * The SPARK absolute encoder accepts any one rotation from `[-1, 0)` to `[0, 1)`. It's sent as REVLib's range offset: the middle of the range, `(min + max) / 2`.

@@ -817,9 +817,20 @@ void SparkWrapper::ApplyExternalEncoder(const SmartMotorControllerConfig& config
     // REVLib's range offset shifts [0, 1) by a fraction of a rotation: 0 is zero centered.
     detachedConfig.RangeOffset(zeroCentered ? 0.0 : 0.5);
     m_detachedEncoder->Configure(detachedConfig, rev::ResetMode::kNoResetSafeParameters);
-    if (useExternalEncoder)
+    if (useExternalEncoder) {
+      // REVLib's simulated SPARK does not read detached encoders, so it would never see the mechanism
+      // move and would keep driving. See
+      // https://github.com/Yet-Another-Software-Suite/YAMS/issues/365
+      if (sim && config.GetMotorControllerMode() == ControlMode::CLOSED_LOOP &&
+          !HasExponentialProfile() && !UsesSystemCoreController())
+        throw std::runtime_error(
+            "[ERROR] " + GetName() +
+            ": REVLib 2027.0.0-beta-1 cannot simulate a SPARK's closed loop on a detached encoder. Use "
+            ".WithUseExternalFeedbackEncoder(wpi::RobotBase::IsReal()) until it does. See "
+            "https://github.com/Yet-Another-Software-Suite/YAMS/issues/365");
       sparkCfg.closedLoop.SetFeedbackSensor(FeedbackSensor::kDetachedAbsoluteEncoder,
                                             *m_detachedEncoder);
+    }
   } else {
     throw std::invalid_argument(
         "[ERROR] Unsupported external encoder: SparkWrapper accepts rev::spark::"
