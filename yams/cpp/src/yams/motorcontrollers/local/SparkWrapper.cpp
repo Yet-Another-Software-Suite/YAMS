@@ -582,7 +582,7 @@ bool SparkWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
   if (auto zp = config.GetZeroPower(); zp)
     sparkCfg.SetIdleMode(*zp == MotorMode::BRAKE ? SparkBaseConfig::IdleMode::kBrake
                                                  : SparkBaseConfig::IdleMode::kCoast);
-  // In simulation, the first SimIterate() sets the starting position.
+  // In simulation, SetupSimulation() sets the starting position.
   if (auto start = config.GetStartingPosition(); start && !wpi::RobotBase::IsSimulation())
     m_relEncoder->SetPosition(start->value() * mechToRotorRatio);
 
@@ -865,9 +865,12 @@ void SparkWrapper::SetupSimulation() {
     m_sparkSim->SetTemperatureSimEnabled(true);
   }
 
-  // The first SimIterate() moves the SPARK's encoder here. A simulated SPARK loses a position set
-  // before its firmware first runs (REVLib 2027.0.0-beta-1).
-  if (auto startPos = m_config->GetStartingPosition()) m_simSupplier->SetMechanismPosition(*startPos);
+  // Move the simulated motor's shaft, which the SPARK's encoder follows. A simulated SPARK loses an
+  // encoder position set before its firmware first runs (REVLib 2027.0.0-beta-1).
+  if (auto startPos = m_config->GetStartingPosition()) {
+    m_simSupplier->SetMechanismPosition(*startPos);
+    m_sparkSim->Iterate(wpi::units::revolutions_per_minute_t{0.0}, *startPos * mechToRotor);
+  }
 }
 
 void SparkWrapper::SimIterate() {
