@@ -338,9 +338,10 @@ public class SparkWrapper extends SmartMotorController {
         setSimSupplier(new DCMotorSimSupplier(m_dcMotorSim.get(), this));
         m_defaultMomentOfInertiaAlert.set(!m_config.isMomentOfInertiaConfigured());
       }
+      // The first simIterate() moves the SPARK's encoder here. A simulated SPARK loses a position set
+      // before its firmware first runs (REVLib 2027.0.0-beta-1).
       m_config.getStartingPosition().ifPresent(startingPos -> {
         m_simSupplier.ifPresent(sim -> sim.setMechanismPosition(startingPos));
-        m_sparkRelativeEncoder.setPosition(startingPos.times(m_config.getGearing().getMechanismToRotorRatio()).in(Rotations));
       });
     }
   }
@@ -917,8 +918,8 @@ public class SparkWrapper extends SmartMotorController {
     if (config.getZeroPower().isPresent()) {
       m_sparkBaseConfig.idleMode(config.getZeroPower().get() == MotorMode.BRAKE ? IdleMode.kBrake : IdleMode.kCoast);
     }
-    // Setup starting position
-    if (config.getStartingPosition().isPresent()) {
+    // Setup starting position. In simulation, the first simIterate() does it.
+    if (config.getStartingPosition().isPresent() && RobotBase.isReal()) {
       m_sparkRelativeEncoder.setPosition(config.getStartingPosition().get().times(mechToRotorRatio).in(Rotations));
     }
     // PID Wrapping. The input range is the wrapping range, but the SPARK wraps only when the wrapping

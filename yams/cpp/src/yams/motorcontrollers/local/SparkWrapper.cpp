@@ -582,7 +582,8 @@ bool SparkWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
   if (auto zp = config.GetZeroPower(); zp)
     sparkCfg.SetIdleMode(*zp == MotorMode::BRAKE ? SparkBaseConfig::IdleMode::kBrake
                                                  : SparkBaseConfig::IdleMode::kCoast);
-  if (auto start = config.GetStartingPosition(); start)
+  // In simulation, the first SimIterate() sets the starting position.
+  if (auto start = config.GetStartingPosition(); start && !wpi::RobotBase::IsSimulation())
     m_relEncoder->SetPosition(start->value() * mechToRotorRatio);
 
   // Position wrapping. The input range is the wrapping range, but the SPARK wraps only when the
@@ -864,10 +865,9 @@ void SparkWrapper::SetupSimulation() {
     m_sparkSim->SetTemperatureSimEnabled(true);
   }
 
-  if (auto startPos = m_config->GetStartingPosition()) {
-    m_simSupplier->SetMechanismPosition(*startPos);
-    m_relEncoder->SetPosition(startPos->value() * mechToRotor);
-  }
+  // The first SimIterate() moves the SPARK's encoder here. A simulated SPARK loses a position set
+  // before its firmware first runs (REVLib 2027.0.0-beta-1).
+  if (auto startPos = m_config->GetStartingPosition()) m_simSupplier->SetMechanismPosition(*startPos);
 }
 
 void SparkWrapper::SimIterate() {

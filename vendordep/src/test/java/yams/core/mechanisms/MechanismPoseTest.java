@@ -159,7 +159,8 @@ public class MechanismPoseTest {
   private SmartMotorController spark(SmartMotorControllerConfig cfg) {
     SmartMotorController motor = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg);
     motors.add(motor);
-    // The tests read the position right away.
+    // The tests read the position right away, and the first simIterate() sets the starting position.
+    motor.simIterate();
     SchedulerPumpHelper.letDevicesRun(motor);
     return motor;
   }

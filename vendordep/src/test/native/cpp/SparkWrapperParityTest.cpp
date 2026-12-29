@@ -571,6 +571,8 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
       CHECK(spark->configAccessor.closedLoop.GetFeedbackSensor() ==
             rev::spark::FeedbackSensor::kAlternateOrExternalEncoder);
       smc->SetEncoderPosition(0.3_tr);
+      // The simulated encoder follows the mechanism simulation in SimIterate().
+      smc->SimIterate();
       LetDevicesRun(*smc);
       CHECK(smc->GetMechanismPosition().value() == Catch::Approx(0.3).margin(1e-4));
     }
