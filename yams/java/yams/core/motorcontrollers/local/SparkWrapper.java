@@ -831,17 +831,11 @@ public class SparkWrapper extends SmartMotorController {
     });
 
     // Handle closed loop controller thread
+    teardownSystemCoreClosedLoopController();
     if (m_expoProfile.isPresent() || usesSystemCoreController()) {
-      setupSystemCoreClosedLoopController();
       // Not running yet, so this only reads the options it applies, which the config checks are used.
       iterateClosedLoopController();
-      if (config.getMotorControllerMode() == ControlMode.CLOSED_LOOP) {
-        startClosedLoopController();
-      } else if (config.getClosedLoopControlPeriod().isPresent()) {
-        throw new IllegalArgumentException("[Error] Closed loop control period is only supported in closed loop mode.");
-      }
-    } else {
-      teardownSystemCoreClosedLoopController();
+      setupSystemCoreClosedLoopController();
     }
 
     // Set base config options

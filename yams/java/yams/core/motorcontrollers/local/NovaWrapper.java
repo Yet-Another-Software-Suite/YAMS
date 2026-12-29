@@ -497,10 +497,7 @@ public class NovaWrapper extends SmartMotorController {
     if (m_closedLoopOnNova && angularVelocity != null && m_trapezoidProfile.isPresent()) {
       // The Nova applies its profile and feedforward only to a position target, so the SystemCore
       // runs a profiled velocity setpoint, until the next position setpoint.
-      if (m_closedLoopControllerThread == null) {
-        setupSystemCoreClosedLoopController();
-      }
-      startClosedLoopController();
+      setupSystemCoreClosedLoopController();
     } else if (m_closedLoopOnNova && angularVelocity != null) {
       final double forceVolts =
           setpointFeedforwardForce
@@ -812,7 +809,6 @@ public class NovaWrapper extends SmartMotorController {
               -> pidController.setTolerance(config.getLinearClosedLoopControllerUse()
                       ? config.convertFromMechanism(tolerance).in(Meters)
                       : tolerance.in(Rotations))));
-      setupSystemCoreClosedLoopController();
     }
 
     // Ramp rates. The Nova has one ramp rate, applied to the SystemCore's closed loop output too.
@@ -981,11 +977,8 @@ public class NovaWrapper extends SmartMotorController {
           "Cannot use given control request", "withVendorControlRequest()");
     }
 
-    if (closedLoopMode && !m_closedLoopOnNova) {
-      startClosedLoopController();
-    } else if (!closedLoopMode && controlPeriod) {
-      throw new IllegalArgumentException(
-          "[Error] Closed loop control period is only supported in closed loop mode.");
+    if (!m_closedLoopOnNova) {
+      setupSystemCoreClosedLoopController();
     }
 
     config.validateBasicOptions();

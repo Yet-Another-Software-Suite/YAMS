@@ -420,14 +420,26 @@ public abstract class SmartMotorController {
   }
 
   /**
-   * Set up the closed loop controller on the SystemCore, in place of any it already runs, and show
-   * the alert that it runs there in closed loop mode. {@link #startClosedLoopController()} starts it.
+   * Set up the closed loop controller on the SystemCore, if it isn't already. In closed loop mode,
+   * show the alert that it runs there and start it as {@link #startClosedLoopController()} does, so
+   * one that is already running carries on. To apply a new config, call {@link
+   * #teardownSystemCoreClosedLoopController()} first.
+   *
+   * @throws IllegalArgumentException if a closed loop control period is configured outside of closed
+   *                                  loop mode.
    */
   protected void setupSystemCoreClosedLoopController() {
-    teardownSystemCoreClosedLoopController();
-    m_closedLoopControllerThread = new Notifier(this::iterateClosedLoopController);
-    m_config.getTelemetryName().ifPresent(m_closedLoopControllerThread::setName);
-    m_systemCoreClosedLoopAlert.ifPresent(alert -> alert.set(m_config.getMotorControllerMode() == ControlMode.CLOSED_LOOP));
+    final boolean closedLoop = m_config.getMotorControllerMode() == ControlMode.CLOSED_LOOP;
+    if (!closedLoop && m_config.getClosedLoopControlPeriod().isPresent()) {
+      throw new IllegalArgumentException("[Error] Closed loop control period is only supported in closed loop mode.");
+    }
+    if (m_closedLoopControllerThread == null) {
+      m_closedLoopControllerThread = new Notifier(this::iterateClosedLoopController);
+    }
+    if (closedLoop) {
+      m_systemCoreClosedLoopAlert.ifPresent(alert -> alert.set(true));
+      startClosedLoopController();
+    }
   }
 
   /**

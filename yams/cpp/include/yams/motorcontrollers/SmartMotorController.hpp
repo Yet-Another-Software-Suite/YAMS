@@ -1012,8 +1012,13 @@ class SmartMotorController {
   std::optional<wpi::util::Alert> m_systemCoreClosedLoopAlert;
 
   /**
-   * Set up the closed-loop controller on the SystemCore, in place of any it already runs, and show the
-   * alert that it runs there in closed loop mode. StartClosedLoopController() starts it.
+   * Set up the closed-loop controller on the SystemCore, if it isn't already. In closed loop mode, show
+   * the alert that it runs there and start it as StartClosedLoopController() does, so one that is
+   * already running carries on. To apply a new config, call TeardownSystemCoreClosedLoopController()
+   * first.
+   *
+   * @throws std::invalid_argument if a closed-loop control period is configured outside of closed loop
+   *         mode.
    */
   void SetupSystemCoreClosedLoopController();
 

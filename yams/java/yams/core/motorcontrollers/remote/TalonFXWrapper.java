@@ -974,20 +974,14 @@ public class TalonFXWrapper extends SmartMotorController {
       m_talonConfig.Slot0.StaticFeedforwardSign = StaticFeedforwardSignValue.UseClosedLoopSign;
     }
 
+    teardownSystemCoreClosedLoopController();
     if (usesSystemCoreController()) {
       if (m_adrc.isEmpty() && m_config.getClosedLoopTolerance().isPresent()) {
         throw new IllegalArgumentException("[ERROR] Cannot set closed-loop controller error tolerance on " + (config.getTelemetryName().isPresent() ? getName() : "TalonFX(" + m_talonfx.getDeviceID() + ")"));
       }
-      setupSystemCoreClosedLoopController();
       // Not running yet, so this only reads the options it applies, which the config checks are used.
       iterateClosedLoopController();
-      if (config.getMotorControllerMode() == ControlMode.CLOSED_LOOP) {
-        startClosedLoopController();
-      } else if (config.getClosedLoopControlPeriod().isPresent()) {
-        throw new IllegalArgumentException("[Error] Closed loop control period is only supported in closed loop mode.");
-      }
-    } else {
-      teardownSystemCoreClosedLoopController();
+      setupSystemCoreClosedLoopController();
     }
 
     if (config.getClosedLoopTolerance().isPresent() && m_adrc.isEmpty()) {

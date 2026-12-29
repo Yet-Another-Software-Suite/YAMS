@@ -62,12 +62,19 @@ void SmartMotorController::ResetProfileStates() {
 }
 
 void SmartMotorController::SetupSystemCoreClosedLoopController() {
-  TeardownSystemCoreClosedLoopController();
-  m_closedLoopControllerThread =
-      std::make_unique<wpi::Notifier>([this] { IterateClosedLoopController(); });
-  if (auto name = m_config->GetTelemetryName(); name) m_closedLoopControllerThread->SetName(*name);
-  if (m_systemCoreClosedLoopAlert)
-    m_systemCoreClosedLoopAlert->Set(m_config->GetMotorControllerMode() == ControlMode::CLOSED_LOOP);
+  const bool closedLoop = m_config->GetMotorControllerMode() == ControlMode::CLOSED_LOOP;
+  if (!closedLoop && m_config->GetClosedLoopControlPeriod())
+    throw std::invalid_argument(
+        "[Error] Closed loop control period is only supported in closed loop mode.");
+  if (!m_closedLoopControllerThread) {
+    m_closedLoopControllerThread =
+        std::make_unique<wpi::Notifier>([this] { IterateClosedLoopController(); });
+    if (auto name = m_config->GetTelemetryName(); name) m_closedLoopControllerThread->SetName(*name);
+  }
+  if (closedLoop) {
+    if (m_systemCoreClosedLoopAlert) m_systemCoreClosedLoopAlert->Set(true);
+    StartClosedLoopController();
+  }
 }
 
 void SmartMotorController::TeardownSystemCoreClosedLoopController() {

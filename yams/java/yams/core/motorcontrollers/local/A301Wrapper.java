@@ -464,7 +464,7 @@ public class A301Wrapper extends SmartMotorController {
       }
     });
 
-    setupSystemCoreClosedLoopController();
+    teardownSystemCoreClosedLoopController();
 
     // The A301 has no ramp rates, current limits or voltage compensation of its own. Its closed loop
     // runs on the SystemCore, which ramps the closed loop's output with withClosedLoopRampRate.
@@ -585,15 +585,11 @@ public class A301Wrapper extends SmartMotorController {
     }
   
 
+    setupSystemCoreClosedLoopController();
     if (m_leader.isPresent()) {
       // A follower is commanded by the A301 it follows.
       stopClosedLoopController();
       m_systemCoreClosedLoopAlert.ifPresent(alert -> alert.set(false));
-    } else if (config.getMotorControllerMode() == ControlMode.CLOSED_LOOP) {
-      startClosedLoopController();
-    } else if (config.getClosedLoopControlPeriod().isPresent()) {
-      throw new IllegalArgumentException(
-          "[Error] Closed loop control period is only supported in closed loop mode.");
     }
 
     config.validateBasicOptions();

@@ -199,13 +199,9 @@ bool A301Wrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
   config.GetFeedbackSynchronizationThreshold();
   config.GetMotorGearing();
 
-  SetupSystemCoreClosedLoopController();
-  const bool closedLoop = config.GetMotorControllerMode() == ControlMode::CLOSED_LOOP;
-  // Read the period even in closed loop mode, where the base class applies it, so it is validated.
-  const auto closedLoopControlPeriod = config.GetClosedLoopControlPeriod();
-  if (!closedLoop && closedLoopControlPeriod)
-    throw std::invalid_argument(
-        "[Error] Closed loop control period is only supported in closed loop mode.");
+  TeardownSystemCoreClosedLoopController();
+  // SetupSystemCoreClosedLoopController() applies the period; read it here, so it is validated.
+  config.GetClosedLoopControlPeriod();
 
   // The A301 has no ramp rates, current limits or voltage compensation of its own. Its closed loop runs on the
   // SystemCore, which ramps the closed loop's output with WithClosedLoopRampRate.
@@ -312,12 +308,11 @@ bool A301Wrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
   config.ValidateBasicOptions();
   config.ValidateExternalEncoderOptions();
 
+  SetupSystemCoreClosedLoopController();
   if (m_leader) {
     // A follower is commanded by the A301 it follows.
     StopClosedLoopController();
     m_systemCoreClosedLoopAlert->Set(false);
-  } else if (closedLoop) {
-    StartClosedLoopController();
   }
   return true;
 }

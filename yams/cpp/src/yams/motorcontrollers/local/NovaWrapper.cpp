@@ -261,14 +261,10 @@ bool NovaWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
         "Closed loop control period is only available for exponentially profiled or LQR closed "
         "loop controllers",
         "Closed loop control period does not take effect", "WithClosedLoopControlPeriod");
-  if (!closedLoop && closedLoopControlPeriod)
-    throw std::invalid_argument(
-        "[Error] Closed loop control period is only supported in closed loop mode.");
 
   // The SystemCore's closed loop controller, unless the Nova runs the closed loop. Without it,
   // StartClosedLoopController() does nothing, so the two never drive the Nova together.
   TeardownSystemCoreClosedLoopController();
-  if (!m_closedLoopOnNova) SetupSystemCoreClosedLoopController();
 
   // Settings are sent to the Nova together, in order: reset the Nova if configured, then the
   // vendor config, then the YAMS config, which overrides the vendor config.
@@ -446,9 +442,7 @@ bool NovaWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
   config.ValidateBasicOptions();
   config.ValidateExternalEncoderOptions();
 
-  if (closedLoop && !m_closedLoopOnNova) {
-    StartClosedLoopController();
-  }
+  if (!m_closedLoopOnNova) SetupSystemCoreClosedLoopController();
   return true;
 }
 
@@ -738,8 +732,7 @@ void NovaWrapper::SetVelocity(wpi::units::turns_per_second_t velocity) {
   if (m_closedLoopOnNova && m_config->HasTrapezoidProfile()) {
     // The Nova applies its feedforward only while it follows a profile to a position, so the
     // SystemCore runs this setpoint, until the next position setpoint.
-    if (!m_closedLoopControllerThread) SetupSystemCoreClosedLoopController();
-    StartClosedLoopController();
+    SetupSystemCoreClosedLoopController();
   } else if (m_closedLoopOnNova) {
     const auto request =
         thrifty::MotorControl::VoltageVelocity(velocity.value()).WithSlot(m_novaSlot);
@@ -757,8 +750,7 @@ void NovaWrapper::SetVelocity(wpi::units::turns_per_second_t velocity,
   if (m_closedLoopOnNova && m_config->HasTrapezoidProfile()) {
     // The Nova applies its feedforward only while it follows a profile to a position, so the
     // SystemCore runs this setpoint, until the next position setpoint.
-    if (!m_closedLoopControllerThread) SetupSystemCoreClosedLoopController();
-    StartClosedLoopController();
+    SetupSystemCoreClosedLoopController();
   } else if (m_closedLoopOnNova) {
     const auto request = thrifty::MotorControl::VoltageVelocity(velocity.value())
                              .WithFeedForward(m_config->ConvertToVoltage(m_motor, feedforwardForce).value())

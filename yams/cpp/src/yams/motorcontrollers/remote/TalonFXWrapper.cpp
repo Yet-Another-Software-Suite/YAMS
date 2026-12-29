@@ -513,20 +513,13 @@ bool TalonFXWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
   SetRequestsFOC();
 
   // Phoenix 6 has no LQR: hand control to the RoboRIO when one is configured.
+  TeardownSystemCoreClosedLoopController();
   if (UsesSystemCoreController()) {
     // An ADRC can use a closed loop tolerance; an LQR cannot.
     if (!m_adrc && config.GetClosedLoopTolerance())
       throw std::invalid_argument("[ERROR] Cannot set closed-loop controller error tolerance on " +
                                   GetName());
     SetupSystemCoreClosedLoopController();
-    if (config.GetMotorControllerMode() == ControlMode::CLOSED_LOOP) {
-      StartClosedLoopController();
-    } else if (config.GetClosedLoopControlPeriod()) {
-      throw std::invalid_argument(
-          "[Error] Closed loop control period is only supported in closed loop mode.");
-    }
-  } else {
-    TeardownSystemCoreClosedLoopController();
   }
 
   if (config.GetClosedLoopTolerance() && !m_adrc)
