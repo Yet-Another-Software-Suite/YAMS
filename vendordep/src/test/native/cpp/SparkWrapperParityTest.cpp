@@ -511,39 +511,11 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SynchronizeRelativeEncoderFrom
   ResetSpark(*spark);
 }
 
-TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SetEncoderPositionSendsAbsoluteZeroOffset",
+TEST_CASE_METHOD(SparkParityFixture, "SparkParity.ZeroOffsetsAreNotSentInSimulation",
                  "[SparkParity]") {
-  auto spark = MakeSparkMax();
-  auto cfg = BaseConfig(1.0);
-  cfg.WithFeedback(1.0, 0.0, 0.0).WithExternalEncoder(&spark->GetAbsoluteEncoder());
-  {
-    SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
-    auto& absoluteEncoder = spark->configAccessor.absoluteEncoder;
-    CheckDevice(0.0, [&] { return absoluteEncoder.GetZeroOffset(); }, "initial zero offset");
-    // Setting the encoder to the angle it already reads moves nothing: the zero offset stays 0.
-    // It must not become 1, a whole rotation, which is outside the [0, 1) REVLib documents.
-    smc.SetEncoderPosition(smc.GetMechanismPosition());
-    LetDevicesRun(smc);
-    CheckDevice(0.0, [&] { return absoluteEncoder.GetZeroOffset(); },
-                "zero offset after SetEncoderPosition to the same angle");
-    const double target = -0.3;
-    // Zero offsets are in [0, 1) rotations: the fraction of a rotation left over.
-    const double change = smc.GetMechanismPosition().value() - target;
-    const double expected = change - std::floor(change);
-    smc.SetEncoderPosition(wpi::units::turn_t{target});
-    CheckDevice(expected, [&] { return absoluteEncoder.GetZeroOffset(); },
-                "zero offset after SetEncoderPosition");
-    CHECK(absoluteEncoder.GetZeroOffset() < 1.0);
-  }
-  ResetSpark(*spark);
-}
-
-TEST_CASE_METHOD(SparkParityFixture, "SparkParity.ConfiguredZeroOffsetIsWrappedBelowOneRotation",
-                 "[SparkParity]") {
-  // Configured zero offset and the zero offset the SPARK must hold, in rotations: REVLib documents
-  // [0, 1), so a whole number of rotations is 0, not 1.
-  const std::pair<double, double> cases[] = {{1.0, 0.0}, {0.0, 0.0}, {-0.25, 0.75}};
-  for (const auto& [configured, expected] : cases) {
+  // Zero offsets correct a real encoder. The simulated one already reads the mechanism's angle, so
+  // neither a configured zero offset nor setting the encoder's position moves the SPARK's.
+  for (const double configured : {1.0, 0.0, -0.25}) {
     auto spark = MakeSparkMax();
     auto cfg = BaseConfig(1.0);
     cfg.WithFeedback(1.0, 0.0, 0.0)
@@ -551,7 +523,11 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.ConfiguredZeroOffsetIsWrappedB
         .WithExternalEncoderZeroOffset(wpi::units::turn_t{configured});
     {
       SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
-      CheckDevice(expected, [&] { return spark->configAccessor.absoluteEncoder.GetZeroOffset(); },
+      smc.SetEncoderPosition(-0.3_tr);
+      CHECK(smc.GetSimSupplier()->GetMechanismPosition().value() ==
+            Catch::Approx(-0.3).margin(1e-6));
+      LetDevicesRun(smc);
+      CheckDevice(0.0, [&] { return spark->configAccessor.absoluteEncoder.GetZeroOffset(); },
                   "zero offset configured as " + std::to_string(configured) + " rotations");
     }
     ResetSpark(*spark);
@@ -872,9 +848,12 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SimulationInputs", "[SparkPari
     // Stator current comes from the mechanism simulation.
     CHECK(smc.GetStatorCurrent().value() == Catch::Approx(supplier->GetStatorCurrent().value()));
 
-    // Simulated encoder velocity is set in motor RPM.
+    // Setting the encoder's velocity moves the mechanism simulation, and the SPARK's encoder follows
+    // it, in motor RPM, once the simulation runs.
     smc.SetEncoderVelocity(wpi::units::turns_per_second_t{1.0});
-    CheckDevice(kRatio * 60.0,
+    CHECK(supplier->GetMechanismVelocity().value() == Catch::Approx(1.0));
+    smc.SimIterate();
+    CheckDevice(supplier->GetMechanismVelocity().value() * kRatio * 60.0,
                 [&] { return rev::spark::SparkRelativeEncoderSim{spark.get()}.GetVelocity(); },
                 "simulated encoder velocity");
   }

@@ -741,9 +741,10 @@ void SparkWrapper::ApplyExternalEncoder(const SmartMotorControllerConfig& config
   const auto wrappingMin = config.GetWrappingMin();
   const auto wrappingMax = config.GetWrappingMax();
   const auto inverted = config.GetExternalEncoderInverted();
-  // Zero offsets are in [0, 1) rotations of the encoder.
+  // Zero offsets are in [0, 1) rotations of the encoder; InputModulus gives 1 for 0.
   const double zeroOffsetRotations =
-      zeroOffset ? wpi::math::InputModulus(zeroOffset->value() * mechToEncoder, 0.0, 1.0) : 0.0;
+      zeroOffset ? std::fmod(wpi::math::InputModulus(zeroOffset->value() * mechToEncoder, 0.0, 1.0), 1.0)
+                 : 0.0;
 
   rev::detached::DetachedEncoder* detached = nullptr;
   if (auto* p = std::any_cast<rev::detached::DetachedEncoder*>(&*enc)) detached = *p;
@@ -997,12 +998,12 @@ std::optional<wpi::units::turn_t> SparkWrapper::GetExternalEncoderSensorPosition
   if (m_absEncoder) return wpi::units::turn_t{m_absEncoder->GetPosition().Get()};
   if (!m_detachedEncoder) return std::nullopt;
   // REVLib does not simulate detached encoders: report the simulated angle in the range the encoder
-  // reports, the continuous wrapping's or [0, 1) rotations.
+  // reports: one rotation from the continuous wrapping's minimum, or [0, 1) rotations.
   return wpi::units::turn_t{
       wpi::RobotBase::IsSimulation()
-          ? wpi::math::InputModulus(m_detachedEncoderSimAngle.value(),
-                             m_config->GetWrappingMin().value_or(0_tr).value(),
-                             m_config->GetWrappingMax().value_or(1_tr).value())
+          ? m_detachedEncoderSimAngle.value() -
+                std::floor(m_detachedEncoderSimAngle.value() -
+                           m_config->GetWrappingMin().value_or(0_tr).value())
           : m_detachedEncoder->GetAngle().Get()};
 }
 
@@ -1145,8 +1146,8 @@ void SparkWrapper::SetEncoderPosition(wpi::units::turn_t angle) {
                       : static_cast<rev::spark::SparkFlex*>(m_spark)->configAccessor.absoluteEncoder;
       const double change = (m_absEncoder->GetPosition().Get() - externalEncoderRotations) *
                             (m_config->GetExternalEncoderInverted().value_or(false) ? -1 : 1);
-      SparkConfig().absoluteEncoder.ZeroOffset(wpi::math::InputModulus(
-          absoluteEncoderConfig.GetZeroOffset() + change, 0.0, 1.0));
+      SparkConfig().absoluteEncoder.ZeroOffset(std::fmod(wpi::math::InputModulus(
+          absoluteEncoderConfig.GetZeroOffset() + change, 0.0, 1.0), 1.0));
       // Send the new zero offset to the SPARK; without this it only lives in the local config.
       m_spark->ConfigureAsync(SparkConfig(), rev::ResetMode::kNoResetSafeParameters,
                               rev::PersistMode::kNoPersistParameters);
@@ -1154,10 +1155,10 @@ void SparkWrapper::SetEncoderPosition(wpi::units::turn_t angle) {
     if (m_quadratureEncoder) m_quadratureEncoder->SetPosition(externalEncoderRotations);
     if (m_detachedEncoder) {
       rev::detached::DetachedEncoderConfig detachedConfig;
-      detachedConfig.ZeroOffset(wpi::math::InputModulus(
+      detachedConfig.ZeroOffset(std::fmod(wpi::math::InputModulus(
           m_detachedEncoder->GetAngle().Get() + m_detachedEncoder->configAccessor.GetZeroOffset() -
               externalEncoderRotations,
-          0.0, 1.0));
+          0.0, 1.0), 1.0));
       m_detachedEncoder->Configure(detachedConfig, rev::ResetMode::kNoResetSafeParameters);
     }
   }

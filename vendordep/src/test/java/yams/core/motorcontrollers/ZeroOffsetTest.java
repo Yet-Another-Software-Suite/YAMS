@@ -93,7 +93,10 @@ public class ZeroOffsetTest {
     return cases.stream();
   }
 
-  /** Check that the encoder holds the zero offset, in its own terms. */
+  /**
+   * Check that the encoder holds the zero offset, in its own terms. A SPARK is sent none in
+   * simulation, where its encoder already reads the mechanism's angle.
+   */
   private static void assertConfigured(SmartMotorController smc, String name)
       throws InterruptedException {
     final double offset = kZeroOffset.in(Rotations);
@@ -131,7 +134,7 @@ public class ZeroOffsetTest {
     // End of what needs ThriftyLib.
     if (encoder instanceof DetachedEncoder detachedEncoder) {
       assertEquals(
-          offset,
+          0,
           detachedEncoder.detachedEncoderAccessor.getDutyCycleOffset(),
           1e-6,
           name + ": CAN encoder duty cycle offset");
@@ -139,21 +142,13 @@ public class ZeroOffsetTest {
       // The A301Wrapper applies the zero offset to the encoder's readings, which the test checks.
     } else {
       final SparkBase spark = (SparkBase) smc.getMotorController();
-      final double[] zeroOffset = new double[1];
-      assertTrue(
-          AbsoluteEncoderCases.eventually(
-              () -> {
-                zeroOffset[0] =
-                    spark instanceof SparkMax sparkMax
-                        ? sparkMax.configAccessor.absoluteEncoder.getZeroOffset()
-                        : ((SparkFlex) spark).configAccessor.absoluteEncoder.getZeroOffset();
-                return Math.abs(zeroOffset[0] - offset) < 1e-6;
-              }),
-          name
-              + ": SPARK absolute encoder zero offset expected "
-              + offset
-              + " but was "
-              + zeroOffset[0]);
+      assertEquals(
+          0,
+          spark instanceof SparkMax sparkMax
+              ? sparkMax.configAccessor.absoluteEncoder.getZeroOffset()
+              : ((SparkFlex) spark).configAccessor.absoluteEncoder.getZeroOffset(),
+          1e-6,
+          name + ": SPARK absolute encoder zero offset");
     }
   }
 

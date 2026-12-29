@@ -181,75 +181,43 @@ public class SparkDeviceConfigTest {
     }
   }
 
-  @Test
-  void setEncoderPositionSendsTheAbsoluteEncoderZeroOffset() throws InterruptedException {
-    final SparkMax sparkMax = DeviceCreator.createSparkMax();
-    final SmartMotorController smc =
-        new SparkWrapper(
-            sparkMax,
-            DCMotor.getNeo(1),
-            baseConfig("zero offset", new MechanismGearing(GearBox.fromReductionStages(1)))
-                .withExternalEncoder(sparkMax.getAbsoluteEncoder()));
-    ((SmartMotorControllerTestSubsystem)
-            ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
-        .setSMC(smc);
-    try {
-      final var absoluteEncoder = sparkMax.configAccessor.absoluteEncoder;
-      assertDevice(0, absoluteEncoder::getZeroOffset, "initial zero offset");
-
-      // Setting the encoder to the angle it already reads moves nothing: the zero offset stays 0.
-      // It must not become 1, a whole rotation, which is outside the [0, 1) REVLib documents.
-      smc.setEncoderPosition(smc.getMechanismPosition());
-      assertDeviceStays(
-          0, absoluteEncoder::getZeroOffset, "zero offset after setEncoderPosition to the same angle");
-
-      final double target = -0.3;
-      // The SPARK takes a zero offset in [0, 1) rotations: the fraction of a rotation left over.
-      final double change = smc.getMechanismPosition().in(Rotations) - target;
-      final double expected = change - Math.floor(change);
-      smc.setEncoderPosition(Rotations.of(target));
-      assertDevice(
-          expected, absoluteEncoder::getZeroOffset, "zero offset after setEncoderPosition");
-      assertTrue(
-          absoluteEncoder.getZeroOffset() < 1,
-          "zero offset must be under 1 rotation but was " + absoluteEncoder.getZeroOffset());
-    } finally {
-      close(smc, sparkMax);
-    }
-  }
-
   /**
-   * A configured zero offset reaches the SPARK in [0, 1) rotations, the range REVLib documents: a
-   * whole number of rotations as 0, not 1, and a negative one as the rotation's remainder.
+   * Zero offsets correct a real encoder. The simulated one already reads the mechanism's angle, so
+   * neither a configured zero offset nor setting the encoder's position moves the SPARK's zero offset.
    */
   @Test
-  void configuredZeroOffsetIsWrappedBelowOneRotation() throws InterruptedException {
-    // Configured zero offset and the zero offset the SPARK must hold, in rotations.
-    final double[][] cases = {{1, 0}, {0, 0}, {-0.25, 0.75}};
-    for (double[] zeroOffset : cases) {
+  void zeroOffsetsAreNotSentInSimulation() throws InterruptedException {
+    for (double zeroOffset : new double[] {1, 0, -0.25}) {
       final SparkMax sparkMax = DeviceCreator.createSparkMax();
       final SmartMotorController smc =
           new SparkWrapper(
               sparkMax,
               DCMotor.getNeo(1),
               baseConfig(
-                      "configured zero offset " + zeroOffset[0],
+                      "configured zero offset " + zeroOffset,
                       new MechanismGearing(GearBox.fromReductionStages(1)))
                   .withExternalEncoder(sparkMax.getAbsoluteEncoder())
-                  .withExternalEncoderZeroOffset(Rotations.of(zeroOffset[0])));
+                  .withExternalEncoderZeroOffset(Rotations.of(zeroOffset)));
       ((SmartMotorControllerTestSubsystem)
               ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
           .setSMC(smc);
       try {
-        assertDevice(
-            zeroOffset[1],
+        smc.setEncoderPosition(Rotations.of(-0.3));
+        assertDeviceStays(
+            0,
             sparkMax.configAccessor.absoluteEncoder::getZeroOffset,
-            "zero offset configured as " + zeroOffset[0] + " rotations");
+            "zero offset configured as " + zeroOffset + " rotations");
+        assertEquals(
+            -0.3,
+            smc.getSimSupplier().orElseThrow().getMechanismPosition().in(Rotations),
+            1e-6,
+            "simulated mechanism after setEncoderPosition");
       } finally {
         close(smc, sparkMax);
       }
     }
   }
+
   /**
    * A simulated detached encoder reads [0, 1) rotations, as the encoder does: 0 at 0 and after a
    * whole rotation, never 1, which is a mechanism at 0 degrees reading 360.
