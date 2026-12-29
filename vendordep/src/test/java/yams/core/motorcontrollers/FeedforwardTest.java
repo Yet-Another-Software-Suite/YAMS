@@ -12,6 +12,7 @@ import static org.wpilib.units.Units.MetersPerSecondPerSecond;
 import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.RotationsPerSecond;
 import static org.wpilib.units.Units.RotationsPerSecondPerSecond;
+import static org.wpilib.units.Units.Second;
 import static yams.core.motorcontrollers.ClosedLoopCases.averageVoltage;
 import static yams.core.motorcontrollers.ClosedLoopCases.baseConfig;
 import static yams.core.motorcontrollers.ClosedLoopCases.close;
@@ -169,6 +170,47 @@ public class FeedforwardTest {
           averageVoltage(controller, smc, 0.6, 1.2, () -> smc.setPosition(Rotations.of(10)));
       assertEquals(
           kV * cruise, volts, tolerance(kV * cruise), controller + ": kV times the cruise velocity");
+    } finally {
+      close(smc);
+    }
+  }
+
+  /** Every motor controller, with each form of a profile. A SPARK takes no jerk limit. */
+  private static Stream<Arguments> controllersWithEachProfileForm() {
+    return controllers()
+        .flatMap(
+            c ->
+                c.name().startsWith("Spark")
+                    ? Stream.of(Arguments.of(c, false))
+                    : Stream.of(Arguments.of(c, false), Arguments.of(c, true)));
+  }
+
+  /**
+   * kV applies to a velocity setpoint with either form of a profile. It speeds up at a maximum
+   * acceleration and jerk on every motor controller that takes them, and at a maximum velocity and acceleration where
+   * the motor controller profiles it: the SystemCore, for a Nova or an A301, goes straight to it.
+   */
+  @ParameterizedTest(name = "{0}, acceleration and jerk {1}")
+  @MethodSource("controllersWithEachProfileForm")
+  void velocityGainWithVelocityControlAndAProfile(Controller controller, boolean accelerationAndJerk) {
+    final double kV = 1;
+    final var cfg =
+        config("kV velocity profile " + accelerationAndJerk, controller)
+            .withFeedforward(new SimpleMotorFeedforward(0, kV, 0));
+    if (accelerationAndJerk) {
+      cfg.withTrapezoidalProfile(
+          RotationsPerSecondPerSecond.of(1), RotationsPerSecondPerSecond.per(Second).of(100));
+    } else {
+      cfg.withTrapezoidalProfile(RotationsPerSecond.of(5), RotationsPerSecondPerSecond.of(1));
+    }
+    final SmartMotorController smc = create(controller, cfg);
+    try {
+      final boolean onSystemCore = controller.name().equals("Nova") || controller.name().equals("A301");
+      // At 1 rotation/s², the setpoint averages 0.6 rotations/s from 0.4 s to 0.8 s.
+      final double velocity = accelerationAndJerk || !onSystemCore ? 0.6 : 2;
+      final double volts =
+          averageVoltage(controller, smc, 0.4, 0.8, () -> smc.setVelocity(RotationsPerSecond.of(2)));
+      assertEquals(velocity * kV, volts, 0.15, controller + ": kV times the velocity");
     } finally {
       close(smc);
     }

@@ -6,6 +6,7 @@ package yams.core.telemetry;
 import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Meters;
 import static org.wpilib.units.Units.RPM;
+import static org.wpilib.units.Units.MetersPerSecondPerSecond;
 import static org.wpilib.units.Units.RotationsPerSecond;
 import static org.wpilib.units.Units.RotationsPerSecondPerSecond;
 import static org.wpilib.units.Units.Second;
@@ -299,7 +300,13 @@ public class SmartMotorControllerTelemetryConfig {
 
       doubleFields.get(DoubleTelemetryField.TrapezoidalProfileMaxAcceleration).enable();
       if (config.getVelocityTrapezoidalProfileInUse()) {
-        var maxJerk = RotationsPerSecondPerSecond.per(Second).of(e.maxAcceleration);
+        // A velocity profile's constraints are its acceleration, then its jerk. The acceleration is in
+        // the units applyTuningValues reads it back in.
+        var linear = config.getLinearClosedLoopControllerUse();
+        var maxJerk = linear ? config.convertToMechanism(MetersPerSecondPerSecond.per(Second).of(e.maxAcceleration))
+                             : RotationsPerSecondPerSecond.per(Second).of(e.maxAcceleration);
+        doubleFields.get(DoubleTelemetryField.TrapezoidalProfileMaxAcceleration)
+            .setDefaultValue(linear ? e.maxVelocity : RotationsPerSecondPerSecond.of(e.maxVelocity).in(RPM.per(Second)));
         doubleFields.get(DoubleTelemetryField.TrapezoidalProfileMaxJerk).setDefaultValue(maxJerk.in(RPM.per(Second).per(Second)));
         doubleFields.get(DoubleTelemetryField.TrapezoidalProfileMaxJerk).enable();
         doubleFields.get(DoubleTelemetryField.TrapezoidalProfileMaxVelocity).disable();

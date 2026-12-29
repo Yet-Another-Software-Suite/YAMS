@@ -578,10 +578,19 @@ SmartMotorControllerTelemetryConfig::GetDoubleFields(SmartMotorController& smc) 
     m_doubleFields.at(DoubleTelemetryField::TrapezoidalProfileMaxAcceleration).Enable();
 
     if (cfg.GetVelocityTrapezoidalProfileInUse()) {
-      // A velocity profile's acceleration constraint is the jerk limit; publish it in RPM/s².
-      if (auto jerk = cfg.GetTrapMaxAccelTurns())
+      // A velocity profile's constraints are its acceleration, then its jerk. Publish the
+      // acceleration in RPM/s, or m/s² for a linear one, and the jerk in RPM/s².
+      if (auto acc = cfg.GetTrapMaxVelocityTurns()) {
+        m_doubleFields.at(DoubleTelemetryField::TrapezoidalProfileMaxAcceleration)
+            .SetDefaultValue(acc->value() * 60.0);
         m_doubleFields.at(DoubleTelemetryField::TrapezoidalProfileMaxJerk)
-            .SetDefaultValue(jerk->value() * 60.0);
+            .SetDefaultValue(cfg.GetTrapMaxAccelTurns()->value() * 60.0);
+      } else if (auto accLin = cfg.GetTrapMaxVelocityLinear()) {
+        m_doubleFields.at(DoubleTelemetryField::TrapezoidalProfileMaxAcceleration)
+            .SetDefaultValue(accLin->value());
+        m_doubleFields.at(DoubleTelemetryField::TrapezoidalProfileMaxJerk)
+            .SetDefaultValue(cfg.ConvertToMechanism(*cfg.GetTrapMaxAccelLinear()).value() * 60.0);
+      }
       m_doubleFields.at(DoubleTelemetryField::TrapezoidalProfileMaxJerk).Enable();
       m_doubleFields.at(DoubleTelemetryField::TrapezoidalProfileMaxVelocity).Disable();
     } else if (cfg.GetLinearClosedLoopControllerUse()) {

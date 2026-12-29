@@ -315,6 +315,20 @@ TEST_CASE("SMCParity.VelocityTrapezoidProfileTakesAccelerationAndJerk", "[SMCPar
   }
 }
 
+TEST_CASE("SMCParity.VelocitySetpointKeepsItsFeedforwardWithAPositionProfile", "[SMCParity]") {
+  EnabledRobot robot;
+  SmartMotorControllerConfig cfg;
+  cfg.WithTrapezoidProfile(5_tps, 2_tr_per_s_sq)
+      .WithFeedforward(SimpleFF{0_V, wpi::units::unit_t<SimpleFF::kv_unit>{1.0},
+                                wpi::units::unit_t<SimpleFF::ka_unit>{0.0}});
+  FakeSmartMotorController smc{&cfg};
+  smc.SetVelocity(1_tps);
+  smc.SetRunning(true);
+  smc.IterateClosedLoopController();
+  // A kV of 1 times the setpoint.
+  CHECK(smc.lastVoltage.value() == Catch::Approx(1.0));
+}
+
 TEST_CASE("SMCParity.VelocityProfileJerkTuningDefault", "[SMCParity]") {
   auto name = UniqueName("JerkDefault");
   SmartMotorControllerConfig cfg;
@@ -324,7 +338,9 @@ TEST_CASE("SMCParity.VelocityProfileJerkTuningDefault", "[SMCParity]") {
       .WithTelemetry(name, Verbosity::HIGH);
   FakeSmartMotorController smc{&cfg};
   smc.SetupTelemetry(DataRoot(), TuningRoot());
-  // 10 rot/s^3 is 600 RPM/s^2.
+  // 2 rot/s^2 is 120 RPM/s, and 10 rot/s^3 is 600 RPM/s^2.
+  CHECK(TuningRoot()->GetSubTable(name)->GetEntry("closedloop/motionprofile/maxAcceleration").GetDouble(
+            -1.0) == Catch::Approx(120.0));
   CHECK(TuningRoot()->GetSubTable(name)->GetEntry("closedloop/motionprofile/maxJerk").GetDouble(
             -1.0) == Catch::Approx(600.0));
   smc.Close();

@@ -825,30 +825,10 @@ public class SparkWrapper extends SmartMotorController {
     });
 
     // Handle closed loop controller thread
+    teardownClosedLoopController();
     if (m_expoProfile.isPresent() || usesSystemCoreController()) {
-      m_systemCoreClosedLoopAlert.ifPresent(alert -> alert.set(true));
       iterateClosedLoopController();
-
-      if (m_closedLoopControllerThread == null) {
-        m_closedLoopControllerThread = new Notifier(this::iterateClosedLoopController);
-      } else {
-        stopClosedLoopController();
-        m_closedLoopControllerThread.stop();
-        m_closedLoopControllerThread.close();
-        m_closedLoopControllerThread = new Notifier(this::iterateClosedLoopController);
-      }
-
-      if (config.getTelemetryName().isPresent()) {
-        m_closedLoopControllerThread.setName(config.getTelemetryName().get());
-      }
-      if (config.getMotorControllerMode() == ControlMode.CLOSED_LOOP) {
-        startClosedLoopController();
-      } else {
-        m_closedLoopControllerThread.stop();
-        if (config.getClosedLoopControlPeriod().isPresent()) {
-          throw new IllegalArgumentException("[Error] Closed loop control period is only supported in closed loop mode.");
-        }
-      }
+      setupClosedLoopController();
     }
 
     // Set base config options
@@ -1094,6 +1074,11 @@ public class SparkWrapper extends SmartMotorController {
 
     if (config.getExternalEncoderGearing().isPresent() && config.getExternalEncoder().isEmpty() && !useExternalEncoder) {
       throw new SmartMotorControllerConfigurationException("External encoder gearing is not supported when there is no external encoder", "External encoder gearing could not be set", "withExternalEncoderGearing");
+    }
+
+    // MAXMotion has no jerk limit; the SystemCore's closed loop does.
+    if (config.getTrapezoidProfile().isPresent() && config.getVelocityTrapezoidalProfileInUse() && !usesSystemCoreController()) {
+      throw new SmartMotorControllerConfigurationException("Jerk is not supported by the SPARK's closed loop controller", "Velocity trapezoidal profile could not be applied", "withTrapezoidalProfile(maxVelocity, maxAcceleration)");
     }
 
     if (config.getClosedLoopControlPeriod().isPresent() && m_expoProfile.isEmpty() && !usesSystemCoreController()) {
@@ -1354,7 +1339,8 @@ public class SparkWrapper extends SmartMotorController {
    */
   @Override
   public void setMotionProfileMaxVelocity(LinearVelocity maxVelocity) {
-    if (m_trapezoidProfile.isPresent()) {
+    // A velocity profile has no maximum velocity: its constraints are the acceleration and the jerk.
+    if (m_trapezoidProfile.isPresent() && !m_config.getVelocityTrapezoidalProfileInUse()) {
       final Constraints constraints = new Constraints(maxVelocity.in(MetersPerSecond), m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
@@ -1378,7 +1364,11 @@ public class SparkWrapper extends SmartMotorController {
   @Override
   public void setMotionProfileMaxAcceleration(LinearAcceleration maxAcceleration) {
     if (m_trapezoidProfile.isPresent()) {
-      final Constraints constraints = new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity, maxAcceleration.in(MetersPerSecondPerSecond));
+      final Constraints current = m_config.getTrapezoidProfile().orElseThrow();
+      // A velocity profile's constraints are its acceleration, then its jerk.
+      final Constraints constraints = m_config.getVelocityTrapezoidalProfileInUse()
+          ? new Constraints(maxAcceleration.in(MetersPerSecondPerSecond), current.maxAcceleration)
+          : new Constraints(current.maxVelocity, maxAcceleration.in(MetersPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
       m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
@@ -1394,7 +1384,8 @@ public class SparkWrapper extends SmartMotorController {
 
   @Override
   public void setMotionProfileMaxVelocity(AngularVelocity maxVelocity) {
-    if (m_trapezoidProfile.isPresent()) {
+    // A velocity profile has no maximum velocity: its constraints are the acceleration and the jerk.
+    if (m_trapezoidProfile.isPresent() && !m_config.getVelocityTrapezoidalProfileInUse()) {
       final Constraints constraints = new Constraints(maxVelocity.in(RotationsPerSecond), m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
@@ -1412,7 +1403,11 @@ public class SparkWrapper extends SmartMotorController {
   @Override
   public void setMotionProfileMaxAcceleration(AngularAcceleration maxAcceleration) {
     if (m_trapezoidProfile.isPresent()) {
-      final Constraints constraints = new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity, maxAcceleration.in(RotationsPerSecondPerSecond));
+      final Constraints current = m_config.getTrapezoidProfile().orElseThrow();
+      // A velocity profile's constraints are its acceleration, then its jerk.
+      final Constraints constraints = m_config.getVelocityTrapezoidalProfileInUse()
+          ? new Constraints(maxAcceleration.in(RotationsPerSecondPerSecond), current.maxAcceleration)
+          : new Constraints(current.maxVelocity, maxAcceleration.in(RotationsPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
       m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
@@ -1428,19 +1423,17 @@ public class SparkWrapper extends SmartMotorController {
 
   @Override
   public void setMotionProfileMaxJerk(Velocity<AngularAccelerationUnit> maxJerk) {
-    // Only set when the trapezoid profile is velocity based.
-    // Making
-    // maxVelocity == maxAcceleration
-    // maxAcceleration == maxJerk
-    // TODO: Find a way to throw a wanring on this if trapezoidal profile isnt velocity based.
-    if (m_trapezoidProfile.isPresent()) {
-      final Constraints constraints = new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity, maxJerk.in(RotationsPerSecondPerSecond.per(Second)));
+    // Only a velocity profile has a jerk limit: its constraints are its acceleration, then its jerk.
+    if (m_trapezoidProfile.isPresent() && m_config.getVelocityTrapezoidalProfileInUse()) {
+      final Constraints constraints = new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity,
+          m_config.getLinearClosedLoopControllerUse()
+              ? m_config.convertFromMechanism(maxJerk).in(MetersPerSecondPerSecond.per(Second))
+              : maxJerk.in(RotationsPerSecondPerSecond.per(Second)));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
       m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
     }
-    m_sparkBaseConfig.closedLoop.maxMotion.maxAcceleration(maxJerk.in(RPM.per(Second).per(Second)));
-    m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, DriverStationBackend.isEnabled() ? PersistMode.kNoPersistParameters : PersistMode.kPersistParameters);
+    // MAXMotion has no jerk limit, so there is nothing to send the SPARK.
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
         f.setMotionProfileMaxJerk(maxJerk);

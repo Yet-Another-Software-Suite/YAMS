@@ -1705,6 +1705,7 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
     this.exponentialProfile = Optional.empty();
     this.trapezoidProfile = Optional.of(new TrapezoidProfile.Constraints(
         maxVel.in(MetersPerSecond), maxAccel.in(MetersPerSecondPerSecond)));
+    velocityTrapezoidalProfile = false;
     return self();
   }
 
@@ -1719,6 +1720,7 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
     this.exponentialProfile = Optional.empty();
     this.trapezoidProfile = Optional.of(new TrapezoidProfile.Constraints(
         maxVel.in(RotationsPerSecond), maxAccel.in(RotationsPerSecondPerSecond)));
+    velocityTrapezoidalProfile = false;
     return self();
   }
 

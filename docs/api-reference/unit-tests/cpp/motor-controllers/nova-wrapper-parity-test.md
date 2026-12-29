@@ -34,6 +34,7 @@ Checks that the C++ [`NovaWrapper`](https://javadocs.yassrobotics.com/yams/yams/
 * **`NovaParity.StartingPosition`**: A starting position of 45 degrees reads 0.125 rotations on the mechanism and 1.5 on the rotor.
 * **`NovaParity.FollowersMustBeNovasAndAreCleared`**: A follower that is not a Nova throws. A Nova follower is set up and then cleared from the config, so applying the config again does not reconfigure it.
 * **`NovaParity.LiveSettersUpdateConfig`**: `SetKp`, `SetKd`, `SetKs` and `SetKv` update the YAMS config and the Nova's slot 0. `SetEncoderInverted` throws.
+* **`NovaParity.ProfiledVelocitySetpointRunsOnTheSystemCore`**: With a trapezoidal profile, a velocity setpoint runs on the SystemCore, and the next position setpoint runs on the Nova again.
 * **`NovaParity.ClosedLoopOnTheNova`**: what the Nova runs, and what the SystemCore runs. Sections:
   * gains and the motion profile reach the Nova in mechanism rotations
   * a feedforward without a motion profile still runs on the Nova (with kS, kA, and with a profile)

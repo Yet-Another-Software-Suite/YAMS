@@ -47,6 +47,7 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 
 ### Changed
 
+* **Breaking (SPARK):** `withTrapezoidalProfile(maxAcceleration, maxJerk)` (C++ `WithVelocityTrapezoidProfile`) throws a `SmartMotorControllerConfigurationException`, as MAXMotion has no jerk limit. Before, the jerk was ignored, and in Java it was sent as the maximum acceleration. Use `withTrapezoidalProfile(maxVelocity, maxAcceleration)` to limit a flywheel's acceleration. With an LQR or ADRC the jerk works, as they run on the SystemCore.
 * On a SPARK, `getRotorPosition()` and `getRotorVelocity()` (C++ `GetRotorPosition()` and `GetRotorVelocity()`), and the `rotor/position` and `rotor/velocity` telemetry, are always the motor's own encoder, as on every other motor controller. Before, with an external encoder as the feedback sensor, they were that encoder's angle and speed times the gear ratio.
 * ThriftyLib `2027.0.0-alpha-7`. If your robot uses a Thrifty Nova, update ThriftyLib too: run **WPILib: Manage Vendor Libraries**, then **Check for updates (online)**.
 
@@ -55,6 +56,11 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 * The zero offset of an **inverted** absolute encoder on a SPARK, on its data port or over CAN, was applied the wrong way round. A swerve module with one, such as a MAXSwerve, didn't read 0° after its offset was recorded, and recording again moved it further off. The offset is still the angle the encoder reads with the wheel forward, inversion included, so record it again and don't negate it.
 * A SPARK's absolute encoder zero offset past one rotation, such as 450°, was sent as it was, which a SPARK doesn't take. It's now sent as the same angle within one rotation.
 * Java: tuning auto-align from the dashboard (`autoalign/enabled`) drove a swerve drive the wrong way unless the robot faced 0°. It now drives straight to the target at any heading. `driveToPose(...)` was never affected.
+* A Thrifty Nova with `withTrapezoidalProfile(maxVelocity, maxAcceleration)` ran a velocity setpoint without its feedforward, so a flywheel stopped short of its speed. The SystemCore now runs that setpoint with the feedforward, and an alert says so. Position setpoints still run on the Nova.
+* The same setpoint on the SystemCore's own loop, such as on an A301 or with an LQR or ADRC, now gets the right feedforward. In Java the maximum velocity was treated as an acceleration, and in C++ the feedforward was left out.
+* Java: applying a config that no longer needs the SystemCore's loop, such as one without an LQR, left that loop running on a SPARK or Talon. It's now removed.
+* Java: live tuning `maxAcceleration` on a velocity profile changed its jerk instead. It now changes the acceleration, and starts at the configured value, in C++ too. `setMotionProfileMaxVelocity(...)` no longer changes a velocity profile, which has no maximum velocity, except for a Talon's unused cruise velocity.
+* Java: `withTrapezoidalProfile(maxVelocity, maxAcceleration)` on a config that already had `withTrapezoidalProfile(maxAcceleration, maxJerk)` was still read as an acceleration and a jerk. It now replaces the velocity profile, as in C++. Call `withVelocityTrapezoidalProfile(true)` after it, not before.
 
 ## 2026.12.18
 

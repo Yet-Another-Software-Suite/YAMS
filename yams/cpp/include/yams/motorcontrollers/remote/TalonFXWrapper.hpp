@@ -439,8 +439,6 @@ class TalonFXWrapper : public SmartMotorController {
   /** Create m_motorSim for SimulatedMotor() and its sim supplier. */
   void CreateMotorSim();
 
-  /** Shown while the closed loop controller runs on the RoboRIO. */
-  std::optional<wpi::util::Alert> m_rioControllerAlert;
   /** Shown when the starting position is not applied because an external encoder is used. */
   std::optional<wpi::util::Alert> m_startingPositionExternalEncoderAlert;
   /** Shown when a zero offset is set without an external encoder. */

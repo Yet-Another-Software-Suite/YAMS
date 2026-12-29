@@ -420,6 +420,44 @@ public abstract class SmartMotorController {
   }
 
   /**
+   * Set up the closed loop controller on the SystemCore, if it isn't already, with its thread named
+   * after the motor controller's telemetry name, if it has one. In closed loop mode,
+   * show the alert that it runs there and start it as {@link #startClosedLoopController()} does, so
+   * one that is already running carries on. To apply a new config, call {@link
+   * #teardownClosedLoopController()} first.
+   *
+   * @throws IllegalArgumentException if a closed loop control period is configured outside of closed
+   *                                  loop mode.
+   */
+  protected void setupClosedLoopController() {
+    if (m_closedLoopControllerThread == null) {
+      m_closedLoopControllerThread = new Notifier(this::iterateClosedLoopController);
+      m_config.getTelemetryName().ifPresent(name -> m_closedLoopControllerThread.setName(name + " Closed Loop Controller"));
+    }
+    if (m_config.getMotorControllerMode() == ControlMode.CLOSED_LOOP) {
+      m_systemCoreClosedLoopAlert.ifPresent(alert -> alert.set(true));
+      startClosedLoopController();
+    } else if (m_config.getClosedLoopControlPeriod().isPresent()) {
+      throw new IllegalArgumentException("[Error] Closed loop control period is only supported in closed loop mode.");
+    }
+  }
+
+  /**
+   * Stop the closed loop controller on the SystemCore, with the loosely coupled followers' as {@link
+   * #stopClosedLoopController()} does, and remove it, so the motor controller can run the closed loop
+   * itself. It waits for the last iteration, so the two never drive the motor together. Does nothing
+   * when the SystemCore doesn't run the closed loop.
+   */
+  protected void teardownClosedLoopController() {
+    if (m_closedLoopControllerThread != null) {
+      stopClosedLoopController();
+      m_closedLoopControllerThread.close();
+      m_closedLoopControllerThread = null;
+      m_systemCoreClosedLoopAlert.ifPresent(alert -> alert.set(false));
+    }
+  }
+
+  /**
    * Stop the closed loop controller, and the loosely coupled followers' closed loop controllers. The
    * followers are stopped too, as they are not sent the duty cycle or voltage the leader is driven at
    * instead.
@@ -453,7 +491,6 @@ public abstract class SmartMotorController {
       resetClosedLoopControllerState();
       m_closedLoopControllerThread.stop();
       m_closedLoopControllerThread.startPeriodic(m_config.getClosedLoopControlPeriod().orElse(Milliseconds.of(20)).in(Seconds));
-      m_closedLoopControllerThread.setName(getName()+" Closed Loop Controller");
       m_closedLoopControllerRunning = true;
     }
     m_looseFollowers.ifPresent(followers -> {
@@ -597,7 +634,7 @@ public abstract class SmartMotorController {
         setpoint = m_config.convertFromMechanism(setpointVelocity.orElseThrow()).in(MetersPerSecond);
       }
 
-      if (m_trapezoidProfile.isPresent()) {
+      if (m_trapezoidProfile.isPresent() && velocityProfileConfigured) {
         // TODO: 2027, Derive acceleration from SMCs
         var now = m_trapState.orElse(new TrapezoidProfile.State(velocity, 0));
         profileNow.set(new ADRCController.Reference(now.position, now.velocity));
@@ -661,7 +698,7 @@ public abstract class SmartMotorController {
       }
 
       var acceleration = 0.0;
-      if (m_trapezoidProfile.isPresent() && m_config.getVelocityTrapezoidalProfileInUse()) {
+      if (velocityTrapezoidalProfile.get()) {
         setpoint = nextTrapState.get().position; // Poorly named, in a velocity control loop, this
         // is the setpoint velocity.
         acceleration = nextTrapState.get().velocity; // Again poorly named, this is the setpoint acceleration.
@@ -694,7 +731,7 @@ public abstract class SmartMotorController {
       final double kAVoltsPerRadianPerSecondSquared = armFeedforwardPerRotation.getKa() * Radians.of(1).in(Rotations);
       final var ff = new ArmFeedforward(armFeedforwardPerRotation.getKs(), armFeedforwardPerRotation.getKg(),
                                         kVVoltsPerRadianPerSecond, kAVoltsPerRadianPerSecondSquared, armFeedforwardPerRotation.getDt());
-      var profiled = (m_expoProfile.isPresent() || m_trapezoidProfile.isPresent());
+      var profiled = (m_expoProfile.isPresent() || m_trapezoidProfile.isPresent()) && setpointPosition.isPresent();
       if (profiled && !velocityTrapezoidalProfile.get()) {
         var currentVelocitySetpoint = RotationsPerSecond.of(m_trapState.isPresent() ? m_trapState.get().velocity : (m_expoState.isPresent() ? m_expoState.get().velocity : 0.0));
         var nextVelocitySetpoint = RotationsPerSecond.of(m_trapezoidProfile.isPresent() ? nextTrapState.get().velocity : (m_expoProfile.isPresent() ? nextExpoState.get().velocity : 0.0));
@@ -724,7 +761,7 @@ public abstract class SmartMotorController {
     });
 
     simpleMotorFeedforward.ifPresent(ff -> {
-      var profiled = (m_expoProfile.isPresent() || m_trapezoidProfile.isPresent());
+      var profiled = (m_expoProfile.isPresent() || m_trapezoidProfile.isPresent()) && setpointPosition.isPresent();
       if (profiled && !velocityTrapezoidalProfile.get()) {
         var currentVelocitySetpoint = RotationsPerSecond.of(m_trapState.isPresent() ? m_trapState.get().velocity : (m_expoState.isPresent() ? m_expoState.get().velocity : 0.0));
         var nextVelocitySetpoint = RotationsPerSecond.of(m_trapezoidProfile.isPresent() ? nextTrapState.get().velocity : (m_expoProfile.isPresent() ? nextExpoState.get().velocity : 0.0));
@@ -1254,7 +1291,8 @@ public abstract class SmartMotorController {
   public abstract void setEncoderInverted(boolean inverted);
 
   /**
-   * Set the maximum velocity of the trapezoidal profile for the feedback controller.
+   * Set the maximum velocity of the trapezoidal profile for the feedback controller. A velocity
+   * profile, made with an acceleration and a jerk, has none, so it is unchanged.
    *
    * @param maxVelocity Maximum velocity, will be translated to MetersPerSecond.
    * @throws SmartMotorControllerConfigurationException if the mechanism circumference is not
@@ -1272,7 +1310,8 @@ public abstract class SmartMotorController {
   public abstract void setMotionProfileMaxAcceleration(LinearAcceleration maxAcceleration);
 
   /**
-   * Set the maximum velocity for the trapezoidal profile for the feedback controller.
+   * Set the maximum velocity for the trapezoidal profile for the feedback controller. A velocity
+   * profile, made with an acceleration and a jerk, has none, so it is unchanged.
    *
    * @param maxVelocity Maximum velocity, will be translated to RotationsPerSecond.
    */
@@ -1286,7 +1325,8 @@ public abstract class SmartMotorController {
   public abstract void setMotionProfileMaxAcceleration(AngularAcceleration maxAcceleration);
 
   /**
-   * Set the maximum jerk for the trapezoidal profile for the feedback controller.
+   * Set the maximum jerk for the trapezoidal profile for the feedback controller. Only a velocity
+   * profile, made with an acceleration and a jerk, has one, and a SPARK doesn't apply it.
    *
    * @param maxJerk Maximum jerk, will be translated to RotationsPerSecondPerSecondPerSecond.
    */
