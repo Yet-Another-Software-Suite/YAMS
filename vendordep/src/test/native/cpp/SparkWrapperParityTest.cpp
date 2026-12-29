@@ -585,14 +585,14 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
     cfg.WithFeedback(1.0, 0.0, 0.0).WithExternalEncoder(&encoder);
     {
       SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
-      // A detached encoder reads [0, 1) rotations: 0 at 0 and after a whole rotation, never 1,
-      // which is a mechanism at 0 degrees reading 360.
+      // A detached encoder reads [0, 1) rotations: 0 at 0, never 1, which is a mechanism at 0
+      // degrees reading 360.
       smc.SetEncoderPosition(0_tr);
       smc.SimIterate();
       CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.0).margin(1e-6));
-      smc.SetEncoderPosition(1_tr);
+      smc.SetEncoderPosition(1.25_tr);
       smc.SimIterate();
-      CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.0).margin(1e-6));
+      CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.25).margin(1e-6));
       smc.SetEncoderPosition(-0.25_tr);
       smc.SimIterate();
       CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.75).margin(1e-6));

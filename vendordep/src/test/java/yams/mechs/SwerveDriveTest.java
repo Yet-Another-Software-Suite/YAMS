@@ -498,25 +498,7 @@ public class SwerveDriveTest {
   }
 
   @AfterEach
-  void tearDown(org.junit.jupiter.api.TestInfo info) {
-    // Temporary: what each SPARK is doing at the end of the test.
-    if (drive != null) {
-      final StringBuilder out = new StringBuilder("SPARKSTATE " + info.getTestMethod().get().getName() + " " + info.getDisplayName()
-          + " enabled " + org.wpilib.driverstation.RobotState.isEnabled() + " t " + Timer.getTimestamp());
-      for (SwerveModule module : modules) {
-        for (SmartMotorController smc : new SmartMotorController[] {module.getDriveMotorController(), module.getAzimuthMotorController()}) {
-          if (smc.getMotorController() instanceof com.revrobotics.spark.SparkBase s) {
-            final var sim = smc.getSimSupplier().orElseThrow();
-            try { out.append(String.format("%n  SPARKSTATE id %d set %.3f %s out %.3f bus %.2f temp %.0f amps %.1f faults %x sticky %x warn %x err %s pos %.3f sim %.3f vel %.1f",
-                s.getDeviceId(), s.getClosedLoopController().getSetpoint().get(), s.getClosedLoopController().getControlType(),
-                s.getAppliedOutput().get(), s.getBusVoltage().get(), s.getMotorTemperature().get(), s.getOutputCurrent().get(),
-                s.getFaults().get().rawBits, s.getStickyFaults().get().rawBits, s.getWarnings().get().rawBits, s.getLastError(),
-                smc.getMechanismPosition().in(Rotations), sim.getMechanismPosition().in(Rotations), s.getEncoder().getVelocity().get())); } catch (RuntimeException e) { out.append(" " + e); }
-          }
-        }
-      }
-      System.out.println(out);
-    }
+  void tearDown() {
     TestWithScheduler.schedulerClear();
     if (drive != null) {
       // The hardware is shared with the next test: bring the wheels to a stop first.
