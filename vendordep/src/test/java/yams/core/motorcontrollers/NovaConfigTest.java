@@ -148,6 +148,30 @@ public class NovaConfigTest {
   }
 
   /**
+   * The Nova applies its profile and feedforward only to a position target, so a velocity setpoint with a
+   * trapezoidal profile runs on the SystemCore, and the next position setpoint on the Nova again.
+   */
+  @Test
+  void profiledVelocitySetpointRunsOnTheSystemCore() {
+    final NovaWrapper smc = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
+        config("profiled velocity").withFeedforward(new SimpleMotorFeedforward(0, 1, 0))
+            .withTrapezoidalProfile(RotationsPerSecond.of(1), RotationsPerSecondPerSecond.of(2)));
+    assertOnNova(smc, "no setpoint");
+    smc.setVelocity(RotationsPerSecond.of(1));
+    assertOnSystemCore(smc, "a profiled velocity setpoint");
+    smc.setPosition(Rotations.of(1));
+    assertOnNova(smc, "a profiled position setpoint");
+    smc.setVelocity(RotationsPerSecond.of(1));
+    assertOnSystemCore(smc, "a second velocity setpoint");
+    smc.close();
+
+    final NovaWrapper pid = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), config("PID velocity"));
+    pid.setVelocity(RotationsPerSecond.of(1));
+    assertOnNova(pid, "a velocity setpoint without a profile");
+    pid.close();
+  }
+
+  /**
    * Like the Nova, the simulated Nova applies its motion profile slot's feedforward only in a motion profile, a velocity
    * request's feedforward, and a position request's not at all.
    */

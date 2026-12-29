@@ -50,6 +50,12 @@ For example:
                         RotationsPerSecondPerSecond.per(Second).of(2000))
 ```
 
+{% hint style="warning" %}
+A SPARK throws an exception for this form, as MAXMotion has no jerk limit. Use the maximum velocity and acceleration form instead, or an LQR or ADRC, which run on the SystemCore.
+{% endhint %}
+
+Use this form to limit how fast a flywheel speeds up. The maximum velocity and acceleration form is for positions: with a velocity setpoint, a Talon and a SPARK still apply the acceleration, but a Nova, an A301, an LQR and an ADRC go straight to the speed.
+
 [`withVelocityTrapezoidalProfile(true)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control) marks an existing trapezoidal profile as a velocity profile. The overload above does that for you.
 
 ## `withExponentialProfile`
@@ -79,7 +85,7 @@ YAMS works out starting values of the profile's kV and kA from what you give it.
 
 * **TalonFX:** ✅ on the controller (Motion Magic, Motion Magic Expo)
 * **TalonFXS:** ✅ on the controller (Motion Magic, Motion Magic Expo)
-* **SPARK MAX / Flex:** ✅ trapezoidal on the controller (MAXMotion), exponential on the SystemCore
+* **SPARK MAX / Flex:** ✅ trapezoidal on the controller (MAXMotion, without a jerk limit), exponential on the SystemCore
 * **Thrifty Nova:** ✅ trapezoidal position on the controller, exponential and velocity trapezoidal on the SystemCore
 * **A301:** ✅ both on the SystemCore
 

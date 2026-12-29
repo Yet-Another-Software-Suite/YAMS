@@ -13,6 +13,7 @@ Some combinations run on the motor controller, at 1 kHz, and some on the SystemC
 A Thrifty Nova also runs the loop on the SystemCore when the Nova can't run it:
 
 * a feedforward without a trapezoidal profile (the Nova only applies a feedforward in a motion profile)
+* a velocity setpoint with a trapezoidal profile, until the next position setpoint (the Nova only follows a profile to a position)
 * an absolute encoder closing the loop over a range other than 0° to 360°, without continuous wrapping
 * continuous wrapping of an absolute encoder geared to the mechanism (see [`withContinuousWrapping`](../reference/editor/config/closed-loop-control.md#withcontinuouswrapping))
 

@@ -233,7 +233,7 @@ void SparkWrapper::Init(SparkBase* spark, wpi::math::DCMotor motor,
 
 SparkWrapper::~SparkWrapper() {
   Close();
-  if (m_rioControllerAlert) m_rioControllerAlert->Set(false);
+  if (m_systemCoreClosedLoopAlert) m_systemCoreClosedLoopAlert->Set(false);
 }
 
 // ---- SPARK configuration helpers ---------------------------------------------
@@ -471,7 +471,7 @@ bool SparkWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
   // Like the Java wrapper, the applied config becomes this controller's config.
   m_config = const_cast<SmartMotorControllerConfig*>(&config);
   config.ResetValidationCheck();
-  if (m_rioControllerAlert) m_rioControllerAlert->Set(false);
+  if (m_systemCoreClosedLoopAlert) m_systemCoreClosedLoopAlert->Set(false);
 
   if (config.GetVendorControlRequest().has_value())
     throw exceptions::SmartMotorControllerConfigurationException(
@@ -532,33 +532,14 @@ bool SparkWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
 
   // SPARKs have no exponential profile or LQR: the RoboRIO runs the closed loop and sends
   // voltages to the SPARK.
+  TeardownClosedLoopController();
   if (hasExpo || UsesSystemCoreController()) {
-    if (!m_rioControllerAlert) {
-      m_rioControllerAlert.emplace("YAMS", AlertId("ClosedLoop"),
+    if (!m_systemCoreClosedLoopAlert) {
+      m_systemCoreClosedLoopAlert.emplace("YAMS", AlertId("ClosedLoop"),
                                    GetName() + " closed loop controller is running on the SystemCore.",
                                    wpi::util::Alert::Level::MEDIUM);
     }
-    m_rioControllerAlert->Set(true);
-
-    if (m_closedLoopControllerThread) {
-      StopClosedLoopController();
-      m_closedLoopControllerThread.reset();
-    }
-    m_closedLoopControllerThread =
-        std::make_unique<wpi::Notifier>([this] { IterateClosedLoopController(); });
-    if (auto name = config.GetTelemetryName(); name) {
-      m_closedLoopControllerThread->SetName(*name);
-    }
-    if (config.GetMotorControllerMode() == ControlMode::CLOSED_LOOP) {
-      StartClosedLoopController();
-    } else if (config.GetClosedLoopControlPeriod()) {
-      throw std::invalid_argument(
-          "[Error] Closed loop control period is only supported in closed loop mode.");
-    }
-  } else if (m_closedLoopControllerThread) {
-    // Config no longer requires a software controller; tear it down.
-    StopClosedLoopController();
-    m_closedLoopControllerThread.reset();
+    SetupClosedLoopController();
   }
 
   // Base options.
@@ -628,6 +609,12 @@ bool SparkWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
   }
   LoadLooselyCoupledFollowers();
 
+  // MAXMotion has no jerk limit; the SystemCore's closed loop does.
+  if (hasTrap && config.GetVelocityTrapezoidalProfileInUse() && !UsesSystemCoreController())
+    throw exceptions::SmartMotorControllerConfigurationException(
+        "Jerk is not supported by the SPARK's closed loop controller",
+        "Velocity trapezoidal profile could not be applied",
+        "WithTrapezoidProfile(maxVelocity, maxAcceleration)");
   if (config.GetClosedLoopControlPeriod() && !hasExpo && !UsesSystemCoreController())
     throw exceptions::SmartMotorControllerConfigurationException(
         "Closed loop control period is unsupported without Exponential Profiles",
@@ -741,10 +728,12 @@ void SparkWrapper::ApplyExternalEncoder(const SmartMotorControllerConfig& config
   const auto wrappingMin = config.GetWrappingMin();
   const auto wrappingMax = config.GetWrappingMax();
   const auto inverted = config.GetExternalEncoderInverted();
-  // Zero offsets are in [0, 1) rotations of the encoder; InputModulus gives 1 for 0.
-  const double zeroOffsetRotations =
-      zeroOffset ? std::fmod(wpi::math::InputModulus(zeroOffset->value() * mechToEncoder, 0.0, 1.0), 1.0)
-                 : 0.0;
+  // The config's zero offset is what the encoder reads at zero, inversion included. REVLib takes it
+  // as if the encoder were not inverted, in [0, 1) rotations. Only the value sent to the device
+  // changes sign.
+  const double signedZeroOffset =
+      zeroOffset ? zeroOffset->value() * mechToEncoder * (inverted.value_or(false) ? -1.0 : 1.0) : 0.0;
+  const double zeroOffsetRotations = signedZeroOffset - std::floor(signedZeroOffset);
 
   rev::detached::DetachedEncoder* detached = nullptr;
   if (auto* p = std::any_cast<rev::detached::DetachedEncoder*>(&*enc)) detached = *p;
@@ -1220,12 +1209,15 @@ wpi::units::turns_per_second_squared_t SparkWrapper::GetMechanismAcceleration() 
 }
 
 wpi::units::turn_t SparkWrapper::GetRotorPosition() {
-  return GetMechanismPosition() * m_config->GetMotorGearing()
-                                      .value_or(gearing::MechanismGearing::kOne)
-                                      .GetMechanismToRotorRatio();
+  // The motor's own encoder, even when the closed loop runs on an external one.
+  return wpi::units::turn_t{m_relEncoder->GetPosition().Get()};
 }
 
 wpi::units::turns_per_second_t SparkWrapper::GetRotorVelocity() {
+  // The motor's own encoder, even when the closed loop runs on an external one. In simulation the
+  // two never disagree, and REVLib's SparkSim reports the feedback sensor's velocity.
+  if (!wpi::RobotBase::IsSimulation())
+    return wpi::units::turns_per_second_t{m_relEncoder->GetVelocity().Get() / 60.0};
   return GetMechanismVelocity() * m_config->GetMotorGearing()
                                       .value_or(gearing::MechanismGearing::kOne)
                                       .GetMechanismToRotorRatio();

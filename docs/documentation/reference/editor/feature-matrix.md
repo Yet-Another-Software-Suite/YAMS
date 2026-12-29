@@ -154,6 +154,7 @@ This is every option against every motor controller. What each option does, with
 * **On the SystemCore** (it commands the Nova with voltage, and a YAMS alert reports it):
   * an [LQR](../../understanding/lqr-controllers.md), an exponential profile, or a velocity trapezoidal profile
   * a feedforward without a trapezoidal profile, with its PID. The Nova only applies its motion profile slot's kS, kV, kA and kG in a motion profile.
+  * a velocity setpoint with a trapezoidal position profile, until the next position setpoint
   * an absolute encoder closing the loop over a range other than \[0, 1), without continuous wrapping
   * continuous wrapping of an absolute encoder geared to the mechanism
 * **On the Nova:** continuous wrapping over any range of a 1:1 absolute encoder, the motor's encoder, or a quadrature encoder.

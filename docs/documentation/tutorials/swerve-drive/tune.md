@@ -33,7 +33,7 @@ The names on this page come from the tutorial's code: `swerve` from [`SwerveDriv
 
 Make three tabs with the **+** button at the top right:
 
-1. A **Swerve** tab. Drag `NT:/Mechanisms/swerve/states/current` and `NT:/Mechanisms/swerve/states/desired` into it. It draws each module's angle: where it points, and where it is told to point.
+1. A **Swerve** tab. Drag `NT:/Mechanisms/swerve/states/current` and `NT:/Mechanisms/swerve/states/desired` into it. It draws each module's angle: where it points, and where it is told to point. [See it done](../../how-to-simulation-and-logging/how-do-i-watch-my-swerve-drive-in-advantagescope.md).
 2. A **Line Graph** for the azimuth. Drag in, from `NT:/Mechanisms/swerve/modules/frontleft/angleMotor/`:
    * `mechanism/position`: where the module points, in rotations.
    * `closedloop/setpoint/position`: where it is told to point.

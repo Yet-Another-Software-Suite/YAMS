@@ -416,7 +416,6 @@ class SparkWrapper : public SmartMotorController {
 
   rev::spark::ClosedLoopSlot m_closedLoopSlot{rev::spark::ClosedLoopSlot::kSlot0};
 
-  std::optional<wpi::util::Alert> m_rioControllerAlert;
   /** Shown when the SPARK does not take the feedback gains. */
   std::optional<wpi::util::Alert> m_feedbackNotAppliedAlert;
   /** How far behind the measured velocity is, from the encoder's filtering, read when the config

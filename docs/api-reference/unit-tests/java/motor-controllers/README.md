@@ -10,7 +10,7 @@ Motor controller tests that are not about an external encoder: each vendor's dev
 * **[ExponentialProfileConfigTest](exponential-profile-config-test.md)** (4 tests): Exponential profile constraints built from physical constants or max velocity and acceleration have finite kV and kA that match the expected formulas.
 * **[ForceFeedforwardTest](force-feedforward-test.md)** (4 tests): Force to voltage and current conversions match DCMotor, the recorded feedforward force is set and cleared correctly, and a force alone produces motor output.
 * **[SimulationPeriodTest](simulation-period-test.md)** (1 test): Position control still reaches 80 degrees when simIterate runs every 10ms and the robot loop every 20ms, on six motor controllers.
-* **[SparkDeviceConfigTest](spark-device-config-test.md)** (4 tests): Soft limits and the absolute encoder zero offset reach the SPARK in its own units, and a temperature cutoff needs the SystemCore closed loop.
+* **[SparkDeviceConfigTest](spark-device-config-test.md)** (6 tests): Soft limits and the absolute encoder zero offset reach the SPARK in its own units, and a temperature cutoff needs the SystemCore closed loop.
 * **[TalonDeviceConfigTest](talon-device-config-test.md)** (5 tests):
   * Talon live setters write every ramp and the Motion Magic jerk.
   * A temperature cutoff needs an LQR.

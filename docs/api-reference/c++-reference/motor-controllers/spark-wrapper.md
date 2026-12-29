@@ -57,6 +57,7 @@ The SPARK runs in the raw units of its feedback sensor (rotations and RPM of the
 
 ### Unsupported options
 
+* **`WithVelocityTrapezoidProfile`**: MAXMotion has no jerk limit. `ApplyConfig` throws a `SmartMotorControllerConfigurationException` unless an LQR or ADRC, which run on the SystemCore, is used.
 * **`WithSupplyCurrentLimit` / `SetSupplyCurrentLimit`**: SPARKs have no supply current limit. `ApplyConfig` throws a `SmartMotorControllerConfigurationException` for `WithSupplyCurrentLimit` (use `WithStatorCurrentLimit`); `SetSupplyCurrentLimit` does nothing.
 * **`GetSupplyCurrent()`**: Always returns `std::nullopt`. The supply current telemetry fields are not published.
 * **`WithEncoderInverted(true)`**: The SPARK's relative encoder cannot be inverted. Throws `std::invalid_argument`.

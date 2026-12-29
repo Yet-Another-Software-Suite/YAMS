@@ -523,6 +523,23 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ClosedLoopOnTheNova", "[NovaPari
   }
 }
 
+TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ProfiledVelocitySetpointRunsOnTheSystemCore",
+                 "[NovaParity]") {
+  // The Nova applies its profile and feedforward only to a position target.
+  auto nova = MakeNova();
+  auto cfg = BaseConfig();
+  cfg.WithFeedback(4.0, 0.0, 0.0)
+      .WithFeedforward(MakeSimpleFF(0.0, 1.0, 0.0))
+      .WithTrapezoidProfile(wpi::units::turns_per_second_t{1.0},
+                            wpi::units::turns_per_second_squared_t{2.0});
+  NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
+  CHECK(smc.GetClosedLoopControllerPeriod().value() == Catch::Approx(0.001));
+  smc.SetVelocity(wpi::units::turns_per_second_t{1.0});
+  CHECK(smc.GetClosedLoopControllerPeriod().value() == Catch::Approx(0.02));
+  smc.SetPosition(wpi::units::turn_t{1.0});
+  CHECK(smc.GetClosedLoopControllerPeriod().value() == Catch::Approx(0.001));
+}
+
 TEST_CASE_METHOD(NovaParityFixture, "NovaParity.SimulatedNovaAppliesFeedforwardAsTheNovaDoes",
                  "[NovaParity]") {
   // Like the Nova, the simulated Nova applies its motion profile slot's feedforward only in a motion

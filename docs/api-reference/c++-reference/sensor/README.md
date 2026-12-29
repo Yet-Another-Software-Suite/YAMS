@@ -152,4 +152,4 @@ The typed `GetAs*` accessors throw a `std::logic_error` if the field was registe
 
 * [SimSensorConfig (C++)](../config/sim-sensor-config.md)
 * [Sensor (Java)](../../java-reference/sensor/)
-* [How do I use a sensor?](../../../documentation/how-to-motor-controllers-and-sensors/how-do-i-use-a-sensor.md)
+* [How do I use a sensor?](https://yams.yassrobotics.com/documentation/how-to-motor-controllers-and-sensors/how-do-i-use-a-sensor)
