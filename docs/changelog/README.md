@@ -60,6 +60,7 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 * The same setpoint on the SystemCore's own loop, such as on an A301 or with an LQR or ADRC, now gets the right feedforward. In Java the maximum velocity was treated as an acceleration, and in C++ the feedforward was left out.
 * Java: applying a config that no longer needs the SystemCore's loop, such as one without an LQR, left that loop running on a SPARK or Talon. It's now removed.
 * Java: live tuning `maxAcceleration` on a velocity profile changed its jerk instead. It now changes the acceleration, and starts at the configured value, in C++ too. `setMotionProfileMaxVelocity(...)` no longer changes a velocity profile, which has no maximum velocity, except for a Talon's unused cruise velocity.
+* Java: `withTrapezoidalProfile(maxVelocity, maxAcceleration)` on a config that already had `withTrapezoidalProfile(maxAcceleration, maxJerk)` was still read as an acceleration and a jerk. It now replaces the velocity profile, as in C++. Call `withVelocityTrapezoidalProfile(true)` after it, not before.
 
 ## 2026.12.18
 

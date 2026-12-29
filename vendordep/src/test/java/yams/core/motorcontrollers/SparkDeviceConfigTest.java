@@ -4,6 +4,7 @@
 package yams.core.motorcontrollers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.wpilib.units.Units.Celsius;
@@ -15,6 +16,8 @@ import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Meters;
+import static org.wpilib.units.Units.MetersPerSecond;
+import static org.wpilib.units.Units.MetersPerSecondPerSecond;
 import static org.wpilib.units.Units.Rotations;
 
 import com.revrobotics.PersistMode;
@@ -236,6 +239,21 @@ public class SparkDeviceConfigTest {
         .setSMC(smc);
     assertTrue(smc.getConfig().getVelocityTrapezoidalProfileInUse());
     close(smc, adrcSpark);
+  }
+
+  /** A maximum velocity and acceleration replaces a velocity profile, in rotations and in meters. */
+  @Test
+  void maximumVelocityReplacesAVelocityProfile() {
+    final SmartMotorControllerConfig cfg = baseConfig("replaced profile", kGearing);
+    cfg.withTrapezoidalProfile(RotationsPerSecondPerSecond.of(10), RotationsPerSecondPerSecond.per(Second).of(100));
+    assertTrue(cfg.getVelocityTrapezoidalProfileInUse());
+    cfg.withTrapezoidalProfile(RotationsPerSecond.of(1), RotationsPerSecondPerSecond.of(2));
+    assertFalse(cfg.getVelocityTrapezoidalProfileInUse());
+
+    cfg.withTrapezoidalProfile(MetersPerSecondPerSecond.of(10), MetersPerSecondPerSecond.per(Second).of(100));
+    assertTrue(cfg.getVelocityTrapezoidalProfileInUse());
+    cfg.withTrapezoidalProfile(MetersPerSecond.of(1), MetersPerSecondPerSecond.of(2));
+    assertFalse(cfg.getVelocityTrapezoidalProfileInUse());
   }
 
   /**
