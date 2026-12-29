@@ -662,6 +662,11 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.UnsupportedOptionsThrow", "[Sp
         .WithTemperatureCutoff(wpi::units::celsius_t{80});
     CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::Neo(1), &cfg), ConfigException);
   }
+  SECTION("Velocity trapezoidal profile, as MAXMotion has no jerk limit") {
+    cfg.WithVelocityTrapezoidProfile(wpi::units::turns_per_second_squared_t{10.0},
+                                     wpi::units::angular_jerk::turns_per_second_cubed_t{100.0});
+    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::NEO(1), &cfg), ConfigException);
+  }
   SECTION("Unknown follower type") {
     int notASpark = 0;
     cfg.WithFollowers({{std::any(&notASpark), false}});

@@ -46,6 +46,7 @@ Checks that the C++ [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams
   * a supply current limit
   * relative encoder inversion
   * a closed loop control period, max voltage, or feedback synchronization threshold, without a SystemCore controller
+  * a velocity trapezoidal profile, as MAXMotion has no jerk limit
   * a temperature cutoff without a profile, or with a trapezoidal profile (which runs on the SPARK)
   * an unknown follower type
 * **`SparkParity.SupplyCurrentIsUnsupported`**: `GetSupplyCurrent()` returns nothing.

@@ -4,6 +4,7 @@
 package yams.core.motorcontrollers;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.wpilib.units.Units.Rotations;
@@ -109,6 +110,47 @@ public class SparkAbsoluteEncoderTest {
             () -> Math.abs(sparkMax.configAccessor.closedLoop.getPositionWrappingMinInput() + 0.5) < 1e-6
                 && Math.abs(sparkMax.configAccessor.closedLoop.getPositionWrappingMaxInput() - 0.5) < 1e-6),
         "position wrapping input range is the wrapping range");
+    sparkMax.close();
+  }
+
+  /** The rotor position is the motor's own encoder, even with the closed loop on the absolute one. */
+  @Test
+  void testRotorPositionIsTheMotorsEncoderWithExternalFeedback() throws InterruptedException {
+    SparkMax sparkMax = DeviceCreator.createSparkMax();
+    SmartMotorControllerConfig config =
+        baseConfig()
+            .withExternalEncoder(sparkMax.getAbsoluteEncoder())
+            .withUseExternalFeedbackEncoder(true)
+            .withClosedLoopController(4, 0, 0);
+    SparkWrapper wrapper = new SparkWrapper(sparkMax, DCMotor.getNEO(1), config);
+    double mechanism = wrapper.getMechanismPosition().in(Rotations);
+    sparkMax.getEncoder().setPosition(mechanism + 5);
+    assertTrue(
+        AbsoluteEncoderCases.eventually(
+            () -> Math.abs(wrapper.getRotorPosition().in(Rotations) - (mechanism + 5)) < 1e-6),
+        "rotor position follows the motor's encoder");
+    assertEquals(
+        mechanism,
+        wrapper.getMechanismPosition().in(Rotations),
+        1e-6,
+        "mechanism position is the absolute encoder");
+    sparkMax.close();
+  }
+
+  /** A SPARK takes a zero offset of 0 to 1 rotation, so 450 degrees is sent as 90. */
+  @Test
+  void testZeroOffsetPastARotationIsWrapped() throws InterruptedException {
+    SparkMax sparkMax = DeviceCreator.createSparkMax();
+    SmartMotorControllerConfig config =
+        baseConfig()
+            .withExternalEncoder(sparkMax.getAbsoluteEncoder())
+            .withExternalEncoderZeroOffset(Rotations.of(1.25))
+            .withClosedLoopController(4, 0, 0);
+    SparkWrapper wrapper = new SparkWrapper(sparkMax, DCMotor.getNEO(1), config);
+    assertTrue(
+        AbsoluteEncoderCases.eventually(
+            () -> Math.abs(sparkMax.configAccessor.absoluteEncoder.getZeroOffset() - 0.25) < 1e-6),
+        "zero offset sent to " + wrapper.getName());
     sparkMax.close();
   }
 

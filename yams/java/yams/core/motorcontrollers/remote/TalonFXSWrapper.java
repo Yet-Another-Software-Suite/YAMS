@@ -865,34 +865,13 @@ public class TalonFXSWrapper extends SmartMotorController {
       m_talonConfig.Slot0.StaticFeedforwardSign = StaticFeedforwardSignValue.UseClosedLoopSign;
     }
 
+    teardownClosedLoopController();
     if (usesSystemCoreController()) {
       if (m_adrc.isEmpty() && m_config.getClosedLoopTolerance().isPresent()) {
         throw new IllegalArgumentException("[ERROR] Cannot set closed-loop controller error tolerance on " + (config.getTelemetryName().isPresent() ? getName() : "TalonFX(" + m_talonfxs.getDeviceID() + ")"));
       }
-      m_systemCoreClosedLoopAlert.ifPresent(alert -> alert.set(true));
-
       iterateClosedLoopController();
-
-      if (m_closedLoopControllerThread == null) {
-        m_closedLoopControllerThread = new Notifier(this::iterateClosedLoopController);
-      } else {
-        stopClosedLoopController();
-        m_closedLoopControllerThread.stop();
-        m_closedLoopControllerThread.close();
-        m_closedLoopControllerThread = new Notifier(this::iterateClosedLoopController);
-      }
-
-      if (config.getTelemetryName().isPresent()) {
-        m_closedLoopControllerThread.setName(config.getTelemetryName().get());
-      }
-      if (config.getMotorControllerMode() == ControlMode.CLOSED_LOOP) {
-        startClosedLoopController();
-      } else {
-        m_closedLoopControllerThread.stop();
-        if (config.getClosedLoopControlPeriod().isPresent()) {
-          throw new IllegalArgumentException("[Error] Closed loop control period is only supported in closed loop mode.");
-        }
-      }
+      setupClosedLoopController();
     }
 
     if (config.getClosedLoopTolerance().isPresent() && m_adrc.isEmpty()) {
@@ -1376,17 +1355,14 @@ public class TalonFXSWrapper extends SmartMotorController {
    */
   @Override
   public void setMotionProfileMaxVelocity(LinearVelocity maxVelocity) {
-    if (m_trapezoidProfile.isPresent()) {
+    // A velocity profile has no maximum velocity: its constraints are the acceleration and the jerk.
+    if (m_trapezoidProfile.isPresent() && !m_config.getVelocityTrapezoidalProfileInUse()) {
       final Constraints constraints = new Constraints(maxVelocity.in(MetersPerSecond), m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
       m_trapezoidProfile = Optional.of(constraints);
     }
-    if (m_config.getVelocityTrapezoidalProfileInUse()) {
-      m_talonConfig.MotionMagic.MotionMagicAcceleration = m_config.convertToMechanism(maxVelocity).in(RotationsPerSecond);
-    } else {
-      m_talonConfig.MotionMagic.withMotionMagicCruiseVelocity(m_config.convertToMechanism(maxVelocity));
-    }
+    m_talonConfig.MotionMagic.withMotionMagicCruiseVelocity(m_config.convertToMechanism(maxVelocity));
     forceConfigApply();
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
@@ -1404,16 +1380,17 @@ public class TalonFXSWrapper extends SmartMotorController {
   @Override
   public void setMotionProfileMaxAcceleration(LinearAcceleration maxAcceleration) {
     if (m_trapezoidProfile.isPresent()) {
-      final Constraints constraints = new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity, maxAcceleration.in(MetersPerSecondPerSecond));
+      final Constraints current = m_config.getTrapezoidProfile().orElseThrow();
+      // A velocity profile's constraints are its acceleration, then its jerk.
+      final Constraints constraints = m_config.getVelocityTrapezoidalProfileInUse()
+          ? new Constraints(maxAcceleration.in(MetersPerSecondPerSecond), current.maxAcceleration)
+          : new Constraints(current.maxVelocity, maxAcceleration.in(MetersPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
       m_trapezoidProfile = Optional.of(constraints);
     }
-    if (m_config.getVelocityTrapezoidalProfileInUse()) {
-      m_talonConfig.MotionMagic.MotionMagicJerk = m_config.convertToMechanism(maxAcceleration).in(RotationsPerSecondPerSecond);
-    } else {
-      m_talonConfig.MotionMagic.withMotionMagicAcceleration(m_config.convertToMechanism(maxAcceleration));
-    }
+    // Motion Magic's acceleration limits both position and velocity profiles.
+    m_talonConfig.MotionMagic.withMotionMagicAcceleration(m_config.convertToMechanism(maxAcceleration));
     forceConfigApply();
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
@@ -1424,17 +1401,14 @@ public class TalonFXSWrapper extends SmartMotorController {
 
   @Override
   public void setMotionProfileMaxVelocity(AngularVelocity maxVelocity) {
-    if (m_trapezoidProfile.isPresent()) {
+    // A velocity profile has no maximum velocity: its constraints are the acceleration and the jerk.
+    if (m_trapezoidProfile.isPresent() && !m_config.getVelocityTrapezoidalProfileInUse()) {
       final Constraints constraints = new Constraints(maxVelocity.in(RotationsPerSecond), m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
       m_trapezoidProfile = Optional.of(constraints);
     }
-    if (m_config.getVelocityTrapezoidalProfileInUse()) {
-      m_talonConfig.MotionMagic.MotionMagicAcceleration = maxVelocity.in(RotationsPerSecond);
-    } else {
-      m_talonConfig.MotionMagic.withMotionMagicCruiseVelocity(maxVelocity);
-    }
+    m_talonConfig.MotionMagic.withMotionMagicCruiseVelocity(maxVelocity);
     forceConfigApply();
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
@@ -1446,16 +1420,17 @@ public class TalonFXSWrapper extends SmartMotorController {
   @Override
   public void setMotionProfileMaxAcceleration(AngularAcceleration maxAcceleration) {
     if (m_trapezoidProfile.isPresent()) {
-      final Constraints constraints = new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity, maxAcceleration.in(RotationsPerSecondPerSecond));
+      final Constraints current = m_config.getTrapezoidProfile().orElseThrow();
+      // A velocity profile's constraints are its acceleration, then its jerk.
+      final Constraints constraints = m_config.getVelocityTrapezoidalProfileInUse()
+          ? new Constraints(maxAcceleration.in(RotationsPerSecondPerSecond), current.maxAcceleration)
+          : new Constraints(current.maxVelocity, maxAcceleration.in(RotationsPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
       m_trapezoidProfile = Optional.of(constraints);
     }
-    if (m_config.getVelocityTrapezoidalProfileInUse()) {
-      m_talonConfig.MotionMagic.MotionMagicJerk = maxAcceleration.in(RotationsPerSecondPerSecond);
-    } else {
-      m_talonConfig.MotionMagic.withMotionMagicAcceleration(maxAcceleration);
-    }
+    // Motion Magic's acceleration limits both position and velocity profiles.
+    m_talonConfig.MotionMagic.withMotionMagicAcceleration(maxAcceleration);
     forceConfigApply();
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
@@ -1466,8 +1441,12 @@ public class TalonFXSWrapper extends SmartMotorController {
 
   @Override
   public void setMotionProfileMaxJerk(Velocity<AngularAccelerationUnit> maxJerk) {
-    if (m_trapezoidProfile.isPresent()) {
-      final Constraints constraints = new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity, maxJerk.in(RotationsPerSecondPerSecond.per(Second)));
+    // Only a velocity profile has a jerk limit: its constraints are its acceleration, then its jerk.
+    if (m_trapezoidProfile.isPresent() && m_config.getVelocityTrapezoidalProfileInUse()) {
+      final Constraints constraints = new Constraints(m_config.getTrapezoidProfile().orElseThrow().maxVelocity,
+          m_config.getLinearClosedLoopControllerUse()
+              ? m_config.convertFromMechanism(maxJerk).in(MetersPerSecondPerSecond.per(Second))
+              : maxJerk.in(RotationsPerSecondPerSecond.per(Second)));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
       m_trapezoidProfile = Optional.of(constraints);

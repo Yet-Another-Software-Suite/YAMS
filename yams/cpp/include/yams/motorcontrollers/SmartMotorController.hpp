@@ -17,6 +17,7 @@
 #include <wpi/math/trajectory/TrapezoidProfile.hpp>
 #include <wpi/nt/NetworkTable.hpp>
 #include <wpi/system/Notifier.hpp>
+#include <wpi/util/Alert.hpp>
 #include <wpi/units/acceleration.hpp>
 #include <wpi/units/angle.hpp>
 #include <wpi/units/angular_acceleration.hpp>
@@ -1004,6 +1005,31 @@ class SmartMotorController {
 
   std::unique_ptr<wpi::Notifier> m_closedLoopControllerThread;
   bool m_closedLoopControllerRunning{false};
+  /**
+   * Alert shown while the closed-loop controller runs on the SystemCore. Empty until the wrapper
+   * makes it, once it has a name.
+   */
+  std::optional<wpi::util::Alert> m_systemCoreClosedLoopAlert;
+
+  /**
+   * Set up the closed-loop controller on the SystemCore, if it isn't already, with its thread named
+   * after the motor controller's telemetry name, if it has one. In closed loop mode, show
+   * the alert that it runs there and start it as StartClosedLoopController() does, so one that is
+   * already running carries on. To apply a new config, call TeardownClosedLoopController()
+   * first.
+   *
+   * @throws std::invalid_argument if a closed-loop control period is configured outside of closed loop
+   *         mode.
+   */
+  void SetupClosedLoopController();
+
+  /**
+   * Stop the closed-loop controller on the SystemCore, with the loosely coupled followers' as
+   * StopClosedLoopController() does, and remove it, so the motor controller can run the closed loop
+   * itself. It waits for the last iteration, so the two never drive the motor together. Does nothing
+   * when the SystemCore doesn't run the closed loop.
+   */
+  void TeardownClosedLoopController();
 
   std::shared_ptr<wpi::nt::NetworkTable> m_parentTable;
   std::shared_ptr<wpi::nt::NetworkTable> m_telemetryTable;

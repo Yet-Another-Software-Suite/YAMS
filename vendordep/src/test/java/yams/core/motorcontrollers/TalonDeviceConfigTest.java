@@ -175,7 +175,7 @@ public class TalonDeviceConfigTest {
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("createControllers")
-  void maxAccelerationWithVelocityProfileSetsJerk(Case testCase) {
+  void velocityProfileTunesItsAccelerationAndJerk(Case testCase) {
     final String name = testCase.name();
     // A velocity trapezoidal profile: its max velocity is the max acceleration, and its max
     // acceleration is the max jerk.
@@ -199,8 +199,14 @@ public class TalonDeviceConfigTest {
       smc.setMotionProfileMaxAcceleration(RotationsPerSecondPerSecond.of(7));
       refresh(smc, motionMagic);
       assertEquals(
-          10, motionMagic.MotionMagicAcceleration, kTolerance, name + ": acceleration unchanged");
-      assertEquals(7, motionMagic.MotionMagicJerk, kTolerance, name + ": jerk set");
+          7, motionMagic.MotionMagicAcceleration, kTolerance, name + ": acceleration set");
+      assertEquals(100, motionMagic.MotionMagicJerk, kTolerance, name + ": jerk unchanged");
+
+      smc.setMotionProfileMaxJerk(RotationsPerSecondPerSecond.per(Second).of(50));
+      refresh(smc, motionMagic);
+      assertEquals(
+          7, motionMagic.MotionMagicAcceleration, kTolerance, name + ": acceleration unchanged");
+      assertEquals(50, motionMagic.MotionMagicJerk, kTolerance, name + ": jerk set");
     } finally {
       close(smc);
     }

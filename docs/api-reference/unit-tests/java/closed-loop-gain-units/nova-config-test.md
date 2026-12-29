@@ -20,6 +20,7 @@ Checks what [`NovaWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/mot
   * PID alone
   * a feedforward with kA
 * **`velocityKvReachesTheVelocity`**: A velocity loop with kP = 0.1 and a kV of 12V over the free speed runs on the Nova, and reaches 3 rotations per second (within 0.15) after 150 simulation steps.
+* **`profiledVelocitySetpointRunsOnTheSystemCore`**: With a trapezoidal profile and a feedforward, a velocity setpoint runs on the SystemCore, and the next position setpoint runs on the Nova again. Without a profile, a velocity setpoint runs on the Nova.
 * **`systemCoreOptionsNeedTheSystemCoresClosedLoop`**: A temperature cutoff or a closed loop maximum voltage throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html). A temperature cutoff with an exponential profile (run on the SystemCore) does not throw.
 * **`toleranceIsTheSlotsAllowableError`**: A 9 degree closed loop tolerance sets the allowable error of slots 0 and 1 to 0.025 mechanism rotations.
 * **`novaHasTwoSlots`**: Gains in slot 2 throw [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html).

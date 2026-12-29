@@ -233,7 +233,8 @@ public class SwerveDriveTelemetry {
       var targetPose = new Pose2d(m_doubleTelemetry.get(DoubleTelemetryField.AutoAlignPoseX).get(),
                                   m_doubleTelemetry.get(DoubleTelemetryField.AutoAlignPoseY).get(),
                                   Rotation2d.fromDegrees(m_doubleTelemetry.get(DoubleTelemetryField.AutoAlignPoseRotation).get()));
-      drive.setFieldRelativeChassisSpeeds(drive.driveToPoseSetpoint(targetPose));
+      // driveToPoseSetpoint already returns robot relative speeds.
+      drive.setRobotRelativeChassisSpeeds(drive.driveToPoseSetpoint(targetPose));
     }
 
     // When the tuning modes change, switch the motors over, and send the setpoints of the modes now on.

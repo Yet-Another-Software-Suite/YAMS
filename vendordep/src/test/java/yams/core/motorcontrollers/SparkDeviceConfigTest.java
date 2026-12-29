@@ -4,14 +4,20 @@
 package yams.core.motorcontrollers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.wpilib.units.Units.Celsius;
+import static org.wpilib.units.Units.KilogramSquareMeters;
 import static org.wpilib.units.Units.RotationsPerSecond;
 import static org.wpilib.units.Units.RotationsPerSecondPerSecond;
+import static org.wpilib.units.Units.Second;
+import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Meters;
+import static org.wpilib.units.Units.MetersPerSecond;
+import static org.wpilib.units.Units.MetersPerSecondPerSecond;
 import static org.wpilib.units.Units.Rotations;
 
 import com.revrobotics.PersistMode;
@@ -30,6 +36,7 @@ import yams.commands2.telemetry.SmartMotorControllerCommandRegistry;
 import yams.core.exceptions.SmartMotorControllerConfigurationException;
 import yams.core.gearing.GearBox;
 import yams.core.gearing.MechanismGearing;
+import yams.core.math.ADRCConfig;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.SparkWrapper;
@@ -194,6 +201,61 @@ public class SparkDeviceConfigTest {
       close(smc, sparkMax);
     }
   }
+
+  /**
+   * MAXMotion has no jerk limit, so a SPARK must reject a profile with one, and accept it with an
+   * ADRC, which runs on the SystemCore.
+   */
+  @Test
+  void jerkNeedsTheSystemCoreClosedLoop() {
+    final SparkMax spark = DeviceCreator.createSparkMax();
+    assertThrows(
+        SmartMotorControllerConfigurationException.class,
+        () ->
+            new SparkWrapper(
+                spark,
+                DCMotor.getNEO(1),
+                baseConfig("jerk", kGearing)
+                    .withTrapezoidalProfile(
+                        RotationsPerSecondPerSecond.of(10), RotationsPerSecondPerSecond.per(Second).of(100))),
+        "MAXMotion has no jerk limit");
+    spark.configure(
+        new SparkMaxConfig(), ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
+    spark.close();
+
+    final SparkMax adrcSpark = DeviceCreator.createSparkMax();
+    final SmartMotorController smc =
+        new SparkWrapper(
+            adrcSpark,
+            DCMotor.getNEO(1),
+            baseConfig("jerk adrc", kGearing)
+                .withMomentOfInertia(KilogramSquareMeters.of(0.01))
+                .withADRCController(
+                    new ADRCConfig().withSystemOrder(ADRCConfig.SystemOrder.FIRST).withSettlingTime(Seconds.of(0.15)))
+                .withTrapezoidalProfile(
+                    RotationsPerSecondPerSecond.of(10), RotationsPerSecondPerSecond.per(Second).of(100)));
+    ((SmartMotorControllerTestSubsystem)
+            ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
+        .setSMC(smc);
+    assertTrue(smc.getConfig().getVelocityTrapezoidalProfileInUse());
+    close(smc, adrcSpark);
+  }
+
+  /** A maximum velocity and acceleration replaces a velocity profile, in rotations and in meters. */
+  @Test
+  void maximumVelocityReplacesAVelocityProfile() {
+    final SmartMotorControllerConfig cfg = baseConfig("replaced profile", kGearing);
+    cfg.withTrapezoidalProfile(RotationsPerSecondPerSecond.of(10), RotationsPerSecondPerSecond.per(Second).of(100));
+    assertTrue(cfg.getVelocityTrapezoidalProfileInUse());
+    cfg.withTrapezoidalProfile(RotationsPerSecond.of(1), RotationsPerSecondPerSecond.of(2));
+    assertFalse(cfg.getVelocityTrapezoidalProfileInUse());
+
+    cfg.withTrapezoidalProfile(MetersPerSecondPerSecond.of(10), MetersPerSecondPerSecond.per(Second).of(100));
+    assertTrue(cfg.getVelocityTrapezoidalProfileInUse());
+    cfg.withTrapezoidalProfile(MetersPerSecond.of(1), MetersPerSecondPerSecond.of(2));
+    assertFalse(cfg.getVelocityTrapezoidalProfileInUse());
+  }
+
   /**
    * The temperature cutoff is checked by the closed loop on the SystemCore, so a SPARK must reject
    * it with a trapezoidal profile, which runs on the SPARK, and accept it with an exponential

@@ -61,6 +61,29 @@ void SmartMotorController::ResetProfileStates() {
   }
 }
 
+void SmartMotorController::SetupClosedLoopController() {
+  if (!m_closedLoopControllerThread) {
+    m_closedLoopControllerThread =
+        std::make_unique<wpi::Notifier>([this] { IterateClosedLoopController(); });
+    if (auto name = m_config->GetTelemetryName(); name)
+      m_closedLoopControllerThread->SetName(*name + " Closed Loop Controller");
+  }
+  if (m_config->GetMotorControllerMode() == ControlMode::CLOSED_LOOP) {
+    if (m_systemCoreClosedLoopAlert) m_systemCoreClosedLoopAlert->Set(true);
+    StartClosedLoopController();
+  } else if (m_config->GetClosedLoopControlPeriod()) {
+    throw std::invalid_argument(
+        "[Error] Closed loop control period is only supported in closed loop mode.");
+  }
+}
+
+void SmartMotorController::TeardownClosedLoopController() {
+  if (!m_closedLoopControllerThread) return;
+  StopClosedLoopController();
+  m_closedLoopControllerThread.reset();
+  if (m_systemCoreClosedLoopAlert) m_systemCoreClosedLoopAlert->Set(false);
+}
+
 void SmartMotorController::StopClosedLoopController() {
   if (m_closedLoopControllerThread) {
     m_closedLoopControllerThread->Stop();
@@ -390,7 +413,7 @@ void SmartMotorController::IterateClosedLoopController() {
   // Feedforward.  Profile states are read before they are advanced below, so the current and
   // next setpoint velocities differ and the kA term is applied.
   if (setpointPosition || setpointVelocity) {
-    const bool profiled = hasExpo || hasTrap;
+    const bool profiled = (hasExpo || hasTrap) && setpointPosition.has_value();
     // Profile velocities in controller units (rotations/s, or meters/s when linear).
     double curVel = 0.0;
     if (hasTrap) {
@@ -482,9 +505,9 @@ void SmartMotorController::IterateClosedLoopController() {
           wpi::units::turn_t{nextTrap.position}, wpi::units::turns_per_second_t{nextTrap.velocity}};
     }
   }
-  // Without a setpoint there is no profile step, so the profile follows the mechanism, and the
-  // next setpoint is profiled from where it is.
-  if (!setpointPosition && !setpointVelocity) ResetProfileStates();
+  // Without a profile step the profile follows the mechanism, and the next setpoint is profiled from
+  // where it is.
+  if (!setpointPosition && !velocityTrapezoidalProfile) ResetProfileStates();
 
   // Feedforward force supplied to SetVelocity(velocity, force).
   if (setpointVelocity && setpointFeedforwardForce) {

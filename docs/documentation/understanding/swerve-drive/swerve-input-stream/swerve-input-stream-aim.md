@@ -22,6 +22,36 @@ A stream is always in exactly one of four modes: `ANGULAR_VELOCITY` (the default
 [`SwerveInputStream`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-input-stream) used to have a `DRIVE_TO_POSE` mode and a matching `atTargetPose(...)` method; both have been removed. Use [`SwerveDrive.driveToPose(...)`](../auto-align-and-paths.md#auto-align) for auto-align instead.
 {% endhint %}
 
+## See each mode
+
+The left stick drives the robot around the same circle every time. Only the way the robot turns changes.
+
+{% tabs %}
+{% tab title="ANGULAR_VELOCITY" %}
+**The right stick sets how fast the robot turns.** Let go, and it stops turning.
+
+<figure><img src="../../../.gitbook/assets/swerve-mode-angular-velocity.gif" alt="The controller, the field and the wheels side by side in AdvantageScope. The robot drives in a circle in front of the blue hub. It turns left while the right stick is pushed left, stops turning when the stick is let go, and turns right while it is pushed right"><figcaption><p><code>ANGULAR_VELOCITY</code>: the default.</p></figcaption></figure>
+{% endtab %}
+
+{% tab title="HEADING" %}
+**The right stick points where the robot should face.** Here, holding A turns the mode on.
+
+<figure><img src="../../../.gitbook/assets/swerve-mode-heading.gif" alt="The controller, the field and the wheels side by side in AdvantageScope. The robot drives in a circle with A held. The right stick points up, left, down, right and up again, and the robot turns to face the same way each time"><figcaption><p><code>HEADING</code>, from <code>withHeadingControl</code>.</p></figcaption></figure>
+{% endtab %}
+
+{% tab title="AIM" %}
+**The robot keeps facing a target,** here the blue hub on the 2026 field. The right stick does nothing. Here, holding the right bumper turns the mode on.
+
+<figure><img src="../../../.gitbook/assets/swerve-mode-aim.gif" alt="The controller, the field and the wheels side by side in AdvantageScope. The robot drives in a circle with the right bumper held. A yellow line runs from the robot to the blue hub, and the front of the robot stays on that line, even while the right stick is wiggled"><figcaption><p><code>AIM</code>, from <code>withAim</code>. The yellow line points at the hub.</p></figcaption></figure>
+{% endtab %}
+
+{% tab title="TRANSLATION_ONLY" %}
+**The robot keeps the heading it had.** The right stick does nothing. Here, pressing the left stick in turns the mode on.
+
+<figure><img src="../../../.gitbook/assets/swerve-mode-translation-only.gif" alt="The controller, the field and the wheels side by side in AdvantageScope. The robot drives in a circle with the left stick pressed in. It stays turned about 30 degrees to the left the whole time, even while the right stick is wiggled"><figcaption><p><code>TRANSLATION_ONLY</code>, from <code>withTranslationOnly</code>.</p></figcaption></figure>
+{% endtab %}
+{% endtabs %}
+
 ## Heading-snap control
 
 ### `withHeadingControl`

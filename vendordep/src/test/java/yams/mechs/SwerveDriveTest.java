@@ -987,6 +987,23 @@ public class SwerveDriveTest {
     tuning.getEntry("autoalign/enabled").setBoolean(false);
   }
 
+  @Test
+  void autoAlignTuningDrivesTowardTheTargetAtAnyHeading() {
+    NetworkTable tuning = buildForTuning(kTalonFXDriveSparkMaxAzimuth);
+    drive.resetOdometry(new Pose2d(1, 1, Rotation2d.fromDegrees(90)));
+    tuning.getEntry("autoalign/setpoint/x").setDouble(3);
+    tuning.getEntry("autoalign/setpoint/y").setDouble(1);
+    tuning.getEntry("autoalign/setpoint/rot").setDouble(90);
+    tuning.getEntry("autoalign/enabled").setBoolean(true);
+    tuneFor(0.04);
+    // The target is to the robot's right.
+    ChassisVelocities speeds = drive.getDesiredChassisSpeeds();
+    assertEquals(0, speeds.vx, 0.05, "robot relative forward speed");
+    assertTrue(speeds.vy < -0.1, "drives to the robot's right, not " + speeds.vy);
+    tuning.getEntry("autoalign/enabled").setBoolean(false);
+    tuneFor(0.04);
+  }
+
   @ParameterizedTest(name = "{0}")
   @MethodSource("layouts")
   void closedLoopPeriodIsWhereTheClosedLoopRuns(Layout layout) {

@@ -322,7 +322,6 @@ class NovaWrapper : public SmartMotorController {
   std::optional<thrifty::MotorSim> m_externalEncoderSim;
   math::DerivativeTimeFilter m_accelFilter{20_ms};
 
-  std::optional<wpi::util::Alert> m_systemCoreClosedLoopAlert;
   /**
    * Set while a feedforward isn't applied on the Nova because there is no trapezoidal profile, so
    * the SystemCore runs the closed loop and feedforward instead.
