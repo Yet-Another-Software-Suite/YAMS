@@ -569,9 +569,11 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
             rev::spark::FeedbackSensor::kDetachedAbsoluteEncoder);
       // The simulated detached encoder reports within its range: 0.7 rotations -> -0.3.
       smc->SetEncoderPosition(0.7_tr);
+      smc->SimIterate();
       CHECK(smc->GetMechanismPosition().value() == Catch::Approx(-0.3).margin(1e-6));
       // The range is [-0.5, 0.5): its top reads as its bottom.
       smc->SetEncoderPosition(0.5_tr);
+      smc->SimIterate();
       CHECK(smc->GetMechanismPosition().value() == Catch::Approx(-0.5).margin(1e-6));
     }
     ResetSpark(*spark);
@@ -586,10 +588,13 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
       // A detached encoder reads [0, 1) rotations: 0 at 0 and after a whole rotation, never 1,
       // which is a mechanism at 0 degrees reading 360.
       smc.SetEncoderPosition(0_tr);
+      smc.SimIterate();
       CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.0).margin(1e-6));
       smc.SetEncoderPosition(1_tr);
+      smc.SimIterate();
       CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.0).margin(1e-6));
       smc.SetEncoderPosition(-0.25_tr);
+      smc.SimIterate();
       CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.75).margin(1e-6));
     }
     ResetSpark(*spark);
