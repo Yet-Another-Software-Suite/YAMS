@@ -378,26 +378,16 @@ public class ContinuousWrappingTest {
             new Case(
                 "SparkMax" + throughBoreSuffix,
                 controller,
-                cfg -> {
-                  final SparkMax spark = DeviceCreator.createSparkMax();
-                  return new SparkWrapper(
-                      spark,
-                      DCMotor.getNeo(1),
-                      ThroughBoreEncoderTest.withThroughBore(spark, connection, cfg)
-                          .withUseExternalFeedbackEncoder(true));
-                }));
+                cfg ->
+                    throughBore(
+                        DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg, connection)));
         cases.add(
             new Case(
                 "SparkFlex" + throughBoreSuffix,
                 controller,
-                cfg -> {
-                  final SparkFlex spark = DeviceCreator.createSparkFlex();
-                  return new SparkWrapper(
-                      spark,
-                      DCMotor.getNeoVortex(1),
-                      ThroughBoreEncoderTest.withThroughBore(spark, connection, cfg)
-                          .withUseExternalFeedbackEncoder(true));
-                }));
+                cfg ->
+                    throughBore(
+                        DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg, connection)));
       }
       // A Nova with a quadrature encoder on its data port, which is not absolute, or a Thrifty CAN
       // QuadratureEncoder.
@@ -465,7 +455,25 @@ public class ContinuousWrappingTest {
         spark, motor, attachedEncoder ? withEncoder(cfg, spark.getAbsoluteEncoder()) : cfg);
   }
 
-  /** Whether the closed loop controller runs on the SystemCore on a Nova: an exponential profile or an LQR. */
+  /** A SPARK closing the loop on a Through Bore encoder, mounted on the mechanism. */
+  private static SmartMotorController throughBore(
+      SparkExtended spark,
+      DCMotor motor,
+      SmartMotorControllerConfig cfg,
+      ThroughBoreEncoderTest.Connection connection) {
+    ThroughBoreEncoderTest.withThroughBore(spark, connection, cfg)
+        .withUseExternalFeedbackEncoder(true);
+    try {
+      return new SparkWrapper(spark, motor, cfg);
+    } catch (RuntimeException e) {
+      // The SPARK rejected the config; release it for the tests after this one.
+      CommandScheduler.getInstance().unregisterSubsystem(cfg.getSubsystem());
+      ThroughBoreEncoderTest.closeDevices(spark, cfg.getExternalEncoder().orElse(null));
+      throw e;
+    }
+  }
+
+  /** Whether the closed loop controller runs on the SystemCore on a Nova or a SPARK: an exponential profile or an LQR. */
   private static boolean systemCore(Controller controller) {
     return controller == Controller.EXPONENTIAL_PROFILE || controller == Controller.LQR;
   }
@@ -668,8 +676,32 @@ public class ContinuousWrappingTest {
     return MathUtil.inputModulus(actual.in(Degrees) - expected.in(Degrees), -180, 180);
   }
 
+  /** The cases REVLib can simulate. */
+  private static Stream<Case> supportedCases() {
+    return createControllers().filter(testCase -> !(testCase.name().endsWith("CAN Through Bore") && !systemCore(testCase.controller())));
+  }
+
+  /** The cases REVLib cannot simulate; see {@link AbsoluteEncoderCases#unsupported}. */
+  private static Stream<Case> unsupportedCases() {
+    return createControllers().filter(testCase -> testCase.name().endsWith("CAN Through Bore") && !systemCore(testCase.controller()));
+  }
+
+  /** A SPARK cannot run its own closed loop on a detached encoder in simulation, so YAMS throws. */
   @ParameterizedTest(name = "{0}")
-  @MethodSource("createControllers")
+  @MethodSource("unsupportedCases")
+  void detachedEncoderFeedbackIsUnsupportedInSimulation(Case testCase) {
+    final String name = testCase.name();
+    assertThrows(
+        UnsupportedOperationException.class,
+        () ->
+            testCase
+                .create()
+                .apply(config("ContinuousWrappingTest " + name, testCase.controller())),
+        name + ": REVLib does not simulate detached encoders");
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("supportedCases")
   void crossesTheWrappingPointTheShortWay(Case testCase) {
     final String name = testCase.name();
     final SmartMotorController smc =

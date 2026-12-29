@@ -21,7 +21,8 @@ Checks `withExternalEncoderZeroOffset`: the zero offset is the angle the absolut
 
 ## Tests
 
-* **`encoderReadsZeroWhereTheMechanismIsAtZero`**: runs on each of the 11 absolute encoders under each of the 4 controllers: 44 cases.
+* **`detachedEncoderFeedbackIsUnsupportedInSimulation`**: A SPARK reading its encoder over CAN, under a PID or a trapezoidal profile, throws an `UnsupportedOperationException` in simulation, as REVLib does not simulate the encoder in Java yet ([#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365)). 4 cases.
+* **`encoderReadsZeroWhereTheMechanismIsAtZero`**: runs on each of the 11 absolute encoders under each of the 4 controllers, except the 4 cases above: 40 cases.
   * The encoder holds the 40° offset in its own terms:
     * a CANcoder's `MagnetOffset`
     * a CANdi's PWM1 `AbsoluteSensorOffset`

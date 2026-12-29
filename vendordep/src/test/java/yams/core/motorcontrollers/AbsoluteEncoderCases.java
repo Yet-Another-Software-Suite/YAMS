@@ -193,6 +193,16 @@ final class AbsoluteEncoderCases {
   }
 
   /**
+   * Whether REVLib cannot simulate the case: a SPARK running its own closed loop on a detached
+   * encoder, which YAMS throws an {@link UnsupportedOperationException} for. See
+   * https://github.com/Yet-Another-Software-Suite/YAMS/issues/365
+   */
+  static boolean unsupported(QuadratureEncoder encoder, Controller controller) {
+    return (encoder == QuadratureEncoder.SPARK_MAX_CAN || encoder == QuadratureEncoder.SPARK_FLEX_CAN)
+        && (controller == Controller.PID || controller == Controller.TRAPEZOIDAL_PROFILE);
+  }
+
+  /**
    * Create the motor controller and its encoder, closing the loop on the encoder.
    *
    * @param encoder        QuadratureEncoder.
@@ -214,11 +224,18 @@ final class AbsoluteEncoderCases {
             encoder == QuadratureEncoder.SPARK_MAX_CAN || encoder == QuadratureEncoder.SPARK_FLEX_CAN
                 ? DeviceCreator.createDetachedEncoder()
                 : spark.getAbsoluteEncoder();
-        yield new SparkWrapper(
-            spark,
-            flex ? DCMotor.getNeoVortex(1) : DCMotor.getNeo(1),
-            encoderOptions.apply(
-                config.withExternalEncoder(absoluteEncoder).withUseExternalFeedbackEncoder(true)));
+        try {
+          yield new SparkWrapper(
+              spark,
+              flex ? DCMotor.getNeoVortex(1) : DCMotor.getNeo(1),
+              encoderOptions.apply(
+                  config.withExternalEncoder(absoluteEncoder).withUseExternalFeedbackEncoder(true)));
+        } catch (RuntimeException e) {
+          // The SPARK rejected the config; release it for the tests after this one.
+          CommandScheduler.getInstance().unregisterSubsystem(config.getSubsystem());
+          ThroughBoreEncoderTest.closeDevices(spark, absoluteEncoder);
+          throw e;
+        }
       }
       case TALONFX_CANCODER, TALONFX_CANDI -> {
         final TalonFX talon = DeviceCreator.createTalonFX();

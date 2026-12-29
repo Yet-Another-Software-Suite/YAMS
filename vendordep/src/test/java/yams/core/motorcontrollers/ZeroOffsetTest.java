@@ -152,8 +152,33 @@ public class ZeroOffsetTest {
     }
   }
 
+  /** The cases REVLib can simulate. */
+  private static Stream<Case> supportedCases() {
+    return createCases().filter(testCase -> !AbsoluteEncoderCases.unsupported(testCase.encoder(), testCase.controller()));
+  }
+
+  /** The cases REVLib cannot simulate; see {@link AbsoluteEncoderCases#unsupported}. */
+  private static Stream<Case> unsupportedCases() {
+    return createCases().filter(testCase -> AbsoluteEncoderCases.unsupported(testCase.encoder(), testCase.controller()));
+  }
+
+  /** A SPARK cannot run its own closed loop on a detached encoder in simulation, so YAMS throws. */
   @ParameterizedTest(name = "{0}")
-  @MethodSource("createCases")
+  @MethodSource("unsupportedCases")
+  void detachedEncoderFeedbackIsUnsupportedInSimulation(Case testCase) {
+    final String name = testCase.toString();
+    assertThrows(
+        UnsupportedOperationException.class,
+        () ->
+            AbsoluteEncoderCases.create(
+                testCase.encoder(),
+                AbsoluteEncoderCases.config("ZeroOffsetTest " + name, testCase.controller()),
+                config -> config.withExternalEncoderZeroOffset(kZeroOffset)),
+        name + ": REVLib does not simulate detached encoders");
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("supportedCases")
   void encoderReadsZeroWhereTheMechanismIsAtZero(Case testCase) throws InterruptedException {
     final String name = testCase.name();
     final SmartMotorController smc =

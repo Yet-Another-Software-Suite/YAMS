@@ -60,6 +60,12 @@ Set the wrapping range when the mechanism must read across the point where `[0, 
 * the SPARK Flex external encoder (quadrature, with counts per revolution from the vendor config)
 * an encoder the SPARK reads over CAN (a REVLib `DetachedEncoder`)
 
+{% hint style="warning" %}
+**Simulation only:** a SPARK can't run a PID or trapezoidal profile on a `DetachedEncoder` yet, as REVLib doesn't simulate the encoder in Java. YAMS throws an `UnsupportedOperationException`. See [#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365).
+
+Until then, use `.withUseExternalFeedbackEncoder(RobotBase.isReal())`. The simulated SPARK then uses the motor's own encoder.
+{% endhint %}
+
 **Configuration persistence.** YAMS applies the SPARK configuration on construction using `SparkBase.configure()`. Safe parameters are reset first when [`withResetPreviousConfig(true)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withResetPreviousConfig%28boolean%29) (the default). Settings are burned to flash with `PersistMode.kPersistParameters` only while the robot is disabled; configuration changes made while enabled are not persisted.
 
 **NEO 550 safety.** [`checkConfigSafety()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html#checkConfigSafety%28%29) throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html) if no stator current limit is set for a NEO 550, or if the limit exceeds 40A.

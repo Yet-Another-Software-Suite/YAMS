@@ -771,6 +771,8 @@ public class SparkWrapper extends SmartMotorController {
    * @throws IllegalArgumentException if the external encoder is not a SparkAbsoluteEncoder.
    * @throws IllegalArgumentException if a follower is not a SparkMax or SparkFlex.
    * @throws IllegalArgumentException if relative encoder inversion is configured.
+   * @throws UnsupportedOperationException in simulation, if the SPARK would run its closed loop on a
+   *                                       detached encoder, which REVLib does not simulate in Java.
    */
   @Override
   public boolean applyConfig(SmartMotorControllerConfig<?> config) {
@@ -1012,6 +1014,11 @@ public class SparkWrapper extends SmartMotorController {
         detachedEncoder.configure(detachedEncoderConfig, ResetMode.kNoResetSafeParameters);
 
         if (useExternalEncoder) {
+          // REVLib does not simulate detached encoders in Java, so a simulated SPARK would never see the mechanism
+          // move and would keep driving. See https://github.com/Yet-Another-Software-Suite/YAMS/issues/365
+          if (RobotBase.isSimulation() && config.getMotorControllerMode() == ControlMode.CLOSED_LOOP && m_expoProfile.isEmpty() && !usesSystemCoreController()) {
+            throw new UnsupportedOperationException("[ERROR] " + getName() + ": REVLib 2027.0.0-beta-1 cannot simulate a SPARK's closed loop on a detached encoder in Java. Use .withUseExternalFeedbackEncoder(RobotBase.isReal()) until it does. See https://github.com/Yet-Another-Software-Suite/YAMS/issues/365");
+          }
           m_sparkBaseConfig.closedLoop.feedbackSensor(FeedbackSensor.kDetachedAbsoluteEncoder, detachedEncoder);
         }
       } else {

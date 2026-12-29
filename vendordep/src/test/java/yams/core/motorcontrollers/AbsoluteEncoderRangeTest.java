@@ -4,6 +4,7 @@
 package yams.core.motorcontrollers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Rotations;
@@ -168,8 +169,35 @@ public class AbsoluteEncoderRangeTest {
     }
   }
 
+  /** The cases REVLib can simulate. */
+  private static Stream<Case> supportedCases() {
+    return createCases().filter(testCase -> !AbsoluteEncoderCases.unsupported(testCase.encoder(), testCase.controller()));
+  }
+
+  /** The cases REVLib cannot simulate; see {@link AbsoluteEncoderCases#unsupported}. */
+  private static Stream<Case> unsupportedCases() {
+    return createCases().filter(testCase -> AbsoluteEncoderCases.unsupported(testCase.encoder(), testCase.controller()));
+  }
+
+  /** A SPARK cannot run its own closed loop on a detached encoder in simulation, so YAMS throws. */
   @ParameterizedTest(name = "{0}")
-  @MethodSource("createCases")
+  @MethodSource("unsupportedCases")
+  void detachedEncoderFeedbackIsUnsupportedInSimulation(Case testCase) {
+    final String name = testCase.toString();
+    assertThrows(
+        UnsupportedOperationException.class,
+        () ->
+            AbsoluteEncoderCases.create(
+                testCase.encoder(),
+                AbsoluteEncoderCases.config("AbsoluteEncoderRangeTest " + name, testCase.controller()),
+                config ->
+                    config.withContinuousWrapping(
+                        testCase.wrappingMax().minus(Rotations.of(1)), testCase.wrappingMax())),
+        name + ": REVLib does not simulate detached encoders");
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("supportedCases")
   void encoderReportsAnglesInTheWrappingRange(Case testCase) throws InterruptedException {
     final String name = testCase.name();
     final SmartMotorController smc =

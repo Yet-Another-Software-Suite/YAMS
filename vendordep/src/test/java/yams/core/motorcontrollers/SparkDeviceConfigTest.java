@@ -238,7 +238,9 @@ public class SparkDeviceConfigTest {
             sparkMax,
             DCMotor.getNeo(1),
             baseConfig("detached zero", new MechanismGearing(GearBox.fromReductionStages(1)))
-                .withExternalEncoder(encoder));
+                .withExternalEncoder(encoder)
+                // A SPARK cannot close its loop on one in simulation: YAMS issue 365.
+                .withUseExternalFeedbackEncoder(false));
     ((SmartMotorControllerTestSubsystem)
             ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
         .setSMC(smc);
