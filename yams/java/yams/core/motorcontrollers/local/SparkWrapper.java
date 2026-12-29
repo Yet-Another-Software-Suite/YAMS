@@ -808,15 +808,7 @@ public class SparkWrapper extends SmartMotorController {
     m_config.getTrapezoidProfile().ifPresent(trapProfile -> {
       m_trapezoidProfile = Optional.of(new TrapezoidProfile(trapProfile));
       m_sparkBaseConfig.closedLoop.maxMotion.positionMode(MAXMotionPositionMode.kMAXMotionTrapezoidal);
-      if (m_config.getVelocityTrapezoidalProfileInUse()) {
-        // maxVelocity == maxAcceleration
-        // maxAcceleration == maxJerk, which MAXMotion doesn't have.
-        if (m_config.getLinearClosedLoopControllerUse()) {
-          m_sparkBaseConfig.closedLoop.maxMotion.maxAcceleration(m_config.convertToMechanism(MetersPerSecondPerSecond.of(trapProfile.maxVelocity)).times(m_mechanismToFeedbackSensorRatio).in(RPM.per(Second)));
-        } else {
-          m_sparkBaseConfig.closedLoop.maxMotion.maxAcceleration(RotationsPerSecondPerSecond.of(trapProfile.maxVelocity * m_mechanismToFeedbackSensorRatio).in(RPM.per(Second)));
-        }
-      } else if (m_config.getLinearClosedLoopControllerUse()) {
+      if (m_config.getLinearClosedLoopControllerUse()) {
         m_sparkBaseConfig.closedLoop.maxMotion.cruiseVelocity(m_config.convertToMechanism(MetersPerSecond.of(trapProfile.maxVelocity)).times(m_mechanismToFeedbackSensorRatio).in(RPM)).maxAcceleration(m_config.convertToMechanism(MetersPerSecondPerSecond.of(trapProfile.maxAcceleration)).times(m_mechanismToFeedbackSensorRatio).in(
             RPM.per(Second)));
       } else {
@@ -1082,6 +1074,11 @@ public class SparkWrapper extends SmartMotorController {
 
     if (config.getExternalEncoderGearing().isPresent() && config.getExternalEncoder().isEmpty() && !useExternalEncoder) {
       throw new SmartMotorControllerConfigurationException("External encoder gearing is not supported when there is no external encoder", "External encoder gearing could not be set", "withExternalEncoderGearing");
+    }
+
+    // MAXMotion has no jerk limit; the SystemCore's closed loop does.
+    if (config.getTrapezoidProfile().isPresent() && config.getVelocityTrapezoidalProfileInUse() && !usesSystemCoreController()) {
+      throw new SmartMotorControllerConfigurationException("Jerk is not supported by the SPARK's closed loop controller", "Velocity trapezoidal profile could not be applied", "withTrapezoidalProfile(maxVelocity, maxAcceleration)");
     }
 
     if (config.getClosedLoopControlPeriod().isPresent() && m_expoProfile.isEmpty() && !usesSystemCoreController()) {

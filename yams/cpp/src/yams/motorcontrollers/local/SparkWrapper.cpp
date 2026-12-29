@@ -608,6 +608,12 @@ bool SparkWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
   }
   LoadLooselyCoupledFollowers();
 
+  // MAXMotion has no jerk limit; the SystemCore's closed loop does.
+  if (hasTrap && config.GetVelocityTrapezoidalProfileInUse() && !UsesSystemCoreController())
+    throw exceptions::SmartMotorControllerConfigurationException(
+        "Jerk is not supported by the SPARK's closed loop controller",
+        "Velocity trapezoidal profile could not be applied",
+        "WithTrapezoidProfile(maxVelocity, maxAcceleration)");
   if (config.GetClosedLoopControlPeriod() && !hasExpo && !UsesSystemCoreController())
     throw exceptions::SmartMotorControllerConfigurationException(
         "Closed loop control period is unsupported without Exponential Profiles",

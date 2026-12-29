@@ -175,14 +175,19 @@ public class FeedforwardTest {
     }
   }
 
-  /** Every motor controller, with each form of a profile. */
+  /** Every motor controller, with each form of a profile. A SPARK takes no jerk limit. */
   private static Stream<Arguments> controllersWithEachProfileForm() {
-    return controllers().flatMap(c -> Stream.of(Arguments.of(c, false), Arguments.of(c, true)));
+    return controllers()
+        .flatMap(
+            c ->
+                c.name().startsWith("Spark")
+                    ? Stream.of(Arguments.of(c, false))
+                    : Stream.of(Arguments.of(c, false), Arguments.of(c, true)));
   }
 
   /**
    * kV applies to a velocity setpoint with either form of a profile. It speeds up at a maximum
-   * acceleration and jerk on every motor controller, and at a maximum velocity and acceleration where
+   * acceleration and jerk on every motor controller that takes them, and at a maximum velocity and acceleration where
    * the motor controller profiles it: the SystemCore, for a Nova or an A301, goes straight to it.
    */
   @ParameterizedTest(name = "{0}, acceleration and jerk {1}")

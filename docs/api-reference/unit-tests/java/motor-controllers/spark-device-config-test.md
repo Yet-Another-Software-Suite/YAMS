@@ -16,7 +16,7 @@ Checks that values [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams/
 * **`softLimitsAreInFeedbackSensorRotations`**: Soft limits of -0.5 and 0.75 mechanism rotations reach the SPARK as 12 times those values. `setMechanismLimits`, `setMechanismUpperLimit` and `setMechanismLowerLimit` update the SPARK the same way.
 * **`linearSoftLimitsAreInFeedbackSensorRotations`**: With a 0.2m mechanism circumference, soft limits of -0.1m and 0.2m reach the SPARK as meters / circumference x 12. `setMeasurementUpperLimit` and `setMeasurementLowerLimit` update the SPARK the same way.
 * **`setEncoderPositionSendsTheAbsoluteEncoderZeroOffset`**: With the SPARK's absolute encoder as the external encoder (1:1 gearing), the zero offset starts at 0. After `setEncoderPosition(-0.3 rotations)` it is the old mechanism position minus -0.3.
-* **`velocityProfileLimitsTheAcceleration`**: With a velocity profile of 10 rotations per second squared and 100 per second cubed, MAXMotion's maximum acceleration is the 10, in RPM/s of the motor. Tuning the jerk to 50 and the acceleration to 7 sends the 7, and keeps both in the config.
+* **`jerkNeedsTheSystemCoreClosedLoop`**: A velocity profile with a maximum jerk throws `SmartMotorControllerConfigurationException`, as MAXMotion has no jerk limit. With an ADRC, which runs on the SystemCore, it is accepted.
 * **`temperatureCutoffNeedsTheSystemCoreClosedLoop`**: A temperature cutoff with a trapezoidal profile (which runs on the SPARK) throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html). With an exponential profile (which runs on the SystemCore) it is accepted and the config reports 80 °C.
 
 ## Run it

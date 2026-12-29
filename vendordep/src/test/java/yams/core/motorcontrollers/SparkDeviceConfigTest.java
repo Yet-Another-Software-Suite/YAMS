@@ -7,9 +7,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.wpilib.units.Units.Celsius;
+import static org.wpilib.units.Units.KilogramSquareMeters;
 import static org.wpilib.units.Units.RotationsPerSecond;
 import static org.wpilib.units.Units.RotationsPerSecondPerSecond;
 import static org.wpilib.units.Units.Second;
+import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Meters;
@@ -31,6 +33,7 @@ import yams.commands2.telemetry.SmartMotorControllerCommandRegistry;
 import yams.core.exceptions.SmartMotorControllerConfigurationException;
 import yams.core.gearing.GearBox;
 import yams.core.gearing.MechanismGearing;
+import yams.core.math.ADRCConfig;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.SparkWrapper;
@@ -196,34 +199,43 @@ public class SparkDeviceConfigTest {
     }
   }
 
-  /** MAXMotion's maximum acceleration is a velocity profile's acceleration, never its jerk. */
+  /**
+   * MAXMotion has no jerk limit, so a SPARK must reject a profile with one, and accept it with an
+   * ADRC, which runs on the SystemCore.
+   */
   @Test
-  void velocityProfileLimitsTheAcceleration() throws InterruptedException {
-    final SparkMax sparkMax = DeviceCreator.createSparkMax();
+  void jerkNeedsTheSystemCoreClosedLoop() {
+    final SparkMax spark = DeviceCreator.createSparkMax();
+    assertThrows(
+        SmartMotorControllerConfigurationException.class,
+        () ->
+            new SparkWrapper(
+                spark,
+                DCMotor.getNEO(1),
+                baseConfig("jerk", kGearing)
+                    .withTrapezoidalProfile(
+                        RotationsPerSecondPerSecond.of(10), RotationsPerSecondPerSecond.per(Second).of(100))),
+        "MAXMotion has no jerk limit");
+    spark.configure(
+        new SparkMaxConfig(), ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
+    spark.close();
+
+    final SparkMax adrcSpark = DeviceCreator.createSparkMax();
     final SmartMotorController smc =
         new SparkWrapper(
-            sparkMax,
+            adrcSpark,
             DCMotor.getNEO(1),
-            baseConfig("velocity profile", kGearing)
+            baseConfig("jerk adrc", kGearing)
+                .withMomentOfInertia(KilogramSquareMeters.of(0.01))
+                .withADRCController(
+                    new ADRCConfig().withSystemOrder(ADRCConfig.SystemOrder.FIRST).withSettlingTime(Seconds.of(0.15)))
                 .withTrapezoidalProfile(
                     RotationsPerSecondPerSecond.of(10), RotationsPerSecondPerSecond.per(Second).of(100)));
     ((SmartMotorControllerTestSubsystem)
             ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
         .setSMC(smc);
-    try {
-      final var maxMotion = sparkMax.configAccessor.closedLoop.maxMotion;
-      // In RPM/s of the feedback sensor.
-      assertDevice(10 * kRatio * 60, maxMotion::getMaxAcceleration, "applied acceleration");
-
-      smc.setMotionProfileMaxJerk(RotationsPerSecondPerSecond.per(Second).of(50));
-      smc.setMotionProfileMaxAcceleration(RotationsPerSecondPerSecond.of(7));
-      assertDevice(7 * kRatio * 60, maxMotion::getMaxAcceleration, "tuned acceleration");
-      final var constraints = smc.getConfig().getTrapezoidProfile().orElseThrow();
-      assertEquals(7, constraints.maxVelocity, 1e-9, "the config's acceleration");
-      assertEquals(50, constraints.maxAcceleration, 1e-9, "the config's jerk");
-    } finally {
-      close(smc, sparkMax);
-    }
+    assertTrue(smc.getConfig().getVelocityTrapezoidalProfileInUse());
+    close(smc, adrcSpark);
   }
 
   /**
