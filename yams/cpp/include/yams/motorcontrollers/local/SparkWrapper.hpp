@@ -19,7 +19,6 @@
 #include <rev/sim/SparkExternalEncoderSim.h>
 #include <rev/sim/SparkMaxAlternateEncoderSim.h>
 
-#include <cstdint>
 #include <functional>
 #include <memory>
 #include <optional>
@@ -506,18 +505,6 @@ class SparkWrapper : public SmartMotorController {
    * on the robot, since kCos is 0 in simulation.
    */
   void IterateSimulatedArmGravity();
-  /**
-   * Gravity feedforward an arm needs in simulation: kG times the cosine of the arm's angle, which
-   * the SPARK's kCos adds on the robot. 0 on the robot or without an arm feedforward.
-   */
-  wpi::units::volt_t GetSimulatedArmGravity();
-  /**
-   * Send the SPARK a position setpoint, with an arm's gravity feedforward in simulation. Every
-   * setpoint carries it, since the SPARK holds the feedforward of the last one it was sent.
-   */
-  void SendPositionSetpoint(wpi::units::turn_t angle);
-  /** Set the count of the motor's encoder, in motor rotations. */
-  void SetRelativeEncoderPosition(double rotations);
   /** Whether simulation emulates MAXMotion position control (REVLib's sim does not). */
   bool SimulatingMaxMotion() const;
   /** Whether an (angular or linear) exponential profile is configured. */
