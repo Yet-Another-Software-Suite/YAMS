@@ -871,7 +871,6 @@ public class TalonFXSWrapper extends SmartMotorController {
       if (m_adrc.isEmpty() && m_config.getClosedLoopTolerance().isPresent()) {
         throw new IllegalArgumentException("[ERROR] Cannot set closed-loop controller error tolerance on " + (config.getTelemetryName().isPresent() ? getName() : "TalonFX(" + m_talonfxs.getDeviceID() + ")"));
       }
-      // Not running yet, so this only reads the options it applies, which the config checks are used.
       iterateClosedLoopController();
       setupClosedLoopController();
     }

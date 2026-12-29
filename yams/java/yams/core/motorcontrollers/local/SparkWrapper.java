@@ -807,18 +807,20 @@ public class SparkWrapper extends SmartMotorController {
     });
     m_config.getTrapezoidProfile().ifPresent(trapProfile -> {
       m_trapezoidProfile = Optional.of(new TrapezoidProfile(trapProfile));
-      // The constraints in rotations: a position profile's velocity and acceleration, or a velocity
-      // profile's acceleration and jerk.
-      final double rotationsPerUnit = (m_config.getLinearClosedLoopControllerUse() ? m_config.convertToMechanism(Meters.of(1)).in(Rotations) : 1) * m_mechanismToFeedbackSensorRatio;
-      final double first = trapProfile.maxVelocity * rotationsPerUnit;
-      final double second = trapProfile.maxAcceleration * rotationsPerUnit;
+      m_sparkBaseConfig.closedLoop.maxMotion.positionMode(MAXMotionPositionMode.kMAXMotionTrapezoidal);
       if (m_config.getVelocityTrapezoidalProfileInUse()) {
-        // MAXMotion velocity control limits the acceleration; it has no jerk limit.
-        m_sparkBaseConfig.closedLoop.maxMotion.maxAcceleration(RotationsPerSecondPerSecond.of(first).in(RPM.per(Second)));
+        // maxVelocity == maxAcceleration
+        // maxAcceleration == maxJerk, which MAXMotion doesn't have.
+        if (m_config.getLinearClosedLoopControllerUse()) {
+          m_sparkBaseConfig.closedLoop.maxMotion.maxAcceleration(m_config.convertToMechanism(MetersPerSecondPerSecond.of(trapProfile.maxVelocity)).times(m_mechanismToFeedbackSensorRatio).in(RPM.per(Second)));
+        } else {
+          m_sparkBaseConfig.closedLoop.maxMotion.maxAcceleration(RotationsPerSecondPerSecond.of(trapProfile.maxVelocity * m_mechanismToFeedbackSensorRatio).in(RPM.per(Second)));
+        }
+      } else if (m_config.getLinearClosedLoopControllerUse()) {
+        m_sparkBaseConfig.closedLoop.maxMotion.cruiseVelocity(m_config.convertToMechanism(MetersPerSecond.of(trapProfile.maxVelocity)).times(m_mechanismToFeedbackSensorRatio).in(RPM)).maxAcceleration(m_config.convertToMechanism(MetersPerSecondPerSecond.of(trapProfile.maxAcceleration)).times(m_mechanismToFeedbackSensorRatio).in(
+            RPM.per(Second)));
       } else {
-        m_sparkBaseConfig.closedLoop.maxMotion.positionMode(MAXMotionPositionMode.kMAXMotionTrapezoidal)
-            .cruiseVelocity(RotationsPerSecond.of(first).in(RPM))
-            .maxAcceleration(RotationsPerSecondPerSecond.of(second).in(RPM.per(Second)));
+        m_sparkBaseConfig.closedLoop.maxMotion.cruiseVelocity(RotationsPerSecond.of(trapProfile.maxVelocity * m_mechanismToFeedbackSensorRatio).in(RPM)).maxAcceleration(RotationsPerSecondPerSecond.of(trapProfile.maxAcceleration * m_mechanismToFeedbackSensorRatio).in(RPM.per(Second)));
       }
       m_positionControlType = ControlType.kMAXMotionPositionControl;
       m_velocityControlType = ControlType.kMAXMotionVelocityControl;
@@ -833,7 +835,6 @@ public class SparkWrapper extends SmartMotorController {
     // Handle closed loop controller thread
     teardownClosedLoopController();
     if (m_expoProfile.isPresent() || usesSystemCoreController()) {
-      // Not running yet, so this only reads the options it applies, which the config checks are used.
       iterateClosedLoopController();
       setupClosedLoopController();
     }
