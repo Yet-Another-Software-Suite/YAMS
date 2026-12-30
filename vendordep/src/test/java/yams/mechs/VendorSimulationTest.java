@@ -16,8 +16,8 @@ import static org.wpilib.units.Units.Volts;
 
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.hardware.TalonFXS;
-// import com.revrobotics.spark.SparkFlex; // Needs REVLib
-// import com.revrobotics.spark.SparkMax; // Needs REVLib
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkMax;
 import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.List;
@@ -46,7 +46,7 @@ import yams.core.motorcontrollers.SimSupplier;
 import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.motorcontrollers.remote.TalonFXSWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.motorcontrollers.simulation.BatterySim;
@@ -130,14 +130,10 @@ public class VendorSimulationTest {
 
   private static Stream<Arguments> vendorSimulated() {
     return Arrays.stream(new Arguments[] {
-      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of("SPARK MAX", (Function<SmartMotorControllerConfig, SmartMotorController>)
-          // cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)),
-      // End of what needs REVLib.
-      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-      // Arguments.of("SPARK Flex", (Function<SmartMotorControllerConfig, SmartMotorController>)
-          // cfg -> new SparkWrapper(DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg)),
-      // End of what needs REVLib.
+      Arguments.of("SPARK MAX", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg)),
+      Arguments.of("SPARK Flex", (Function<SmartMotorControllerConfig, SmartMotorController>)
+          cfg -> new SparkWrapper(DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg)),
       // Phoenix runs a Talon's simulation in real time.
       Arguments.of("TalonFX", (Function<SmartMotorControllerConfig, SmartMotorController>)
           cfg -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg)),
@@ -202,9 +198,10 @@ public class VendorSimulationTest {
       pivot(smc);
       double degrees = runAtVoltage(smc, 2, 0.5, () -> {});
       assertTrue(degrees > 10, name + ": pivot did not move, at " + degrees + "°");
-      // The encoder the motor controller reports comes from its vendor simulation.
-      assertEquals(degrees, smc.getMechanismPosition().in(Degrees), 1, name + ": encoder position");
       double velocity = mechanism(smc).getMechanismVelocity().in(DegreesPerSecond);
+      // The encoder the motor controller reports comes from its vendor simulation. A simulated SPARK
+      // turns its encoder on at this velocity until the next 20 ms loop steps the pivot.
+      assertEquals(degrees, smc.getMechanismPosition().in(Degrees), 1 + Math.abs(velocity) * 0.02, name + ": encoder position");
       assertEquals(velocity, smc.getMechanismVelocity().in(DegreesPerSecond), Math.abs(velocity) * 0.05 + 2,
           name + ": encoder velocity");
     } finally {
@@ -283,12 +280,10 @@ public class VendorSimulationTest {
       DCMotor motor) {}
 
   private static final List<Vendor> VENDORS = List.of(new Vendor[] {
-      // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-      // new Vendor("SPARK MAX", (cfg, motors) -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(motors), cfg),
-          // DeviceCreator::createSparkMax, DCMotor.getNeo(1)),
-      // new Vendor("SPARK Flex", (cfg, motors) -> new SparkWrapper(DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(motors), cfg),
-          // DeviceCreator::createSparkFlex, DCMotor.getNeoVortex(1)),
-      // End of what needs REVLib.
+      new Vendor("SPARK MAX", (cfg, motors) -> new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(motors), cfg),
+          DeviceCreator::createSparkMax, DCMotor.getNeo(1)),
+      new Vendor("SPARK Flex", (cfg, motors) -> new SparkWrapper(DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(motors), cfg),
+          DeviceCreator::createSparkFlex, DCMotor.getNeoVortex(1)),
       new Vendor("TalonFX", (cfg, motors) -> new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(motors), cfg),
           DeviceCreator::createTalonFX, DCMotor.getKrakenX60(1)),
       new Vendor("TalonFXS", (cfg, motors) -> new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(motors), cfg),

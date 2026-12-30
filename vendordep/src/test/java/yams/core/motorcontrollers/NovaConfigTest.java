@@ -153,7 +153,7 @@ public class NovaConfigTest {
    */
   @Test
   void profiledVelocitySetpointRunsOnTheSystemCore() {
-    final NovaWrapper smc = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1),
+    final NovaWrapper smc = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1),
         config("profiled velocity").withFeedforward(new SimpleMotorFeedforward(0, 1, 0))
             .withTrapezoidalProfile(RotationsPerSecond.of(1), RotationsPerSecondPerSecond.of(2)));
     assertOnNova(smc, "no setpoint");
@@ -165,7 +165,7 @@ public class NovaConfigTest {
     assertOnSystemCore(smc, "a second velocity setpoint");
     smc.close();
 
-    final NovaWrapper pid = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), config("PID velocity"));
+    final NovaWrapper pid = new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), config("PID velocity"));
     pid.setVelocity(RotationsPerSecond.of(1));
     assertOnNova(pid, "a velocity setpoint without a profile");
     pid.close();

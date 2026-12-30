@@ -133,7 +133,7 @@ void Pivot::SimIterate() {
     m_smc->SimIterate();
     ss->StarveUpdateSim();
 
-    // The DCMotorSim has no hard stops, so a pivot that reaches one is put back on it and stopped,
+    // The DCMotorSim has no hard stops, so a pivot that reaches one is stopped and put back on it,
     // as a real hard stop stops it. A hard stop stops the pivot where it really is, which the
     // encoder can lag. A pivot that wraps continuously, such as a turret on a slip ring, has no
     // hard stops: its hard limits are the range it wraps over.
@@ -142,13 +142,13 @@ void Pivot::SimIterate() {
     const bool hasHardStops = !m_smc->GetConfig().IsWrappingContinuous();
     if (hasHardStops && m_pivotConfig->GetMinAngle() && simVelRadPerSec < 0.0 &&
         simulatedPosition < *m_pivotConfig->GetMinAngle()) {
-      m_smc->SetEncoderPosition(*m_pivotConfig->GetMinAngle());
       m_dcMotorSim->SetAngularVelocity(wpi::units::radians_per_second_t{0});
+      m_smc->SetEncoderPosition(*m_pivotConfig->GetMinAngle());
     }
     if (hasHardStops && m_pivotConfig->GetMaxAngle() && simVelRadPerSec > 0.0 &&
         simulatedPosition > *m_pivotConfig->GetMaxAngle()) {
-      m_smc->SetEncoderPosition(*m_pivotConfig->GetMaxAngle());
       m_dcMotorSim->SetAngularVelocity(wpi::units::radians_per_second_t{0});
+      m_smc->SetEncoderPosition(*m_pivotConfig->GetMaxAngle());
     }
     VisualizationUpdate();
   }

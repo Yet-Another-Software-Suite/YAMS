@@ -1167,9 +1167,15 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
   }
 
   /**
-   * Set the stall stator current limit for the {@link SmartMotorController}
+   * Set the stator current limit, the most current the motor may draw. It limits the motor's torque
+   * and heat.
    *
-   * @param stallCurrent Stall stator current limit for the {@link SmartMotorController}.
+   * <p>The limit is smooth: the motor controller lowers its output to hold the current at the limit,
+   * and keeps driving the motor. It does not switch the motor off. This is the
+   * {@code smartCurrentLimit} on a SPARK, for brushless motors only, and the
+   * {@code StatorCurrentLimit} on a TalonFX or TalonFXS.
+   *
+   * @param stallCurrent Stator current limit for the {@link SmartMotorController}.
    * @return {@link SmartMotorControllerConfig} for chaining.
    */
   public T withStatorCurrentLimit(Current stallCurrent) {
@@ -1179,9 +1185,9 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
   }
 
   /**
-   * Set the stall stator current limit for the {@link SmartMotorController}
+   * Set the stator current limit. The same as {@link #withStatorCurrentLimit(Current)}.
    *
-   * @param stallCurrent Stall stator current limit for the {@link SmartMotorController}.
+   * @param stallCurrent Stator current limit for the {@link SmartMotorController}.
    * @return {@link SmartMotorControllerConfig} for chaining.
    */
   public T withOutputCurrentLimit(Current stallCurrent) {

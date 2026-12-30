@@ -86,11 +86,8 @@ model {
                     source {
                         srcDirs "$rootDir/../yams/cpp/src"
                         include '**/*.cpp'
-                        // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib and ThriftyLib are out
-                        // until their beta vendordeps are in. Each vendor's PR adds its JSON back and removes its lines.
-                        // REVLib
-                        exclude 'yams/motorcontrollers/local/SparkWrapper.cpp'
-                        exclude 'yams/motorcontrollers/local/A301Wrapper.cpp'
+                        // WPILib's beta GradleRIO refuses an alpha vendordep, so ThriftyLib is out until its
+                        // beta vendordep is in. Its PR adds its JSON back and removes its lines.
                         // ThriftyLib
                         exclude 'yams/motorcontrollers/local/NovaWrapper.cpp'
                         exclude 'yams/motorcontrollers/simulation/NovaSimSupplier.cpp'
@@ -120,15 +117,8 @@ model {
                 source {
                     srcDir 'src/test/native/cpp'
                     include '**/*.cpp'
-                    // WPILib's beta GradleRIO refuses an alpha vendordep, so REVLib and ThriftyLib are out
-                    // until their beta vendordeps are in. Each vendor's PR adds its JSON back and removes its lines.
-                    // REVLib
-                    exclude 'DefaultMomentOfInertiaAlertTest.cpp'
-                    exclude 'SmartMotorControllerRegressionTest.cpp'
-                    exclude 'SparkWrapperParityTest.cpp'
-                    exclude 'A301WrapperParityTest.cpp'
-                    exclude 'FollowerSimulationTest.cpp'
-                    exclude 'MechanismPoseTest.cpp'
+                    // WPILib's beta GradleRIO refuses an alpha vendordep, so ThriftyLib is out until its
+                    // beta vendordep is in. Its PR adds its JSON back and removes its lines.
                     // ThriftyLib
                     exclude 'NovaWrapperParityTest.cpp'
                 }

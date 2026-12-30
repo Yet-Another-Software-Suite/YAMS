@@ -36,7 +36,10 @@ Checks that the C++ [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams
 * **`SparkParity.SetEncoderPositionSendsAbsoluteZeroOffset`**: `SetEncoderPosition` on an absolute encoder sends a zero offset in \[0, 1).
 * **`SparkParity.QuadratureAndDetachedEncoders`**: sections:
   * **Alternate encoder:** the feedback sensor is the alternate encoder, and it reads back the set position.
-  * **Detached encoder:** the feedback sensor is the detached absolute encoder, and 0.7 rotations reads -0.3 with wrapping over \[-0.5, 0.5).
+  * **Detached encoder feedback is unsupported in simulation:** a PID on the encoder throws ([#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365)), and using the motor's encoder instead does not.
+  * **Detached encoder:** in open loop mode, the feedback sensor is the detached absolute encoder. In simulation it reads the motor's encoder, with an alert that says so.
+  * **Detached encoder without a closed loop:** with no PID or profile it's accepted, and reads the starting position.
+  * **SimIterate() moves the absolute encoder to set positions:** the starting position, a position that is set, and a starting position applied later.
 * **`SparkParity.ContinuousWrappingRangeInFeedbackRotations`**: sections:
   * motor encoder feedback wraps over the range in motor rotations (-5 to 5 at 10:1), and the setpoint is sent as is
   * absolute encoder feedback wraps in encoder rotations (-0.5 to 0.5)
@@ -49,6 +52,7 @@ Checks that the C++ [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams
   * a velocity trapezoidal profile, as MAXMotion has no jerk limit
   * a temperature cutoff without a profile, or with a trapezoidal profile (which runs on the SPARK)
   * an unknown follower type
+  * the vendor config of another motor controller
 * **`SparkParity.SupplyCurrentIsUnsupported`**: `GetSupplyCurrent()` returns nothing.
 * **`SparkParity.ResetPreviousConfig`**: With `WithResetPreviousConfig(false)`, the SPARK keeps its previous 33A current limit.
 * **`SparkParity.MinionAdvancesCommutation`**: A Minion motor sets the advance commutation to 120.

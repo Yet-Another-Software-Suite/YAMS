@@ -5,12 +5,15 @@ package first.robot.subsystems;
 
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Inches;
+import static org.wpilib.units.Units.Milliseconds;
 import static org.wpilib.units.Units.Pounds;
 import static org.wpilib.units.Units.Seconds;
 import static org.wpilib.units.Units.Volts;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.config.SignalsConfig;
+import com.revrobotics.spark.config.SparkMaxConfig;
 import first.robot.Constants;
 import java.util.Optional;
 import org.wpilib.command2.Command;
@@ -51,6 +54,14 @@ public class ADRCShooterSubsystem extends SubsystemBase {
       MOTOR,
       new SmartMotorControllerConfig(this)
           .withControlMode(ControlMode.CLOSED_LOOP)
+          // The ADRC runs on the SystemCore, on what the SPARK last sent. A SPARK sends its encoder every 20 ms
+          // unless told otherwise, which is too old for the ADRC to settle on.
+          .withVendorConfig(new SparkMaxConfig().apply(new SignalsConfig()
+              .primaryEncoderPositionPeriodMs(5)
+              .primaryEncoderVelocityPeriodMs(5)))
+          // Twice as often as the default 20 ms, which is too slow for the short settling time below: the wheel
+          // would keep swinging a few hundred RPM around its setpoint.
+          .withClosedLoopControlPeriod(Milliseconds.of(10))
           // The ADRC takes the place of kP, kI, kD and the feedforward.
           .withADRCController(new ADRCConfig()
               // A velocity loop on a flywheel is first order.

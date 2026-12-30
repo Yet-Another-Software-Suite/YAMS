@@ -17,14 +17,16 @@ import com.ctre.phoenix6.hardware.ParentDevice;
 import com.ctre.phoenix6.hardware.Pigeon2;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.hardware.TalonFXS;
-// import com.revrobotics.encoder.SplineEncoder; // Needs REVLib
-// import com.revrobotics.spark.A301; // Needs REVLib
-// import com.revrobotics.spark.SparkFlex; // Needs REVLib
-// import com.revrobotics.spark.SparkLowLevel.MotorType; // Needs REVLib
-// import com.revrobotics.spark.SparkMax; // Needs REVLib
-// import com.revrobotics.util.CANPorts; // Needs REVLib
+import com.revrobotics.encoder.SplineEncoder;
+import com.revrobotics.spark.A301;
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.SparkMax;
+import com.revrobotics.util.CANPorts;
 // import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
+import java.util.Queue;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import org.wpilib.hardware.bus.CANPort;
@@ -38,7 +40,11 @@ import yams.core.motorcontrollers.SmartMotorControllerConfig;
  * Centralised factory for test motor controller devices.
  *
  * <p>REV devices share one JVM-wide counter (not reset per class), and {@value #MAX_REV_ID} is
- * set well above the total number of devices the whole suite creates in one run. CTRE devices share
+ * set well above the total number of devices the whole suite creates in one run. REVLib
+ * 2027.0.0-beta-1's simulated SPARK only answers on CAN IDs 1 to {@value #MAX_SIMULATED_SPARK_ID}
+ * of a bus: one made with a higher ID never drives its output, and nothing says so. The counter
+ * does not stop there, so a test process must make at most {@value #MAX_SIMULATED_SPARK_ID} SPARKs,
+ * which is one reason CI runs the tests in groups. CTRE devices share
  * another, and once every ID on a simulated CAN bus is used they move on to the next bus. A later
  * device that reused an earlier one's bus and ID would start from the simulated state that device
  * left behind, corrupting its test in a way that only reproduces when the full suite runs (not in
@@ -46,6 +52,9 @@ import yams.core.motorcontrollers.SmartMotorControllerConfig;
  */
 public class DeviceCreator {
   private static final int MAX_REV_ID = 10000;
+
+  /** Highest CAN ID REVLib 2027.0.0-beta-1's simulated SPARK answers on, on each bus. */
+  private static final int MAX_SIMULATED_SPARK_ID = 62;
   private static final int MAX_CTRE_ID = 61;
 
   private static final AtomicInteger revId = new AtomicInteger(1);
@@ -71,33 +80,57 @@ public class DeviceCreator {
     CANPort.CAN_S0, CANPort.CAN_S1, CANPort.CAN_S2, CANPort.CAN_S3, CANPort.CAN_S4
   };
 
-  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-  // public static SparkMax createSparkMax() {
-    // int id = revId.getAndIncrement();
-    // if (id > MAX_REV_ID) {
-      // revId.setRelease(1);
-      // System.err.println("Warning: used maximum device IDs, resetting to 0");
-    // }
-    // return new SparkMax(CANPorts.fromBusId(1), id, MotorType.kBrushless);
-  // }
+  /**
+   * Every REV device made in this run, closed or not. REVLib destroys the native handle of a device
+   * the garbage collector finds unreachable on its own cleaner thread, which can crash the JVM if a
+   * test creates a device meanwhile (REVrobotics/REV-Software-Binaries#32). A device kept here is
+   * never destroyed: close() closes the device and leaves its native handle, which only that cleaner
+   * destroys, and the cleaner never sees a device that is still reachable.
+   */
+  private static final Queue<Object> kRevDevices = new ConcurrentLinkedQueue<>();
 
-  // public static SparkFlex createSparkFlex() {
-    // int id = revId.getAndIncrement();
-    // if (id > MAX_REV_ID) {
-      // revId.setRelease(1);
-      // System.err.println("Warning: used maximum device IDs, resetting to 0");
-    // }
-    // return new SparkFlex(CANPorts.fromBusId(1), id, MotorType.kBrushless);
-  // }
+  /** Keep a REV device reachable for the rest of the run; see {@link #kRevDevices}. */
+  private static <T> T keep(T device) {
+    kRevDevices.add(device);
+    return device;
+  }
 
-  // /** Next A301 CAN ID. Like SPARKs, simulated A301s take any ID, so none is reused in a run. */
-  // private static final AtomicInteger a301Id = new AtomicInteger(1);
+  /** Say so when a SPARK's CAN ID is past the ones the simulated SPARK answers on. */
+  private static void warnPastSimulatedSparkIds(int id) {
+    if (id > MAX_SIMULATED_SPARK_ID) {
+      System.err.println(
+          "Warning: SPARK CAN ID " + id + " is past " + MAX_SIMULATED_SPARK_ID
+              + ", the highest the simulated SPARK answers on: this SPARK will not drive its output");
+    }
+  }
 
-  // /** Create an A301, on a bus no other device uses. */
-  // public static A301 createA301() {
-    // return new A301(CANPorts.fromBusId(2), a301Id.getAndIncrement());
-  // }
-  // End of what needs REVLib.
+  public static SparkMax createSparkMax() {
+    int id = revId.getAndIncrement();
+    if (id > MAX_REV_ID) {
+      revId.setRelease(1);
+      System.err.println("Warning: used maximum device IDs, resetting to 0");
+    }
+    warnPastSimulatedSparkIds(id);
+    return keep(new SparkMax(CANPorts.fromBusId(1), id, MotorType.kBrushless));
+  }
+
+  public static SparkFlex createSparkFlex() {
+    int id = revId.getAndIncrement();
+    if (id > MAX_REV_ID) {
+      revId.setRelease(1);
+      System.err.println("Warning: used maximum device IDs, resetting to 0");
+    }
+    warnPastSimulatedSparkIds(id);
+    return keep(new SparkFlex(CANPorts.fromBusId(1), id, MotorType.kBrushless));
+  }
+
+  /** Next A301 CAN ID. None is reused in a run. */
+  private static final AtomicInteger a301Id = new AtomicInteger(1);
+
+  /** Create an A301, on a bus no other device uses. */
+  public static A301 createA301() {
+    return keep(new A301(CANPorts.fromBusId(2), a301Id.getAndIncrement()));
+  }
 
   /**
    * Motor rotations per output shaft rotation of the A301's 64:1 gearbox, for arms and general use.
@@ -144,18 +177,16 @@ public class DeviceCreator {
     return cfg;
   }
 
-  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-  // // Creates an encoder a SPARK reads over CAN. REVLib's only detached encoder model is the
-  // // MAXSpline
-  // // QuadratureEncoder.
-  // // Detached encoders take CAN IDs 1 to 62 and are closed by the test that creates them, so their
-  // // IDs
-  // // are reused.
-  // public static SplineEncoder createDetachedEncoder() {
-    // return new SplineEncoder(
-        // CANPorts.fromBusId(1), detachedId.getAndIncrement() % MAX_DETACHED_ID + 1);
-  // }
-  // End of what needs REVLib.
+  // Creates an encoder a SPARK reads over CAN. REVLib's only detached encoder model is the
+  // MAXSpline
+  // QuadratureEncoder.
+  // Detached encoders take CAN IDs 1 to 62 and are closed by the test that creates them, so their
+  // IDs
+  // are reused.
+  public static SplineEncoder createDetachedEncoder() {
+    return keep(new SplineEncoder(
+        CANPorts.fromBusId(1), detachedId.getAndIncrement() % MAX_DETACHED_ID + 1));
+  }
 
   public static TalonFX createTalonFX() {
     final int device = ctreId.getAndIncrement();
@@ -285,17 +316,15 @@ public class DeviceCreator {
    * @param motorController The device, such as {@link SmartMotorController#getMotorController()}.
    */
   public static void closeMotorController(Object motorController) {
-    // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-    // if (motorController instanceof SparkMax sparkMax) {
-      // sparkMax.close();
-    // }
-    // if (motorController instanceof SparkFlex sparkFlex) {
-      // sparkFlex.close();
-    // }
-    // if (motorController instanceof A301 a301) {
-      // a301.close();
-    // }
-    // End of what needs REVLib.
+    if (motorController instanceof SparkMax sparkMax) {
+      sparkMax.close();
+    }
+    if (motorController instanceof SparkFlex sparkFlex) {
+      sparkFlex.close();
+    }
+    if (motorController instanceof A301 a301) {
+      a301.close();
+    }
     if (motorController instanceof TalonFXS talonFXS) {
       talonFXS.close();
     }

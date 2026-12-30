@@ -105,7 +105,7 @@ public class ADRCMechanismTest {
       Runnable command, DoubleSupplier measured, double setpoint, double tolerance) {
     final ClosedLoopCases.HoldError error = new ClosedLoopCases.HoldError(controller);
     ClosedLoopCases.run(
-        controller, mechanism::simIterate, kSettleSeconds + kHoldSeconds, command, time -> {
+        controller, mechanism.getMotorController(), mechanism::simIterate, kSettleSeconds + kHoldSeconds, command, time -> {
           if (time >= kSettleSeconds) {
             error.add(measured.getAsDouble() - setpoint);
           }

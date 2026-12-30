@@ -35,7 +35,7 @@ SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig()
       .withStartingPosition(Degrees.of(0));
 
 // 2. Instantiate the appropriate vendor wrapper
-SmartMotorController motor = new SparkWrapper(new SparkMax(1, MotorType.kBrushless), DCMotor.getNEO(1), motorConfig);
+SmartMotorController motor = new SparkWrapper(new SparkMax(1, MotorType.kBrushless), DCMotor.getNeo(1), motorConfig);
 
 // 3. Build an ArmConfig describing the physical arm
 ArmConfig armConfig = new ArmConfig()

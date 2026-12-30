@@ -50,6 +50,7 @@ import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
+import yams.helpers.SchedulerPumpHelper;
 import yams.helpers.SmartMotorControllerTestSubsystem;
 
 /**
@@ -158,6 +159,8 @@ public class MechanismPoseTest {
   private SmartMotorController spark(SmartMotorControllerConfig cfg) {
     SmartMotorController motor = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg);
     motors.add(motor);
+    // The tests read the position right away.
+    SchedulerPumpHelper.letDevicesRun(motor);
     return motor;
   }
 

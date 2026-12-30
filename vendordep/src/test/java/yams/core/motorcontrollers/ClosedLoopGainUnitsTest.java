@@ -18,7 +18,7 @@ import static org.wpilib.units.Units.Volts;
 
 import com.ctre.phoenix6.configs.Slot0Configs;
 import com.ctre.phoenix6.hardware.TalonFX;
-// import com.revrobotics.spark.SparkMax; // Needs REVLib
+import com.revrobotics.spark.SparkMax;
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
 // import com.thrifty.core.MotorConfig.MPGravityType; // Needs ThriftyLib
 import java.util.concurrent.atomic.AtomicReference;
@@ -36,9 +36,9 @@ import yams.core.gearing.GearBox;
 import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
-// import yams.core.motorcontrollers.local.A301Wrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.A301Wrapper;
 // import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
-// import yams.core.motorcontrollers.local.SparkWrapper; // Needs REVLib
+import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
@@ -98,19 +98,17 @@ public class ClosedLoopGainUnitsTest {
         what + ": expected " + expected + " on the SPARK but was " + actual.getAsDouble());
   }
 
-  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-  // @Test
-  // void sparkGetsArmGainsPerRpmOfItsEncoder() throws InterruptedException {
-    // // final SparkMax spark = DeviceCreator.createSparkMax(); // Needs REVLib
-    // new SparkWrapper(spark, DCMotor.getNeo(1),
-        // config("SPARK").withFeedforward(new ArmFeedforward(0.1, 0.2, kVVoltsPerRotationPerSecond, kAVoltsPerRotationPerSecondSquared)));
-    // // The SPARK's encoder turns kGearRatio times per mechanism rotation, and counts in RPM.
-    // final double encoderRpmPerMechanismRotationPerSecond = RotationsPerSecond.of(kGearRatio).in(RPM);
-    // final var feedForward = spark.configAccessor.closedLoop.feedForward;
-    // assertSpark(kVVoltsPerRotationPerSecond / encoderRpmPerMechanismRotationPerSecond, feedForward::getkV, "kV per RPM");
-    // assertSpark(kAVoltsPerRotationPerSecondSquared / encoderRpmPerMechanismRotationPerSecond, feedForward::getkA, "kA per RPM per second");
-  // }
-  // End of what needs REVLib.
+  @Test
+  void sparkGetsArmGainsPerRpmOfItsEncoder() throws InterruptedException {
+    final SparkMax spark = DeviceCreator.createSparkMax();
+    new SparkWrapper(spark, DCMotor.getNeo(1),
+        config("SPARK").withFeedforward(new ArmFeedforward(0.1, 0.2, kVVoltsPerRotationPerSecond, kAVoltsPerRotationPerSecondSquared)));
+    // The SPARK's encoder turns kGearRatio times per mechanism rotation, and counts in RPM.
+    final double encoderRpmPerMechanismRotationPerSecond = RotationsPerSecond.of(kGearRatio).in(RPM);
+    final var feedForward = spark.configAccessor.closedLoop.feedForward;
+    assertSpark(kVVoltsPerRotationPerSecond / encoderRpmPerMechanismRotationPerSecond, feedForward::getkV, "kV per RPM");
+    assertSpark(kAVoltsPerRotationPerSecondSquared / encoderRpmPerMechanismRotationPerSecond, feedForward::getkA, "kA per RPM per second");
+  }
 
   /** kA of {@link #systemCoreArmConfig(String)}, in volts per rotation per second squared. */
   private static final double kSystemCoreKa = 0.05;
@@ -158,21 +156,19 @@ public class ClosedLoopGainUnitsTest {
   // }
   // End of what needs ThriftyLib.
 
-  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-  // /** An A301's closed loop always runs on the SystemCore. */
-  // @Test
-  // void a301UsesArmGainsPerRotation() {
-    // final AtomicReference<Double> commandedVolts = new AtomicReference<>(Double.NaN);
-    // final var smc = new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(systemCoreArmConfig("A301"))) {
-      // @Override
-      // public void setVoltage(Voltage voltage) {
-        // commandedVolts.set(voltage.in(Volts));
-        // super.setVoltage(voltage);
-      // }
-    // };
-    // assertSystemCoreUsesArmGainsPerRotation(smc, commandedVolts);
-  // }
-  // End of what needs REVLib.
+  /** An A301's closed loop always runs on the SystemCore. */
+  @Test
+  void a301UsesArmGainsPerRotation() {
+    final AtomicReference<Double> commandedVolts = new AtomicReference<>(Double.NaN);
+    final var smc = new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(systemCoreArmConfig("A301"))) {
+      @Override
+      public void setVoltage(Voltage voltage) {
+        commandedVolts.set(voltage.in(Volts));
+        super.setVoltage(voltage);
+      }
+    };
+    assertSystemCoreUsesArmGainsPerRotation(smc, commandedVolts);
+  }
 
   /** An elevator whose drum moves 0.2 m per mechanism rotation. */
   private static final Distance kTravelPerMechanismRotation = Meters.of(0.2);
@@ -204,22 +200,20 @@ public class ClosedLoopGainUnitsTest {
     assertEquals(0.2, slot0.kG, kTolerance, "kG is in volts");
   }
 
-  // Needs REVLib: uncomment with its 2027.1 beta vendordep.
-  // @Test
-  // void sparkGetsElevatorGainsPerEncoderRotation() throws InterruptedException {
-    // // final SparkMax spark = DeviceCreator.createSparkMax(); // Needs REVLib
-    // new SparkWrapper(spark, DCMotor.getNeo(1), elevatorConfig("SPARK elevator"));
-    // final double encoderRotationsPerMeter = mechanismRotationsPerMeter() * kGearRatio;
-    // final double encoderRpmPerMeterPerSecond = RotationsPerSecond.of(encoderRotationsPerMeter).in(RPM);
-    // // The SPARK's PID output is a fraction of the 12 V of full output; its feedforward is in volts.
-    // assertSpark(kPVoltsPerMeter / 12 / encoderRotationsPerMeter, spark.configAccessor.closedLoop::getP, "kP per encoder rotation");
-    // final var feedForward = spark.configAccessor.closedLoop.feedForward;
-    // assertSpark(kVVoltsPerMeterPerSecond / encoderRpmPerMeterPerSecond, feedForward::getkV, "kV per encoder RPM");
-    // assertSpark(kAVoltsPerMeterPerSecondSquared / encoderRpmPerMeterPerSecond, feedForward::getkA, "kA per encoder RPM per second");
-    // assertSpark(0.1, feedForward::getkS, "kS is in volts");
-    // assertSpark(0.2, feedForward::getkG, "kG is in volts");
-  // }
-  // End of what needs REVLib.
+  @Test
+  void sparkGetsElevatorGainsPerEncoderRotation() throws InterruptedException {
+    final SparkMax spark = DeviceCreator.createSparkMax();
+    new SparkWrapper(spark, DCMotor.getNeo(1), elevatorConfig("SPARK elevator"));
+    final double encoderRotationsPerMeter = mechanismRotationsPerMeter() * kGearRatio;
+    final double encoderRpmPerMeterPerSecond = RotationsPerSecond.of(encoderRotationsPerMeter).in(RPM);
+    // The SPARK's PID output is a fraction of the 12 V of full output; its feedforward is in volts.
+    assertSpark(kPVoltsPerMeter / 12 / encoderRotationsPerMeter, spark.configAccessor.closedLoop::getP, "kP per encoder rotation");
+    final var feedForward = spark.configAccessor.closedLoop.feedForward;
+    assertSpark(kVVoltsPerMeterPerSecond / encoderRpmPerMeterPerSecond, feedForward::getkV, "kV per encoder RPM");
+    assertSpark(kAVoltsPerMeterPerSecondSquared / encoderRpmPerMeterPerSecond, feedForward::getkA, "kA per encoder RPM per second");
+    assertSpark(0.1, feedForward::getkS, "kS is in volts");
+    assertSpark(0.2, feedForward::getkG, "kG is in volts");
+  }
 
   // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
   // /** Wait for the Nova to report a value it was configured with. */

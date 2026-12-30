@@ -18,7 +18,6 @@
 #include <rev/sim/SparkAbsoluteEncoderSim.h>
 #include <rev/sim/SparkExternalEncoderSim.h>
 #include <rev/sim/SparkMaxAlternateEncoderSim.h>
-#include <rev/sim/SparkRelativeEncoderSim.h>
 
 #include <functional>
 #include <memory>
@@ -122,7 +121,12 @@ class SparkWrapper : public SmartMotorController {
   telemetry::UnsupportedTelemetryFields GetUnsupportedTelemetryFields() override;
 
   // ---- Configuration ------------------------------------------------------
-  /** @copydoc SmartMotorController::ApplyConfig */
+  /**
+   * @copydoc SmartMotorController::ApplyConfig
+   *
+   * @throws std::runtime_error in simulation, if the SPARK would run its closed loop on a detached
+   *         encoder, which REVLib's simulated SPARK does not read.
+   */
   bool ApplyConfig(const SmartMotorControllerConfig& config) override;
 
   // ---- Simulation ---------------------------------------------------------
@@ -384,12 +388,6 @@ class SparkWrapper : public SmartMotorController {
   rev::RelativeEncoder* m_quadratureEncoder{nullptr};
   /** Absolute encoder on the CAN bus, read by the SPARK over CAN. */
   rev::detached::DetachedEncoder* m_detachedEncoder{nullptr};
-  /** Zero offset of the detached encoder, in its rotations. */
-  double m_detachedEncoderZeroOffset{0.0};
-  /** Zero offset of the SPARK absolute encoder, in its rotations. */
-  double m_absEncoderZeroOffset{0.0};
-  /** Simulated (unwrapped) angle of the detached encoder; REVLib does not wire it to the SPARK. */
-  wpi::units::turn_t m_detachedEncoderSimAngle{0.0};
   wpi::math::DCMotor m_motor;
 
   // SparkMaxConfig and SparkFlexConfig are non-copyable/non-movable;
@@ -399,7 +397,6 @@ class SparkWrapper : public SmartMotorController {
 
   std::optional<wpi::sim::DCMotorSim> m_motorSim;
   std::optional<rev::spark::SparkSim> m_sparkSim;
-  std::optional<rev::spark::SparkRelativeEncoderSim> m_relEncoderSim;
   std::optional<rev::spark::SparkAbsoluteEncoderSim> m_absEncoderSim;
   std::optional<rev::spark::SparkMaxAlternateEncoderSim> m_altEncoderSim;
   std::optional<rev::spark::SparkExternalEncoderSim> m_extEncoderSim;
@@ -433,11 +430,15 @@ class SparkWrapper : public SmartMotorController {
   std::optional<wpi::util::Alert> m_feedforwardNotAppliedAlert;
   /** Shown in simulation when the moment of inertia is the default, so the simulation is not the mechanism. */
   std::optional<wpi::util::Alert> m_defaultMomentOfInertiaAlert;
+  /** Shown in simulation when the detached encoder is read, as REVLib does not simulate it. */
+  std::optional<wpi::util::Alert> m_detachedEncoderNotSimulatedAlert;
+  /** Shown when the external encoder's zero offset is not moved, as it could not be read. */
+  std::optional<wpi::util::Alert> m_zeroOffsetNotReadAlert;
 
   void Init(rev::spark::SparkBase* spark, wpi::math::DCMotor motor,
             SmartMotorControllerConfig* config);
   /** @return The SparkMaxConfig or SparkFlexConfig this wrapper owns. */
-  rev::spark::SparkBaseConfig& SparkConfig();
+  rev::spark::SparkExtendedConfig& SparkConfig();
   /** Run a SPARK call until it returns kOk, retrying silently for up to retryFor. */
   bool ConfigureSpark(const std::function<rev::REVLibError()>& call,
                       wpi::units::second_t retryFor = wpi::units::second_t{0.015});

@@ -532,7 +532,7 @@ TEST_CASE_METHOD(NovaParityFixture, "NovaParity.ProfiledVelocitySetpointRunsOnTh
       .WithFeedforward(MakeSimpleFF(0.0, 1.0, 0.0))
       .WithTrapezoidProfile(wpi::units::turns_per_second_t{1.0},
                             wpi::units::turns_per_second_squared_t{2.0});
-  NovaWrapper smc{nova.get(), wpi::math::DCMotor::NEO(1), &cfg};
+  NovaWrapper smc{nova.get(), wpi::math::DCMotor::Neo(1), &cfg};
   CHECK(smc.GetClosedLoopControllerPeriod().value() == Catch::Approx(0.001));
   smc.SetVelocity(wpi::units::turns_per_second_t{1.0});
   CHECK(smc.GetClosedLoopControllerPeriod().value() == Catch::Approx(0.02));

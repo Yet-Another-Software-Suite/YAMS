@@ -14,16 +14,16 @@ import static org.wpilib.units.Units.Seconds;
 
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
+import com.revrobotics.config.EncoderPreset;
 import com.revrobotics.encoder.DetachedEncoder;
 import com.revrobotics.encoder.config.DetachedEncoderConfig;
 import com.revrobotics.jni.CANSparkJNI;
 import com.revrobotics.spark.FeedbackSensor;
 import com.revrobotics.spark.SparkBase;
+import com.revrobotics.spark.SparkExtended;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.config.AlternateEncoderConfig;
-import com.revrobotics.spark.config.ExternalEncoderConfig;
 import com.revrobotics.spark.config.SparkFlexConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.config.SparkParameters;
@@ -127,6 +127,16 @@ public class ThroughBoreEncoderTest {
     return cases.stream();
   }
 
+  /** The cases REVLib can simulate. */
+  private static Stream<Case> supportedCases() {
+    return createCases().filter(testCase -> !(testCase.feedback() && testCase.connection() == Connection.CAN));
+  }
+
+  /** The cases REVLib cannot simulate; see {@link AbsoluteEncoderCases#unsupported}. */
+  private static Stream<Case> unsupportedCases() {
+    return createCases().filter(testCase -> testCase.feedback() && testCase.connection() == Connection.CAN);
+  }
+
   private static SmartMotorControllerConfig config(String name) {
     return new yams.commands2.config.SmartMotorControllerConfig()
         .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -149,7 +159,7 @@ public class ThroughBoreEncoderTest {
    * @return The config.
    */
   static SmartMotorControllerConfig withThroughBore(
-      SparkBase spark, Connection connection, SmartMotorControllerConfig cfg) {
+      SparkExtended spark, Connection connection, SmartMotorControllerConfig cfg) {
     return switch (connection) {
       case ABSOLUTE ->
           cfg.withExternalEncoder(spark.getAbsoluteEncoder())
@@ -159,14 +169,14 @@ public class ThroughBoreEncoderTest {
         if (spark instanceof SparkMax sparkMax) {
           final SparkMaxConfig vendorConfig = new SparkMaxConfig();
           vendorConfig.alternateEncoder.apply(
-              AlternateEncoderConfig.Presets.REV_ThroughBoreEncoder);
+              EncoderPreset.kREV_ThroughBoreEncoder);
           sparkMax.configure(
               vendorConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
           yield cfg.withVendorConfig(vendorConfig)
               .withExternalEncoder(sparkMax.getAlternateEncoder());
         }
         final SparkFlexConfig vendorConfig = new SparkFlexConfig();
-        vendorConfig.externalEncoder.apply(ExternalEncoderConfig.Presets.REV_ThroughBoreEncoder);
+        vendorConfig.externalEncoder.apply(EncoderPreset.kREV_ThroughBoreEncoder);
         yield cfg.withVendorConfig(vendorConfig)
             .withExternalEncoder(((SparkFlex) spark).getExternalEncoder());
       }
@@ -177,13 +187,20 @@ public class ThroughBoreEncoderTest {
   }
 
   private static SmartMotorController create(Case testCase, String name) {
-    final SparkBase spark =
+    final SparkExtended spark =
         testCase.sparkFlex() ? DeviceCreator.createSparkFlex() : DeviceCreator.createSparkMax();
     final SmartMotorControllerConfig cfg =
         withThroughBore(spark, testCase.connection(), config(name))
             .withUseExternalFeedbackEncoder(testCase.feedback());
-    return new SparkWrapper(
-        spark, testCase.sparkFlex() ? DCMotor.getNeoVortex(1) : DCMotor.getNeo(1), cfg);
+    try {
+      return new SparkWrapper(
+          spark, testCase.sparkFlex() ? DCMotor.getNeoVortex(1) : DCMotor.getNeo(1), cfg);
+    } catch (RuntimeException e) {
+      // The SPARK rejected the config; release it for the tests after this one.
+      CommandScheduler.getInstance().unregisterSubsystem(cfg.getSubsystem());
+      closeDevices(spark, cfg.getExternalEncoder().orElse(null));
+      throw e;
+    }
   }
 
   /** Put the SPARK and the detached encoder, if any, back to factory defaults and close them. */
@@ -257,8 +274,19 @@ public class ThroughBoreEncoderTest {
     return MathUtil.inputModulus(actual.in(Degrees) - expected.in(Degrees), -180, 180);
   }
 
+  /** A SPARK cannot run its own closed loop on a detached encoder in simulation, so YAMS throws. */
   @ParameterizedTest(name = "{0}")
-  @MethodSource("createCases")
+  @MethodSource("unsupportedCases")
+  void detachedEncoderFeedbackIsUnsupportedInSimulation(Case testCase) {
+    final String name = testCase.name();
+    assertThrows(
+        UnsupportedOperationException.class,
+        () -> create(testCase, "ThroughBoreEncoderTest unsupported " + name),
+        name + ": REVLib does not simulate detached encoders");
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("supportedCases")
   void configuresTheSparkAndTheEncoder(Case testCase) throws InterruptedException {
     final String name = testCase.name();
     final SmartMotorController smc = create(testCase, "ThroughBoreEncoderTest config " + name);
@@ -334,7 +362,7 @@ public class ThroughBoreEncoderTest {
   }
 
   @ParameterizedTest(name = "{0}")
-  @MethodSource("createCases")
+  @MethodSource("supportedCases")
   void readsTheMechanism(Case testCase) {
     final String name = testCase.name();
     final SmartMotorController smc = create(testCase, "ThroughBoreEncoderTest closed loop " + name);
@@ -392,7 +420,7 @@ public class ThroughBoreEncoderTest {
   @ParameterizedTest(name = "{0}")
   @ValueSource(strings = {"SparkMax", "SparkFlex"})
   void quadratureEncoderHasNoZeroOffset(String name) {
-    final SparkBase spark =
+    final SparkExtended spark =
         name.equals("SparkFlex") ? DeviceCreator.createSparkFlex() : DeviceCreator.createSparkMax();
     final SmartMotorControllerConfig config =
         withThroughBore(

@@ -93,7 +93,7 @@ See [SmartMotorControllerTelemetryConfig](smart-motor-controller-telemetry-confi
 | ----------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | `WithMechanismLimits(wpi::units::turn_t lower, wpi::units::turn_t upper)`     | Angular soft limits                                                   |
 | `WithMeasurementLimits(wpi::units::meter_t lower, wpi::units::meter_t upper)` | Linear soft limits (set the circumference first)                      |
-| `WithStatorCurrentLimit(wpi::units::ampere_t limit)`                          | Cap motor output current                                              |
+| `WithStatorCurrentLimit(wpi::units::ampere_t limit)`                          | Cap motor output current, by smoothly lowering the output             |
 | `WithSupplyCurrentLimit(wpi::units::ampere_t limit)`                          | Cap battery draw current                                              |
 | `WithTemperatureCutoff(wpi::units::celsius_t temperature)`                    | Disable motor above this temperature                                  |
 | `WithClosedLoopMaxVoltage(wpi::units::volt_t maxVoltage)`                     | Cap closed loop voltage output                                        |
@@ -209,7 +209,7 @@ Live tuning is registered automatically at `TelemetryVerbosity::HIGH` when a sub
 * **`ClearFollowers()`**: Remove the tightly coupled followers.
 * **`Clone() const`**: Returns a deep copy of this config.
 
-Vendor config types: `ctre::phoenix6::configs::TalonFXConfiguration` (TalonFX), `ctre::phoenix6::configs::TalonFXSConfiguration` (TalonFXS), `rev::spark::SparkMaxConfig` / `rev::spark::SparkFlexConfig` (SPARK), `thrifty::NovaConfigBatch` (Nova). The A301 has no vendor config.
+Vendor config types: `ctre::phoenix6::configs::TalonFXConfiguration` (TalonFX), `ctre::phoenix6::configs::TalonFXSConfiguration` (TalonFXS), `rev::spark::SparkMaxConfig*` / `rev::spark::SparkFlexConfig*` (SPARK, a pointer), `thrifty::NovaConfigBatch` (Nova). The A301 has no vendor config.
 
 Follower types: `ctre::phoenix6::hardware::TalonFX*` or `TalonFXS*` (CTRE wrappers), `rev::spark::SparkMax*` or `rev::spark::SparkFlex*` (SparkWrapper), `thrifty::Nova*` (NovaWrapper), `A301Wrapper*` (A301Wrapper, which follows in software; see [A301Wrapper](a301-wrapper.md#followers)).
 

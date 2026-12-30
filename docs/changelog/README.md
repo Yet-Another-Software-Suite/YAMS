@@ -8,7 +8,7 @@ layout:
   description:
     visible: true
   tableOfContents:
-    visible: false
+    visible: true
   outline:
     visible: true
   pagination:
@@ -24,6 +24,8 @@ layout:
 ---
 
 # Changelog
+
+Something not working? Check the [known issues](known-issues.md).
 
 ## Upcoming changes
 
@@ -47,12 +49,20 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 
 ### Changed
 
+* **Breaking (SPARK, simulation):** a PID or trapezoidal profile on a `DetachedEncoder` throws an `UnsupportedOperationException` (C++ `std::runtime_error`), as REVLib's simulated SPARK doesn't read the encoder yet. Before, the simulated mechanism never stopped moving. Use `.withUseExternalFeedbackEncoder(RobotBase.isReal())` (C++ `.WithUseExternalFeedbackEncoder(wpi::RobotBase::IsReal())`) until it does. Real robots are not affected. See [#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365).
 * **Breaking (SPARK):** `withTrapezoidalProfile(maxAcceleration, maxJerk)` (C++ `WithVelocityTrapezoidProfile`) throws a `SmartMotorControllerConfigurationException`, as MAXMotion has no jerk limit. Before, the jerk was ignored, and in Java it was sent as the maximum acceleration. Use `withTrapezoidalProfile(maxVelocity, maxAcceleration)` to limit a flywheel's acceleration. With an LQR or ADRC the jerk works, as they run on the SystemCore.
 * On a SPARK, `getRotorPosition()` and `getRotorVelocity()` (C++ `GetRotorPosition()` and `GetRotorVelocity()`), and the `rotor/position` and `rotor/velocity` telemetry, are always the motor's own encoder, as on every other motor controller. Before, with an external encoder as the feedback sensor, they were that encoder's angle and speed times the gear ratio.
+* The ADRC and LQR example robots ask each SPARK for its encoder position and velocity every 5ms, not the default 20ms. Both controllers run on the SystemCore, on the SPARK's last reading, and a 20ms old reading could make them oscillate. Do the same on your SPARKs with `withVendorConfig(new SparkMaxConfig().apply(new SignalsConfig().primaryEncoderPositionPeriodMs(5).primaryEncoderVelocityPeriodMs(5)))`. The ADRC shooter also runs its loop every 10ms. See [How do I use ADRC instead of PID?](https://yams.yassrobotics.com/documentation/how-to-tuning/how-do-i-use-adrc) and [How do I use LQR instead of PID?](https://yams.yassrobotics.com/documentation/how-to-tuning/how-do-i-use-lqr).
 * ThriftyLib `2027.0.0-alpha-7`. If your robot uses a Thrifty Nova, update ThriftyLib too: run **WPILib: Manage Vendor Libraries**, then **Check for updates (online)**.
+
+### Added
+
+* **SPARK:** an alert when `setEncoderPosition(...)` can't read the external encoder. Its zero offset is then left alone. Before, it could be set wrong.
+* **SPARK, simulation:** an alert when a detached encoder is read. REVLib doesn't simulate the encoder, so you get the motor's encoder instead.
 
 ### Fixed
 
+* **C++:** a SPARK can take a vendor config. REVLib's configs can't be copied, so pass a pointer: `WithVendorConfig(&sparkConfig)`. Before, it didn't compile.
 * The zero offset of an **inverted** absolute encoder on a SPARK, on its data port or over CAN, was applied the wrong way round. A swerve module with one, such as a MAXSwerve, didn't read 0° after its offset was recorded, and recording again moved it further off. The offset is still the angle the encoder reads with the wheel forward, inversion included, so record it again and don't negate it.
 * A SPARK's absolute encoder zero offset past one rotation, such as 450°, was sent as it was, which a SPARK doesn't take. It's now sent as the same angle within one rotation.
 * Java: tuning auto-align from the dashboard (`autoalign/enabled`) drove a swerve drive the wrong way unless the robot faced 0°. It now drives straight to the target at any heading. `driveToPose(...)` was never affected.

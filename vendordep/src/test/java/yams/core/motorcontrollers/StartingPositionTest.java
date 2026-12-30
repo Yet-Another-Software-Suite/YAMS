@@ -3,6 +3,7 @@
 
 package yams.core.motorcontrollers;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Seconds;
@@ -119,8 +120,33 @@ public class StartingPositionTest {
         what + " expected " + expected.in(Degrees) + "° but was " + actual.in(Degrees) + "°");
   }
 
+  /** The cases REVLib can simulate. */
+  private static Stream<Case> supportedCases() {
+    return createCases().filter(testCase -> !AbsoluteEncoderCases.unsupported(testCase.feedback().absoluteEncoder(), testCase.controller()));
+  }
+
+  /** The cases REVLib cannot simulate; see {@link AbsoluteEncoderCases#unsupported}. */
+  private static Stream<Case> unsupportedCases() {
+    return createCases().filter(testCase -> AbsoluteEncoderCases.unsupported(testCase.feedback().absoluteEncoder(), testCase.controller()));
+  }
+
+  /** A SPARK cannot run its own closed loop on a detached encoder in simulation, so YAMS throws. */
   @ParameterizedTest(name = "{0}")
-  @MethodSource("createCases")
+  @MethodSource("unsupportedCases")
+  void detachedEncoderFeedbackIsUnsupportedInSimulation(Case testCase) {
+    final String name = testCase.toString();
+    assertThrows(
+        UnsupportedOperationException.class,
+        () ->
+            AbsoluteEncoderCases.create(
+                testCase.feedback().absoluteEncoder(),
+                AbsoluteEncoderCases.config("StartingPositionTest " + name, testCase.controller()),
+                config -> config),
+        name + ": REVLib does not simulate detached encoders");
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("supportedCases")
   void startsAwayFromZero(Case testCase) {
     final String name = testCase.toString();
     final SmartMotorController smc = create(testCase, "StartingPositionTest " + name);

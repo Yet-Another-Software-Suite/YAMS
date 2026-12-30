@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Inches;
+import static org.wpilib.units.Units.Milliseconds;
 import static org.wpilib.units.Units.Pounds;
 import static org.wpilib.units.Units.Rotations;
 import static org.wpilib.units.Units.Seconds;
@@ -18,6 +19,7 @@ import static org.wpilib.units.Units.Volts;
 import com.revrobotics.spark.A301;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.config.SparkMaxConfig;
 // import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.Arrays;
 import java.util.UUID;
@@ -96,6 +98,18 @@ public class FollowerSimulationTest {
         .withStartingPosition(Degrees.of(0))
         .withSubsystem(subsys)
         .withTelemetry(label + "[" + offset + "]", TelemetryVerbosity.HIGH);
+  }
+
+  /**
+   * {@link #unlimitedConfig(String)} with a stator current limit. These NEOs draw more than the SPARK's
+   * secondary current limit, past which a simulated SPARK stops limiting its current, so it is off.
+   */
+  private static SmartMotorControllerConfig sparkConfig(String label, double statorLimitAmps) {
+    SparkMaxConfig vendorConfig = new SparkMaxConfig();
+    vendorConfig.secondaryCurrentLimit(0);
+    return (SmartMotorControllerConfig) unlimitedConfig(label)
+        .withStatorCurrentLimit(Amps.of(statorLimitAmps))
+        .withVendorConfig(vendorConfig);
   }
 
   /** An open loop A301 config, so a test commands the A301 itself. */
@@ -325,6 +339,8 @@ public class FollowerSimulationTest {
    */
   private static double[] runToSetpoint(SmartMotorControllerTestSubsystem subsys, SmartMotorController leader)
       throws InterruptedException {
+    // A simulated SPARK's firmware takes a few loops to start, a different part of one each time.
+    TestWithScheduler.cycle(Milliseconds.of(200));
     TestWithScheduler.schedule(subsys.setPositionSetpoint(Degrees.of(SETPOINT_DEGREES)));
     double[] trace = new double[21];
     // One cycle, as each restarts the robot's clock: the angle after every 100 ms of 20 ms loops.
@@ -403,7 +419,7 @@ public class FollowerSimulationTest {
   @Test
   void looseFollowerWithItsOwnFollowerSimulatesEveryMotorOfSparks() throws InterruptedException {
     SmartMotorController reference =
-        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(4), (SmartMotorControllerConfig) unlimitedConfig("FourNeos").withStatorCurrentLimit(Amps.of(80)));
+        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(4), sparkConfig("FourNeos", 80));
     double[] expected;
     try {
       expected = runToSetpoint(pivot(reference), reference);
@@ -412,12 +428,12 @@ public class FollowerSimulationTest {
     }
     resetBattery();
 
-    // SparkMax leaderGearboxFollower = DeviceCreator.createSparkMax(); // Needs REVLib
-    // SparkMax looseGearboxFollower = DeviceCreator.createSparkMax(); // Needs REVLib
+    SparkMax leaderGearboxFollower = DeviceCreator.createSparkMax();
+    SparkMax looseGearboxFollower = DeviceCreator.createSparkMax();
     SmartMotorController loose = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(2),
-        (SmartMotorControllerConfig) ((SmartMotorControllerConfig) unlimitedConfig("LooseTwoNeos").withStatorCurrentLimit(Amps.of(40))).withFollowers(Pair.of(looseGearboxFollower, false)));
+        (SmartMotorControllerConfig) sparkConfig("LooseTwoNeos", 40).withFollowers(Pair.of(looseGearboxFollower, false)));
     SmartMotorController leader = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(2),
-        (SmartMotorControllerConfig) ((SmartMotorControllerConfig) unlimitedConfig("LeaderTwoNeos").withStatorCurrentLimit(Amps.of(40)))
+        (SmartMotorControllerConfig) sparkConfig("LeaderTwoNeos", 40)
             .withFollowers(Pair.of(leaderGearboxFollower, false))
             .withLooselyCoupledFollowers(loose));
     try {

@@ -31,6 +31,10 @@ Part of `ADRCArmSubsystem.java`:
 ```java
 new SmartMotorControllerConfig(this)
     .withControlMode(ControlMode.CLOSED_LOOP)
+    // A SPARK sends its encoder every 20ms unless asked; 5ms keeps the readings fresh.
+    .withVendorConfig(new SparkMaxConfig().apply(new SignalsConfig()
+        .primaryEncoderPositionPeriodMs(5)
+        .primaryEncoderVelocityPeriodMs(5)))
     // Takes the place of kP, kI, kD and the feedforward.
     .withADRCController(new ADRCConfig()
         .withSystemOrder(SystemOrder.ARM)   // what kind of mechanism it is
@@ -55,6 +59,10 @@ Part of `ADRCArmMechanism.java`:
 ```java
 new SmartMotorControllerConfig(this)
     .withControlMode(ControlMode.CLOSED_LOOP)
+    // A SPARK sends its encoder every 20ms unless asked; 5ms keeps the readings fresh.
+    .withVendorConfig(new SparkMaxConfig().apply(new SignalsConfig()
+        .primaryEncoderPositionPeriodMs(5)
+        .primaryEncoderVelocityPeriodMs(5)))
     // Takes the place of kP, kI, kD and the feedforward.
     .withADRCController(new ADRCConfig()
         .withSystemOrder(SystemOrder.ARM)   // what kind of mechanism it is
@@ -98,6 +106,8 @@ m_motorConfig.WithSubsystem(this)
 {% endcode %}
 {% endtab %}
 {% endtabs %}
+
+On a SPARK, also ask for the encoder every 5ms, as above. The ADRC runs on the SystemCore, on the last encoder reading the SPARK sent, and a SPARK sends one every 20ms unless asked. A reading that old can make the ADRC swing around its setpoint. The example shooter also runs its loop every 10ms with [`withClosedLoopControlPeriod(...)`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-closed-loop-control), for its short settling time.
 
 Nothing else changes: the mechanism's commands, such as the example's [`setAngle(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), [`setHeight(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/elevator#command-factories) and `spinUp(...)`, work as they do with a PID.
 
@@ -224,6 +234,7 @@ The example arm, pivot, elevator and shooter in simulation, each stepping throug
 * **It overshoots or rings whatever the settling time.** Check the moment of inertia: a wrong value can make YAMS choose the wrong kind of position control. If it is right, lower `b0` live: half the derived value often calms it.
 * **A step setpoint slams the mechanism.** Add a motion profile to the motor config, or a [tracking differentiator](../understanding/adrc-controllers/adrc-tracking-differentiators.md) to the `ADRCConfig`, not both.
 * **"has a tracking differentiator and a motion profile".** Both shape the setpoint. Remove one: the motion profile from the motor config, or `withTrackingDifferentiator(...)` from the `ADRCConfig`.
+* **It swings around the setpoint and never settles, on a SPARK.** Ask the SPARK for its encoder every 5ms, as in [Replace the gains with an ADRC](how-do-i-use-adrc.md#replace-the-gains-with-an-adrc).
 * **A shooter crawls up to speed.** Shorten the settling time: the ADRC has to keep up with the motor's back-EMF.
 
 ## Code reference
