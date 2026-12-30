@@ -67,6 +67,7 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 ### Fixed
 
 * **C++:** a SPARK can take a vendor config. REVLib's configs can't be copied, so pass a pointer: `WithVendorConfig(&sparkConfig)`. Before, it didn't compile.
+* A closed loop on the SystemCore, such as one with an LQR or ADRC, could stop for good if its first setpoint arrived while the loop was running. It now reads the setpoint once per loop.
 * The zero offset of an **inverted** absolute encoder on a SPARK, on its data port or over CAN, was applied the wrong way round. A swerve module with one, such as a MAXSwerve, didn't read 0° after its offset was recorded, and recording again moved it further off. The offset is still the angle the encoder reads with the wheel forward, inversion included, so record it again and don't negate it.
 * `setEncoderPosition(...)` with an **inverted** detached encoder on a SPARK moved its zero offset the wrong way, so the encoder didn't read the position you set.
 * A simulated SPARK keeps the position you set with `setEncoderPosition(...)`, so homing with a limit switch works in simulation. Before, it went back to its old position on the next loop.
