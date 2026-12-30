@@ -611,6 +611,11 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
       smc.SetEncoderPosition(-0.25_tr);
       smc.SimIterate();
       CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.75).margin(1e-6));
+      // An alert says that the angle is not the encoder's.
+      const auto alerts = wpi::sim::AlertSim::GetActive();
+      CHECK(std::any_of(alerts.begin(), alerts.end(), [](const auto& alert) {
+        return alert.text.find("detached encoder is not simulated by REVLib") != std::string::npos;
+      }));
     }
     ResetSpark(*spark);
   }

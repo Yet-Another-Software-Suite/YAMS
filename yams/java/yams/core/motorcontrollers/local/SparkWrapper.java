@@ -191,6 +191,8 @@ public class SparkWrapper extends SmartMotorController {
   private Alert m_feedforwardNotAppliedAlert;
   /** Alert shown in simulation when the moment of inertia is the default, so the simulation is not the mechanism. */
   private Alert m_defaultMomentOfInertiaAlert;
+  /** Alert shown in simulation when the detached encoder is read, as REVLib does not simulate it. */
+  private Alert m_detachedEncoderNotSimulatedAlert;
 
   /**
    * Create a {@link SmartMotorController} from {@link SparkMax} or {@link SparkFlex}
@@ -259,6 +261,7 @@ public class SparkWrapper extends SmartMotorController {
     m_feedbackNotAppliedAlert = new Alert("YAMS", buildAlertId("Spark", m_spark.getDeviceId(), "FeedbackNotApplied"), getName() + " feedback gain was not applied.", Level.HIGH);
     m_feedforwardNotAppliedAlert = new Alert("YAMS", buildAlertId("Spark", m_spark.getDeviceId(), "FeedforwardNotApplied"), getName() + " feedforward gain was not applied.", Level.HIGH);
     m_defaultMomentOfInertiaAlert = new Alert("YAMS", buildAlertId("Spark", m_spark.getDeviceId(), "DefaultMomentOfInertia"), getName() + " is simulated with the default moment of inertia. Set it with withMomentOfInertia(...).", Level.MEDIUM);
+    m_detachedEncoderNotSimulatedAlert = new Alert("YAMS", buildAlertId("Spark", m_spark.getDeviceId(), "DetachedEncoderNotSimulated"), getName() + " detached encoder is not simulated by REVLib. Its position is the simulated mechanism's.", Level.MEDIUM);
     m_sparkRelativeEncoder = controller.getEncoder();
     setupSimulation();
     try {
@@ -366,6 +369,7 @@ public class SparkWrapper extends SmartMotorController {
     if (m_sparkAbsoluteEncoder.isPresent()) {
       return Optional.of(Rotations.of(m_sparkAbsoluteEncoder.get().getPosition().get()));
     }
+    m_detachedEncoderNotSimulatedAlert.set(RobotBase.isSimulation() && m_detachedEncoder.isPresent());
     // REVLib does not simulate detached encoders: report the simulated angle in the range the encoder
     // reports: one rotation from the continuous wrapping's minimum, or [0, 1) rotations.
     return m_detachedEncoder.map(detachedEncoder -> Rotations.of(RobotBase.isSimulation()

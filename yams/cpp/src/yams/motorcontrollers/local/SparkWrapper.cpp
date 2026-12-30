@@ -223,6 +223,11 @@ void SparkWrapper::Init(SparkBase* spark, wpi::math::DCMotor motor,
                                        wpi::util::Alert::Level::HIGH);
 
   UpdateFeedbackSensorRatio(*m_config);
+  m_detachedEncoderNotSimulatedAlert.emplace(
+      "YAMS", AlertId("DetachedEncoderNotSimulated"),
+      GetName() + " detached encoder is not simulated by REVLib. Its position is the simulated "
+                  "mechanism's.",
+      wpi::util::Alert::Level::MEDIUM);
   m_defaultMomentOfInertiaAlert.emplace(
       "YAMS", AlertId("DefaultMomentOfInertia"),
       GetName() + " is simulated with the default moment of inertia. Set it with WithMOI(...).",
@@ -1005,6 +1010,7 @@ std::optional<wpi::units::turn_t> SparkWrapper::GetExternalEncoderSensorPosition
   if (m_quadratureEncoder) return wpi::units::turn_t{m_quadratureEncoder->GetPosition().Get()};
   if (m_absEncoder) return wpi::units::turn_t{m_absEncoder->GetPosition().Get()};
   if (!m_detachedEncoder) return std::nullopt;
+  m_detachedEncoderNotSimulatedAlert->Set(wpi::RobotBase::IsSimulation());
   // REVLib does not simulate detached encoders: report the simulated angle in the range the encoder
   // reports: one rotation from the continuous wrapping's minimum, or [0, 1) rotations.
   return wpi::units::turn_t{

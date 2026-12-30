@@ -432,6 +432,8 @@ class SparkWrapper : public SmartMotorController {
   std::optional<wpi::util::Alert> m_feedforwardNotAppliedAlert;
   /** Shown in simulation when the moment of inertia is the default, so the simulation is not the mechanism. */
   std::optional<wpi::util::Alert> m_defaultMomentOfInertiaAlert;
+  /** Shown in simulation when the detached encoder is read, as REVLib does not simulate it. */
+  std::optional<wpi::util::Alert> m_detachedEncoderNotSimulatedAlert;
 
   void Init(rev::spark::SparkBase* spark, wpi::math::DCMotor motor,
             SmartMotorControllerConfig* config);

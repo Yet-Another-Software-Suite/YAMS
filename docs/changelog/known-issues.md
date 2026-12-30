@@ -33,6 +33,8 @@ These are bugs in REVLib `2027.0.0-beta-1` that affect YAMS. Most are already re
 {% endtab %}
 {% endtabs %}
 
+In simulation, the encoder's angle comes from YAMS, not the encoder. An alert reminds you.
+
 Follow it in [#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365).
 
 ### A SPARK doesn't limit negative current

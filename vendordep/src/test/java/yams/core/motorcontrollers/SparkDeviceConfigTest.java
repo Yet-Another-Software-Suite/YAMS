@@ -26,6 +26,7 @@ import com.revrobotics.encoder.SplineEncoder;
 import com.revrobotics.encoder.config.DetachedEncoderConfig;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkMaxConfig;
+import java.util.Arrays;
 import java.util.function.DoubleSupplier;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -33,6 +34,7 @@ import org.junit.jupiter.api.Test;
 import org.wpilib.command2.CommandScheduler;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.preferences.Preferences;
+import org.wpilib.simulation.AlertSim;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.telemetry.SmartMotorControllerCommandRegistry;
 import yams.core.exceptions.SmartMotorControllerConfigurationException;
@@ -227,7 +229,8 @@ public class SparkDeviceConfigTest {
 
   /**
    * A simulated detached encoder reads [0, 1) rotations, as the encoder does: 0 at 0 and after a
-   * whole rotation, never 1, which is a mechanism at 0 degrees reading 360.
+   * whole rotation, never 1, which is a mechanism at 0 degrees reading 360. An alert says that the
+   * angle is not the encoder's.
    */
   @Test
   void simulatedDetachedEncoderReadsZeroAtZero() {
@@ -256,6 +259,11 @@ public class SparkDeviceConfigTest {
             1e-6,
             "detached encoder of a mechanism at " + angle[0] + " rotations");
       }
+      assertTrue(
+          Arrays.stream(AlertSim.getActive())
+              .anyMatch(alert -> alert.text.equals(
+                  "detached zero detached encoder is not simulated by REVLib. Its position is the simulated mechanism's.")),
+          "alert that the detached encoder is not simulated");
     } finally {
       encoder.configure(new DetachedEncoderConfig(), ResetMode.kResetSafeParameters);
       encoder.close();
