@@ -5,7 +5,7 @@ icon: triangle-exclamation
 
 # Known issues
 
-These are bugs in REVLib `2027.0.0-beta-1` that affect YAMS. Most are already reported to REV.
+These are bugs in REVLib `2027.0.0-beta-1` that affect YAMS. Most are already reported to REV. If an issue comes from YAMS instead, it says so.
 
 **They only affect simulated SPARKs, unless an issue says otherwise.** Other motor controllers aren't affected.
 
@@ -33,9 +33,19 @@ These are bugs in REVLib `2027.0.0-beta-1` that affect YAMS. Most are already re
 {% endtab %}
 {% endtabs %}
 
-In simulation, the encoder's angle comes from YAMS, not the encoder. An alert reminds you.
+In simulation, reading the detached encoder reads the motor's encoder instead. An alert reminds you. The angle doesn't wrap: a mechanism at -90° reads -90°, where a real encoder can read 270°.
 
 Follow it in [#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365).
+
+### An external encoder on a SPARK updates one loop late
+
+**What you see:** right after the robot starts, or after `setEncoderPosition(...)`, the external encoder still reads its old angle.
+
+**When:** you use an absolute or quadrature encoder on a SPARK, and read it before the next `simIterate()`.
+
+**What to do:** call the mechanism's `simIterate()` in `simulationPeriodic()`, and read the encoder after it. The motor's own encoder doesn't wait for `simIterate()`.
+
+This one isn't a REVLib bug. YAMS moves simulated external encoders only in `simIterate()`.
 
 ### A SPARK doesn't limit negative current
 

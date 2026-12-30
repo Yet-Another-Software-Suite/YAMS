@@ -228,12 +228,11 @@ public class SparkDeviceConfigTest {
   }
 
   /**
-   * A simulated detached encoder reads [0, 1) rotations, as the encoder does: 0 at 0 and after a
-   * whole rotation, never 1, which is a mechanism at 0 degrees reading 360. An alert says that the
-   * angle is not the encoder's.
+   * REVLib does not simulate detached encoders, so reading one in simulation reads the motor's
+   * encoder, with an alert that says so.
    */
   @Test
-  void simulatedDetachedEncoderReadsZeroAtZero() {
+  void simulatedDetachedEncoderReadsTheMotorsEncoder() throws InterruptedException {
     final SparkMax sparkMax = DeviceCreator.createSparkMax();
     final SplineEncoder encoder = DeviceCreator.createDetachedEncoder();
     final SmartMotorController smc =
@@ -248,21 +247,17 @@ public class SparkDeviceConfigTest {
             ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
         .setSMC(smc);
     try {
-      // Mechanism angle and the angle its encoder must read, in rotations.
-      final double[][] cases = {{0, 0}, {1, 0}, {-0.25, 0.75}, {0.25, 0.25}};
-      for (double[] angle : cases) {
-        smc.setEncoderPosition(Rotations.of(angle[0]));
-        smc.simIterate();
-        assertEquals(
-            angle[1],
-            smc.getExternalEncoderMechanismPosition().orElseThrow().in(Rotations),
-            1e-6,
-            "detached encoder of a mechanism at " + angle[0] + " rotations");
+      for (double angle : new double[] {0, 1, -0.25, 0.25}) {
+        smc.setEncoderPosition(Rotations.of(angle));
+        assertDevice(
+            angle,
+            () -> smc.getExternalEncoderMechanismPosition().orElseThrow().in(Rotations),
+            "detached encoder of a mechanism at " + angle + " rotations");
       }
       assertTrue(
           Arrays.stream(AlertSim.getActive())
               .anyMatch(alert -> alert.text.equals(
-                  "detached zero detached encoder is not simulated by REVLib. Its position is the simulated mechanism's.")),
+                  "detached zero detached encoder is not simulated by REVLib. Its position is from the motor's encoder.")),
           "alert that the detached encoder is not simulated");
     } finally {
       encoder.configure(new DetachedEncoderConfig(), ResetMode.kResetSafeParameters);
@@ -272,8 +267,8 @@ public class SparkDeviceConfigTest {
   }
 
   /**
-   * A simulated external encoder reads the starting position, a position that is set and the
-   * starting position of a config applied later, without {@code simIterate()}.
+   * {@code simIterate()} moves a simulated external encoder to the starting position, a position
+   * that is set and the starting position of a config applied later.
    */
   @Test
   void simulatedExternalEncoderFollowsSetPositions() throws InterruptedException {
@@ -288,11 +283,14 @@ public class SparkDeviceConfigTest {
             ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
         .setSMC(smc);
     try {
+      smc.simIterate();
       assertDevice(0.25, () -> smc.getMechanismPosition().in(Rotations), "starting position");
       smc.setEncoderPosition(Rotations.of(0.1));
+      smc.simIterate();
       assertDevice(0.1, () -> smc.getMechanismPosition().in(Rotations), "position that was set");
       config.withStartingPosition(Rotations.of(0.4));
       smc.applyConfig(config);
+      smc.simIterate();
       assertDevice(0.4, () -> smc.getMechanismPosition().in(Rotations), "starting position applied later");
       assertDevice(0.4, () -> smc.getRelativeMechanismPosition().in(Rotations), "motor's encoder");
     } finally {
@@ -302,7 +300,7 @@ public class SparkDeviceConfigTest {
 
   /** Without a PID or a profile there is no closed loop, so a simulated SPARK takes a detached encoder. */
   @Test
-  void simulatedDetachedEncoderNeedsNoClosedLoop() {
+  void simulatedDetachedEncoderNeedsNoClosedLoop() throws InterruptedException {
     final SparkMax sparkMax = DeviceCreator.createSparkMax();
     final SplineEncoder encoder = DeviceCreator.createDetachedEncoder();
     final SmartMotorController smc =
@@ -320,7 +318,7 @@ public class SparkDeviceConfigTest {
             ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
         .setSMC(smc);
     try {
-      assertEquals(0.25, smc.getMechanismPosition().in(Rotations), 1e-6);
+      assertDevice(0.25, () -> smc.getMechanismPosition().in(Rotations), "starting position");
     } finally {
       encoder.configure(new DetachedEncoderConfig(), ResetMode.kResetSafeParameters);
       encoder.close();

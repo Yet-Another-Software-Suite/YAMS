@@ -116,7 +116,7 @@ In simulation, the wrapper drives a `rev::spark::SparkSim` together with a YAMS 
 Alerts are published in the `YAMS` alert group and cleared when the wrapper is destroyed.
 
 * **`<name> closed loop controller is running on the SystemCore.`:** An exponential profile or [LQR](../math/lqr-controller.md) is configured, so the loop runs on the SystemCore.
-* **`<name> detached encoder is not simulated by REVLib. Its position is the simulated mechanism's.`:** In simulation, the angle of a detached encoder comes from YAMS, not the encoder.
+* **`<name> detached encoder is not simulated by REVLib. Its position is from the motor's encoder.`:** In simulation, reading a detached encoder reads the motor's encoder instead.
 * **`<name> external encoder could not be read, so its zero offset was not changed. Set the position again.`:** `SetEncoderPosition` needs the encoder's reading, and the SPARK or encoder didn't answer.
 
 ***

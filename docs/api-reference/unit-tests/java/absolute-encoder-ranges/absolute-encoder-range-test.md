@@ -22,7 +22,7 @@ Checks that `withContinuousWrapping` sets the range an absolute encoder reports.
 * **`encoderReportsAnglesInTheWrappingRange`**: runs on the other 76 cases.
   1. The device holds the range. A CANcoder's or CANdi's `AbsoluteSensorDiscontinuityPoint` equals the wrapping maximum. A SPARK CAN encoder is zero centered only for -0.5 to 0.5. A SPARK absolute encoder's range offset is the wrapping maximum minus 0.5. (Nova and A301 encoders have no range of their own, so only the next part applies.)
   2. The mechanism drives for 2.5 seconds to an angle only that range holds: -100° for -0.5 to 0.5, and 260° for 0 to 1.
-  3. The simulated mechanism must be within 5° of it (either way round), and the encoder must report an angle inside the range, within 5° of the setpoint.
+  3. The simulated mechanism must be within 5° of it (either way round), and the encoder must report an angle inside the range, within 5° of the setpoint. A simulated SPARK CAN encoder skips the encoder check, as it reads the motor's encoder.
 
 ## Run it
 

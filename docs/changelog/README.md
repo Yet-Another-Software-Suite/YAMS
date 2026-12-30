@@ -59,7 +59,7 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 ### Added
 
 * **SPARK:** an alert when `setEncoderPosition(...)` can't read the external encoder. Its zero offset is then left alone. Before, it could be set wrong.
-* **SPARK, simulation:** an alert when a detached encoder is read. REVLib doesn't simulate the encoder, so its angle is the simulated mechanism's.
+* **SPARK, simulation:** an alert when a detached encoder is read. REVLib doesn't simulate the encoder, so you get the motor's encoder instead.
 
 ### Fixed
 

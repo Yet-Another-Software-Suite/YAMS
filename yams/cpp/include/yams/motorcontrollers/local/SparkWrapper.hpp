@@ -388,8 +388,6 @@ class SparkWrapper : public SmartMotorController {
   rev::RelativeEncoder* m_quadratureEncoder{nullptr};
   /** Absolute encoder on the CAN bus, read by the SPARK over CAN. */
   rev::detached::DetachedEncoder* m_detachedEncoder{nullptr};
-  /** Simulated (unwrapped) angle of the detached encoder; REVLib does not simulate it. */
-  wpi::units::turn_t m_detachedEncoderSimAngle{0.0};
   wpi::math::DCMotor m_motor;
 
   // SparkMaxConfig and SparkFlexConfig are non-copyable/non-movable;
@@ -513,9 +511,6 @@ class SparkWrapper : public SmartMotorController {
    * on the robot, since kCos is 0 in simulation.
    */
   void IterateSimulatedArmGravity();
-  /** Move the simulated external encoder with the mechanism. */
-  void MoveSimulatedExternalEncoder(wpi::units::turn_t position,
-                                    wpi::units::turns_per_second_t velocity);
   /** Whether simulation emulates MAXMotion position control (REVLib's sim does not). */
   bool SimulatingMaxMotion() const;
   /** Whether an (angular or linear) exponential profile is configured. */

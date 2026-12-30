@@ -570,14 +570,10 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
                                                            wpi::math::DCMotor::Neo(1), &cfg));
       CHECK(spark->configAccessor.closedLoop.GetFeedbackSensor() ==
             rev::spark::FeedbackSensor::kDetachedAbsoluteEncoder);
-      // The simulated detached encoder reports within its range: 0.7 rotations -> -0.3.
+      // In simulation it reads the motor's encoder.
       smc->SetEncoderPosition(0.7_tr);
-      smc->SimIterate();
-      CHECK(smc->GetMechanismPosition().value() == Catch::Approx(-0.3).margin(1e-6));
-      // The range is [-0.5, 0.5): its top reads as its bottom.
-      smc->SetEncoderPosition(0.5_tr);
-      smc->SimIterate();
-      CHECK(smc->GetMechanismPosition().value() == Catch::Approx(-0.5).margin(1e-6));
+      CheckDevice(0.7, [&] { return smc->GetMechanismPosition().value(); },
+                  "detached encoder position");
     }
     ResetSpark(*spark);
   }
@@ -601,11 +597,11 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
     cfg.WithExternalEncoder(&encoder).WithStartingPosition(0.25_tr);
     {
       SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
-      CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.25).margin(1e-6));
+      CheckDevice(0.25, [&] { return smc.GetMechanismPosition().value(); }, "starting position");
     }
     ResetSpark(*spark);
   }
-  SECTION("Absolute encoder follows set positions without SimIterate()") {
+  SECTION("SimIterate() moves the absolute encoder to set positions") {
     auto spark = MakeSparkMax();
     auto cfg = BaseConfig();
     cfg.WithFeedback(1.0, 0.0, 0.0)
@@ -614,33 +610,30 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
     {
       SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
       auto position = [&] { return smc.GetMechanismPosition().value(); };
+      smc.SimIterate();
       CheckDevice(0.25, position, "starting position");
       smc.SetEncoderPosition(0.1_tr);
+      smc.SimIterate();
       CheckDevice(0.1, position, "position that was set");
       cfg.WithStartingPosition(0.4_tr);
       smc.ApplyConfig(cfg);
+      smc.SimIterate();
       CheckDevice(0.4, position, "starting position applied later");
     }
     ResetSpark(*spark);
   }
-  SECTION("Detached encoder reads 0 at 0") {
+  SECTION("Detached encoder reads the motor's encoder") {
     auto spark = MakeSparkMax();
     rev::detached::SplineEncoder encoder{wpi::CANPort::CAN_S1, NextSparkParityCanId()};
     auto cfg = BaseConfig();
     cfg.WithFeedback(1.0, 0.0, 0.0).WithOpenLoopMode().WithExternalEncoder(&encoder);
     {
       SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
-      // A detached encoder reads [0, 1) rotations: 0 at 0, never 1, which is a mechanism at 0
-      // degrees reading 360.
-      smc.SetEncoderPosition(0_tr);
-      smc.SimIterate();
-      CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.0).margin(1e-6));
-      smc.SetEncoderPosition(1.25_tr);
-      smc.SimIterate();
-      CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.25).margin(1e-6));
-      smc.SetEncoderPosition(-0.25_tr);
-      smc.SimIterate();
-      CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.75).margin(1e-6));
+      for (const double angle : {0.0, 1.25, -0.25}) {
+        smc.SetEncoderPosition(wpi::units::turn_t{angle});
+        CheckDevice(angle, [&] { return smc.GetMechanismPosition().value(); },
+                    "detached encoder position");
+      }
       // An alert says that the angle is not the encoder's.
       const auto alerts = wpi::sim::AlertSim::GetActive();
       CHECK(std::any_of(alerts.begin(), alerts.end(), [](const auto& alert) {

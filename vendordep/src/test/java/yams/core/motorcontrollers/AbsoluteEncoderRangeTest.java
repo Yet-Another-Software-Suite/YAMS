@@ -224,6 +224,10 @@ public class AbsoluteEncoderRangeTest {
               + "° but it was at "
               + simulated.in(Degrees)
               + "°");
+      if (smc.getConfig().getExternalEncoder().orElseThrow() instanceof DetachedEncoder) {
+        // In simulation it reads the motor's encoder, which has no range.
+        return;
+      }
       final Angle absolute = AbsoluteEncoderCases.absoluteAngle(smc);
       final double point = testCase.wrappingMax().in(Rotations);
       assertTrue(
