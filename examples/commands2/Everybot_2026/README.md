@@ -38,7 +38,7 @@ Every motor is a SPARK MAX wrapped in a YAMS `SparkWrapper` and driven open loop
   - `DifferentialDrive` is fed the wrappers' `setDutyCycle`.
   - New: gear ratio 8.45 and 6 in wheels. These values are only used for telemetry and simulation.
 - **Intake/Launcher** (`IntakeLauncherSubsystem`, CAN 5 and 6)
-  - Modeled as a YAMS `FlyWheel` (`DCMotor.getNEO(2)`), with 80 A, 12 V compensation and coast.
+  - Modeled as a YAMS `FlyWheel` (`DCMotor.getNeo(2)`), with 80 A, 12 V compensation and coast.
   - The right motor (6) leads, and the left motor (5) is an inverted follower. In the original, the two motors were commanded separately.
 - **Indexer** (`IndexerSubsystem`, CAN 8)
   - Modeled as a YAMS `FlyWheel` (`DCMotor.getCIM(1)`) with an 80 A limit.

@@ -64,7 +64,7 @@ DiffDriveSubsystem::DiffDriveSubsystem() {
 // is continuously required, so any command that needs the drivetrain will properly
 // interrupt Stop rather than fighting it.
 wpi::cmd::CommandPtr DiffDriveSubsystem::Stop() {
-  return Run([this] { m_drive->StopMotor(); });
+  return Run([this] { m_drive->TankDrive(0, 0); });
 }
 
 // Supplier-based overloads let callers pass joystick lambdas; the values are read
