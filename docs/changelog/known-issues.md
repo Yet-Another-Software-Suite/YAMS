@@ -138,7 +138,9 @@ This is only for people who work on YAMS. Some of its tests are flaky: they fail
 
 * **`TalonParity.CANcoderExternalEncoder`:** the CANcoder's reading is missing or too old.
 * **`SwerveDriveTest.LockPoseSetsXPattern`:** a wheel is at the wrong angle.
+* **`SwerveDriveTest.VoltageTuningRunsWithoutTheClosedLoop`:** a motor gets 0V, not 1V.
 * **`PivotTest.LooselyCoupledFollowers`:** a follower goes far past its setpoint.
+* **`PivotTest.PivotPositionPID` and `PivotTest.SMCPositionPID`:** the pivot doesn't move.
 
 ## Found something else?
 
