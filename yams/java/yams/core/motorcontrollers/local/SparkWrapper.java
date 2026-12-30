@@ -625,8 +625,13 @@ public class SparkWrapper extends SmartMotorController {
       });
     }
     m_simSupplier.ifPresent(simSupplier -> simSupplier.setMechanismPosition(angle));
-    var rotor = angle.times(m_config.getGearing().getMechanismToRotorRatio()).in(Rotations);
-    m_sparkRelativeEncoder.setPosition(rotor);
+    var rotor = angle.times(m_config.getGearing().getMechanismToRotorRatio());
+    if (sparkSim.isPresent()) {
+      // The encoder follows the simulated motor's shaft. Setting its position too would move it twice.
+      sparkSim.get().iterate(m_simSupplier.get().getMechanismVelocity().times(m_config.getGearing().getMechanismToRotorRatio()), rotor);
+    } else {
+      m_sparkRelativeEncoder.setPosition(rotor.in(Rotations));
+    }
   }
 
   /**

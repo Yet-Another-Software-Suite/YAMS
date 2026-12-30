@@ -1171,10 +1171,17 @@ void SparkWrapper::SetEncoderPosition(wpi::units::turn_t angle) {
     }
   }
   if (m_simSupplier) m_simSupplier->SetMechanismPosition(angle);
-  const double rotor = angle.value() * m_config->GetMotorGearing()
-                                           .value_or(gearing::MechanismGearing::kOne)
-                                           .GetMechanismToRotorRatio();
-  m_relEncoder->SetPosition(rotor);
+  const double mechToRotor = m_config->GetMotorGearing()
+                                 .value_or(gearing::MechanismGearing::kOne)
+                                 .GetMechanismToRotorRatio();
+  if (m_sparkSim && m_simSupplier) {
+    // The encoder follows the simulated motor's shaft. Setting its position too would move it twice.
+    m_sparkSim->Iterate(wpi::units::revolutions_per_minute_t{
+                            m_simSupplier->GetMechanismVelocity().value() * 60.0 * mechToRotor},
+                        angle * mechToRotor);
+  } else {
+    m_relEncoder->SetPosition(angle.value() * mechToRotor);
+  }
 }
 
 void SparkWrapper::SetEncoderPosition(wpi::units::meter_t distance) {
