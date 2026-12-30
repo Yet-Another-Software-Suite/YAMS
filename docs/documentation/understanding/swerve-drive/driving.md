@@ -78,7 +78,7 @@ public class SwerveMechanism implements Mechanism
     drive.updateTelemetry(); // also updates the pose estimate
   }
 
-  public void simulationPeriodic() // Robot.simulationInit() runs this in its own Notifier
+  public void simulationPeriodic() // Robot.simulationStart() runs this in its own Notifier
   {
     drive.simIterate();
   }

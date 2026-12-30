@@ -21,7 +21,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Simulate
 
 The buttons are bound in the `ExampleTeleop` op mode, so that is the op mode to run when you enable.
 
-If the simulated mechanism never moves, check that `Robot.java` has a `simulationInit()` that calls `startSimulation(...)` for the mechanism.
+If the simulated mechanism never moves, check that `Robot.java` has a `simulationStart()` that calls `startSimulation(...)` for the mechanism.
 {% endtab %}
 
 {% tab title="C++" %}
@@ -68,7 +68,7 @@ The drawing is only updated 50 times a second. At shooter speeds the line turns 
 ## If it did not work
 
 * **The shooter is not in the NetworkTables menu.** Look under **Mechanisms**, not **SmartDashboard**.
-* **The wheel does not spin.** Check the robot is enabled in **Teleoperated** and the controller is on **Joystick\[0]** (**Joystick\[1]** for Commands v3). Commands v3: check you picked `ExampleTeleop`, and that `Robot.simulationInit()` starts the shooter's simulation with `startSimulation(...)`.
+* **The wheel does not spin.** Check the robot is enabled in **Teleoperated** and the controller is on **Joystick\[0]** (**Joystick\[1]** for Commands v3). Commands v3: check you picked `ExampleTeleop`, and that `Robot.simulationStart()` starts the shooter's simulation with `startSimulation(...)`.
 * **The wheel takes many seconds to reach speed.** The motor controller config is missing [`withMomentOfInertia`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller-config#builder-methods-simulation-model), so the simulation uses a much heavier wheel. See step 1, part 3.
 * **The speed settles well below the setpoint.** `kV` is too low, or 0. See step 1, part 2.
 

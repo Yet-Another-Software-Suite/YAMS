@@ -94,8 +94,8 @@ public class SwerveSubsystem extends SubsystemBase {
         .withStatorCurrentLimit(Amps.of(20))
         .withTelemetry("angleMotor", TelemetryVerbosity.HIGH);
 
-    SmartMotorController driveSMC = new SparkWrapper(driveMotor, DCMotor.getNEO(1), driveCfg);
-    SmartMotorController azimuthSMC = new SparkWrapper(azimuthMotor, DCMotor.getNEO(1), azimuthCfg);
+    SmartMotorController driveSMC = new SparkWrapper(driveMotor, DCMotor.getNeo(1), driveCfg);
+    SmartMotorController azimuthSMC = new SparkWrapper(azimuthMotor, DCMotor.getNeo(1), azimuthCfg);
 
     SwerveModuleConfig moduleConfig = new SwerveModuleConfig(driveSMC, azimuthSMC)
         .withAbsoluteEncoder(absoluteEncoder.getAbsolutePosition().asSupplier())
@@ -276,7 +276,7 @@ public SwerveDrive getSwerveDrive() {
 ```
 
 ```java
-// AngularVelocityTeleop, created from Robot.teleopInit()
+// AngularVelocityTeleop, created from Robot.teleopStart()
 robot.drive.setInputStream(SwerveInputStream.of(
         robot.drive.getSwerveDrive(),
         () -> -controller.getLeftY(),

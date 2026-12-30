@@ -42,7 +42,7 @@ public class TurretSubsystem extends SubsystemBase
       .withStatorCurrentLimit(Amps.of(40))
       .withZeroPower(MotorMode.BRAKE)
       .withTelemetry("TurretMotor", TelemetryVerbosity.HIGH);
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), motorConfig);
+  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), motorConfig);
   private final PivotConfig config = new PivotConfig()
       .withHardLimits(Degrees.of(-180), Degrees.of(180))
       .withTelemetry("Turret", TelemetryVerbosity.HIGH);
@@ -86,7 +86,7 @@ public class TurretMechanism implements Mechanism
       .withStatorCurrentLimit(Amps.of(40))
       .withZeroPower(MotorMode.BRAKE)
       .withTelemetry("TurretMotor", TelemetryVerbosity.HIGH);
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), motorConfig);
+  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), motorConfig);
   private final PivotConfig config = new PivotConfig()
       .withHardLimits(Degrees.of(-180), Degrees.of(180))
       .withTelemetry("Turret", TelemetryVerbosity.HIGH);
@@ -104,7 +104,7 @@ public class TurretMechanism implements Mechanism
 }
 ```
 
-`this` is the Commands v3 `Mechanism`. A `Mechanism` has no periodic hook, so call `periodic()` yourself from `Robot.robotPeriodic()`, and run `simulationPeriodic()` in its own `Notifier`, started from `Robot.simulationInit()`. [Where the tutorials put things](../../tutorials/project-setup/#where-the-tutorials-put-things) shows both.
+`this` is the Commands v3 `Mechanism`. A `Mechanism` has no periodic hook, so call `periodic()` yourself from `Robot.robotPeriodic()`, and run `simulationPeriodic()` in its own `Notifier`, started from `Robot.simulationStart()`. [Where the tutorials put things](../../tutorials/project-setup/#where-the-tutorials-put-things) shows both.
 {% endtab %}
 {% endtabs %}
 

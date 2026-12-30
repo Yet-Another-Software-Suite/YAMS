@@ -40,7 +40,7 @@ Pass the controller to [`SmartMotorControllerConfig.withClosedLoopController(LQR
 For example:
 
 ```java
-LQRConfig lqrCfg = new LQRConfig(DCMotor.getNEO(1), gearing, moi)
+LQRConfig lqrCfg = new LQRConfig(DCMotor.getNeo(1), gearing, moi)
     .withArm(Degrees.of(5), DegreesPerSecond.of(10),
              Degrees.of(1), DegreesPerSecond.of(5), Degrees.of(0.5))
     .withControlEffort(Volts.of(12));

@@ -57,7 +57,7 @@ For example:
 try {
     SmartMotorController motor = new SparkWrapper(
         new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless),
-        DCMotor.getNEO(1),
+        DCMotor.getNeo(1),
         config
     );
 } catch (SmartMotorControllerConfigurationException e) {

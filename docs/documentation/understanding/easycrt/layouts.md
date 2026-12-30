@@ -65,7 +65,7 @@ SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
     .withGearing(motorToTurret)
     .withControlMode(ControlMode.CLOSED_LOOP)
     .withClosedLoopController(20, 0, 0);
-SmartMotorController motor = new SparkWrapper(sparkMax, DCMotor.getNEO(1), motorConfig);
+SmartMotorController motor = new SparkWrapper(sparkMax, DCMotor.getNeo(1), motorConfig);
 
 // The pinions mesh with a 60 tooth gear on the drive gear's shaft.
 // That shaft turns 5 times per turret turn (40 tooth drive gear on the 200 tooth turret gear).

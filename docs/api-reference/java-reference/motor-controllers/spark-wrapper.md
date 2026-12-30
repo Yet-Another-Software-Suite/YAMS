@@ -18,7 +18,7 @@ SparkWrapper(SparkBase spark, DCMotor motor, SmartMotorControllerConfig<?> confi
 
 | Hardware                    | `DCMotor` Model           |
 | --------------------------- | ------------------------- |
-| `SparkMax` with NEO         | `DCMotor.getNEO(1)`       |
+| `SparkMax` with NEO         | `DCMotor.getNeo(1)`       |
 | `SparkMax` with NEO 550     | `DCMotor.getNeo550(1)`    |
 | `SparkFlex` with NEO Vortex | `DCMotor.getNeoVortex(1)` |
 
@@ -35,7 +35,7 @@ SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
 
 SmartMotorController motor = new SparkWrapper(
     new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless),
-    DCMotor.getNEO(1),
+    DCMotor.getNeo(1),
     config
 );
 ```

@@ -22,7 +22,7 @@ Part of `ElevatorSubsystem.java`:
 ```java
 private final Distance drumRadius = Inches.of(0.25).times(22).div(2 * Math.PI); // 22 tooth sprocket, #25 chain
 private final Mass     weight = Pounds.of(16);
-private final DCMotor  motors = DCMotor.getNEO(1);
+private final DCMotor  motors = DCMotor.getNeo(1);
 private final MechanismGearing gearing = new MechanismGearing(GearBox.fromReductionStages(3, 4));
 
 private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)

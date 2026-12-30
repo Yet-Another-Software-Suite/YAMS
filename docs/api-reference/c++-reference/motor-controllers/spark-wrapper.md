@@ -23,7 +23,7 @@ SparkWrapper(rev::spark::SparkFlex* spark, wpi::math::DCMotor motor,
 | Parameter | Type                                               | Description                                                             |
 | --------- | -------------------------------------------------- | ----------------------------------------------------------------------- |
 | `spark`   | `rev::spark::SparkMax*` / `rev::spark::SparkFlex*` | SPARK hardware object. Must outlive this wrapper.                       |
-| `motor`   | `wpi::math::DCMotor`                               | DC motor model used for simulation (for example, `wpi::math::DCMotor::NEO(1)`). |
+| `motor`   | `wpi::math::DCMotor`                               | DC motor model used for simulation (for example, `wpi::math::DCMotor::Neo(1)`). |
 | `config`  | `SmartMotorControllerConfig*`                      | Configuration to apply. Must outlive this wrapper.                      |
 
 The constructor applies the config, sets up simulation (in simulation only) and, when a telemetry verbosity is configured, publishes telemetry on the next `UpdateTelemetry()` call.
@@ -152,7 +152,7 @@ class ElevatorSubsystem : public wpi::cmd::SubsystemBase {
         .WithClosedLoopMode()
         .WithTelemetry("ElevatorMotor", Cfg::TelemetryVerbosity::HIGH);
 
-    m_motor.emplace(&m_spark, wpi::math::DCMotor::NEO(1), &m_motorConfig);
+    m_motor.emplace(&m_spark, wpi::math::DCMotor::Neo(1), &m_motorConfig);
   }
 
  private:

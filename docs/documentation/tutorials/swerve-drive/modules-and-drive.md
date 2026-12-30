@@ -29,8 +29,8 @@ In `subsystems/SwerveSubsystem.java`:
 <pre class="language-java" data-title="subsystems/SwerveSubsystem.java"><code class="lang-java">/** All four modules share their gearing and gains, so one method builds each of them. */
 private SwerveModule createModule(SparkMax drive, SparkMax azimuth, CANcoder absoluteEncoder,
                                   Angle encoderOffset, String moduleName, Translation2d location) {
-  SmartMotorController driveMotor = new SparkWrapper(drive, DCMotor.<a data-footnote-ref href="#user-content-fn-1" title="note">getNEO(1)</a>, buildDriveCfg());
-  SmartMotorController azimuthMotor = new SparkWrapper(azimuth, DCMotor.getNEO(1), buildAzimuthCfg());
+  SmartMotorController driveMotor = new SparkWrapper(drive, DCMotor.<a data-footnote-ref href="#user-content-fn-1" title="note">getNeo(1)</a>, buildDriveCfg());
+  SmartMotorController azimuthMotor = new SparkWrapper(azimuth, DCMotor.getNeo(1), buildAzimuthCfg());
 
   return new SwerveModule(new SwerveModuleConfig(driveMotor, azimuthMotor)
       // The CANcoder tells the module which way it points when the robot turns on.
@@ -53,8 +53,8 @@ In `mechanisms/SwerveMechanism.java`:
 <pre class="language-java" data-title="mechanisms/SwerveMechanism.java"><code class="lang-java">/** All four modules share their gearing and gains, so one method builds each of them. */
 private SwerveModule createModule(SparkMax drive, SparkMax azimuth, CANcoder absoluteEncoder,
                                   Angle encoderOffset, String moduleName, Translation2d location) {
-  SmartMotorController driveMotor = new SparkWrapper(drive, DCMotor.<a data-footnote-ref href="#user-content-fn-1" title="note">getNEO(1)</a>, buildDriveCfg());
-  SmartMotorController azimuthMotor = new SparkWrapper(azimuth, DCMotor.getNEO(1), buildAzimuthCfg());
+  SmartMotorController driveMotor = new SparkWrapper(drive, DCMotor.<a data-footnote-ref href="#user-content-fn-1" title="note">getNeo(1)</a>, buildDriveCfg());
+  SmartMotorController azimuthMotor = new SparkWrapper(azimuth, DCMotor.getNeo(1), buildAzimuthCfg());
 
   return new SwerveModule(new SwerveModuleConfig(driveMotor, azimuthMotor)
       // The CANcoder tells the module which way it points when the robot turns on.
@@ -106,7 +106,7 @@ In `cpp/subsystems/SwerveSubsystem.cpp`:
   ConfigureDrive(module.driveConfig);
   ConfigureAzimuth(module.azimuthConfig);
   module.driveMotor.emplace(&amp;module.drive, wpi::math::DCMotor::<a data-footnote-ref href="#user-content-fn-1" title="note">NEO(1)</a>, &amp;module.driveConfig);
-  module.azimuthMotor.emplace(&amp;module.azimuth, wpi::math::DCMotor::NEO(1), &amp;module.azimuthConfig);
+  module.azimuthMotor.emplace(&amp;module.azimuth, wpi::math::DCMotor::Neo(1), &amp;module.azimuthConfig);
 
   module.config = SwerveModuleConfig{&amp;module.driveMotor.value(), &amp;module.azimuthMotor.value()};
   module.config
@@ -335,7 +335,7 @@ In Commands v2 and C++ the scheduler calls a subsystem's periodic methods for yo
 In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it. `Robot.java` has the two functions you need:
 
 * **`robotPeriodic()`** runs every loop, on the robot and in simulation. Call the mechanism's `periodic()` here, before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), so that the commands see fresh values.
-* **`simulationInit()`** runs once, when the simulation starts. The template does not have it yet, so add it, and start the mechanism's `simulationPeriodic()` here with `startSimulation(...)`, which runs it in its own `Notifier` every loop, in simulation only. That keeps the simulation from adding to the robot loop's time, as [Where the tutorials put things](../project-setup/#where-the-tutorials-put-things) explains.
+* **`simulationStart()`** runs once, when the simulation starts. The template does not have it yet, so add it, and start the mechanism's `simulationPeriodic()` here with `startSimulation(...)`, which runs it in its own `Notifier` every loop, in simulation only. That keeps the simulation from adding to the robot loop's time, as [Where the tutorials put things](../project-setup/#where-the-tutorials-put-things) explains.
 
 Every mechanism you add to the robot gets one line in each of the two.
 
@@ -379,7 +379,7 @@ public void periodic() {
   drive.updateTelemetry();
 }
 
-/** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+/** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
 public void simulationPeriodic() {
   // Runs the physics simulation of all eight motors.
   drive.simIterate();
@@ -423,7 +423,7 @@ public class Robot extends OpModeRobot {
   }
 
   @Override
-  public void simulationInit() {
+  public void simulationStart() {
     // Runs once, when the simulation starts.
     // Run each mechanism's simulation in its own Notifier, every robot loop.
     startSimulation("Drive", drive::simulationPeriodic);
@@ -560,8 +560,8 @@ public class SwerveSubsystem extends SubsystemBase {
 <strong>  /** All four modules share their gearing and gains, so one method builds each of them. */
 </strong><strong>  private SwerveModule createModule(SparkMax drive, SparkMax azimuth, CANcoder absoluteEncoder,
 </strong><strong>                                    Angle encoderOffset, String moduleName, Translation2d location) {
-</strong><strong>    SmartMotorController driveMotor = new SparkWrapper(drive, DCMotor.getNEO(1), buildDriveCfg());
-</strong><strong>    SmartMotorController azimuthMotor = new SparkWrapper(azimuth, DCMotor.getNEO(1), buildAzimuthCfg());
+</strong><strong>    SmartMotorController driveMotor = new SparkWrapper(drive, DCMotor.getNeo(1), buildDriveCfg());
+</strong><strong>    SmartMotorController azimuthMotor = new SparkWrapper(azimuth, DCMotor.getNeo(1), buildAzimuthCfg());
 </strong>
 <strong>    return new SwerveModule(new SwerveModuleConfig(driveMotor, azimuthMotor)
 </strong><strong>        // The CANcoder tells the module which way it points when the robot turns on.
@@ -631,7 +631,7 @@ public class SwerveSubsystem extends SubsystemBase {
 {% tab title="Java, Commands v3" %}
 The highlighted lines are new in this step.
 
-Nothing calls a periodic method on a Commands v3 `Mechanism`, so give the class its own `periodic()` and `simulationPeriodic()` and create the mechanism in `Robot.java`. Then call its `periodic()` from `Robot.robotPeriodic()`, before the scheduler runs, and start its `simulationPeriodic()` in its own `Notifier` from `Robot.simulationInit()`.
+Nothing calls a periodic method on a Commands v3 `Mechanism`, so give the class its own `periodic()` and `simulationPeriodic()` and create the mechanism in `Robot.java`. Then call its `periodic()` from `Robot.robotPeriodic()`, before the scheduler runs, and start its `simulationPeriodic()` in its own `Notifier` from `Robot.simulationStart()`.
 
 The complete `mechanisms/SwerveMechanism.java`:
 
@@ -711,8 +711,8 @@ public class SwerveMechanism implements Mechanism {
 <strong>  /** All four modules share their gearing and gains, so one method builds each of them. */
 </strong><strong>  private SwerveModule createModule(SparkMax drive, SparkMax azimuth, CANcoder absoluteEncoder,
 </strong><strong>                                    Angle encoderOffset, String moduleName, Translation2d location) {
-</strong><strong>    SmartMotorController driveMotor = new SparkWrapper(drive, DCMotor.getNEO(1), buildDriveCfg());
-</strong><strong>    SmartMotorController azimuthMotor = new SparkWrapper(azimuth, DCMotor.getNEO(1), buildAzimuthCfg());
+</strong><strong>    SmartMotorController driveMotor = new SparkWrapper(drive, DCMotor.getNeo(1), buildDriveCfg());
+</strong><strong>    SmartMotorController azimuthMotor = new SparkWrapper(azimuth, DCMotor.getNeo(1), buildAzimuthCfg());
 </strong>
 <strong>    return new SwerveModule(new SwerveModuleConfig(driveMotor, azimuthMotor)
 </strong><strong>        // The CANcoder tells the module which way it points when the robot turns on.
@@ -767,7 +767,7 @@ public class SwerveMechanism implements Mechanism {
 </strong><strong>    drive.updateTelemetry();
 </strong><strong>  }
 </strong>
-<strong>  /** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+<strong>  /** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
 </strong><strong>  public void simulationPeriodic() {
 </strong><strong>    // Runs the physics simulation of all eight motors.
 </strong><strong>    drive.simIterate();
@@ -817,7 +817,7 @@ public class Robot extends OpModeRobot {
 </strong><strong>  }
 </strong>
 <strong>  @Override
-</strong><strong>  public void simulationInit() {
+</strong><strong>  public void simulationStart() {
 </strong><strong>    // Runs once, when the simulation starts.
 </strong><strong>    // Run each mechanism's simulation in its own Notifier, every robot loop.
 </strong><strong>    startSimulation("Drive", drive::simulationPeriodic);
@@ -970,8 +970,8 @@ void SwerveSubsystem::ConfigureAzimuth(Cfg&#x26; config) {
 </strong><strong>                                  wpi::units::degree_t encoderOffset) {
 </strong><strong>  ConfigureDrive(module.driveConfig);
 </strong><strong>  ConfigureAzimuth(module.azimuthConfig);
-</strong><strong>  module.driveMotor.emplace(&#x26;module.drive, wpi::math::DCMotor::NEO(1), &#x26;module.driveConfig);
-</strong><strong>  module.azimuthMotor.emplace(&#x26;module.azimuth, wpi::math::DCMotor::NEO(1), &#x26;module.azimuthConfig);
+</strong><strong>  module.driveMotor.emplace(&#x26;module.drive, wpi::math::DCMotor::Neo(1), &#x26;module.driveConfig);
+</strong><strong>  module.azimuthMotor.emplace(&#x26;module.azimuth, wpi::math::DCMotor::Neo(1), &#x26;module.azimuthConfig);
 </strong>
 <strong>  module.config = SwerveModuleConfig{&#x26;module.driveMotor.value(), &#x26;module.azimuthMotor.value()};
 </strong><strong>  module.config

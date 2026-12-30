@@ -8,7 +8,7 @@ Checks that [`BatterySim`](https://javadocs.yassrobotics.com/yams/yams/core/moto
 ## Setup
 
 * Most tests build six motor controllers in open loop, one per wrapper: SPARK MAX (NEO), SPARK Flex (NEO Vortex), TalonFXS (NEO), TalonFX (Kraken X60), Nova (NEO) and A301. Each has 12:1 gearing, an 80A stator limit (none on the A301), and a heavy 2kg m² load so it stays near stall.
-* "Heavy load" means full duty cycle. Battery voltage is read as the lowest `RoboRioSim` input voltage over a window, since each mechanism updates it in turn within a loop.
+* "Heavy load" means full duty cycle. Battery voltage is read as the lowest `SystemcoreSim` input voltage over a window, since each mechanism updates it in turn within a loop.
 * Discharge simulation is turned off and reset before and after every test.
 
 ## Tests

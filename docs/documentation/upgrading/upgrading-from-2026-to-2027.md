@@ -4,7 +4,7 @@ icon: arrow-up-right-dots
 
 # Upgrading from 2026 to 2027
 
-YAMS 2027 is built on WPILib 2027 (`2027_alpha7`) and runs on the SystemCore. Code written for 2026 YAMS won't compile until it's updated, but most of the work is changing imports. Go through the steps in order, and build after each one.
+YAMS 2027 is built on the WPILib 2027.1 beta and runs on the SystemCore. Code written for 2026 YAMS won't compile until it's updated, but most of the work is changing imports. Go through the steps in order, and build after each one.
 
 ## Steps
 
@@ -12,7 +12,7 @@ YAMS 2027 is built on WPILib 2027 (`2027_alpha7`) and runs on the SystemCore. Co
 {% step %}
 ### Install WPILib 2027
 
-Install the WPILib 2027 (`2027_alpha7`) release, which comes with Java 25, and open your project with it. Then install the 2027 builds of your vendor libraries: Phoenix 6 `26.70` alpha, REVLib 2027 and ThriftyLib 2027.
+Install the WPILib 2027.1 beta, which comes with Java 25, and open your project with it. Then install the 2027 builds of your vendor libraries: Phoenix 6 `27.0.0-beta-1` and REVLib `2027.0.0-beta-1`. ThriftyLib has no version for the beta yet, so YAMS doesn't support the Thrifty Nova right now.
 
 New 2027 projects put robot code in the `first.robot` package, with `first/Main.java` starting `first.robot.Robot`. The examples in these docs do too.
 

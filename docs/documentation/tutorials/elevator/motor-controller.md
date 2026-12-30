@@ -471,7 +471,7 @@ The wrapper brings the three together: the motor controller object, the motor pl
 In `subsystems/ElevatorSubsystem.java`:
 
 <pre class="language-java" data-title="subsystems/ElevatorSubsystem.java"><code class="lang-java">// The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-11">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-12" title="note">getNEO(1)</a>, smcConfig);
+private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-11">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-12" title="note">getNeo(1)</a>, smcConfig);
 </code></pre>
 {% endtab %}
 
@@ -479,7 +479,7 @@ private final SmartMotorController motor = new <a data-footnote-ref href="#user-
 In `mechanisms/ElevatorMechanism.java`:
 
 <pre class="language-java" data-title="mechanisms/ElevatorMechanism.java"><code class="lang-java">// The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-11">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-12" title="note">getNEO(1)</a>, smcConfig);
+private final SmartMotorController motor = new <a data-footnote-ref href="#user-content-fn-11">SparkWrapper</a>(spark, DCMotor.<a data-footnote-ref href="#user-content-fn-12" title="note">getNeo(1)</a>, smcConfig);
 </code></pre>
 {% endtab %}
 
@@ -568,7 +568,7 @@ public class ElevatorSubsystem extends SubsystemBase {
   private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), smcConfig);
 }
 ```
 {% endcode %}
@@ -635,7 +635,7 @@ public class ElevatorMechanism implements Mechanism {
   private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), smcConfig);
 }
 ```
 {% endcode %}
@@ -726,7 +726,7 @@ ElevatorSubsystem::ElevatorSubsystem() {
       .WithTelemetry("ElevatorMotor", Cfg::TelemetryVerbosity::HIGH);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  m_motor.emplace(&m_spark, wpi::math::DCMotor::NEO(1), &m_smcConfig);
+  m_motor.emplace(&m_spark, wpi::math::DCMotor::Neo(1), &m_smcConfig);
 }
 ```
 {% endcode %}

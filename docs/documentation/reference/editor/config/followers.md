@@ -61,7 +61,7 @@ Each follower is a full [`SmartMotorController`](https://yams.yassrobotics.com/a
 
 **In simulation.** A mechanism class simulates the leader and its loosely coupled followers together, since they move one mechanism:
 
-* Its simulation has every motor (the leader's [`getMechanismDCMotor()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#introspection)). Give each motor its own `DCMotor`, such as `DCMotor.getNEO(1)`, and the mechanism adds them up.
+* Its simulation has every motor (the leader's [`getMechanismDCMotor()`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#introspection)). Give each motor its own `DCMotor`, such as `DCMotor.getNeo(1)`, and the mechanism adds them up.
 * Each motor applies its own output, as its motor controller's simulation (`SparkSim`, Phoenix, the Nova or the A301) gives it, with its own current limit. So a follower that isn't driven, such as during manual control, holds the mechanism back, as it does on the robot.
 * The mechanism iterates each follower's simulation right after its own, and each follower's encoder reads it. The battery simulation counts their current once.
 
@@ -81,7 +81,7 @@ public class IntakeArmSubsystem extends SubsystemBase {
 
   // The right side of the arm. Declare a follower before the leader, which names it.
   private final SparkMax rightSpark = new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless);
-  private final SmartMotorController rightMotor = new SparkWrapper(rightSpark, DCMotor.getNEO(1),
+  private final SmartMotorController rightMotor = new SparkWrapper(rightSpark, DCMotor.getNeo(1),
       new SmartMotorControllerConfig(this)
           .withControlMode(ControlMode.CLOSED_LOOP)
           .withClosedLoopController(50, 0, 0)
@@ -100,7 +100,7 @@ public class IntakeArmSubsystem extends SubsystemBase {
 
   // The left side of the arm: the leader, which the Arm drives.
   private final SparkMax leftSpark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
-  private final SmartMotorController leftMotor = new SparkWrapper(leftSpark, DCMotor.getNEO(1),
+  private final SmartMotorController leftMotor = new SparkWrapper(leftSpark, DCMotor.getNeo(1),
       new SmartMotorControllerConfig(this)
           .withControlMode(ControlMode.CLOSED_LOOP)
           .withClosedLoopController(50, 0, 0)
@@ -157,7 +157,7 @@ public class IntakeArmMechanism implements Mechanism {
 
   // The right side of the arm. Declare a follower before the leader, which names it.
   private final SparkMax rightSpark = new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless);
-  private final SmartMotorController rightMotor = new SparkWrapper(rightSpark, DCMotor.getNEO(1),
+  private final SmartMotorController rightMotor = new SparkWrapper(rightSpark, DCMotor.getNeo(1),
       new SmartMotorControllerConfig(this)
           .withControlMode(ControlMode.CLOSED_LOOP)
           .withClosedLoopController(50, 0, 0)
@@ -176,7 +176,7 @@ public class IntakeArmMechanism implements Mechanism {
 
   // The left side of the arm: the leader, which the Arm drives.
   private final SparkMax leftSpark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
-  private final SmartMotorController leftMotor = new SparkWrapper(leftSpark, DCMotor.getNEO(1),
+  private final SmartMotorController leftMotor = new SparkWrapper(leftSpark, DCMotor.getNeo(1),
       new SmartMotorControllerConfig(this)
           .withControlMode(ControlMode.CLOSED_LOOP)
           .withClosedLoopController(50, 0, 0)
@@ -212,7 +212,7 @@ public class IntakeArmMechanism implements Mechanism {
     rightMotor.updateTelemetry();
   }
 
-  /** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+  /** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
   public void simulationPeriodic() {
     // Simulates both motors: the Arm iterates its followers.
     arm.simIterate();
@@ -221,20 +221,20 @@ public class IntakeArmMechanism implements Mechanism {
 ```
 {% endcode %}
 
-In `Robot.java`, call `intakeArm.periodic()` from `robotPeriodic()` and start `intakeArm::simulationPeriodic` in a `Notifier` from `simulationInit()`, exactly as for any mechanism in [Where the tutorials put things](../../../tutorials/project-setup/#where-the-tutorials-put-things). The imports are the ones in [Step 3 of the Arm tutorial](../../../tutorials/arm/commands.md), plus `Meters`, and the `simple_robot-2027` example has a complete [Commands v3 arm mechanism](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/examples/commands3/simple_robot-2027/src/main/java/first/robot/mechanisms/ArmMechanism.java).
+In `Robot.java`, call `intakeArm.periodic()` from `robotPeriodic()` and start `intakeArm::simulationPeriodic` in a `Notifier` from `simulationStart()`, exactly as for any mechanism in [Where the tutorials put things](../../../tutorials/project-setup/#where-the-tutorials-put-things). The imports are the ones in [Step 3 of the Arm tutorial](../../../tutorials/arm/commands.md), plus `Meters`, and the `simple_robot-2027` example has a complete [Commands v3 arm mechanism](https://github.com/Yet-Another-Software-Suite/YAMS/blob/master/examples/commands3/simple_robot-2027/src/main/java/first/robot/mechanisms/ArmMechanism.java).
 {% endtab %}
 
 {% tab title="C++" %}
 Create each follower before the leader, and name it in the leader's config:
 
 ```cpp
-m_rightMotor.emplace(&m_rightSpark, wpi::math::DCMotor::NEO(1), &m_rightConfig);
+m_rightMotor.emplace(&m_rightSpark, wpi::math::DCMotor::Neo(1), &m_rightConfig);
 
 m_leftConfig
     // ... config options
     .WithLooselyCoupledFollowers({&m_rightMotor.value()});  // the right motor is sent the left motor's setpoints
 
-m_leftMotor.emplace(&m_leftSpark, wpi::math::DCMotor::NEO(1), &m_leftConfig);
+m_leftMotor.emplace(&m_leftSpark, wpi::math::DCMotor::Neo(1), &m_leftConfig);
 ```
 
 Call `UpdateTelemetry()` on each follower, as on the arm. The arm's `SimIterate()` simulates every motor.

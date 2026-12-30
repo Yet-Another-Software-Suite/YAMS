@@ -21,7 +21,7 @@ Open the command palette with <kbd>Ctrl+Shift+P</kbd> and run **WPILib: Simulate
 
 The buttons are bound in the `ExampleTeleop` op mode, so that is the op mode to run when you enable.
 
-If the simulated mechanism never moves, check that `Robot.java` has a `simulationInit()` that calls `startSimulation(...)` for the mechanism.
+If the simulated mechanism never moves, check that `Robot.java` has a `simulationStart()` that calls `startSimulation(...)` for the mechanism.
 {% endtab %}
 
 {% tab title="C++" %}
@@ -62,7 +62,7 @@ No controller? The Sim GUI can use the keyboard as a joystick: drag **Keyboard 0
 ## If it did not work
 
 * **The arm is not in the NetworkTables menu.** Look under **Mechanisms**, not **SmartDashboard**.
-* **The arm does not move.** Check the robot is enabled in **Teleoperated** and the controller is on **Joystick\[0]** (**Joystick\[1]** for Commands v3). Commands v3: check `Robot.simulationInit()` starts the arm's simulation.
+* **The arm does not move.** Check the robot is enabled in **Teleoperated** and the controller is on **Joystick\[0]** (**Joystick\[1]** for Commands v3). Commands v3: check `Robot.simulationStart()` starts the arm's simulation.
 * **The code stops with an error when the simulation starts.** Read the first error. YAMS names the setting that is missing, such as a starting position outside the hard limits.
 
 More problems and fixes: [Troubleshooting](../troubleshooting.md).

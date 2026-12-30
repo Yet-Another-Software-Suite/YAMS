@@ -136,7 +136,7 @@ For example:
 ```java
 ExponentialProfile.Constraints constraints = ExponentialProfilePIDController.createElevatorConstraints(
     Volts.of(12),        // Maximum voltage during profile
-    DCMotor.getNEO(2),   // Motor type and quantity
+    DCMotor.getNeo(2),   // Motor type and quantity
     Pounds.of(15),       // Carriage mass
     Inches.of(1),        // Drum radius (or sprocket pitch radius)
     gearing              // MechanismGearing object
@@ -192,7 +192,7 @@ SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
     .withClosedLoopController(30, 0, 0) // kP, kI, kD
     .withExponentialProfile(ExponentialProfilePIDController.createElevatorConstraints(
         Volts.of(12),
-        DCMotor.getNEO(2),
+        DCMotor.getNeo(2),
         Pounds.of(15),
         Inches.of(1),
         gearing

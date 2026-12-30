@@ -40,7 +40,7 @@ public class ElevatorSubsystem extends SubsystemBase
       .withStatorCurrentLimit(Amps.of(40))
       .withZeroPower(MotorMode.BRAKE)
       .withTelemetry("ElevatorMotor", TelemetryVerbosity.HIGH);
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), motorConfig);
+  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), motorConfig);
   private final ElevatorConfig config = new ElevatorConfig()
       .withCarriageWeight(Pounds.of(16))
       .withHardLimits(Meters.of(0), Meters.of(1.3))
@@ -85,7 +85,7 @@ public class ElevatorMechanism implements Mechanism
       .withStatorCurrentLimit(Amps.of(40))
       .withZeroPower(MotorMode.BRAKE)
       .withTelemetry("ElevatorMotor", TelemetryVerbosity.HIGH);
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), motorConfig);
+  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), motorConfig);
   private final ElevatorConfig config = new ElevatorConfig()
       .withCarriageWeight(Pounds.of(16))
       .withHardLimits(Meters.of(0), Meters.of(1.3))
@@ -104,7 +104,7 @@ public class ElevatorMechanism implements Mechanism
 }
 ```
 
-`this` is the Commands v3 `Mechanism`. A `Mechanism` has no periodic hook, so call `periodic()` yourself from `Robot.robotPeriodic()`, and run `simulationPeriodic()` in its own `Notifier`, started from `Robot.simulationInit()`. [Where the tutorials put things](../../tutorials/project-setup/#where-the-tutorials-put-things) shows both.
+`this` is the Commands v3 `Mechanism`. A `Mechanism` has no periodic hook, so call `periodic()` yourself from `Robot.robotPeriodic()`, and run `simulationPeriodic()` in its own `Notifier`, started from `Robot.simulationStart()`. [Where the tutorials put things](../../tutorials/project-setup/#where-the-tutorials-put-things) shows both.
 {% endtab %}
 {% endtabs %}
 

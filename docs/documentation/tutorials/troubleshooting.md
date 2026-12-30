@@ -43,7 +43,7 @@ Read the first error in the Driver Station or the simulation console. YAMS names
 * The robot is disabled. Press **Teleoperated** in the Sim GUI.
 * The controller is not on the port the code reads. Drag it from **System Joysticks** to **Joystick\[0]**, or **Joystick\[1]** for Commands v3: the Command v3 template's controller is on port 1 (`DriverConstants.DRIVER_CONTROLLER_PORT`).
 * Commands v3: the wrong op mode is selected. Pick `ExampleTeleop`, where the buttons are bound.
-* Commands v3: the mechanism's simulation never runs. Check that `Robot.simulationInit()` starts it with `startSimulation(...)`.
+* Commands v3: the mechanism's simulation never runs. Check that `Robot.simulationStart()` starts it with `startSimulation(...)`.
 * Commands v2: check that `simulationPeriodic()` in the subsystem calls the mechanism's [`simIterate()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#visualization-and-simulation).
 * The setpoint is outside the soft limits. The closed loop holds a setpoint at the nearest soft limit, so a target past the limit never moves the mechanism further.
 

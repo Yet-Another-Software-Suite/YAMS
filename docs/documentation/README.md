@@ -30,7 +30,7 @@ Welcome to the Yet Another Mechanism System (YAMS) documentation.
 
 YAMS fuses simulation and real control as closely as possible to real life. You can debug and program your robot without the actual robot. You can also program your robot before it is built.
 
-YAMS targets WPILib 2027 (`2027_alpha7`) and the SystemCore. Upgrading a 2026 project? See [Upgrading from 2026 to 2027](upgrading/upgrading-from-2026-to-2027.md).
+YAMS targets the WPILib 2027.1 beta and the SystemCore. Upgrading a 2026 project? See [Upgrading from 2026 to 2027](upgrading/upgrading-from-2026-to-2027.md).
 
 ### Start here
 
@@ -70,11 +70,12 @@ If you are not sure which one you need, use Commands v2. The [tutorials](tutoria
 {% endtab %}
 
 {% tab title="Offline" %}
-1. Install WPILib 2027 (`2027_alpha7`) first, which creates the `2027_alpha7` WPILib home folder.
+1. Install the WPILib 2027.1 beta first, which creates the `2027` WPILib home folder.
 2. Download `<version>-YAMS-Offline.zip` from the [YAMS GitHub releases](https://github.com/Yet-Another-Software-Suite/YAMS/releases).
 3. Extract it into the WPILib home folder, so its `maven` and `vendordeps` folders merge with the existing ones:
-   * **Windows:** `C:\Users\Public\wpilib\2027_alpha7`
-   * **macOS and Linux:** `~/wpilib/2027_alpha7`
+   * **Windows:** `C:\Users\Public\wpilib\2027`
+   * **macOS:** `~/wpilib/2027`
+   * **Linux:** `~/.local/share/wpilib/2027`
 4. In VS Code, run **WPILib: Manage Vendor Libraries**, then **Install new libraries (offline)**, and pick **Yet Another Mechanism System (Commands v2)** or **Yet Another Mechanism System (Commands v3)**.
 {% endtab %}
 {% endtabs %}
