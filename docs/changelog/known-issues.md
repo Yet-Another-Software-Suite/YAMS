@@ -49,7 +49,7 @@ This one isn't a REVLib bug. YAMS moves simulated external encoders only in `sim
 
 ### A SPARK stops limiting current above 115A
 
-**What you see:** a stalled or hard-pushing motor draws far more than your `withStatorCurrentLimit(...)`. A stalled NEO Vortex with a 40A limit drew 135A at full throttle.
+**What you see:** a stalled or hard-pushing motor draws far more than your `withStatorCurrentLimit(...)`. With a 40A limit, a stalled NEO Vortex at full throttle reported 135A.
 
 **When:** the current passes the SPARK's secondary current limit, 115A by default. One NEO can't draw that much, but one NEO Vortex or two NEOs can.
 

@@ -570,10 +570,16 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
                                                            wpi::math::DCMotor::Neo(1), &cfg));
       CHECK(spark->configAccessor.closedLoop.GetFeedbackSensor() ==
             rev::spark::FeedbackSensor::kDetachedAbsoluteEncoder);
-      // In simulation it reads the motor's encoder.
-      smc->SetEncoderPosition(0.7_tr);
-      CheckDevice(0.7, [&] { return smc->GetMechanismPosition().value(); },
-                  "detached encoder position");
+      // In simulation it reads the motor's encoder, which does not wrap, and an alert says so.
+      for (const double angle : {0.0, 0.7, 1.25, -0.25}) {
+        smc->SetEncoderPosition(wpi::units::turn_t{angle});
+        CheckDevice(angle, [&] { return smc->GetMechanismPosition().value(); },
+                    "detached encoder position");
+      }
+      const auto alerts = wpi::sim::AlertSim::GetActive();
+      CHECK(std::any_of(alerts.begin(), alerts.end(), [](const auto& alert) {
+        return alert.text.find("detached encoder is not simulated by REVLib") != std::string::npos;
+      }));
     }
     ResetSpark(*spark);
   }
@@ -619,26 +625,6 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
       smc.ApplyConfig(cfg);
       smc.SimIterate();
       CheckDevice(0.4, position, "starting position applied later");
-    }
-    ResetSpark(*spark);
-  }
-  SECTION("Detached encoder reads the motor's encoder") {
-    auto spark = MakeSparkMax();
-    rev::detached::SplineEncoder encoder{wpi::CANPort::CAN_S1, NextSparkParityCanId()};
-    auto cfg = BaseConfig();
-    cfg.WithFeedback(1.0, 0.0, 0.0).WithOpenLoopMode().WithExternalEncoder(&encoder);
-    {
-      SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
-      for (const double angle : {0.0, 1.25, -0.25}) {
-        smc.SetEncoderPosition(wpi::units::turn_t{angle});
-        CheckDevice(angle, [&] { return smc.GetMechanismPosition().value(); },
-                    "detached encoder position");
-      }
-      // An alert says that the angle is not the encoder's.
-      const auto alerts = wpi::sim::AlertSim::GetActive();
-      CHECK(std::any_of(alerts.begin(), alerts.end(), [](const auto& alert) {
-        return alert.text.find("detached encoder is not simulated by REVLib") != std::string::npos;
-      }));
     }
     ResetSpark(*spark);
   }

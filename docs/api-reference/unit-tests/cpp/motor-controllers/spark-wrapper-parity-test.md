@@ -37,10 +37,9 @@ Checks that the C++ [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams
 * **`SparkParity.QuadratureAndDetachedEncoders`**: sections:
   * **Alternate encoder:** the feedback sensor is the alternate encoder, and it reads back the set position.
   * **Detached encoder feedback is unsupported in simulation:** a PID on the encoder throws ([#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365)), and using the motor's encoder instead does not.
-  * **Detached encoder:** in open loop mode, the feedback sensor is the detached absolute encoder. In simulation it reads the motor's encoder.
+  * **Detached encoder:** in open loop mode, the feedback sensor is the detached absolute encoder. In simulation it reads the motor's encoder, with an alert that says so.
   * **Detached encoder without a closed loop:** with no PID or profile it's accepted, and reads the starting position.
   * **SimIterate() moves the absolute encoder to set positions:** the starting position, a position that is set, and a starting position applied later.
-  * **Detached encoder reads the motor's encoder:** in simulation, with an alert that says so.
 * **`SparkParity.ContinuousWrappingRangeInFeedbackRotations`**: sections:
   * motor encoder feedback wraps over the range in motor rotations (-5 to 5 at 10:1), and the setpoint is sent as is
   * absolute encoder feedback wraps in encoder rotations (-0.5 to 0.5)

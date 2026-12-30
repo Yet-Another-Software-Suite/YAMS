@@ -46,6 +46,7 @@ import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
+import yams.helpers.SchedulerPumpHelper;
 import yams.helpers.SmartMotorControllerTestSubsystem;
 
 /**
@@ -249,6 +250,8 @@ public class SparkDeviceConfigTest {
     try {
       for (double angle : new double[] {0, 1, -0.25, 0.25}) {
         smc.setEncoderPosition(Rotations.of(angle));
+        // The simulated SPARK reports the new position once its clock is stepped.
+        SchedulerPumpHelper.letDevicesRun(smc);
         assertDevice(
             angle,
             () -> smc.getExternalEncoderMechanismPosition().orElseThrow().in(Rotations),
@@ -284,13 +287,16 @@ public class SparkDeviceConfigTest {
         .setSMC(smc);
     try {
       smc.simIterate();
+      SchedulerPumpHelper.letDevicesRun(smc);
       assertDevice(0.25, () -> smc.getMechanismPosition().in(Rotations), "starting position");
       smc.setEncoderPosition(Rotations.of(0.1));
       smc.simIterate();
+      SchedulerPumpHelper.letDevicesRun(smc);
       assertDevice(0.1, () -> smc.getMechanismPosition().in(Rotations), "position that was set");
       config.withStartingPosition(Rotations.of(0.4));
       smc.applyConfig(config);
       smc.simIterate();
+      SchedulerPumpHelper.letDevicesRun(smc);
       assertDevice(0.4, () -> smc.getMechanismPosition().in(Rotations), "starting position applied later");
       assertDevice(0.4, () -> smc.getRelativeMechanismPosition().in(Rotations), "motor's encoder");
     } finally {
@@ -318,6 +324,7 @@ public class SparkDeviceConfigTest {
             ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
         .setSMC(smc);
     try {
+      SchedulerPumpHelper.letDevicesRun(smc);
       assertDevice(0.25, () -> smc.getMechanismPosition().in(Rotations), "starting position");
     } finally {
       encoder.configure(new DetachedEncoderConfig(), ResetMode.kResetSafeParameters);
