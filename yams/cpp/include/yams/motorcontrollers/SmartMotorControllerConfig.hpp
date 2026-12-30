@@ -431,7 +431,12 @@ class SmartMotorControllerConfig {
                                                     wpi::units::meter_t upper);
 
   /**
-   * Set the stator (output) current limit.
+   * Set the stator (output) current limit, the most current the motor may draw. It limits the
+   * motor's torque and heat.
+   *
+   * The limit is smooth: the motor controller lowers its output to hold the current at the limit,
+   * and keeps driving the motor. It does not switch the motor off. This is the SmartCurrentLimit on
+   * a SPARK, for brushless motors only, and the StatorCurrentLimit on a TalonFX or TalonFXS.
    *
    * @param limit Maximum stator current.
    * @return *this for chaining.

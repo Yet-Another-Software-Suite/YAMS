@@ -434,6 +434,8 @@ class SparkWrapper : public SmartMotorController {
   std::optional<wpi::util::Alert> m_defaultMomentOfInertiaAlert;
   /** Shown in simulation when the detached encoder is read, as REVLib does not simulate it. */
   std::optional<wpi::util::Alert> m_detachedEncoderNotSimulatedAlert;
+  /** Shown when the external encoder's zero offset is not moved, as it could not be read. */
+  std::optional<wpi::util::Alert> m_zeroOffsetNotReadAlert;
 
   void Init(rev::spark::SparkBase* spark, wpi::math::DCMotor motor,
             SmartMotorControllerConfig* config);
@@ -511,6 +513,9 @@ class SparkWrapper : public SmartMotorController {
    * on the robot, since kCos is 0 in simulation.
    */
   void IterateSimulatedArmGravity();
+  /** Move the simulated external encoder with the mechanism. */
+  void MoveSimulatedExternalEncoder(wpi::units::turn_t position,
+                                    wpi::units::turns_per_second_t velocity);
   /** Whether simulation emulates MAXMotion position control (REVLib's sim does not). */
   bool SimulatingMaxMotion() const;
   /** Whether an (angular or linear) exponential profile is configured. */

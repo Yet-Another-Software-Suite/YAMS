@@ -593,6 +593,36 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
     CHECK_NOTHROW(SparkWrapper(spark.get(), wpi::math::DCMotor::Neo(1), &cfg));
     ResetSpark(*spark);
   }
+  SECTION("Detached encoder without a closed loop") {
+    auto spark = MakeSparkMax();
+    rev::detached::SplineEncoder encoder{wpi::CANPort::CAN_S1, NextSparkParityCanId()};
+    auto cfg = BaseConfig();
+    // Without a PID or a profile there is no closed loop for the SPARK to run.
+    cfg.WithExternalEncoder(&encoder).WithStartingPosition(0.25_tr);
+    {
+      SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
+      CHECK(smc.GetMechanismPosition().value() == Catch::Approx(0.25).margin(1e-6));
+    }
+    ResetSpark(*spark);
+  }
+  SECTION("Absolute encoder follows set positions without SimIterate()") {
+    auto spark = MakeSparkMax();
+    auto cfg = BaseConfig();
+    cfg.WithFeedback(1.0, 0.0, 0.0)
+        .WithExternalEncoder(&spark->GetAbsoluteEncoder())
+        .WithStartingPosition(0.25_tr);
+    {
+      SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
+      auto position = [&] { return smc.GetMechanismPosition().value(); };
+      CheckDevice(0.25, position, "starting position");
+      smc.SetEncoderPosition(0.1_tr);
+      CheckDevice(0.1, position, "position that was set");
+      cfg.WithStartingPosition(0.4_tr);
+      smc.ApplyConfig(cfg);
+      CheckDevice(0.4, position, "starting position applied later");
+    }
+    ResetSpark(*spark);
+  }
   SECTION("Detached encoder reads 0 at 0") {
     auto spark = MakeSparkMax();
     rev::detached::SplineEncoder encoder{wpi::CANPort::CAN_S1, NextSparkParityCanId()};
@@ -760,7 +790,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.UnsupportedOptionsThrow", "[Sp
 TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SecondaryCurrentLimit", "[SparkParity]") {
   auto cfg = BaseConfig();
   cfg.WithFeedback(1.0, 0.0, 0.0);
-  SECTION("Off, as it stops the smart current limit from working") {
+  SECTION("Off in simulation, as it stops the smart current limit from working") {
     auto spark = MakeSparkMax();
     {
       SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};

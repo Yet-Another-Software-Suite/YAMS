@@ -57,7 +57,7 @@ The SPARK runs in the raw units of its feedback sensor (rotations and RPM of the
 
 ### Current limits
 
-`WithStatorCurrentLimit` sets the SPARK's smart current limit. On a brushless motor, YAMS turns off the SPARK's secondary current limit, so set a stator current limit on every motor. To keep the secondary limit, call `SecondaryCurrentLimit` on the config you pass to `WithVendorConfig`.
+`WithStatorCurrentLimit` sets the SPARK's smart current limit, for brushless motors. It's smooth: near the limit, the SPARK lowers its output to hold the current there. It keeps driving the motor.
 
 ### Unsupported options
 
@@ -117,6 +117,7 @@ Alerts are published in the `YAMS` alert group and cleared when the wrapper is d
 
 * **`<name> closed loop controller is running on the SystemCore.`:** An exponential profile or [LQR](../math/lqr-controller.md) is configured, so the loop runs on the SystemCore.
 * **`<name> detached encoder is not simulated by REVLib. Its position is the simulated mechanism's.`:** In simulation, the angle of a detached encoder comes from YAMS, not the encoder.
+* **`<name> external encoder could not be read, so its zero offset was not changed. Set the position again.`:** `SetEncoderPosition` needs the encoder's reading, and the SPARK or encoder didn't answer.
 
 ***
 

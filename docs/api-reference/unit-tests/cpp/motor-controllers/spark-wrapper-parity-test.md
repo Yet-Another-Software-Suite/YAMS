@@ -38,6 +38,8 @@ Checks that the C++ [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams
   * **Alternate encoder:** the feedback sensor is the alternate encoder, and it reads back the set position.
   * **Detached encoder feedback is unsupported in simulation:** a PID on the encoder throws ([#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365)), and using the motor's encoder instead does not.
   * **Detached encoder:** in open loop mode, the feedback sensor is the detached absolute encoder, and 0.7 rotations reads -0.3 with wrapping over \[-0.5, 0.5).
+  * **Detached encoder without a closed loop:** with no PID or profile it's accepted, and reads the starting position.
+  * **Absolute encoder follows set positions without SimIterate():** it reads the starting position, a position that is set, and a starting position applied later.
   * **Detached encoder reads 0 at 0:** it reads 0 to 1 rotations, and an alert says REVLib doesn't simulate it.
 * **`SparkParity.ContinuousWrappingRangeInFeedbackRotations`**: sections:
   * motor encoder feedback wraps over the range in motor rotations (-5 to 5 at 10:1), and the setpoint is sent as is
@@ -52,7 +54,7 @@ Checks that the C++ [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams
   * a temperature cutoff without a profile, or with a trapezoidal profile (which runs on the SPARK)
   * an unknown follower type
   * the vendor config of another motor controller
-* **`SparkParity.SecondaryCurrentLimit`**: The SPARK's secondary current limit is 0, which is off. With 60A in the vendor config, it is 60A. With a brushed motor it stays at 115A, the default.
+* **`SparkParity.SecondaryCurrentLimit`**: In simulation, the SPARK's secondary current limit is 0, which is off. With 60A in the vendor config, it is 60A. With a brushed motor it stays at 115A, the default.
 * **`SparkParity.SupplyCurrentIsUnsupported`**: `GetSupplyCurrent()` returns nothing.
 * **`SparkParity.ResetPreviousConfig`**: With `WithResetPreviousConfig(false)`, the SPARK keeps its previous 33A current limit.
 * **`SparkParity.MinionAdvancesCommutation`**: A Minion motor sets the advance commutation to 120.

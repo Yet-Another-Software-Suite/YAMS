@@ -272,6 +272,63 @@ public class SparkDeviceConfigTest {
   }
 
   /**
+   * A simulated external encoder reads the starting position, a position that is set and the
+   * starting position of a config applied later, without {@code simIterate()}.
+   */
+  @Test
+  void simulatedExternalEncoderFollowsSetPositions() throws InterruptedException {
+    final SparkMax sparkMax = DeviceCreator.createSparkMax();
+    final SmartMotorControllerConfig config =
+        baseConfig("external encoder positions", kGearing)
+            .withExternalEncoder(sparkMax.getAbsoluteEncoder())
+            .withUseExternalFeedbackEncoder(true)
+            .withStartingPosition(Rotations.of(0.25));
+    final SmartMotorController smc = new SparkWrapper(sparkMax, DCMotor.getNeo(1), config);
+    ((SmartMotorControllerTestSubsystem)
+            ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
+        .setSMC(smc);
+    try {
+      assertDevice(0.25, () -> smc.getMechanismPosition().in(Rotations), "starting position");
+      smc.setEncoderPosition(Rotations.of(0.1));
+      assertDevice(0.1, () -> smc.getMechanismPosition().in(Rotations), "position that was set");
+      config.withStartingPosition(Rotations.of(0.4));
+      smc.applyConfig(config);
+      assertDevice(0.4, () -> smc.getMechanismPosition().in(Rotations), "starting position applied later");
+      assertDevice(0.4, () -> smc.getRelativeMechanismPosition().in(Rotations), "motor's encoder");
+    } finally {
+      close(smc, sparkMax);
+    }
+  }
+
+  /** Without a PID or a profile there is no closed loop, so a simulated SPARK takes a detached encoder. */
+  @Test
+  void simulatedDetachedEncoderNeedsNoClosedLoop() {
+    final SparkMax sparkMax = DeviceCreator.createSparkMax();
+    final SplineEncoder encoder = DeviceCreator.createDetachedEncoder();
+    final SmartMotorController smc =
+        new SparkWrapper(
+            sparkMax,
+            DCMotor.getNeo(1),
+            new yams.commands2.config.SmartMotorControllerConfig()
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withGearing(kGearing)
+                .withStatorCurrentLimit(Amps.of(40))
+                .withStartingPosition(Rotations.of(0.25))
+                .withExternalEncoder(encoder)
+                .withUseExternalFeedbackEncoder(true));
+    ((SmartMotorControllerTestSubsystem)
+            ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
+        .setSMC(smc);
+    try {
+      assertEquals(0.25, smc.getMechanismPosition().in(Rotations), 1e-6);
+    } finally {
+      encoder.configure(new DetachedEncoderConfig(), ResetMode.kResetSafeParameters);
+      encoder.close();
+      close(smc, sparkMax);
+    }
+  }
+
+  /**
    * MAXMotion has no jerk limit, so a SPARK must reject a profile with one, and accept it with an
    * ADRC, which runs on the SystemCore.
    */
@@ -326,8 +383,8 @@ public class SparkDeviceConfigTest {
   }
 
   /**
-   * The secondary current limit stops the smart one from working, so YAMS turns it off, unless the
-   * vendor config sets it.
+   * In simulation, the secondary current limit stops the smart one from working, so YAMS turns it
+   * off, unless the vendor config sets it.
    */
   @Test
   void secondaryCurrentLimitIsOffUnlessTheVendorConfigSetsIt() throws InterruptedException {

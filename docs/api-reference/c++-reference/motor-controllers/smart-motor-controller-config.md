@@ -93,7 +93,7 @@ See [SmartMotorControllerTelemetryConfig](smart-motor-controller-telemetry-confi
 | ----------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | `WithMechanismLimits(wpi::units::turn_t lower, wpi::units::turn_t upper)`     | Angular soft limits                                                   |
 | `WithMeasurementLimits(wpi::units::meter_t lower, wpi::units::meter_t upper)` | Linear soft limits (set the circumference first)                      |
-| `WithStatorCurrentLimit(wpi::units::ampere_t limit)`                          | Cap motor output current                                              |
+| `WithStatorCurrentLimit(wpi::units::ampere_t limit)`                          | Cap motor output current, by smoothly lowering the output             |
 | `WithSupplyCurrentLimit(wpi::units::ampere_t limit)`                          | Cap battery draw current                                              |
 | `WithTemperatureCutoff(wpi::units::celsius_t temperature)`                    | Disable motor above this temperature                                  |
 | `WithClosedLoopMaxVoltage(wpi::units::volt_t maxVoltage)`                     | Cap closed loop voltage output                                        |

@@ -52,6 +52,7 @@ import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkExtendedConfig;
 import com.revrobotics.spark.config.SparkFlexConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.OptionalDouble;
@@ -193,6 +194,8 @@ public class SparkWrapper extends SmartMotorController {
   private Alert m_defaultMomentOfInertiaAlert;
   /** Alert shown in simulation when the detached encoder is read, as REVLib does not simulate it. */
   private Alert m_detachedEncoderNotSimulatedAlert;
+  /** Alert shown when the external encoder's zero offset is not moved, as it could not be read. */
+  private Alert m_zeroOffsetNotReadAlert;
 
   /**
    * Create a {@link SmartMotorController} from {@link SparkMax} or {@link SparkFlex}
@@ -223,7 +226,7 @@ public class SparkWrapper extends SmartMotorController {
       // A simulated SPARK stops applying its smart current limit once the current passes the secondary one. The
       // smart limit only works on brushless motors, so a brushed motor keeps the secondary limit. See
       // https://github.com/Yet-Another-Software-Suite/YAMS/issues/369
-      if (controller.getMotorType() == MotorType.kBrushless) {
+      if (RobotBase.isSimulation() && controller.getMotorType() == MotorType.kBrushless) {
         m_sparkBaseConfig.secondaryCurrentLimit(0);
       }
       if (config.getVendorConfig().isPresent()) {
@@ -237,7 +240,7 @@ public class SparkWrapper extends SmartMotorController {
       m_feedforwardConfig = new SparkMaxConfig();
     } else if (controller instanceof SparkFlex) {
       m_sparkBaseConfig = new SparkFlexConfig();
-      if (controller.getMotorType() == MotorType.kBrushless) {
+      if (RobotBase.isSimulation() && controller.getMotorType() == MotorType.kBrushless) {
         m_sparkBaseConfig.secondaryCurrentLimit(0);
       }
       if (config.getVendorConfig().isPresent()) {
@@ -262,12 +265,11 @@ public class SparkWrapper extends SmartMotorController {
     m_feedforwardNotAppliedAlert = new Alert("YAMS", buildAlertId("Spark", m_spark.getDeviceId(), "FeedforwardNotApplied"), getName() + " feedforward gain was not applied.", Level.HIGH);
     m_defaultMomentOfInertiaAlert = new Alert("YAMS", buildAlertId("Spark", m_spark.getDeviceId(), "DefaultMomentOfInertia"), getName() + " is simulated with the default moment of inertia. Set it with withMomentOfInertia(...).", Level.MEDIUM);
     m_detachedEncoderNotSimulatedAlert = new Alert("YAMS", buildAlertId("Spark", m_spark.getDeviceId(), "DetachedEncoderNotSimulated"), getName() + " detached encoder is not simulated by REVLib. Its position is the simulated mechanism's.", Level.MEDIUM);
+    m_zeroOffsetNotReadAlert = new Alert("YAMS", buildAlertId("Spark", m_spark.getDeviceId(), "ZeroOffsetNotRead"), getName() + " external encoder could not be read, so its zero offset was not changed. Set the position again.", Level.HIGH);
     m_sparkRelativeEncoder = controller.getEncoder();
     setupSimulation();
     try {
       applyConfig(config);
-      // Move the simulation to the starting position again, now the config gives the external encoder.
-      setupSimulation();
       checkConfigSafety();
     } catch (RuntimeException e) {
       // Release what applying the config started, such as the closed loop controller's Notifier,
@@ -353,7 +355,36 @@ public class SparkWrapper extends SmartMotorController {
       m_config.getStartingPosition().ifPresent(startingPos -> {
         m_simSupplier.ifPresent(sim -> sim.setMechanismPosition(startingPos));
         sparkSim.get().iterate(RPM.zero(), startingPos.times(m_config.getGearing().getMechanismToRotorRatio()));
+        moveSimulatedExternalEncoder(startingPos, RPM.zero());
       });
+    }
+  }
+
+  /**
+   * Move the simulated external encoder with the mechanism.
+   *
+   * @param position Angle of the mechanism.
+   * @param velocity Angular velocity of the mechanism.
+   */
+  private void moveSimulatedExternalEncoder(Angle position, AngularVelocity velocity) {
+    final double mechanismToExternalEncoderRatio = m_config.getExternalEncoderGearing().orElse(MechanismGearing.kOne).getMechanismToRotorRatio();
+    final double externalEncoderRotations = position.times(mechanismToExternalEncoderRatio).in(Rotations);
+    final double externalEncoderRPM = velocity.times(mechanismToExternalEncoderRatio).in(RPM);
+    m_sparkAbsoluteEncoderSim.ifPresent(absoluteEncoderSim -> {
+      absoluteEncoderSim.setPosition(externalEncoderRotations);
+      absoluteEncoderSim.setVelocity(externalEncoderRPM);
+    });
+    m_sparkMaxAlternateEncoderSim.ifPresent(alternateEncoderSim -> {
+      alternateEncoderSim.setPosition(externalEncoderRotations);
+      alternateEncoderSim.setVelocity(externalEncoderRPM);
+    });
+    m_sparkFlexExternalEncoderSim.ifPresent(externalEncoderSim -> {
+      externalEncoderSim.setPosition(externalEncoderRotations);
+      externalEncoderSim.setVelocity(externalEncoderRPM);
+    });
+    // REVLib does not simulate detached encoders, which are not wired to the SPARK.
+    if (m_detachedEncoder.isPresent()) {
+      m_detachedEncoderSimAngle = position.times(mechanismToExternalEncoderRatio);
     }
   }
 
@@ -437,25 +468,7 @@ public class SparkWrapper extends SmartMotorController {
           sim.setBusVoltage(busVolts);
           sim.iterate(mSimSupplier.getMechanismVelocity().times(mechanismToRotorRatio), mSimSupplier.getMechanismPosition().times(mechanismToRotorRatio));
         });
-        final double mechanismToExternalEncoderRatio = m_config.getExternalEncoderGearing().orElse(MechanismGearing.kOne).getMechanismToRotorRatio();
-        final double externalEncoderRotations = mSimSupplier.getMechanismPosition().times(mechanismToExternalEncoderRatio).in(Rotations);
-        final double externalEncoderRPM = mSimSupplier.getMechanismVelocity().times(mechanismToExternalEncoderRatio).in(RPM);
-        m_sparkAbsoluteEncoderSim.ifPresent(absoluteEncoderSim -> {
-          absoluteEncoderSim.setPosition(externalEncoderRotations);
-          absoluteEncoderSim.setVelocity(externalEncoderRPM);
-        });
-        m_sparkMaxAlternateEncoderSim.ifPresent(alternateEncoderSim -> {
-          alternateEncoderSim.setPosition(externalEncoderRotations);
-          alternateEncoderSim.setVelocity(externalEncoderRPM);
-        });
-        m_sparkFlexExternalEncoderSim.ifPresent(externalEncoderSim -> {
-          externalEncoderSim.setPosition(externalEncoderRotations);
-          externalEncoderSim.setVelocity(externalEncoderRPM);
-        });
-        // REVLib does not simulate detached encoders, which are not wired to the SPARK.
-        if (m_detachedEncoder.isPresent()) {
-          m_detachedEncoderSimAngle = mSimSupplier.getMechanismPosition().times(mechanismToExternalEncoderRatio);
-        }
+        moveSimulatedExternalEncoder(mSimSupplier.getMechanismPosition(), mSimSupplier.getMechanismVelocity());
       });
     }
     super.simIterate();
@@ -616,16 +629,30 @@ public class SparkWrapper extends SmartMotorController {
       if (m_sparkAbsoluteEncoder.isPresent()) {
         // Move the zero offset on the SPARK so the encoder reads the angle where it is now.
         var absoluteEncoderConfig = m_spark instanceof SparkMax sparkMax ? sparkMax.configAccessor.absoluteEncoder : ((SparkFlex) m_spark).configAccessor.absoluteEncoder;
-        var change = (m_sparkAbsoluteEncoder.get().getPosition().get() - externalEncoderRotations) * (m_config.getExternalEncoderInverted().orElse(false) ? -1 : 1);
-        m_sparkBaseConfig.absoluteEncoder.zeroOffset(MathUtil.inputModulus(absoluteEncoderConfig.getZeroOffset() + change, 0, 1) % 1);
-        // Send the new zero offset to the SPARK; without this it only lives in the local config.
-        m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+        var position = m_sparkAbsoluteEncoder.get().getPosition();
+        var change = (position.get() - externalEncoderRotations) * (m_config.getExternalEncoderInverted().orElse(false) ? -1 : 1);
+        var zeroOffset = absoluteEncoderConfig.getZeroOffset();
+        // The zero offset can only be moved from the one the SPARK has.
+        if (m_spark.getLastError() == REVLibError.kOk && position.isValid()) {
+          m_sparkBaseConfig.absoluteEncoder.zeroOffset(MathUtil.inputModulus(zeroOffset + change, 0, 1) % 1);
+          // Send the new zero offset to the SPARK; without this it only lives in the local config.
+          m_spark.configureAsync(m_sparkBaseConfig, ResetMode.kNoResetSafeParameters, PersistMode.kNoPersistParameters);
+          m_zeroOffsetNotReadAlert.set(false);
+        } else {
+          m_zeroOffsetNotReadAlert.set(true);
+        }
       }
       m_sparkQuadratureEncoder.ifPresent(quadratureEncoder -> quadratureEncoder.setPosition(externalEncoderRotations));
       m_detachedEncoder.ifPresent(detachedEncoder -> {
         // Move the zero offset so the encoder reads the angle where it is now.
-        final double zeroOffset = MathUtil.inputModulus(detachedEncoder.getAngle().get() + detachedEncoder.detachedEncoderAccessor.getDutyCycleOffset() - externalEncoderRotations, 0, 1) % 1;
-        detachedEncoder.configure(new DetachedEncoderConfig().dutyCycleOffset(zeroOffset), ResetMode.kNoResetSafeParameters);
+        var position = detachedEncoder.getAngle();
+        if (position.isValid()) {
+          final double zeroOffset = MathUtil.inputModulus(position.get() + detachedEncoder.detachedEncoderAccessor.getDutyCycleOffset() - externalEncoderRotations, 0, 1) % 1;
+          detachedEncoder.configure(new DetachedEncoderConfig().dutyCycleOffset(zeroOffset), ResetMode.kNoResetSafeParameters);
+          m_zeroOffsetNotReadAlert.set(false);
+        } else {
+          m_zeroOffsetNotReadAlert.set(true);
+        }
       });
     }
     m_simSupplier.ifPresent(simSupplier -> simSupplier.setMechanismPosition(angle));
@@ -633,6 +660,7 @@ public class SparkWrapper extends SmartMotorController {
     if (sparkSim.isPresent()) {
       // The encoder follows the simulated motor's shaft. Setting its position too would move it twice.
       sparkSim.get().iterate(m_simSupplier.get().getMechanismVelocity().times(m_config.getGearing().getMechanismToRotorRatio()), rotor);
+      moveSimulatedExternalEncoder(angle, m_simSupplier.get().getMechanismVelocity());
     } else {
       m_sparkRelativeEncoder.setPosition(rotor.in(Rotations));
     }
@@ -917,7 +945,7 @@ public class SparkWrapper extends SmartMotorController {
     if (config.getZeroPower().isPresent()) {
       m_sparkBaseConfig.idleMode(config.getZeroPower().get() == MotorMode.BRAKE ? IdleMode.kBrake : IdleMode.kCoast);
     }
-    // Setup starting position. In simulation, setupSimulation() does it.
+    // Setup starting position. In simulation, setupSimulation() does it, once the external encoder is set up.
     if (config.getStartingPosition().isPresent() && RobotBase.isReal()) {
       m_sparkRelativeEncoder.setPosition(config.getStartingPosition().get().times(mechToRotorRatio).in(Rotations));
     }
@@ -1032,7 +1060,7 @@ public class SparkWrapper extends SmartMotorController {
         if (useExternalEncoder) {
           // REVLib does not simulate detached encoders in Java, so a simulated SPARK would never see the mechanism
           // move and would keep driving. See https://github.com/Yet-Another-Software-Suite/YAMS/issues/365
-          if (RobotBase.isSimulation() && config.getMotorControllerMode() == ControlMode.CLOSED_LOOP && m_expoProfile.isEmpty() && !usesSystemCoreController()) {
+          if (RobotBase.isSimulation() && (config.getTrapezoidProfile().isPresent() || Arrays.stream(ClosedLoopControllerSlot.values()).anyMatch(slot -> config.getPID(slot).isPresent())) && config.getMotorControllerMode() == ControlMode.CLOSED_LOOP && m_expoProfile.isEmpty() && !usesSystemCoreController()) {
             throw new UnsupportedOperationException("[ERROR] " + getName() + ": REVLib 2027.0.0-beta-1 cannot simulate a SPARK's closed loop on a detached encoder in Java. Use .withUseExternalFeedbackEncoder(RobotBase.isReal()) until it does. See https://github.com/Yet-Another-Software-Suite/YAMS/issues/365");
           }
           m_sparkBaseConfig.closedLoop.feedbackSensor(FeedbackSensor.kDetachedAbsoluteEncoder, detachedEncoder);
@@ -1059,6 +1087,8 @@ public class SparkWrapper extends SmartMotorController {
         throw new SmartMotorControllerConfigurationException("External encoder gearing is not supported when there is no external encoder", "External encoder gearing could not be set", "withExternalEncoderGearing");
       }
     }
+
+    setupSimulation();
 
     // Configure follower motors
     if (config.getFollowers().isPresent()) {
