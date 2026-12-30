@@ -625,6 +625,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
       smc.ApplyConfig(cfg);
       smc.SimIterate();
       CheckDevice(0.4, position, "starting position applied later");
+      CheckDevice(0.4, [&] { return smc.GetRelativeMechanismPosition().value(); }, "motor's encoder");
     }
     ResetSpark(*spark);
   }

@@ -914,8 +914,8 @@ public class SparkWrapper extends SmartMotorController {
     if (config.getZeroPower().isPresent()) {
       m_sparkBaseConfig.idleMode(config.getZeroPower().get() == MotorMode.BRAKE ? IdleMode.kBrake : IdleMode.kCoast);
     }
-    // Setup starting position. In simulation, setupSimulation() does it.
-    if (config.getStartingPosition().isPresent() && RobotBase.isReal()) {
+    // Setup starting position.
+    if (config.getStartingPosition().isPresent()) {
       m_sparkRelativeEncoder.setPosition(config.getStartingPosition().get().times(mechToRotorRatio).in(Rotations));
     }
     // PID Wrapping. The input range is the wrapping range, but the SPARK wraps only when the wrapping

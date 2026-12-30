@@ -573,8 +573,7 @@ bool SparkWrapper::ApplyConfig(const SmartMotorControllerConfig& config) {
   if (auto zp = config.GetZeroPower(); zp)
     sparkCfg.SetIdleMode(*zp == MotorMode::BRAKE ? SparkBaseConfig::IdleMode::kBrake
                                                  : SparkBaseConfig::IdleMode::kCoast);
-  // In simulation, SetupSimulation() sets the starting position.
-  if (auto start = config.GetStartingPosition(); start && !wpi::RobotBase::IsSimulation())
+  if (auto start = config.GetStartingPosition())
     m_relEncoder->SetPosition(start->value() * mechToRotorRatio);
 
   // Position wrapping. The input range is the wrapping range, but the SPARK wraps only when the
