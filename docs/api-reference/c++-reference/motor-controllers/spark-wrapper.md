@@ -55,6 +55,10 @@ The SPARK runs in the raw units of its feedback sensor (rotations and RPM of the
 * **`GetExternalEncoderMechanismPosition()` / `GetExternalEncoderMechanismVelocity()`**: The external encoder with the external encoder gearing applied. Empty when no external encoder is attached.
 * **`GetRotorPosition()` / `GetRotorVelocity()`**: Raw rotor position and velocity (before gearing).
 
+### Current limits
+
+`WithStatorCurrentLimit` sets the SPARK's smart current limit. On a brushless motor, YAMS turns off the SPARK's secondary current limit, so set a stator current limit on every motor.
+
 ### Unsupported options
 
 * **`WithVelocityTrapezoidProfile`**: MAXMotion has no jerk limit. `ApplyConfig` throws a `SmartMotorControllerConfigurationException` unless an LQR or ADRC, which run on the SystemCore, is used.

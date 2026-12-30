@@ -747,6 +747,30 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.UnsupportedOptionsThrow", "[Sp
   ResetSpark(*spark);
 }
 
+TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SecondaryCurrentLimit", "[SparkParity]") {
+  auto cfg = BaseConfig();
+  cfg.WithFeedback(1.0, 0.0, 0.0);
+  SECTION("Off, as it stops the smart current limit from working") {
+    auto spark = MakeSparkMax();
+    {
+      SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
+      CheckDevice(0.0, [&] { return spark->configAccessor.GetSecondaryCurrentLimit(); },
+                  "secondary current limit");
+    }
+    ResetSpark(*spark);
+  }
+  SECTION("Kept on a brushed motor, which has no smart current limit") {
+    rev::spark::SparkMax spark{wpi::CANPort::CAN_S1, NextSparkParityCanId(),
+                               rev::spark::SparkLowLevel::MotorType::kBrushed};
+    {
+      SparkWrapper smc{&spark, wpi::math::DCMotor::CIM(1), &cfg};
+      CheckDevice(115.0, [&] { return spark.configAccessor.GetSecondaryCurrentLimit(); },
+                  "secondary current limit");
+    }
+    ResetSpark(spark);
+  }
+}
+
 TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SupplyCurrentIsUnsupported", "[SparkParity]") {
   auto spark = MakeSparkMax();
   auto cfg = BaseConfig();

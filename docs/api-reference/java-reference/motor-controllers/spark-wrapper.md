@@ -68,6 +68,8 @@ Until then, use `.withUseExternalFeedbackEncoder(RobotBase.isReal())`. The simul
 
 **Configuration persistence.** YAMS applies the SPARK configuration on construction using `SparkBase.configure()`. Safe parameters are reset first when [`withResetPreviousConfig(true)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withResetPreviousConfig%28boolean%29) (the default). Settings are burned to flash with `PersistMode.kPersistParameters` only while the robot is disabled; configuration changes made while enabled are not persisted.
 
+**Current limits.** `withStatorCurrentLimit` sets the SPARK's smart current limit. On a brushless motor, YAMS turns off the SPARK's secondary current limit, so set a stator current limit on every motor. To keep the secondary limit, call `secondaryCurrentLimit` on the config you pass to `withVendorConfig`.
+
 **NEO 550 safety.** [`checkConfigSafety()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html#checkConfigSafety%28%29) throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html) if no stator current limit is set for a NEO 550, or if the limit exceeds 40A.
 
 **MAXMotion.** When a trapezoidal profile is configured and the onboard SPARK closed loop controller is used, YAMS translates the profile to MAXMotion position and velocity control. When the closed loop runs on the SystemCore instead (for example with an exponential profile or an [LQR controller](../math/lqr-controller.md)), YAMS raises a `closed loop controller is running on the SystemCore` alert.

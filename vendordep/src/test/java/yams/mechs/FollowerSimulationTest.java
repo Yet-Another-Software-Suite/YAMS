@@ -99,16 +99,6 @@ public class FollowerSimulationTest {
         .withTelemetry(label + "[" + offset + "]", TelemetryVerbosity.HIGH);
   }
 
-  /**
-   * {@link #unlimitedConfig(String)} with a kP that asks four NEOs for 105 A at first. From about 126 A
-   * on, a simulated SPARK does not limit its current at all (REVLib 2027.0.0-beta-1).
-   */
-  private static SmartMotorControllerConfig gentleConfig(String label, double statorLimitAmps) {
-    return (SmartMotorControllerConfig) unlimitedConfig(label)
-        .withClosedLoopController(24, 0, 0)
-        .withStatorCurrentLimit(Amps.of(statorLimitAmps));
-  }
-
   /** An open loop A301 config, so a test commands the A301 itself. */
   private static SmartMotorControllerConfig a301Config(String label) {
     SmartMotorControllerTestSubsystem subsys = new SmartMotorControllerTestSubsystem();
@@ -416,7 +406,7 @@ public class FollowerSimulationTest {
   @Test
   void looseFollowerWithItsOwnFollowerSimulatesEveryMotorOfSparks() throws InterruptedException {
     SmartMotorController reference =
-        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(4), gentleConfig("FourNeos", 80));
+        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(4), (SmartMotorControllerConfig) unlimitedConfig("FourNeos").withStatorCurrentLimit(Amps.of(80)));
     double[] expected;
     try {
       expected = runToSetpoint(pivot(reference), reference);
@@ -428,9 +418,9 @@ public class FollowerSimulationTest {
     SparkMax leaderGearboxFollower = DeviceCreator.createSparkMax();
     SparkMax looseGearboxFollower = DeviceCreator.createSparkMax();
     SmartMotorController loose = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(2),
-        (SmartMotorControllerConfig) gentleConfig("LooseTwoNeos", 40).withFollowers(Pair.of(looseGearboxFollower, false)));
+        (SmartMotorControllerConfig) ((SmartMotorControllerConfig) unlimitedConfig("LooseTwoNeos").withStatorCurrentLimit(Amps.of(40))).withFollowers(Pair.of(looseGearboxFollower, false)));
     SmartMotorController leader = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(2),
-        (SmartMotorControllerConfig) gentleConfig("LeaderTwoNeos", 40)
+        (SmartMotorControllerConfig) ((SmartMotorControllerConfig) unlimitedConfig("LeaderTwoNeos").withStatorCurrentLimit(Amps.of(40)))
             .withFollowers(Pair.of(leaderGearboxFollower, false))
             .withLooselyCoupledFollowers(loose));
     try {

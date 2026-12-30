@@ -171,6 +171,12 @@ SparkWrapper::SparkWrapper(SparkMax* spark, wpi::math::DCMotor motor,
                            SmartMotorControllerConfig* cfg)
     : SmartMotorController(), m_motor(motor) {
   m_maxConfig.emplace();
+  // A simulated SPARK stops applying its smart current limit once the current passes the secondary
+  // one. The smart limit only works on brushless motors, so a brushed motor keeps the secondary
+  // limit. See
+  // https://github.com/Yet-Another-Software-Suite/YAMS/issues/369
+  if (spark->GetMotorType() == rev::spark::SparkLowLevel::MotorType::kBrushless)
+    m_maxConfig->SecondaryCurrentLimit(0);
   if (auto vc = cfg->GetVendorConfig(); vc.has_value()) {
     if (auto* p = std::any_cast<rev::spark::SparkMaxConfig>(&vc.value())) {
       m_maxConfig->Apply(*p);
@@ -187,6 +193,8 @@ SparkWrapper::SparkWrapper(SparkFlex* spark, wpi::math::DCMotor motor,
                            SmartMotorControllerConfig* cfg)
     : SmartMotorController(), m_motor(motor) {
   m_flexConfig.emplace();
+  if (spark->GetMotorType() == rev::spark::SparkLowLevel::MotorType::kBrushless)
+    m_flexConfig->SecondaryCurrentLimit(0);
   if (auto vc = cfg->GetVendorConfig(); vc.has_value()) {
     if (auto* p = std::any_cast<rev::spark::SparkFlexConfig>(&vc.value())) {
       m_flexConfig->Apply(*p);

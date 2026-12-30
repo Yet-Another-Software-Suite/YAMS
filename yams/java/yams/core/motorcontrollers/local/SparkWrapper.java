@@ -217,26 +217,33 @@ public class SparkWrapper extends SmartMotorController {
    */
   public SparkWrapper(SparkBase controller, DCMotor motor, SmartMotorControllerConfig<?> config) {
     if (controller instanceof SparkMax) {
+      m_sparkBaseConfig = new SparkMaxConfig();
+      // A simulated SPARK stops applying its smart current limit once the current passes the secondary one. The
+      // smart limit only works on brushless motors, so a brushed motor keeps the secondary limit. See
+      // https://github.com/Yet-Another-Software-Suite/YAMS/issues/369
+      if (controller.getMotorType() == MotorType.kBrushless) {
+        m_sparkBaseConfig.secondaryCurrentLimit(0);
+      }
       if (config.getVendorConfig().isPresent()) {
         var genCfg = config.getVendorConfig().get();
         if (!(genCfg instanceof SparkMaxConfig)) {
           throw new SmartMotorControllerConfigurationException("SparkMaxConfig is the only acceptable vendor config for SparkMax controllers.", "SparkMaxConfig not found.", ".withVendorConfig(new SparkMaxConfig())");
         }
-        m_sparkBaseConfig = (SparkMaxConfig) genCfg;
-      } else {
-        m_sparkBaseConfig = new SparkMaxConfig();
+        ((SparkMaxConfig) m_sparkBaseConfig).apply((SparkMaxConfig) genCfg);
       }
       m_closedLoopConfig = new SparkMaxConfig();
       m_feedforwardConfig = new SparkMaxConfig();
     } else if (controller instanceof SparkFlex) {
+      m_sparkBaseConfig = new SparkFlexConfig();
+      if (controller.getMotorType() == MotorType.kBrushless) {
+        m_sparkBaseConfig.secondaryCurrentLimit(0);
+      }
       if (config.getVendorConfig().isPresent()) {
         var genCfg = config.getVendorConfig().get();
         if (!(genCfg instanceof SparkFlexConfig)) {
           throw new SmartMotorControllerConfigurationException("SparkFlexConfig is the only acceptable vendor config for SparkFlex controllers.", "SparkFlexConfig not found.", ".withVendorConfig(new SparkFlexConfig())");
         }
-        m_sparkBaseConfig = (SparkFlexConfig) genCfg;
-      } else {
-        m_sparkBaseConfig = new SparkFlexConfig();
+        ((SparkFlexConfig) m_sparkBaseConfig).apply((SparkFlexConfig) genCfg);
       }
       m_closedLoopConfig = new SparkFlexConfig();
       m_feedforwardConfig = new SparkFlexConfig();

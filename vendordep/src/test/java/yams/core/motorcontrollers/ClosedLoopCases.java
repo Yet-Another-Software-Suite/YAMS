@@ -97,11 +97,6 @@ final class ClosedLoopCases {
       return new MechanismGearing(GearBox.fromReductionStages(ratio));
     }
 
-    /** Whether this is a SPARK. */
-    boolean isSpark() {
-      return name.startsWith("Spark");
-    }
-
     /** The closed loop slots it has. */
     Stream<ClosedLoopControllerSlot> slotStream() {
       return Stream.of(ClosedLoopControllerSlot.values()).limit(slots);
