@@ -264,7 +264,7 @@ public class ShooterMechanism implements Mechanism {
     bottom.updateTelemetry();
   }
 
-  /** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+  /** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
   public void simulationPeriodic() {
     top.simIterate();
     bottom.simIterate();
@@ -273,7 +273,7 @@ public class ShooterMechanism implements Mechanism {
 ```
 {% endcode %}
 
-In `Robot`, set `shooter.setDefaultCommand(shooter.idle())`, call `periodic()` from `robotPeriodic()` and start the simulation `Notifier` in `simulationInit()`, as in the [Shooter/FlyWheels tutorial](../tutorials/shooter-flywheels/commands.md). Then in your opmode:
+In `Robot`, set `shooter.setDefaultCommand(shooter.idle())`, call `periodic()` from `robotPeriodic()` and start the simulation `Notifier` in `simulationStart()`, as in the [Shooter/FlyWheels tutorial](../tutorials/shooter-flywheels/commands.md). Then in your opmode:
 
 {% code title="ExampleTeleop.java (fragment)" %}
 ```java
