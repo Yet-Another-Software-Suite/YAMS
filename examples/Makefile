@@ -118,7 +118,7 @@ simulate: examples
 	@for dir in $(GENERATED_DIR)/*/; do \
 		echo "Simulating $$dir..."; \
 		chmod +x "$$dir/gradlew"; \
-		(cd "$$dir" && ./gradlew simulateJava) || exit 1; \
+		(cd "$$dir" && ./gradlew run) || exit 1; \
 	done
 
 clean:
