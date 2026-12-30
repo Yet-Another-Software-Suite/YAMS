@@ -1,0 +1,78 @@
+---
+description: Problems we know about, and what to do until they're fixed
+icon: triangle-exclamation
+---
+
+# Known issues
+
+These are bugs in REVLib `2027.0.0-beta-1` that affect YAMS. Most are already reported to REV.
+
+**They only affect simulated SPARKs, unless an issue says otherwise.** Other motor controllers aren't affected.
+
+## In your robot simulation
+
+### A SPARK can't use a detached encoder for its closed loop
+
+**What you see:** your simulation stops with an `UnsupportedOperationException` (C++ `std::runtime_error`).
+
+**When:** a PID or trapezoidal profile uses an encoder the SPARK reads over CAN, such as a MAXSpline Encoder.
+
+**What to do:** use the motor's own encoder in simulation, and the detached encoder on the real robot.
+
+{% tabs %}
+{% tab title="Java" %}
+```java
+.withUseExternalFeedbackEncoder(RobotBase.isReal())
+```
+{% endtab %}
+
+{% tab title="C++" %}
+```cpp
+.WithUseExternalFeedbackEncoder(wpi::RobotBase::IsReal())
+```
+{% endtab %}
+{% endtabs %}
+
+Follow it in [#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365).
+
+### A SPARK doesn't limit negative current
+
+**What you see:** a mechanism pushes harder in the negative direction than in the positive one. Its stator current also reads wrong there.
+
+**When:** the motor's current is negative, such as at -0.8 throttle. Positive current is limited correctly.
+
+**What to do:** don't use the simulation to check how strong a mechanism is in the negative direction. Still set `withStatorCurrentLimit` for your real robot.
+
+Follow it in [#369](https://github.com/Yet-Another-Software-Suite/YAMS/issues/369).
+
+### A SPARK forgets a position set as the robot starts
+
+**What you see:** the encoder starts at 0, not at the position you set.
+
+**When:** your code calls `setPosition(...)` on the SPARK's own encoder as the robot starts.
+
+**What to do:** use `withStartingPosition(...)` instead. It works in simulation.
+
+Follow it in [#368](https://github.com/Yet-Another-Software-Suite/YAMS/issues/368).
+
+## On a real robot
+
+### An arm's gravity feedforward on a SPARK needs a check
+
+**What you might see:** the arm settles above or below its setpoint.
+
+**When:** an arm uses `ArmFeedforward` and the SPARK runs the closed loop.
+
+REV's simulated SPARK works out gravity from the wrong angle. YAMS corrects that in simulation. We haven't tested whether a real SPARK does it too.
+
+**What to do:** move your arm to a few angles and check that it holds each one. If it doesn't, tell us in [#367](https://github.com/Yet-Another-Software-Suite/YAMS/issues/367).
+
+## In your own unit tests
+
+* **The tests crash Java:** this can happen when a test drops a SPARK it made. Keep every SPARK in a `static` list until the tests end. See [#370](https://github.com/Yet-Another-Software-Suite/YAMS/issues/370).
+* **`getFeedbackSensor()` returns `kNoSensor` for a detached encoder:** only the reported value is wrong, and only in Java. See [#371](https://github.com/Yet-Another-Software-Suite/YAMS/issues/371).
+* **Resetting a SPARK MAX throws an `IllegalStateException`:** this happens in Java after using its alternate encoder. The reset still works, so catch the exception. See [#372](https://github.com/Yet-Another-Software-Suite/YAMS/issues/372).
+
+## Found something else?
+
+[Report it on GitHub](https://github.com/Yet-Another-Software-Suite/YAMS/issues/new) with your motor controller, your vendor library version, and whether it happens in simulation or on a real robot.

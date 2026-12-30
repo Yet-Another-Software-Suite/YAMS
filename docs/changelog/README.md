@@ -8,7 +8,7 @@ layout:
   description:
     visible: true
   tableOfContents:
-    visible: false
+    visible: true
   outline:
     visible: true
   pagination:
@@ -24,6 +24,8 @@ layout:
 ---
 
 # Changelog
+
+Something not working? Check the [known issues](known-issues.md).
 
 ## Upcoming changes
 
