@@ -178,12 +178,12 @@ SparkWrapper::SparkWrapper(SparkMax* spark, wpi::math::DCMotor motor,
   if (spark->GetMotorType() == rev::spark::SparkLowLevel::MotorType::kBrushless)
     m_maxConfig->SecondaryCurrentLimit(0);
   if (auto vc = cfg->GetVendorConfig(); vc.has_value()) {
-    if (auto* p = std::any_cast<rev::spark::SparkMaxConfig>(&vc.value())) {
-      m_maxConfig->Apply(*p);
+    if (auto* p = std::any_cast<rev::spark::SparkMaxConfig*>(&vc.value())) {
+      m_maxConfig->Apply(**p);
     } else {
       throw exceptions::SmartMotorControllerConfigurationException(
-          "SparkMaxConfig is the only acceptable vendor config for SparkMax controllers.",
-          "SparkMaxConfig not found.", "WithVendorConfig(rev::spark::SparkMaxConfig{})");
+          "SparkMaxConfig* is the only acceptable vendor config for SparkMax controllers.",
+          "SparkMaxConfig* not found.", "WithVendorConfig(&sparkConfig)");
     }
   }
   Init(spark, motor, cfg);
@@ -196,12 +196,12 @@ SparkWrapper::SparkWrapper(SparkFlex* spark, wpi::math::DCMotor motor,
   if (spark->GetMotorType() == rev::spark::SparkLowLevel::MotorType::kBrushless)
     m_flexConfig->SecondaryCurrentLimit(0);
   if (auto vc = cfg->GetVendorConfig(); vc.has_value()) {
-    if (auto* p = std::any_cast<rev::spark::SparkFlexConfig>(&vc.value())) {
-      m_flexConfig->Apply(*p);
+    if (auto* p = std::any_cast<rev::spark::SparkFlexConfig*>(&vc.value())) {
+      m_flexConfig->Apply(**p);
     } else {
       throw exceptions::SmartMotorControllerConfigurationException(
-          "SparkFlexConfig is the only acceptable vendor config for SparkFlex controllers.",
-          "SparkFlexConfig not found.", "WithVendorConfig(rev::spark::SparkFlexConfig{})");
+          "SparkFlexConfig* is the only acceptable vendor config for SparkFlex controllers.",
+          "SparkFlexConfig* not found.", "WithVendorConfig(&sparkConfig)");
     }
   }
   Init(spark, motor, cfg);

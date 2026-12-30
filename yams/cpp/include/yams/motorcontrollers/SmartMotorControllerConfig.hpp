@@ -923,8 +923,11 @@ class SmartMotorControllerConfig {
    * Accepted types per wrapper:
    *  - TalonFXWrapper:  ctre::phoenix6::configs::TalonFXConfiguration
    *  - TalonFXSWrapper: ctre::phoenix6::configs::TalonFXSConfiguration
-   *  - SparkWrapper (Max):  rev::spark::SparkMaxConfig
-   *  - SparkWrapper (Flex): rev::spark::SparkFlexConfig
+   *  - SparkWrapper (Max):  rev::spark::SparkMaxConfig*
+   *  - SparkWrapper (Flex): rev::spark::SparkFlexConfig*
+   *
+   * REVLib's configs cannot be copied, so pass a pointer. The SparkWrapper copies the settings when
+   * it is made, so the config only has to exist until then.
    *
    * Passing the wrong type for the wrapper will throw std::invalid_argument at construction time.
    *

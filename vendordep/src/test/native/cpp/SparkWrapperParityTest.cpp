@@ -738,6 +738,11 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.UnsupportedOptionsThrow", "[Sp
                                      wpi::units::angular_jerk::turns_per_second_cubed_t{100.0});
     CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::Neo(1), &cfg), ConfigException);
   }
+  SECTION("Vendor config of another motor controller") {
+    rev::spark::SparkFlexConfig flexConfig;
+    cfg.WithVendorConfig(&flexConfig);
+    CHECK_THROWS_AS(SparkWrapper(spark.get(), wpi::math::DCMotor::Neo(1), &cfg), ConfigException);
+  }
   SECTION("Unknown follower type") {
     int notASpark = 0;
     cfg.WithFollowers({{std::any(&notASpark), false}});
@@ -755,6 +760,18 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SecondaryCurrentLimit", "[Spar
     {
       SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
       CheckDevice(0.0, [&] { return spark->configAccessor.GetSecondaryCurrentLimit(); },
+                  "secondary current limit");
+    }
+    ResetSpark(*spark);
+  }
+  SECTION("Kept from the vendor config") {
+    auto spark = MakeSparkMax();
+    rev::spark::SparkMaxConfig vendorConfig;
+    vendorConfig.SecondaryCurrentLimit(60);
+    cfg.WithVendorConfig(&vendorConfig);
+    {
+      SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
+      CheckDevice(60.0, [&] { return spark->configAccessor.GetSecondaryCurrentLimit(); },
                   "secondary current limit");
     }
     ResetSpark(*spark);

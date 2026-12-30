@@ -50,7 +50,8 @@ Checks that the C++ [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams
   * a velocity trapezoidal profile, as MAXMotion has no jerk limit
   * a temperature cutoff without a profile, or with a trapezoidal profile (which runs on the SPARK)
   * an unknown follower type
-* **`SparkParity.SecondaryCurrentLimit`**: The SPARK's secondary current limit is 0, which is off. With a brushed motor it stays at 115A, the default.
+  * the vendor config of another motor controller
+* **`SparkParity.SecondaryCurrentLimit`**: The SPARK's secondary current limit is 0, which is off. With 60A in the vendor config, it is 60A. With a brushed motor it stays at 115A, the default.
 * **`SparkParity.SupplyCurrentIsUnsupported`**: `GetSupplyCurrent()` returns nothing.
 * **`SparkParity.ResetPreviousConfig`**: With `WithResetPreviousConfig(false)`, the SPARK keeps its previous 33A current limit.
 * **`SparkParity.MinionAdvancesCommutation`**: A Minion motor sets the advance commutation to 120.

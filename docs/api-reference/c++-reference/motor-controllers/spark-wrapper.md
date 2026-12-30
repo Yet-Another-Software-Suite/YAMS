@@ -28,7 +28,7 @@ SparkWrapper(rev::spark::SparkFlex* spark, wpi::math::DCMotor motor,
 
 The constructor applies the config, sets up simulation (in simulation only) and, when a telemetry verbosity is configured, publishes telemetry on the next `UpdateTelemetry()` call.
 
-A vendor config passed with `WithVendorConfig` must be a `rev::spark::SparkMaxConfig` for a SPARK MAX or a `rev::spark::SparkFlexConfig` for a SPARK Flex. Any other type throws `SmartMotorControllerConfigurationException`.
+A vendor config passed with `WithVendorConfig` must be a pointer to a `rev::spark::SparkMaxConfig` for a SPARK MAX or a `rev::spark::SparkFlexConfig` for a SPARK Flex, such as `WithVendorConfig(&sparkConfig)`. YAMS copies its settings when you make the `SparkWrapper`. Any other type throws `SmartMotorControllerConfigurationException`.
 
 ***
 
@@ -57,7 +57,7 @@ The SPARK runs in the raw units of its feedback sensor (rotations and RPM of the
 
 ### Current limits
 
-`WithStatorCurrentLimit` sets the SPARK's smart current limit. On a brushless motor, YAMS turns off the SPARK's secondary current limit, so set a stator current limit on every motor.
+`WithStatorCurrentLimit` sets the SPARK's smart current limit. On a brushless motor, YAMS turns off the SPARK's secondary current limit, so set a stator current limit on every motor. To keep the secondary limit, call `SecondaryCurrentLimit` on the config you pass to `WithVendorConfig`.
 
 ### Unsupported options
 
