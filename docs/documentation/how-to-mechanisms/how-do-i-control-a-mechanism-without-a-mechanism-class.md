@@ -76,10 +76,10 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 public class ShooterSubsystem extends SubsystemBase {
 
   private final SmartMotorController top = new SparkWrapper(
-      new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless), DCMotor.getNEO(1), wheelConfig("TopWheel"));
+      new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless), DCMotor.getNeo(1), wheelConfig("TopWheel"));
 
   private final SmartMotorController bottom = new SparkWrapper(
-      new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless), DCMotor.getNEO(1), wheelConfig("BottomWheel"));
+      new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless), DCMotor.getNeo(1), wheelConfig("BottomWheel"));
 
   /** Both wheels are built the same way, so one method makes both configs. */
   private SmartMotorControllerConfig wheelConfig(String name) {
@@ -197,10 +197,10 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 public class ShooterMechanism implements Mechanism {
 
   private final SmartMotorController top = new SparkWrapper(
-      new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless), DCMotor.getNEO(1), wheelConfig("TopWheel"));
+      new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless), DCMotor.getNeo(1), wheelConfig("TopWheel"));
 
   private final SmartMotorController bottom = new SparkWrapper(
-      new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless), DCMotor.getNEO(1), wheelConfig("BottomWheel"));
+      new SparkMax(CANPort.CAN_S0, 5, MotorType.kBrushless), DCMotor.getNeo(1), wheelConfig("BottomWheel"));
 
   /** Both wheels are built the same way, so one method makes both configs. */
   private SmartMotorControllerConfig wheelConfig(String name) {

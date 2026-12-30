@@ -2,7 +2,7 @@
 
 YAMS (Yet Another Mechanism Suite) is a WPILib vendordep library for FRC robots. It provides a unified motor controller abstraction over REV, CTRE, Thrifty, and FIRST hardware, pre-built mechanism classes for common robot subsystems, and advanced control algorithms, all with simulation support and automatic NetworkTables telemetry. Both Java and C++ are supported with parallel APIs.
 
-This documentation tracks YAMS for WPILib 2027 (`2027_alpha7`), where robot code runs on the SystemCore. Java command bindings ship for both WPILib Commands v2 (`yams.commands2`) and Commands v3 (`yams.commands3`); C++ supports Commands v2. To install it, see [Create a project and install YAMS](https://yams.yassrobotics.com/documentation/tutorials/project-setup).
+This documentation tracks YAMS for the WPILib 2027.1 beta, where robot code runs on the SystemCore. Java command bindings ship for both WPILib Commands v2 (`yams.commands2`) and Commands v3 (`yams.commands3`); C++ supports Commands v2. To install it, see [Create a project and install YAMS](https://yams.yassrobotics.com/documentation/tutorials/project-setup).
 
 ## Features
 

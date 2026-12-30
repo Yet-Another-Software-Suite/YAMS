@@ -25,7 +25,7 @@ Make an [`LQRConfig`](https://yams.yassrobotics.com/api-reference/java-reference
 Part of `LQRArmSubsystem.java`:
 
 <pre class="language-java" data-title="LQRArmSubsystem.java (fragment)"><code class="lang-java">LQRConfig lqrConfig = new LQRConfig(
-        DCMotor.getNEO(1),
+        DCMotor.getNeo(1),
         new MechanismGearing(60),
         KilogramSquareMeters.of(<a data-footnote-ref href="#user-content-fn-1" title="note">0.25</a>))     // arm moment of inertia
     .withArm(
@@ -44,7 +44,7 @@ In C++, the same values are in radians and radians per second:
 {% code title="LQRArmSubsystem.cpp (fragment)" %}
 ```cpp
 yams::math::LQRConfig lqrConfig;
-lqrConfig.WithArmSystem(wpi::math::DCMotor::NEO(1), 0.25, 60.0)  // motor, kg·m², reduction
+lqrConfig.WithArmSystem(wpi::math::DCMotor::Neo(1), 0.25, 60.0)  // motor, kg·m², reduction
     .WithQElems({0.0873, 1.047})        // 5° and 60°/s
     .WithRElems({12.0})
     .WithStateStdDevs({0.0524, 0.524})  // 3° and 30°/s
@@ -93,7 +93,7 @@ lqrConfig.WithElevatorSystem(wpi::math::DCMotor::KrakenX60(2), 5.0, 0.0254, 10.0
 Part of `LQRFlyWheelSubsystem.java`:
 
 <pre class="language-java" data-title="LQRFlyWheelSubsystem.java (fragment)"><code class="lang-java">LQRConfig lqrConfig = new LQRConfig(
-        DCMotor.getNEO(1),
+        DCMotor.getNeo(1),
         new MechanismGearing(1),
         KilogramSquareMeters.of(0.000585)) // wheel moment of inertia
     .withFlyWheel(
@@ -110,7 +110,7 @@ In C++, in radians per second:
 {% code title="LQRFlyWheelSubsystem.cpp (fragment)" %}
 ```cpp
 yams::math::LQRConfig lqrConfig;
-lqrConfig.WithFlywheelSystem(wpi::math::DCMotor::NEO(1), 0.000585, 1.0)  // motor, kg·m², reduction
+lqrConfig.WithFlywheelSystem(wpi::math::DCMotor::Neo(1), 0.000585, 1.0)  // motor, kg·m², reduction
     .WithQElems({10.47})                 // 100 RPM
     .WithRElems({12.0})
     .WithStateStdDevs({3.14})            // 30 RPM

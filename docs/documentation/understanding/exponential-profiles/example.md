@@ -40,7 +40,7 @@ public class ElevatorSubsystem extends SubsystemBase {
     private final Distance chainPitch = Inches.of(0.25);
     private final int toothCount = 22;
     private final Mass carriageMass = Pounds.of(15);
-    private final DCMotor motors = DCMotor.getNEO(2);
+    private final DCMotor motors = DCMotor.getNeo(2);
     private final MechanismGearing gearing = new MechanismGearing(GearBox.fromReductionStages(5, 4));
 
     private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)

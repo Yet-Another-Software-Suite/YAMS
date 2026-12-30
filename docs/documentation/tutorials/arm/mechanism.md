@@ -127,7 +127,7 @@ In Commands v2 and C++ the scheduler calls a subsystem's periodic methods for yo
 In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it. `Robot.java` has the two functions you need:
 
 * **`robotPeriodic()`** runs every loop, on the robot and in simulation. Call the mechanism's `periodic()` here, before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/arm#command-factories), so that the commands see fresh values.
-* **`simulationInit()`** runs once, when the simulation starts. The template does not have it yet, so add it, and start the mechanism's `simulationPeriodic()` here with `startSimulation(...)`, which runs it in its own `Notifier` every loop, in simulation only. That keeps the simulation from adding to the robot loop's time, as [Where the tutorials put things](../project-setup/#where-the-tutorials-put-things) explains.
+* **`simulationStart()`** runs once, when the simulation starts. The template does not have it yet, so add it, and start the mechanism's `simulationPeriodic()` here with `startSimulation(...)`, which runs it in its own `Notifier` every loop, in simulation only. That keeps the simulation from adding to the robot loop's time, as [Where the tutorials put things](../project-setup/#where-the-tutorials-put-things) explains.
 
 Every mechanism you add to the robot gets one line in each of the two.
 
@@ -168,7 +168,7 @@ public void periodic() {
   arm.updateTelemetry();
 }
 
-/** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+/** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
 public void simulationPeriodic() {
   // Runs the arm's physics simulation.
   arm.simIterate();
@@ -209,7 +209,7 @@ public class Robot extends OpModeRobot {
   }
 
   @Override
-  public void simulationInit() {
+  public void simulationStart() {
     // Runs once, when the simulation starts.
     // Run each mechanism's simulation in its own Notifier, every robot loop.
     startSimulation("Arm", arm::simulationPeriodic);
@@ -321,7 +321,7 @@ public class ArmSubsystem extends SubsystemBase {
   private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), smcConfig);
 
 <strong>  private final ArmConfig armConfig = new ArmConfig()
 </strong><strong>      // The hard stops, used by the simulation.
@@ -352,7 +352,7 @@ public class ArmSubsystem extends SubsystemBase {
 {% tab title="Java, Commands v3" %}
 The highlighted lines are new in this step.
 
-Nothing calls a periodic method on a Commands v3 `Mechanism`, so give the class its own `periodic()` and `simulationPeriodic()` and create the mechanism in `Robot.java`. Then call its `periodic()` from `Robot.robotPeriodic()`, before the scheduler runs, and start its `simulationPeriodic()` in its own `Notifier` from `Robot.simulationInit()`.
+Nothing calls a periodic method on a Commands v3 `Mechanism`, so give the class its own `periodic()` and `simulationPeriodic()` and create the mechanism in `Robot.java`. Then call its `periodic()` from `Robot.robotPeriodic()`, before the scheduler runs, and start its `simulationPeriodic()` in its own `Notifier` from `Robot.simulationStart()`.
 
 The complete `mechanisms/ArmMechanism.java`:
 
@@ -410,7 +410,7 @@ public class ArmMechanism implements Mechanism {
   private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), smcConfig);
 
 <strong>  private final ArmConfig armConfig = new ArmConfig()
 </strong><strong>      // The hard stops, used by the simulation.
@@ -429,7 +429,7 @@ public class ArmMechanism implements Mechanism {
 </strong><strong>    arm.updateTelemetry();
 </strong><strong>  }
 </strong>
-<strong>  /** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+<strong>  /** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
 </strong><strong>  public void simulationPeriodic() {
 </strong><strong>    // Runs the arm's physics simulation.
 </strong><strong>    arm.simIterate();
@@ -476,7 +476,7 @@ public class Robot extends OpModeRobot {
 </strong><strong>  }
 </strong>
 <strong>  @Override
-</strong><strong>  public void simulationInit() {
+</strong><strong>  public void simulationStart() {
 </strong><strong>    // Runs once, when the simulation starts.
 </strong><strong>    // Run each mechanism's simulation in its own Notifier, every robot loop.
 </strong><strong>    startSimulation("Arm", arm::simulationPeriodic);
@@ -581,7 +581,7 @@ ArmSubsystem::ArmSubsystem() {
       .WithTelemetry("ArmMotor", Cfg::TelemetryVerbosity::HIGH);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  m_motor.emplace(&#x26;m_spark, wpi::math::DCMotor::NEO(1), &#x26;m_smcConfig);
+  m_motor.emplace(&#x26;m_spark, wpi::math::DCMotor::Neo(1), &#x26;m_smcConfig);
 
 <strong>  m_armConfig
 </strong><strong>      // The hard stops, used by the simulation.

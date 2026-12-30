@@ -219,7 +219,7 @@ public void setInputStream(SwerveInputStream inputStream) {
 A typical use:
 
 ```java
-NiDsXboxController driver = new NiDsXboxController(0);
+XboxController driver = new XboxController(0);
 
 // Angular-velocity stream: left stick translates, right stick X rotates
 SwerveInputStream driveInput = SwerveInputStream.of(swerveDrive,

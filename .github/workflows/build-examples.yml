@@ -91,9 +91,8 @@ jobs:
           java-version: 25
       - uses: gradle/actions/setup-gradle@v6
       - name: Install Toolchain
-        working-directory: vendordep
-        run: chmod a+x gradlew && ./gradlew installSystemCoreToolchain
+        run: ./gradlew installSystemcoreToolchain
+        working-directory: examples/cpptest
       - name: Build C++ example
         run: ./gradlew build
         working-directory: examples/cpptest
-        continue-on-error: true

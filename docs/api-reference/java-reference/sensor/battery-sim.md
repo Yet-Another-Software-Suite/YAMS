@@ -7,7 +7,7 @@
 
 1. Every simulated [`SmartMotorController`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html) registers its own current draw here every loop. That's through its [`ArmSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/ArmSimSupplier.html), [`ElevatorSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/ElevatorSimSupplier.html) or [`DCMotorSimSupplier`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/simulation/DCMotorSimSupplier.html), or straight from [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/SparkWrapper.html), [`NovaWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/NovaWrapper.html), [`A301Wrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/local/A301Wrapper.html), [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html) or [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html).
 2. `BatterySim` combines every mechanism's draw into one loaded voltage.
-3. The sim suppliers write it to the simulated SystemCore input voltage (WPILib's `RoboRioSim.setVInVoltage(...)`).
+3. The sim suppliers write it to the simulated SystemCore input voltage (WPILib's `SystemcoreSim.setVInVoltage(...)`).
 
 So the voltage sag reflects the whole robot's load, not just one mechanism alone.
 
@@ -154,7 +154,7 @@ public Robot() {
 }
 
 @Override
-public void utilityInit() {
+public void utilityStart() {
   // Start every utility (formerly test) mode run from a full charge.
   BatterySim.resetDischarge();
 }

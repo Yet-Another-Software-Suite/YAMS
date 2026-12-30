@@ -100,7 +100,7 @@ SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
     .withGearing(motorToTurret)
     .withControlMode(ControlMode.CLOSED_LOOP)
     .withClosedLoopController(20, 0, 0);
-SmartMotorController motor = new SparkWrapper(sparkMax, DCMotor.getNEO(1), motorConfig);
+SmartMotorController motor = new SparkWrapper(sparkMax, DCMotor.getNeo(1), motorConfig);
 
 // Layouts 1, 2 and 3: the 200 tooth turret gear, pinion A, pinion B.
 EasyCRT crt = new EasyCRT(200, 19, 21);

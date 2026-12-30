@@ -38,7 +38,7 @@ dependencies {
     // AdvantageKit's @AutoLog code generator, at the same version as the vendor library.
     def akitJson = new groovy.json.JsonSlurper().parseText(
         new File(projectDir.getAbsolutePath() + "/vendordeps/AdvantageKit.json").text)
-    annotationProcessor "org.littletonrobotics.akit:akit-autolog:$akitJson.version"
+    annotationProcessor "org.littletonrobotics.akit:akit-processor:$akitJson.version"
 
     // ... the rest of your dependencies stay as they are
 }
@@ -125,7 +125,7 @@ public class Robot extends LoggedRobot {
   }
 
   @Override
-  public void autonomousInit() {
+  public void autonomousStart() {
     autonomousCommand = robotContainer.getAutonomousCommand();
 
     if (autonomousCommand != null) {
@@ -134,14 +134,14 @@ public class Robot extends LoggedRobot {
   }
 
   @Override
-  public void autonomousExit() {
+  public void autonomousEnd() {
     if (autonomousCommand != null) {
       autonomousCommand.cancel();
     }
   }
 
   @Override
-  public void utilityInit() {
+  public void utilityStart() {
     CommandScheduler.getInstance().cancelAll();
   }
 }

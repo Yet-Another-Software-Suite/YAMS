@@ -66,7 +66,7 @@ A typical use:
 ExponentialProfile.Constraints constraints =
     ExponentialProfilePIDController.createArmConstraints(
         Volts.of(12),
-        DCMotor.getNEO(1),
+        DCMotor.getNeo(1),
         Kilograms.of(2), Meters.of(0.5),
         new MechanismGearing(GearBox.fromTeeth(14, 72))
     );

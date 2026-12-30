@@ -403,7 +403,7 @@ SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
     .withStatorCurrentLimit(Amps.of(40))
     .withTelemetry("FlywheelMotor", TelemetryVerbosity.HIGH);
 
-SmartMotorController smc = new TalonFXSWrapper(motor, DCMotor.getNEO(1), config);
+SmartMotorController smc = new TalonFXSWrapper(motor, DCMotor.getNeo(1), config);
 ```
 
 ### SparkMax with absolute encoder
@@ -425,7 +425,7 @@ SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
     .withZeroPower(MotorMode.BRAKE)
     .withTelemetry("WristMotor", TelemetryVerbosity.HIGH);
 
-SmartMotorController smc = new SparkWrapper(spark, DCMotor.getNEO(1), config);
+SmartMotorController smc = new SparkWrapper(spark, DCMotor.getNeo(1), config);
 ```
 
 ### Thrifty Nova with a CAN encoder
@@ -447,7 +447,7 @@ SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
     .withStatorCurrentLimit(Amps.of(40))
     .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH);
 
-SmartMotorController smc = new NovaWrapper(nova, DCMotor.getNEO(1), config);
+SmartMotorController smc = new NovaWrapper(nova, DCMotor.getNeo(1), config);
 ```
 
 ### A301 arm with its absolute encoder

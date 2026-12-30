@@ -15,7 +15,7 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
     .withStatorCurrentLimit(Amps.of(40))
     .withZeroPower(MotorMode.COAST)
     .withTelemetry("FeederMotor", TelemetryVerbosity.HIGH);
-private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), motorConfig);
+private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), motorConfig);
 private final FlyWheel roller = new FlyWheel(
     new FlyWheelConfig().withTelemetry("Feeder", TelemetryVerbosity.HIGH), motor);
 

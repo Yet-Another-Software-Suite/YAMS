@@ -20,7 +20,7 @@ A vendor config passed with `withVendorConfig` must be a `NovaConfig.Config`, su
 
 | Hardware              | `Motor.MotorType` | `DCMotor` Model     |
 | --------------------- | ----------------- | ------------------- |
-| Thrifty Nova with NEO | `NEO`             | `DCMotor.getNEO(1)` |
+| Thrifty Nova with NEO | `NEO`             | `DCMotor.getNeo(1)` |
 
 ThriftyLib also defines `MotorType.MINION`, `MotorType.PULSAR` and `MotorType.BRUSHED`. The `DCMotor` you pass is what YAMS uses for simulation and safety checks, so pass the model of the motor that is actually connected.
 
@@ -46,7 +46,7 @@ SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
 // Nova on CAN bus 0, CAN ID 3, driving a NEO
 SmartMotorController motor = new NovaWrapper(
     new Nova(0, 3, MotorType.NEO),
-    DCMotor.getNEO(1),
+    DCMotor.getNeo(1),
     config
 );
 ```

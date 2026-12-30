@@ -193,8 +193,8 @@ void* GetMotorControllerConfig();
 | TalonFX (Kraken X60) | `TalonFXWrapper`  | `wpi::math::DCMotor::KrakenX60(1)`     |
 | TalonFX (Kraken X44) | `TalonFXWrapper`  | `wpi::math::DCMotor::KrakenX44(1)`     |
 | TalonFX (Falcon 500) | `TalonFXWrapper`  | `wpi::math::DCMotor::Falcon500(1)`     |
-| TalonFXS + NEO       | `TalonFXSWrapper` | `wpi::math::DCMotor::NEO(1)`           |
-| TalonFXS + NEO 550   | `TalonFXSWrapper` | `wpi::math::DCMotor::NEO550(1)`        |
+| TalonFXS + NEO       | `TalonFXSWrapper` | `wpi::math::DCMotor::Neo(1)`           |
+| TalonFXS + NEO 550   | `TalonFXSWrapper` | `wpi::math::DCMotor::Neo550(1)`        |
 | TalonFXS + Vortex    | `TalonFXSWrapper` | `wpi::math::DCMotor::NeoVortex(1)`     |
 | TalonFXS + Minion    | `TalonFXSWrapper` | `wpi::math::DCMotor::Minion(1)`        |
 
@@ -330,7 +330,7 @@ m_cfg.WithSubsystem(this)
    .WithClosedLoopMode()
    .WithTelemetry("HoodMotor", Cfg::TelemetryVerbosity::HIGH);
 
-m_smc.emplace(&m_talonFXS, wpi::math::DCMotor::NEO(1),
+m_smc.emplace(&m_talonFXS, wpi::math::DCMotor::Neo(1),
               TalonFXSWrapper::MotorArrangement::NEO, &m_cfg);
 ```
 
@@ -344,7 +344,7 @@ m_smc.emplace(&m_talonFXS, wpi::math::DCMotor::NEO(1),
 
 **FOC support.** Both wrappers support Field-Oriented Control for Kraken X60 and other FOC-capable motors. Call `EnableFOC()` / `DisableFOC()` on the wrapper to toggle FOC for the position and velocity control requests. Unlicensed devices ignore it (CTRE requires a Phoenix Pro license for FOC).
 
-On a `TalonFXWrapper`, the `DCMotor` decides FOC. The FOC version of the Kraken X60, Kraken X44 or Falcon 500, such as `DCMotor::KrakenX60FOC(1)`, drives with FOC, and the non-FOC version, such as `DCMotor::KrakenX60(1)`, drives without. Any other motor drives with FOC, Phoenix's default. `EnableFOC()` and `DisableFOC()` also switch the `DCMotor` to the matching version, so `GetDCMotor()` and the simulation always model the motor as the Talon FX drives it.
+On a `TalonFXWrapper`, the `DCMotor` decides FOC. The FOC version of the Kraken X60, Kraken X44 or Falcon 500, such as `DCMotor::KrakenX60Foc(1)`, drives with FOC, and the non-FOC version, such as `DCMotor::KrakenX60(1)`, drives without. Any other motor drives with FOC, Phoenix's default. `EnableFOC()` and `DisableFOC()` also switch the `DCMotor` to the matching version, so `GetDCMotor()` and the simulation always model the motor as the Talon FX drives it.
 
 **Configuration retries.** `TalonFXConfiguration` and `TalonFXSConfiguration` are built from `SmartMotorControllerConfig` and applied through the Phoenix 6 configurator. YAMS retries configuration on failure (every 10ms, up to 10 times); `ForceConfigApply()` re-applies the whole configuration and returns the last status.
 
@@ -353,7 +353,7 @@ On a `TalonFXWrapper`, the `DCMotor` decides FOC. The FOC version of the Kraken 
 **Simulation.** Both wrappers use `wpi::sim::DCMotorSim` with the configured moment of inertia (`SmartMotorControllerConfig::WithMOI(...)`), and report their current draw to [`BatterySim`](../sensor/battery-sim.md).
 
 * The constructor calls `SetupSimulation()` for you, and the YAMS mechanisms call `SimIterate()` from their simulation loop. Only call `SimIterate()` yourself when using the wrapper without a mechanism.
-* The simulated TalonFX models a Kraken X44 when the `DCMotor` you pass is `wpi::math::DCMotor::KrakenX44(n)` or `wpi::math::DCMotor::KrakenX44FOC(n)`, for one to four motors, and a Kraken X60 otherwise.
+* The simulated TalonFX models a Kraken X44 when the `DCMotor` you pass is `wpi::math::DCMotor::KrakenX44(n)` or `wpi::math::DCMotor::KrakenX44Foc(n)`, for one to four motors, and a Kraken X60 otherwise.
 
 **Telemetry and live tuning.** Both wrappers support every telemetry field. `TelemetryVerbosity::HIGH` together with `WithSubsystem(this)` registers the `Live Tuning` command automatically; see [SmartMotorController](smart-motor-controller.md#telemetry-and-live-tuning).
 
