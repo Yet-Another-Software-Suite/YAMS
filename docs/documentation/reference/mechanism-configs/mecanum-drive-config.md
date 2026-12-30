@@ -77,7 +77,7 @@ In simulation the heading comes from the simulated wheels, not from the gyro sup
 
 ### `withOdometryPods`
 
-Tracks the pose with odometry pods instead of the mecanum wheels. Odometry pods are unpowered wheels with encoders, so they don't slip the way mecanum wheels do. Each pod is its WPILib `Encoder`, set up to read meters, and where the pod touches the floor from the robot's center.
+Tracks the pose with odometry pods instead of the mecanum wheels. Odometry pods are unpowered wheels with encoders, so they don't slip the way mecanum wheels do. Each pod is its WPILib `QuadratureEncoder`, set up to read meters, and where the pod touches the floor from the robot's center.
 
 | Pods                                                                       | Heading from                  |
 | -------------------------------------------------------------------------- | ----------------------------- |
@@ -92,7 +92,7 @@ config.withOdometryPods(OdometryPods.twoPods(
     yEncoder, new Translation2d(Inches.of(-4), Inches.of(0))));
 ```
 
-[How do I set up odometry pods?](../../how-to-motor-controllers-and-sensors/how-do-i-set-up-odometry-pods.md) covers wiring the encoders to the SystemCore's DIO ports, and setting their distance per pulse, rate window, direction and encoding type. In simulation, YAMS moves the encoders with `EncoderSim`.
+[How do I set up odometry pods?](../../how-to-motor-controllers-and-sensors/how-do-i-set-up-odometry-pods.md) covers wiring the encoders to the SystemCore's DIO ports, and setting their distance per pulse, rate window, direction and encoding type. In simulation, YAMS moves the encoders with `QuadratureEncoderSim`.
 
 ## Speed limits
 

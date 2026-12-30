@@ -300,13 +300,13 @@ FTC robots usually add odometry pods, also called dead wheels: small unpowered o
 * With pods set with [`withOdometryPods(...)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive-config#odometry-pods), the drive works out its pose from them instead of its wheels.
 * The wheels still drive the robot, and [`getRobotRelativeSpeed()`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#odometry-and-vision) still comes from them.
 
-Each pod is a WPILib `Encoder` reading meters, plus where the pod touches the floor.
+Each pod is a WPILib `QuadratureEncoder` reading meters, plus where the pod touches the floor.
 
 * Most robots have two: one reading forward (X), one reading left (Y), with the heading from the gyro.
 * Three pods, two reading forward on either side of the center, measure the heading themselves.
 * A pod that's off center rolls when the robot turns in place. The drive takes that out using the pod's location.
 
-[`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#odometry-and-vision), [`resetOdometry(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#odometry-and-vision), [`zeroGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#gyro), vision measurements and drive to pose all work the same on the pose from the pods. In simulation, YAMS moves each pod's encoder with WPILib's `EncoderSim`.
+[`getPose()`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#odometry-and-vision), [`resetOdometry(pose)`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#odometry-and-vision), [`zeroGyro()`](https://yams.yassrobotics.com/api-reference/java-reference/mecanum/mecanum-drive#gyro), vision measurements and drive to pose all work the same on the pose from the pods. In simulation, YAMS moves each pod's encoder with WPILib's `QuadratureEncoderSim`.
 
 [How do I set up odometry pods?](../how-to-motor-controllers-and-sensors/how-do-i-set-up-odometry-pods.md) walks through wiring the encoders, setting them up and checking the pose on the robot.
 

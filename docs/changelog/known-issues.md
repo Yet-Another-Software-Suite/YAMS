@@ -33,7 +33,7 @@ Most of these are bugs in REVLib `2027.0.0-beta-1` that affect YAMS, and most ar
 {% endtab %}
 {% endtabs %}
 
-In simulation, reading the detached encoder reads the motor's encoder instead. An alert reminds you. The angle doesn't wrap: a mechanism at -90° reads -90°, where a real encoder can read 270°.
+In simulation, reading the detached encoder reads the motor's encoder instead. An alert reminds you. The angle wraps as a real encoder's does: a mechanism at -90° reads 270°, unless you set a wrapping range.
 
 Follow it in [#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365).
 
