@@ -260,7 +260,7 @@ public class SparkDeviceConfigTest {
       assertTrue(
           Arrays.stream(AlertSim.getActive())
               .anyMatch(alert -> alert.text.equals(
-                  "detached zero detached encoder is not simulated by REVLib. Its position is from the motor's encoder.")),
+                  "SparkDeviceConfigTest detached zero detached encoder is not simulated by REVLib. Its position is from the motor's encoder.")),
           "alert that the detached encoder is not simulated");
     } finally {
       encoder.configure(new DetachedEncoderConfig(), ResetMode.kResetSafeParameters);
