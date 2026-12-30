@@ -20,7 +20,7 @@ Changes you make in Tuner X are not YAMS [live tuning](./), and are not saved to
 {% step %}
 ### Run the simulation
 
-Run your robot code in simulation, for example with **WPILib: Simulate Robot Code** in VS Code, or `./gradlew simulateJava` in a terminal.
+Run your robot code in simulation, for example with **WPILib: Simulate Robot Code** in VS Code, or `./gradlew run` in a terminal.
 
 **Check it:** the simulation GUI opens and the robot code prints no errors.
 {% endstep %}

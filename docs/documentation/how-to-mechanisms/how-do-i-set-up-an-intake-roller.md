@@ -185,7 +185,7 @@ public class IntakeMechanism implements Mechanism {
     intake.updateTelemetry();
   }
 
-  /** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+  /** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
   public void simulationPeriodic() {
     intake.simIterate();
   }
@@ -193,7 +193,7 @@ public class IntakeMechanism implements Mechanism {
 ```
 {% endcode %}
 
-In `Robot`, create it, set the default command, call `periodic()` from `robotPeriodic()` and start its simulation `Notifier` in `simulationInit()`, as in the [Shooter/FlyWheels tutorial](../tutorials/shooter-flywheels/commands.md). Then bind it in your opmode:
+In `Robot`, create it, set the default command, call `periodic()` from `robotPeriodic()` and start its simulation `Notifier` in `simulationStart()`, as in the [Shooter/FlyWheels tutorial](../tutorials/shooter-flywheels/commands.md). Then bind it in your opmode:
 
 {% code title="ExampleTeleop.java (fragment)" %}
 ```java

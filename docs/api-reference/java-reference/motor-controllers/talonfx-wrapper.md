@@ -67,7 +67,7 @@ SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
     .withVendorConfig(talonConfig)
     .withExternalEncoder(candi)
     .withUseExternalFeedbackEncoder(true)
-    .withGearing(new MechanismGearing(GearBox.fromRatio(10.0)));
+    .withGearing(new MechanismGearing(GearBox.fromReductionStages(10.0)));
 
 SmartMotorController motor = new TalonFXWrapper(
     new TalonFX(5, new CANBus(CANPort.CAN_S0)),
@@ -91,7 +91,7 @@ SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
     .withVendorConfig(talonSConfig)
     .withExternalEncoder(candi)
     .withUseExternalFeedbackEncoder(true)
-    .withGearing(new MechanismGearing(GearBox.fromRatio(10.0)));
+    .withGearing(new MechanismGearing(GearBox.fromReductionStages(10.0)));
 
 SmartMotorController motor = new TalonFXSWrapper(
     new TalonFXS(6, new CANBus(CANPort.CAN_S0)),

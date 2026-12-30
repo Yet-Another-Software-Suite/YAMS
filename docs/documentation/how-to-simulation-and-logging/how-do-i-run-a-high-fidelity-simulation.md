@@ -117,7 +117,7 @@ public class ArmSubsystem extends SubsystemBase {
 {% endtab %}
 
 {% tab title="Java, Commands v3" %}
-In Commands v3 the simulation already runs in a `Notifier` that `Robot.simulationInit()` starts for each mechanism (see [Step 4: Simulate it](../tutorials/arm/simulate.md)). Keep that pattern and only change the period: start the arm's `Notifier` every 1ms instead of every robot loop.
+In Commands v3 the simulation already runs in a `Notifier` that `Robot.simulationStart()` starts for each mechanism (see [Step 4: Simulate it](../tutorials/arm/simulate.md)). Keep that pattern and only change the period: start the arm's `Notifier` every 1ms instead of every robot loop.
 
 Part of `Robot.java`:
 
@@ -128,7 +128,7 @@ import static org.wpilib.units.Units.Milliseconds;
 import org.wpilib.units.measure.Time;
 
 @Override
-public void simulationInit() {
+public void simulationStart() {
   // Must match withSimulationPeriod on the arm's motor.
   startSimulation("Arm", arm::simulationPeriodic, Milliseconds.of(1));
 }
