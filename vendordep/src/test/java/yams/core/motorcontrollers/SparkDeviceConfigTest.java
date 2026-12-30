@@ -381,32 +381,6 @@ public class SparkDeviceConfigTest {
   }
 
   /**
-   * In simulation, the secondary current limit stops the smart one from working, so YAMS turns it
-   * off, unless the vendor config sets it.
-   */
-  @Test
-  void secondaryCurrentLimitIsOffUnlessTheVendorConfigSetsIt() throws InterruptedException {
-    for (double limit : new double[] {0, 60}) {
-      final SparkMax sparkMax = DeviceCreator.createSparkMax();
-      final SmartMotorControllerConfig config = baseConfig("secondary limit " + limit, kGearing);
-      if (limit > 0) {
-        final SparkMaxConfig vendorConfig = new SparkMaxConfig();
-        vendorConfig.secondaryCurrentLimit(limit);
-        config.withVendorConfig(vendorConfig);
-      }
-      final SmartMotorController smc = new SparkWrapper(sparkMax, DCMotor.getNeo(1), config);
-      ((SmartMotorControllerTestSubsystem)
-              ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
-          .setSMC(smc);
-      try {
-        assertDevice(limit, sparkMax.configAccessor::getSecondaryCurrentLimit, "secondary current limit");
-      } finally {
-        close(smc, sparkMax);
-      }
-    }
-  }
-
-  /**
    * The temperature cutoff is checked by the closed loop on the SystemCore, so a SPARK must reject
    * it with a trapezoidal profile, which runs on the SPARK, and accept it with an exponential
    * profile, which runs on the SystemCore.

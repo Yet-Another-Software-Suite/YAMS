@@ -218,12 +218,6 @@ public class SparkWrapper extends SmartMotorController {
   public SparkWrapper(SparkBase controller, DCMotor motor, SmartMotorControllerConfig<?> config) {
     if (controller instanceof SparkMax) {
       m_sparkBaseConfig = new SparkMaxConfig();
-      // A simulated SPARK stops applying its smart current limit once the current passes the secondary one. The
-      // smart limit only works on brushless motors, so a brushed motor keeps the secondary limit. See
-      // https://github.com/Yet-Another-Software-Suite/YAMS/issues/369
-      if (RobotBase.isSimulation() && controller.getMotorType() == MotorType.kBrushless) {
-        m_sparkBaseConfig.secondaryCurrentLimit(0);
-      }
       if (config.getVendorConfig().isPresent()) {
         var genCfg = config.getVendorConfig().get();
         if (!(genCfg instanceof SparkMaxConfig)) {
@@ -235,9 +229,6 @@ public class SparkWrapper extends SmartMotorController {
       m_feedforwardConfig = new SparkMaxConfig();
     } else if (controller instanceof SparkFlex) {
       m_sparkBaseConfig = new SparkFlexConfig();
-      if (RobotBase.isSimulation() && controller.getMotorType() == MotorType.kBrushless) {
-        m_sparkBaseConfig.secondaryCurrentLimit(0);
-      }
       if (config.getVendorConfig().isPresent()) {
         var genCfg = config.getVendorConfig().get();
         if (!(genCfg instanceof SparkFlexConfig)) {

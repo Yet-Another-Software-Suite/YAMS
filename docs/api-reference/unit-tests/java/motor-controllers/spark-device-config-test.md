@@ -21,7 +21,6 @@ Checks that values [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams/
 * **`simulatedDetachedEncoderNeedsNoClosedLoop`**: With no PID or profile, a simulated SPARK takes a detached encoder.
 * **`jerkNeedsTheSystemCoreClosedLoop`**: A velocity profile with a maximum jerk throws `SmartMotorControllerConfigurationException`, as MAXMotion has no jerk limit. With an ADRC, which runs on the SystemCore, it is accepted.
 * **`maximumVelocityReplacesAVelocityProfile`**: `withTrapezoidalProfile` with a maximum velocity and acceleration, after one with a maximum acceleration and jerk, is no longer a velocity profile. Checked in rotations and in meters.
-* **`secondaryCurrentLimitIsOffUnlessTheVendorConfigSetsIt`**: In simulation, the SPARK's secondary current limit is 0, which is off. With 60A in the vendor config, it is 60A.
 * **`temperatureCutoffNeedsTheSystemCoreClosedLoop`**: A temperature cutoff with a trapezoidal profile (which runs on the SPARK) throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html). With an exponential profile (which runs on the SystemCore) it is accepted and the config reports 80 °C.
 
 ## Run it

@@ -47,11 +47,45 @@ Follow it in [#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/36
 
 This one isn't a REVLib bug. YAMS moves simulated external encoders only in `simIterate()`.
 
+### A SPARK stops limiting current above 115A
+
+**What you see:** a stalled or hard-pushing motor draws far more than your `withStatorCurrentLimit(...)`. A stalled NEO Vortex with a 40A limit drew 135A at full throttle.
+
+**When:** the current passes the SPARK's secondary current limit, 115A by default. One NEO can't draw that much, but one NEO Vortex or two NEOs can.
+
+**What to do:** turn the secondary limit off in simulation, with a vendor config. Use `SparkMaxConfig` for a SPARK MAX.
+
+{% tabs %}
+{% tab title="Java" %}
+```java
+SparkFlexConfig sparkConfig = new SparkFlexConfig();
+if (RobotBase.isSimulation()) {
+  sparkConfig.secondaryCurrentLimit(0);
+}
+// Then add this to your motor's config:
+.withVendorConfig(sparkConfig)
+```
+{% endtab %}
+
+{% tab title="C++" %}
+```cpp
+rev::spark::SparkFlexConfig sparkConfig;
+if (wpi::RobotBase::IsSimulation()) {
+  sparkConfig.SecondaryCurrentLimit(0);
+}
+// Then add this to your motor's config:
+.WithVendorConfig(&sparkConfig)
+```
+{% endtab %}
+{% endtabs %}
+
+Follow it in [#369](https://github.com/Yet-Another-Software-Suite/YAMS/issues/369).
+
 ### A SPARK doesn't limit negative current
 
 **What you see:** a mechanism pushes harder in the negative direction than in the positive one. The SPARK's own `getOutputCurrent()` also reads 0A there.
 
-**When:** the motor's current is negative, such as at -0.8 throttle. Positive current is limited correctly.
+**When:** the motor's current is negative, such as at -0.8 throttle. Positive current under 115A is limited correctly.
 
 **What to do:** don't use the simulation to check how strong a mechanism is in the negative direction. Still set `withStatorCurrentLimit` for your real robot.
 
