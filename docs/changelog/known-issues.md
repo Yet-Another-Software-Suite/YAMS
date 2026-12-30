@@ -5,7 +5,7 @@ icon: triangle-exclamation
 
 # Known issues
 
-These are bugs in REVLib `2027.0.0-beta-1` that affect YAMS. Most are already reported to REV. If an issue comes from YAMS instead, it says so.
+Most of these are bugs in REVLib `2027.0.0-beta-1` that affect YAMS, and most are already reported to REV. If an issue comes from somewhere else, it says so.
 
 **They only affect simulated SPARKs, unless an issue says otherwise.** Other motor controllers aren't affected.
 
@@ -118,6 +118,27 @@ REV's simulated SPARK works out gravity from the wrong angle. YAMS corrects that
 * **The tests crash Java:** this can happen when a test drops a SPARK it made. Keep every SPARK in a `static` list until the tests end. See [#370](https://github.com/Yet-Another-Software-Suite/YAMS/issues/370).
 * **`getFeedbackSensor()` returns `kNoSensor` for a detached encoder:** only the reported value is wrong, and only in Java. See [#371](https://github.com/Yet-Another-Software-Suite/YAMS/issues/371).
 * **Resetting a SPARK MAX throws an `IllegalStateException`:** this happens in Java after using its alternate encoder. The reset still works, so catch the exception. See [#372](https://github.com/Yet-Another-Software-Suite/YAMS/issues/372).
+
+## In YAMS's own tests
+
+This is only for people who work on YAMS. Some of its tests are flaky: they fail now and then, with no change to the code. We don't know why yet.
+
+**What to do:** run the failed test group again. If the same test keeps failing, look for a real bug.
+
+**Java, with a simulated TalonFX or TalonFXS:**
+
+* **`VoltageLiveTuningTest`:** the first readings are 0V, not 1V.
+* **`AbsoluteEncoderRangeTest`, `ZeroOffsetTest`, `ZeroOffsetWrappingTest` and `CANdiTest`:** the mechanism stays at 0° or stops at the wrong angle, or an encoder still has an old setting.
+* **`ADRCClosedLoopTest`:** the pivot stops 1° to 3° from its goal.
+* **`VendorSimulationTest`:** the voltage or the current limit doesn't match.
+* **`FeedbackTest`:** the output is 0.
+* **`MecanumDriveTest`:** the drive drifts forward or back while it drives sideways.
+
+**C++:**
+
+* **`TalonParity.CANcoderExternalEncoder`:** the CANcoder's reading is missing or too old.
+* **`SwerveDriveTest.LockPoseSetsXPattern`:** a wheel is at the wrong angle.
+* **`PivotTest.LooselyCoupledFollowers`:** a follower goes far past its setpoint.
 
 ## Found something else?
 
