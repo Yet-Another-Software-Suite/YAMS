@@ -16,7 +16,7 @@ Checks that values [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams/
 * **`softLimitsAreInFeedbackSensorRotations`**: Soft limits of -0.5 and 0.75 mechanism rotations reach the SPARK as 12 times those values. `setMechanismLimits`, `setMechanismUpperLimit` and `setMechanismLowerLimit` update the SPARK the same way.
 * **`linearSoftLimitsAreInFeedbackSensorRotations`**: With a 0.2m mechanism circumference, soft limits of -0.1m and 0.2m reach the SPARK as meters / circumference x 12. `setMeasurementUpperLimit` and `setMeasurementLowerLimit` update the SPARK the same way.
 * **`setEncoderPositionSendsTheAbsoluteEncoderZeroOffset`**: With the SPARK's absolute encoder as the external encoder (1:1 gearing), the zero offset starts at 0. After `setEncoderPosition(-0.3 rotations)` it is the old mechanism position minus -0.3.
-* **`simulatedDetachedEncoderReadsTheMotorsEncoder`**: In simulation, a detached encoder reads the motor's encoder, and an alert says so.
+* **`simulatedDetachedEncoderReadsTheMotorsEncoder`**: In simulation, a detached encoder reads the motor's encoder, wrapped to \[0, 1) rotations, and an alert says so.
 * **`simulatedExternalEncoderFollowsSetPositions`**: `simIterate()` moves a simulated absolute encoder to the starting position, a position that is set, and a starting position applied later.
 * **`simulatedDetachedEncoderNeedsNoClosedLoop`**: With no PID or profile, a simulated SPARK takes a detached encoder.
 * **`jerkNeedsTheSystemCoreClosedLoop`**: A velocity profile with a maximum jerk throws `SmartMotorControllerConfigurationException`, as MAXMotion has no jerk limit. With an ADRC, which runs on the SystemCore, it is accepted.

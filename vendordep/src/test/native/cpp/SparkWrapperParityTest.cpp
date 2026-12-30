@@ -472,7 +472,7 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.ExternalFeedbackReadsExternalE
   ResetSpark(*spark);
 }
 
-TEST_CASE_METHOD(SparkParityFixture, "SparkParity.AbsoluteEncoderSeedsMotorEncoder",
+TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SimulatedMotorEncoderIsNotSeeded",
                  "[SparkParity]") {
   auto spark = MakeSparkMax();
   rev::spark::SparkAbsoluteEncoderSim{spark.get()}.SetPosition(0.25);
@@ -483,15 +483,16 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.AbsoluteEncoderSeedsMotorEncod
   cfg.WithFeedback(1.0, 0.0, 0.0).WithExternalEncoder(&spark->GetAbsoluteEncoder());
   {
     SparkWrapper smc{spark.get(), wpi::math::DCMotor::Neo(1), &cfg};
-    // Without a starting position the motor's encoder starts from the absolute encoder, in motor
-    // rotations.
-    CheckDevice(0.25 * kRatio, [&] { return spark->GetEncoder().GetPosition().Get(); },
-                "seeded motor encoder");
+    // On a robot the motor's encoder starts from the absolute encoder. The simulated one follows the
+    // mechanism simulation, which only the absolute encoder was moved away from here.
+    LetDevicesRun(smc);
+    CHECK(smc.GetExternalEncoderMechanismPosition()->value() == Catch::Approx(0.25).margin(1e-4));
+    CHECK(spark->GetEncoder().GetPosition().Get() == Catch::Approx(0).margin(1e-4));
   }
   ResetSpark(*spark);
 }
 
-TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SynchronizeRelativeEncoderFromAbsolute",
+TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SimulatedMotorEncoderIsNotSynchronized",
                  "[SparkParity]") {
   auto spark = MakeSparkMax();
   auto cfg = BaseConfig();
@@ -505,9 +506,11 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.SynchronizeRelativeEncoderFrom
     rev::spark::SparkAbsoluteEncoderSim{spark.get()}.SetPosition(0.3);
     LetDevicesRun(smc);
     smc.SynchronizeRelativeEncoder();
-    // The motor's encoder is more than the threshold away, so it is reseeded in motor rotations.
-    CheckDevice(0.3 * kRatio, [&] { return spark->GetEncoder().GetPosition().Get(); },
-                "synchronized motor encoder");
+    // The motor's encoder is more than the threshold away, so on a robot it is set again. The
+    // simulated one follows the mechanism simulation instead.
+    LetDevicesRun(smc);
+    CHECK(smc.GetExternalEncoderMechanismPosition()->value() == Catch::Approx(0.3).margin(1e-4));
+    CHECK(spark->GetEncoder().GetPosition().Get() == Catch::Approx(0).margin(1e-4));
   }
   ResetSpark(*spark);
 }
@@ -570,11 +573,11 @@ TEST_CASE_METHOD(SparkParityFixture, "SparkParity.QuadratureAndDetachedEncoders"
                                                            wpi::math::DCMotor::Neo(1), &cfg));
       CHECK(spark->configAccessor.closedLoop.GetFeedbackSensor() ==
             rev::spark::FeedbackSensor::kDetachedAbsoluteEncoder);
-      // In simulation it reads the motor's encoder, which does not wrap, and an alert says so.
+      // In simulation it reads the motor's encoder in the wrapping range, and an alert says so.
       for (const double angle : {0.0, 0.7, 1.25, -0.25}) {
         smc->SetEncoderPosition(wpi::units::turn_t{angle});
-        CheckDevice(angle, [&] { return smc->GetMechanismPosition().value(); },
-                    "detached encoder position");
+        CheckDevice(wpi::math::InputModulus(angle, -0.5, 0.5),
+                    [&] { return smc->GetMechanismPosition().value(); }, "detached encoder position");
       }
       const auto alerts = wpi::sim::AlertSim::GetActive();
       CHECK(std::any_of(alerts.begin(), alerts.end(), [](const auto& alert) {

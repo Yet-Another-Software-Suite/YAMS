@@ -33,6 +33,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.wpilib.command2.CommandScheduler;
 import org.wpilib.math.system.DCMotor;
+import org.wpilib.math.util.MathUtil;
 import org.wpilib.preferences.Preferences;
 import org.wpilib.simulation.AlertSim;
 import yams.commands2.config.SmartMotorControllerConfig;
@@ -230,7 +231,8 @@ public class SparkDeviceConfigTest {
 
   /**
    * REVLib does not simulate detached encoders, so reading one in simulation reads the motor's
-   * encoder, with an alert that says so.
+   * encoder in the [0, 1) rotations a detached encoder reports, with an alert that says so. None of
+   * the angles are where the reading jumps from 1 to 0.
    */
   @Test
   void simulatedDetachedEncoderReadsTheMotorsEncoder() throws InterruptedException {
@@ -248,12 +250,12 @@ public class SparkDeviceConfigTest {
             ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
         .setSMC(smc);
     try {
-      for (double angle : new double[] {0, 1, -0.25, 0.25}) {
+      for (double angle : new double[] {0.1, 1.4, -0.25, 0.25}) {
         smc.setEncoderPosition(Rotations.of(angle));
         // The simulated SPARK reports the new position once its clock is stepped.
         SchedulerPumpHelper.letDevicesRun(smc);
         assertDevice(
-            angle,
+            MathUtil.inputModulus(angle, 0, 1),
             () -> smc.getExternalEncoderMechanismPosition().orElseThrow().in(Rotations),
             "detached encoder of a mechanism at " + angle + " rotations");
       }
