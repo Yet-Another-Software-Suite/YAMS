@@ -235,7 +235,7 @@ public class SparkDeviceConfigTest {
    * the angles are where the reading jumps from 1 to 0.
    */
   @Test
-  void simulatedDetachedEncoderReadsTheMotorsEncoder() throws InterruptedException {
+  void simulatedDetachedEncoderReadsTheMotorsEncoder() {
     final SparkMax sparkMax = DeviceCreator.createSparkMax();
     final SplineEncoder encoder = DeviceCreator.createDetachedEncoder();
     final SmartMotorController smc =
@@ -254,9 +254,11 @@ public class SparkDeviceConfigTest {
         smc.setEncoderPosition(Rotations.of(angle));
         // The simulated SPARK reports the new position once its clock is stepped.
         SchedulerPumpHelper.letDevicesRun(smc);
-        assertDevice(
+        // The simulated motor's encoder reads in steps of 1/1792 of a rotation.
+        assertEquals(
             MathUtil.inputModulus(angle, 0, 1),
-            () -> smc.getExternalEncoderMechanismPosition().orElseThrow().in(Rotations),
+            smc.getExternalEncoderMechanismPosition().orElseThrow().in(Rotations),
+            1e-3,
             "detached encoder of a mechanism at " + angle + " rotations");
       }
       assertTrue(
