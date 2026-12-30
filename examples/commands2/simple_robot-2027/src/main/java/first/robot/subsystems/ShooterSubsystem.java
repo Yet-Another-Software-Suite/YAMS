@@ -44,7 +44,7 @@ public class ShooterSubsystem extends SubsystemBase
 //      .withFollowers(Pair.of(flywheelMotor2, flywheelMotor2Inverted))
       .withControlMode(ControlMode.CLOSED_LOOP);
   private final SmartMotorController       motor                  = new TalonFXWrapper(flywheelMotor1,
-                                                                                       DCMotor.getNEO(2),
+                                                                                       DCMotor.getNeo(2),
                                                                                        motorConfig);
   private final FlyWheelConfig             shooterConfig          = new FlyWheelConfig()
       // Diameter of the flywheel.

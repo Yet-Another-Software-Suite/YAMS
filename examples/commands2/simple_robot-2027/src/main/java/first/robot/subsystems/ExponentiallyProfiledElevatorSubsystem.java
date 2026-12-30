@@ -39,7 +39,7 @@ public class ExponentiallyProfiledElevatorSubsystem extends SubsystemBase
   private final String           mechTelemetryName  = "ExponentiallyProfiledElevator";
   private final SparkMax         elevatorMotor      = new SparkMax(CANPort.CAN_S0, 2, SparkLowLevel.MotorType.kBrushless);
   ///  Configuration Options
-  private final DCMotor          dcMotor            = DCMotor.getNEO(1);
+  private final DCMotor          dcMotor            = DCMotor.getNeo(1);
   private final Distance         chainPitch         = Inches.of(0.25);
   private final int              toothCount         = 22;
   private final Distance         circumference      = chainPitch.times(toothCount);

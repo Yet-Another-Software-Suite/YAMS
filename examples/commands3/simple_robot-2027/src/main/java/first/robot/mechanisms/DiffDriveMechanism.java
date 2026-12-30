@@ -13,7 +13,7 @@ import org.wpilib.units.measure.Distance;
 import org.wpilib.drive.DifferentialDrive;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import yams.commands3.config.SmartMotorControllerConfig;
 import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.SmartMotorController;
@@ -53,9 +53,9 @@ public class DiffDriveMechanism implements Mechanism {
           .withFollowers(Pair.of(rightFollowerMotor, false));
 
   private SmartMotorController leftMotorController =
-      new SparkWrapper(leftMotor, DCMotor.getNEO(2), leftMotorConfig);
+      new SparkWrapper(leftMotor, DCMotor.getNeo(2), leftMotorConfig);
   private SmartMotorController rightMotorController =
-      new SparkWrapper(rightMotor, DCMotor.getNEO(2), rightMotorConfig);
+      new SparkWrapper(rightMotor, DCMotor.getNeo(2), rightMotorConfig);
 
   private DifferentialDrive drive =
       new DifferentialDrive(leftMotorController::setDutyCycle, rightMotorController::setDutyCycle);
@@ -71,14 +71,14 @@ public class DiffDriveMechanism implements Mechanism {
   public Command stop() {
     return run(coroutine -> {
       while (true) {
-        drive.stopMotor();
+        drive.tankDrive(0, 0);
         coroutine.yield();
       }
     }).withPriority(Command.LOWEST_PRIORITY).named("DiffDrive Stop");
   }
 
   /** Tank drive from the controller: the left stick drives the left side, the right stick the right. */
-  public Command tankDrive(CommandNiDsXboxController controller) {
+  public Command tankDrive(CommandXboxController controller) {
     return run(coroutine -> {
       while (true) {
         drive.tankDrive(-controller.getLeftY(), -controller.getRightY());
@@ -88,7 +88,7 @@ public class DiffDriveMechanism implements Mechanism {
   }
 
   /** Arcade drive from the controller: the left stick drives forward, the right stick turns. */
-  public Command arcadeDrive(CommandNiDsXboxController controller) {
+  public Command arcadeDrive(CommandXboxController controller) {
     return run(coroutine -> {
       while (true) {
         drive.arcadeDrive(-controller.getLeftY(), -controller.getRightX());

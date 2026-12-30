@@ -53,9 +53,9 @@ public class DiffDriveSubsystem extends SubsystemBase {
           .withFollowers(Pair.of(rightFollowerMotor, false));
 
   private SmartMotorController leftMotorController =
-      new SparkWrapper(leftMotor, DCMotor.getNEO(2), leftMotorConfig);
+      new SparkWrapper(leftMotor, DCMotor.getNeo(2), leftMotorConfig);
   private SmartMotorController rightMotorController =
-      new SparkWrapper(rightMotor, DCMotor.getNEO(2), rightMotorConfig);
+      new SparkWrapper(rightMotor, DCMotor.getNeo(2), rightMotorConfig);
 
   private DifferentialDrive drive =
       new DifferentialDrive(leftMotorController::setDutyCycle, rightMotorController::setDutyCycle);
@@ -65,7 +65,7 @@ public class DiffDriveSubsystem extends SubsystemBase {
   }
 
   public Command stop() {
-    return run(drive::stopMotor);
+    return run(() -> drive.tankDrive(0, 0));
   }
 
   public Command tankDrive(DoubleSupplier left, DoubleSupplier right) {

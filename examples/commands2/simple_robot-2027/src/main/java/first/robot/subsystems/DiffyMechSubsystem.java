@@ -42,7 +42,7 @@ public class DiffyMechSubsystem extends SubsystemBase
           .withFeedforward(new ArmFeedforward(0, 0, 0, 0))
           .withControlMode(ControlMode.CLOSED_LOOP);
   private final SmartMotorController       leftSMC    = new SparkWrapper(leftMotor,
-          DCMotor.getNEO(1),
+          DCMotor.getNeo(1),
           leftConfig);
   private final SparkMax                   rightMotor  = new SparkMax(CANPort.CAN_S0, 2, SparkLowLevel.MotorType.kBrushless);
   private final SmartMotorControllerConfig rightConfig = new SmartMotorControllerConfig(this)
@@ -60,7 +60,7 @@ public class DiffyMechSubsystem extends SubsystemBase
           .withFeedforward(new ArmFeedforward(0, 0, 0, 0))
           .withControlMode(ControlMode.CLOSED_LOOP);
   private final SmartMotorController rightSMC =
-      new SparkWrapper(rightMotor, DCMotor.getNEO(1), rightConfig);
+      new SparkWrapper(rightMotor, DCMotor.getNeo(1), rightConfig);
   private final DifferentialMechanismConfig config =
       new DifferentialMechanismConfig(leftSMC, rightSMC)
           .withStartingPosition(Degrees.of(90), Degrees.of(0))

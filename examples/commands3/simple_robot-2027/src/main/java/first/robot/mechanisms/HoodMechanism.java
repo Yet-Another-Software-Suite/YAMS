@@ -50,7 +50,7 @@ public class HoodMechanism implements Mechanism
           .withControlMode(ControlMode.CLOSED_LOOP)
           .withStartingPosition(Degrees.of(0));
   private final SmartMotorController motor =
-      new TalonFXSWrapper(hoodMotor, DCMotor.getNEO(1), motorConfig);
+      new TalonFXSWrapper(hoodMotor, DCMotor.getNeo(1), motorConfig);
   private final MechanismPositionConfig robotToMechanism =
       new MechanismPositionConfig()
           .withMaxRobotHeight(Meters.of(1.5))

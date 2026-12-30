@@ -49,7 +49,7 @@ public class ElevatorMechanism implements Mechanism
   private final Distance circumference = chainPitch.times(toothCount);
   private final Distance radius = circumference.div(2 * Math.PI);
   private final Mass     weight = Pounds.of(16);
-  private final DCMotor  motors = DCMotor.getNEO(1);
+  private final DCMotor  motors = DCMotor.getNeo(1);
   private final MechanismGearing gearing = new MechanismGearing(GearBox.fromReductionStages(3, 4));
   private final SparkMax                    elevatorMotor      = new SparkMax(CANPort.CAN_S0, 15, SparkLowLevel.MotorType.kBrushless);
   //  private final SmartMotorControllerTelemetryConfig motorTelemetryConfig = new SmartMotorControllerTelemetryConfig()

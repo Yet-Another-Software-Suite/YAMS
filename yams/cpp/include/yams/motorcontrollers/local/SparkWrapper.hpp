@@ -434,6 +434,19 @@ class SparkWrapper : public SmartMotorController {
   std::optional<wpi::util::Alert> m_detachedEncoderNotSimulatedAlert;
   /** Shown when the external encoder's zero offset is not moved, as it could not be read. */
   std::optional<wpi::util::Alert> m_zeroOffsetNotReadAlert;
+  /** Shown when applying a config changes the starting position, which moves the encoders to it. */
+  std::optional<wpi::util::Alert> m_startingPositionChangedAlert;
+  /** Starting position the encoders were last moved to, so applying the same config again keeps where they are. */
+  std::optional<wpi::units::turn_t> m_appliedStartingPosition;
+  /** Whether the config being applied has a new starting position, to move the encoders to. */
+  bool m_startingPositionChanged = false;
+
+  /**
+   * Set up the simulation, once, and move it to the starting position.
+   *
+   * @param seedStartingPosition Move the simulated mechanism and encoders to the starting position.
+   */
+  void SetupSimulation(bool seedStartingPosition);
 
   void Init(rev::spark::SparkBase* spark, wpi::math::DCMotor motor,
             SmartMotorControllerConfig* config);

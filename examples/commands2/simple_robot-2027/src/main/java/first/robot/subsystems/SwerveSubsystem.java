@@ -25,7 +25,7 @@ import org.wpilib.math.kinematics.ChassisVelocities;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.SubsystemBase;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 import java.util.function.Supplier;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.config.SwerveDriveConfig;
@@ -65,8 +65,8 @@ public class SwerveSubsystem extends SubsystemBase {
             .withGearing(azimuthGearing)
             .withStatorCurrentLimit(Amps.of(40))
             .withTelemetry("angleMotor", TelemetryVerbosity.HIGH);
-    SmartMotorController driveSMC = new SparkWrapper(drive, DCMotor.getNEO(1), driveCfg);
-    SmartMotorController azimuthSMC = new SparkWrapper(azimuth, DCMotor.getNEO(1), azimuthCfg);
+    SmartMotorController driveSMC = new SparkWrapper(drive, DCMotor.getNeo(1), driveCfg);
+    SmartMotorController azimuthSMC = new SparkWrapper(azimuth, DCMotor.getNeo(1), azimuthCfg);
     SwerveModuleConfig moduleConfig =
         new SwerveModuleConfig(driveSMC, azimuthSMC)
             .withAbsoluteEncoder(absoluteEncoder.getAbsolutePosition().asSupplier())
@@ -130,7 +130,7 @@ public class SwerveSubsystem extends SubsystemBase {
    * @param controller Driver controller to read translation/rotation axes from.
    * @return {@link Command} that drives the robot while scheduled.
    */
-  public Command driveWithJoystick(CommandNiDsXboxController controller) {
+  public Command driveWithJoystick(CommandXboxController controller) {
     SwerveInputStream inputStream =
         SwerveInputStream.of(drive, () -> -controller.getLeftY(), () -> -controller.getLeftX())
             .withControllerRotationAxis(() -> -controller.getRightX())

@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Scheduler;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.driverstation.GenericHID.RumbleType;
 import org.wpilib.driverstation.internal.DriverStationBackend;
 import org.wpilib.framework.OpModeRobot;
@@ -41,7 +41,7 @@ public class Robot extends OpModeRobot {
   public final ElevatorMechanism elevator = new ElevatorMechanism();
   public final ShooterMechanism shooter = new ShooterMechanism();
 
-  public final CommandNiDsXboxController xboxController = new CommandNiDsXboxController(0);
+  public final CommandXboxController xboxController = new CommandXboxController(0);
 
   private final Scheduler scheduler = Scheduler.getDefault();
   /** Notifiers running each mechanism's simulation, kept so they are not garbage collected. */
@@ -89,7 +89,7 @@ public class Robot extends OpModeRobot {
    * @return {@link Command} that rumbles the controller.
    */
   private Command rumble() {
-    var hid = xboxController.getNiDsXboxController();
+    var hid = xboxController.getHID();
     return Command.noRequirements(coroutine -> {
       hid.setRumble(RumbleType.LEFT_RUMBLE, 0.5);
       hid.setRumble(RumbleType.RIGHT_RUMBLE, 0.5);
@@ -116,7 +116,7 @@ public class Robot extends OpModeRobot {
    * {@code simulationPeriodic()} on the main robot loop.
    */
   @Override
-  public void simulationInit() {
+  public void simulationStart() {
     startSimulation("Drive", drive::simulationPeriodic);
     startSimulation("Arm", arm::simulationPeriodic);
     startSimulation("Elevator", elevator::simulationPeriodic);

@@ -48,7 +48,7 @@ public class DoubleJointedArmSubsystem extends SubsystemBase
           .withStartingPosition(Degrees.of(45))
           .withMomentOfInertia(Feet.of(2), Pounds.of(5));
   private final SmartMotorController       lowerSMC    = new SparkWrapper(lowerMotor,
-          DCMotor.getNEO(1),
+          DCMotor.getNeo(1),
           lowerConfig);
   private final ArmConfig        lowerArmConfig = new ArmConfig()
           .withLength(Feet.of(2))
@@ -71,7 +71,7 @@ public class DoubleJointedArmSubsystem extends SubsystemBase
           .withControlMode(ControlMode.CLOSED_LOOP)
           .withStartingPosition(Degrees.of(45)).withMomentOfInertia(Feet.of(2.5), Pounds.of(2));
   private final SmartMotorController       upperSMC    = new SparkWrapper(upperMotor,
-                                                                          DCMotor.getNEO(1),
+                                                                          DCMotor.getNeo(1),
                                                                           upperConfig);
   private final ArmConfig        upperArmConfig = new ArmConfig()
       .withLength(Feet.of(2.5))
