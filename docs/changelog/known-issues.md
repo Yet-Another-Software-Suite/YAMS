@@ -37,7 +37,7 @@ Follow it in [#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/36
 
 ### A SPARK doesn't limit negative current
 
-**What you see:** a mechanism pushes harder in the negative direction than in the positive one. Its stator current also reads wrong there.
+**What you see:** a mechanism pushes harder in the negative direction than in the positive one. The SPARK's own `getOutputCurrent()` also reads 0A there.
 
 **When:** the motor's current is negative, such as at -0.8 throttle. Positive current is limited correctly.
 
