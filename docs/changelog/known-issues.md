@@ -132,7 +132,7 @@ This is only for people who work on YAMS. Some of its tests are flaky: they fail
 * **`ADRCClosedLoopTest`:** the pivot stops 1° to 3° from its goal.
 * **`VendorSimulationTest`:** the voltage or the current limit doesn't match.
 * **`FeedbackTest`:** the output is 0.
-* **`MecanumDriveTest`:** the drive drifts forward or back while it drives sideways.
+* **`MecanumDriveTest`:** a wheel doesn't turn as it should, so the drive goes the wrong way.
 
 **C++:**
 
