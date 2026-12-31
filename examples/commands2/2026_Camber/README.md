@@ -20,7 +20,7 @@ shooter robot with a distance-based shot table, Limelight pose estimation and Pa
     `getHID().povUp()` and so on.
   - Driver station: `MatchState`/`RobotState`. `silenceJoystickConnectionWarning` became
     `DriverStationBackend.silenceJoystickConnectionAlert`.
-  - `testInit/testPeriodic` became `utilityInit/utilityPeriodic`.
+  - `testInit/testPeriodic` became `utilityStart/utilityPeriodic`.
   - `SmartDashboard.putNumber` became `Telemetry.log`, and `SmartDashboard.putData` became
     `Tunables.publish`.
   - Renamed members: `ChassisVelocities`, `Rotation2d.ZERO`, `DebounceType.FALLING`,

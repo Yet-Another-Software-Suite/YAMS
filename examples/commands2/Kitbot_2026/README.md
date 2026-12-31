@@ -16,7 +16,7 @@ A port of the FIRST 2026 KitBot code to WPILib 2027 and YAMS.
 - It was migrated to the WPILib 2027 APIs (`org.wpilib.*`):
   - The controller is `CommandXboxController`.
   - `robotInit()` became the `Robot()` constructor.
-  - `testInit/testPeriodic` became `utilityInit/utilityPeriodic`.
+  - `testInit/testPeriodic` became `utilityStart/utilityPeriodic`.
 - `SendableChooser` was removed because 2027 uses opmodes. `getAutonomousCommand()` always returns the one example auto.
 
 ### Files

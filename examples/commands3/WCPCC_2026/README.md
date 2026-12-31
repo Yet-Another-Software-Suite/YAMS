@@ -46,7 +46,7 @@ A port of the West Coast Products 2026 Competitive Concept robot code to WPILib 
 
 ### Mechanisms
 
-Every motor is a TalonFX wrapped in a YAMS `TalonFXWrapper` (`DCMotor.getKrakenX60(1)`). Each mechanism has HIGH verbosity YAMS telemetry, updated from `Robot.robotPeriodic()`, and simulation through `simIterate()`, run in its own `Notifier` started in `Robot.simulationInit()`. The original's `initSendable` telemetry and SmartDashboard sendables were removed.
+Every motor is a TalonFX wrapped in a YAMS `TalonFXWrapper` (`DCMotor.getKrakenX60(1)`). Each mechanism has HIGH verbosity YAMS telemetry, updated from `Robot.robotPeriodic()`, and simulation through `simIterate()`, run in its own `Notifier` started in `Robot.simulationStart()`. The original's `initSendable` telemetry and SmartDashboard sendables were removed.
 
 - **Feeder** (CAN 13)
   - A closed-loop YAMS `FlyWheel` with kP 1 and kV 12/100 rps, as in the original.

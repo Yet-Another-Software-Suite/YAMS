@@ -15,7 +15,7 @@ A port of the Robonauts Everybot 2026 code to WPILib 2027 and YAMS.
 - It was migrated to the WPILib 2027 APIs (`org.wpilib.*`):
   - The controller is `CommandXboxController`, and the POV triggers go through `getHID().povUp()/povDown()`.
   - `robotInit()` became the `Robot()` constructor.
-  - `testInit/testPeriodic` became `utilityInit/utilityPeriodic`.
+  - `testInit/testPeriodic` became `utilityStart/utilityPeriodic`.
 - `SendableChooser` was removed because 2027 uses opmodes. `getAutonomousCommand()` always returns `ExampleAuto`.
 
 ### Files
