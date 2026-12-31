@@ -54,11 +54,13 @@ JAVA_GROUPS = [
     # Every mechanism's simIterate() on a Notifier while the robot loop runs updateTelemetry(): none lock up.
     {"group": "mechanism-concurrency", "test-filter": '--tests "yams.mechs.MechanismConcurrencyTest"'},
     # Four module swerve drives on a Pigeon2: TalonFX and SPARK MAX both ways round, and mixes of
-    # SPARK MAX, SPARK Flex, TalonFXS and TalonFX, all with the same PID gains. Also SwerveInputStream
-    # aiming and telemetry for Commands v2 and v3, on SPARK MAX swerve drives, which take a second.
-    {"group": "swerve-drive",
-     "test-filter": '--tests "yams.mechs.SwerveDriveTest"'
-                    ' --tests "yams.commands2.swerve.SwerveInputStreamAimTest"'
+    # SPARK MAX, SPARK Flex, TalonFXS and TalonFX, all with the same PID gains.
+    {"group": "swerve-drive", "test-filter": '--tests "yams.mechs.SwerveDriveTest"'},
+    # SwerveInputStream aiming and telemetry for Commands v2 and v3, on SPARK MAX swerve drives. In
+    # their own group to work around a problem whose cause is not known: when they run before
+    # SwerveDriveTest in the same JVM, its simulated SPARKs freeze (REVLib 2027.0.0-beta-1).
+    {"group": "swerve-input-stream",
+     "test-filter": '--tests "yams.commands2.swerve.SwerveInputStreamAimTest"'
                     ' --tests "yams.commands2.telemetry.SwerveInputStreamTelemetryTest"'
                     ' --tests "yams.commands3.swerve.SwerveInputStreamAimTest"'
                     ' --tests "yams.commands3.telemetry.SwerveInputStreamTelemetryTest"'},
@@ -141,7 +143,7 @@ JAVA_GROUPS = [
      "test-filter": '--tests "yams.core.mechanisms.*"'
                     ' --tests "yams.core.motorcontrollers.simulation.*"'
                     ' --tests "yams.ChineseRemainderTheoremTest"'
-                    ' --tests "yams.core.math.ADRCControllerTest"'
+                    ' --tests "yams.core.math.*"'
                     ' --tests "yams.commands2.mechanisms.RunToSupplierTest"'
                     ' --tests "yams.core.telemetry.SmartMotorControllerTelemetryConfigTest"'},
 ]
@@ -180,10 +182,10 @@ CPP_GROUPS = [
 
 JAVA_MECHANISM_GROUPS = {"arm", "elevator", "pivot", "shooter", "mechanism-limits", "hard-stops",
                          "loose-followers", "follower-simulation", "vendor-simulation",
-                         "live-tuning", "swerve-drive", "mecanum-drive", "adrc-mechanisms",
-                         "other"}
+                         "live-tuning", "swerve-drive", "swerve-input-stream", "mecanum-drive",
+                         "adrc-mechanisms", "other"}
 # SwerveInputStream drives a mecanum drive too.
-JAVA_SWERVE_GROUPS = {"swerve-drive", "mecanum-drive", "other"}
+JAVA_SWERVE_GROUPS = {"swerve-drive", "swerve-input-stream", "mecanum-drive", "other"}
 JAVA_MECANUM_GROUPS = {"mecanum-drive", "other"}
 CPP_MECHANISM_GROUPS = {"arm", "elevator", "pivot", "shooter", "follower-simulation",
                         "swerve-drive", "adrc-closed-loop", "other"}

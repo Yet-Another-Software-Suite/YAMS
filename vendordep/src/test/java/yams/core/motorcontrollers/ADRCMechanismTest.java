@@ -21,7 +21,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.wpilib.preferences.Preferences;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import yams.commands2.mechanisms.Arm;
 import yams.commands2.mechanisms.Elevator;
 import yams.commands2.mechanisms.FlyWheel;
@@ -61,7 +61,7 @@ public class ADRCMechanismTest {
   @BeforeEach
   void startTest() {
     MockHardwareExtension.beforeAll();
-    RoboRioSim.setVInVoltage(12.0);
+    SystemcoreSim.setVInVoltage(12.0);
   }
 
   @AfterEach
@@ -105,7 +105,7 @@ public class ADRCMechanismTest {
       Runnable command, DoubleSupplier measured, double setpoint, double tolerance) {
     final ClosedLoopCases.HoldError error = new ClosedLoopCases.HoldError(controller);
     ClosedLoopCases.run(
-        controller, mechanism::simIterate, kSettleSeconds + kHoldSeconds, command, time -> {
+        controller, mechanism.getMotorController(), mechanism::simIterate, kSettleSeconds + kHoldSeconds, command, time -> {
           if (time >= kSettleSeconds) {
             error.add(measured.getAsDouble() - setpoint);
           }

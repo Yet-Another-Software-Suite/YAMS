@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.wpilib.hardware.hal.HAL;
 import org.wpilib.hardware.hal.RobotMode;
 import org.wpilib.simulation.DriverStationSim;
-import org.wpilib.simulation.NiDsXboxControllerSim;
+import org.wpilib.simulation.XboxControllerSim;
 import org.wpilib.simulation.SimHooks;
 import org.wpilib.units.measure.AngularVelocity;
 
@@ -27,7 +27,7 @@ class DoubleFlyWheelShotTest {
 
   private Robot robot;
   private Thread robotThread;
-  private NiDsXboxControllerSim operator;
+  private XboxControllerSim operator;
 
   @BeforeEach
   void startRobot() {
@@ -38,7 +38,7 @@ class DoubleFlyWheelShotTest {
     robotThread = new Thread(robot::startCompetition);
     robotThread.start();
     SimHooks.waitForProgramStart();
-    operator = new NiDsXboxControllerSim(OperatorConstants.OPERATOR_CONTROLLER_PORT);
+    operator = new XboxControllerSim(OperatorConstants.OPERATOR_CONTROLLER_PORT);
     operator.setButtonsAvailable(-1);
     operator.setButtonsMaximumIndex(32);
     DriverStationSim.setDsAttached(true);

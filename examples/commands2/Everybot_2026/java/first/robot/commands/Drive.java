@@ -6,16 +6,16 @@ package first.robot.commands;
 import static first.robot.Constants.OperatorConstants.*;
 
 import org.wpilib.command2.Command;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 import first.robot.subsystems.CANDriveSubsystem;
 
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
 public class Drive extends Command {
   /** Creates a new Drive. */
   CANDriveSubsystem driveSubsystem;
-  CommandNiDsXboxController controller;
+  CommandXboxController controller;
 
-  public Drive(CANDriveSubsystem driveSystem, CommandNiDsXboxController driverController) {
+  public Drive(CANDriveSubsystem driveSystem, CommandXboxController driverController) {
     // Use addRequirements() here to declare subsystem dependencies.
     addRequirements(driveSystem);
     driveSubsystem = driveSystem;

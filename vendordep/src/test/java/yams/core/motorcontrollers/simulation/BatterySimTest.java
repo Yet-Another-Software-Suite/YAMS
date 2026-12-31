@@ -5,6 +5,7 @@ package yams.core.motorcontrollers.simulation;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
 import static org.wpilib.units.Units.Amps;
 import static org.wpilib.units.Units.KilogramSquareMeters;
 import static org.wpilib.units.Units.MilliOhms;
@@ -16,7 +17,7 @@ import com.ctre.phoenix6.hardware.TalonFXS;
 import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
-import com.thrifty.nova.Nova;
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -30,7 +31,7 @@ import org.wpilib.command2.CommandScheduler;
 import org.wpilib.math.interpolation.InterpolatingDoubleTreeMap;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.preferences.Preferences;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import org.wpilib.simulation.SimHooks;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.telemetry.SmartMotorControllerCommandRegistry;
@@ -40,7 +41,7 @@ import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.motorcontrollers.remote.TalonFXSWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
@@ -89,7 +90,7 @@ public class BatterySimTest {
     smcs.add(
         new SparkWrapper(
             DeviceCreator.createSparkMax(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
                 .withTelemetry(
@@ -105,7 +106,7 @@ public class BatterySimTest {
     smcs.add(
         new TalonFXSWrapper(
             DeviceCreator.createTalonFXS(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
                 .withTelemetry(
@@ -118,14 +119,16 @@ public class BatterySimTest {
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
                 .withTelemetry(
                     "BatterySim TalonFX(" + (40 + offset) + ") Kraken", TelemetryVerbosity.LOW)));
-    smcs.add(
-        new NovaWrapper(
-            DeviceCreator.createNova(),
-            DCMotor.getNEO(1),
-            DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(
-                    "BatterySim Nova(" + (50 + offset) + ") NEO", TelemetryVerbosity.LOW), false)));
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // smcs.add(
+        // new NovaWrapper(
+            // DeviceCreator.createNova(),
+            // DCMotor.getNeo(1),
+            // DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig) baseConfig.clone())
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(
+                    // "BatterySim Nova(" + (50 + offset) + ") NEO", TelemetryVerbosity.LOW), false)));
+    // End of what needs ThriftyLib.
     smcs.add(
         new A301Wrapper(
             DeviceCreator.createA301(),
@@ -141,6 +144,7 @@ public class BatterySimTest {
       smc.setupSimulation();
       subsys.testRunning = true;
     }
+    assumeFalse(smcs.isEmpty(), "Needs a motor controller, and no vendor is in the build");
     return smcs;
   }
 
@@ -193,23 +197,11 @@ public class BatterySimTest {
     DeviceCreator.silence(smc);
 
     Object motorController = smc.getMotorController();
-    if (motorController instanceof SparkMax) {
-      ((SparkMax) motorController).close();
-    } else if (motorController instanceof SparkFlex) {
-      ((SparkFlex) motorController).close();
-    } else if (motorController instanceof TalonFXS) {
-      ((TalonFXS) motorController).close();
-    } else if (motorController instanceof TalonFX) {
-      ((TalonFX) motorController).close();
-    } else if (motorController instanceof Nova) {
-      ((Nova) motorController).close();
-    } else if (motorController instanceof A301 a301) {
-      a301.close();
-    }
+    DeviceCreator.closeMotorController(motorController);
   }
 
   /**
-   * Track the lowest {@link RoboRioSim#getVInVoltage()} seen while cycling the scheduler for the
+   * Track the lowest {@link SystemcoreSim#getVInVoltage()} seen while cycling the scheduler for the
    * given duration. Each registered subsystem's {@code simulationPeriodic()} updates the shared
    * battery voltage sequentially within a tick, so a single instantaneous read after the fact is
    * noisy; the minimum over the whole window reliably captures the worst-case sag instead.
@@ -224,7 +216,7 @@ public class BatterySimTest {
     double[] minVoltage = {Double.POSITIVE_INFINITY};
     TestWithScheduler.cycle(
         Seconds.of(seconds),
-        () -> minVoltage[0] = Math.min(minVoltage[0], RoboRioSim.getVInVoltage()));
+        () -> minVoltage[0] = Math.min(minVoltage[0], SystemcoreSim.getVInVoltage()));
     return minVoltage[0];
   }
 

@@ -38,7 +38,7 @@ public class AlgaeIntake extends SubsystemBase {
         .withMomentOfInertia(KilogramSquareMeters.of(0.00032))
         .withTelemetry("AlgaeRollerMotor", TelemetryVerbosity.HIGH);
 
-    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNEO(1), motorConfig);
+    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNeo(1), motorConfig);
 
     private final FlyWheel roller = new FlyWheel(new FlyWheelConfig()
         .withTelemetry("AlgaeRoller", TelemetryVerbosity.HIGH),

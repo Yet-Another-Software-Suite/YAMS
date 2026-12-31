@@ -418,7 +418,7 @@ public class DoubleFlywheelMechanism implements Mechanism {
     lowerMotor.updateTelemetry();
   }
 
-  /** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+  /** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
   public void simulationPeriodic() {
     // Runs each flywheel's physics simulation.
     upperMotor.simIterate();

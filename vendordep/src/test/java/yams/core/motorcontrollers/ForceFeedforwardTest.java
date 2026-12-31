@@ -18,7 +18,8 @@ import com.ctre.phoenix6.hardware.TalonFXS;
 import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
-import com.thrifty.nova.Nova;
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import java.util.Arrays;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -37,7 +38,7 @@ import yams.core.gearing.MechanismGearing;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.motorcontrollers.remote.TalonFXSWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
@@ -72,7 +73,7 @@ public class ForceFeedforwardTest {
   @Test
   void testConvertToVoltageMatchesDCMotorPhysics() {
     SmartMotorControllerConfig config = configWithGearingAndWheel();
-    DCMotor motor = DCMotor.getNEO(1);
+    DCMotor motor = DCMotor.getNeo(1);
     Force feedforwardForce = Newtons.of(10);
 
     // Only the voltage that produces the force: the velocity feedforward it is added to already
@@ -116,46 +117,49 @@ public class ForceFeedforwardTest {
   private static Stream<Arguments> createConfigs() {
     offset += 1;
     SmartMotorControllerConfig cfg = baseSmcConfig();
-    return Stream.of(
-        Arguments.of(
-            new SparkWrapper(
-                DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
-                ((yams.commands2.config.SmartMotorControllerConfig) cfg.clone())
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())
-                    .withTelemetry(
-                        "ForceFeedforwardTest SparkMax(" + offset + ")", TelemetryVerbosity.LOW))),
-        Arguments.of(
-            new TalonFXWrapper(
-                DeviceCreator.createTalonFX(),
-                DCMotor.getKrakenX60(1),
-                ((yams.commands2.config.SmartMotorControllerConfig) cfg.clone())
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())
-                    .withTelemetry(
-                        "ForceFeedforwardTest TalonFX(" + offset + ")", TelemetryVerbosity.LOW))),
-        Arguments.of(
-            new TalonFXSWrapper(
-                DeviceCreator.createTalonFXS(),
-                DCMotor.getNEO(1),
-                ((yams.commands2.config.SmartMotorControllerConfig) cfg.clone())
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())
-                    .withTelemetry(
-                        "ForceFeedforwardTest TalonFXS(" + offset + ")", TelemetryVerbosity.LOW))),
-        Arguments.of(
-            new NovaWrapper(
-                DeviceCreator.createNova(),
-                DCMotor.getNEO(1),
-                DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig) cfg.clone())
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())
-                    .withTelemetry(
-                        "ForceFeedforwardTest Nova(" + offset + ")", TelemetryVerbosity.LOW), true))),
-        Arguments.of(
-            new A301Wrapper(
-                DeviceCreator.createA301(),
-                DeviceCreator.withoutCurrentLimits(((yams.commands2.config.SmartMotorControllerConfig) cfg.clone())
-                    .withSubsystem(new SmartMotorControllerTestSubsystem())
-                    .withTelemetry(
-                        "ForceFeedforwardTest A301(" + offset + ")", TelemetryVerbosity.LOW)))));
+    return Arrays.stream(new Arguments[] {
+      Arguments.of(
+          new SparkWrapper(
+              DeviceCreator.createSparkMax(),
+              DCMotor.getNeo(1),
+              ((yams.commands2.config.SmartMotorControllerConfig) cfg.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry(
+                      "ForceFeedforwardTest SparkMax(" + offset + ")", TelemetryVerbosity.LOW))),
+      Arguments.of(
+          new TalonFXWrapper(
+              DeviceCreator.createTalonFX(),
+              DCMotor.getKrakenX60(1),
+              ((yams.commands2.config.SmartMotorControllerConfig) cfg.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry(
+                      "ForceFeedforwardTest TalonFX(" + offset + ")", TelemetryVerbosity.LOW))),
+      Arguments.of(
+          new TalonFXSWrapper(
+              DeviceCreator.createTalonFXS(),
+              DCMotor.getNeo(1),
+              ((yams.commands2.config.SmartMotorControllerConfig) cfg.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry(
+                      "ForceFeedforwardTest TalonFXS(" + offset + ")", TelemetryVerbosity.LOW))),
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // Arguments.of(
+          // new NovaWrapper(
+              // DeviceCreator.createNova(),
+              // DCMotor.getNeo(1),
+              // DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig) cfg.clone())
+                  // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  // .withTelemetry(
+                      // "ForceFeedforwardTest Nova(" + offset + ")", TelemetryVerbosity.LOW), true))),
+      // End of what needs ThriftyLib.
+      Arguments.of(
+          new A301Wrapper(
+              DeviceCreator.createA301(),
+              DeviceCreator.withoutCurrentLimits(((yams.commands2.config.SmartMotorControllerConfig) cfg.clone())
+                  .withSubsystem(new SmartMotorControllerTestSubsystem())
+                  .withTelemetry(
+                      "ForceFeedforwardTest A301(" + offset + ")", TelemetryVerbosity.LOW)))),
+    });
   }
 
   private static void closeSmc(SmartMotorController smc) {
@@ -169,19 +173,7 @@ public class ForceFeedforwardTest {
     DeviceCreator.silence(smc);
 
     Object motorController = smc.getMotorController();
-    if (motorController instanceof SparkMax) {
-      ((SparkMax) motorController).close();
-    } else if (motorController instanceof SparkFlex) {
-      ((SparkFlex) motorController).close();
-    } else if (motorController instanceof TalonFXS) {
-      ((TalonFXS) motorController).close();
-    } else if (motorController instanceof TalonFX) {
-      ((TalonFX) motorController).close();
-    } else if (motorController instanceof Nova) {
-      ((Nova) motorController).close();
-    } else if (motorController instanceof A301 a301) {
-      a301.close();
-    }
+    DeviceCreator.closeMotorController(motorController);
   }
 
   @ParameterizedTest

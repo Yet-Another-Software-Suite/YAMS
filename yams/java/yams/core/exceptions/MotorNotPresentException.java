@@ -26,7 +26,7 @@ import yams.core.mechanisms.SmartMechanism;
  *
  * <pre>{@code
  * SmartMotorController motor = SmartMotorController.create(
- *     SPARK_MAX, DCMotor.getNEO(1));
+ *     SPARK_MAX, DCMotor.getNeo(1));
  * // Then pass the motor to the relevant mechanism config, e.g.:
  * ArmConfig config = new ArmConfig().withSmartMotorController(motor);
  * }</pre>
@@ -41,6 +41,6 @@ public class MotorNotPresentException extends RuntimeException {
    * @param mechanismType Name of the mechanism
    */
   public MotorNotPresentException(String mechanismType) {
-    super(mechanismType + (" primary motor not present! Please set one using " + "`setMotor(SmartMotorController.create(MOTOR_CONTROLLER, DCMotor.getNEO(1))`"));
+    super(mechanismType + (" primary motor not present! Please set one using " + "`setMotor(SmartMotorController.create(MOTOR_CONTROLLER, DCMotor.getNeo(1))`"));
   }
 }

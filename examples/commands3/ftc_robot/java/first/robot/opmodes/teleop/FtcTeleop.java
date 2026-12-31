@@ -24,7 +24,7 @@ public class FtcTeleop implements OpMode {
     driver.leftBumper().whileTrue(robot.drive.driveOpenLoop(
         () -> -driver.getLeftY(), () -> -driver.getLeftX(), () -> -driver.getRightX()));
     // Start makes the way the robot faces the field's forward.
-    driver.start().onTrue(robot.drive.zeroGyro());
+    driver.menu().onTrue(robot.drive.zeroGyro());
 
     // Hold the right trigger to intake, the left trigger to eject.
     operator.rightTrigger().whileTrue(robot.intake.intake());

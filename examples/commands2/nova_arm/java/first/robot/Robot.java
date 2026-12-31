@@ -28,13 +28,13 @@ public class Robot extends TimedRobot {
   private Command autonomousCommand;
 
   @Override
-  public void autonomousInit() {
+  public void autonomousStart() {
     autonomousCommand = robotContainer.getAutonomousCommand();
     CommandScheduler.getInstance().schedule(autonomousCommand);
   }
 
   @Override
-  public void teleopInit() {
+  public void teleopStart() {
     if (autonomousCommand != null) {
       autonomousCommand.cancel();
     }

@@ -16,7 +16,7 @@ import org.wpilib.hardware.hal.RobotMode;
 import org.wpilib.networktables.DoubleSubscriber;
 import org.wpilib.networktables.NetworkTableInstance;
 import org.wpilib.simulation.DriverStationSim;
-import org.wpilib.simulation.NiDsXboxControllerSim;
+import org.wpilib.simulation.XboxControllerSim;
 import org.wpilib.simulation.SimHooks;
 
 /**
@@ -28,7 +28,7 @@ class ShootOnTheMoveTest {
 
   private Robot robot;
   private Thread robotThread;
-  private NiDsXboxControllerSim driver;
+  private XboxControllerSim driver;
   private DoubleSubscriber feederVoltage;
 
   @BeforeEach
@@ -40,7 +40,7 @@ class ShootOnTheMoveTest {
     robotThread = new Thread(robot::startCompetition);
     robotThread.start();
     SimHooks.waitForProgramStart();
-    driver = new NiDsXboxControllerSim(OperatorConstants.DRIVER_CONTROLLER_PORT);
+    driver = new XboxControllerSim(OperatorConstants.DRIVER_CONTROLLER_PORT);
     driver.setButtonsAvailable(-1);
     driver.setButtonsMaximumIndex(32);
     feederVoltage = NetworkTableInstance.getDefault()

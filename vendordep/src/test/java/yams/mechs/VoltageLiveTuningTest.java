@@ -19,7 +19,7 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
-import com.thrifty.nova.Nova;
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.Arrays;
 import java.util.function.Function;
 import java.util.stream.Stream;
@@ -45,7 +45,7 @@ import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -100,7 +100,7 @@ public class VoltageLiveTuningTest {
   }
 
   private static SmartMotorController sparkMax(SmartMotorControllerConfig cfg) {
-    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), cfg);
+    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg);
   }
 
   private static SmartMotorController sparkFlex(SmartMotorControllerConfig cfg) {
@@ -111,9 +111,11 @@ public class VoltageLiveTuningTest {
     return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg);
   }
 
-  private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
-    return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), DeviceCreator.withNovaProfile(cfg, false));
-  }
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController nova(SmartMotorControllerConfig cfg) {
+    // return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(cfg, false));
+  // }
+  // End of what needs ThriftyLib.
 
   private static SmartMotorController a301(SmartMotorControllerConfig cfg) {
     return new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(cfg));
@@ -134,8 +136,10 @@ public class VoltageLiveTuningTest {
         pair("SPARK Flex leading a SPARK MAX", VoltageLiveTuningTest::sparkFlex, cfg -> cfg, VoltageLiveTuningTest::sparkMax),
         pair("TalonFX leading a SPARK MAX", VoltageLiveTuningTest::talonFX, cfg -> cfg, VoltageLiveTuningTest::sparkMax),
         // The leader's closed loop runs on the SystemCore, and so does the Nova follower's.
-        pair("SPARK MAX with an exponential profile leading a Nova", VoltageLiveTuningTest::sparkMax, VoltageLiveTuningTest::exponentialProfile,
-            VoltageLiveTuningTest::nova),
+        // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+        // pair("SPARK MAX with an exponential profile leading a Nova", VoltageLiveTuningTest::sparkMax, VoltageLiveTuningTest::exponentialProfile,
+            // VoltageLiveTuningTest::nova),
+        // End of what needs ThriftyLib.
         // An A301's closed loop always runs on the SystemCore, as a leader or a follower.
         pair("SPARK Flex leading an A301", VoltageLiveTuningTest::sparkFlex, cfg -> cfg, VoltageLiveTuningTest::a301),
         pair("A301 leading a SPARK MAX", VoltageLiveTuningTest::a301, cfg -> cfg, VoltageLiveTuningTest::sparkMax));
@@ -283,17 +287,7 @@ public class VoltageLiveTuningTest {
     smc.close();
     DeviceCreator.silence(smc);
     Object motor = smc.getMotorController();
-    if (motor instanceof SparkMax spark) {
-      spark.close();
-    } else if (motor instanceof SparkFlex spark) {
-      spark.close();
-    } else if (motor instanceof TalonFX talon) {
-      talon.close();
-    } else if (motor instanceof Nova nova) {
-      nova.close();
-    } else if (motor instanceof A301 a301) {
-      a301.close();
-    }
+    DeviceCreator.closeMotorController(motor);
   }
 
   @BeforeEach

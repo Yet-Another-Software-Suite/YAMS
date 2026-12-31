@@ -158,7 +158,7 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
     .<a data-footnote-ref href="#user-content-fn-5">withUseExternalFeedbackEncoder</a>(true)
     .withSimStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>));
 
-private final <a data-footnote-ref href="#user-content-fn-7">SmartMotorController</a> smc = new SparkWrapper(armMotor, DCMotor.getNEO(1), motorConfig);
+private final <a data-footnote-ref href="#user-content-fn-7">SmartMotorController</a> smc = new SparkWrapper(armMotor, DCMotor.getNeo(1), motorConfig);
 </code></pre>
 
 ### TalonFX + CANcoder
@@ -260,7 +260,7 @@ private final SmartMotorControllerConfig motorConfig = new SmartMotorControllerC
     .<a data-footnote-ref href="#user-content-fn-5">withUseExternalFeedbackEncoder</a>(true)
     .withSimStartingPosition(Degrees.of(<a data-footnote-ref href="#user-content-fn-6" title="note">0</a>));
 
-private final SmartMotorController smc = new NovaWrapper(armMotor, DCMotor.getNEO(1), motorConfig);
+private final SmartMotorController smc = new NovaWrapper(armMotor, DCMotor.getNeo(1), motorConfig);
 </code></pre>
 
 ### FIRST A301 + its own absolute encoder

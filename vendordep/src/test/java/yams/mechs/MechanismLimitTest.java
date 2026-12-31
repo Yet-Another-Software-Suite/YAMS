@@ -18,7 +18,7 @@ import com.ctre.phoenix6.hardware.TalonFXS;
 import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
-import com.thrifty.nova.Nova;
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.ArrayList;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterEach;
@@ -52,13 +52,14 @@ import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.motorcontrollers.remote.TalonFXSWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
+import yams.helpers.SchedulerPumpHelper;
 import yams.helpers.SmartMotorControllerTestSubsystem;
 import yams.helpers.TestWithScheduler;
 
@@ -186,7 +187,7 @@ public class MechanismLimitTest {
     return setupTestSubsystem(
         new SparkWrapper(
             DeviceCreator.createSparkMax(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig)
                     pivotBase().withStartingPosition(startPos))
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -208,7 +209,7 @@ public class MechanismLimitTest {
     return setupTestSubsystem(
         new TalonFXSWrapper(
             DeviceCreator.createTalonFXS(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig)
                     pivotBase().withStartingPosition(startPos))
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -226,16 +227,18 @@ public class MechanismLimitTest {
                 .withTelemetry(label, TelemetryVerbosity.HIGH)));
   }
 
-  private static SmartMotorController makePivotNova(Angle startPos, String label) {
-    return setupTestSubsystem(
-        new NovaWrapper(
-            DeviceCreator.createNova(),
-            DCMotor.getNEO(1),
-            DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
-                    pivotBase().withStartingPosition(startPos))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
-  }
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makePivotNova(Angle startPos, String label) {
+    // return setupTestSubsystem(
+        // new NovaWrapper(
+            // DeviceCreator.createNova(),
+            // DCMotor.getNeo(1),
+            // DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
+                    // pivotBase().withStartingPosition(startPos))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
+  // }
+  // End of what needs ThriftyLib.
 
   private static SmartMotorController makePivotA301(Angle startPos, String label) {
     return setupTestSubsystem(
@@ -251,7 +254,7 @@ public class MechanismLimitTest {
     return setupTestSubsystem(
         new SparkWrapper(
             DeviceCreator.createSparkMax(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig)
                     armBase().withStartingPosition(startPos))
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -273,7 +276,7 @@ public class MechanismLimitTest {
     return setupTestSubsystem(
         new TalonFXSWrapper(
             DeviceCreator.createTalonFXS(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig)
                     armBase().withStartingPosition(startPos))
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -291,16 +294,18 @@ public class MechanismLimitTest {
                 .withTelemetry(label, TelemetryVerbosity.HIGH)));
   }
 
-  private static SmartMotorController makeArmNova(Angle startPos, String label) {
-    return setupTestSubsystem(
-        new NovaWrapper(
-            DeviceCreator.createNova(),
-            DCMotor.getNEO(1),
-            DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
-                    armBase().withStartingPosition(startPos))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
-  }
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makeArmNova(Angle startPos, String label) {
+    // return setupTestSubsystem(
+        // new NovaWrapper(
+            // DeviceCreator.createNova(),
+            // DCMotor.getNeo(1),
+            // DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
+                    // armBase().withStartingPosition(startPos))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
+  // }
+  // End of what needs ThriftyLib.
 
   private static SmartMotorController makeArmA301(Angle startPos, String label) {
     return setupTestSubsystem(
@@ -316,7 +321,7 @@ public class MechanismLimitTest {
     return setupTestSubsystem(
         new SparkWrapper(
             DeviceCreator.createSparkMax(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig)
                     elevatorBase().withStartingPosition(startHeight))
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -338,7 +343,7 @@ public class MechanismLimitTest {
     return setupTestSubsystem(
         new TalonFXSWrapper(
             DeviceCreator.createTalonFXS(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             ((yams.commands2.config.SmartMotorControllerConfig)
                     elevatorBase().withStartingPosition(startHeight))
                 .withSubsystem(new SmartMotorControllerTestSubsystem())
@@ -356,16 +361,18 @@ public class MechanismLimitTest {
                 .withTelemetry(label, TelemetryVerbosity.HIGH)));
   }
 
-  private static SmartMotorController makeElevNova(Distance startHeight, String label) {
-    return setupTestSubsystem(
-        new NovaWrapper(
-            DeviceCreator.createNova(),
-            DCMotor.getNEO(1),
-            DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
-                    elevatorBase().withStartingPosition(startHeight))
-                .withSubsystem(new SmartMotorControllerTestSubsystem())
-                .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
-  }
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController makeElevNova(Distance startHeight, String label) {
+    // return setupTestSubsystem(
+        // new NovaWrapper(
+            // DeviceCreator.createNova(),
+            // DCMotor.getNeo(1),
+            // DeviceCreator.withNovaProfile(((yams.commands2.config.SmartMotorControllerConfig)
+                    // elevatorBase().withStartingPosition(startHeight))
+                // .withSubsystem(new SmartMotorControllerTestSubsystem())
+                // .withTelemetry(label, TelemetryVerbosity.HIGH), false)));
+  // }
+  // End of what needs ThriftyLib.
 
   private static SmartMotorController makeElevA301(Distance startHeight, String label) {
     return setupTestSubsystem(
@@ -411,7 +418,9 @@ public class MechanismLimitTest {
       args.add(
           Arguments.of(
               makePivotTalonFX(pos, "TalonFX(pMin" + sfx + ")[" + offset + "]"), expected));
-      args.add(Arguments.of(makePivotNova(pos, "Nova(pMin" + sfx + ")[" + offset + "]"), expected));
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makePivotNova(pos, "Nova(pMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs ThriftyLib.
       args.add(Arguments.of(makePivotA301(pos, "A301(pMin" + sfx + ")[" + offset + "]"), expected));
     }
     return args.stream();
@@ -442,7 +451,9 @@ public class MechanismLimitTest {
       args.add(
           Arguments.of(
               makePivotTalonFX(pos, "TalonFX(pMax" + sfx + ")[" + offset + "]"), expected));
-      args.add(Arguments.of(makePivotNova(pos, "Nova(pMax" + sfx + ")[" + offset + "]"), expected));
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makePivotNova(pos, "Nova(pMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs ThriftyLib.
       args.add(Arguments.of(makePivotA301(pos, "A301(pMax" + sfx + ")[" + offset + "]"), expected));
     }
     return args.stream();
@@ -472,7 +483,9 @@ public class MechanismLimitTest {
               makeArmTalonFXS(pos, "TalonFXS(aMin" + sfx + ")[" + offset + "]"), expected));
       args.add(
           Arguments.of(makeArmTalonFX(pos, "TalonFX(aMin" + sfx + ")[" + offset + "]"), expected));
-      args.add(Arguments.of(makeArmNova(pos, "Nova(aMin" + sfx + ")[" + offset + "]"), expected));
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makeArmNova(pos, "Nova(aMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs ThriftyLib.
       args.add(Arguments.of(makeArmA301(pos, "A301(aMin" + sfx + ")[" + offset + "]"), expected));
     }
     return args.stream();
@@ -503,7 +516,9 @@ public class MechanismLimitTest {
               makeArmTalonFXS(pos, "TalonFXS(aMax" + sfx + ")[" + offset + "]"), expected));
       args.add(
           Arguments.of(makeArmTalonFX(pos, "TalonFX(aMax" + sfx + ")[" + offset + "]"), expected));
-      args.add(Arguments.of(makeArmNova(pos, "Nova(aMax" + sfx + ")[" + offset + "]"), expected));
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makeArmNova(pos, "Nova(aMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs ThriftyLib.
       args.add(Arguments.of(makeArmA301(pos, "A301(aMax" + sfx + ")[" + offset + "]"), expected));
     }
     return args.stream();
@@ -533,7 +548,9 @@ public class MechanismLimitTest {
               makeElevTalonFXS(pos, "TalonFXS(eMin" + sfx + ")[" + offset + "]"), expected));
       args.add(
           Arguments.of(makeElevTalonFX(pos, "TalonFX(eMin" + sfx + ")[" + offset + "]"), expected));
-      args.add(Arguments.of(makeElevNova(pos, "Nova(eMin" + sfx + ")[" + offset + "]"), expected));
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makeElevNova(pos, "Nova(eMin" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs ThriftyLib.
       args.add(Arguments.of(makeElevA301(pos, "A301(eMin" + sfx + ")[" + offset + "]"), expected));
     }
     return args.stream();
@@ -563,7 +580,9 @@ public class MechanismLimitTest {
               makeElevTalonFXS(pos, "TalonFXS(eMax" + sfx + ")[" + offset + "]"), expected));
       args.add(
           Arguments.of(makeElevTalonFX(pos, "TalonFX(eMax" + sfx + ")[" + offset + "]"), expected));
-      args.add(Arguments.of(makeElevNova(pos, "Nova(eMax" + sfx + ")[" + offset + "]"), expected));
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // args.add(Arguments.of(makeElevNova(pos, "Nova(eMax" + sfx + ")[" + offset + "]"), expected));
+      // End of what needs ThriftyLib.
       args.add(Arguments.of(makeElevA301(pos, "A301(eMax" + sfx + ")[" + offset + "]"), expected));
     }
     return args.stream();
@@ -576,7 +595,9 @@ public class MechanismLimitTest {
     args.add(Arguments.of(makePivotSparkFlex(Degrees.of(45), "SparkFlex(spos)[" + offset + "]")));
     args.add(Arguments.of(makePivotTalonFXS(Degrees.of(45), "TalonFXS(spos)[" + offset + "]")));
     args.add(Arguments.of(makePivotTalonFX(Degrees.of(45), "TalonFX(spos)[" + offset + "]")));
-    args.add(Arguments.of(makePivotNova(Degrees.of(45), "Nova(spos)[" + offset + "]")));
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // args.add(Arguments.of(makePivotNova(Degrees.of(45), "Nova(spos)[" + offset + "]")));
+    // End of what needs ThriftyLib.
     args.add(Arguments.of(makePivotA301(Degrees.of(45), "A301(spos)[" + offset + "]")));
     return args.stream();
   }
@@ -593,6 +614,7 @@ public class MechanismLimitTest {
   }
 
   private static void startTest(SmartMotorController smc) {
+    SchedulerPumpHelper.letDevicesRun(smc);
     ((SmartMotorControllerTestSubsystem)
                 ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
             .testRunning =
@@ -613,19 +635,7 @@ public class MechanismLimitTest {
     smc.close();
     DeviceCreator.silence(smc);
     Object motor = smc.getMotorController();
-    if (motor instanceof SparkMax) {
-      ((SparkMax) motor).close();
-    } else if (motor instanceof SparkFlex) {
-      ((SparkFlex) motor).close();
-    } else if (motor instanceof TalonFXS) {
-      ((TalonFXS) motor).close();
-    } else if (motor instanceof TalonFX) {
-      ((TalonFX) motor).close();
-    } else if (motor instanceof Nova) {
-      ((Nova) motor).close();
-    } else if (motor instanceof A301 a301) {
-      a301.close();
-    }
+    DeviceCreator.closeMotorController(motor);
   }
 
   // ──────────────────────────────────────────────
@@ -635,7 +645,7 @@ public class MechanismLimitTest {
   // position that was embedded in the SMC config at construction time. The
   // mechanism sim is seeded via the normal construction path (setupSimulation is
   // called inside createPivot/createArm/createElevator). One scheduler cycle runs
-  // simIterate and SimHooks.stepTimingAsync so Phoenix 6 status signals reflect
+  // simIterate and SimHooks.stepTiming so Phoenix 6 status signals reflect
   // the seeded position before the trigger is read.
   // ──────────────────────────────────────────────
 
@@ -775,7 +785,7 @@ public class MechanismLimitTest {
         setupTestSubsystem(
             new SparkWrapper(
                 DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig)
                         pivotBase().withStartingPosition(Degrees.of(-200)))
                     .withSubsystem(new SmartMotorControllerTestSubsystem())));
@@ -796,7 +806,7 @@ public class MechanismLimitTest {
         setupTestSubsystem(
             new SparkWrapper(
                 DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig)
                         pivotBase().withStartingPosition(Degrees.of(200)))
                     .withSubsystem(new SmartMotorControllerTestSubsystem())));
@@ -817,7 +827,7 @@ public class MechanismLimitTest {
         setupTestSubsystem(
             new SparkWrapper(
                 DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig)
                         armBase().withStartingPosition(Degrees.of(-200)))
                     .withSubsystem(new SmartMotorControllerTestSubsystem())));
@@ -841,7 +851,7 @@ public class MechanismLimitTest {
         setupTestSubsystem(
             new SparkWrapper(
                 DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig)
                         armBase().withStartingPosition(Degrees.of(300)))
                     .withSubsystem(new SmartMotorControllerTestSubsystem())));
@@ -865,7 +875,7 @@ public class MechanismLimitTest {
         setupTestSubsystem(
             new SparkWrapper(
                 DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig) elevatorBase())
                     .withSubsystem(new SmartMotorControllerTestSubsystem())
                     .withStartingPosition(Meters.of(-1))));
@@ -889,7 +899,7 @@ public class MechanismLimitTest {
         setupTestSubsystem(
             new SparkWrapper(
                 DeviceCreator.createSparkMax(),
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 ((yams.commands2.config.SmartMotorControllerConfig) elevatorBase())
                     .withSubsystem(new SmartMotorControllerTestSubsystem())
                     .withStartingPosition(Meters.of(7))));

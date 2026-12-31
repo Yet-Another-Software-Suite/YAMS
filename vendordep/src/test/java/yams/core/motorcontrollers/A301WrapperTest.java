@@ -20,7 +20,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.preferences.Preferences;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import org.wpilib.util.Pair;
 import yams.core.exceptions.SmartMotorControllerConfigurationException;
 import yams.core.gearing.GearBox;
@@ -52,7 +52,7 @@ public class A301WrapperTest {
   @BeforeEach
   void startTest() {
     MockHardwareExtension.beforeAll();
-    RoboRioSim.setVInVoltage(12.0);
+    SystemcoreSim.setVInVoltage(12.0);
   }
 
   @AfterEach

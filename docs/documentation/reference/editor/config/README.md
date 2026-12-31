@@ -39,7 +39,7 @@ SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
     .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH);
 
 SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
-SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), config);
+SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), config);
 ```
 
 This is a fragment: it goes inside a subsystem, which is the `this` passed to the config. [Step 1 of the Arm tutorial](../../../tutorials/arm/motor-controller.md) builds the same thing as a complete file.

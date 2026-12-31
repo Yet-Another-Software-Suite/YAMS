@@ -39,7 +39,7 @@ SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
     .withStartingPosition(Degrees.of(0))
     .withTelemetry("ArmMotor", TelemetryVerbosity.HIGH);
 
-SmartMotorController smc = new SparkWrapper(new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless), DCMotor.getNEO(1), motorConfig);
+SmartMotorController smc = new SparkWrapper(new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless), DCMotor.getNeo(1), motorConfig);
 
 ArmConfig armConfig = new ArmConfig()
     .withLength(Feet.of(2))

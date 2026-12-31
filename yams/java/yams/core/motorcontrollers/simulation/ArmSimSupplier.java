@@ -14,10 +14,10 @@ import static org.wpilib.units.Units.Volts;
 
 import java.util.UUID;
 import java.util.function.Supplier;
-import org.wpilib.driverstation.internal.DriverStationBackend;
+import org.wpilib.driverstation.RobotState;
 import org.wpilib.math.filter.LinearFilter;
 import org.wpilib.math.system.DCMotor;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import org.wpilib.simulation.SingleJointedArmSim;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.AngularAcceleration;
@@ -45,7 +45,7 @@ import yams.core.motorcontrollers.SmartMotorController;
  * <pre>{@code
  * // 1. Build the WPILib arm physics model
  * SingleJointedArmSim armPhysics = new SingleJointedArmSim(
- *     DCMotor.getNEO(1),
+ *     DCMotor.getNeo(1),
  *     SingleJointedArmSim.estimateMOI(0.5, 2.0), // moment of inertia (kg·m²)
  *     5.0,                                         // gear ratio (rotor/mechanism)
  *     0.5,                                         // arm length (meters)
@@ -110,17 +110,17 @@ public class ArmSimSupplier implements SimSupplier {
   @Override
   public void updateSimState() {
     if (!isInputFed()) {
-      sim.setInputVoltage(motorDutyCycleSupplier.get() * RoboRioSim.getVInVoltage());
-      RoboRioSim.setVInVoltage(BatterySim.calculateVoltage(uuid, getSupplyCurrent()));
+      sim.setInputVoltage(motorDutyCycleSupplier.get() * SystemcoreSim.getVInVoltage());
+      SystemcoreSim.setVInVoltage(BatterySim.calculateVoltage(uuid, getSupplyCurrent()));
     }
     if (!simUpdated) {
       starveInput();
-      if (!DriverStationBackend.isEnabled()) {
+      if (!RobotState.isEnabled()) {
         // A disabled robot's motors get no power, so the mechanism coasts or falls.
         sim.setInputVoltage(0);
       }
       // Read before the step, which uses up the input voltage the current is drawn with.
-      statorCurrentAmps = sim.getCurrentDraw();
+      statorCurrentAmps = sim.getMotorCurrent();
       supplyCurrentAmps = supplyCurrentFilter.calculate(motorDutyCycleSupplier.get() * statorCurrentAmps);
       sim.update(simPeriod.in(Seconds));
       try {
@@ -169,7 +169,7 @@ public class ArmSimSupplier implements SimSupplier {
 
   @Override
   public Voltage getMechanismSupplyVoltage() {
-    return Volts.of(RoboRioSim.getVInVoltage());
+    return Volts.of(SystemcoreSim.getVInVoltage());
   }
 
   @Override

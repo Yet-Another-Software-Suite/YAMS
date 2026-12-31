@@ -112,7 +112,7 @@ import yams.core.telemetry.SmartMotorControllerTelemetry.DoubleTelemetryField;
  *     .withClosedLoopController(0.2, 0, 0)
  *     .withVendorConfig(new NovaConfigBatch(NovaConfig.tempThrottleEnable(true)));
  * SmartMotorController motor = new NovaWrapper(new Nova(0, 3, MotorType.NEO),
- *     DCMotor.getNEO(1), config);
+ *     DCMotor.getNeo(1), config);
  * }</pre>
  */
 public class NovaWrapper extends SmartMotorController {
@@ -223,7 +223,7 @@ public class NovaWrapper extends SmartMotorController {
     if (RobotBase.isSimulation()) {
       if (m_dcMotorSim.isEmpty()) {
         m_dcMotorSim = Optional.of(
-            new DCMotorSim(Models.singleJointedArmFromPhysicalConstants(m_motor, m_config.getMOI(),
+            new DCMotorSim(Models.angularPositionFromPhysicalConstants(m_motor, m_config.getMOI(),
                                m_config.getGearing().getMechanismToRotorRatio()),
                 m_motor));
         setSimSupplier(new DCMotorSimSupplier(m_dcMotorSim.get(), this));
@@ -643,8 +643,8 @@ public class NovaWrapper extends SmartMotorController {
     m_pid = config.getPID(m_slot);
     applyADRCConfig(config);
     m_looseFollowers = config.getLooselyCoupledFollowers();
-    m_expoProfile = config.getExponentialProfile().map(ExponentialProfile::new);
-    m_trapezoidProfile = config.getTrapezoidProfile().map(TrapezoidProfile::new);
+    m_expoProfile = config.getExponentialProfile();
+    m_trapezoidProfile = config.getTrapezoidProfile();
     final boolean closedLoopMode = config.getMotorControllerMode() == ControlMode.CLOSED_LOOP;
     // Checked in open loop too, as it reads the options the config validation tracks.
     final boolean novaCanRunClosedLoop = novaCanRunClosedLoop(config);
@@ -1170,7 +1170,7 @@ public class NovaWrapper extends SmartMotorController {
           m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfile = Optional.of(constraints);
       if (m_closedLoopOnNova) {
         final double novaMaxVelocity = constraints.maxVelocity * m_rotationsPerGainUnit;
         final double novaMaxAcceleration = constraints.maxAcceleration * m_rotationsPerGainUnit;
@@ -1202,7 +1202,7 @@ public class NovaWrapper extends SmartMotorController {
           : new Constraints(current.maxVelocity, maxAcceleration.in(MetersPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfile = Optional.of(constraints);
       if (m_closedLoopOnNova) {
         final double novaMaxVelocity = constraints.maxVelocity * m_rotationsPerGainUnit;
         final double novaMaxAcceleration = constraints.maxAcceleration * m_rotationsPerGainUnit;
@@ -1226,7 +1226,7 @@ public class NovaWrapper extends SmartMotorController {
           m_config.getTrapezoidProfile().orElseThrow().maxAcceleration);
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfile = Optional.of(constraints);
       if (m_closedLoopOnNova) {
         final double novaMaxVelocity = constraints.maxVelocity * m_rotationsPerGainUnit;
         final double novaMaxAcceleration = constraints.maxAcceleration * m_rotationsPerGainUnit;
@@ -1252,7 +1252,7 @@ public class NovaWrapper extends SmartMotorController {
           : new Constraints(current.maxVelocity, maxAcceleration.in(RotationsPerSecondPerSecond));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfile = Optional.of(constraints);
       if (m_closedLoopOnNova) {
         final double novaMaxVelocity = constraints.maxVelocity * m_rotationsPerGainUnit;
         final double novaMaxAcceleration = constraints.maxAcceleration * m_rotationsPerGainUnit;
@@ -1278,7 +1278,7 @@ public class NovaWrapper extends SmartMotorController {
               : maxJerk.in(RotationsPerSecondPerSecond.per(Second)));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withTrapezoidalProfileConstraints(constraints);
-      m_trapezoidProfile = Optional.of(new TrapezoidProfile(constraints));
+      m_trapezoidProfile = Optional.of(constraints);
     }
     m_looseFollowers.ifPresent(smcs -> {
       for (var f : smcs) {
@@ -1302,7 +1302,7 @@ public class NovaWrapper extends SmartMotorController {
               kA.orElse(defaultkA));
       // Keep the tuned constraints in the config, so tuning the next one keeps this one.
       m_config.withExponentialProfile(constraints);
-      m_expoProfile = Optional.of(new ExponentialProfile(constraints));
+      m_expoProfile = Optional.of(constraints);
       m_looseFollowers.ifPresent(smcs -> {
         for (var f : smcs) {
           f.setExponentialProfile(kV, kA, maxInput);
@@ -1677,7 +1677,7 @@ public class NovaWrapper extends SmartMotorController {
     }
     if (RobotBase.isSimulation()) {
       m_dcMotorSim =
-          Optional.of(new DCMotorSim(Models.singleJointedArmFromPhysicalConstants(m_motor,
+          Optional.of(new DCMotorSim(Models.angularPositionFromPhysicalConstants(m_motor,
                                          m_config.getMOI(), gearing.getMechanismToRotorRatio()),
               m_motor));
       setSimSupplier(new DCMotorSimSupplier(m_dcMotorSim.get(), this));

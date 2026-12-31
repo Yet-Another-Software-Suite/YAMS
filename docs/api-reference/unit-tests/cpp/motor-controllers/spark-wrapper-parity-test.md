@@ -31,12 +31,15 @@ Checks that the C++ [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams
 * **`SparkParity.SetMechanismGearingRewritesScaledValues`**: Changing the gearing to 6:1 rewrites kP and the soft limits for the new gearing.
 * **`SparkParity.AbsoluteEncoderRangeOffset`**: The absolute encoder's range offset is the middle of the wrapping range: 0 for \[-0.5, 0.5) and 0.5 for \[0, 1).
 * **`SparkParity.ExternalFeedbackReadsExternalEncoder`**: With the absolute encoder as feedback and a 2:1 encoder gearing, the SPARK's feedback sensor is the absolute encoder, and 0.4 encoder rotations reads 0.2 mechanism rotations.
-* **`SparkParity.AbsoluteEncoderSeedsMotorEncoder`**: Without a starting position, the motor's encoder starts from the absolute encoder, in motor rotations.
-* **`SparkParity.SynchronizeRelativeEncoderFromAbsolute`**: When the motor's encoder is more than the threshold away from the absolute encoder, `SynchronizeRelativeEncoder()` reseeds it in motor rotations.
+* **`SparkParity.SimulatedMotorEncoderIsNotSeeded`**: Without a starting position, a simulated motor's encoder stays with the mechanism simulation. On a robot it starts from the absolute encoder.
+* **`SparkParity.SimulatedMotorEncoderIsNotSynchronized`**: When a simulated motor's encoder is more than the threshold away from the absolute encoder, `SynchronizeRelativeEncoder()` leaves it with the mechanism simulation. On a robot it's set from the absolute encoder.
 * **`SparkParity.SetEncoderPositionSendsAbsoluteZeroOffset`**: `SetEncoderPosition` on an absolute encoder sends a zero offset in \[0, 1).
 * **`SparkParity.QuadratureAndDetachedEncoders`**: sections:
   * **Alternate encoder:** the feedback sensor is the alternate encoder, and it reads back the set position.
-  * **Detached encoder:** the feedback sensor is the detached absolute encoder, and 0.7 rotations reads -0.3 with wrapping over \[-0.5, 0.5).
+  * **Detached encoder feedback is unsupported in simulation:** a PID on the encoder throws ([#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365)), and using the motor's encoder instead does not.
+  * **Detached encoder:** in open loop mode, the feedback sensor is the detached absolute encoder. In simulation it reads the motor's encoder in the wrapping range, with an alert that says so.
+  * **Detached encoder without a closed loop:** with no PID or profile it's accepted, and reads the starting position.
+  * **SimIterate() moves the absolute encoder to set positions:** the starting position, a position that is set, and a starting position applied later.
 * **`SparkParity.ContinuousWrappingRangeInFeedbackRotations`**: sections:
   * motor encoder feedback wraps over the range in motor rotations (-5 to 5 at 10:1), and the setpoint is sent as is
   * absolute encoder feedback wraps in encoder rotations (-0.5 to 0.5)
@@ -49,6 +52,7 @@ Checks that the C++ [`SparkWrapper`](https://javadocs.yassrobotics.com/yams/yams
   * a velocity trapezoidal profile, as MAXMotion has no jerk limit
   * a temperature cutoff without a profile, or with a trapezoidal profile (which runs on the SPARK)
   * an unknown follower type
+  * the vendor config of another motor controller
 * **`SparkParity.SupplyCurrentIsUnsupported`**: `GetSupplyCurrent()` returns nothing.
 * **`SparkParity.ResetPreviousConfig`**: With `WithResetPreviousConfig(false)`, the SPARK keeps its previous 33A current limit.
 * **`SparkParity.MinionAdvancesCommutation`**: A Minion motor sets the advance commutation to 120.

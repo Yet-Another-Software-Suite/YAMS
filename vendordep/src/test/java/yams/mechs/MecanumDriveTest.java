@@ -25,7 +25,7 @@ import static org.wpilib.units.Units.Volts;
 
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.revrobotics.spark.SparkMax;
-import com.thrifty.nova.Nova;
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.lang.management.ManagementFactory;
 import java.lang.management.ThreadMXBean;
 import java.time.Duration;
@@ -47,7 +47,7 @@ import org.wpilib.command2.Command;
 import org.wpilib.command2.CommandScheduler;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.drive.MecanumDrive.WheelVelocities;
-import org.wpilib.hardware.rotation.Encoder;
+import org.wpilib.hardware.rotation.QuadratureEncoder;
 import org.wpilib.math.controller.PIDController;
 import org.wpilib.math.controller.SimpleMotorFeedforward;
 import org.wpilib.math.geometry.Pose2d;
@@ -62,7 +62,7 @@ import org.wpilib.math.system.DCMotor;
 import org.wpilib.networktables.NetworkTable;
 import org.wpilib.networktables.NetworkTableInstance;
 import org.wpilib.preferences.Preferences;
-import org.wpilib.simulation.EncoderSim;
+import org.wpilib.simulation.QuadratureEncoderSim;
 import org.wpilib.system.Notifier;
 import org.wpilib.system.Timer;
 import org.wpilib.units.measure.Distance;
@@ -77,7 +77,7 @@ import yams.core.gearing.GearBox;
 import yams.core.gearing.MechanismGearing;
 import yams.core.mechanisms.mecanum.OdometryPods;
 import yams.core.motorcontrollers.SmartMotorController;
-import yams.core.motorcontrollers.local.NovaWrapper;
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -109,11 +109,11 @@ public class MecanumDriveTest {
   enum Motor {
     SPARK_MAX,
     TALON_FX,
-    NOVA
+    // NOVA, // Needs ThriftyLib
   }
 
   static Stream<Motor> layouts() {
-    return Stream.of(Motor.SPARK_MAX, Motor.TALON_FX, Motor.NOVA);
+    return Stream.of(Motor.values());
   }
 
   /** Subsystem that runs the drive's telemetry and simulation, like a robot's drive subsystem. */
@@ -160,7 +160,7 @@ public class MecanumDriveTest {
         switch (smc.getMotorController()) {
           case SparkMax spark -> spark.close();
           case TalonFX talon -> talon.close();
-          case Nova nova -> nova.close();
+          // case Nova nova -> nova.close(); // Needs ThriftyLib
           default -> {}
         }
       }
@@ -175,15 +175,18 @@ public class MecanumDriveTest {
   private MecanumDrive drive;
 
   private static DCMotor dcMotor(Motor motor) {
-    return switch (motor) {
-      case SPARK_MAX, NOVA -> DCMotor.getNEO(1);
-      case TALON_FX -> DCMotor.getKrakenX60(1);
-    };
+    // A Kraken X60 on a TalonFX, and a NEO on the others.
+    return motor.name().equals("TALON_FX") ? DCMotor.getKrakenX60(1) : DCMotor.getNeo(1);
   }
 
   /** Drive velocity feedforward, volts per wheel rotation per second. */
   private static double driveKV(Motor motor) {
     return 12.0 / (dcMotor(motor).freeSpeed / (2 * Math.PI) / kDriveReduction);
+  }
+
+  /** For a layout whose vendor is commented out, which none is given for. */
+  private static SmartMotorController noVendor(Motor motor) {
+    throw new IllegalStateException("No vendordep for " + motor);
   }
 
   private static SmartMotorController createMotor(Hardware hardware, String name, Motor motor) {
@@ -198,11 +201,14 @@ public class MecanumDriveTest {
         switch (motor) {
           case SPARK_MAX -> new SparkWrapper(DeviceCreator.createSparkMax(), dcMotor(motor), cfg);
           case TALON_FX -> new TalonFXWrapper(DeviceCreator.createTalonFX(), dcMotor(motor), cfg);
-          case NOVA ->
-              new NovaWrapper(
-                  DeviceCreator.createNova(),
-                  dcMotor(motor),
-                  DeviceCreator.withNovaProfile(cfg, true));
+          // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+          // case NOVA ->
+              // new NovaWrapper(
+                  // DeviceCreator.createNova(),
+                  // dcMotor(motor),
+                  // DeviceCreator.withNovaProfile(cfg, true));
+          // End of what needs ThriftyLib.
+          default -> noVendor(motor);
         };
     hardware.motorControllers.add(smc);
     return smc;
@@ -305,7 +311,7 @@ public class MecanumDriveTest {
       runFor(0.3);
       subsystem.drive = null;
     }
-    podEncoders.forEach(Encoder::close);
+    podEncoders.forEach(QuadratureEncoder::close);
     podEncoders.clear();
     MockHardwareExtension.afterAll();
     Preferences.removeAll();
@@ -505,7 +511,8 @@ public class MecanumDriveTest {
     }
     drive.setMaxOutput(0.5);
     drive.driveCartesian(1, 0, 0);
-    runFor(0.04);
+    // The 40 A current limit cuts the duty cycle until the wheels have sped up.
+    runFor(0.2);
     for (SmartMotorController smc : motors) {
       assertEquals(
           0.5,
@@ -532,9 +539,10 @@ public class MecanumDriveTest {
   @Test
   void drivePolarDrivesAtTheAngle() {
     build(Motor.SPARK_MAX);
-    // Half output, so the 40 A current limit does not cut the duty cycle of a stalled wheel.
+    // Half output, for long enough that the wheels have sped up: a stalled NEO draws 52 A at half
+    // output, and the 40 A current limit would cut its duty cycle.
     drive.drivePolar(0.5, Rotation2d.fromDegrees(90), 0);
-    runFor(0.04);
+    runFor(0.2);
     WheelVelocities left = yams.core.mechanisms.mecanum.MecanumDrive.driveCartesianIK(0, 0.5, 0);
     assertEquals(-0.5, left.frontLeft, 1e-6);
     assertEquals(
@@ -639,12 +647,12 @@ public class MecanumDriveTest {
   private static final double kPodPulsesPerRevolution = 500;
 
   /** Odometry pod encoders made by the test, closed after it. */
-  private final List<Encoder> podEncoders = new ArrayList<>();
+  private final List<QuadratureEncoder> podEncoders = new ArrayList<>();
 
   /** A pod encoder on the next two DIO ports, reading meters of pod wheel travel. */
-  private Encoder podEncoder() {
+  private QuadratureEncoder podEncoder() {
     final int channel = podEncoders.size() * 2;
-    final Encoder encoder = new Encoder(channel, channel + 1);
+    final QuadratureEncoder encoder = new QuadratureEncoder(channel, channel + 1);
     encoder.setDistancePerPulse(Math.PI * kPodWheel.in(Meters) / kPodPulsesPerRevolution);
     podEncoders.add(encoder);
     return encoder;
@@ -688,8 +696,8 @@ public class MecanumDriveTest {
   @Test
   void odometryPodsReadTheirEncoders() {
     final OdometryPods pods = twoPods();
-    final EncoderSim xSim = new EncoderSim(podEncoders.get(0));
-    final EncoderSim ySim = new EncoderSim(podEncoders.get(1));
+    final QuadratureEncoderSim xSim = new QuadratureEncoderSim(podEncoders.get(0));
+    final QuadratureEncoderSim ySim = new QuadratureEncoderSim(podEncoders.get(1));
     xSim.setCount(1250); // 2.5 turns of the pod wheel
     ySim.setCount(-500); // 1 turn back
     final Distance[] distances = pods.getDistances();

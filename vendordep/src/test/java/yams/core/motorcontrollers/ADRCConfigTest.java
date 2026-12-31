@@ -67,12 +67,12 @@ class ADRCConfigTest {
     assertTrue(cfg.getTdParams().isEmpty());
     assertFalse(cfg.isCascaded());
     assertThrows(SmartMotorControllerConfigurationException.class,
-        () -> cfg.buildController(DCMotor.getNEO(1),
+        () -> cfg.buildController(DCMotor.getNeo(1),
             smcConfig().withMomentOfInertia(KilogramSquareMeters.of(0.1)), Milliseconds.of(20)),
         "there is no default system order");
 
     final ADRCController controller = cfg.withSystemOrder(SystemOrder.FIRST).withB0(10)
-        .buildController(DCMotor.getNEO(1), smcConfig(), Milliseconds.of(20));
+        .buildController(DCMotor.getNeo(1), smcConfig(), Milliseconds.of(20));
     assertEquals(ADRCConfig.DEFAULT_SETTLING_TIME, controller.getSettlingTime());
     assertEquals(ADRCConfig.DEFAULT_BANDWIDTH_SCALE, controller.getBandwidthScale());
   }
@@ -119,7 +119,7 @@ class ADRCConfigTest {
 
   @Test
   void theBackEmfIsModeledWhereB0IsAnAccelerationPerVolt() {
-    final DCMotor motor = DCMotor.getNEO(1);
+    final DCMotor motor = DCMotor.getNeo(1);
     final double tau12 = 0.1 * motor.R / (12 * 12 * motor.Kt / motor.Kv);
     final ADRCConfig pivot = new ADRCConfig().withSystemOrder(SystemOrder.PIVOT);
     pivot.buildController(motor, smcConfig().withMomentOfInertia(KilogramSquareMeters.of(0.1)), Milliseconds.of(20));
@@ -150,7 +150,7 @@ class ADRCConfigTest {
 
   @Test
   void aTrackingDifferentiatorAndAMotionProfileAreRefused() {
-    final DCMotor motor = DCMotor.getNEO(1);
+    final DCMotor motor = DCMotor.getNeo(1);
     final ADRCConfig cfg = new ADRCConfig().withSystemOrder(SystemOrder.FIRST).withB0(10)
         .withTrackingDifferentiator(TrackingDifferentiator.Method.LD, 0.08);
     assertThrows(SmartMotorControllerConfigurationException.class,
@@ -169,7 +169,7 @@ class ADRCConfigTest {
 
   @Test
   void derivesB0FromTheMotorGearingAndInertia() {
-    final DCMotor motor = DCMotor.getNEO(1);
+    final DCMotor motor = DCMotor.getNeo(1);
     final ADRCConfig cfg = new ADRCConfig().withSystemOrder(SystemOrder.SECOND);
     assertThrows(SmartMotorControllerConfigurationException.class,
         () -> cfg.resolveB0(motor, smcConfig()), "the placeholder inertia is never used");
@@ -181,7 +181,7 @@ class ADRCConfigTest {
 
   @Test
   void anElevatorIsFirstOrderWithItsSpeedPerVoltInMetersAsB0() {
-    final DCMotor motor = DCMotor.getNEO(1);
+    final DCMotor motor = DCMotor.getNeo(1);
     assertTrue(SystemOrder.ELEVATOR.isChosenWhenBuilt() && SystemOrder.ELEVATOR.requiresLinearClosedLoop());
     assertFalse(SystemOrder.FIRST.isChosenWhenBuilt());
     final ADRCConfig cfg = new ADRCConfig().withSystemOrder(SystemOrder.ELEVATOR);
@@ -205,7 +205,7 @@ class ADRCConfigTest {
    */
   @Test
   void aPositionLoopIsChosenFromTheBackEmfTimeConstant() {
-    final DCMotor motor = DCMotor.getNEO(1);
+    final DCMotor motor = DCMotor.getNeo(1);
     for (SystemOrder order : new SystemOrder[] {SystemOrder.POSITION, SystemOrder.ARM, SystemOrder.PIVOT}) {
       assertTrue(order.isChosenWhenBuilt());
       assertEquals(0, order.getOrder());
@@ -231,7 +231,7 @@ class ADRCConfigTest {
 
   @Test
   void derivesB0PerMeterForALinearClosedLoop() {
-    final DCMotor motor = DCMotor.getNEO(1);
+    final DCMotor motor = DCMotor.getNeo(1);
     final double circumference = 0.1;
     final yams.commands2.config.SmartMotorControllerConfig smc =
         smcConfig()
@@ -250,7 +250,7 @@ class ADRCConfigTest {
             .withSystemOrder(SystemOrder.SECOND)
             .withSettlingTime(Seconds.of(0.5))
             .withB0(10)
-            .buildController(DCMotor.getNEO(1),
+            .buildController(DCMotor.getNeo(1),
                 smcConfig().withClosedLoopControllerMaximumVoltage(Volts.of(9)),
                 Milliseconds.of(10));
     assertEquals(2, controller.getSystemOrder());

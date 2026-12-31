@@ -17,7 +17,7 @@ import org.wpilib.hardware.hal.HAL;
 import org.wpilib.hardware.hal.OpModeOption;
 import org.wpilib.hardware.hal.RobotMode;
 import org.wpilib.simulation.DriverStationSim;
-import org.wpilib.simulation.NiDsXboxControllerSim;
+import org.wpilib.simulation.XboxControllerSim;
 import org.wpilib.simulation.SimHooks;
 
 /**
@@ -32,7 +32,7 @@ class AlgaeArmWristGuardTest {
 
     private Robot robot;
     private Thread robotThread;
-    private NiDsXboxControllerSim operator;
+    private XboxControllerSim operator;
 
     @BeforeEach
     void startRobot() {
@@ -43,7 +43,7 @@ class AlgaeArmWristGuardTest {
         robotThread = new Thread(robot::startCompetition);
         robotThread.start();
         SimHooks.waitForProgramStart();
-        operator = new NiDsXboxControllerSim(OperatorConstants.kOperatorControllerPort);
+        operator = new XboxControllerSim(OperatorConstants.kOperatorControllerPort);
         operator.setButtonsAvailable(-1);
         operator.setButtonsMaximumIndex(32);
         operator.setPOVsAvailable(1);

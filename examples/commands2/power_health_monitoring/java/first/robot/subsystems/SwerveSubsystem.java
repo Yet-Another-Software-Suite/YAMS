@@ -104,9 +104,9 @@ public class SwerveSubsystem extends SubsystemBase {
       String moduleName,
       Translation2d location) {
     SmartMotorController driveMotor =
-        new SparkWrapper(driveMotorHw, DCMotor.getNEO(1), buildDriveCfg());
+        new SparkWrapper(driveMotorHw, DCMotor.getNeo(1), buildDriveCfg());
     SmartMotorController azimuthMotor =
-        new SparkWrapper(azimuthMotorHw, DCMotor.getNEO(1), buildAzimuthCfg());
+        new SparkWrapper(azimuthMotorHw, DCMotor.getNeo(1), buildAzimuthCfg());
     allMotors.add(driveMotor);
     allMotors.add(azimuthMotor);
 

@@ -13,11 +13,11 @@ import static org.wpilib.units.Units.Volts;
 
 import java.util.UUID;
 import java.util.function.Supplier;
-import org.wpilib.driverstation.internal.DriverStationBackend;
+import org.wpilib.driverstation.RobotState;
 import org.wpilib.math.filter.LinearFilter;
 import org.wpilib.math.system.DCMotor;
 import org.wpilib.simulation.DCMotorSim;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.AngularAcceleration;
 import org.wpilib.units.measure.AngularVelocity;
@@ -48,8 +48,8 @@ import yams.core.motorcontrollers.SmartMotorController;
  * <pre>{@code
  * // 1. Build the WPILib DC motor physics model (e.g. a flywheel with MOI 0.001 kg·m²)
  * DCMotorSim flywheelPhysics = new DCMotorSim(
- *     Models.singleJointedArmFromPhysicalConstants(DCMotor.getNEO(1), 0.001, 1.0),
- *     DCMotor.getNEO(1));
+ *     Models.angularPositionFromPhysicalConstants(DCMotor.getNeo(1), 0.001, 1.0),
+ *     DCMotor.getNeo(1));
  *
  * // 2. Configure and build the YAMS smart motor controller
  * SmartMotorController motor = new SparkMaxController(
@@ -105,17 +105,17 @@ public class DCMotorSimSupplier implements SimSupplier {
   @Override
   public void updateSimState() {
     if (!isInputFed()) {
-      sim.setInputVoltage(motorDutyCycleSupplier.get() * RoboRioSim.getVInVoltage()); // Supply voltage
-      RoboRioSim.setVInVoltage(BatterySim.calculateVoltage(uuid, getSupplyCurrent()));
+      sim.setInputVoltage(motorDutyCycleSupplier.get() * SystemcoreSim.getVInVoltage()); // Supply voltage
+      SystemcoreSim.setVInVoltage(BatterySim.calculateVoltage(uuid, getSupplyCurrent()));
     }
     if (!simUpdated) {
       starveInput();
-      if (!DriverStationBackend.isEnabled()) {
+      if (!RobotState.isEnabled()) {
         // A disabled robot's motors get no power, so the mechanism coasts or falls.
         sim.setInputVoltage(0);
       }
       // Read before the step, which uses up the input voltage the current is drawn with.
-      statorCurrentAmps = sim.getCurrentDraw();
+      statorCurrentAmps = sim.getMotorCurrent();
       supplyCurrentAmps = supplyCurrentFilter.calculate(motorDutyCycleSupplier.get() * statorCurrentAmps);
       sim.update(simPeriod.in(Seconds));
       try {
@@ -164,7 +164,7 @@ public class DCMotorSimSupplier implements SimSupplier {
 
   @Override
   public Voltage getMechanismSupplyVoltage() {
-    return Volts.of(RoboRioSim.getVInVoltage());
+    return Volts.of(SystemcoreSim.getVInVoltage());
   }
 
   @Override

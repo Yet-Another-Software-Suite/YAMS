@@ -33,7 +33,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 public class ArmMechanism implements Mechanism {
   private final SmartMotorController motor = new NovaWrapper(
       new Nova(CAN_BUS, MOTOR_ID, MotorType.NEO),
-      DCMotor.getNEO(1),
+      DCMotor.getNeo(1),
       new SmartMotorControllerConfig(this)
           .withControlMode(ControlMode.CLOSED_LOOP)
           // Gains are per arm rotation: 30 V per rotation of error.
@@ -101,7 +101,7 @@ public class ArmMechanism implements Mechanism {
     arm.updateTelemetry();
   }
 
-  /** Steps the YAMS simulation. Run in its own Notifier, started in {@link first.robot.Robot#simulationInit()}. */
+  /** Steps the YAMS simulation. Run in its own Notifier, started in {@link first.robot.Robot#simulationStart()}. */
   public void simulationPeriodic() {
     arm.simIterate();
   }

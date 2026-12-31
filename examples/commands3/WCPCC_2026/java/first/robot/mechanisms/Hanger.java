@@ -154,7 +154,7 @@ public class Hanger implements Mechanism {
         hanger.updateTelemetry();
     }
 
-    /** Run in its own Notifier, started in {@code Robot.simulationInit()}. */
+    /** Run in its own Notifier, started in {@code Robot.simulationStart()}. */
     public void simulationPeriodic() {
         hanger.simIterate();
     }

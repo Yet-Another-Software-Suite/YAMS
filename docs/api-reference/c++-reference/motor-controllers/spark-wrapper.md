@@ -23,12 +23,12 @@ SparkWrapper(rev::spark::SparkFlex* spark, wpi::math::DCMotor motor,
 | Parameter | Type                                               | Description                                                             |
 | --------- | -------------------------------------------------- | ----------------------------------------------------------------------- |
 | `spark`   | `rev::spark::SparkMax*` / `rev::spark::SparkFlex*` | SPARK hardware object. Must outlive this wrapper.                       |
-| `motor`   | `wpi::math::DCMotor`                               | DC motor model used for simulation (for example, `wpi::math::DCMotor::NEO(1)`). |
+| `motor`   | `wpi::math::DCMotor`                               | DC motor model used for simulation (for example, `wpi::math::DCMotor::Neo(1)`). |
 | `config`  | `SmartMotorControllerConfig*`                      | Configuration to apply. Must outlive this wrapper.                      |
 
 The constructor applies the config, sets up simulation (in simulation only) and, when a telemetry verbosity is configured, publishes telemetry on the next `UpdateTelemetry()` call.
 
-A vendor config passed with `WithVendorConfig` must be a `rev::spark::SparkMaxConfig` for a SPARK MAX or a `rev::spark::SparkFlexConfig` for a SPARK Flex. Any other type throws `SmartMotorControllerConfigurationException`.
+A vendor config passed with `WithVendorConfig` must be a pointer to a `rev::spark::SparkMaxConfig` for a SPARK MAX or a `rev::spark::SparkFlexConfig` for a SPARK Flex, such as `WithVendorConfig(&sparkConfig)`. YAMS copies its settings when you make the `SparkWrapper`. Any other type throws `SmartMotorControllerConfigurationException`.
 
 ***
 
@@ -55,6 +55,10 @@ The SPARK runs in the raw units of its feedback sensor (rotations and RPM of the
 * **`GetExternalEncoderMechanismPosition()` / `GetExternalEncoderMechanismVelocity()`**: The external encoder with the external encoder gearing applied. Empty when no external encoder is attached.
 * **`GetRotorPosition()` / `GetRotorVelocity()`**: Raw rotor position and velocity (before gearing).
 
+### Current limits
+
+`WithStatorCurrentLimit` sets the SPARK's smart current limit, for brushless motors. It's smooth: near the limit, the SPARK lowers its output to hold the current there. It keeps driving the motor.
+
 ### Unsupported options
 
 * **`WithVelocityTrapezoidProfile`**: MAXMotion has no jerk limit. `ApplyConfig` throws a `SmartMotorControllerConfigurationException` unless an LQR or ADRC, which run on the SystemCore, is used.
@@ -73,6 +77,12 @@ Pass a pointer to the encoder with `WithExternalEncoder(...)`:
 * **`rev::spark::SparkAbsoluteEncoder*`:** Absolute encoder on the SPARK data port. Supports zero offset and a wrapping range.
 * **`rev::spark::SparkMaxAlternateEncoder*` / `rev::spark::SparkFlexExternalEncoder*`:** Quadrature encoder. Zero offset is not available and throws a `SmartMotorControllerConfigurationException`.
 * **`rev::detached::DetachedEncoder*` / `rev::detached::SplineEncoder*`:** Encoder read over CAN.
+
+{% hint style="warning" %}
+**Simulation only:** a SPARK can't run a PID or trapezoidal profile on a detached encoder yet, as REVLib's simulated SPARK doesn't read it. YAMS throws a `std::runtime_error`. See [#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365).
+
+Until then, use `.WithUseExternalFeedbackEncoder(wpi::RobotBase::IsReal())`. The simulated SPARK then uses the motor's own encoder.
+{% endhint %}
 
 An absolute or detached encoder reads `[0, 1)` unless a wrapping range is set with `WithWrapping(min, max)` or `WithContinuousWrapping(min, max)`.
 
@@ -106,6 +116,8 @@ In simulation, the wrapper drives a `rev::spark::SparkSim` together with a YAMS 
 Alerts are published in the `YAMS` alert group and cleared when the wrapper is destroyed.
 
 * **`<name> closed loop controller is running on the SystemCore.`:** An exponential profile or [LQR](../math/lqr-controller.md) is configured, so the loop runs on the SystemCore.
+* **`<name> detached encoder is not simulated by REVLib. Its position is from the motor's encoder.`:** In simulation, reading a detached encoder reads the motor's encoder instead.
+* **`<name> external encoder could not be read, so its zero offset was not changed. Set the position again.`:** `SetEncoderPosition` needs the encoder's reading, and the SPARK or encoder didn't answer.
 
 ***
 
@@ -140,7 +152,7 @@ class ElevatorSubsystem : public wpi::cmd::SubsystemBase {
         .WithClosedLoopMode()
         .WithTelemetry("ElevatorMotor", Cfg::TelemetryVerbosity::HIGH);
 
-    m_motor.emplace(&m_spark, wpi::math::DCMotor::NEO(1), &m_motorConfig);
+    m_motor.emplace(&m_spark, wpi::math::DCMotor::Neo(1), &m_motorConfig);
   }
 
  private:

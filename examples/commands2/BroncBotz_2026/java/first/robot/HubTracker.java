@@ -8,7 +8,7 @@ import java.util.Optional;
 import org.wpilib.driverstation.Alliance;
 import org.wpilib.driverstation.GenericHID.RumbleType;
 import org.wpilib.driverstation.MatchState;
-import org.wpilib.driverstation.NiDsXboxController;
+import org.wpilib.driverstation.XboxController;
 import org.wpilib.driverstation.RobotState;
 import org.wpilib.networktables.BooleanPublisher;
 import org.wpilib.networktables.DoublePublisher;
@@ -31,7 +31,7 @@ public class HubTracker {
     // The hub color blinks for the last seconds of a shift.
     private static final double kBlinkSeconds = 5;
 
-    private final NiDsXboxController driver;
+    private final XboxController driver;
     private final BooleanPublisher hubActivePublisher;
     private final DoublePublisher timeLeftPublisher;
     private final StringPublisher hubColorPublisher;
@@ -41,7 +41,7 @@ public class HubTracker {
     private record Shift(boolean active, double endMatchTime, double length) {
     }
 
-    public HubTracker(NiDsXboxController driver) {
+    public HubTracker(XboxController driver) {
         this.driver = driver;
         final NetworkTable table = NetworkTableInstance.getDefault().getTable("HubTracker");
         hubActivePublisher = table.getBooleanTopic("HubActive").publish();

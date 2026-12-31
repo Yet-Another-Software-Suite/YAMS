@@ -49,7 +49,7 @@ public class ExponentiallyProfiledArmMechanism implements Mechanism
   private final String           mechTelemetryName  = "ExponentiallyProfiledArm";
   private final SparkMax         armMotor           = new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless);
   ///  Configuration Options
-  private final DCMotor          dcMotor            = DCMotor.getNEO(1);
+  private final DCMotor          dcMotor            = DCMotor.getNeo(1);
   private final MechanismGearing gearing            = new MechanismGearing(7);
   private final Mass             weight             = Pounds.of(10);
   private final Distance         length             = Feet.of(2);

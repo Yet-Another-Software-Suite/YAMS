@@ -223,8 +223,9 @@ jobs:
           name: release-examples
           path: release-artifacts/
 
-      # Laid out to be extracted straight into the WPILib home for the vendordep's wpilibYear
-      # (~/wpilib/<wpilibYear> or C:\Users\Public\wpilib\<wpilibYear>): maven/ is GradleRIO's local maven
+      # Laid out to be extracted straight into the WPILib home for the vendordep's WPILib year
+      # (C:\Users\Public\wpilib\<year>, ~/wpilib/<year> on macOS or ~/.local/share/wpilib/<year> on
+      # Linux): maven/ is GradleRIO's local maven
       # repo and vendordeps/ is where "Install new libraries (offline)" looks for vendordep JSONs.
       - name: Zip current version maven for offline installation
         run: |
@@ -318,11 +319,11 @@ jobs:
         run: |
           TAG="v${{ inputs.releaseVersion }}"
           REPO_URL="${{ github.server_url }}/${{ github.repository }}"
-          # GradleRIO resolves the WPILib home as wpilib/<wpilibYear>, so the vendordep's wpilibYear
-          # names the exact folder the offline zip goes into.
-          WPILIB_YEAR=$(jq -r .wpilibYear ${{ env.workingDirectory }}/build/maven/yams_commands2.json)
-          if [ -z "$WPILIB_YEAR" ] || [ "$WPILIB_YEAR" = "null" ]; then
-            echo "Could not read wpilibYear from yams_commands2.json" >&2
+          # GradleRIO resolves the WPILib home as wpilib/<year>, the first four characters of the
+          # vendordep's wpilibVersion, so they name the exact folder the offline zip goes into.
+          WPILIB_YEAR=$(jq -r '.wpilibVersion // empty | .[0:4]' ${{ env.workingDirectory }}/build/maven/yams_commands2.json)
+          if [ -z "$WPILIB_YEAR" ]; then
+            echo "Could not read wpilibVersion from yams_commands2.json" >&2
             exit 1
           fi
           # Newest full release other than this one.
@@ -418,10 +419,10 @@ jobs:
           unzip -o ~/Downloads/${{ inputs.releaseVersion }}-YAMS-Offline.zip -d ~/wpilib/@WPILIB_YEAR@
           ```
 
-          **Linux:** extract into `~/wpilib/@WPILIB_YEAR@`:
+          **Linux:** extract into `~/.local/share/wpilib/@WPILIB_YEAR@` (or `$XDG_DATA_HOME/wpilib/@WPILIB_YEAR@` if you set `XDG_DATA_HOME`):
 
           ```bash
-          unzip -o ~/Downloads/${{ inputs.releaseVersion }}-YAMS-Offline.zip -d ~/wpilib/@WPILIB_YEAR@
+          unzip -o ~/Downloads/${{ inputs.releaseVersion }}-YAMS-Offline.zip -d "${XDG_DATA_HOME:-$HOME/.local/share}/wpilib/@WPILIB_YEAR@"
           ```
 
           Afterwards you should have `wpilib/@WPILIB_YEAR@/maven/yams/...` and `wpilib/@WPILIB_YEAR@/vendordeps/yams_commands2.json` / `yams_commands3.json`. Then, in VS Code, run **WPILib: Manage Vendor Libraries > Install new libraries (offline)** and pick **Yet Another Mechanism System (Commands v2)** or **(Commands v3)**.

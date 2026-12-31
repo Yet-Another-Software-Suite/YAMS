@@ -32,7 +32,7 @@ import org.wpilib.math.system.DCMotor;
 import org.wpilib.math.trajectory.TrapezoidProfile;
 import org.wpilib.preferences.Preferences;
 import org.wpilib.simulation.ElevatorSim;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import org.wpilib.simulation.SingleJointedArmSim;
 import yams.core.motorcontrollers.ClosedLoopCases.Controller;
 import yams.core.motorcontrollers.SmartMotorController.ClosedLoopControllerSlot;
@@ -59,7 +59,7 @@ public class FeedforwardProfileTest {
   @BeforeEach
   void startTest() {
     MockHardwareExtension.beforeAll();
-    RoboRioSim.setVInVoltage(12.0);
+    SystemcoreSim.setVInVoltage(12.0);
   }
 
   @AfterEach
@@ -121,9 +121,9 @@ public class FeedforwardProfileTest {
       TrapezoidProfile.Constraints constraints,
       double start,
       double goal) {
-    final TrapezoidProfile profile = new TrapezoidProfile(constraints);
     final TrapezoidProfile.State startState = new TrapezoidProfile.State(start, 0);
     final TrapezoidProfile.State goalState = new TrapezoidProfile.State(goal, 0);
+    final TrapezoidProfile profile = TrapezoidProfile.generate(constraints, startState, goalState);
     final double tolerance = 4 * constraints.maxVelocity * kPeriod;
     final double settle = 1.0;
     // The largest distance from the profile, and when it was.
@@ -133,12 +133,12 @@ public class FeedforwardProfileTest {
     ClosedLoopCases.run(
         controller,
         smc,
-        profile.timeLeftUntil(startState, goalState) + settle,
+        profile.duration() + settle,
         command,
         time -> {
           final double error =
               Math.abs(
-                  position.getAsDouble() - profile.calculate(time, startState, goalState).position);
+                  position.getAsDouble() - profile.sampleAt(time).position);
           if (error > worst[0]) {
             worst[0] = error;
             worst[1] = time;

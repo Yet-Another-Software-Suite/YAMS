@@ -42,7 +42,7 @@ Tests that are not parameterized use the SPARK MAX layout.
 * **`odometryPodsTurnPodTravelIntoRobotMotion`**: Two pods with the gyro's turn, and three pods on their own, turn their readings back into the robot's motion. A pod 3in off center rolls back 1.5in times the turn as the robot turns in place, and that turn moves the robot nowhere.
 * **`odometryPodsReadTheirEncoders`**: With a 32mm pod wheel and 500 pulses per revolution, an encoder at 1,250 pulses reads 2.5 wheel turns and one at -500 reads one turn back.
 * **`threeOdometryPodsNeedTheForwardPodsApart`**: Three pods whose forward pods are the same distance from the center sideways throw `IllegalArgumentException`.
-* **`odometryPodsTrackTheSimulatedPose`**: A drive with two pods, then three, each a WPILib `Encoder` moved by `EncoderSim`, strafes and turns from (1, 1, 30°) for 2s. Its pose stays with the simulated robot: within 1cm and 0.5° with three pods, and within 10cm and 5° with two, whose heading comes from the simulated gyro. The forward pod's encoder counts and reports its rate.
+* **`odometryPodsTrackTheSimulatedPose`**: A drive with two pods, then three, each a WPILib `QuadratureEncoder` moved by `QuadratureEncoderSim`, strafes and turns from (1, 1, 30°) for 2s. Its pose stays with the simulated robot: within 1cm and 0.5° with three pods, and within 10cm and 5° with two, whose heading comes from the simulated gyro. The forward pod's encoder counts and reports its rate.
 * **`fieldRelativeSpeedsUseTheOdometryRotation`**: Facing left, field relative +X is robot relative right.
 * **`visionMeasurementsCorrectThePose`**: A trusted vision measurement moves the pose.
 * **`isNearChecksDistanceAndHeading`**: `isNear` checks both tolerances, and `getDistanceFromPose` measures the distance.

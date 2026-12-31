@@ -17,7 +17,7 @@ import org.wpilib.networktables.IntegerSubscriber;
 import org.wpilib.networktables.NetworkTableInstance;
 import org.wpilib.networktables.StringSubscriber;
 import org.wpilib.simulation.DriverStationSim;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import org.wpilib.simulation.SimHooks;
 import yams.core.motorcontrollers.simulation.BatterySim;
 
@@ -35,7 +35,7 @@ class PowerHealthMonitoringTest {
     assertTrue(HAL.initialize());
     SimHooks.pauseTiming();
     BatterySim.resetDischarge();
-    RoboRioSim.setVInVoltage(12.4);
+    SystemcoreSim.setVInVoltage(12.4);
     DriverStationSim.resetData();
 
     robot = new Robot();

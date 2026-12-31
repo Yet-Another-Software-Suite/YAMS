@@ -687,7 +687,7 @@ public abstract class MecanumDriveConfig<T extends MecanumDriveConfig<T>> {
    * <p>With {@link OdometryPods#twoPods two pods} the heading comes from the gyro set with
    * {@link #withGyro(Supplier)}; with {@link OdometryPods#threePods three pods} the pods measure it,
    * and odometry does not use the gyro. In simulation the drive moves each pod's encoder with an
-   * {@link org.wpilib.simulation.EncoderSim}, by how far its spot on the simulated robot moved.
+   * {@link org.wpilib.simulation.QuadratureEncoderSim}, by how far its spot on the simulated robot moved.
    *
    * @param pods {@link OdometryPods} on the robot.
    * @return {@link MecanumDriveConfig} for chaining.

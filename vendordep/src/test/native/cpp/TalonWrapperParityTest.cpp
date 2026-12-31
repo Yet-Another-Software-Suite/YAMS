@@ -72,7 +72,7 @@ SimpleFF MakeSimpleFF(double kS, double kV, double kA) {
 }
 
 const wpi::math::DCMotor kKraken = wpi::math::DCMotor::KrakenX60(1);
-const wpi::math::DCMotor kNeo = wpi::math::DCMotor::NEO(1);
+const wpi::math::DCMotor kNeo = wpi::math::DCMotor::Neo(1);
 
 struct TalonParityFixture {
   TalonParityFixture() {

@@ -5,6 +5,19 @@ sourceSets {
     main {
         java {
             srcDir "$rootDir/../yams/java/"
+            // WPILib's beta GradleRIO refuses an alpha vendordep, so ThriftyLib is out until its
+            // beta vendordep is in. Its PR adds its JSON back and removes its lines.
+            // ThriftyLib
+            exclude 'yams/core/motorcontrollers/local/NovaWrapper.java'
+            exclude 'yams/core/motorcontrollers/simulation/NovaSimSupplier.java'
+        }
+    }
+    test {
+        java {
+            // WPILib's beta GradleRIO refuses an alpha vendordep, so ThriftyLib is out until its
+            // beta vendordep is in. Its PR adds its JSON back and removes its lines.
+            // ThriftyLib
+            exclude 'yams/core/motorcontrollers/NovaConfigTest.java'
         }
     }
 }
@@ -71,6 +84,10 @@ dependencies {
 // Set up java tests
 test {
     useJUnitPlatform()
+    // CI runs groups of test classes; a group whose tests are all left out has none.
+    filter {
+        failOnNoMatchingTests = false
+    }
     systemProperty 'junit.jupiter.extensions.autodetection.enabled', 'true'
     testLogging {
         events "failed"
@@ -112,6 +129,8 @@ javadoc {
                 'implSpec:a:Implementation Requirements:',
                 'implNote:a:Implementation Note:'
         overview "$rootDir/../yams/java/overview.html"
+        // The docs link every wrapper, including those left out until their vendors' betas.
+        addBooleanOption('Xdoclint:all,-reference', true)
     }
 }
 

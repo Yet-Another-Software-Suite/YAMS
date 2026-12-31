@@ -23,8 +23,10 @@ import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.util.CANPorts;
-import com.thrifty.canEncoder.CanEncoder;
-import com.thrifty.nova.Nova;
+// import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import java.util.Queue;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import org.wpilib.hardware.bus.CANPort;
@@ -38,7 +40,11 @@ import yams.core.motorcontrollers.SmartMotorControllerConfig;
  * Centralised factory for test motor controller devices.
  *
  * <p>REV devices share one JVM-wide counter (not reset per class), and {@value #MAX_REV_ID} is
- * set well above the total number of devices the whole suite creates in one run. CTRE devices share
+ * set well above the total number of devices the whole suite creates in one run. REVLib
+ * 2027.0.0-beta-1's simulated SPARK only answers on CAN IDs 1 to {@value #MAX_SIMULATED_SPARK_ID}
+ * of a bus: one made with a higher ID never drives its output, and nothing says so. The counter
+ * does not stop there, so a test process must make at most {@value #MAX_SIMULATED_SPARK_ID} SPARKs,
+ * which is one reason CI runs the tests in groups. CTRE devices share
  * another, and once every ID on a simulated CAN bus is used they move on to the next bus. A later
  * device that reused an earlier one's bus and ID would start from the simulated state that device
  * left behind, corrupting its test in a way that only reproduces when the full suite runs (not in
@@ -46,6 +52,9 @@ import yams.core.motorcontrollers.SmartMotorControllerConfig;
  */
 public class DeviceCreator {
   private static final int MAX_REV_ID = 10000;
+
+  /** Highest CAN ID REVLib 2027.0.0-beta-1's simulated SPARK answers on, on each bus. */
+  private static final int MAX_SIMULATED_SPARK_ID = 62;
   private static final int MAX_CTRE_ID = 61;
 
   private static final AtomicInteger revId = new AtomicInteger(1);
@@ -71,13 +80,38 @@ public class DeviceCreator {
     CANPort.CAN_S0, CANPort.CAN_S1, CANPort.CAN_S2, CANPort.CAN_S3, CANPort.CAN_S4
   };
 
+  /**
+   * Every REV device made in this run, closed or not. REVLib destroys the native handle of a device
+   * the garbage collector finds unreachable on its own cleaner thread, which can crash the JVM if a
+   * test creates a device meanwhile (REVrobotics/REV-Software-Binaries#32). A device kept here is
+   * never destroyed: close() closes the device and leaves its native handle, which only that cleaner
+   * destroys, and the cleaner never sees a device that is still reachable.
+   */
+  private static final Queue<Object> kRevDevices = new ConcurrentLinkedQueue<>();
+
+  /** Keep a REV device reachable for the rest of the run; see {@link #kRevDevices}. */
+  private static <T> T keep(T device) {
+    kRevDevices.add(device);
+    return device;
+  }
+
+  /** Say so when a SPARK's CAN ID is past the ones the simulated SPARK answers on. */
+  private static void warnPastSimulatedSparkIds(int id) {
+    if (id > MAX_SIMULATED_SPARK_ID) {
+      System.err.println(
+          "Warning: SPARK CAN ID " + id + " is past " + MAX_SIMULATED_SPARK_ID
+              + ", the highest the simulated SPARK answers on: this SPARK will not drive its output");
+    }
+  }
+
   public static SparkMax createSparkMax() {
     int id = revId.getAndIncrement();
     if (id > MAX_REV_ID) {
       revId.setRelease(1);
       System.err.println("Warning: used maximum device IDs, resetting to 0");
     }
-    return new SparkMax(CANPorts.fromBusId(1), id, MotorType.kBrushless);
+    warnPastSimulatedSparkIds(id);
+    return keep(new SparkMax(CANPorts.fromBusId(1), id, MotorType.kBrushless));
   }
 
   public static SparkFlex createSparkFlex() {
@@ -86,15 +120,16 @@ public class DeviceCreator {
       revId.setRelease(1);
       System.err.println("Warning: used maximum device IDs, resetting to 0");
     }
-    return new SparkFlex(CANPorts.fromBusId(1), id, MotorType.kBrushless);
+    warnPastSimulatedSparkIds(id);
+    return keep(new SparkFlex(CANPorts.fromBusId(1), id, MotorType.kBrushless));
   }
 
-  /** Next A301 CAN ID. Like SPARKs, simulated A301s take any ID, so none is reused in a run. */
+  /** Next A301 CAN ID. None is reused in a run. */
   private static final AtomicInteger a301Id = new AtomicInteger(1);
 
   /** Create an A301, on a bus no other device uses. */
   public static A301 createA301() {
-    return new A301(CANPorts.fromBusId(2), a301Id.getAndIncrement());
+    return keep(new A301(CANPorts.fromBusId(2), a301Id.getAndIncrement()));
   }
 
   /**
@@ -144,13 +179,13 @@ public class DeviceCreator {
 
   // Creates an encoder a SPARK reads over CAN. REVLib's only detached encoder model is the
   // MAXSpline
-  // Encoder.
+  // QuadratureEncoder.
   // Detached encoders take CAN IDs 1 to 62 and are closed by the test that creates them, so their
   // IDs
   // are reused.
   public static SplineEncoder createDetachedEncoder() {
-    return new SplineEncoder(
-        CANPorts.fromBusId(1), detachedId.getAndIncrement() % MAX_DETACHED_ID + 1);
+    return keep(new SplineEncoder(
+        CANPorts.fromBusId(1), detachedId.getAndIncrement() % MAX_DETACHED_ID + 1));
   }
 
   public static TalonFX createTalonFX() {
@@ -163,36 +198,38 @@ public class DeviceCreator {
     return fresh(new TalonFXS(ctreDeviceId(device), ctreBus(device)));
   }
 
-  /**
-   * Create a Thrifty Nova. Like CTRE devices, every CAN ID of a bus is used before the next bus, so
-   * no two Novas in a run share a bus and ID until all of them are used.
-   */
-  public static Nova createNova() {
-    final int device = thriftyId.getAndIncrement();
-    final int idsPerBus = MAX_THRIFTY_ID + 1;
-    if (device > 0 && device % (idsPerBus * kThriftyBuses) == 0) {
-      System.err.println("Warning: used every Thrifty device ID on every bus, reusing them");
-    }
-    return new Nova(
-        device / idsPerBus % kThriftyBuses,
-        device % idsPerBus,
-        com.thrifty.core.Motor.MotorType.NEO);
-  }
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // /**
+   // * Create a Thrifty Nova. Like CTRE devices, every CAN ID of a bus is used before the next bus, so
+   // * no two Novas in a run share a bus and ID until all of them are used.
+   // */
+  // public static Nova createNova() {
+    // final int device = thriftyId.getAndIncrement();
+    // final int idsPerBus = MAX_THRIFTY_ID + 1;
+    // if (device > 0 && device % (idsPerBus * kThriftyBuses) == 0) {
+      // System.err.println("Warning: used every Thrifty device ID on every bus, reusing them");
+    // }
+    // return new Nova(
+        // device / idsPerBus % kThriftyBuses,
+        // device % idsPerBus,
+        // com.thrifty.core.Motor.MotorType.NEO);
+  // }
 
-  /**
-   * Create a Thrifty CAN Encoder. CAN encoders take their buses and IDs in turn like
-   * {@link #createNova()}, from a counter of their own, so no two in a run share a bus and ID until
-   * all of them are used. ThriftyLib's simulation does not link a CAN encoder to a Nova, so it need
-   * not share the Nova's bus.
-   */
-  public static CanEncoder createCanEncoder() {
-    final int device = thriftyEncoderId.getAndIncrement();
-    final int idsPerBus = MAX_THRIFTY_ID + 1;
-    if (device > 0 && device % (idsPerBus * kThriftyBuses) == 0) {
-      System.err.println("Warning: used every Thrifty CAN encoder ID on every bus, reusing them");
-    }
-    return new CanEncoder(device / idsPerBus % kThriftyBuses, device % idsPerBus);
-  }
+  // /**
+   // * Create a Thrifty CAN QuadratureEncoder. CAN encoders take their buses and IDs in turn like
+   // * {@link #createNova()}, from a counter of their own, so no two in a run share a bus and ID until
+   // * all of them are used. ThriftyLib's simulation does not link a CAN encoder to a Nova, so it need
+   // * not share the Nova's bus.
+   // */
+  // public static CanEncoder createCanEncoder() {
+    // final int device = thriftyEncoderId.getAndIncrement();
+    // final int idsPerBus = MAX_THRIFTY_ID + 1;
+    // if (device > 0 && device % (idsPerBus * kThriftyBuses) == 0) {
+      // System.err.println("Warning: used every Thrifty CAN encoder ID on every bus, reusing them");
+    // }
+    // return new CanEncoder(device / idsPerBus % kThriftyBuses, device % idsPerBus);
+  // }
+  // End of what needs ThriftyLib.
 
   public static Pigeon2 createPigeon2() {
     final int device = ctreId.getAndIncrement();
@@ -271,6 +308,104 @@ public class DeviceCreator {
       ctreDevice.resetSignalFrequencies();
       ctreDevice.optimizeBusUtilization(0);
     }
+  }
+
+  /**
+   * Close a test's motor controller device, whichever vendor's it is.
+   *
+   * @param motorController The device, such as {@link SmartMotorController#getMotorController()}.
+   */
+  public static void closeMotorController(Object motorController) {
+    if (motorController instanceof SparkMax sparkMax) {
+      sparkMax.close();
+    }
+    if (motorController instanceof SparkFlex sparkFlex) {
+      sparkFlex.close();
+    }
+    if (motorController instanceof A301 a301) {
+      a301.close();
+    }
+    if (motorController instanceof TalonFXS talonFXS) {
+      talonFXS.close();
+    }
+    if (motorController instanceof TalonFX talonFX) {
+      talonFX.close();
+    }
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // if (motorController instanceof Nova nova) {
+      // nova.close();
+    // }
+    // End of what needs ThriftyLib.
+  }
+
+  /**
+   * Whether a motor controller wraps a SPARK MAX or SPARK Flex.
+   *
+   * @param smc Motor controller.
+   * @return Whether it is a SparkWrapper.
+   */
+  public static boolean isSpark(SmartMotorController smc) {
+    return isWrapper(smc, "SparkWrapper");
+  }
+
+  /**
+   * Whether a motor controller wraps a Thrifty Nova.
+   *
+   * @param smc Motor controller.
+   * @return Whether it is a NovaWrapper.
+   */
+  public static boolean isNova(SmartMotorController smc) {
+    return isWrapper(smc, "NovaWrapper");
+  }
+
+  /**
+   * Whether a motor controller wraps an A301.
+   *
+   * @param smc Motor controller.
+   * @return Whether it is an A301Wrapper.
+   */
+  public static boolean isA301(SmartMotorController smc) {
+    return isWrapper(smc, "A301Wrapper");
+  }
+
+  /** Whether a motor controller is the wrapper, or a test's subclass of it. */
+  private static boolean isWrapper(SmartMotorController smc, String wrapper) {
+    for (Class<?> c = smc.getClass(); c != null; c = c.getSuperclass()) {
+      if (c.getSimpleName().equals(wrapper)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Whether a motor controller is a TalonFX or TalonFXS, which Phoenix simulates in real time.
+   *
+   * @param smc Motor controller.
+   * @return Whether it wraps a TalonFX or TalonFXS.
+   */
+  public static boolean isTalon(SmartMotorController smc) {
+    return isTalonFX(smc) || isTalonFXS(smc);
+  }
+
+  /**
+   * Whether a motor controller wraps a TalonFX.
+   *
+   * @param smc Motor controller.
+   * @return Whether it is a TalonFXWrapper.
+   */
+  public static boolean isTalonFX(SmartMotorController smc) {
+    return isWrapper(smc, "TalonFXWrapper");
+  }
+
+  /**
+   * Whether a motor controller wraps a TalonFXS.
+   *
+   * @param smc Motor controller.
+   * @return Whether it is a TalonFXSWrapper.
+   */
+  public static boolean isTalonFXS(SmartMotorController smc) {
+    return isWrapper(smc, "TalonFXSWrapper");
   }
 
   /**

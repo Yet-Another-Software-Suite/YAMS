@@ -23,6 +23,6 @@ public class DoubleFlyWheelTeleop implements OpMode {
     robot.operatorController.rightBumper().whileTrue(robot.doubleFlyWheel.spinUp(SHOT_LOWER_SPEED, SHOT_UPPER_SPEED));
     // Press Start to live tune both wheels from code, the same command the YAMS Live Tuner starts. Press it again to
     // stop.
-    robot.operatorController.start().toggleOnTrue(robot.doubleFlyWheel.liveTune());
+    robot.operatorController.menu().toggleOnTrue(robot.doubleFlyWheel.liveTune());
   }
 }

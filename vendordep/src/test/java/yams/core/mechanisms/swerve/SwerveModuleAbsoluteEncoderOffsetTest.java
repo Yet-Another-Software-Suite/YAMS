@@ -67,7 +67,7 @@ public class SwerveModuleAbsoluteEncoderOffsetTest {
     SmartMotorController smc =
         new SparkWrapper(
             DeviceCreator.createSparkMax(),
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             new SmartMotorControllerConfig(kMechanism)
                 .withWheelDiameter(Inches.of(4))
                 .withClosedLoopController(0.4, 0, 0)
@@ -86,7 +86,7 @@ public class SwerveModuleAbsoluteEncoderOffsetTest {
   /** A module whose absolute encoder is read by the robot code, offset 30 degrees. */
   private SwerveModule robotCodeEncoderModule(String name, TelemetryVerbosity verbosity) {
     SmartMotorController azimuth =
-        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), azimuthConfig());
+        new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), azimuthConfig());
     motorControllers.add(azimuth);
     return new SwerveModule(
         new SwerveModuleConfig(drive(), azimuth)
@@ -102,7 +102,7 @@ public class SwerveModuleAbsoluteEncoderOffsetTest {
     SmartMotorController azimuth =
         new SparkWrapper(
             spark,
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             azimuthConfig()
                 .withExternalEncoder(spark.getAbsoluteEncoder())
                 .withUseExternalFeedbackEncoder(true));

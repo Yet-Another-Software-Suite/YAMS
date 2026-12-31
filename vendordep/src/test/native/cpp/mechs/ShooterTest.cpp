@@ -13,7 +13,7 @@
 #include <thread>
 #include <wpi/commands2/CommandScheduler.hpp>
 #include <wpi/commands2/Commands.hpp>
-#include <wpi/simulation/RoboRioSim.hpp>
+#include <wpi/simulation/SystemcoreSim.hpp>
 #include <wpi/units/angle.hpp>
 #include <wpi/units/angular_velocity.hpp>
 #include <wpi/units/length.hpp>
@@ -210,7 +210,7 @@ TEST_CASE_METHOD(ShooterTestFixture, "ShooterTest.ShooterDutyCycle", "[ShooterTe
 TEST_CASE_METHOD(ShooterTestFixture, "ShooterTest.SimIterateKeepsSharedBatteryVoltage",
                  "[ShooterTest]") {
   using motorcontrollers::simulation::BatterySim;
-  auto param = AllMotorParams().front();
+  MotorTestParam param{HardwareType::SparkMax, ProfileType::None, "SharedBattery"};
   auto cfg = MakeShooterSMCConfig(param.profile, param.hardware, nullptr, param.name);
   auto bundle = MakeBundle(param, cfg);
   bundle.smc->SetupSimulation();
@@ -219,7 +219,7 @@ TEST_CASE_METHOD(ShooterTestFixture, "ShooterTest.SimIterateKeepsSharedBatteryVo
 
   // The shooter is idle, so this is the resting voltage.
   shooter->SimIterate();
-  double restingVoltage = wpi::sim::RoboRioSim::GetVInVoltage().value();
+  double restingVoltage = wpi::sim::SystemcoreSim::GetVInVoltage().value();
 
   // Something else on the robot starts drawing a lot of current from the same battery.
   int restOfRobot = 0;
@@ -227,7 +227,7 @@ TEST_CASE_METHOD(ShooterTestFixture, "ShooterTest.SimIterateKeepsSharedBatteryVo
   CHECK(sharedVoltage < restingVoltage - 1.0);
 
   shooter->SimIterate();
-  CHECK(std::abs(wpi::sim::RoboRioSim::GetVInVoltage().value() - sharedVoltage) < 0.5);
+  CHECK(std::abs(wpi::sim::SystemcoreSim::GetVInVoltage().value() - sharedVoltage) < 0.5);
 
   BatterySim::RemoveCurrent(&restOfRobot);
   CloseBundle(bundle);

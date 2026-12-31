@@ -11,7 +11,7 @@
 #include <wpi/hal/HAL.h>
 
 #include <wpi/simulation/DriverStationSim.hpp>
-#include <wpi/simulation/RoboRioSim.hpp>
+#include <wpi/simulation/SystemcoreSim.hpp>
 #include <wpi/simulation/SimHooks.hpp>
 
 namespace yams::test {
@@ -26,7 +26,7 @@ inline void InitializeHardware() {
 }
 
 inline void TeardownHardware() {
-  wpi::sim::RoboRioSim::ResetData();
+  wpi::sim::SystemcoreSim::ResetData();
   wpi::sim::DriverStationSim::ResetData();
   wpi::sim::DriverStationSim::NotifyNewData();
 }

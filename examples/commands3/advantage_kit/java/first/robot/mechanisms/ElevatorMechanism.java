@@ -80,7 +80,7 @@ public class ElevatorMechanism implements Mechanism
   // Effective radius used by the exponential profile constraint calculation.
   private final Distance         radius         = circumference.div(2 * Math.PI);
   private final Mass             weight         = Pounds.of(16);
-  private final DCMotor          motors         = DCMotor.getNEO(1);
+  private final DCMotor          motors         = DCMotor.getNeo(1);
   // 3:4 box = 12:1 total reduction; chosen to keep carriage speed below 2 m/s
   // while giving enough torque to lift 16 lb against gravity.
   private final MechanismGearing gearing        = new MechanismGearing(GearBox.fromReductionStages(3, 4));

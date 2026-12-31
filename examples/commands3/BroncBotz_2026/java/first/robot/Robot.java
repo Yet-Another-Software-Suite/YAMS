@@ -26,7 +26,7 @@ import first.robot.opmodes.auto.AutoTwoAuto;
 import java.util.ArrayList;
 import java.util.List;
 import org.wpilib.command3.Scheduler;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.hardware.hal.RobotMode;
 import org.wpilib.math.kinematics.ChassisVelocities;
@@ -50,13 +50,13 @@ public class Robot extends OpModeRobot {
     public final Hood hood = new Hood();
     public final Turret turret = new Turret();
 
-    public final CommandNiDsXboxController driver = new CommandNiDsXboxController(OperatorConstants.kDriverControllerPort);
-    public final CommandNiDsXboxController operator = new CommandNiDsXboxController(OperatorConstants.kOperatorControllerPort);
+    public final CommandXboxController driver = new CommandXboxController(OperatorConstants.kDriverControllerPort);
+    public final CommandXboxController operator = new CommandXboxController(OperatorConstants.kOperatorControllerPort);
 
     /** Commands that use several mechanisms, shared by teleop and autonomous. */
     public final SuperstructureCommands superstructure =
         new SuperstructureCommands(swerve, shooter, kicker, indexer, agitator, hood, intakeRoller);
-    private final HubTracker hubTracker = new HubTracker(driver.getNiDsXboxController());
+    private final HubTracker hubTracker = new HubTracker(driver.getXboxController());
 
     private final Scheduler scheduler = Scheduler.getDefault();
     /** Notifiers running each mechanism's simulation, kept so they are not garbage collected. */
@@ -125,7 +125,7 @@ public class Robot extends OpModeRobot {
      * {@code simulationPeriodic()} on the main robot loop.
      */
     @Override
-    public void simulationInit() {
+    public void simulationStart() {
         startSimulation("Swerve", swerve::simulationPeriodic);
         startSimulation("Intake Roller", intakeRoller::simulationPeriodic);
         startSimulation("Intake Arm", intakeArm::simulationPeriodic);

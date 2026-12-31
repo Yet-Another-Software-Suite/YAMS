@@ -7,7 +7,7 @@ import static first.robot.Constants.OperatorConstants.*;
 
 import first.robot.mechanisms.DoubleFlyWheelMechanism;
 import org.wpilib.command3.Scheduler;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.system.Notifier;
 
@@ -20,7 +20,7 @@ import org.wpilib.system.Notifier;
 public class Robot extends OpModeRobot {
   public final DoubleFlyWheelMechanism doubleFlyWheel = new DoubleFlyWheelMechanism();
 
-  public final CommandNiDsXboxController operatorController = new CommandNiDsXboxController(OPERATOR_CONTROLLER_PORT);
+  public final CommandXboxController operatorController = new CommandXboxController(OPERATOR_CONTROLLER_PORT);
 
   /** Runs the double flywheel's simulation, kept so it is not garbage collected. */
   private Notifier simulationNotifier;
@@ -38,7 +38,7 @@ public class Robot extends OpModeRobot {
 
   /** Runs the double flywheel's simulation in its own Notifier, every robot loop period. */
   @Override
-  public void simulationInit() {
+  public void simulationStart() {
     simulationNotifier = new Notifier(doubleFlyWheel::simulationPeriodic);
     simulationNotifier.setName("Double FlyWheel Simulation");
     simulationNotifier.startPeriodic(getPeriod());

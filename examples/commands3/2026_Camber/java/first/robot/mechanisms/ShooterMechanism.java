@@ -51,7 +51,7 @@ public class ShooterMechanism implements Mechanism
     return flyWheel.getSpeed();
   }
 
-  /** Run in its own Notifier, started in {@code Robot.simulationInit()}. */
+  /** Run in its own Notifier, started in {@code Robot.simulationStart()}. */
   public void simulationPeriodic()
   {
     flyWheel.simIterate();

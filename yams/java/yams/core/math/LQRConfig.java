@@ -56,7 +56,7 @@ import yams.core.gearing.MechanismGearing;
  * import static org.wpilib.units.Units.*;
  *
  * LQRConfig config = new LQRConfig(
- *         DCMotor.getNEO(1),
+ *         DCMotor.getNeo(1),
  *         MechanismGearing.ofReduction(60.0),
  *         KilogramSquareMeters.of(0.25))
  *     .withArm(
@@ -159,12 +159,12 @@ public class LQRConfig {
    */
   private Optional<Vector<?>>    m_encoderStdDevs     = Optional.empty();
   /**
-   * Elevator mass for {@link Models#elevatorFromPhysicalConstants(DCMotor, double, double, double)}
+   * Elevator mass for {@link Models#linearPositionFromPhysicalConstants(DCMotor, double, double, double)}
    */
   private Optional<Mass>         m_elevatorMass       = Optional.empty();
   /**
    * Elevator radius for
-   * {@link Models#elevatorFromPhysicalConstants(DCMotor, double, double, double)}
+   * {@link Models#linearPositionFromPhysicalConstants(DCMotor, double, double, double)}
    */
   private Optional<Distance>     m_elevatorDrumRadius = Optional.empty();
   /**
@@ -451,13 +451,13 @@ public class LQRConfig {
   public LinearSystem<?, ?, ?> getSystem() {
     switch (m_type.orElseThrow()) {
       case FLYWHEEL -> {
-        return Models.flywheelFromPhysicalConstants(m_motor, m_moi.in(KilogramSquareMeters), m_gearing.getMechanismToRotorRatio());
+        return Models.angularVelocityFromPhysicalConstants(m_motor, m_moi.in(KilogramSquareMeters), m_gearing.getMechanismToRotorRatio());
       }
       case ARM -> {
-        return Models.singleJointedArmFromPhysicalConstants(m_motor, m_moi.in(KilogramSquareMeters), m_gearing.getMechanismToRotorRatio());
+        return Models.angularPositionFromPhysicalConstants(m_motor, m_moi.in(KilogramSquareMeters), m_gearing.getMechanismToRotorRatio());
       }
       case ELEVATOR -> {
-        return Models.elevatorFromPhysicalConstants(m_motor, m_elevatorMass.orElseThrow().in(Kilograms), m_elevatorDrumRadius.orElseThrow().in(Meters), m_gearing.getMechanismToRotorRatio());
+        return Models.linearPositionFromPhysicalConstants(m_motor, m_elevatorMass.orElseThrow().in(Kilograms), m_elevatorDrumRadius.orElseThrow().in(Meters), m_gearing.getMechanismToRotorRatio());
       }
     }
     throw new IllegalStateException("Invalid LQR Type");

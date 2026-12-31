@@ -57,7 +57,7 @@ public class ShooterSubsystem extends SubsystemBase {
   private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 15, MotorType.kBrushless);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), smcConfig);
 
   private final FlyWheelConfig shooterConfig = new FlyWheelConfig()
       // The diameter of the flywheel: the size of its drawing, and what turns RPM into surface speed.

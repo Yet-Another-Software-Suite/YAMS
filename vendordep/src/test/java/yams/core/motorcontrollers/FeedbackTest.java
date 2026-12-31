@@ -22,7 +22,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.wpilib.math.controller.ElevatorFeedforward;
 import org.wpilib.preferences.Preferences;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import yams.core.motorcontrollers.ClosedLoopCases.Controller;
 import yams.helpers.MockHardwareExtension;
 
@@ -51,7 +51,7 @@ public class FeedbackTest {
   @BeforeEach
   void startTest() {
     MockHardwareExtension.beforeAll();
-    RoboRioSim.setVInVoltage(12.0);
+    SystemcoreSim.setVInVoltage(12.0);
   }
 
   @AfterEach

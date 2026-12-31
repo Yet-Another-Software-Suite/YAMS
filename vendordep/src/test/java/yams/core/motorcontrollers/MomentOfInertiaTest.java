@@ -38,7 +38,7 @@ public class MomentOfInertiaTest {
             .withWheelMomentOfInertia(Inches.of(4), Pounds.of(1)));
     assertThrows(SmartMotorControllerConfigurationException.class,
         () -> config().withWheelMomentOfInertia(Inches.of(4), Pounds.of(1))
-            .withExponentialProfile(Volts.of(12), DCMotor.getNEO(1), KilogramSquareMeters.of(0.1)));
+            .withExponentialProfile(Volts.of(12), DCMotor.getNeo(1), KilogramSquareMeters.of(0.1)));
   }
 
   @Test

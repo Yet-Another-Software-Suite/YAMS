@@ -12,6 +12,8 @@ import static org.wpilib.units.Units.Volts;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.config.SignalsConfig;
+import com.revrobotics.spark.config.SparkMaxConfig;
 import first.robot.Constants;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
@@ -40,7 +42,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  */
 public class LQRFlyWheelMechanism implements Mechanism {
   private static final MechanismGearing GEARING = new MechanismGearing(1);
-  private static final DCMotor MOTOR = DCMotor.getNEO(1);
+  private static final DCMotor MOTOR = DCMotor.getNeo(1);
 
   /** The flywheel's LQR: a 1 lb solid wheel of 2 in radius, ½·m·r². */
   private final LQRController lqr = new LQRController(new LQRConfig(MOTOR, GEARING, KilogramSquareMeters.of(0.000585))
@@ -53,6 +55,11 @@ public class LQRFlyWheelMechanism implements Mechanism {
       MOTOR,
       new SmartMotorControllerConfig(this)
           .withControlMode(ControlMode.CLOSED_LOOP)
+          // The LQR runs on the SystemCore, on what the SPARK last sent. A SPARK sends its encoder every 20 ms
+          // unless told otherwise, so the LQR could act on a reading a whole loop old.
+          .withVendorConfig(new SparkMaxConfig().apply(new SignalsConfig()
+              .primaryEncoderPositionPeriodMs(5)
+              .primaryEncoderVelocityPeriodMs(5)))
           .withClosedLoopController(lqr)
           .withGearing(GEARING)
           .withZeroPower(MotorMode.COAST)
@@ -108,7 +115,7 @@ public class LQRFlyWheelMechanism implements Mechanism {
     flyWheel.updateTelemetry();
   }
 
-  /** Steps the YAMS simulation. Run in its own Notifier, started in {@link first.robot.Robot#simulationInit()}. */
+  /** Steps the YAMS simulation. Run in its own Notifier, started in {@link first.robot.Robot#simulationStart()}. */
   public void simulationPeriodic() {
     flyWheel.simIterate();
   }

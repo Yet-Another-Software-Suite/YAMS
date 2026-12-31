@@ -266,7 +266,7 @@ The wrappers raise WPILib alerts (`wpi::util::Alert`, group `YAMS`) for configur
 
 While the robot is disabled, these three apply 0V to the simulated motor on every step, so a mechanism falls or coasts as an unpowered one would, instead of holding its last voltage.
 
-Each wrapper (`SparkWrapper`, `NovaWrapper`, `A301Wrapper`, `TalonFXWrapper`, `TalonFXSWrapper`) reports its simulated current draw to [`BatterySim`](../sensor/battery-sim.md) every loop, using its own address as a stable ID. `BatterySim` combines every registered mechanism's draw into one shared, loaded battery voltage. The mechanisms write it with `wpi::sim::RoboRioSim::SetVInVoltage(...)`.
+Each wrapper (`SparkWrapper`, `NovaWrapper`, `A301Wrapper`, `TalonFXWrapper`, `TalonFXSWrapper`) reports its simulated current draw to [`BatterySim`](../sensor/battery-sim.md) every loop, using its own address as a stable ID. `BatterySim` combines every registered mechanism's draw into one shared, loaded battery voltage. The mechanisms write it with `wpi::sim::SystemcoreSim::SetVInVoltage(...)`.
 
 ***
 
@@ -315,7 +315,7 @@ config.WithVendorConfig(talonSConfig)
       .WithMotorGearing(10.0);
 
 yams::motorcontrollers::remote::TalonFXSWrapper motor{
-    &talonfxs, wpi::math::DCMotor::NEO(1),
+    &talonfxs, wpi::math::DCMotor::Neo(1),
     yams::motorcontrollers::remote::TalonFXSWrapper::MotorArrangement::NEO, &config};
 ```
 

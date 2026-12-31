@@ -233,7 +233,7 @@ SmartMotorControllerConfig& SmartMotorControllerConfig::WithFeedforward(
 SmartMotorControllerConfig& SmartMotorControllerConfig::WithTrapezoidProfile(
     wpi::units::turns_per_second_t maxVelocity,
     wpi::units::turns_per_second_squared_t maxAcceleration) {
-  m_trapProfile = wpi::math::TrapezoidProfile<wpi::units::turns>{{maxVelocity, maxAcceleration}};
+  m_trapProfile = wpi::math::TrapezoidProfile<wpi::units::turns>::Constraints{maxVelocity, maxAcceleration};
   m_trapMaxVelTurns = maxVelocity;
   m_trapMaxAccTurns = maxAcceleration;
   m_velocityTrapProfile = false;
@@ -244,7 +244,7 @@ SmartMotorControllerConfig& SmartMotorControllerConfig::WithLinearTrapezoidProfi
     wpi::units::meters_per_second_t maxVelocity,
     wpi::units::meters_per_second_squared_t maxAcceleration) {
   m_linearTrapProfile =
-      wpi::math::TrapezoidProfile<wpi::units::meters>{{maxVelocity, maxAcceleration}};
+      wpi::math::TrapezoidProfile<wpi::units::meters>::Constraints{maxVelocity, maxAcceleration};
   m_trapMaxVelLinear = maxVelocity;
   m_trapMaxAccLinear = maxAcceleration;
   m_velocityTrapProfile = false;
@@ -259,7 +259,7 @@ SmartMotorControllerConfig& SmartMotorControllerConfig::WithVelocityTrapezoidPro
   // constraints are the mechanism's acceleration and jerk limits.
   wpi::units::turns_per_second_t accel{maxAcceleration.value()};
   wpi::units::turns_per_second_squared_t jerk{maxJerk.value()};
-  m_trapProfile = wpi::math::TrapezoidProfile<wpi::units::turns>{{accel, jerk}};
+  m_trapProfile = wpi::math::TrapezoidProfile<wpi::units::turns>::Constraints{accel, jerk};
   m_trapMaxVelTurns = accel;
   m_trapMaxAccTurns = jerk;
   m_velocityTrapProfile = true;
@@ -271,7 +271,7 @@ SmartMotorControllerConfig& SmartMotorControllerConfig::WithVelocityTrapezoidPro
   // Constraints are stored one derivative down, as for the angular velocity profile.
   wpi::units::meters_per_second_t accel{maxAcceleration.value()};
   wpi::units::meters_per_second_squared_t jerk{maxJerk.value()};
-  m_linearTrapProfile = wpi::math::TrapezoidProfile<wpi::units::meters>{{accel, jerk}};
+  m_linearTrapProfile = wpi::math::TrapezoidProfile<wpi::units::meters>::Constraints{accel, jerk};
   m_trapMaxVelLinear = accel;
   m_trapMaxAccLinear = jerk;
   m_velocityTrapProfile = true;
@@ -282,7 +282,7 @@ SmartMotorControllerConfig& SmartMotorControllerConfig::WithVelocityTrapezoidPro
 SmartMotorControllerConfig& SmartMotorControllerConfig::WithExponentialProfile(
     double kV, double kA, wpi::units::volt_t maxInput) {
   using Profile = wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>;
-  m_expoProfile = Profile{Profile::Constraints{maxInput, Profile::kV_t{kV}, Profile::kA_t{kA}}};
+  m_expoProfile = Profile::Constraints{maxInput, Profile::kV_t{kV}, Profile::kA_t{kA}};
   m_linearExpoProfile = std::nullopt;
   m_trapProfile = std::nullopt;
   m_expoMotionMagicKV = kV;
@@ -297,14 +297,14 @@ SmartMotorControllerConfig& SmartMotorControllerConfig::WithExponentialProfile(
   using Profile = wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>;
   WithMOI(moi);
   double gearing = m_motorGearing ? m_motorGearing->GetMechanismToRotorRatio() : 1.0;
-  auto sys = wpi::math::Models::FlywheelFromPhysicalConstants(motor, moi, gearing);
+  auto sys = wpi::math::Models::AngularVelocityFromPhysicalConstants(motor, moi, gearing);
   // A is [1/s], B is [(rad/s²)/V] from the flywheel velocity model.
   // Convert to turns: kV [V/(turn/s)] = (-A/B) * 2π, kA [V/(turn/s²)] = (2π/B).
   double A = sys.A()(0, 0);
   double B = sys.B()(0, 0);
   double kV = (-A / B) * (2.0 * std::numbers::pi);
   double kA = (2.0 * std::numbers::pi) / B;
-  m_expoProfile = Profile{Profile::Constraints{maxVolts, Profile::kV_t{kV}, Profile::kA_t{kA}}};
+  m_expoProfile = Profile::Constraints{maxVolts, Profile::kV_t{kV}, Profile::kA_t{kA}};
   m_linearExpoProfile = std::nullopt;
   m_trapProfile = std::nullopt;
   m_expoMotionMagicKV = kV;
@@ -318,15 +318,14 @@ SmartMotorControllerConfig& SmartMotorControllerConfig::WithExponentialProfile(
     wpi::units::meter_t drumRadius) {
   using LinearProfile = wpi::math::ExponentialProfile<wpi::units::meters, wpi::units::volts>;
   double gearing = m_motorGearing ? m_motorGearing->GetMechanismToRotorRatio() : 1.0;
-  auto sys = wpi::math::Models::ElevatorFromPhysicalConstants(motor, mass, drumRadius, gearing);
+  auto sys = wpi::math::Models::LinearPositionFromPhysicalConstants(motor, mass, drumRadius, gearing);
   // Extract velocity-row coefficients from the 2-state [position, velocity] system.
   // A[1][1] is [1/s], B[1][0] is [(m/s²)/V] already in meters, no conversion needed.
   double A = sys.A()(1, 1);
   double B = sys.B()(1, 0);
   double kV = -A / B;   // [V·s/m = V/(m/s)]
   double kA = 1.0 / B;  // [V·s²/m = V/(m/s²)]
-  m_linearExpoProfile = LinearProfile{
-      LinearProfile::Constraints{maxVolts, LinearProfile::kV_t{kV}, LinearProfile::kA_t{kA}}};
+  m_linearExpoProfile = LinearProfile::Constraints{maxVolts, LinearProfile::kV_t{kV}, LinearProfile::kA_t{kA}};
   m_mechanismCircumference = 2.0 * std::numbers::pi * drumRadius;
   m_linearClosedLoopController = true;
   m_expoMaxInput = maxVolts;
@@ -345,8 +344,8 @@ SmartMotorControllerConfig& SmartMotorControllerConfig::WithExponentialProfile(
     wpi::units::volt_t maxVolts, wpi::units::turns_per_second_t maxVelocity,
     wpi::units::turns_per_second_squared_t maxAcceleration) {
   using Profile = wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>;
-  m_expoProfile = Profile{Profile::Constraints{maxVolts, Profile::kV_t{maxVolts / maxVelocity},
-                                               Profile::kA_t{maxVolts / maxAcceleration}}};
+  m_expoProfile = Profile::Constraints{maxVolts, Profile::kV_t{maxVolts / maxVelocity},
+                                               Profile::kA_t{maxVolts / maxAcceleration}};
   m_linearExpoProfile = std::nullopt;
   m_trapProfile = std::nullopt;
   m_expoMotionMagicKV = (maxVolts / maxVelocity).value();
@@ -357,8 +356,7 @@ SmartMotorControllerConfig& SmartMotorControllerConfig::WithExponentialProfile(
 
 SmartMotorControllerConfig& SmartMotorControllerConfig::WithExponentialProfile(
     wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>::Constraints constraints) {
-  using Profile = wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>;
-  m_expoProfile = Profile{constraints};
+  m_expoProfile = constraints;
   m_linearExpoProfile = std::nullopt;
   m_trapProfile = std::nullopt;
   // A is [1/s], B is [(turn/s²)/V]; derive kV [V*s/turn] and kA [V*s²/turn]
@@ -805,7 +803,7 @@ SmartMotorControllerConfig& SmartMotorControllerConfig::WithSimClosedLoopControl
 SmartMotorControllerConfig& SmartMotorControllerConfig::WithSimTrapezoidProfile(
     wpi::units::turns_per_second_t maxVelocity,
     wpi::units::turns_per_second_squared_t maxAcceleration) {
-  m_simTrapProfile = wpi::math::TrapezoidProfile<wpi::units::turns>{{maxVelocity, maxAcceleration}};
+  m_simTrapProfile = wpi::math::TrapezoidProfile<wpi::units::turns>::Constraints{maxVelocity, maxAcceleration};
   return *this;
 }
 
@@ -813,15 +811,14 @@ SmartMotorControllerConfig& SmartMotorControllerConfig::WithSimTrapezoidProfile(
     wpi::units::meters_per_second_t maxVelocity,
     wpi::units::meters_per_second_squared_t maxAcceleration) {
   m_simLinearTrapProfile =
-      wpi::math::TrapezoidProfile<wpi::units::meters>{{maxVelocity, maxAcceleration}};
+      wpi::math::TrapezoidProfile<wpi::units::meters>::Constraints{maxVelocity, maxAcceleration};
   m_linearClosedLoopController = true;
   return *this;
 }
 
 SmartMotorControllerConfig& SmartMotorControllerConfig::WithSimExponentialProfile(
     wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>::Constraints constraints) {
-  using Profile = wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>;
-  m_simExpoProfile = Profile{constraints};
+  m_simExpoProfile = constraints;
   return *this;
 }
 
@@ -1132,8 +1129,7 @@ SmartMotorControllerConfig& SmartMotorControllerConfig::WithLinearExponentialPro
     double kV, double kA, wpi::units::volt_t maxInput) {
   RequireCircumference("set a linear exponential profile");
   using LinearProfile = wpi::math::ExponentialProfile<wpi::units::meters, wpi::units::volts>;
-  m_linearExpoProfile = LinearProfile{
-      LinearProfile::Constraints{maxInput, LinearProfile::kV_t{kV}, LinearProfile::kA_t{kA}}};
+  m_linearExpoProfile = LinearProfile::Constraints{maxInput, LinearProfile::kV_t{kV}, LinearProfile::kA_t{kA}};
   m_linearClosedLoopController = true;
   m_expoMaxInput = maxInput;
   m_expoProfile = std::nullopt;
@@ -1158,26 +1154,26 @@ bool SmartMotorControllerConfig::HasLinearExponentialProfile() const {
   return m_linearExpoProfile.has_value();
 }
 
-std::optional<wpi::math::TrapezoidProfile<wpi::units::turns>>
+std::optional<wpi::math::TrapezoidProfile<wpi::units::turns>::Constraints>
 SmartMotorControllerConfig::GetTrapezoidProfile() const {
   m_basicOptions.erase(BasicOptions::TrapezoidProfile);
   if (wpi::RobotBase::IsSimulation() && m_simTrapProfile.has_value()) return m_simTrapProfile;
   return m_trapProfile;
 }
-std::optional<wpi::math::TrapezoidProfile<wpi::units::meters>>
+std::optional<wpi::math::TrapezoidProfile<wpi::units::meters>::Constraints>
 SmartMotorControllerConfig::GetLinearTrapezoidProfile() const {
   m_basicOptions.erase(BasicOptions::TrapezoidProfile);
   if (wpi::RobotBase::IsSimulation() && m_simLinearTrapProfile.has_value())
     return m_simLinearTrapProfile;
   return m_linearTrapProfile;
 }
-std::optional<wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>>
+std::optional<wpi::math::ExponentialProfile<wpi::units::turns, wpi::units::volts>::Constraints>
 SmartMotorControllerConfig::GetExponentialProfile() const {
   m_basicOptions.erase(BasicOptions::ExponentialProfile);
   if (wpi::RobotBase::IsSimulation() && m_simExpoProfile.has_value()) return m_simExpoProfile;
   return m_expoProfile;
 }
-std::optional<wpi::math::ExponentialProfile<wpi::units::meters, wpi::units::volts>>
+std::optional<wpi::math::ExponentialProfile<wpi::units::meters, wpi::units::volts>::Constraints>
 SmartMotorControllerConfig::GetLinearExponentialProfile() const {
   m_basicOptions.erase(BasicOptions::ExponentialProfile);
   return m_linearExpoProfile;

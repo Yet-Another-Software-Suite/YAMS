@@ -96,7 +96,7 @@ SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
     .withGearing(turretGearing)
     .withControlMode(ControlMode.CLOSED_LOOP)
     .withClosedLoopController(20, 0, 0);
-SmartMotorController motor = new SparkWrapper(sparkMax, DCMotor.getNEO(1), motorConfig);
+SmartMotorController motor = new SparkWrapper(sparkMax, DCMotor.getNeo(1), motorConfig);
 
 crt.solve(encoderA.get(), encoderB.get()).ifPresent(turretAngle -> {
   // The turret gear is the shared gear, so the solved angle is already the turret angle.

@@ -10,7 +10,7 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.drive.DifferentialDrive;
 import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.math.system.DCMotor;
@@ -78,7 +78,7 @@ public class CANDriveMechanism implements Mechanism {
     right.updateTelemetry();
   }
 
-  /** Steps the YAMS simulation. Run in its own Notifier, started in {@link first.robot.Robot#simulationInit()}. */
+  /** Steps the YAMS simulation. Run in its own Notifier, started in {@link first.robot.Robot#simulationStart()}. */
   public void simulationPeriodic() {
     left.simIterate();
     right.simIterate();
@@ -92,7 +92,7 @@ public class CANDriveMechanism implements Mechanism {
 
   // Command factory to create command to drive the robot with the driver controller's joysticks.
   // Runs until interrupted by another command.
-  public Command driveArcade(CommandNiDsXboxController controller) {
+  public Command driveArcade(CommandXboxController controller) {
     return run(coroutine -> {
       while (true) {
         // The Y axis of the controller is inverted so that pushing the stick away from you (a

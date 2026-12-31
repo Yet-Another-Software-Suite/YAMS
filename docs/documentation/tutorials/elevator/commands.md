@@ -301,7 +301,7 @@ public class ElevatorSubsystem extends SubsystemBase {
   private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), smcConfig);
 
   private final ElevatorConfig elevatorConfig = new ElevatorConfig()
       // The hard stops, used by the simulation.
@@ -483,7 +483,7 @@ public class ElevatorMechanism implements Mechanism {
   private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), smcConfig);
 
   private final ElevatorConfig elevatorConfig = new ElevatorConfig()
       // The hard stops, used by the simulation.
@@ -524,7 +524,7 @@ public class ElevatorMechanism implements Mechanism {
     elevator.updateTelemetry();
   }
 
-  /** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+  /** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
   public void simulationPeriodic() {
     // Runs the elevator's physics simulation.
     elevator.simIterate();
@@ -576,7 +576,7 @@ public class Robot extends OpModeRobot {
   }
 
   @Override
-  public void simulationInit() {
+  public void simulationStart() {
     // Runs once, when the simulation starts.
     // Run each mechanism's simulation in its own Notifier, every robot loop.
     startSimulation("Elevator", elevator::simulationPeriodic);
@@ -722,7 +722,7 @@ ElevatorSubsystem::ElevatorSubsystem() {
       .WithTelemetry("ElevatorMotor", Cfg::TelemetryVerbosity::HIGH);
 
   // The SmartMotorController applies the config to the SPARK MAX, which drives one NEO.
-  m_motor.emplace(&#x26;m_spark, wpi::math::DCMotor::NEO(1), &#x26;m_smcConfig);
+  m_motor.emplace(&#x26;m_spark, wpi::math::DCMotor::Neo(1), &#x26;m_smcConfig);
 
   m_elevatorConfig
       // The hard stops, used by the simulation.

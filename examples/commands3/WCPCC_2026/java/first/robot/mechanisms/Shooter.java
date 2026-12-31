@@ -162,7 +162,7 @@ public class Shooter implements Mechanism {
         followers.forEach(SmartMotorController::updateTelemetry);
     }
 
-    /** Run in its own Notifier, started in {@code Robot.simulationInit()}. */
+    /** Run in its own Notifier, started in {@code Robot.simulationStart()}. */
     public void simulationPeriodic() {
         shooter.simIterate();
         followers.forEach(SmartMotorController::simIterate);

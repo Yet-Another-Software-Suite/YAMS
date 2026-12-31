@@ -3,12 +3,14 @@
 
 package first.robot.commands;
 
+import static org.wpilib.units.Units.Inches;
+import static org.wpilib.units.Units.Meters;
+
 import org.wpilib.fields.Field;
 import org.wpilib.fields.Fields;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.geometry.Translation3d;
-import org.wpilib.math.util.Units;
 
 /**
  * Contains information for location of field element and other useful reference points.
@@ -23,14 +25,14 @@ public class FieldConstants {
   public static final Field aprilTagLayout =
       Field.loadField(Fields.FRC_2026_REBUILT_ANDY_MARK);
   public static final int aprilTagCount = aprilTagLayout.getTags().size();
-  public static final double aprilTagWidth = Units.inchesToMeters(6.5);
+  public static final double aprilTagWidth = Inches.of(6.5).in(Meters);
 
   // Field dimensions
   public static final double fieldLength = aprilTagLayout.getFieldLength();
   public static final double fieldWidth = aprilTagLayout.getFieldWidth();
 
   // Fuel dimensions
-  public static final double fuelDiameter = Units.inchesToMeters(5.91);
+  public static final double fuelDiameter = Inches.of(5.91).in(Meters);
 
   /**
    * Officially defined and relevant vertical lines found on the field (defined by X-axis offset)
@@ -41,8 +43,8 @@ public class FieldConstants {
     public static final double allianceZone = starting;
     public static final double hubCenter =
         aprilTagLayout.getTagPose(26).get().getX() + Hub.width / 2.0;
-    public static final double neutralZoneNear = center - Units.inchesToMeters(120);
-    public static final double neutralZoneFar = center + Units.inchesToMeters(120);
+    public static final double neutralZoneNear = center - Inches.of(120).in(Meters);
+    public static final double neutralZoneFar = center + Inches.of(120).in(Meters);
     public static final double oppHubCenter =
         aprilTagLayout.getTagPose(4).get().getX() + Hub.width / 2.0;
     public static final double oppAllianceZone = aprilTagLayout.getTagPose(10).get().getX();
@@ -61,25 +63,25 @@ public class FieldConstants {
     public static final double rightBumpStart = Hub.nearRightCorner.getY();
     public static final double rightBumpEnd = rightBumpStart - RightBump.width;
     public static final double rightBumpMiddle = (rightBumpStart + rightBumpEnd) / 2.0;
-    public static final double rightTrenchOpenStart = rightBumpEnd - Units.inchesToMeters(12.0);
+    public static final double rightTrenchOpenStart = rightBumpEnd - Inches.of(12.0).in(Meters);
     public static final double rightTrenchOpenEnd = 0;
 
     // Left of hub
     public static final double leftBumpEnd = Hub.nearLeftCorner.getY();
     public static final double leftBumpStart = leftBumpEnd + LeftBump.width;
     public static final double leftBumpMiddle = (leftBumpStart + leftBumpEnd) / 2.0;
-    public static final double leftTrenchOpenEnd = leftBumpStart + Units.inchesToMeters(12.0);
+    public static final double leftTrenchOpenEnd = leftBumpStart + Inches.of(12.0).in(Meters);
     public static final double leftTrenchOpenStart = fieldWidth;
   }
 
   /** Hub related constants */
   public static class Hub {
     // Dimensions
-    public static final double width = Units.inchesToMeters(47.0);
+    public static final double width = Inches.of(47.0).in(Meters);
     public static final double height =
-        Units.inchesToMeters(72.0); // includes the catcher at the top
-    public static final double innerWidth = Units.inchesToMeters(41.7);
-    public static final double innerHeight = Units.inchesToMeters(56.5);
+        Inches.of(72.0).in(Meters); // includes the catcher at the top
+    public static final double innerWidth = Inches.of(41.7).in(Meters);
+    public static final double innerHeight = Inches.of(56.5).in(Meters);
 
     // Relevant reference points on alliance side
     public static final Translation3d topCenterPoint =
@@ -123,59 +125,59 @@ public class FieldConstants {
   /** Left Bump related constants */
   public static class LeftBump {
     // Dimensions
-    public static final double width = Units.inchesToMeters(73.0);
-    public static final double height = Units.inchesToMeters(6.513);
-    public static final double depth = Units.inchesToMeters(44.4);
+    public static final double width = Inches.of(73.0).in(Meters);
+    public static final double height = Inches.of(6.513).in(Meters);
+    public static final double depth = Inches.of(44.4).in(Meters);
 
     // Relevant reference points on alliance side
     public static final Translation2d nearLeftCorner =
-        new Translation2d(LinesVertical.hubCenter - width / 2, Units.inchesToMeters(255));
+        new Translation2d(LinesVertical.hubCenter - width / 2, Inches.of(255).in(Meters));
     public static final Translation2d nearRightCorner = Hub.nearLeftCorner;
     public static final Translation2d farLeftCorner =
-        new Translation2d(LinesVertical.hubCenter + width / 2, Units.inchesToMeters(255));
+        new Translation2d(LinesVertical.hubCenter + width / 2, Inches.of(255).in(Meters));
     public static final Translation2d farRightCorner = Hub.farLeftCorner;
 
     // Relevant reference points on opposing side
     public static final Translation2d oppNearLeftCorner =
-        new Translation2d(LinesVertical.hubCenter - width / 2, Units.inchesToMeters(255));
+        new Translation2d(LinesVertical.hubCenter - width / 2, Inches.of(255).in(Meters));
     public static final Translation2d oppNearRightCorner = Hub.oppNearLeftCorner;
     public static final Translation2d oppFarLeftCorner =
-        new Translation2d(LinesVertical.hubCenter + width / 2, Units.inchesToMeters(255));
+        new Translation2d(LinesVertical.hubCenter + width / 2, Inches.of(255).in(Meters));
     public static final Translation2d oppFarRightCorner = Hub.oppFarLeftCorner;
   }
 
   /** Right Bump related constants */
   public static class RightBump {
     // Dimensions
-    public static final double width = Units.inchesToMeters(73.0);
-    public static final double height = Units.inchesToMeters(6.513);
-    public static final double depth = Units.inchesToMeters(44.4);
+    public static final double width = Inches.of(73.0).in(Meters);
+    public static final double height = Inches.of(6.513).in(Meters);
+    public static final double depth = Inches.of(44.4).in(Meters);
 
     // Relevant reference points on alliance side
     public static final Translation2d nearLeftCorner =
-        new Translation2d(LinesVertical.hubCenter + width / 2, Units.inchesToMeters(255));
+        new Translation2d(LinesVertical.hubCenter + width / 2, Inches.of(255).in(Meters));
     public static final Translation2d nearRightCorner = Hub.nearLeftCorner;
     public static final Translation2d farLeftCorner =
-        new Translation2d(LinesVertical.hubCenter - width / 2, Units.inchesToMeters(255));
+        new Translation2d(LinesVertical.hubCenter - width / 2, Inches.of(255).in(Meters));
     public static final Translation2d farRightCorner = Hub.farLeftCorner;
 
     // Relevant reference points on opposing side
     public static final Translation2d oppNearLeftCorner =
-        new Translation2d(LinesVertical.hubCenter + width / 2, Units.inchesToMeters(255));
+        new Translation2d(LinesVertical.hubCenter + width / 2, Inches.of(255).in(Meters));
     public static final Translation2d oppNearRightCorner = Hub.oppNearLeftCorner;
     public static final Translation2d oppFarLeftCorner =
-        new Translation2d(LinesVertical.hubCenter - width / 2, Units.inchesToMeters(255));
+        new Translation2d(LinesVertical.hubCenter - width / 2, Inches.of(255).in(Meters));
     public static final Translation2d oppFarRightCorner = Hub.oppFarLeftCorner;
   }
 
   /** Left Trench related constants */
   public static class LeftTrench {
     // Dimensions
-    public static final double width = Units.inchesToMeters(65.65);
-    public static final double depth = Units.inchesToMeters(47.0);
-    public static final double height = Units.inchesToMeters(40.25);
-    public static final double openingWidth = Units.inchesToMeters(50.34);
-    public static final double openingHeight = Units.inchesToMeters(22.25);
+    public static final double width = Inches.of(65.65).in(Meters);
+    public static final double depth = Inches.of(47.0).in(Meters);
+    public static final double height = Inches.of(40.25).in(Meters);
+    public static final double openingWidth = Inches.of(50.34).in(Meters);
+    public static final double openingHeight = Inches.of(22.25).in(Meters);
 
     // Relevant reference points on alliance side
     public static final Translation3d openingTopLeft =
@@ -192,11 +194,11 @@ public class FieldConstants {
 
   public static class RightTrench {
     // Dimensions
-    public static final double width = Units.inchesToMeters(65.65);
-    public static final double depth = Units.inchesToMeters(47.0);
-    public static final double height = Units.inchesToMeters(40.25);
-    public static final double openingWidth = Units.inchesToMeters(50.34);
-    public static final double openingHeight = Units.inchesToMeters(22.25);
+    public static final double width = Inches.of(65.65).in(Meters);
+    public static final double depth = Inches.of(47.0).in(Meters);
+    public static final double height = Inches.of(40.25).in(Meters);
+    public static final double openingWidth = Inches.of(50.34).in(Meters);
+    public static final double openingHeight = Inches.of(22.25).in(Meters);
 
     // Relevant reference points on alliance side
     public static final Translation3d openingTopLeft =
@@ -214,18 +216,18 @@ public class FieldConstants {
   /** Tower related constants */
   public static class Tower {
     // Dimensions
-    public static final double width = Units.inchesToMeters(49.25);
-    public static final double depth = Units.inchesToMeters(45.0);
-    public static final double height = Units.inchesToMeters(78.25);
-    public static final double innerOpeningWidth = Units.inchesToMeters(32.250);
-    public static final double frontFaceX = Units.inchesToMeters(43.51);
+    public static final double width = Inches.of(49.25).in(Meters);
+    public static final double depth = Inches.of(45.0).in(Meters);
+    public static final double height = Inches.of(78.25).in(Meters);
+    public static final double innerOpeningWidth = Inches.of(32.250).in(Meters);
+    public static final double frontFaceX = Inches.of(43.51).in(Meters);
 
-    public static final double uprightHeight = Units.inchesToMeters(72.1);
+    public static final double uprightHeight = Inches.of(72.1).in(Meters);
 
     // Rung heights from the floor
-    public static final double lowRungHeight = Units.inchesToMeters(27.0);
-    public static final double midRungHeight = Units.inchesToMeters(45.0);
-    public static final double highRungHeight = Units.inchesToMeters(63.0);
+    public static final double lowRungHeight = Inches.of(27.0).in(Meters);
+    public static final double midRungHeight = Inches.of(45.0).in(Meters);
+    public static final double highRungHeight = Inches.of(63.0).in(Meters);
 
     // Relevant reference points on alliance side
     public static final Translation2d centerPoint =
@@ -235,13 +237,13 @@ public class FieldConstants {
             frontFaceX,
             (aprilTagLayout.getTagPose(31).get().getY())
                 + innerOpeningWidth / 2
-                + Units.inchesToMeters(0.75));
+                + Inches.of(0.75).in(Meters));
     public static final Translation2d rightUpright =
         new Translation2d(
             frontFaceX,
             (aprilTagLayout.getTagPose(31).get().getY())
                 - innerOpeningWidth / 2
-                - Units.inchesToMeters(0.75));
+                - Inches.of(0.75).in(Meters));
 
     // Relevant reference points on opposing side
     public static final Translation2d oppCenterPoint =
@@ -251,21 +253,21 @@ public class FieldConstants {
             fieldLength - frontFaceX,
             (aprilTagLayout.getTagPose(15).get().getY())
                 + innerOpeningWidth / 2
-                + Units.inchesToMeters(0.75));
+                + Inches.of(0.75).in(Meters));
     public static final Translation2d oppRightUpright =
         new Translation2d(
             fieldLength - frontFaceX,
             (aprilTagLayout.getTagPose(15).get().getY())
                 - innerOpeningWidth / 2
-                - Units.inchesToMeters(0.75));
+                - Inches.of(0.75).in(Meters));
   }
 
   public static class Depot {
     // Dimensions
-    public static final double width = Units.inchesToMeters(42.0);
-    public static final double depth = Units.inchesToMeters(27.0);
-    public static final double height = Units.inchesToMeters(1.125);
-    public static final double distanceFromCenterY = Units.inchesToMeters(75.93);
+    public static final double width = Inches.of(42.0).in(Meters);
+    public static final double depth = Inches.of(27.0).in(Meters);
+    public static final double height = Inches.of(1.125).in(Meters);
+    public static final double distanceFromCenterY = Inches.of(75.93).in(Meters);
 
     // Relevant reference points on alliance side
     public static final Translation3d depotCenter =
@@ -278,9 +280,9 @@ public class FieldConstants {
 
   public static class Outpost {
     // Dimensions
-    public static final double width = Units.inchesToMeters(31.8);
-    public static final double openingDistanceFromFloor = Units.inchesToMeters(28.1);
-    public static final double height = Units.inchesToMeters(7.0);
+    public static final double width = Inches.of(31.8).in(Meters);
+    public static final double openingDistanceFromFloor = Inches.of(28.1).in(Meters);
+    public static final double height = Inches.of(7.0).in(Meters);
 
     // Relevant reference points on alliance side
     public static final Translation2d centerPoint =

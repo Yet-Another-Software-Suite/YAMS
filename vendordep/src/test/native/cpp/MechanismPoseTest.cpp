@@ -83,7 +83,10 @@ struct MechanismPoseFixture {
 };
 
 HardwareBundle Spark(const std::string& name, SmartMotorControllerConfig cfg) {
-  return MakeBundle({HardwareType::SparkMax, ProfileType::None, name}, cfg);
+  auto bundle = MakeBundle({HardwareType::SparkMax, ProfileType::None, name}, cfg);
+  // The tests read the position right away.
+  LetDevicesRun(*bundle.smc);
+  return bundle;
 }
 
 SmartMotorControllerConfig BaseConfig(const std::string& name) {

@@ -7,7 +7,7 @@ import static first.robot.Constants.OperatorConstants.*;
 
 import first.robot.mechanisms.ArmMechanism;
 import org.wpilib.command3.Scheduler;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.system.Notifier;
 
@@ -20,7 +20,7 @@ import org.wpilib.system.Notifier;
 public class Robot extends OpModeRobot {
   public final ArmMechanism arm = new ArmMechanism();
 
-  public final CommandNiDsXboxController operatorController = new CommandNiDsXboxController(OPERATOR_CONTROLLER_PORT);
+  public final CommandXboxController operatorController = new CommandXboxController(OPERATOR_CONTROLLER_PORT);
 
   /** Notifier running the arm's simulation, kept so it is not garbage collected. */
   private Notifier simulationNotifier;
@@ -34,7 +34,7 @@ public class Robot extends OpModeRobot {
 
   /** Runs the arm's simulation in its own Notifier, every robot loop period. */
   @Override
-  public void simulationInit() {
+  public void simulationStart() {
     simulationNotifier = new Notifier(arm::simulationPeriodic);
     simulationNotifier.setName("Arm Simulation");
     simulationNotifier.startPeriodic(getPeriod());

@@ -12,7 +12,7 @@ import first.robot.commands.FuelCommands;
 import first.robot.subsystems.FeederSubsystem;
 import first.robot.subsystems.IntakeLauncherSubsystem;
 import org.wpilib.command2.Command;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.command2.button.Trigger;
 
 /**
@@ -31,11 +31,11 @@ public class RobotContainer {
   private final FuelCommands fuel = new FuelCommands(feederSubsystem, intakeLauncherSubsystem);
 
   // The driver's controller
-  private final CommandNiDsXboxController driverController = new CommandNiDsXboxController(
+  private final CommandXboxController driverController = new CommandXboxController(
       DRIVER_CONTROLLER_PORT);
 
   // The operator's controller
-  private final CommandNiDsXboxController operatorController = new CommandNiDsXboxController(
+  private final CommandXboxController operatorController = new CommandXboxController(
       OPERATOR_CONTROLLER_PORT);
 
   // The autonomous routine. WPILib 2027 removed SendableChooser in favor of opmodes, and the
@@ -56,7 +56,7 @@ public class RobotContainer {
    * created via the {@link Trigger#Trigger(java.util.function.BooleanSupplier)}
    * constructor with an arbitrary predicate, or via the named factories in
    * {@link org.wpilib.command2.button.CommandGenericHID}'s subclasses
-   * for {@link CommandNiDsXboxController Xbox}/
+   * for {@link CommandXboxController Xbox}/
    * {@link org.wpilib.command2.button.CommandPS4Controller PS4}
    * controllers or
    * {@link org.wpilib.command2.button.CommandJoystick Flight

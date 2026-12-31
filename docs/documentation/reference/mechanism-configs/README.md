@@ -11,7 +11,7 @@ Every mechanism is built from two configs: a mechanism config that says what the
 For example:
 
 ```java
-SmartMotorController motor  = new SparkWrapper(spark, DCMotor.getNEO(1), motorConfig); // how the motor behaves
+SmartMotorController motor  = new SparkWrapper(spark, DCMotor.getNeo(1), motorConfig); // how the motor behaves
 ArmConfig            config = new ArmConfig()                                          // what the arm is
     .withLength(Feet.of(3))
     .withHardLimits(Degrees.of(-30), Degrees.of(110))

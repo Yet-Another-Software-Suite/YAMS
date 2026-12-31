@@ -57,7 +57,7 @@ namespace yams::mechanisms::positional {
  *         .WithClosedLoopMode()
  *         .WithTelemetry("ElevatorMotor", Cfg::TelemetryVerbosity::HIGH);
  *
- * m_smc.emplace(&m_sparkMax, wpi::math::DCMotor::NEO(1), &motorCfg);
+ * m_smc.emplace(&m_sparkMax, wpi::math::DCMotor::Neo(1), &motorCfg);
  *
  * m_elevatorConfig.WithMinimumHeight(0.0_m)
  *                 .WithMaximumHeight(3.0_m)

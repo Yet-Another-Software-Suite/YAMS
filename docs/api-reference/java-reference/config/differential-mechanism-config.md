@@ -56,12 +56,12 @@ A typical use:
 ```java
 SmartMotorController leftSMC = new SparkWrapper(
     new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless),
-    DCMotor.getNEO(1),
+    DCMotor.getNeo(1),
     leftConfig
 );
 SmartMotorController rightSMC = new SparkWrapper(
     new SparkMax(CANPort.CAN_S0, 2, MotorType.kBrushless),
-    DCMotor.getNEO(1),
+    DCMotor.getNeo(1),
     rightConfig
 );
 

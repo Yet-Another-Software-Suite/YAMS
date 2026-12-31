@@ -35,7 +35,7 @@
  *     .withPositionConversionFactor(2 * Math.PI / 42.0);
  *
  * SmartMotorController motor = new SparkWrapper(
- *     new SparkMax(1, MotorType.kBrushless), DCMotor.getNEO(1), config);
+ *     new SparkMax(1, MotorType.kBrushless), DCMotor.getNeo(1), config);
  * motor.setPositionSetpoint(Math.PI / 2);
  * }</pre>
  *

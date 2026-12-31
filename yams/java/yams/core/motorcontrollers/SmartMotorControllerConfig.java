@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
-import org.wpilib.driverstation.internal.DriverStationBackend;
+import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.hardware.hal.HAL;
 import org.wpilib.math.controller.ArmFeedforward;
@@ -460,15 +460,15 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
   }
 
   private static SimpleMotorFeedforward copySimpleFeedforward(SimpleMotorFeedforward ff) {
-    return new SimpleMotorFeedforward(ff.getKs(), ff.getKv(), ff.getKa(), ff.getDt());
+    return new SimpleMotorFeedforward(ff.getKs(), ff.getKv(), ff.getKa());
   }
 
   private static ElevatorFeedforward copyElevatorFeedforward(ElevatorFeedforward ff) {
-    return new ElevatorFeedforward(ff.getKs(), ff.getKg(), ff.getKv(), ff.getKa(), ff.getDt());
+    return new ElevatorFeedforward(ff.getKs(), ff.getKg(), ff.getKv(), ff.getKa());
   }
 
   private static ArmFeedforward copyArmFeedforward(ArmFeedforward ff) {
-    return new ArmFeedforward(ff.getKs(), ff.getKg(), ff.getKv(), ff.getKa(), ff.getDt());
+    return new ArmFeedforward(ff.getKs(), ff.getKg(), ff.getKv(), ff.getKa());
   }
 
   private static LQRController copyLqr(LQRController lqr) {
@@ -1167,9 +1167,15 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
   }
 
   /**
-   * Set the stall stator current limit for the {@link SmartMotorController}
+   * Set the stator current limit, the most current the motor may draw. It limits the motor's torque
+   * and heat.
    *
-   * @param stallCurrent Stall stator current limit for the {@link SmartMotorController}.
+   * <p>The limit is smooth: the motor controller lowers its output to hold the current at the limit,
+   * and keeps driving the motor. It does not switch the motor off. This is the
+   * {@code smartCurrentLimit} on a SPARK, for brushless motors only, and the
+   * {@code StatorCurrentLimit} on a TalonFX or TalonFXS.
+   *
+   * @param stallCurrent Stator current limit for the {@link SmartMotorController}.
    * @return {@link SmartMotorControllerConfig} for chaining.
    */
   public T withStatorCurrentLimit(Current stallCurrent) {
@@ -1179,9 +1185,9 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
   }
 
   /**
-   * Set the stall stator current limit for the {@link SmartMotorController}
+   * Set the stator current limit. The same as {@link #withStatorCurrentLimit(Current)}.
    *
-   * @param stallCurrent Stall stator current limit for the {@link SmartMotorController}.
+   * @param stallCurrent Stator current limit for the {@link SmartMotorController}.
    * @return {@link SmartMotorControllerConfig} for chaining.
    */
   public T withOutputCurrentLimit(Current stallCurrent) {
@@ -1680,11 +1686,11 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
    * @return {@link SmartMotorControllerConfig} for chaining.
    */
   public T withProfile(TrapezoidProfile.Constraints profile) {
-    DriverStationBackend.reportWarning(
+    DriverStationErrors.reportWarning(
         "Trapezoidal profile will be given rotations/s and rotations/s^2 "
             + "for rotational closed loop controllers.",
         true);
-    DriverStationBackend.reportWarning(
+    DriverStationErrors.reportWarning(
         "Trapezoidal profile will be given meters/s and meters/s^2 for "
             + "linear closed loop controllers.",
         true);
@@ -1766,11 +1772,11 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
    * @return {@link SmartMotorControllerConfig} for chaining.
    */
   public T withProfile(ExponentialProfile.Constraints profile) {
-    DriverStationBackend.reportWarning(
+    DriverStationErrors.reportWarning(
         "Exponential profile will be given rotations/s and rotations/s^2 "
             + "for rotational closed loop controllers.",
         true);
-    DriverStationBackend.reportWarning(
+    DriverStationErrors.reportWarning(
         "Exponential profile will be given meters/s and meters/s^2 for "
             + "linear closed loop controllers.",
         true);
@@ -1789,7 +1795,7 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
    */
   public T withExponentialProfile(Voltage maxVolts, DCMotor motor, MomentOfInertia moi) {
     withMomentOfInertia(moi);
-    var sysid = Models.singleJointedArmFromPhysicalConstants(
+    var sysid = Models.angularPositionFromPhysicalConstants(
         motor, moi.in(KilogramSquareMeters), gearing.getMechanismToRotorRatio());
     // The arm model is [position, velocity]; the velocity row (A(1,1), B(1,0)) holds the dynamics.
     // A(0,0) and B(0,0) are always 0, which would make kV and kA NaN/infinite.
@@ -1815,7 +1821,7 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
    * @return {@link SmartMotorControllerConfig} for chaining.
    */
   public T withExponentialProfile(Voltage maxVolts, DCMotor motor, Mass mass, Distance drumRadius) {
-    var sysid = Models.elevatorFromPhysicalConstants(
+    var sysid = Models.linearPositionFromPhysicalConstants(
         motor, mass.in(Kilograms), drumRadius.in(Meters), gearing.getMechanismToRotorRatio());
     var circumference = (2.0 * Math.PI * drumRadius.in(Meters));
     // The elevator model is [position, velocity]; the velocity row (A(1,1), B(1,0)) holds the
@@ -2576,7 +2582,7 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
    */
   public T withExternalEncoderGearing(MechanismGearing externalEncoderGearing) {
     if (externalEncoderGearing.getMechanismToRotorRatio() > 1) {
-      DriverStationBackend.reportWarning(
+      DriverStationErrors.reportWarning(
           "[IMPORTANT] Your gearing is set in a way that the external "
               + "encoder will exceed the maximum reading, "
               + "this WILL result in multiple angle's being read as the same 'angle.\n\t"
@@ -2598,7 +2604,7 @@ public abstract class SmartMotorControllerConfig<T extends SmartMotorControllerC
    */
   public T withExternalEncoderGearing(double reductionRatio) {
     if (reductionRatio > 1) {
-      DriverStationBackend.reportWarning(
+      DriverStationErrors.reportWarning(
           "[IMPORTANT] Your gearing is set in a way that the external "
               + "encoder will exceed the maximum reading, "
               + "this WILL result in multiple angle's being read as the same 'angle.\n\t"

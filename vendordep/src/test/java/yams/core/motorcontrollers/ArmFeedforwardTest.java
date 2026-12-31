@@ -16,7 +16,8 @@ import com.ctre.phoenix6.hardware.TalonFXS;
 import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
-import com.thrifty.nova.Nova;
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.stream.Stream;
@@ -38,7 +39,7 @@ import yams.core.math.LQRController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.motorcontrollers.remote.TalonFXSWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
@@ -79,62 +80,65 @@ public class ArmFeedforwardTest {
   }
 
   private static Stream<Case> createControllers() {
-    return Stream.of(
-        new Case(
-            "SparkMax",
-            cfg ->
-                new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), cfg) {
-                  @Override
-                  public void setVoltage(Voltage voltage) {
-                    commandedVolts.set(voltage.in(Volts));
-                    super.setVoltage(voltage);
-                  }
-                }),
-        new Case(
-            "TalonFX",
-            cfg ->
-                new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg) {
-                  @Override
-                  public void setVoltage(Voltage voltage) {
-                    commandedVolts.set(voltage.in(Volts));
-                    super.setVoltage(voltage);
-                  }
-                }),
-        new Case(
-            "TalonFXS",
-            cfg ->
-                new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNEO(1), cfg) {
-                  @Override
-                  public void setVoltage(Voltage voltage) {
-                    commandedVolts.set(voltage.in(Volts));
-                    super.setVoltage(voltage);
-                  }
-                }),
-        new Case(
-            "Nova",
-            cfg ->
-                new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), cfg) {
-                  @Override
-                  public void setVoltage(Voltage voltage) {
-                    commandedVolts.set(voltage.in(Volts));
-                    super.setVoltage(voltage);
-                  }
-                }),
-        new Case(
-            "A301",
-            cfg ->
-                new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.withoutCurrentLimits(cfg)) {
-                  @Override
-                  public void setVoltage(Voltage voltage) {
-                    commandedVolts.set(voltage.in(Volts));
-                    super.setVoltage(voltage);
-                  }
-                }));
+    return Arrays.stream(new Case[] {
+      new Case(
+          "SparkMax",
+          cfg ->
+              new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg) {
+                @Override
+                public void setVoltage(Voltage voltage) {
+                  commandedVolts.set(voltage.in(Volts));
+                  super.setVoltage(voltage);
+                }
+              }),
+      new Case(
+          "TalonFX",
+          cfg ->
+              new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), cfg) {
+                @Override
+                public void setVoltage(Voltage voltage) {
+                  commandedVolts.set(voltage.in(Volts));
+                  super.setVoltage(voltage);
+                }
+              }),
+      new Case(
+          "TalonFXS",
+          cfg ->
+              new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), cfg) {
+                @Override
+                public void setVoltage(Voltage voltage) {
+                  commandedVolts.set(voltage.in(Volts));
+                  super.setVoltage(voltage);
+                }
+              }),
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // new Case(
+          // "Nova",
+          // cfg ->
+              // new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), cfg) {
+                // @Override
+                // public void setVoltage(Voltage voltage) {
+                  // commandedVolts.set(voltage.in(Volts));
+                  // super.setVoltage(voltage);
+                // }
+              // }),
+      // End of what needs ThriftyLib.
+      new Case(
+          "A301",
+          cfg ->
+              new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.withoutCurrentLimits(cfg)) {
+                @Override
+                public void setVoltage(Voltage voltage) {
+                  commandedVolts.set(voltage.in(Volts));
+                  super.setVoltage(voltage);
+                }
+              }),
+    });
   }
 
   private static LQRController lqr() {
     return new LQRController(
-        new LQRConfig(DCMotor.getNEO(1), kGearing, KilogramSquareMeters.of(0.02))
+        new LQRConfig(DCMotor.getNeo(1), kGearing, KilogramSquareMeters.of(0.02))
             .withArm(
                 Radians.of(0.01),
                 RadiansPerSecond.of(0.5),
@@ -168,19 +172,7 @@ public class ArmFeedforwardTest {
     smc.close();
     DeviceCreator.silence(smc);
     Object motorController = smc.getMotorController();
-    if (motorController instanceof SparkMax sparkMax) {
-      sparkMax.close();
-    } else if (motorController instanceof SparkFlex sparkFlex) {
-      sparkFlex.close();
-    } else if (motorController instanceof TalonFXS talonFXS) {
-      talonFXS.close();
-    } else if (motorController instanceof TalonFX talonFX) {
-      talonFX.close();
-    } else if (motorController instanceof Nova nova) {
-      nova.close();
-    } else if (motorController instanceof A301 a301) {
-      a301.close();
-    }
+    DeviceCreator.closeMotorController(motorController);
   }
 
   /**

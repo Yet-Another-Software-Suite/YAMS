@@ -13,9 +13,9 @@ A port of the Robonauts Everybot 2026 code to WPILib 2027 and YAMS.
 - The package changed from `frc.robot` to `first.robot`. `Main.java` moved to `first/Main.java`.
 - The sources now live in `java/` and `deploy/` instead of `src/main/java` and `src/main/deploy`.
 - It was migrated to the WPILib 2027 APIs (`org.wpilib.*`):
-  - `CommandXboxController` became `CommandNiDsXboxController`, and the POV triggers go through `getHID().povUp()/povDown()`.
+  - The controller is `CommandXboxController`, and the POV triggers go through `getHID().povUp()/povDown()`.
   - `robotInit()` became the `Robot()` constructor.
-  - `testInit/testPeriodic` became `utilityInit/utilityPeriodic`.
+  - `testInit/testPeriodic` became `utilityStart/utilityPeriodic`.
 - `SendableChooser` was removed because 2027 uses opmodes. `getAutonomousCommand()` always returns `ExampleAuto`.
 
 ### Files
@@ -38,7 +38,7 @@ Every motor is a SPARK MAX wrapped in a YAMS `SparkWrapper` and driven open loop
   - `DifferentialDrive` is fed the wrappers' `setDutyCycle`.
   - New: gear ratio 8.45 and 6 in wheels. These values are only used for telemetry and simulation.
 - **Intake/Launcher** (`IntakeLauncherSubsystem`, CAN 5 and 6)
-  - Modeled as a YAMS `FlyWheel` (`DCMotor.getNEO(2)`), with 80 A, 12 V compensation and coast.
+  - Modeled as a YAMS `FlyWheel` (`DCMotor.getNeo(2)`), with 80 A, 12 V compensation and coast.
   - The right motor (6) leads, and the left motor (5) is an inverted follower. In the original, the two motors were commanded separately.
 - **Indexer** (`IndexerSubsystem`, CAN 8)
   - Modeled as a YAMS `FlyWheel` (`DCMotor.getCIM(1)`) with an 80 A limit.

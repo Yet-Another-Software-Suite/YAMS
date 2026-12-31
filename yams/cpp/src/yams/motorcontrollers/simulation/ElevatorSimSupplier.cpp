@@ -4,7 +4,7 @@
 #include "yams/motorcontrollers/simulation/ElevatorSimSupplier.hpp"
 
 #include <wpi/driverstation/RobotState.hpp>
-#include <wpi/simulation/RoboRioSim.hpp>
+#include <wpi/simulation/SystemcoreSim.hpp>
 
 #include "yams/motorcontrollers/SmartMotorController.hpp"
 #include "yams/motorcontrollers/simulation/BatterySim.hpp"
@@ -29,7 +29,7 @@ void ElevatorSimSupplier::UpdateSim() {
     m_lastInputVoltage =
         wpi::units::volt_t{m_dutyCycleSupplier() * GetMechanismSupplyVoltage().value()};
     m_sim.SetInputVoltage(m_lastInputVoltage);
-    wpi::sim::RoboRioSim::SetVInVoltage(BatterySim::CalculateVoltage(m_batteryKey, GetSupplyCurrent()));
+    wpi::sim::SystemcoreSim::SetVInVoltage(BatterySim::CalculateVoltage(m_batteryKey, GetSupplyCurrent()));
   }
   if (!m_simUpdated) {
     StarveInput();
@@ -39,7 +39,7 @@ void ElevatorSimSupplier::UpdateSim() {
       m_sim.SetInputVoltage(m_lastInputVoltage);
     }
     // Read before the step, which uses up the input voltage the current is drawn with.
-    m_statorCurrent = m_sim.GetCurrentDraw();
+    m_statorCurrent = m_sim.GetMotorCurrent();
     m_supplyCurrent = wpi::units::ampere_t{
         m_supplyCurrentFilter.Calculate(m_dutyCycleSupplier() * m_statorCurrent.value())};
     m_sim.Update(m_period);
@@ -64,7 +64,7 @@ void ElevatorSimSupplier::SetMechanismStatorDutyCycle(double dutyCycle) {
 }
 
 wpi::units::volt_t ElevatorSimSupplier::GetMechanismSupplyVoltage() {
-  return wpi::sim::RoboRioSim::GetVInVoltage();
+  return wpi::sim::SystemcoreSim::GetVInVoltage();
 }
 
 wpi::units::volt_t ElevatorSimSupplier::GetMechanismStatorVoltage() { return m_lastInputVoltage; }

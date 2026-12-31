@@ -18,7 +18,8 @@ import com.ctre.phoenix6.hardware.TalonFXS;
 import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
-import com.thrifty.nova.Nova;
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
+import java.util.Arrays;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterEach;
@@ -41,7 +42,7 @@ import yams.core.motorcontrollers.SmartMotorController;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.motorcontrollers.remote.TalonFXSWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
@@ -84,7 +85,7 @@ public class HardStopTest {
   }
 
   private static SmartMotorController sparkMax(String label) {
-    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1), config(label));
+    return new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1), config(label));
   }
 
   private static SmartMotorController sparkFlex(String label) {
@@ -92,16 +93,18 @@ public class HardStopTest {
   }
 
   private static SmartMotorController talonFXS(String label) {
-    return new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNEO(1), config(label));
+    return new TalonFXSWrapper(DeviceCreator.createTalonFXS(), DCMotor.getNeo(1), config(label));
   }
 
   private static SmartMotorController talonFX(String label) {
     return new TalonFXWrapper(DeviceCreator.createTalonFX(), DCMotor.getKrakenX60(1), config(label));
   }
 
-  private static SmartMotorController nova(String label) {
-    return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNEO(1), DeviceCreator.withNovaProfile(config(label), false));
-  }
+  // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+  // private static SmartMotorController nova(String label) {
+    // return new NovaWrapper(DeviceCreator.createNova(), DCMotor.getNeo(1), DeviceCreator.withNovaProfile(config(label), false));
+  // }
+  // End of what needs ThriftyLib.
 
   private static SmartMotorController a301(String label) {
     return new A301Wrapper(DeviceCreator.createA301(), DeviceCreator.forA301(config(label)));
@@ -109,13 +112,16 @@ public class HardStopTest {
 
   private static Stream<Arguments> everyMotorController() {
     offset++;
-    return Stream.of(
-        Arguments.of("SPARK MAX", (Supplier<SmartMotorController>) () -> sparkMax("SparkMax(hardStop)[" + offset + "]")),
-        Arguments.of("SPARK Flex", (Supplier<SmartMotorController>) () -> sparkFlex("SparkFlex(hardStop)[" + offset + "]")),
-        Arguments.of("TalonFXS", (Supplier<SmartMotorController>) () -> talonFXS("TalonFXS(hardStop)[" + offset + "]")),
-        Arguments.of("TalonFX", (Supplier<SmartMotorController>) () -> talonFX("TalonFX(hardStop)[" + offset + "]")),
-        Arguments.of("Nova", (Supplier<SmartMotorController>) () -> nova("Nova(hardStop)[" + offset + "]")),
-        Arguments.of("A301", (Supplier<SmartMotorController>) () -> a301("A301(hardStop)[" + offset + "]")));
+    return Arrays.stream(new Arguments[] {
+      Arguments.of("SPARK MAX", (Supplier<SmartMotorController>) () -> sparkMax("SparkMax(hardStop)[" + offset + "]")),
+      Arguments.of("SPARK Flex", (Supplier<SmartMotorController>) () -> sparkFlex("SparkFlex(hardStop)[" + offset + "]")),
+      Arguments.of("TalonFXS", (Supplier<SmartMotorController>) () -> talonFXS("TalonFXS(hardStop)[" + offset + "]")),
+      Arguments.of("TalonFX", (Supplier<SmartMotorController>) () -> talonFX("TalonFX(hardStop)[" + offset + "]")),
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // Arguments.of("Nova", (Supplier<SmartMotorController>) () -> nova("Nova(hardStop)[" + offset + "]")),
+      // End of what needs ThriftyLib.
+      Arguments.of("A301", (Supplier<SmartMotorController>) () -> a301("A301(hardStop)[" + offset + "]")),
+    });
   }
 
   private static Stream<Arguments> talons() {
@@ -202,7 +208,7 @@ public class HardStopTest {
   void pivotSimulationStartsAtItsStartingPosition() {
     // Without setupSimulation(), which seeds the motor controller's own simulation: the pivot's
     // simulation must start where the motor controller does, or its hard stops are off by as much.
-    SmartMotorController smc = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1),
+    SmartMotorController smc = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1),
         (SmartMotorControllerConfig) config("SparkMax(start)[" + (++offset) + "]").withStartingPosition(Degrees.of(45)));
     try {
       subsystem(smc).setSMC(smc);
@@ -217,7 +223,7 @@ public class HardStopTest {
   void continuousPivotTurnsPastWhereItWraps() throws InterruptedException {
     // A pivot that wraps continuously, such as a turret on a slip ring, has no hard stops: its hard
     // limits are the range it wraps over, and it turns on past them.
-    SmartMotorController smc = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNEO(1),
+    SmartMotorController smc = new SparkWrapper(DeviceCreator.createSparkMax(), DCMotor.getNeo(1),
         (SmartMotorControllerConfig) config("SparkMax(wrap)[" + (++offset) + "]")
             .withContinuousWrapping(Rotations.of(0), Rotations.of(1))
             .withStartingPosition(Rotations.of(0.9)));
@@ -245,19 +251,7 @@ public class HardStopTest {
     smc.close();
     DeviceCreator.silence(smc);
     Object motor = smc.getMotorController();
-    if (motor instanceof SparkMax spark) {
-      spark.close();
-    } else if (motor instanceof SparkFlex spark) {
-      spark.close();
-    } else if (motor instanceof TalonFXS talon) {
-      talon.close();
-    } else if (motor instanceof TalonFX talon) {
-      talon.close();
-    } else if (motor instanceof Nova nova) {
-      nova.close();
-    } else if (motor instanceof A301 a301) {
-      a301.close();
-    }
+    DeviceCreator.closeMotorController(motor);
   }
 
   @BeforeEach

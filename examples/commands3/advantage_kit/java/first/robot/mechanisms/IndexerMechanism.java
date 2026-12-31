@@ -84,7 +84,7 @@ public class IndexerMechanism implements Mechanism
       .withMotorInverted(false)
       .withControlMode(ControlMode.OPEN_LOOP);
 
-  private final SmartMotorController motor = new SparkWrapper(someMotor, DCMotor.getNEO(1), motorConfig);
+  private final SmartMotorController motor = new SparkWrapper(someMotor, DCMotor.getNeo(1), motorConfig);
 
   // Roller diameter is an estimate; it only affects telemetry and the simulation display.
   private final FlyWheel indexer = new FlyWheel(new FlyWheelConfig()

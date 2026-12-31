@@ -341,9 +341,9 @@ Want the details? [Telemetry](../../understanding/telemetry.md)
 
 In Commands v2 and C++ the scheduler calls a subsystem's periodic methods for you, so there is nothing more to do.
 
-In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it, the same way as in [the arm tutorial's step 2](../arm/mechanism.md#update-it-every-loop), which explains each part. Every mechanism gets one line in `robotPeriodic()`, before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity), and one in `simulationInit()`.
+In Commands v3 nothing calls a `Mechanism` every loop, so `Robot.java` does it, the same way as in [the arm tutorial's step 2](../arm/mechanism.md#update-it-every-loop), which explains each part. Every mechanism gets one line in `robotPeriodic()`, before [`scheduler.run()`](https://yams.yassrobotics.com/api-reference/java-reference/mechanisms/flywheel#run-supplier-less-than-t-greater-than-velocity), and one in `simulationStart()`.
 
-If your `Robot.java` already has `simulationInit()` and `startSimulation(...)` from the arm tutorial, add the following lines. If not, copy the whole `Robot.java` from the Commands v3 tab of [the complete file](motor-controllers.md#the-complete-file).
+If your `Robot.java` already has `simulationStart()` and `startSimulation(...)` from the arm tutorial, add the following lines. If not, copy the whole `Robot.java` from the Commands v3 tab of [the complete file](motor-controllers.md#the-complete-file).
 
 {% tabs %}
 {% tab title="Java, Commands v2" %}
@@ -380,7 +380,7 @@ public void periodic() {
   lowerMotor.updateTelemetry();
 }
 
-/** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+/** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
 public void simulationPeriodic() {
   // Runs each flywheel's physics simulation.
   upperMotor.simIterate();
@@ -401,7 +401,7 @@ final DoubleFlywheelMechanism doubleFlywheel = new DoubleFlywheelMechanism();
 // In robotPeriodic(), before scheduler.run():
 doubleFlywheel.periodic();
 
-// In simulationInit():
+// In simulationStart():
 startSimulation("Double Flywheel", doubleFlywheel::simulationPeriodic);
 ```
 {% endcode %}
@@ -617,7 +617,7 @@ public class DoubleFlywheelMechanism implements Mechanism {
     lowerMotor.updateTelemetry();
   }
 
-  /** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+  /** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
   public void simulationPeriodic() {
     // Runs each flywheel's physics simulation.
     upperMotor.simIterate();
@@ -666,7 +666,7 @@ public class Robot extends OpModeRobot {
 </strong><strong>  }
 </strong>
 <strong>  @Override
-</strong><strong>  public void simulationInit() {
+</strong><strong>  public void simulationStart() {
 </strong><strong>    // Runs once, when the simulation starts.
 </strong><strong>    // Run each mechanism's simulation in its own Notifier, every robot loop.
 </strong><strong>    startSimulation("Double Flywheel", doubleFlywheel::simulationPeriodic);

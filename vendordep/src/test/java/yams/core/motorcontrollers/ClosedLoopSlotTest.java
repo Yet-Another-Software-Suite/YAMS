@@ -5,7 +5,6 @@ package yams.core.motorcontrollers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assumptions.assumeFalse;
 import static org.wpilib.units.Units.KilogramSquareMeters;
 import static org.wpilib.units.Units.RPM;
 import static org.wpilib.units.Units.Rotations;
@@ -29,7 +28,7 @@ import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.wpilib.math.controller.SimpleMotorFeedforward;
 import org.wpilib.preferences.Preferences;
-import org.wpilib.simulation.RoboRioSim;
+import org.wpilib.simulation.SystemcoreSim;
 import yams.core.motorcontrollers.ClosedLoopCases.Controller;
 import yams.core.motorcontrollers.SmartMotorController.ClosedLoopControllerSlot;
 import yams.helpers.MockHardwareExtension;
@@ -48,7 +47,7 @@ public class ClosedLoopSlotTest {
   @BeforeEach
   void startTest() {
     MockHardwareExtension.beforeAll();
-    RoboRioSim.setVInVoltage(12.0);
+    SystemcoreSim.setVInVoltage(12.0);
   }
 
   @AfterEach
@@ -116,20 +115,10 @@ public class ClosedLoopSlotTest {
     }
   }
 
-  /**
-   * Velocity control gives the selected slot's kV times the setpoint.
-   *
-   * <p>REVLib's simulated SPARK only applies kV in its slot 0 (REVLib 2027.0.0-alpha-7), so the
-   * SPARK's other slots are skipped; see
-   * https://github.com/wpilibsuite/SystemcoreTesting/issues/425. {@link
-   * #gainsReachTheMatchingSparkSlot} checks those slots get the right kV.
-   */
+  /** Velocity control gives the selected slot's kV times the setpoint. */
   @ParameterizedTest(name = "{0} {1}")
   @MethodSource("controllersAndSlots")
   void velocityGainOfTheSelectedSlot(Controller controller, ClosedLoopControllerSlot slot) {
-    assumeFalse(
-        controller.isSpark() && slot != ClosedLoopControllerSlot.SLOT_0,
-        "REVLib's simulated SPARK only applies kV in slot 0");
     final double velocity = 1;
     final SmartMotorController smc = createForVelocity(controller, config("kV " + slot, controller, true));
     try {

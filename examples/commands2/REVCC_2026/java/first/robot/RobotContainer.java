@@ -12,7 +12,7 @@ import first.robot.subsystems.FeederSubsystem;
 import first.robot.subsystems.IntakeSubsystem;
 import first.robot.subsystems.ShooterSubsystem;
 import org.wpilib.command2.Command;
-import org.wpilib.command2.button.CommandNiDsXboxController;
+import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.command2.button.Trigger;
 import org.wpilib.tunable.Tunables;
 import yams.core.telemetry.enums.TelemetryVerbosity;
@@ -33,8 +33,8 @@ public class RobotContainer
   private final FeederSubsystem   m_feeder     = new FeederSubsystem();
 
   // The driver's controller
-  private final CommandNiDsXboxController m_driverController =
-      new CommandNiDsXboxController(OIConstants.kDriverControllerPort);
+  private final CommandXboxController m_driverController =
+      new CommandXboxController(OIConstants.kDriverControllerPort);
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer()
@@ -67,7 +67,7 @@ public class RobotContainer
    * {@link Trigger#Trigger(java.util.function.BooleanSupplier)} constructor with an arbitrary
    * predicate, or via the named factories in {@link
    * org.wpilib.command2.button.CommandGenericHID}'s subclasses for {@link
-   * CommandNiDsXboxController Xbox}/{@link org.wpilib.command2.button.CommandPS4Controller
+   * CommandXboxController Xbox}/{@link org.wpilib.command2.button.CommandPS4Controller
    * PS4} controllers or {@link org.wpilib.command2.button.CommandJoystick Flight
    * joysticks}.
    */
@@ -77,7 +77,7 @@ public class RobotContainer
     m_driverController.leftStick().whileTrue(m_robotDrive.setXCommand());
 
     // Start Button -> Zero swerve heading
-    m_driverController.start().onTrue(m_robotDrive.zeroHeadingCommand());
+    m_driverController.menu().onTrue(m_robotDrive.zeroHeadingCommand());
 
     // Right Trigger -> Run fuel intake
     m_driverController

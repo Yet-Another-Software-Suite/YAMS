@@ -94,7 +94,7 @@ public class FeederMechanism implements Mechanism {
     feederRoller.updateTelemetry();
   }
 
-  /** Steps the YAMS simulation. Run in its own Notifier, started in {@link first.robot.Robot#simulationInit()}. */
+  /** Steps the YAMS simulation. Run in its own Notifier, started in {@link first.robot.Robot#simulationStart()}. */
   public void simulationPeriodic() {
     feederRoller.simIterate();
   }

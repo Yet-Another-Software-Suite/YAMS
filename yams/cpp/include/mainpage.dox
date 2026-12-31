@@ -76,7 +76,7 @@
  *     .WithStatorCurrentLimit(40_amps);
  *
  * auto motor = std::make_unique<motorcontrollers::local::SparkWrapper>(
- *     spark, frc::DCMotor::NEO(1), motorConfig);
+ *     spark, frc::DCMotor::Neo(1), motorConfig);
  *
  * // Build an elevator
  * auto elevatorConfig = mechanisms::config::ElevatorConfig{}

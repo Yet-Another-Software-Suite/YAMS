@@ -167,7 +167,7 @@ public Command home() {
 
 1. Deploy, open the `ArmLowerSwitch` sensor under NetworkTables, and press the switch by hand. `Pressed` should be `true` only while you press it.
 2. Run `home()` (or move the arm onto the switch). The arm should stop at the switch and its angle should read -10 degrees.
-3. In simulation, the arm should read -10 degrees each time it reaches the lower hard stop (except with a SPARK; see the last pitfall).
+3. In simulation, the arm should read -10 degrees each time it reaches the lower hard stop.
 
 ## Common pitfalls
 
@@ -227,10 +227,6 @@ A `Sensor`'s simulated values only apply when its field is read. A trigger reads
 ### Two devices share a Smart IO port
 
 A duty cycle absolute encoder, such as a Through Bore Encoder on the SystemCore, also uses a Smart IO port. Give each switch and each encoder its own port.
-
-### A SPARK does not home in simulation
-
-In REVLib 2027.0.0-alpha-7, the simulated SPARK sets its encoder back to its own position on the next loop, whatever sets it. The switches are still pressed at the hard stops in simulation, but [`setEncoderPosition`](https://yams.yassrobotics.com/api-reference/java-reference/motor-controllers/smart-motor-controller#encoder) does not change the simulated SPARK's encoder. Homing a real SPARK is not affected.
 
 ## If it did not work
 

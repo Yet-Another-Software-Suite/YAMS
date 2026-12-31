@@ -42,7 +42,7 @@ public class Agitator extends SubsystemBase {
         .withMomentOfInertia(Inches.of(4), Pounds.of(1))
         .withTelemetry("AgitatorMotor", TelemetryVerbosity.LOW);
 
-    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNEO(1), motorConfig);
+    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNeo(1), motorConfig);
 
     private final FlyWheel agitator = new FlyWheel(new FlyWheelConfig()
         .withTelemetry("Agitator", TelemetryVerbosity.HIGH),

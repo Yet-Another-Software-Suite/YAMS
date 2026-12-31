@@ -71,7 +71,7 @@ SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
     .withZeroPower(MotorMode.BRAKE);
 
 SparkMax spark = new SparkMax(CANPort.CAN_S0, 1, MotorType.kBrushless);
-SmartMotorController smc = new SparkWrapper(spark, DCMotor.getNEO(1), motorConfig);
+SmartMotorController smc = new SparkWrapper(spark, DCMotor.getNeo(1), motorConfig);
 ```
 
 ## REV SparkFlex
@@ -108,7 +108,7 @@ SmartMotorControllerConfig motorConfig = new SmartMotorControllerConfig(this)
     .withZeroPower(MotorMode.BRAKE);
 
 Nova nova = new Nova(0, 1, MotorType.NEO); // CAN bus 0, CAN ID 1
-SmartMotorController smc = new NovaWrapper(nova, DCMotor.getNEO(1), motorConfig);
+SmartMotorController smc = new NovaWrapper(nova, DCMotor.getNeo(1), motorConfig);
 ```
 
 Any other vendor config type throws a `SmartMotorControllerConfigurationException`.

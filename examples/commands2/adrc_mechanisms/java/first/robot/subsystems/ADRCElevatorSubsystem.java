@@ -12,6 +12,8 @@ import static org.wpilib.units.Units.Volts;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.config.SignalsConfig;
+import com.revrobotics.spark.config.SparkMaxConfig;
 import first.robot.Constants;
 import java.util.Optional;
 import org.wpilib.command2.Command;
@@ -48,7 +50,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 public class ADRCElevatorSubsystem extends SubsystemBase {
   /** 3:1 then 4:1, 12 motor rotations per sprocket rotation. */
   private static final MechanismGearing GEARING = new MechanismGearing(GearBox.fromReductionStages(3, 4));
-  private static final DCMotor MOTOR = DCMotor.getNEO(1);
+  private static final DCMotor MOTOR = DCMotor.getNeo(1);
   /** A 22 tooth sprocket on 1/4 in pitch chain moves the carriage 5.5 in per rotation. */
   private static final Distance CIRCUMFERENCE = Inches.of(0.25).times(22);
 
@@ -57,6 +59,11 @@ public class ADRCElevatorSubsystem extends SubsystemBase {
       MOTOR,
       new SmartMotorControllerConfig(this)
           .withControlMode(ControlMode.CLOSED_LOOP)
+          // The ADRC runs on the SystemCore, on what the SPARK last sent. A SPARK sends its encoder every 20 ms
+          // unless told otherwise, which is too old for the ADRC to settle on.
+          .withVendorConfig(new SparkMaxConfig().apply(new SignalsConfig()
+              .primaryEncoderPositionPeriodMs(5)
+              .primaryEncoderVelocityPeriodMs(5)))
           // The ADRC takes the place of kP, kI, kD and the feedforward.
           .withADRCController(new ADRCConfig()
               // First order on position, with b0 its speed per volt from the motor, gearing and sprocket.

@@ -47,8 +47,8 @@ public class DriveTrain extends SubsystemBase {
       .withTelemetry("RightDrive", TelemetryVerbosity.HIGH)
       .withFollowers(Pair.of(rightRear, false));
 
-  private final SmartMotorController left = new SparkWrapper(leftFront, DCMotor.getNEO(2), leftConfig);
-  private final SmartMotorController right = new SparkWrapper(rightFront, DCMotor.getNEO(2), rightConfig);
+  private final SmartMotorController left = new SparkWrapper(leftFront, DCMotor.getNeo(2), leftConfig);
+  private final SmartMotorController right = new SparkWrapper(rightFront, DCMotor.getNeo(2), rightConfig);
 
   /** Creates a new DriveTrain. */
   public DriveTrain() {

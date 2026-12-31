@@ -20,7 +20,7 @@ TalonFXSWrapper(TalonFXS talonFXS, DCMotor motor, SmartMotorControllerConfig<?> 
 | TalonFX (Kraken X60)          | [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html)  | `DCMotor.getKrakenX60(1)`                          |
 | TalonFX (Falcon 500)          | [`TalonFXWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXWrapper.html)  | `DCMotor.getFalcon500(1)`                          |
 | TalonFXS (Minion)             | [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) | `DCMotor.getMinion(1)`, driven as `Minion_JST`     |
-| TalonFXS (NEO)                | [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) | `DCMotor.getNEO(1)`, driven as `NEO_JST`           |
+| TalonFXS (NEO)                | [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) | `DCMotor.getNeo(1)`, driven as `NEO_JST`           |
 | TalonFXS (NEO 550)            | [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) | `DCMotor.getNeo550(1)`, driven as `NEO550_JST`     |
 | TalonFXS (NEO Vortex)         | [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) | `DCMotor.getNeoVortex(1)`, driven as `VORTEX_JST`  |
 | TalonFXS (Thrifty Pulsar 775) | [`TalonFXSWrapper`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/remote/TalonFXSWrapper.html) | [`YMotors.getThriftyPulsar(1)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/YMotors.html#getThriftyPulsar%28int%29), driven as `NEO_JST` |
@@ -67,7 +67,7 @@ SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
     .withVendorConfig(talonConfig)
     .withExternalEncoder(candi)
     .withUseExternalFeedbackEncoder(true)
-    .withGearing(new MechanismGearing(GearBox.fromRatio(10.0)));
+    .withGearing(new MechanismGearing(GearBox.fromReductionStages(10.0)));
 
 SmartMotorController motor = new TalonFXWrapper(
     new TalonFX(5, new CANBus(CANPort.CAN_S0)),
@@ -91,7 +91,7 @@ SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
     .withVendorConfig(talonSConfig)
     .withExternalEncoder(candi)
     .withUseExternalFeedbackEncoder(true)
-    .withGearing(new MechanismGearing(GearBox.fromRatio(10.0)));
+    .withGearing(new MechanismGearing(GearBox.fromReductionStages(10.0)));
 
 SmartMotorController motor = new TalonFXSWrapper(
     new TalonFXS(6, new CANBus(CANPort.CAN_S0)),

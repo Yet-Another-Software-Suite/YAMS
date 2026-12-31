@@ -91,7 +91,7 @@ public class Pivot extends SmartPositionalMechanism {
       if (smc.getConfig().getStartingPosition().get().lt(config.getLowerHardLimit().get()) || smc.getConfig().getStartingPosition().get().gt(config.getUpperHardLimit().get())) {
         throw new PivotConfigurationException("Pivot starting angle is outside hard limits", "Cannot create simulation.", "SmartMotorControllerConfig.withStartingPosition(Angle)");
       }
-      m_dcmotorSim = Optional.of(new DCMotorSim(Models.singleJointedArmFromPhysicalConstants(dcMotor, smc.getConfig().getMOI(), smc.getConfig().getGearing().getMechanismToRotorRatio()), dcMotor));
+      m_dcmotorSim = Optional.of(new DCMotorSim(Models.angularPositionFromPhysicalConstants(dcMotor, smc.getConfig().getMOI(), smc.getConfig().getGearing().getMechanismToRotorRatio()), dcMotor));
 
       m_smc.setMechanismSimSupplier(new DCMotorSimSupplier(m_dcmotorSim.get(), smc));
       // Start the simulated pivot where the motor controller starts, as the arm's and elevator's
@@ -207,19 +207,19 @@ public class Pivot extends SmartPositionalMechanism {
       m_smc.getSimSupplier().get().updateSimState();
       m_smc.simIterate();
       m_smc.getSimSupplier().get().starveUpdateSim();
-      // The DCMotorSim has no hard stops, so a pivot that reaches one is put back on it and stopped,
+      // The DCMotorSim has no hard stops, so a pivot that reaches one is stopped and put back on it,
       // as a real hard stop stops it. A hard stop stops the pivot where it really is, which the
       // encoder can lag. A pivot that wraps continuously, such as a turret on a slip ring, has no
       // hard stops: its hard limits are the range it wraps over.
       Angle simulatedPosition = m_smc.getSimSupplier().get().getMechanismPosition();
       boolean hasHardStops = !m_smc.getConfig().isWrappingContinuous();
       if (hasHardStops && m_config.getLowerHardLimit().isPresent() && m_dcmotorSim.get().getAngularVelocity() < 0 && simulatedPosition.lt(m_config.getLowerHardLimit().get())) {
-        m_smc.setEncoderPosition(m_config.getLowerHardLimit().get());
         m_dcmotorSim.get().setAngularVelocity(0);
+        m_smc.setEncoderPosition(m_config.getLowerHardLimit().get());
       }
       if (hasHardStops && m_config.getUpperHardLimit().isPresent() && m_dcmotorSim.get().getAngularVelocity() > 0 && simulatedPosition.gt(m_config.getUpperHardLimit().get())) {
-        m_smc.setEncoderPosition(m_config.getUpperHardLimit().get());
         m_dcmotorSim.get().setAngularVelocity(0);
+        m_smc.setEncoderPosition(m_config.getUpperHardLimit().get());
       }
       visualizationUpdate();
     }

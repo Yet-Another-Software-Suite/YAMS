@@ -16,11 +16,12 @@ Checks a mechanism that starts at 30° instead of 0°, on every motor controller
     * a CANcoder and a CANdi on each Talon
     * a Nova's absolute encoder, and a Thrifty CAN Encoder on a Nova
     * an A301's own encoder
-* Each case runs under a PID, a trapezoidal profile, an exponential profile and an LQR, behind 12:1 gearing: 80 cases in all.
+* Each case runs under a PID, a trapezoidal profile, an exponential profile and an LQR, behind 12:1 gearing: 80 cases in all, 4 of which a simulated SPARK does not support.
 
 ## Tests
 
-* **`startsAwayFromZero`**: runs on all 80 cases.
+* **`detachedEncoderFeedbackIsUnsupportedInSimulation`**: A SPARK reading its encoder over CAN, under a PID or a trapezoidal profile, throws an `UnsupportedOperationException` in simulation, as REVLib does not simulate the encoder in Java yet ([#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365)). 4 cases.
+* **`startsAwayFromZero`**: runs on the other 76 cases.
   1. After 0.5 seconds without a setpoint, the simulated mechanism, the mechanism reading and the external encoder reading (if any) are all within 5° of 30°.
   2. After 2.5 seconds driving to 100°, the simulated mechanism is within 5° of 100° without wrapping. So it moved 70°, not a full extra rotation. The mechanism and encoder readings are within 5° of 100° too.
 

@@ -20,7 +20,8 @@ import java.util.OptionalDouble;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 import org.wpilib.framework.RobotBase;
-import org.wpilib.driverstation.internal.DriverStationBackend;
+import org.wpilib.driverstation.DriverStationErrors;
+import org.wpilib.driverstation.RobotState;
 import org.wpilib.math.controller.ArmFeedforward;
 import org.wpilib.math.controller.ElevatorFeedforward;
 import org.wpilib.math.controller.PIDController;
@@ -75,7 +76,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  * SmartMotorControllerConfig config = new SmartMotorControllerConfig()
  *     .withClosedLoopController(0.1,0,0).withFeedforward(new
  * SimpleMotorFeedforward(0.05,0,0)).withStatorCurrentLimit(Amps.of(40)); SmartMotorController motor
- * = new SparkWrapper( new SparkMax(1, MotorType.kBrushless), DCMotor.getNEO(1), config);
+ * = new SparkWrapper( new SparkMax(1, MotorType.kBrushless), DCMotor.getNeo(1), config);
  *
  * // Use directly for duty-cycle or voltage control:
  * motor.setDutyCycle(0.5);
@@ -96,14 +97,14 @@ public abstract class SmartMotorController {
   /** {@link ClosedLoopControllerSlot} for the closed loop controller. */
   protected ClosedLoopControllerSlot m_slot = ClosedLoopControllerSlot.SLOT_0;
 
-  /** Exponential profile for the closed loop controller. */
-  protected Optional<ExponentialProfile> m_expoProfile = Optional.empty();
+  /** Exponential profile constraints for the closed loop controller. */
+  protected Optional<ExponentialProfile.Constraints> m_expoProfile = Optional.empty();
 
   /** Exponential profile state for the closed loop controller. */
   protected Optional<ExponentialProfile.State> m_expoState = Optional.empty();
 
-  /** Trapezoidal profile for the closed loop controller. */
-  protected Optional<TrapezoidProfile> m_trapezoidProfile = Optional.empty();
+  /** Trapezoidal profile constraints for the closed loop controller. */
+  protected Optional<TrapezoidProfile.Constraints> m_trapezoidProfile = Optional.empty();
 
   /** Trapezoidal profile state for the closed loop controller. */
   protected Optional<TrapezoidProfile.State> m_trapState = Optional.empty();
@@ -562,7 +563,7 @@ public abstract class SmartMotorController {
       return;
     }
 
-    if (!DriverStationBackend.isEnabled()) {
+    if (!RobotState.isEnabled()) {
       // A disabled robot's motors get no power, so the mechanism can move, such as an arm falling.
       // Follow it, so the loop starts from where it is once the robot is enabled, rather than
       // from where it was.
@@ -578,21 +579,30 @@ public abstract class SmartMotorController {
                                     : getMechanismPosition();
     m_lastClosedLoopMechanismPosition = Optional.of(mechanismPosition);
 
-    if (setpointPosition.isPresent()) {
+    // Read the setpoint once, and use only these below: setPosition() and setVelocity() change it from
+    // another thread. When a first setpoint arrived part way through, this threw, which ended the
+    // thread that runs the closed loop.
+    final Optional<AngularVelocity> setpointVelocity = this.setpointVelocity;
+    final Optional<Force> setpointFeedforwardForce = this.setpointFeedforwardForce;
+    Optional<Angle> limitedSetpoint = this.setpointPosition;
+    if (limitedSetpoint.isPresent()) {
       if (mechLowerLimit.isPresent()) {
-        if (setpointPosition.get().lt(mechLowerLimit.get())) {
-          DriverStationBackend.reportWarning("[WARNING] Setpoint is lower than Mechanism " + (m_config.getTelemetryName().isPresent() ? m_config.getTelemetryName().get() : "Unnamed smart motor") + " lower limit, changing setpoint to lower limit.",
+        if (limitedSetpoint.get().lt(mechLowerLimit.get())) {
+          DriverStationErrors.reportWarning("[WARNING] Setpoint is lower than Mechanism " + (m_config.getTelemetryName().isPresent() ? m_config.getTelemetryName().get() : "Unnamed smart motor") + " lower limit, changing setpoint to lower limit.",
               false);
-          setpointPosition = mechLowerLimit;
+          limitedSetpoint = mechLowerLimit;
+          this.setpointPosition = limitedSetpoint;
         }
       }
       if (mechUpperLimit.isPresent()) {
-        if (setpointPosition.get().gt(mechUpperLimit.get())) {
-          DriverStationBackend.reportWarning("[WARNING] Setpoint is higher than Mechanism " + (m_config.getTelemetryName().isPresent() ? getName() : "Unnamed smart motor") + " upper limit, changing setpoint to upper limit.", false);
-          setpointPosition = mechUpperLimit;
+        if (limitedSetpoint.get().gt(mechUpperLimit.get())) {
+          DriverStationErrors.reportWarning("[WARNING] Setpoint is higher than Mechanism " + (m_config.getTelemetryName().isPresent() ? getName() : "Unnamed smart motor") + " upper limit, changing setpoint to upper limit.", false);
+          limitedSetpoint = mechUpperLimit;
+          this.setpointPosition = limitedSetpoint;
         }
       }
     }
+    final Optional<Angle> setpointPosition = limitedSetpoint;
 
     // With continuous wrapping, go to the equivalent setpoint nearest the current position, so the
     // motion profile and the closed loop controller take the short way around.
@@ -617,11 +627,13 @@ public abstract class SmartMotorController {
       if (m_expoProfile.isPresent()) {
         var now = m_expoState.orElse(new ExponentialProfile.State(position, velocity));
         profileNow.set(new ADRCController.Reference(now.position, now.velocity));
-        nextExpoState.set(m_expoProfile.get().calculate(loopTime, now, new ExponentialProfile.State(setpoint, 0)));
+        var next = ExponentialProfile.generate(m_expoProfile.get(), now, new ExponentialProfile.State(setpoint, 0)).sampleAt(loopTime);
+        nextExpoState.set(new ExponentialProfile.State(next.position, next.velocity));
       } else if (m_trapezoidProfile.isPresent()) {
         var now = m_trapState.orElse(new TrapezoidProfile.State(position, velocity));
         profileNow.set(new ADRCController.Reference(now.position, now.velocity));
-        nextTrapState.set(m_trapezoidProfile.get().calculate(loopTime, now, new TrapezoidProfile.State(setpoint, 0)));
+        var next = TrapezoidProfile.generate(m_trapezoidProfile.get(), now, new TrapezoidProfile.State(setpoint, 0)).sampleAt(loopTime);
+        nextTrapState.set(new TrapezoidProfile.State(next.position, next.velocity));
       }
     } else if (setpointVelocity.isPresent()) {
       var setpoint = setpointVelocity.get().in(RotationsPerSecond);
@@ -638,7 +650,8 @@ public abstract class SmartMotorController {
         // TODO: 2027, Derive acceleration from SMCs
         var now = m_trapState.orElse(new TrapezoidProfile.State(velocity, 0));
         profileNow.set(new ADRCController.Reference(now.position, now.velocity));
-        nextTrapState.set(m_trapezoidProfile.get().calculate(loopTime, now, new TrapezoidProfile.State(setpoint, 0)));
+        var next = TrapezoidProfile.generate(m_trapezoidProfile.get(), now, new TrapezoidProfile.State(setpoint, 0)).sampleAt(loopTime);
+        nextTrapState.set(new TrapezoidProfile.State(next.position, next.velocity));
         velocityTrapezoidalProfile.set(true);
       }
     }
@@ -730,7 +743,7 @@ public abstract class SmartMotorController {
       final double kVVoltsPerRadianPerSecond = armFeedforwardPerRotation.getKv() * Radians.of(1).in(Rotations);
       final double kAVoltsPerRadianPerSecondSquared = armFeedforwardPerRotation.getKa() * Radians.of(1).in(Rotations);
       final var ff = new ArmFeedforward(armFeedforwardPerRotation.getKs(), armFeedforwardPerRotation.getKg(),
-                                        kVVoltsPerRadianPerSecond, kAVoltsPerRadianPerSecondSquared, armFeedforwardPerRotation.getDt());
+                                        kVVoltsPerRadianPerSecond, kAVoltsPerRadianPerSecondSquared);
       var profiled = (m_expoProfile.isPresent() || m_trapezoidProfile.isPresent()) && setpointPosition.isPresent();
       if (profiled && !velocityTrapezoidalProfile.get()) {
         var currentVelocitySetpoint = RotationsPerSecond.of(m_trapState.isPresent() ? m_trapState.get().velocity : (m_expoState.isPresent() ? m_expoState.get().velocity : 0.0));

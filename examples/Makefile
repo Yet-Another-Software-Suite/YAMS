@@ -13,15 +13,35 @@ GENERATED_DIR := $(EXAMPLES_DIR)/generated
 find-examples = $(shell find $(1) -maxdepth 1 -mindepth 1 -type d \
 	-not -name 'generated' -not -name '*cpp*' \
 	| xargs -I{} bash -c '[ -d {}/java ] && basename {}' | sort)
-EXAMPLE_PROJECTS := $(call find-examples,$(COMMANDS2_DIR))
-EXAMPLE3_PROJECTS := $(addprefix commands3-,$(call find-examples,$(COMMANDS3_DIR)))
+ALL_EXAMPLE_PROJECTS := $(call find-examples,$(COMMANDS2_DIR))
+ALL_EXAMPLE3_PROJECTS := $(addprefix commands3-,$(call find-examples,$(COMMANDS3_DIR)))
+# Examples that cannot build on WPILib's beta until their vendor libraries have beta vendordeps.
+# Each vendor's PR removes its examples from these lists.
+
+# Need ThriftyLib
+DISABLED_THRIFTYLIB := nova_arm \
+	commands3-nova_arm
+
+# LimelightLib, PathPlannerLib and ChoreoLib have no beta vendordeps yet
+DISABLED_NO_BETA := 2026_Camber \
+	BroncBotz_2025 \
+	BroncBotz_2026 \
+	WCPCC_2026 \
+	commands3-2026_Camber \
+	commands3-BroncBotz_2025 \
+	commands3-BroncBotz_2026 \
+	commands3-WCPCC_2026
+
+DISABLED_PROJECTS := $(DISABLED_THRIFTYLIB) $(DISABLED_NO_BETA)
+EXAMPLE_PROJECTS := $(filter-out $(DISABLED_PROJECTS),$(ALL_EXAMPLE_PROJECTS))
+EXAMPLE3_PROJECTS := $(filter-out $(DISABLED_PROJECTS),$(ALL_EXAMPLE3_PROJECTS))
 # Examples with their own unit tests (a test/ folder). Their tests simulate devices, so CI builds
 # each one in its own job; the examples without tests are built together.
 TESTED_PROJECTS := $(foreach proj,$(EXAMPLE_PROJECTS),$(if $(wildcard $(COMMANDS2_DIR)/$(proj)/test),$(proj))) \
 	$(foreach proj,$(EXAMPLE3_PROJECTS),$(if $(wildcard $(COMMANDS3_DIR)/$(patsubst commands3-%,%,$(proj))/test),$(proj)))
 UNTESTED_PROJECTS := $(filter-out $(TESTED_PROJECTS),$(EXAMPLE_PROJECTS) $(EXAMPLE3_PROJECTS))
 
-.PHONY: all examples build build-one build-untested list list-tested clean simulate $(EXAMPLE_PROJECTS) $(EXAMPLE3_PROJECTS)
+.PHONY: all examples build build-one build-untested list list-tested list-skipped clean simulate $(EXAMPLE_PROJECTS) $(EXAMPLE3_PROJECTS)
 
 all: examples
 
@@ -40,10 +60,14 @@ list:
 
 # The example targets with their own unit tests, one per line, so CI can build each in its own job.
 list-tested:
-	@printf '%s\n' $(TESTED_PROJECTS)
+	@$(if $(strip $(TESTED_PROJECTS)),printf '%s\n' $(TESTED_PROJECTS),true)
+
+# The examples that cannot build yet, one per line.
+list-skipped:
+	@$(if $(strip $(DISABLED_PROJECTS)),printf '%s\n' $(DISABLED_PROJECTS),true)
 
 # Generate and build every example without its own unit tests.
-build-untested:
+build-untested: list-skipped
 	@for proj in $(UNTESTED_PROJECTS); do \
 		echo "Building $$proj..."; \
 		$(MAKE) --no-print-directory build-one EXAMPLE=$$proj || exit 1; \
@@ -61,7 +85,7 @@ simulate: examples
 	@for dir in $(GENERATED_DIR)/*/; do \
 		echo "Simulating $$dir..."; \
 		chmod +x "$$dir/gradlew"; \
-		(cd "$$dir" && ./gradlew simulateJava) || exit 1; \
+		(cd "$$dir" && ./gradlew run) || exit 1; \
 	done
 
 clean:

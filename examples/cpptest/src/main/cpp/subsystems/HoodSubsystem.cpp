@@ -54,7 +54,7 @@ HoodSubsystem::HoodSubsystem() {
 
   // emplace() deferred until here so m_hoodMotor is fully constructed before we take its address.
   // MotorArrangement::NEO selects the NEO brushless commutation profile inside the TalonFXS.
-  m_motor.emplace(&m_hoodMotor, wpi::math::DCMotor::NEO(1), TalonFXSWrapper::MotorArrangement::NEO,
+  m_motor.emplace(&m_hoodMotor, wpi::math::DCMotor::Neo(1), TalonFXSWrapper::MotorArrangement::NEO,
                   &m_motorConfig);
 
   // PivotConfig wires the motor controller to the Pivot mechanism.  WithMin/MaxAngle here are

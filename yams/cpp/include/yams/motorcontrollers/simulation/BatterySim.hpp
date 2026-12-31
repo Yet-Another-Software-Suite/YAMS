@@ -20,7 +20,7 @@ namespace yams::motorcontrollers::simulation {
  * Each simulated mechanism should call CalculateVoltage() every simulation iteration with a
  * stable, unique identity (e.g. the address of its SimSupplier instance) and its own current
  * draw. The result accounts for the combined current draw of every registered mechanism, and
- * should be fed into wpi::sim::RoboRioSim::SetVInVoltage().
+ * should be fed into wpi::sim::SystemcoreSim::SetVInVoltage().
  *
  * Thread safe: every method locks one shared mutex, so mechanisms can run their simulation in
  * their own wpi::Notifier while sharing the one battery. BatteryVoltage and BatteryResistance are

@@ -27,7 +27,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  *     .withMechanismUpperLimit(Degrees.of(90))
  *     .withMechanismLowerLimit(Degrees.of(-10));
  * SmartMotorController motor = new SparkWrapper(
- *     new SparkMax(1, MotorType.kBrushless), DCMotor.getNEO(1), motorConfig);
+ *     new SparkMax(1, MotorType.kBrushless), DCMotor.getNeo(1), motorConfig);
  *
  * // Build the arm config and mechanism
  * ArmConfig config = new ArmConfig()

@@ -30,7 +30,7 @@ package yams.core.exceptions;
  *
  * <pre>{@code
  * FlyWheelConfig config = new FlyWheelConfig()
- *     .withSmartMotorController(SmartMotorController.create(SPARK_MAX, DCMotor.getNEO(1)))
+ *     .withSmartMotorController(SmartMotorController.create(SPARK_MAX, DCMotor.getNeo(1)))
  *     .withDiameter(Inches.of(4))
  *     .withMass(Pounds.of(0.5));
  * FlyWheel flyWheel = new FlyWheel(config);

@@ -12,7 +12,7 @@ import first.robot.mechanisms.IntakeLauncherMechanism;
 import java.util.ArrayList;
 import java.util.List;
 import org.wpilib.command3.Scheduler;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.system.Notifier;
 
@@ -35,11 +35,11 @@ public class Robot extends OpModeRobot {
   public final FuelCommands fuel = new FuelCommands(feeder, intakeLauncher);
 
   // The driver's controller
-  public final CommandNiDsXboxController driverController = new CommandNiDsXboxController(
+  public final CommandXboxController driverController = new CommandXboxController(
       DRIVER_CONTROLLER_PORT);
 
   // The operator's controller
-  public final CommandNiDsXboxController operatorController = new CommandNiDsXboxController(
+  public final CommandXboxController operatorController = new CommandXboxController(
       OPERATOR_CONTROLLER_PORT);
 
   /**
@@ -77,7 +77,7 @@ public class Robot extends OpModeRobot {
    * {@code simulationPeriodic()} on the main robot loop.
    */
   @Override
-  public void simulationInit() {
+  public void simulationStart() {
     startSimulation("Drive", drive::simulationPeriodic);
     startSimulation("Feeder", feeder::simulationPeriodic);
     startSimulation("Intake Launcher", intakeLauncher::simulationPeriodic);

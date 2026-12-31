@@ -31,18 +31,18 @@ Plug each encoder's A and B wires into two DIO ports on the SystemCore. Write do
 {% endstep %}
 
 {% step %}
-### Create an `Encoder` for each pod
+### Create a `QuadratureEncoder` for each pod
 
-WPILib's `Encoder` reads a quadrature encoder. Its arguments are the A port, the B port, whether to reverse it, and the encoding type:
+WPILib's `QuadratureEncoder` reads a quadrature encoder. Its arguments are the A port, the B port, whether to reverse it, and the encoding type:
 
 ```java
 import org.wpilib.hardware.discrete.CounterBase.EncodingType;
-import org.wpilib.hardware.rotation.Encoder;
+import org.wpilib.hardware.rotation.QuadratureEncoder;
 
 // A on DIO 0, B on DIO 1.
-private final Encoder xEncoder = new Encoder(0, 1, false, EncodingType.X4);
+private final QuadratureEncoder xEncoder = new QuadratureEncoder(0, 1, false, EncodingType.X4);
 // A on DIO 2, B on DIO 3.
-private final Encoder yEncoder = new Encoder(2, 3, false, EncodingType.X4);
+private final QuadratureEncoder yEncoder = new QuadratureEncoder(2, 3, false, EncodingType.X4);
 ```
 
 `EncodingType.X4`, the default, counts the rising and falling edges of both signals, for four times the resolution of `X1`. Use it unless the encoder's signals are too noisy for it.
@@ -60,7 +60,7 @@ YAMS reads each pod's `getDistance()` in meters. The distance per pulse is the p
 private static final Distance POD_WHEEL_DIAMETER = Millimeters.of(32);
 private static final double POD_PULSES_PER_REVOLUTION = 500;
 
-for (Encoder encoder : new Encoder[] {xEncoder, yEncoder}) {
+for (QuadratureEncoder encoder : new QuadratureEncoder[] {xEncoder, yEncoder}) {
   encoder.setDistancePerPulse(Math.PI * POD_WHEEL_DIAMETER.in(Meters) / POD_PULSES_PER_REVOLUTION);
 }
 ```
@@ -73,7 +73,7 @@ Measure the pod wheel: pod wheels come in different sizes. Pulses per revolution
 {% step %}
 ### Check each pod's direction
 
-The X pod must count up when the robot moves forward, and the Y pod when it moves left. Push the robot each way and watch `getDistance()`. For a pod that counts the wrong way, pass `true` as its third argument, `new Encoder(2, 3, true, EncodingType.X4)`, or call `setReverseDirection(true)`.
+The X pod must count up when the robot moves forward, and the Y pod when it moves left. Push the robot each way and watch `getDistance()`. For a pod that counts the wrong way, pass `true` as its third argument, `new QuadratureEncoder(2, 3, true, EncodingType.X4)`, or call `setReverseDirection(true)`.
 
 **Check it:** pushing forward makes the X pod count up, and pushing left makes the Y pod count up.
 {% endstep %}
@@ -96,7 +96,7 @@ yEncoder.setRateWindow(20);
 {% step %}
 ### Give the pods to the drive
 
-Measure where each pod's wheel touches the floor, from the robot's center (X forward, Y left), and give the drive each pod's `Encoder` and location:
+Measure where each pod's wheel touches the floor, from the robot's center (X forward, Y left), and give the drive each pod's `QuadratureEncoder` and location:
 
 ```java
 import yams.core.mechanisms.mecanum.OdometryPods;
@@ -135,7 +135,7 @@ Without a gyro the drive leaves out its `gyro` telemetry. Anti-tipping and [`wit
 
 ## In simulation
 
-YAMS moves each pod's encoder with WPILib's `EncoderSim`, by how far its spot on the simulated robot moved, and sets its rate. The encoders count as they would on the robot, so `getDistance()` and `getRate()` work in simulation too.
+YAMS moves each pod's encoder with WPILib's `QuadratureEncoderSim`, by how far its spot on the simulated robot moved, and sets its rate. The encoders count as they would on the robot, so `getDistance()` and `getRate()` work in simulation too.
 
 ## If it did not work
 

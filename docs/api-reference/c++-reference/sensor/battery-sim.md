@@ -8,7 +8,7 @@
 
 1. Every simulated `SmartMotorController` registers its own supply current draw here every loop. That's through its `ArmSimSupplier`, `ElevatorSimSupplier` or `DCMotorSimSupplier`, or straight from `SparkWrapper`/`NovaWrapper`/`A301Wrapper`/`TalonFXWrapper`/`TalonFXSWrapper`.
 2. `BatterySim` combines every mechanism's current draw into one loaded voltage, with `wpi::sim::BatterySim::Calculate`.
-3. The sim suppliers write it to the simulated input voltage (`wpi::sim::RoboRioSim::SetVInVoltage(...)`).
+3. The sim suppliers write it to the simulated input voltage (`wpi::sim::SystemcoreSim::SetVInVoltage(...)`).
 
 So the voltage sag reflects the whole robot's load, not just one mechanism alone.
 
@@ -169,7 +169,7 @@ Robot::Robot() {
       18.0, wpi::units::volt_t{12.9}, wpi::units::ohm_t{0.020});
 }
 
-void Robot::UtilityInit() {
+void Robot::UtilityStart() {
   // Start every test run from a full charge.
   yams::motorcontrollers::simulation::BatterySim::ResetDischarge();
 }

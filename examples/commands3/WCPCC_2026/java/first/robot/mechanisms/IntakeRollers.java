@@ -102,7 +102,7 @@ public class IntakeRollers implements Mechanism {
         rollers.updateTelemetry();
     }
 
-    /** Run in its own Notifier, started in {@code Robot.simulationInit()}. */
+    /** Run in its own Notifier, started in {@code Robot.simulationStart()}. */
     public void simulationPeriodic() {
         rollers.simIterate();
     }

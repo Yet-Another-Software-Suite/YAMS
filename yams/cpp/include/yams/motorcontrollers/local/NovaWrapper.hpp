@@ -67,7 +67,7 @@ namespace yams::motorcontrollers::local {
  *     .WithClosedLoopMode()
  *     .WithTelemetry("ArmMotor", SmartMotorControllerConfig::TelemetryVerbosity::HIGH);
  *
- * m_smc.emplace(&m_nova, wpi::math::DCMotor::NEO(1), &m_cfg);
+ * m_smc.emplace(&m_nova, wpi::math::DCMotor::Neo(1), &m_cfg);
  * @endcode
  */
 class NovaWrapper : public SmartMotorController {

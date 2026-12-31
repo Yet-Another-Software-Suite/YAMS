@@ -2,7 +2,7 @@
   "fileName": "yams.json",
   "name": "Yet Another Mechanism System",
   "version": "${version}",
-  "wpilibYear": "2027_alpha7",
+  "wpilibVersion": "2027.1-1",
   "uuid": "${uuid}",
   "mavenUrls": [
     "https://cdn.yassrobotics.com/"

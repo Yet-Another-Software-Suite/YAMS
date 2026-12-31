@@ -39,7 +39,7 @@ ADRCShooterSubsystem::ADRCShooterSubsystem() {
       .WithStatorCurrentLimit(40_A)
       .WithTelemetry("ShooterMotor", Cfg::TelemetryVerbosity::HIGH);
 
-  m_motor.emplace(&m_shooterMotor, wpi::math::DCMotor::NEO(1), &m_motorConfig);
+  m_motor.emplace(&m_shooterMotor, wpi::math::DCMotor::Neo(1), &m_motorConfig);
 
   m_shooterConfig.WithRollerDiameter(4_in).WithTelemetryName("ADRCShooter");
   m_shooter.emplace(&m_shooterConfig, &m_motor.value());

@@ -35,7 +35,7 @@
  *     .withClosedLoopController(4, 0, 0)
  *     .withContinuousWrapping(Rotations.of(-0.5), Rotations.of(0.5));
  * SmartMotorController motor = new SparkWrapper(
- *     new SparkMax(5, MotorType.kBrushless), DCMotor.getNEO(1), config);
+ *     new SparkMax(5, MotorType.kBrushless), DCMotor.getNeo(1), config);
  * }</pre>
  *
  * @see yams.core.motorcontrollers.SmartMotorControllerConfig

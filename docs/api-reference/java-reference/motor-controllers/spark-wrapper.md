@@ -18,7 +18,7 @@ SparkWrapper(SparkBase spark, DCMotor motor, SmartMotorControllerConfig<?> confi
 
 | Hardware                    | `DCMotor` Model           |
 | --------------------------- | ------------------------- |
-| `SparkMax` with NEO         | `DCMotor.getNEO(1)`       |
+| `SparkMax` with NEO         | `DCMotor.getNeo(1)`       |
 | `SparkMax` with NEO 550     | `DCMotor.getNeo550(1)`    |
 | `SparkFlex` with NEO Vortex | `DCMotor.getNeoVortex(1)` |
 
@@ -35,7 +35,7 @@ SmartMotorControllerConfig config = new SmartMotorControllerConfig(this)
 
 SmartMotorController motor = new SparkWrapper(
     new SparkMax(CANPort.CAN_S0, 3, MotorType.kBrushless),
-    DCMotor.getNEO(1),
+    DCMotor.getNeo(1),
     config
 );
 ```
@@ -60,7 +60,17 @@ Set the wrapping range when the mechanism must read across the point where `[0, 
 * the SPARK Flex external encoder (quadrature, with counts per revolution from the vendor config)
 * an encoder the SPARK reads over CAN (a REVLib `DetachedEncoder`)
 
+{% hint style="warning" %}
+**Simulation only:** a SPARK can't run a PID or trapezoidal profile on a `DetachedEncoder` yet, as REVLib doesn't simulate the encoder in Java. YAMS throws an `UnsupportedOperationException`. See [#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365).
+
+Until then, use `.withUseExternalFeedbackEncoder(RobotBase.isReal())`. The simulated SPARK then uses the motor's own encoder.
+
+In simulation, reading a `DetachedEncoder` reads the motor's encoder instead. An alert says so.
+{% endhint %}
+
 **Configuration persistence.** YAMS applies the SPARK configuration on construction using `SparkBase.configure()`. Safe parameters are reset first when [`withResetPreviousConfig(true)`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorControllerConfig.html#withResetPreviousConfig%28boolean%29) (the default). Settings are burned to flash with `PersistMode.kPersistParameters` only while the robot is disabled; configuration changes made while enabled are not persisted.
+
+**Current limits.** `withStatorCurrentLimit` sets the SPARK's smart current limit, for brushless motors. It's smooth: near the limit, the SPARK lowers its output to hold the current there. It keeps driving the motor.
 
 **NEO 550 safety.** [`checkConfigSafety()`](https://javadocs.yassrobotics.com/yams/yams/core/motorcontrollers/SmartMotorController.html#checkConfigSafety%28%29) throws [`SmartMotorControllerConfigurationException`](https://javadocs.yassrobotics.com/yams/yams/core/exceptions/SmartMotorControllerConfigurationException.html) if no stator current limit is set for a NEO 550, or if the limit exceeds 40A.
 

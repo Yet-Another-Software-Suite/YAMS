@@ -22,7 +22,7 @@ for Commands v3.
   `deploy/pathplanner` files removed; see below.
 - It was migrated to the WPILib 2027 APIs (`org.wpilib.*`):
   - `TimedRobot` became `OpModeRobot`, and `CommandScheduler` became the Commands v3 `Scheduler`.
-  - `CommandXboxController` became the Commands v3 `CommandNiDsXboxController`.
+  - The controller is the Commands v3 `CommandXboxController`.
   - `SmartDashboard.putNumber` became `Telemetry.log`.
 - `RobotContainer` was removed. The mechanisms, controllers and shooter commands are fields on
   `Robot`, which also sets the shooter and indexer default commands.
@@ -74,7 +74,7 @@ rotationTolerance)`:
 
 ### Mechanisms and commands
 
-- Each mechanism's `periodic()` is called from `Robot`, and its `simulationPeriodic()` runs in its own `Notifier`, started in `Robot.simulationInit()`.
+- Each mechanism's `periodic()` is called from `Robot`, and its `simulationPeriodic()` runs in its own `Notifier`, started in `Robot.simulationStart()`.
 - Default commands, set in `Robot` for every mode:
   - The shooter holds the operator's right stick velocity, as before.
   - The indexer is stopped at the lowest priority.

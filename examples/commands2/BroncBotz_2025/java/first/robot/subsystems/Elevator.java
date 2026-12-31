@@ -60,7 +60,7 @@ public class Elevator extends SubsystemBase {
         .withStartingPosition(kMinHeight)
         .withTelemetry("ElevatorMotor", TelemetryVerbosity.HIGH);
 
-    private final SmartMotorController motorController = new SparkWrapper(leftMotor, DCMotor.getNEO(2), motorConfig);
+    private final SmartMotorController motorController = new SparkWrapper(leftMotor, DCMotor.getNeo(2), motorConfig);
 
     private final yams.commands2.mechanisms.Elevator elevator = new yams.commands2.mechanisms.Elevator(
         new ElevatorConfig()

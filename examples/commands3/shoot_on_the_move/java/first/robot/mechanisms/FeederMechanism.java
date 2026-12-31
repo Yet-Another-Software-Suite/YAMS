@@ -45,7 +45,7 @@ public class FeederMechanism implements Mechanism {
   // A SPARK MAX with CAN ID 16.
   private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 16, MotorType.kBrushless);
 
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), smcConfig);
 
   private final FlyWheelConfig feederConfig = new FlyWheelConfig()
       .withDiameter(Inches.of(2))
@@ -70,7 +70,7 @@ public class FeederMechanism implements Mechanism {
     feeder.updateTelemetry();
   }
 
-  /** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+  /** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
   public void simulationPeriodic() {
     feeder.simIterate();
   }

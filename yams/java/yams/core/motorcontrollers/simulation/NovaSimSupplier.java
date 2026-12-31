@@ -150,10 +150,14 @@ public class NovaSimSupplier implements SimSupplier {
         final TrapezoidProfile.State state = profileState.orElseGet(() -> new TrapezoidProfile.State(position, velocity));
         // A profile without a positive velocity and acceleration, such as before the Nova reports the
         // motion profile it was sent, holds where it is.
-        final TrapezoidProfile.State next = maxVelocity > 0 && maxAcceleration > 0
-                                            ? new TrapezoidProfile(new TrapezoidProfile.Constraints(maxVelocity, maxAcceleration))
-                                                  .calculate(periodSeconds, state, new TrapezoidProfile.State(positionTarget, 0))
-                                            : new TrapezoidProfile.State(state.position, 0);
+        final TrapezoidProfile.State next;
+        if (maxVelocity > 0 && maxAcceleration > 0) {
+          var sample = TrapezoidProfile.generate(new TrapezoidProfile.Constraints(maxVelocity, maxAcceleration), state,
+                                                 new TrapezoidProfile.State(positionTarget, 0)).sampleAt(periodSeconds);
+          next = new TrapezoidProfile.State(sample.position, sample.velocity);
+        } else {
+          next = new TrapezoidProfile.State(state.position, 0);
+        }
         profileState = Optional.of(next);
         // kG is the gravity with the mechanism at 0, horizontal for an arm.
         feedforward += kS * Math.signum(next.velocity) + kV * next.velocity + kA * (next.velocity - state.velocity) / periodSeconds

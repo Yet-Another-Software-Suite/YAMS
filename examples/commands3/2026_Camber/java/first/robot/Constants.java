@@ -122,8 +122,8 @@ public final class Constants
       public static final Module backRight  = new Module("backright", 2, 1, 1, Degrees.of(279.755859375),
                                                          Inches.of(14.25), Inches.of(-13.25));
 
-      public static final DCMotor  driveMotor        = DCMotor.getNEO(1);
-      public static final DCMotor  angleMotor        = DCMotor.getNEO(1);
+      public static final DCMotor  driveMotor        = DCMotor.getNeo(1);
+      public static final DCMotor  angleMotor        = DCMotor.getNeo(1);
       public static final double   driveGearRatio    = 5.36;
       public static final double   angleGearRatio    = 18.75;
       public static final Distance wheelDiameter     = Inches.of(4);
@@ -179,7 +179,7 @@ public final class Constants
         .withFeedforward(new SimpleMotorFeedforward(0, 10, 0))
         .withMomentOfInertia(Inches.of(2), Pounds.of(1));
 
-    public static final DCMotor        motor  = DCMotor.getNEO(1);
+    public static final DCMotor        motor  = DCMotor.getNeo(1);
     public static final FlyWheelConfig config = new FlyWheelConfig()
         .withTelemetry("Indexer", verbosity)
         .withDiameter(Inches.of(2));

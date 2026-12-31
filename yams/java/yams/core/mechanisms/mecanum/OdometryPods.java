@@ -7,36 +7,36 @@ import static org.wpilib.units.Units.Meters;
 
 import java.util.List;
 import java.util.Objects;
-import org.wpilib.hardware.rotation.Encoder;
+import org.wpilib.hardware.rotation.QuadratureEncoder;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.geometry.Twist2d;
-import org.wpilib.simulation.EncoderSim;
+import org.wpilib.simulation.QuadratureEncoderSim;
 import org.wpilib.units.measure.Distance;
 
 /**
  * The odometry pods a {@link MecanumDrive} tracks its pose with, in place of its mecanum wheels.
  * An odometry pod, also called a dead wheel, is an unpowered omni wheel held against the floor with
  * a relative quadrature encoder on it, wired to two of the SystemCore's DIO ports and read with
- * WPILib's {@link Encoder}. Mecanum wheels slip, especially when strafing, so odometry from them
+ * WPILib's {@link QuadratureEncoder}. Mecanum wheels slip, especially when strafing, so odometry from them
  * drifts. Odometry pods are unpowered, so they do not slip, and they read where the robot really
  * went.
  *
- * <p>Each pod is its {@link Encoder}, set up to read meters with
- * {@link Encoder#setDistancePerPulse(double)} (and its rate window, direction and encoding type as
+ * <p>Each pod is its {@link QuadratureEncoder}, set up to read meters with
+ * {@link QuadratureEncoder#setDistancePerPulse(double)} (and its rate window, direction and encoding type as
  * needed), and where it touches the floor from the robot's center (x forward, y left). Most FTC
- * robots use {@link #twoPods(Encoder, Translation2d, Encoder, Translation2d) two pods}, one reading
+ * robots use {@link #twoPods(QuadratureEncoder, Translation2d, QuadratureEncoder, Translation2d) two pods}, one reading
  * forward (X) and one reading left (Y), with the heading from the gyro.
- * {@link #threePods(Encoder, Translation2d, Encoder, Translation2d, Encoder, Translation2d) Three
+ * {@link #threePods(QuadratureEncoder, Translation2d, QuadratureEncoder, Translation2d, QuadratureEncoder, Translation2d) Three
  * pods}, two reading forward on either side of the robot and one reading left, measure the heading
  * themselves.
  *
- * <p>In simulation the drive moves each pod's encoder with an {@link EncoderSim}, by how far its spot
+ * <p>In simulation the drive moves each pod's encoder with an {@link QuadratureEncoderSim}, by how far its spot
  * on the simulated robot moved.
  *
  * <pre>{@code
- * Encoder xEncoder = new Encoder(0, 1); // A on DIO 0, B on DIO 1
- * Encoder yEncoder = new Encoder(2, 3);
+ * QuadratureEncoder xEncoder = new QuadratureEncoder(0, 1); // A on DIO 0, B on DIO 1
+ * QuadratureEncoder yEncoder = new QuadratureEncoder(2, 3);
  * // Meters per pulse: the pod wheel's circumference over the encoder's pulses per revolution.
  * xEncoder.setDistancePerPulse(Math.PI * Millimeters.of(32).in(Meters) / 500);
  * yEncoder.setDistancePerPulse(Math.PI * Millimeters.of(32).in(Meters) / 500);
@@ -47,13 +47,13 @@ import org.wpilib.units.measure.Distance;
  */
 public final class OdometryPods {
   /** Each pod's encoder, reading meters. */
-  private final List<Encoder> encoders;
+  private final List<QuadratureEncoder> encoders;
 
   /** Where each pod touches the floor, from the robot's center (x forward, y left). */
   private final List<Translation2d> locations;
 
   /** Each pod's simulated encoder, created the first time the pods are simulated. */
-  private EncoderSim[] encoderSims;
+  private QuadratureEncoderSim[] encoderSims;
 
   /**
    * Each pod's simulated distance in meters, kept exactly so the encoders' rounding to whole pulses
@@ -78,7 +78,7 @@ public final class OdometryPods {
    * @param locations   Where each pod touches the floor.
    * @param leftReading For each pod, true if it reads left travel, false if it reads forward travel.
    */
-  private OdometryPods(boolean podHeading, List<Encoder> encoders, List<Translation2d> locations, boolean[] leftReading) {
+  private OdometryPods(boolean podHeading, List<QuadratureEncoder> encoders, List<Translation2d> locations, boolean[] leftReading) {
     this.encoders = encoders;
     this.locations = locations;
     this.podHeading = podHeading;
@@ -99,16 +99,16 @@ public final class OdometryPods {
    * Two odometry pods, one reading forward (X) and one reading left (Y), with the robot's heading
    * from the gyro. This is the usual FTC layout.
    *
-   * @param xPod      The forward pod's {@link Encoder}, reading meters, positive when the robot moves
+   * @param xPod      The forward pod's {@link QuadratureEncoder}, reading meters, positive when the robot moves
    *                  forward.
    * @param xLocation Where the forward pod touches the floor, from the robot's center (x forward, y
    *                  left).
-   * @param yPod      The left pod's {@link Encoder}, reading meters, positive when the robot moves
+   * @param yPod      The left pod's {@link QuadratureEncoder}, reading meters, positive when the robot moves
    *                  left.
    * @param yLocation Where the left pod touches the floor.
    * @return {@link OdometryPods} that take the heading from the gyro.
    */
-  public static OdometryPods twoPods(Encoder xPod, Translation2d xLocation, Encoder yPod, Translation2d yLocation) {
+  public static OdometryPods twoPods(QuadratureEncoder xPod, Translation2d xLocation, QuadratureEncoder yPod, Translation2d yLocation) {
     return new OdometryPods(false, encoders(xPod, yPod), locations(xLocation, yLocation), new boolean[] {false, true});
   }
 
@@ -117,28 +117,28 @@ public final class OdometryPods {
    * reading left (Y). They measure the heading themselves, from how differently the forward pods
    * roll, so odometry does not use the gyro.
    *
-   * @param leftXPod       The {@link Encoder} of the forward pod left of center, reading meters,
+   * @param leftXPod       The {@link QuadratureEncoder} of the forward pod left of center, reading meters,
    *                       positive when the robot moves forward.
    * @param leftXLocation  Where it touches the floor, from the robot's center (x forward, y left).
-   * @param rightXPod      The {@link Encoder} of the forward pod right of center, reading meters,
+   * @param rightXPod      The {@link QuadratureEncoder} of the forward pod right of center, reading meters,
    *                       positive when the robot moves forward.
    * @param rightXLocation Where it touches the floor.
-   * @param yPod           The left pod's {@link Encoder}, reading meters, positive when the robot
+   * @param yPod           The left pod's {@link QuadratureEncoder}, reading meters, positive when the robot
    *                       moves left.
    * @param yLocation      Where it touches the floor.
    * @return {@link OdometryPods} that measure the heading.
    * @throws IllegalArgumentException if the forward pods are the same distance from the center
    *                                  sideways, so they cannot see the robot turn.
    */
-  public static OdometryPods threePods(Encoder leftXPod, Translation2d leftXLocation, Encoder rightXPod, Translation2d rightXLocation,
-      Encoder yPod, Translation2d yLocation) {
+  public static OdometryPods threePods(QuadratureEncoder leftXPod, Translation2d leftXLocation, QuadratureEncoder rightXPod, Translation2d rightXLocation,
+      QuadratureEncoder yPod, Translation2d yLocation) {
     return new OdometryPods(true, encoders(leftXPod, rightXPod, yPod), locations(leftXLocation, rightXLocation, yLocation),
         new boolean[] {false, false, true});
   }
 
-  private static List<Encoder> encoders(Encoder... encoders) {
-    for (Encoder encoder : encoders) {
-      Objects.requireNonNull(encoder, "Every odometry pod needs its Encoder.");
+  private static List<QuadratureEncoder> encoders(QuadratureEncoder... encoders) {
+    for (QuadratureEncoder encoder : encoders) {
+      Objects.requireNonNull(encoder, "Every odometry pod needs its QuadratureEncoder.");
     }
     return List.of(encoders);
   }
@@ -151,7 +151,7 @@ public final class OdometryPods {
   }
 
   /**
-   * Get how far each pod's wheel has rolled, from its {@link Encoder#getDistance()}.
+   * Get how far each pod's wheel has rolled, from its {@link QuadratureEncoder#getDistance()}.
    *
    * @return Each pod's distance, in the order the pods were given.
    */
@@ -166,9 +166,9 @@ public final class OdometryPods {
   /**
    * Get each pod's encoder.
    *
-   * @return Each pod's {@link Encoder}, in the order the pods were given.
+   * @return Each pod's {@link QuadratureEncoder}, in the order the pods were given.
    */
-  public List<Encoder> getEncoders() {
+  public List<QuadratureEncoder> getEncoders() {
     return encoders;
   }
 
@@ -201,10 +201,10 @@ public final class OdometryPods {
    */
   void simulate(Twist2d twist, double dt) {
     if (encoderSims == null) {
-      encoderSims = new EncoderSim[encoders.size()];
+      encoderSims = new QuadratureEncoderSim[encoders.size()];
       simDistances = new double[encoders.size()];
       for (int i = 0; i < encoderSims.length; i++) {
-        encoderSims[i] = new EncoderSim(encoders.get(i));
+        encoderSims[i] = new QuadratureEncoderSim(encoders.get(i));
         simDistances[i] = encoderSims[i].getDistance();
       }
     }

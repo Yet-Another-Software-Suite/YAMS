@@ -61,7 +61,7 @@ public class IntakeSubsystem extends SubsystemBase {
 
   private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 9, MotorType.kBrushless);
 
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), smcConfig);
 
   private final FlyWheelConfig intakeConfig = new FlyWheelConfig()
       .withDiameter(Inches.of(2))
@@ -155,7 +155,7 @@ public class IntakeMechanism implements Mechanism {
 
   private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 9, MotorType.kBrushless);
 
-  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNEO(1), smcConfig);
+  private final SmartMotorController motor = new SparkWrapper(spark, DCMotor.getNeo(1), smcConfig);
 
   private final FlyWheelConfig intakeConfig = new FlyWheelConfig()
       .withDiameter(Inches.of(2))
@@ -185,7 +185,7 @@ public class IntakeMechanism implements Mechanism {
     intake.updateTelemetry();
   }
 
-  /** Robot.simulationInit() runs this in its own Notifier, every robot loop. */
+  /** Robot.simulationStart() runs this in its own Notifier, every robot loop. */
   public void simulationPeriodic() {
     intake.simIterate();
   }
@@ -193,7 +193,7 @@ public class IntakeMechanism implements Mechanism {
 ```
 {% endcode %}
 
-In `Robot`, create it, set the default command, call `periodic()` from `robotPeriodic()` and start its simulation `Notifier` in `simulationInit()`, as in the [Shooter/FlyWheels tutorial](../tutorials/shooter-flywheels/commands.md). Then bind it in your opmode:
+In `Robot`, create it, set the default command, call `periodic()` from `robotPeriodic()` and start its simulation `Notifier` in `simulationStart()`, as in the [Shooter/FlyWheels tutorial](../tutorials/shooter-flywheels/commands.md). Then bind it in your opmode:
 
 {% code title="ExampleTeleop.java (fragment)" %}
 ```java

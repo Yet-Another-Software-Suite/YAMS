@@ -33,15 +33,15 @@ import com.revrobotics.ResetMode;
 import com.revrobotics.encoder.DetachedEncoder;
 import com.revrobotics.encoder.config.DetachedEncoderConfig;
 import com.revrobotics.spark.A301;
-import com.revrobotics.spark.SparkBase;
+import com.revrobotics.spark.SparkExtended;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.ClosedLoopConfig;
 import com.revrobotics.spark.config.SparkFlexConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
-import com.thrifty.canEncoder.CanEncoder;
-import com.thrifty.core.Motor.FeedbackSensorType;
-import com.thrifty.nova.Nova;
+// import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
+// import com.thrifty.core.Motor.FeedbackSensorType; // Needs ThriftyLib
+// import com.thrifty.nova.Nova; // Needs ThriftyLib
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.DoubleSupplier;
@@ -70,7 +70,7 @@ import yams.core.motorcontrollers.SmartMotorController.ClosedLoopControllerSlot;
 import yams.core.motorcontrollers.enums.ControlMode;
 import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.A301Wrapper;
-import yams.core.motorcontrollers.local.NovaWrapper;
+// import yams.core.motorcontrollers.local.NovaWrapper; // Needs ThriftyLib
 import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.core.motorcontrollers.remote.TalonFXSWrapper;
 import yams.core.motorcontrollers.remote.TalonFXWrapper;
@@ -244,7 +244,7 @@ public class ContinuousWrappingTest {
 
   static LQRController lqr() {
     return new LQRController(
-        new LQRConfig(DCMotor.getNEO(1), kGearing, KilogramSquareMeters.of(0.02))
+        new LQRConfig(DCMotor.getNeo(1), kGearing, KilogramSquareMeters.of(0.02))
             .withArm(
                 Radians.of(0.01),
                 RadiansPerSecond.of(0.5),
@@ -300,7 +300,7 @@ public class ContinuousWrappingTest {
                 controller,
                 cfg ->
                     spark(
-                        DeviceCreator.createSparkMax(), DCMotor.getNEO(1), cfg, attachedEncoder)));
+                        DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg, attachedEncoder)));
         cases.add(
             new Case(
                 "SparkFlex" + suffix,
@@ -332,7 +332,7 @@ public class ContinuousWrappingTest {
                   final TalonFXS talon = DeviceCreator.createTalonFXS();
                   return new TalonFXSWrapper(
                       talon,
-                      DCMotor.getNEO(1),
+                      DCMotor.getNeo(1),
                       attachedEncoder
                           ? withEncoder(cfg, DeviceCreator.createCANcoderFor(talon))
                           : cfg);
@@ -341,16 +341,18 @@ public class ContinuousWrappingTest {
         // the mechanism; the SystemCore runs any other wrapping, on any sensor, such as its motor's
         // encoder.
         {
-          cases.add(
-              new Case(
-                  "Nova" + suffix,
-                  controller,
-                  cfg ->
-                      new NovaWrapper(
-                          DeviceCreator.createNova(),
-                          DCMotor.getNEO(1),
-                          DeviceCreator.withNovaProfile(
-                              attachedEncoder ? novaWrapping(withEncoder(cfg, FeedbackSensorType.ABS)) : cfg, false))));
+          // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+          // cases.add(
+              // new Case(
+                  // "Nova" + suffix,
+                  // controller,
+                  // cfg ->
+                      // new NovaWrapper(
+                          // DeviceCreator.createNova(),
+                          // DCMotor.getNeo(1),
+                          // DeviceCreator.withNovaProfile(
+                              // attachedEncoder ? novaWrapping(withEncoder(cfg, FeedbackSensorType.ABS)) : cfg, false))));
+          // End of what needs ThriftyLib.
         }
         // An A301 runs every closed loop on the SystemCore, on its motor's encoder or on its own
         // absolute encoder, on the mechanism.
@@ -364,7 +366,7 @@ public class ContinuousWrappingTest {
                       a301, DeviceCreator.forA301(attachedEncoder ? withEncoder(cfg, a301) : cfg));
                 }));
       }
-      // A Through Bore Encoder on either SPARK, on the mechanism: its quadrature output, which is
+      // A Through Bore QuadratureEncoder on either SPARK, on the mechanism: its quadrature output, which is
       // not
       // absolute, or an absolute encoder on the CAN bus.
       for (ThroughBoreEncoderTest.Connection connection :
@@ -376,50 +378,44 @@ public class ContinuousWrappingTest {
             new Case(
                 "SparkMax" + throughBoreSuffix,
                 controller,
-                cfg -> {
-                  final SparkMax spark = DeviceCreator.createSparkMax();
-                  return new SparkWrapper(
-                      spark,
-                      DCMotor.getNEO(1),
-                      ThroughBoreEncoderTest.withThroughBore(spark, connection, cfg)
-                          .withUseExternalFeedbackEncoder(true));
-                }));
+                cfg ->
+                    throughBore(
+                        DeviceCreator.createSparkMax(), DCMotor.getNeo(1), cfg, connection)));
         cases.add(
             new Case(
                 "SparkFlex" + throughBoreSuffix,
                 controller,
-                cfg -> {
-                  final SparkFlex spark = DeviceCreator.createSparkFlex();
-                  return new SparkWrapper(
-                      spark,
-                      DCMotor.getNeoVortex(1),
-                      ThroughBoreEncoderTest.withThroughBore(spark, connection, cfg)
-                          .withUseExternalFeedbackEncoder(true));
-                }));
+                cfg ->
+                    throughBore(
+                        DeviceCreator.createSparkFlex(), DCMotor.getNeoVortex(1), cfg, connection)));
       }
       // A Nova with a quadrature encoder on its data port, which is not absolute, or a Thrifty CAN
-      // Encoder.
+      // QuadratureEncoder.
       if (systemCore(controller)) {
-        cases.add(
-            new Case(
-                "Nova " + controller + " with quadrature encoder",
-                controller,
-                cfg ->
-                    new NovaWrapper(
-                        DeviceCreator.createNova(),
-                        DCMotor.getNEO(1),
-                        DeviceCreator.withNovaProfile(cfg.withExternalEncoder(FeedbackSensorType.QUAD)
-                            .withUseExternalFeedbackEncoder(true), false))));
+        // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+        // cases.add(
+            // new Case(
+                // "Nova " + controller + " with quadrature encoder",
+                // controller,
+                // cfg ->
+                    // new NovaWrapper(
+                        // DeviceCreator.createNova(),
+                        // DCMotor.getNeo(1),
+                        // DeviceCreator.withNovaProfile(cfg.withExternalEncoder(FeedbackSensorType.QUAD)
+                            // .withUseExternalFeedbackEncoder(true), false))));
+        // End of what needs ThriftyLib.
       }
-      cases.add(
-          new Case(
-              "Nova " + controller + " with CAN encoder",
-              controller,
-              cfg ->
-                  new NovaWrapper(
-                      DeviceCreator.createNova(),
-                      DCMotor.getNEO(1),
-                      DeviceCreator.withNovaProfile(novaWrapping(withEncoder(cfg, DeviceCreator.createCanEncoder())), false))));
+      // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+      // cases.add(
+          // new Case(
+              // "Nova " + controller + " with CAN encoder",
+              // controller,
+              // cfg ->
+                  // new NovaWrapper(
+                      // DeviceCreator.createNova(),
+                      // DCMotor.getNeo(1),
+                      // DeviceCreator.withNovaProfile(novaWrapping(withEncoder(cfg, DeviceCreator.createCanEncoder())), false))));
+      // End of what needs ThriftyLib.
       // A CANdi on either Talon, its encoder wired to PWM1.
       final String suffix = " " + controller + " with attached CANdi";
       cases.add(
@@ -444,7 +440,7 @@ public class ContinuousWrappingTest {
                 final CANdi candi = DeviceCreator.createCANdiFor(talon);
                 return new TalonFXSWrapper(
                     talon,
-                    DCMotor.getNEO(1),
+                    DCMotor.getNeo(1),
                     withEncoder(
                         cfg.withVendorConfig(CANdiTest.vendorConfig(true, 1, candi)), candi));
               }));
@@ -454,12 +450,30 @@ public class ContinuousWrappingTest {
 
   /** A SPARK, optionally closing the loop on its absolute encoder, mounted on the mechanism. */
   private static SmartMotorController spark(
-      SparkBase spark, DCMotor motor, SmartMotorControllerConfig cfg, boolean attachedEncoder) {
+      SparkExtended spark, DCMotor motor, SmartMotorControllerConfig cfg, boolean attachedEncoder) {
     return new SparkWrapper(
         spark, motor, attachedEncoder ? withEncoder(cfg, spark.getAbsoluteEncoder()) : cfg);
   }
 
-  /** Whether the closed loop controller runs on the SystemCore on a Nova: an exponential profile or an LQR. */
+  /** A SPARK closing the loop on a Through Bore encoder, mounted on the mechanism. */
+  private static SmartMotorController throughBore(
+      SparkExtended spark,
+      DCMotor motor,
+      SmartMotorControllerConfig cfg,
+      ThroughBoreEncoderTest.Connection connection) {
+    ThroughBoreEncoderTest.withThroughBore(spark, connection, cfg)
+        .withUseExternalFeedbackEncoder(true);
+    try {
+      return new SparkWrapper(spark, motor, cfg);
+    } catch (RuntimeException e) {
+      // The SPARK rejected the config; release it for the tests after this one.
+      CommandScheduler.getInstance().unregisterSubsystem(cfg.getSubsystem());
+      ThroughBoreEncoderTest.closeDevices(spark, cfg.getExternalEncoder().orElse(null));
+      throw e;
+    }
+  }
+
+  /** Whether the closed loop controller runs on the SystemCore on a Nova or a SPARK: an exponential profile or an LQR. */
   private static boolean systemCore(Controller controller) {
     return controller == Controller.EXPONENTIAL_PROFILE || controller == Controller.LQR;
   }
@@ -500,16 +514,21 @@ public class ContinuousWrappingTest {
               if (encoder instanceof CANcoder cancoder) {
                 cancoder.getConfigurator().apply(new CANcoderConfiguration());
                 cancoder.close();
-              } else if (encoder instanceof CANdi candi) {
+              }
+              if (encoder instanceof CANdi candi) {
                 candi.getConfigurator().apply(new CANdiConfiguration());
                 candi.close();
-              } else if (encoder instanceof DetachedEncoder detachedEncoder) {
+              }
+              if (encoder instanceof DetachedEncoder detachedEncoder) {
                 detachedEncoder.configure(
                     new DetachedEncoderConfig(), ResetMode.kResetSafeParameters);
                 detachedEncoder.close();
-              } else if (encoder instanceof CanEncoder canEncoder) {
-                canEncoder.close();
               }
+              // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+              // if (encoder instanceof CanEncoder canEncoder) {
+                // canEncoder.close();
+              // }
+              // End of what needs ThriftyLib.
             });
     Object motorController = smc.getMotorController();
     if (motorController instanceof SparkMax sparkMax) {
@@ -522,22 +541,29 @@ public class ContinuousWrappingTest {
         // whose alternate encoder is in use is not configured for it. The reset is applied.
       }
       sparkMax.close();
-    } else if (motorController instanceof SparkFlex sparkFlex) {
+    }
+    if (motorController instanceof SparkFlex sparkFlex) {
       sparkFlex.configure(
           new SparkFlexConfig(), ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
       sparkFlex.close();
-    } else if (motorController instanceof TalonFXS talonFXS) {
-      talonFXS.getConfigurator().apply(new TalonFXSConfiguration());
-      talonFXS.close();
-    } else if (motorController instanceof TalonFX talonFX) {
-      talonFX.getConfigurator().apply(new TalonFXConfiguration());
-      talonFX.close();
-    } else if (motorController instanceof Nova nova) {
-      // A Nova is put back to factory defaults when YAMS configures it, so only close it.
-      nova.close();
-    } else if (motorController instanceof A301 a301) {
+    }
+    if (motorController instanceof A301 a301) {
       a301.close();
     }
+    if (motorController instanceof TalonFXS talonFXS) {
+      talonFXS.getConfigurator().apply(new TalonFXSConfiguration());
+      talonFXS.close();
+    }
+    if (motorController instanceof TalonFX talonFX) {
+      talonFX.getConfigurator().apply(new TalonFXConfiguration());
+      talonFX.close();
+    }
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // if (motorController instanceof Nova nova) {
+      // // A Nova is put back to factory defaults when YAMS configures it, so only close it.
+      // nova.close();
+    // }
+    // End of what needs ThriftyLib.
   }
 
   /** Let 10ms of real time pass. */
@@ -576,7 +602,7 @@ public class ContinuousWrappingTest {
           withEncoder(cfg, sparkMax.getAbsoluteEncoder())
               .withUseExternalFeedbackEncoder(encoder == SparkEncoder.USED_FOR_FEEDBACK);
     }
-    final SmartMotorController smc = new SparkWrapper(sparkMax, DCMotor.getNEO(1), cfg);
+    final SmartMotorController smc = new SparkWrapper(sparkMax, DCMotor.getNeo(1), cfg);
     ((SmartMotorControllerTestSubsystem)
             ((yams.commands2.config.SmartMotorControllerConfig) cfg).getSubsystem())
         .setSMC(smc);
@@ -624,7 +650,7 @@ public class ContinuousWrappingTest {
           withEncoder(cfg, sparkMax.getAbsoluteEncoder())
               .withUseExternalFeedbackEncoder(encoder == SparkEncoder.USED_FOR_FEEDBACK);
     }
-    final SmartMotorController smc = new SparkWrapper(sparkMax, DCMotor.getNEO(1), cfg);
+    final SmartMotorController smc = new SparkWrapper(sparkMax, DCMotor.getNeo(1), cfg);
     ((SmartMotorControllerTestSubsystem)
             ((yams.commands2.config.SmartMotorControllerConfig) cfg).getSubsystem())
         .setSMC(smc);
@@ -650,8 +676,32 @@ public class ContinuousWrappingTest {
     return MathUtil.inputModulus(actual.in(Degrees) - expected.in(Degrees), -180, 180);
   }
 
+  /** The cases REVLib can simulate. */
+  private static Stream<Case> supportedCases() {
+    return createControllers().filter(testCase -> !(testCase.name().endsWith("CAN Through Bore") && !systemCore(testCase.controller())));
+  }
+
+  /** The cases REVLib cannot simulate; see {@link AbsoluteEncoderCases#unsupported}. */
+  private static Stream<Case> unsupportedCases() {
+    return createControllers().filter(testCase -> testCase.name().endsWith("CAN Through Bore") && !systemCore(testCase.controller()));
+  }
+
+  /** A SPARK cannot run its own closed loop on a detached encoder in simulation, so YAMS throws. */
   @ParameterizedTest(name = "{0}")
-  @MethodSource("createControllers")
+  @MethodSource("unsupportedCases")
+  void detachedEncoderFeedbackIsUnsupportedInSimulation(Case testCase) {
+    final String name = testCase.name();
+    assertThrows(
+        UnsupportedOperationException.class,
+        () ->
+            testCase
+                .create()
+                .apply(config("ContinuousWrappingTest " + name, testCase.controller())),
+        name + ": REVLib does not simulate detached encoders");
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("supportedCases")
   void crossesTheWrappingPointTheShortWay(Case testCase) {
     final String name = testCase.name();
     final SmartMotorController smc =
@@ -668,7 +718,7 @@ public class ContinuousWrappingTest {
         final Angle[] setpoint = {Degrees.of(170)};
         smc.setPosition(setpoint[0]);
         scheduler.addPeriodic(smc::simIterate, Milliseconds.of(10));
-        if (!(smc instanceof SparkWrapper || smc instanceof NovaWrapper || smc instanceof A301Wrapper)) {
+        if (DeviceCreator.isTalon(smc)) {
           // Phoenix simulates a Talon on its own thread in real time: its onboard motion profiles
           // advance with the wall clock, and its status signals refresh on it. Keep the simulation
           // in

@@ -22,15 +22,20 @@ import static org.wpilib.units.Units.Rotations;
 
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
+import com.revrobotics.encoder.SplineEncoder;
+import com.revrobotics.encoder.config.DetachedEncoderConfig;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkMaxConfig;
+import java.util.Arrays;
 import java.util.function.DoubleSupplier;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.wpilib.command2.CommandScheduler;
 import org.wpilib.math.system.DCMotor;
+import org.wpilib.math.util.MathUtil;
 import org.wpilib.preferences.Preferences;
+import org.wpilib.simulation.AlertSim;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.commands2.telemetry.SmartMotorControllerCommandRegistry;
 import yams.core.exceptions.SmartMotorControllerConfigurationException;
@@ -42,12 +47,14 @@ import yams.core.motorcontrollers.enums.MotorMode;
 import yams.core.motorcontrollers.local.SparkWrapper;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
+import yams.helpers.SchedulerPumpHelper;
 import yams.helpers.SmartMotorControllerTestSubsystem;
 
 /**
  * Tests that values the {@link SparkWrapper} computes reach the SPARK's own configuration, in the
  * units the SPARK uses: soft limits in rotations of its feedback sensor, and the absolute encoder's
- * zero offset after {@link SparkWrapper#setEncoderPosition}.
+ * zero offset, configured and after {@link SparkWrapper#setEncoderPosition}, in the [0, 1) rotations
+ * REVLib documents. Also that a simulated detached encoder reads that same range.
  */
 public class SparkDeviceConfigTest {
   /** 12 motor rotations per mechanism rotation. */
@@ -105,13 +112,22 @@ public class SparkDeviceConfigTest {
         what + ": expected " + expected + " on the SPARK but was " + actual.getAsDouble());
   }
 
+  /** Check that a SPARK parameter stays at the expected value while asynchronous configuration lands. */
+  private static void assertDeviceStays(double expected, DoubleSupplier actual, String what)
+      throws InterruptedException {
+    for (int i = 0; i < 50; i++) {
+      assertEquals(expected, actual.getAsDouble(), 1e-4, what);
+      Thread.sleep(10);
+    }
+  }
+
   @Test
   void softLimitsAreInFeedbackSensorRotations() throws InterruptedException {
     final SparkMax sparkMax = DeviceCreator.createSparkMax();
     final SmartMotorController smc =
         new SparkWrapper(
             sparkMax,
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             baseConfig("angular", kGearing).withSoftLimits(Rotations.of(-0.5), Rotations.of(0.75)));
     ((SmartMotorControllerTestSubsystem)
             ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
@@ -142,7 +158,7 @@ public class SparkDeviceConfigTest {
     final SmartMotorController smc =
         new SparkWrapper(
             sparkMax,
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             baseConfig("linear", kGearing)
                 .withMechanismCircumference(Meters.of(kCircumferenceMeters))
                 .withSoftLimits(Meters.of(-0.1), Meters.of(0.2)));
@@ -176,28 +192,147 @@ public class SparkDeviceConfigTest {
     }
   }
 
+  /**
+   * Zero offsets correct a real encoder. The simulated one already reads the mechanism's angle, so
+   * neither a configured zero offset nor setting the encoder's position moves the SPARK's zero offset.
+   */
   @Test
-  void setEncoderPositionSendsTheAbsoluteEncoderZeroOffset() throws InterruptedException {
+  void zeroOffsetsAreNotSentInSimulation() throws InterruptedException {
+    for (double zeroOffset : new double[] {1, 0, -0.25}) {
+      final SparkMax sparkMax = DeviceCreator.createSparkMax();
+      final SmartMotorController smc =
+          new SparkWrapper(
+              sparkMax,
+              DCMotor.getNeo(1),
+              baseConfig(
+                      "configured zero offset " + zeroOffset,
+                      new MechanismGearing(GearBox.fromReductionStages(1)))
+                  .withExternalEncoder(sparkMax.getAbsoluteEncoder())
+                  .withExternalEncoderZeroOffset(Rotations.of(zeroOffset)));
+      ((SmartMotorControllerTestSubsystem)
+              ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
+          .setSMC(smc);
+      try {
+        smc.setEncoderPosition(Rotations.of(-0.3));
+        assertDeviceStays(
+            0,
+            sparkMax.configAccessor.absoluteEncoder::getZeroOffset,
+            "zero offset configured as " + zeroOffset + " rotations");
+        assertEquals(
+            -0.3,
+            smc.getSimSupplier().orElseThrow().getMechanismPosition().in(Rotations),
+            1e-6,
+            "simulated mechanism after setEncoderPosition");
+      } finally {
+        close(smc, sparkMax);
+      }
+    }
+  }
+
+  /**
+   * REVLib does not simulate detached encoders, so reading one in simulation reads the motor's
+   * encoder in the [0, 1) rotations a detached encoder reports, with an alert that says so. None of
+   * the angles are where the reading jumps from 1 to 0.
+   */
+  @Test
+  void simulatedDetachedEncoderReadsTheMotorsEncoder() {
     final SparkMax sparkMax = DeviceCreator.createSparkMax();
+    final SplineEncoder encoder = DeviceCreator.createDetachedEncoder();
     final SmartMotorController smc =
         new SparkWrapper(
             sparkMax,
-            DCMotor.getNEO(1),
-            baseConfig("zero offset", new MechanismGearing(GearBox.fromReductionStages(1)))
-                .withExternalEncoder(sparkMax.getAbsoluteEncoder()));
+            DCMotor.getNeo(1),
+            baseConfig("detached zero", new MechanismGearing(GearBox.fromReductionStages(1)))
+                .withExternalEncoder(encoder)
+                // A SPARK cannot close its loop on one in simulation: YAMS issue 365.
+                .withUseExternalFeedbackEncoder(false));
     ((SmartMotorControllerTestSubsystem)
             ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
         .setSMC(smc);
     try {
-      final var absoluteEncoder = sparkMax.configAccessor.absoluteEncoder;
-      assertDevice(0, absoluteEncoder::getZeroOffset, "initial zero offset");
-
-      final double target = -0.3;
-      final double expected = smc.getMechanismPosition().in(Rotations) - target;
-      smc.setEncoderPosition(Rotations.of(target));
-      assertDevice(
-          expected, absoluteEncoder::getZeroOffset, "zero offset after setEncoderPosition");
+      for (double angle : new double[] {0.1, 1.4, -0.25, 0.25}) {
+        smc.setEncoderPosition(Rotations.of(angle));
+        // The simulated SPARK reports the new position once its clock is stepped.
+        SchedulerPumpHelper.letDevicesRun(smc);
+        // The simulated motor's encoder reads in steps of 1/1792 of a rotation.
+        assertEquals(
+            MathUtil.inputModulus(angle, 0, 1),
+            smc.getExternalEncoderMechanismPosition().orElseThrow().in(Rotations),
+            1e-3,
+            "detached encoder of a mechanism at " + angle + " rotations");
+      }
+      assertTrue(
+          Arrays.stream(AlertSim.getActive())
+              .anyMatch(alert -> alert.text.equals(
+                  "SparkDeviceConfigTest detached zero detached encoder is not simulated by REVLib. Its position is from the motor's encoder.")),
+          "alert that the detached encoder is not simulated");
     } finally {
+      encoder.configure(new DetachedEncoderConfig(), ResetMode.kResetSafeParameters);
+      encoder.close();
+      close(smc, sparkMax);
+    }
+  }
+
+  /**
+   * {@code simIterate()} moves a simulated external encoder to the starting position, a position
+   * that is set and the starting position of a config applied later.
+   */
+  @Test
+  void simulatedExternalEncoderFollowsSetPositions() throws InterruptedException {
+    final SparkMax sparkMax = DeviceCreator.createSparkMax();
+    final SmartMotorControllerConfig config =
+        baseConfig("external encoder positions", kGearing)
+            .withExternalEncoder(sparkMax.getAbsoluteEncoder())
+            .withUseExternalFeedbackEncoder(true)
+            .withStartingPosition(Rotations.of(0.25));
+    final SmartMotorController smc = new SparkWrapper(sparkMax, DCMotor.getNeo(1), config);
+    ((SmartMotorControllerTestSubsystem)
+            ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
+        .setSMC(smc);
+    try {
+      smc.simIterate();
+      SchedulerPumpHelper.letDevicesRun(smc);
+      assertDevice(0.25, () -> smc.getMechanismPosition().in(Rotations), "starting position");
+      smc.setEncoderPosition(Rotations.of(0.1));
+      smc.simIterate();
+      SchedulerPumpHelper.letDevicesRun(smc);
+      assertDevice(0.1, () -> smc.getMechanismPosition().in(Rotations), "position that was set");
+      config.withStartingPosition(Rotations.of(0.4));
+      smc.applyConfig(config);
+      smc.simIterate();
+      SchedulerPumpHelper.letDevicesRun(smc);
+      assertDevice(0.4, () -> smc.getMechanismPosition().in(Rotations), "starting position applied later");
+      assertDevice(0.4, () -> smc.getRelativeMechanismPosition().in(Rotations), "motor's encoder");
+    } finally {
+      close(smc, sparkMax);
+    }
+  }
+
+  /** Without a PID or a profile there is no closed loop, so a simulated SPARK takes a detached encoder. */
+  @Test
+  void simulatedDetachedEncoderNeedsNoClosedLoop() throws InterruptedException {
+    final SparkMax sparkMax = DeviceCreator.createSparkMax();
+    final SplineEncoder encoder = DeviceCreator.createDetachedEncoder();
+    final SmartMotorController smc =
+        new SparkWrapper(
+            sparkMax,
+            DCMotor.getNeo(1),
+            new yams.commands2.config.SmartMotorControllerConfig()
+                .withSubsystem(new SmartMotorControllerTestSubsystem())
+                .withGearing(kGearing)
+                .withStatorCurrentLimit(Amps.of(40))
+                .withStartingPosition(Rotations.of(0.25))
+                .withExternalEncoder(encoder)
+                .withUseExternalFeedbackEncoder(true));
+    ((SmartMotorControllerTestSubsystem)
+            ((yams.commands2.config.SmartMotorControllerConfig) smc.getConfig()).getSubsystem())
+        .setSMC(smc);
+    try {
+      SchedulerPumpHelper.letDevicesRun(smc);
+      assertDevice(0.25, () -> smc.getMechanismPosition().in(Rotations), "starting position");
+    } finally {
+      encoder.configure(new DetachedEncoderConfig(), ResetMode.kResetSafeParameters);
+      encoder.close();
       close(smc, sparkMax);
     }
   }
@@ -214,7 +349,7 @@ public class SparkDeviceConfigTest {
         () ->
             new SparkWrapper(
                 spark,
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 baseConfig("jerk", kGearing)
                     .withTrapezoidalProfile(
                         RotationsPerSecondPerSecond.of(10), RotationsPerSecondPerSecond.per(Second).of(100))),
@@ -227,7 +362,7 @@ public class SparkDeviceConfigTest {
     final SmartMotorController smc =
         new SparkWrapper(
             adrcSpark,
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             baseConfig("jerk adrc", kGearing)
                 .withMomentOfInertia(KilogramSquareMeters.of(0.01))
                 .withADRCController(
@@ -269,7 +404,7 @@ public class SparkDeviceConfigTest {
         () ->
             new SparkWrapper(
                 trapezoidSpark,
-                DCMotor.getNEO(1),
+                DCMotor.getNeo(1),
                 baseConfig("cutoff trapezoid", kGearing)
                     .withTrapezoidalProfile(RotationsPerSecond.of(1), RotationsPerSecondPerSecond.of(2))
                     .withTemperatureCutoff(Celsius.of(80))),
@@ -282,7 +417,7 @@ public class SparkDeviceConfigTest {
     final SmartMotorController smc =
         new SparkWrapper(
             exponentialSpark,
-            DCMotor.getNEO(1),
+            DCMotor.getNeo(1),
             baseConfig("cutoff exponential", kGearing)
                 .withExponentialProfile(Volts.of(12), RotationsPerSecond.of(10), RotationsPerSecondPerSecond.of(40))
                 .withTemperatureCutoff(Celsius.of(80)));

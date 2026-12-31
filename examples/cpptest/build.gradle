@@ -3,23 +3,14 @@ import org.wpilib.toolchain.*
 plugins {
     id "cpp"
     id "google-test-test-suite"
-    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-7"
-    id "org.wpilib.WPILibRepositoriesPlugin" version "2027.0.0"
+    id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
 }
-
-// The GradleRIO plugin defaults wpi.versions.wpilibVersion to the exact "2027.0.0-alpha-7" tag.
-// Match vendordep/build.gradle's use of a floating "2027.+" range against the development
-// repositories (not just the release repository the GradleRIO plugin wires up by default) so the
-// same WPILib snapshot is used here as everywhere else in this repo.
-wpi.versions.wpilibVersion = "2027.+"
-wpilibRepositories.use2027Repos()
-wpilibRepositories.addAllDevelopmentRepositories(project)
 
 // Define my targets (SystemCore) and artifacts (deployable files)
 // This is added by GradleRIO's backing project DeployUtils.
 deploy {
     targets {
-        systemcore(getTargetTypeClass('SystemCore')) {
+        systemcore(getTargetTypeClass('Systemcore')) {
             // Team number is loaded either from the .wpilib/wpilib_preferences.json
             // or from command line. If not found an exception will be thrown.
             // You can use getTeamOrDefault(team) instead of getTeamNumber if you
@@ -74,6 +65,11 @@ model {
                 source {
                     srcDirs 'src/main/cpp','../../yams/cpp/src'
                     include '**/*.cpp', '**/*.cc'
+                    // ThriftyLib has no WPILib 2027.1 beta vendordep here yet. Its PR adds its JSON to
+                    // vendordeps/ and removes its lines.
+                    // ThriftyLib
+                    exclude 'yams/motorcontrollers/local/NovaWrapper.cpp'
+                    exclude 'yams/motorcontrollers/simulation/NovaSimSupplier.cpp'
                 }
                 exportedHeaders {
                     srcDirs 'src/main/include','../../yams/cpp/include'

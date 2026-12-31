@@ -4,6 +4,7 @@
 package yams.core.motorcontrollers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.wpilib.units.Units.Degrees;
 import static org.wpilib.units.Units.Rotations;
@@ -18,8 +19,8 @@ import com.revrobotics.spark.A301;
 import com.revrobotics.spark.SparkBase;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkMax;
-import com.thrifty.canEncoder.CanEncoder;
-import com.thrifty.core.Motor.FeedbackSensorType;
+// import com.thrifty.canEncoder.CanEncoder; // Needs ThriftyLib
+// import com.thrifty.core.Motor.FeedbackSensorType; // Needs ThriftyLib
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
@@ -32,7 +33,7 @@ import org.wpilib.preferences.Preferences;
 import org.wpilib.units.measure.Angle;
 import yams.commands2.config.SmartMotorControllerConfig;
 import yams.core.motorcontrollers.AbsoluteEncoderCases.Controller;
-import yams.core.motorcontrollers.AbsoluteEncoderCases.Encoder;
+import yams.core.motorcontrollers.AbsoluteEncoderCases.QuadratureEncoder;
 import yams.helpers.DeviceCreator;
 import yams.helpers.MockHardwareExtension;
 
@@ -62,7 +63,7 @@ public class AbsoluteEncoderRangeTest {
   }
 
   /** An encoder, a closed loop controller, and the continuous wrapping's maximum. */
-  private record Case(Encoder encoder, Controller controller, Angle wrappingMax) {
+  private record Case(QuadratureEncoder encoder, Controller controller, Angle wrappingMax) {
     String name() {
       return encoder
           + " "
@@ -87,13 +88,13 @@ public class AbsoluteEncoderRangeTest {
 
   private static Stream<Case> createCases() {
     final List<Case> cases = new ArrayList<>();
-    for (Encoder encoder : Encoder.values()) {
+    for (QuadratureEncoder encoder : QuadratureEncoder.values()) {
       for (Controller controller : Controller.values()) {
         for (Angle wrappingMax : new Angle[] {Rotations.of(0.5), Rotations.of(1)}) {
           // A Nova closing its own loop on an absolute encoder reads it over [0, 1) rotations only;
           // it runs an exponential profile and an LQR on the SystemCore, which takes either.
           final boolean novaClosedLoop =
-              (encoder == Encoder.NOVA_ABSOLUTE || encoder == Encoder.NOVA_CAN)
+              encoder.name().startsWith("NOVA")
                   && (controller == Controller.PID || controller == Controller.TRAPEZOIDAL_PROFILE);
           if (novaClosedLoop && wrappingMax.isEquivalent(Rotations.of(0.5))) {
             continue;
@@ -119,7 +120,9 @@ public class AbsoluteEncoderRangeTest {
           config.MagnetSensor.AbsoluteSensorDiscontinuityPoint,
           1e-9,
           name + ": CANcoder AbsoluteSensorDiscontinuityPoint");
-    } else if (encoder instanceof CANdi candi) {
+      return;
+    }
+    if (encoder instanceof CANdi candi) {
       final CANdiConfiguration config = new CANdiConfiguration();
       DeviceCreator.refreshConfig(() -> candi.getConfigurator().refresh(config, 1.0));
       assertEquals(
@@ -127,16 +130,24 @@ public class AbsoluteEncoderRangeTest {
           config.PWM1.AbsoluteSensorDiscontinuityPoint,
           1e-9,
           name + ": CANdi AbsoluteSensorDiscontinuityPoint");
-    } else if (encoder instanceof DetachedEncoder detachedEncoder) {
+      return;
+    }
+    // Needs ThriftyLib: uncomment with its 2027.1 beta vendordep.
+    // if (encoder instanceof CanEncoder || encoder == FeedbackSensorType.ABS) {
+      // // A Nova's encoders have no range of their own: its wrapper wraps their readings, which the
+      // // test checks below.
+      // return;
+    // }
+    // End of what needs ThriftyLib.
+    if (encoder instanceof A301) {
+      // An A301's encoder has no range of its own either.
+      return;
+    }
+    if (encoder instanceof DetachedEncoder detachedEncoder) {
       assertEquals(
           point == 0.5,
           detachedEncoder.detachedEncoderAccessor.isDutyCycleZeroCentered(),
           name + ": CAN encoder zero-centered");
-    } else if (encoder instanceof CanEncoder
-        || encoder == FeedbackSensorType.ABS
-        || encoder instanceof A301) {
-      // A Nova's and an A301's encoders have no range of their own: their wrappers wrap their
-      // readings, which the test checks below.
     } else {
       // REVLib's range offset is the middle of the range the encoder reports.
       final SparkBase spark = (SparkBase) smc.getMotorController();
@@ -158,8 +169,35 @@ public class AbsoluteEncoderRangeTest {
     }
   }
 
+  /** The cases REVLib can simulate. */
+  private static Stream<Case> supportedCases() {
+    return createCases().filter(testCase -> !AbsoluteEncoderCases.unsupported(testCase.encoder(), testCase.controller()));
+  }
+
+  /** The cases REVLib cannot simulate; see {@link AbsoluteEncoderCases#unsupported}. */
+  private static Stream<Case> unsupportedCases() {
+    return createCases().filter(testCase -> AbsoluteEncoderCases.unsupported(testCase.encoder(), testCase.controller()));
+  }
+
+  /** A SPARK cannot run its own closed loop on a detached encoder in simulation, so YAMS throws. */
   @ParameterizedTest(name = "{0}")
-  @MethodSource("createCases")
+  @MethodSource("unsupportedCases")
+  void detachedEncoderFeedbackIsUnsupportedInSimulation(Case testCase) {
+    final String name = testCase.toString();
+    assertThrows(
+        UnsupportedOperationException.class,
+        () ->
+            AbsoluteEncoderCases.create(
+                testCase.encoder(),
+                AbsoluteEncoderCases.config("AbsoluteEncoderRangeTest " + name, testCase.controller()),
+                config ->
+                    config.withContinuousWrapping(
+                        testCase.wrappingMax().minus(Rotations.of(1)), testCase.wrappingMax())),
+        name + ": REVLib does not simulate detached encoders");
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("supportedCases")
   void encoderReportsAnglesInTheWrappingRange(Case testCase) throws InterruptedException {
     final String name = testCase.name();
     final SmartMotorController smc =
@@ -186,6 +224,10 @@ public class AbsoluteEncoderRangeTest {
               + "° but it was at "
               + simulated.in(Degrees)
               + "°");
+      if (smc.getConfig().getExternalEncoder().orElseThrow() instanceof DetachedEncoder) {
+        // In simulation it reads the motor's encoder, which has no range.
+        return;
+      }
       final Angle absolute = AbsoluteEncoderCases.absoluteAngle(smc);
       final double point = testCase.wrappingMax().in(Rotations);
       assertTrue(

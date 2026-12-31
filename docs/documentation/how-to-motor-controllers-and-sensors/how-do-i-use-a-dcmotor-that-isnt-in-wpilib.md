@@ -10,7 +10,7 @@ Every YAMS wrapper but one ([`SparkWrapper`](https://yams.yassrobotics.com/api-r
 
 First look for a ready-made one:
 
-* **WPILib's factories** cover the motors it has models for: `getNEO`, `getNeo550`, `getNeoVortex`, `getFalcon500`, `getKrakenX60`, `getKrakenX44`, `getMinion` and more.
+* **WPILib's factories** cover the motors it has models for: `getNeo`, `getNeo550`, `getNeoVortex`, `getFalcon500`, `getKrakenX60`, `getKrakenX44`, `getMinion` and more.
 * **`YMotors`** (`yams.core.motorcontrollers.YMotors`, Java) adds the motors WPILib does not have yet:
   * `YMotors.getThriftyPulsar(1)` for a Thrifty Pulsar 775
   * `YMotors.getA301(1)` for the motor inside a FIRST A301. In C++, use `YMotors::A301()` from `yams/motorcontrollers/YMotors.hpp`.
@@ -72,13 +72,13 @@ private final DCMotor minion =
 {% step %}
 ### Give it to the wrapper
 
-Pass your `DCMotor` where the examples pass `DCMotor.getNEO(1)`. This fragment goes in the same class, after the `smcConfig` field:
+Pass your `DCMotor` where the examples pass `DCMotor.getNeo(1)`. This fragment goes in the same class, after the `smcConfig` field:
 
 {% code title="ExampleSubsystem.java (fragment)" %}
 ```java
 private final SparkMax spark = new SparkMax(CANPort.CAN_S0, 4, MotorType.kBrushless);
 
-// The custom DCMotor replaces DCMotor.getNEO(1).
+// The custom DCMotor replaces DCMotor.getNeo(1).
 private final SmartMotorController motor = new SparkWrapper(spark, minion, smcConfig);
 ```
 {% endcode %}

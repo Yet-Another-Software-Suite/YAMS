@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Scheduler;
-import org.wpilib.command3.button.CommandNiDsXboxController;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.driverstation.internal.DriverStationBackend;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.math.util.MathUtil;
@@ -32,8 +32,8 @@ public class Robot extends OpModeRobot
   public final ShooterMechanism          shooter            = new ShooterMechanism();
   public final IndexerMechanism          indexer            = new IndexerMechanism();
   public final SwerveMechanism           drivebase          = new SwerveMechanism();
-  public final CommandNiDsXboxController driverController   = new CommandNiDsXboxController(0);
-  public final CommandNiDsXboxController operatorController = new CommandNiDsXboxController(1);
+  public final CommandXboxController driverController   = new CommandXboxController(0);
+  public final CommandXboxController operatorController = new CommandXboxController(1);
   public final ShooterCommands           shooterCommands    = new ShooterCommands(indexer, shooter);
 
   private final Scheduler scheduler = Scheduler.getDefault();
@@ -80,7 +80,7 @@ public class Robot extends OpModeRobot
    * {@code simulationPeriodic()} on the main robot loop.
    */
   @Override
-  public void simulationInit()
+  public void simulationStart()
   {
     startSimulation("Shooter", shooter::simulationPeriodic);
     startSimulation("Indexer", indexer::simulationPeriodic);

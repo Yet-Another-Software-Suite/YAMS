@@ -40,7 +40,7 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
 public class DoubleFlyWheelMechanism implements Mechanism {
   private final SmartMotorController lowerMotor = new SparkWrapper(
       new SparkMax(CANPort.CAN_S0, DoubleFlyWheelConstants.LOWER_MOTOR_ID, MotorType.kBrushless),
-      DCMotor.getNEO(1),
+      DCMotor.getNeo(1),
       motorConfig("LowerMotor", false));
   private final FlyWheel lowerFlyWheel = new FlyWheel(new FlyWheelConfig()
       .withDiameter(DoubleFlyWheelConstants.WHEEL_DIAMETER)
@@ -49,7 +49,7 @@ public class DoubleFlyWheelMechanism implements Mechanism {
 
   private final SmartMotorController upperMotor = new SparkWrapper(
       new SparkMax(CANPort.CAN_S0, DoubleFlyWheelConstants.UPPER_MOTOR_ID, MotorType.kBrushless),
-      DCMotor.getNEO(1),
+      DCMotor.getNeo(1),
       // The upper wheel faces the lower one, so it spins the other way to push the game piece out.
       motorConfig("UpperMotor", true));
   private final FlyWheel upperFlyWheel = new FlyWheel(new FlyWheelConfig()
@@ -153,7 +153,7 @@ public class DoubleFlyWheelMechanism implements Mechanism {
     upperFlyWheel.updateTelemetry();
   }
 
-  /** Steps the YAMS simulation. Run in its own Notifier, started in {@link first.robot.Robot#simulationInit()}. */
+  /** Steps the YAMS simulation. Run in its own Notifier, started in {@link first.robot.Robot#simulationStart()}. */
   public void simulationPeriodic() {
     lowerFlyWheel.simIterate();
     upperFlyWheel.simIterate();

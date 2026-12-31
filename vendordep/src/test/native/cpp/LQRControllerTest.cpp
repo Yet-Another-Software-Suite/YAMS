@@ -28,7 +28,7 @@ using namespace math;
 
 static LQRConfig FlywheelConfig() {
   return LQRConfig{}
-      .WithFlywheelSystem(wpi::math::DCMotor::NEO(1), 0.00233, 1.0)
+      .WithFlywheelSystem(wpi::math::DCMotor::Neo(1), 0.00233, 1.0)
       .WithQElems({3.0})
       .WithRElems({12.0})
       .WithStateStdDevs({3.0})
@@ -37,7 +37,7 @@ static LQRConfig FlywheelConfig() {
 
 static LQRConfig ArmConfig() {
   return LQRConfig{}
-      .WithArmSystem(wpi::math::DCMotor::NEO(1), 0.5, 50.0)
+      .WithArmSystem(wpi::math::DCMotor::Neo(1), 0.5, 50.0)
       .WithQElems({0.01745, 0.1745})
       .WithRElems({12.0})
       .WithStateStdDevs({0.01745, 0.1745})
@@ -46,7 +46,7 @@ static LQRConfig ArmConfig() {
 
 static LQRConfig ElevatorConfig() {
   return LQRConfig{}
-      .WithElevatorSystem(wpi::math::DCMotor::NEO(1), 5.0, 0.0254, 10.0)
+      .WithElevatorSystem(wpi::math::DCMotor::Neo(1), 5.0, 0.0254, 10.0)
       .WithQElems({0.01, 0.1})
       .WithRElems({12.0})
       .WithStateStdDevs({0.01, 0.1})

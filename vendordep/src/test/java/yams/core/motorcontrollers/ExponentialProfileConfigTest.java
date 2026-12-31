@@ -38,7 +38,7 @@ public class ExponentialProfileConfigTest {
 
   @Test
   void armProfileFromPhysicalConstantsHasFiniteGains() {
-    final DCMotor motor = DCMotor.getNEO(1);
+    final DCMotor motor = DCMotor.getNeo(1);
     final double moi = 0.1;
     final ExponentialProfile.Constraints constraints =
         baseConfig()

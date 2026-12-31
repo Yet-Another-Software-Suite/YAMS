@@ -8,7 +8,7 @@ layout:
   description:
     visible: true
   tableOfContents:
-    visible: false
+    visible: true
   outline:
     visible: true
   pagination:
@@ -24,6 +24,8 @@ layout:
 ---
 
 # Changelog
+
+Something not working? Check the [known issues](known-issues.md).
 
 ## Upcoming changes
 
@@ -47,13 +49,28 @@ Only the newest dev build is kept. If a build says it cannot find a dev version 
 
 ### Changed
 
+* **Breaking:** YAMS is built on the WPILib 2027.1 beta. Install it, then update REVLib to `2027.0.0-beta-1` and Phoenix 6 to `27.0.0-beta-1`. WPILib renamed some of its own classes and methods, so your robot code needs the new names too, such as `DCMotor.getNeo(1)` for `DCMotor.getNEO(1)`, and `teleopStart()` for `teleopInit()`.
+* **Breaking (Thrifty Nova):** YAMS doesn't support the Thrifty Nova right now. ThriftyLib has no version for the WPILib 2027.1 beta yet, so `NovaWrapper` is left out of YAMS until it does. **If your robot uses a Nova, stay on YAMS 2026.12.18 with WPILib 2027 alpha 7.** Follow it in [#351](https://github.com/Yet-Another-Software-Suite/YAMS/pull/351).
+* **Breaking:** `OdometryPods` takes WPILib's `QuadratureEncoder`, the new name of its `Encoder`.
+* **Breaking (C++):** a config's `GetTrapezoidProfile()`, `GetLinearTrapezoidProfile()`, `GetExponentialProfile()` and `GetLinearExponentialProfile()` return the profile's constraints, as Java's already do. Setting a profile hasn't changed.
+* **Behavior change (SPARK):** applying a config again with the same starting position leaves the encoders where they are. Before, it moved them back to the start, even if the mechanism had moved. A different starting position still moves them, and an alert tells you.
+* **Breaking (SPARK, simulation):** a PID or trapezoidal profile on a `DetachedEncoder` throws an `UnsupportedOperationException` (C++ `std::runtime_error`), as REVLib's simulated SPARK doesn't read the encoder yet. Before, the simulated mechanism never stopped moving. Use `.withUseExternalFeedbackEncoder(RobotBase.isReal())` (C++ `.WithUseExternalFeedbackEncoder(wpi::RobotBase::IsReal())`) until it does. Real robots are not affected. See [#365](https://github.com/Yet-Another-Software-Suite/YAMS/issues/365).
 * **Breaking (SPARK):** `withTrapezoidalProfile(maxAcceleration, maxJerk)` (C++ `WithVelocityTrapezoidProfile`) throws a `SmartMotorControllerConfigurationException`, as MAXMotion has no jerk limit. Before, the jerk was ignored, and in Java it was sent as the maximum acceleration. Use `withTrapezoidalProfile(maxVelocity, maxAcceleration)` to limit a flywheel's acceleration. With an LQR or ADRC the jerk works, as they run on the SystemCore.
 * On a SPARK, `getRotorPosition()` and `getRotorVelocity()` (C++ `GetRotorPosition()` and `GetRotorVelocity()`), and the `rotor/position` and `rotor/velocity` telemetry, are always the motor's own encoder, as on every other motor controller. Before, with an external encoder as the feedback sensor, they were that encoder's angle and speed times the gear ratio.
-* ThriftyLib `2027.0.0-alpha-7`. If your robot uses a Thrifty Nova, update ThriftyLib too: run **WPILib: Manage Vendor Libraries**, then **Check for updates (online)**.
+* The ADRC and LQR example robots ask each SPARK for its encoder position and velocity every 5ms, not the default 20ms. Both controllers run on the SystemCore, on the SPARK's last reading, and a 20ms old reading could make them oscillate. Do the same on your SPARKs with `withVendorConfig(new SparkMaxConfig().apply(new SignalsConfig().primaryEncoderPositionPeriodMs(5).primaryEncoderVelocityPeriodMs(5)))`. The ADRC shooter also runs its loop every 10ms. See [How do I use ADRC instead of PID?](https://yams.yassrobotics.com/documentation/how-to-tuning/how-do-i-use-adrc) and [How do I use LQR instead of PID?](https://yams.yassrobotics.com/documentation/how-to-tuning/how-do-i-use-lqr).
+
+### Added
+
+* **SPARK:** an alert when `setEncoderPosition(...)` can't read the external encoder. Its zero offset is then left alone. Before, it could be set wrong.
+* **SPARK, simulation:** an alert when a detached encoder is read. REVLib doesn't simulate the encoder, so you get the motor's encoder instead.
 
 ### Fixed
 
+* **C++:** a SPARK can take a vendor config. REVLib's configs can't be copied, so pass a pointer: `WithVendorConfig(&sparkConfig)`. Before, it didn't compile.
+* A closed loop on the SystemCore, such as one with an LQR or ADRC, could stop for good if its first setpoint arrived while the loop was running. It now reads the setpoint once per loop.
 * The zero offset of an **inverted** absolute encoder on a SPARK, on its data port or over CAN, was applied the wrong way round. A swerve module with one, such as a MAXSwerve, didn't read 0° after its offset was recorded, and recording again moved it further off. The offset is still the angle the encoder reads with the wheel forward, inversion included, so record it again and don't negate it.
+* `setEncoderPosition(...)` with an **inverted** detached encoder on a SPARK moved its zero offset the wrong way, so the encoder didn't read the position you set.
+* A simulated SPARK keeps the position you set with `setEncoderPosition(...)`, so homing with a limit switch works in simulation. Before, it went back to its old position on the next loop.
 * A SPARK's absolute encoder zero offset past one rotation, such as 450°, was sent as it was, which a SPARK doesn't take. It's now sent as the same angle within one rotation.
 * Java: tuning auto-align from the dashboard (`autoalign/enabled`) drove a swerve drive the wrong way unless the robot faced 0°. It now drives straight to the target at any heading. `driveToPose(...)` was never affected.
 * A Thrifty Nova with `withTrapezoidalProfile(maxVelocity, maxAcceleration)` ran a velocity setpoint without its feedforward, so a flywheel stopped short of its speed. The SystemCore now runs that setpoint with the feedforward, and an alert says so. Position setpoints still run on the Nova.

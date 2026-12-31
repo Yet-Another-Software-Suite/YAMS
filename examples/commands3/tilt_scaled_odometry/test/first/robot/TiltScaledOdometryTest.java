@@ -16,7 +16,7 @@ import org.wpilib.networktables.BooleanSubscriber;
 import org.wpilib.networktables.DoubleSubscriber;
 import org.wpilib.networktables.NetworkTableInstance;
 import org.wpilib.simulation.DriverStationSim;
-import org.wpilib.simulation.NiDsXboxControllerSim;
+import org.wpilib.simulation.XboxControllerSim;
 import org.wpilib.simulation.SimHooks;
 
 /** Drives the simulated robot on flat ground and verifies unit scale and vision acceptance. */
@@ -25,7 +25,7 @@ class TiltScaledOdometryTest {
 
   private Robot robot;
   private Thread robotThread;
-  private NiDsXboxControllerSim driver;
+  private XboxControllerSim driver;
   private DoubleSubscriber scaleSub;
   private BooleanSubscriber visionAllowedSub;
 
@@ -38,7 +38,7 @@ class TiltScaledOdometryTest {
     robotThread = new Thread(robot::startCompetition);
     robotThread.start();
     SimHooks.waitForProgramStart();
-    driver = new NiDsXboxControllerSim(OperatorConstants.DRIVER_CONTROLLER_PORT);
+    driver = new XboxControllerSim(OperatorConstants.DRIVER_CONTROLLER_PORT);
     scaleSub = NetworkTableInstance.getDefault().getDoubleTopic("/TiltOdometry/Scale").subscribe(Double.NaN);
     visionAllowedSub = NetworkTableInstance.getDefault().getBooleanTopic("/TiltOdometry/VisionAllowed").subscribe(false);
     DriverStationSim.setDsAttached(true);

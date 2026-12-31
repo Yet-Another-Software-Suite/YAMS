@@ -67,7 +67,7 @@ public class Turret implements Mechanism {
         .withMomentOfInertia(Inches.of(8), Pounds.of(12))
         .withTelemetry("TurretMotor", TelemetryVerbosity.HIGH);
 
-    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNEO(1), motorConfig);
+    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNeo(1), motorConfig);
 
     private final Pivot turret = new Pivot(new PivotConfig()
         .withHardLimits(TurretConstants.kHardMin, TurretConstants.kHardMax)
@@ -143,7 +143,7 @@ public class Turret implements Mechanism {
         turret.updateTelemetry();
     }
 
-    /** Run in its own Notifier, started in {@code Robot.simulationInit()}. */
+    /** Run in its own Notifier, started in {@code Robot.simulationStart()}. */
     public void simulationPeriodic() {
         turret.simIterate();
     }

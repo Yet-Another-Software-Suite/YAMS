@@ -43,7 +43,7 @@ public class Kicker implements Mechanism {
         .withMomentOfInertia(Inches.of(4), Pounds.of(1))
         .withTelemetry("KickerMotor", TelemetryVerbosity.HIGH);
 
-    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNEO(1), motorConfig);
+    private final SmartMotorController motorController = new SparkWrapper(motor, DCMotor.getNeo(1), motorConfig);
 
     private final FlyWheel kicker = new FlyWheel(new FlyWheelConfig()
         .withTelemetry("Kicker", TelemetryVerbosity.HIGH),
@@ -87,7 +87,7 @@ public class Kicker implements Mechanism {
         kicker.updateTelemetry();
     }
 
-    /** Run in its own Notifier, started in {@code Robot.simulationInit()}. */
+    /** Run in its own Notifier, started in {@code Robot.simulationStart()}. */
     public void simulationPeriodic() {
         kicker.simIterate();
     }

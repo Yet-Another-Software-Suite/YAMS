@@ -18,7 +18,7 @@ import java.util.function.Supplier;
 import org.wpilib.driverstation.Alliance;
 import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.driverstation.MatchState;
-import org.wpilib.driverstation.NiDsXboxController;
+import org.wpilib.driverstation.XboxController;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Translation2d;
@@ -54,9 +54,9 @@ import yams.core.telemetry.enums.TelemetryVerbosity;
  * directly to a command that calls {@code swerveDrive.drive(inputStream.get())}.
  * </p>
  *
- * <h2>Typical usage with an {@link NiDsXboxController}</h2>
+ * <h2>Typical usage with an {@link XboxController}</h2>
  * <pre>{@code
- * NiDsXboxController driver = new NiDsXboxController(0);
+ * XboxController driver = new XboxController(0);
  *
  * // Angular-velocity stream: left stick translates, right stick X rotates
  * SwerveInputStream angularVelocityStream =

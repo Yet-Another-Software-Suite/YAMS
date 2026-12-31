@@ -13,7 +13,7 @@ Part of `LQRArmSubsystem.java`:
 {% code title="LQRArmSubsystem.java (fragment)" %}
 ```java
 LQRController lqr = new LQRController(new LQRConfig(
-        DCMotor.getNEO(1), new MechanismGearing(60), KilogramSquareMeters.of(0.25))
+        DCMotor.getNeo(1), new MechanismGearing(60), KilogramSquareMeters.of(0.25))
     .withArm(Degrees.of(5), DegreesPerSecond.of(60), Degrees.of(3), DegreesPerSecond.of(30), Degrees.of(0.5))
     .withControlEffort(Volts.of(12))
     .withMaxVoltage(Volts.of(12)));
@@ -31,7 +31,7 @@ Part of `LQRArmSubsystem.cpp`:
 {% code title="LQRArmSubsystem.cpp (fragment)" %}
 ```cpp
 yams::math::LQRConfig lqrConfig;
-lqrConfig.WithArmSystem(wpi::math::DCMotor::NEO(1), 0.25, 60.0)
+lqrConfig.WithArmSystem(wpi::math::DCMotor::Neo(1), 0.25, 60.0)
     .WithQElems({0.0873, 1.047})
     .WithRElems({12.0})
     .WithStateStdDevs({0.0524, 0.524})
