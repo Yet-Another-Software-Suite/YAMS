@@ -7,7 +7,7 @@ icon: triangle-exclamation
 
 Most of these are bugs in REVLib `2027.0.0-beta-1` that affect YAMS, and most are already reported to REV. If an issue comes from somewhere else, it says so.
 
-**They only affect simulated SPARKs, unless an issue says otherwise.** Other motor controllers aren't affected.
+**On a real robot, [update your SPARKs to firmware 27.0.2](#update-your-spark-firmware).** The other issues only affect simulated SPARKs, unless one says otherwise. Other motor controllers aren't affected.
 
 ## In your robot simulation
 
@@ -103,15 +103,24 @@ Follow it in [#368](https://github.com/Yet-Another-Software-Suite/YAMS/issues/36
 
 ## On a real robot
 
-### An arm's gravity feedforward on a SPARK needs a check
+### Update your SPARK firmware
 
-**What you might see:** the arm settles above or below its setpoint.
+REV fixed three bugs in SPARK MAX and SPARK Flex firmware `27.0.2`. On older 2027 firmware, they can affect a SPARK that runs its own closed loop:
 
-**When:** an arm uses `ArmFeedforward` and the SPARK runs the closed loop.
+* **An arm settles above or below its setpoint.** With an `ArmFeedforward`, the SPARK works out gravity from the wrong angle. See [#367](https://github.com/Yet-Another-Software-Suite/YAMS/issues/367).
+* **A mechanism speeds up too slowly, then runs past its setpoint.** This happens with `withTrapezoidalProfile(maxVelocity, maxAcceleration)` and no `withClosedLoopTolerance(...)`. See [#366](https://github.com/Yet-Another-Software-Suite/YAMS/issues/366).
+* **An arm or elevator sags near its setpoint.** With `withClosedLoopTolerance(...)`, the SPARK drops the feedforward, kG included, once the mechanism is within the tolerance.
 
-REV's simulated SPARK works out gravity from the wrong angle. YAMS corrects that in simulation. We haven't tested whether a real SPARK does it too.
+**What to do:**
 
-**What to do:** move your arm to a few angles and check that it holds each one. If it doesn't, tell us in [#367](https://github.com/Yet-Another-Software-Suite/YAMS/issues/367).
+1. Update every SPARK to `27.0.2` with the REV Hardware Client.
+2. If you use a feedforward, check your kG again. A value tuned on older firmware can be wrong now.
+
+We haven't tested `27.0.2` on a real SPARK yet. If you still see one of these, [tell us](https://github.com/Yet-Another-Software-Suite/YAMS/issues/new).
+
+In simulation, YAMS already works around the first two. REVLib `2027.0.0-beta-1` still simulates the older firmware.
+
+REV's release notes: [SPARK MAX](https://github.com/REVrobotics/REV-Software-Binaries/releases/tag/sm-27.0.2) and [SPARK Flex](https://github.com/REVrobotics/REV-Software-Binaries/releases/tag/sf-27.0.2).
 
 ## In your own unit tests
 
@@ -133,6 +142,10 @@ This is only for people who work on YAMS. Some of its tests are flaky: they fail
 * **`VendorSimulationTest`:** the voltage or the current limit doesn't match.
 * **`FeedbackTest`:** the output is 0.
 * **`MecanumDriveTest`:** a wheel doesn't turn as it should, so the drive goes the wrong way.
+
+**Java, with a simulated SPARK MAX:**
+
+* **`DoubleFlyWheelLiveTuningTest`** in the Commands v3 `double_flywheel` example: a wheel isn't at the speed it should be.
 
 **C++:**
 
