@@ -154,7 +154,7 @@ A SystemCore Smart IO port reads `true` while a normally open switch, wired betw
 
 ## Do the same in C++
 
-In C++, build the sensor with a [`SimSensorConfig`](https://yams.yassrobotics.com/api-reference/c++-reference/config/sim-sensor-config), and read it through [`GetSensor()`](https://yams.yassrobotics.com/api-reference/c++-reference/config/sim-sensor-config#accessors). Keep the `SimSensorConfig` and the `DigitalInput` as members of the subsystem: the sensor reads them for as long as it's used. `GetSensor()` builds the `Sensor` the first time you call it, and returns the same one after that.
+In C++, build the sensor with a [`SimSensorConfig`](../../api-reference/c++-reference/config/sim-sensor-config.md), and read it through [`GetSensor()`](../../api-reference/c++-reference/config/sim-sensor-config.md#accessors). Keep the `SimSensorConfig` and the `DigitalInput` as members of the subsystem: the sensor reads them for as long as it's used. `GetSensor()` builds the `Sensor` the first time you call it, and returns the same one after that.
 
 The same beam break, with the same simulated values, in `IntakeSubsystem.hpp`:
 
@@ -196,7 +196,7 @@ class IntakeSubsystem : public wpi::cmd::SubsystemBase {
 };
 ```
 
-To add a simulated value to a sensor you already have, call [`AddSimTrigger`](https://yams.yassrobotics.com/api-reference/c++-reference/sensor#simulation-methods) on it. For example, to make `Beam` read `true` during autonomous:
+To add a simulated value to a sensor you already have, call [`AddSimTrigger`](../../api-reference/c++-reference/sensor/README.md#simulation-methods) on it. For example, to make `Beam` read `true` during autonomous:
 
 ```cpp
 #include <wpi/driverstation/RobotState.hpp>

@@ -68,13 +68,13 @@ The example adds a second pose estimate beside the one YAMS keeps, so it needs n
 
 * **The robot's roll and pitch**
   * Read about it in: [Translation, Rotation, and Pose](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/geometry/pose.html)
-  * In YAMS: [`drive.getGyroRotation3d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) (see [The gyro](../../understanding/swerve-drive/gyro.md)), the gyro's full attitude. In simulation it has no tilt.
+  * In YAMS: [`drive.getGyroRotation3d()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) (see [The gyro](../../understanding/swerve-drive/gyro.md)), the gyro's full attitude. In simulation it has no tilt.
 * **How far each wheel has rolled**
   * Read about it in: [Pose Estimators](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html)
-  * In YAMS: [`drive.getModulePositions()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#odometry-and-pose)
+  * In YAMS: [`drive.getModulePositions()`](../../../api-reference/java-reference/swerve/swerve-drive.md#odometry-and-pose)
 * **The robot's heading**
   * Read about it in: [Read the heading](../../understanding/swerve-drive/gyro.md#read-the-heading)
-  * In YAMS: [`drive.getGyroRotation3d().toRotation2d()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro), the gyro's own heading. Not [`drive.getRotation()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro): that is YAMS's estimated heading, which vision and [`zeroOdometryHeading()`](https://yams.yassrobotics.com/api-reference/java-reference/swerve/swerve-drive#gyro) change.
+  * In YAMS: [`drive.getGyroRotation3d().toRotation2d()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro), the gyro's own heading. Not [`drive.getRotation()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro): that is YAMS's estimated heading, which vision and [`zeroOdometryHeading()`](../../../api-reference/java-reference/swerve/swerve-drive.md#gyro) change.
 * **A pose estimate from the scaled wheel distances**
   * Read about it in: [The tilt-scaled odometry example](the-example.md)
   * In YAMS: The example's `TiltOdometryScaler` and its own `SwerveDrivePoseEstimator`
